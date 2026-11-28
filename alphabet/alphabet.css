@@ -139,3 +139,18 @@ button.chip { cursor: pointer; color: var(--text); font-family: var(--font-th); 
 .meaning { margin: 8px 0 0; }
 .skill-list { list-style: none; padding: 0; margin: 12px 0 0; color: var(--muted); text-align: left; display: inline-block; }
 .skill-list li { margin: 4px 0; }
+
+/* ---------- Drawing pad ---------- */
+.pad {
+  position: relative; margin: 16px auto 0; width: 100%; max-width: 320px; aspect-ratio: 1 / 1;
+  border: 2px solid var(--border); border-radius: 16px; background: var(--bg); overflow: hidden;
+}
+.pad canvas { position: absolute; inset: 0; }
+.pad-ink { touch-action: none; cursor: crosshair; }   /* stop the page scrolling while drawing */
+.pad-answer { pointer-events: none; opacity: 0; transition: opacity 0.3s; }
+.pad-actions { display: flex; justify-content: center; gap: 12px; margin-top: 12px; }
+.secondary {
+  min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text); font: inherit; font-weight: 600; cursor: pointer;
+}
+.primary:disabled { opacity: 0.4; cursor: default; }

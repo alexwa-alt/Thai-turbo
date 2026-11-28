@@ -7,7 +7,9 @@
  *   picture  letter <-> keyword picture, either direction        (mnemonic link)
  *   spot     find every copy of the letter in a grid of look-alikes,
  *            drawn in different fonts (looped, loopless, serif)   (visual discrimination)
+ *   trace    draw the letter over a faint guide                  (motor memory of the shape)
  *   recall   given sound + keyword -> choose the letter          (recall)
+ *   write    given sound + keyword -> draw the letter, no guide  (full production)
  *   listen   hear the name only    -> choose the letter          (listening; only if
  *                                                                  the device has a Thai voice)
  * Plus READ: once a few letters are secure, you decode simple syllables (มา = maa).
@@ -44,12 +46,14 @@
   const STORE_KEY = "thai-turbo.alphabet.v2";
   const OLD_STORE_KEY = "thai-turbo.alphabet.v1";
 
-  const SKILL_ORDER = ["sound", "picture", "spot", "recall", "listen"];
+  const SKILL_ORDER = ["sound", "picture", "spot", "trace", "recall", "write", "listen"];
   const SKILL_LABEL = {
     sound: "Letter → sound",
     picture: "Letter ↔ picture",
     spot: "Spot it",
+    trace: "Trace it",
     recall: "Sound → letter",
+    write: "Write from memory",
     listen: "Listen → letter",
     read: "Read a syllable",
   };
@@ -286,7 +290,7 @@
       return showIntro(l.id, "new");
     }
     const it = pickItem();
-    ({ sound: askSound, picture: askPicture, spot: askSpot, recall: askRecall, listen: askListen, read: askRead })[it.skill](it.id);
+    ({ sound: askSound, picture: askPicture, spot: askSpot, trace: askTrace, recall: askRecall, write: askWrite, listen: askListen, read: askRead })[it.skill](it.id);
   }
 
   // ---------- Recording an answer ----------
@@ -300,6 +304,7 @@
       const k = skill(id, s);
       k.seen += 1;
       k.lastWrong = !correct;
+      k.prevStreak = k.streak;
       if (correct) {
         k.right += 1;
         k.streak += 1;
@@ -540,6 +545,101 @@
     }));
   }
 
+
+  // 7 & 8. Draw the letter: TRACE over a faint guide, or WRITE from memory with no guide.
+  function askTrace(id) { askDraw(id, "trace"); }
+  function askWrite(id) { askDraw(id, "write"); }
+
+  function askDraw(id, mode) {
+    const l = BY_ID[id];
+    const vowelTip = l.type === "vowel"
+      ? `<p class="explain small">Draw only the vowel. The faint อ shows where the consonant goes.</p>` : "";
+    const prompt = mode === "trace"
+      ? `<p class="prompt-q">Trace <span class="inline-glyph" lang="th">${l.glyph}</span> (${l.sound}, ${keywordLine(l)})</p>
+         <p class="explain small">Tip: most Thai letters start at the small circle (the "head").</p>`
+      : `<p class="prompt-q">Write the letter for</p>
+         <p class="sound-big">${l.sound}</p>
+         <p class="keyword">${keywordLine(l)}</p>`;
+    stage.innerHTML = `
+      <p class="skill-tag">${SKILL_LABEL[mode]}</p>
+      ${prompt}
+      ${vowelTip}
+      <div class="pad" id="pad"></div>
+      <div class="pad-actions">
+        <button class="secondary" id="clear" type="button">Clear</button>
+        ${mode === "write" ? `<button class="secondary" id="dunno" type="button">I don't know</button>` : ""}
+      </div>
+      <button class="primary" id="check" disabled>Check</button>
+      <div id="after"></div>`;
+    stage.dataset.answer = id;
+
+    const css = getComputedStyle(document.documentElement);
+    const colors = {
+      text: css.getPropertyValue("--text").trim() || "#000",
+      ink: css.getPropertyValue("--mid").trim() || "#36c",
+      answer: css.getPropertyValue("--good").trim() || "#2a2",
+      grid: css.getPropertyValue("--border").trim() || "#ddd",
+    };
+    // Wait for the Thai font so the guide and the marking use the right letter shapes.
+    const ready = document.fonts && document.fonts.load ? document.fonts.load(`500 100px "Noto Sans Thai Looped"`, l.id + "อ") : Promise.resolve();
+    ready.catch(() => {}).then(() => {
+      const host = $("pad");
+      if (!host) return;
+      const pad = window.ThaiDraw.createPad(host, l, mode, colors);
+      host.addEventListener("inked", () => ($("check").disabled = false));
+      $("clear").onclick = () => { if (!busy) { pad.clear(); $("check").disabled = true; } };
+      if ($("dunno")) $("dunno").onclick = () => finish(pad, { correct: false, gaveUp: true });
+      $("check").onclick = () => finish(pad, pad.check());
+    });
+
+    function finish(pad, result) {
+      if (busy) return;
+      busy = true;
+      pad.ink.dataset.locked = "1";
+      record(id, mode, result.correct);
+      pad.showAnswer();
+      ["check", "clear", "dunno"].forEach((b) => $(b) && $(b).remove());
+      const verdict = result.correct
+        ? `<p class="verdict good">✓ Good match</p>`
+        : result.gaveUp
+          ? `<p class="verdict bad">Here it is. The green shape is ${l.glyph}.</p>`
+          : `<p class="verdict bad">✗ Not quite. Compare your lines with the green shape.</p>`;
+      // The marker can be wrong about handwriting, so the learner may overrule a "wrong".
+      const overrule = !result.correct && !result.gaveUp
+        ? `<button class="link-btn" id="overrule" type="button">I think mine was right</button>` : "";
+      $("after").innerHTML = `
+        ${verdict}
+        <div class="name-line">
+          <span class="glyph-sm" lang="th">${l.glyph}</span>
+          <span class="name-th" lang="th">${l.thai}</span>
+          <span class="name-roman">${l.roman}</span>
+          ${speakButton(l.thai)}
+        </div>
+        ${overrule}
+        <button class="primary" id="go">Next</button>`;
+      wireSpeak();
+      speak(l.thai);
+      if ($("overrule")) $("overrule").onclick = () => {
+        overruleLast(id, mode);
+        $("overrule").outerHTML = `<p class="explain small">OK, counted as correct.</p>`;
+      };
+      $("go").onclick = next;
+      $("go").focus();
+    }
+  }
+
+  // Undo a wrong answer and count it as correct instead.
+  function overruleLast(id, s) {
+    state.history[state.history.length - 1] = true;
+    const k = skill(id, s);
+    k.lastWrong = false;
+    k.right += 1;
+    k.streak = (k.prevStreak || 0) + 1;
+    k.due = state.turn + INTERVALS[Math.min(k.streak, INTERVALS.length - 1)];
+    save();
+    renderProgress();
+  }
+
   // ---------- Information screens ----------
   function showWelcome() {
     stage.innerHTML = `
@@ -549,7 +649,7 @@
         <ul>
           <li>You'll start with just <strong>${START_SIZE} letters</strong>.</li>
           <li>Each consonant has a <strong>keyword</strong> (ก is "gor gài", <em>chicken</em> 🐔). The picture helps you remember it, and it's how Thai children learn.</li>
-          <li>You'll practise each letter in <strong>several ways</strong>: saying its sound, matching its picture, spotting it in different fonts, choosing it from its sound${thaiVoice ? ", and recognising it by ear" : ""}.</li>
+          <li>You'll practise each letter in <strong>several ways</strong>: saying its sound, matching its picture, spotting it in different fonts, tracing it, choosing it from its sound, writing it from memory${thaiVoice ? ", and recognising it by ear" : ""}.</li>
           <li>A new letter appears only when <strong>every</strong> letter you have is secure in <strong>every</strong> way, and you're getting ${Math.round(ADVANCE_ACCURACY * 100)}% right.</li>
           <li>Once you know some consonants and vowels, you'll start <strong>reading real syllables</strong>.</li>
           <li>Tap any letter in the row at the top to review it. Progress is saved on this device.</li>

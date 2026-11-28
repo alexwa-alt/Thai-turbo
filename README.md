@@ -20,8 +20,11 @@ Linked from the **Read & Tones** tile. Pedagogy:
   1. *Letter → sound* (recognition; letters sharing a sound never appear together)
   2. *Letter ↔ picture* (the traditional keyword mnemonic, e.g. ก ไก่ chicken 🐔, in either direction; consonants only)
   3. *Spot it* (find every copy in a grid of look-alikes drawn in looped, loopless and serif fonts: visual discrimination and real-world transfer)
-  4. *Sound → letter* (recall)
-  5. *Listen → letter* (audio only; needs a Thai text-to-speech voice on the device)
+  4. *Trace it* (draw over a faint guide: motor memory of the shape)
+  5. *Sound → letter* (recall)
+  6. *Write from memory* (given sound + keyword, draw it with no guide: full production)
+  7. *Listen → letter* (audio only; needs a Thai text-to-speech voice on the device)
+- **Drawing is marked automatically** (`alphabet/draw.js`): drawing and reference are thinned to centre-line skeletons and compared by distance. The average distance checks the overall shape; the largest distance catches a missing or extra part (a tail, a head on the wrong side). In write mode size and position don't matter. The learner always sees the correct letter overlaid in green and can overrule a "wrong".
 - **Reading syllables**: once secure mid/low-class consonants and long vowels are available, decoding questions appear (มา → maa), with meanings for real words and a note when a vowel is written before the consonant.
 - **Spaced repetition per letter-and-skill**: correct answers push the item further away (2 → 4 → 7 → 12 → 20 → 35 turns); a wrong answer brings it back after 2.
 - **Confusables**: look-alike letters (บ/ป, ด/ค…) are introduced far apart, then used as deliberately tricky distractors.
