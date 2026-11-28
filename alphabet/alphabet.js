@@ -116,6 +116,7 @@
   let forcedNext = null;
   let lastId = null;
   let busy = false;
+  let started = false; // true once start() has run; guards code that can fire early (voice loading)
 
   // ---------- Speech ----------
   let thaiVoice = null;
@@ -123,7 +124,8 @@
     if (!("speechSynthesis" in window)) return;
     thaiVoice = speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith("th")) || null;
     document.querySelectorAll(".speak").forEach((b) => (b.hidden = !thaiVoice));
-    if (state.introduced.length) renderProgress();
+    // Voices can load before the rest of this file has been set up, so only redraw once started.
+    if (started) renderProgress();
   }
   if ("speechSynthesis" in window) {
     findVoice();
@@ -711,6 +713,7 @@
 
   // ---------- Start ----------
   function start() {
+    started = true;
     pendingIntros = [];
     forcedNext = null;
     lastId = null;
