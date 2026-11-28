@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thai Alphabet</title>
+  <meta name="description" content="Learn the Thai alphabet a few letters at a time, unlocking new ones as you succeed.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Thai+Looped:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="alphabet.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="../">← Menu</a>
+    <h1 class="topbar-title"><span lang="th">ตัวอักษร</span> Alphabet</h1>
+    <span class="topbar-spacer"></span>
+  </header>
+
+  <main class="alpha-main">
+    <section class="progress" aria-label="Progress">
+      <div class="stats">
+        <span><strong id="stat-learned">0</strong> / <span id="stat-total">0</span> letters</span>
+        <span>Recent accuracy <strong id="stat-acc">–</strong></span>
+      </div>
+      <div class="strip" id="strip" lang="th" aria-label="Letters you are learning"></div>
+    </section>
+
+    <!-- All screens are rendered into this element by alphabet.js -->
+    <section class="stage" id="stage" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <button class="link-btn" id="reset">Reset progress</button>
+  </footer>
+
+  <script src="letters.js"></script>
+  <script src="alphabet.js"></script>
+</body>
+</html>
