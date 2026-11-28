@@ -15,12 +15,21 @@ A personal web app for learning Thai, designed around second-language acquisitio
 
 Linked from the **Read & Tones** tile. Pedagogy:
 
-- **Small start, adaptive growth**: begins with 4 letters; a new one unlocks only when recent accuracy is at least 80% *and* at most one letter is still shaky (fewer than 2 correct in a row).
-- **Spaced repetition**: each correct answer pushes a letter further away (2 → 3 → 5 → 9 → 15 → 25 turns); a wrong answer brings it back after 2 cards.
-- **Keyword mnemonics**: each consonant comes with its traditional keyword (ก ไก่ chicken 🐔), so same-sound letters (ข / ค) can be told apart.
-- **Interleaving and confusables**: vowels mixed in early so syllables can be read soon; look-alike letters (บ/ป, ด/ค…) are introduced far apart, then used as deliberately tricky wrong answers.
-- **Two directions**: once a letter is secure it is sometimes tested in reverse (sound → letter), which is harder recall.
-- Teaching order and all letter data live in `alphabet/letters.js`; tuning constants are at the top of `alphabet/alphabet.js`. Progress is saved in the browser (localStorage).
+- **Small start, slow growth**: begins with 4 letters. A new letter unlocks only when *every* current letter is secure in *every* skill, recent accuracy (last 15) is at least 85%, and at least 8 answers have passed since the last new letter.
+- **Multiple dimensions per letter**: each letter climbs a ladder of skills, easiest to hardest. Each skill unlocks once the previous one is secure (2 correct in a row):
+  1. *Letter → sound* (recognition; letters sharing a sound never appear together)
+  2. *Letter ↔ picture* (the traditional keyword mnemonic, e.g. ก ไก่ chicken 🐔, in either direction; consonants only)
+  3. *Spot it* (find every copy in a grid of look-alikes drawn in looped, loopless and serif fonts: visual discrimination and real-world transfer)
+  4. *Trace it* (draw over a faint guide: motor memory of the shape)
+  5. *Sound → letter* (recall)
+  6. *Write from memory* (given sound + keyword, draw it with no guide: full production)
+  7. *Listen → letter* (audio only; needs a Thai text-to-speech voice on the device)
+- **Drawing is marked automatically** (`alphabet/draw.js`): drawing and reference are thinned to centre-line skeletons and compared by distance. The average distance checks the overall shape; the largest distance catches a missing or extra part (a tail, a head on the wrong side). In write mode size and position don't matter. The learner always sees the correct letter overlaid in green and can overrule a "wrong".
+- **Reading syllables**: once secure mid/low-class consonants and long vowels are available, decoding questions appear (มา → maa), with meanings for real words and a note when a vowel is written before the consonant.
+- **Spaced repetition per letter-and-skill**: correct answers push the item further away (2 → 4 → 7 → 12 → 20 → 35 turns); a wrong answer brings it back after 2.
+- **Confusables**: look-alike letters (บ/ป, ด/ค…) are introduced far apart, then used as deliberately tricky distractors.
+- **Visible progress**: the top strip shows each letter's state (tap one to review it and see which skills are secure), and a line shows what is needed before the next letter unlocks.
+- Teaching order and letter data: `alphabet/letters.js`. Tuning constants: top of `alphabet/alphabet.js`. Progress is saved in the browser (localStorage); progress from the first version is carried over.
 
 ## Structure
 
