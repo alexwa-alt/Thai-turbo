@@ -154,3 +154,10 @@ button.chip { cursor: pointer; color: var(--text); font-family: var(--font-th); 
   background: var(--bg); color: var(--text); font: inherit; font-weight: 600; cursor: pointer;
 }
 .primary:disabled { opacity: 0.4; cursor: default; }
+
+/* ---------- Thai name first; English hook small ---------- */
+.name-line-big .name-th { font-size: 1.7rem; font-weight: 700; }
+.name-line-big .name-roman { font-size: 1.3rem; color: var(--text); font-weight: 600; }
+.hook { color: var(--muted); font-size: 1rem; margin: 8px 0; }
+.gloss { font-size: 0.85rem; font-style: italic; }
+.opt-name { font-size: 1.15rem; }

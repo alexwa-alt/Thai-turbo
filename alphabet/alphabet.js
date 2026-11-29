@@ -4,12 +4,17 @@
  *
  * SKILLS (each letter climbs this ladder, easiest to hardest):
  *   sound    see the letter      -> choose its sound            (recognition)
- *   picture  letter <-> keyword picture, either direction        (mnemonic link)
+ *   name     letter <-> its Thai name (mor máa), either direction (the name, not the English hook)
  *   spot     find every copy of the letter in a grid of look-alikes,
  *            drawn in different fonts (looped, loopless, serif)   (visual discrimination)
  *   trace    draw the letter over a faint guide                  (motor memory of the shape)
- *   recall   given sound + keyword -> choose the letter          (recall)
- *   write    given sound + keyword -> draw the letter, no guide  (full production)
+ *   recall   given the sound only -> choose the letter          (sound-to-letter recall)
+ *   say      see the letter, say its Thai name aloud, then self-check (spoken production)
+ *   write    given sound + Thai name -> draw the letter, no guide (full production)
+ *
+ * The keyword picture and its English meaning (🐴 ม้า máa = "horse") are only a memory HOOK.
+ * They are shown small, next to the Thai keyword, and FADE OUT once the Thai name is secure.
+ * No question ever asks for the English, so the English never becomes the thing you remember.
  *   listen   hear the name only    -> choose the letter          (listening; only if
  *                                                                  the device has a Thai voice)
  * Plus READ: once a few letters are secure, you decode simple syllables (มา = maa).
@@ -46,13 +51,14 @@
   const STORE_KEY = "thai-turbo.alphabet.v2";
   const OLD_STORE_KEY = "thai-turbo.alphabet.v1";
 
-  const SKILL_ORDER = ["sound", "picture", "spot", "trace", "recall", "write", "listen"];
+  const SKILL_ORDER = ["sound", "name", "spot", "trace", "recall", "say", "write", "listen"];
   const SKILL_LABEL = {
     sound: "Letter → sound",
-    picture: "Letter ↔ picture",
+    name: "Letter ↔ Thai name",
     spot: "Spot it",
     trace: "Trace it",
     recall: "Sound → letter",
+    say: "Say it aloud",
     write: "Write from memory",
     listen: "Listen → letter",
     read: "Read a syllable",
@@ -162,8 +168,17 @@
     const r = recent();
     return r.length ? r.filter(Boolean).length / r.length : null;
   };
-  const keywordLine = (l) => (l.type === "vowel" ? l.hint : `${l.emoji || ""} ${l.hint}`.trim());
-  const pictureLine = (l) => `${l.emoji ? `<span class="opt-emoji">${l.emoji}</span>` : ""}<span class="opt-hint">${l.hint}</span>`;
+  // What to REMEMBER is the Thai name (romanised, e.g. "mor máa"). For vowels, the sound description.
+  const nameLine = (l) => (l.type === "vowel" ? l.hint : l.roman);
+  // The memory hook: picture + Thai keyword, with the English meaning in small print.
+  function hookHtml(l) {
+    if (l.type === "vowel") return `<p class="explain">${l.hint}</p>`;
+    const kwThai = l.thai.split(" ").slice(1).join(" ");
+    const kwRoman = l.roman.split(" ").slice(1).join(" ");
+    return `<p class="hook">${l.emoji || ""} <span lang="th">${kwThai}</span> ${kwRoman} <span class="gloss">means "${l.hint}"</span></p>`;
+  }
+  // The hook fades once the Thai name is secure.
+  const showHook = (id) => BY_ID[id].type === "vowel" || !isSecureSkill(id, "name");
 
   function classPill(l) {
     if (l.type === "vowel") return `<span class="pill pill-vowel">Vowel</span>`;
@@ -173,7 +188,7 @@
   // ---------- Skill model ----------
   function skillsFor(id) {
     const l = BY_ID[id];
-    return SKILL_ORDER.filter((s) => !(s === "picture" && l.type === "vowel") && !(s === "listen" && !thaiVoice));
+    return SKILL_ORDER.filter((s) => !(s === "name" && l.type === "vowel") && !(s === "listen" && !thaiVoice));
   }
   function skill(id, s) {
     const c = state.cards[id];
@@ -292,7 +307,7 @@
       return showIntro(l.id, "new");
     }
     const it = pickItem();
-    ({ sound: askSound, picture: askPicture, spot: askSpot, trace: askTrace, recall: askRecall, write: askWrite, listen: askListen, read: askRead })[it.skill](it.id);
+    ({ sound: askSound, name: askName, spot: askSpot, trace: askTrace, recall: askRecall, say: askSay, write: askWrite, listen: askListen, read: askRead })[it.skill](it.id);
   }
 
   // ---------- Recording an answer ----------
@@ -378,7 +393,7 @@
   function showLetterFeedback(l, correct) {
     const verdict = correct
       ? `<p class="verdict good">✓ Correct</p>`
-      : `<p class="verdict bad">✗ Not quite. The answer is ${l.glyph}: ${l.sound} (${keywordLine(l)})</p>`;
+      : `<p class="verdict bad">✗ Not quite. The answer is ${l.glyph}: ${l.sound}, ${l.roman}</p>`;
     $("after").innerHTML = `
       ${verdict}
       <div class="name-line">
@@ -387,6 +402,7 @@
         <span class="name-roman">${l.roman}</span>
         ${speakButton(l.thai)}
       </div>
+      ${showHook(l.id) && l.type !== "vowel" ? hookHtml(l) : ""}
       <button class="primary" id="go">Next</button>`;
     wireSpeak();
     speak(l.thai);
@@ -408,37 +424,37 @@
     });
   }
 
-  // 2. Letter <-> keyword picture (consonants only), randomly in either direction.
-  function askPicture(id) {
+  // 2. Letter <-> Thai name (consonants only), randomly in either direction. No pictures, no English.
+  function askName(id) {
     const l = BY_ID[id];
     const others = distractors(l, 3, { consonantsOnly: true });
     if (Math.random() < 0.5) {
       askChoice({
-        id, skillName: "picture",
-        promptHtml: `<p class="prompt-q">Which picture goes with this letter?</p><p class="glyph" lang="th">${l.glyph}</p>`,
+        id, skillName: "name",
+        promptHtml: `<p class="prompt-q">What is this letter called?</p><p class="glyph" lang="th">${l.glyph}</p>`,
         options: [id, ...others],
-        optionHtml: (o) => pictureLine(o),
+        optionHtml: (o) => `<span class="opt-sound opt-name">${o.roman}</span>`,
       });
     } else {
       askChoice({
-        id, skillName: "picture",
-        promptHtml: `<p class="prompt-q">Which letter has this keyword?</p>
-                     <p class="big-emoji">${l.emoji || ""}</p><p class="keyword">${l.hint}</p>`,
+        id, skillName: "name",
+        promptHtml: `<p class="prompt-q">Which letter is called</p>
+                     <div class="name-line"><span class="sound-big">${l.roman}</span>${speakButton(l.thai)}</div>`,
         options: [id, ...others],
         optionHtml: (o) => `<span class="opt-glyph" lang="th">${o.glyph}</span>`,
+        sayOnShow: l.thai,
       });
     }
   }
 
-  // 3. Sound + keyword -> letter.
+  // 3. Sound only -> letter. Letters sharing the sound are never options together, so the sound is enough.
   function askRecall(id) {
     const l = BY_ID[id];
     askChoice({
       id, skillName: "recall",
-      promptHtml: `<p class="prompt-q">Which letter is this?</p>
-                   <p class="sound-big">${l.sound}</p>
-                   <p class="keyword">${keywordLine(l)}</p>`,
-      options: [id, ...distractors(l, 3)],
+      promptHtml: `<p class="prompt-q">Which letter makes this sound?</p>
+                   <p class="sound-big">${l.sound}</p>`,
+      options: [id, ...distractors(l, 3, { uniqueSound: true })],
       optionHtml: (o) => `<span class="opt-glyph" lang="th">${o.glyph}</span>`,
     });
   }
@@ -548,6 +564,46 @@
   }
 
 
+  // 6. Say it aloud: see the letter, say its Thai name out loud, reveal, then mark yourself honestly.
+  //    Producing the name (not just recognising it) is what makes it stick.
+  function askSay(id) {
+    const l = BY_ID[id];
+    const font = skill(id, "say").streak >= SECURE_STREAK ? pickOne(FONTS) : "f-looped";
+    stage.innerHTML = `
+      <p class="skill-tag">${SKILL_LABEL.say}</p>
+      <p class="prompt-q">Say its Thai name <strong>out loud</strong>, then check.</p>
+      <p class="glyph ${font}" lang="th">${l.glyph}</p>
+      <button class="primary" id="reveal">Show answer</button>
+      <div id="after"></div>`;
+    stage.dataset.answer = id;
+    $("reveal").focus();
+    $("reveal").onclick = () => {
+      $("reveal").remove();
+      $("after").innerHTML = `
+        <p class="sound-big">${l.sound}</p>
+        <div class="name-line">
+          <span class="name-th" lang="th">${l.thai}</span>
+          <span class="name-roman">${l.roman}</span>
+          ${speakButton(l.thai)}
+        </div>
+        <p class="prompt-q">Did you say it right?</p>
+        <div class="options">
+          <button class="opt" type="button" id="said-yes" aria-keyshortcuts="1"><span class="opt-sound">✓ Yes</span></button>
+          <button class="opt" type="button" id="said-no" aria-keyshortcuts="2"><span class="opt-sound">✗ No</span></button>
+        </div>`;
+      wireSpeak();
+      speak(l.thai);
+      const mark = (correct) => {
+        if (busy) return;
+        busy = true;
+        record(id, "say", correct);
+        next();
+      };
+      $("said-yes").onclick = () => mark(true);
+      $("said-no").onclick = () => mark(false);
+    };
+  }
+
   // 7 & 8. Draw the letter: TRACE over a faint guide, or WRITE from memory with no guide.
   function askTrace(id) { askDraw(id, "trace"); }
   function askWrite(id) { askDraw(id, "write"); }
@@ -557,11 +613,11 @@
     const vowelTip = l.type === "vowel"
       ? `<p class="explain small">Draw only the vowel. The faint อ shows where the consonant goes.</p>` : "";
     const prompt = mode === "trace"
-      ? `<p class="prompt-q">Trace <span class="inline-glyph" lang="th">${l.glyph}</span> (${l.sound}, ${keywordLine(l)})</p>
+      ? `<p class="prompt-q">Trace <span class="inline-glyph" lang="th">${l.glyph}</span> (${l.sound}, ${nameLine(l)})</p>
          <p class="explain small">Tip: most Thai letters start at the small circle (the "head").</p>`
       : `<p class="prompt-q">Write the letter for</p>
          <p class="sound-big">${l.sound}</p>
-         <p class="keyword">${keywordLine(l)}</p>`;
+         <div class="name-line"><span class="keyword">${nameLine(l)}</span>${l.type === "vowel" ? "" : speakButton(l.thai)}</div>`;
     stage.innerHTML = `
       <p class="skill-tag">${SKILL_LABEL[mode]}</p>
       ${prompt}
@@ -650,8 +706,9 @@
         <h2>Learn Thai letters, a few at a time</h2>
         <ul>
           <li>You'll start with just <strong>${START_SIZE} letters</strong>.</li>
-          <li>Each consonant has a <strong>keyword</strong> (ก is "gor gài", <em>chicken</em> 🐔). The picture helps you remember it, and it's how Thai children learn.</li>
-          <li>You'll practise each letter in <strong>several ways</strong>: saying its sound, matching its picture, spotting it in different fonts, tracing it, choosing it from its sound, writing it from memory${thaiVoice ? ", and recognising it by ear" : ""}.</li>
+          <li>Each consonant has a <strong>Thai name</strong>: ก is <strong>gor gài</strong>. That name, and the sound <strong>g</strong>, are what you're learning.</li>
+          <li>The name ends in a keyword (ไก่ gài means "chicken" 🐔). The picture is only a <strong>hook</strong> for the first few days. It fades away, and you're never tested on the English.</li>
+          <li>You'll practise each letter in <strong>several ways</strong>: its sound, its Thai name, spotting it in different fonts, tracing it, matching sound to letter, saying it aloud, writing it from memory${thaiVoice ? ", and recognising it by ear" : ""}.</li>
           <li>A new letter appears only when <strong>every</strong> letter you have is secure in <strong>every</strong> way, and you're getting ${Math.round(ADVANCE_ACCURACY * 100)}% right.</li>
           <li>Once you know some consonants and vowels, you'll start <strong>reading real syllables</strong>.</li>
           <li>Tap any letter in the row at the top to review it. Progress is saved on this device.</li>
@@ -678,13 +735,14 @@
     stage.innerHTML = `
       <p class="eyebrow ${mode === "review" ? "" : "new"}">${eyebrow}</p>
       <p class="glyph" lang="th">${l.glyph}</p>
-      <p class="keyword">${keywordLine(l)}</p>
       <p class="sound-big">${l.sound}</p>
-      <div class="name-line">
+      <div class="name-line name-line-big">
         <span class="name-th" lang="th">${l.thai}</span>
         <span class="name-roman">${l.roman}</span>
         ${speakButton(l.thai)}
       </div>
+      ${l.type === "vowel" ? hookHtml(l) : showHook(id) || mode !== "review" ? hookHtml(l) : ""}
+      ${l.type === "vowel" ? "" : `<p class="explain">Remember it as <strong>${l.roman}</strong>, not by the English word.</p>`}
       ${classPill(l)}
       ${note}
       ${fonts}
