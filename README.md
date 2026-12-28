@@ -1,6 +1,6 @@
 # Naa Dee
 
-A game for learning everyday Thai: visit places around Bangkok, a village and a home, talk to the people there, and review the words you meet. It replaces the earlier Thai Turbo alphabet trainer, which is kept under the tag `thai-turbo-v1`.
+A game for learning everyday Thai: visit places around Bangkok, a village and a home, talk to the people there, and review the words you meet. It replaces the earlier Thai Turbo alphabet trainer, which is [still in the history](https://github.com/alexwa-alt/Thai-turbo/tree/d5b7cacaf957512de9fe305053e1b3cff26c67b2).
 
 ## What's here
 
