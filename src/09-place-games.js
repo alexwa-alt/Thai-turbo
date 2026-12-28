@@ -25,7 +25,7 @@ const jobEnd=t=>{const j=job;sheet('done',t,`<ul class="tally"><li><strong>${j.g
 // The last right answer finishes the job, even if you close the sheet without pressing Next.
 const jobRight=()=>{if(!job.tries){job.got++;reward(2)}if(job.i===job.q.length-1){mark(job.k,job.p);progress(job.k,job.p);render()}save()};
 const jobNext=()=>{const b=$('[data-act=job-next]');b.focus();b.scrollIntoView({block:'nearest'})};
-const once=(k,p)=>{const f=!S.seen[k];expose(k,p);return f};
+const once=(k,p)=>{const f=!S.seen[k];if(f){expose(k,p);save()}return f};
 function startWhere(p){travel(p);const at=shuffle(spotsIn(p)).slice(0,5);job={k:'where',p,q:shuffle(LOST).slice(0,5).map((o,i)=>({o,s:at[i]})),i:0,got:0,tries:0,show:whereCard,first:once('x_where',p)};whereCard()}
 const whereLine=({o,s})=>({th:o[1]+'อยู่'+s[2],rom:`${o[2]} yùu ${s[3]}`,en:`${o[3][0].toUpperCase()+o[3].slice(1)} is ${s[4]}.`});
 function whereCard(){if(job.i>=job.q.length)return jobEnd('Found everything');const {o}=job.q[job.i],l=whereLine(job.q[job.i]);
