@@ -132,8 +132,8 @@ wiuchae|ทางนี้วีลแชร์ขึ้นได้ไหม|ta
 wiuchae|นั่งวีลแชร์ก่อนนะคะ อย่าเพิ่งเดิน|nâng wiu-chae gòhn ná khá, yàa pôeng doen|Sit in the wheelchair for now. Don’t walk yet.
 naamgluea|น้ำเกลือจะหมดแล้วค่ะ|nám-gluea jà mòd láew khâ|The drip’s about to run out.
 naamgluea|ให้น้ำเกลือแล้วรู้สึกดีขึ้น|hâi nám-gluea láew rúu-sùeg dee kûen|I feel better after the drip.
-egsaray|ไปห้องเอกซเรย์ทางไหนครับ|bpai hôhng ég-sà-ray taang nǎi khráb|Which way is the X-ray room?
-egsaray|เอกซเรย์แล้ว ไม่มีอะไรหัก|ég-sà-ray láew, mâi mee à-rai hàg|They’ve done an X-ray. Nothing’s broken.
+egsaray|ไปห้องเอกซเรย์ทางไหนครับ|bpai hôhng èg-sá-ray taang nǎi khráb|Which way is the X-ray room?
+egsaray|เอกซเรย์แล้ว ไม่มีอะไรหัก|èg-sá-ray láew, mâi mee à-rai hàg|They’ve done an X-ray. Nothing’s broken.
 fueag|ถอดเฝือกวันไหนครับ|tòhd fùeag wan nǎi khráb|What day does the cast come off?
 fueag|อย่าให้เฝือกเปียกนะคะ|yàa hâi fùeag bpìag ná khá|Don’t let the cast get wet.
 kwaamdan|ยืมเครื่องวัดความดันได้ไหมครับ|yuem krûeang-wád-kwaam-dan dâai mái khráb|Could I borrow the blood pressure monitor?
@@ -142,7 +142,7 @@ baisangyaa|ไม่มีใบสั่งยา ซื้อได้ไห�
 baisangyaa|หมอเขียนใบสั่งยาให้แล้ว|mǒh kǐan bai-sàng-yaa hâi láew|The doctor’s written me a prescription.
 rohngpayaabaan|ไปโรงพยาบาลไหม เดี๋ยวพาไป|bpai rohng-pá-yaa-baan mái, dǐaw paa bpai|Do you want to go to hospital? I’ll take you.
 rohngpayaabaan|แม่ออกจากโรงพยาบาลแล้ว|mâe òhg jàag rohng-pá-yaa-baan láew|Mum’s out of hospital now.
-payaabaan|แฟนผมเป็นพยาบาล|faen phǒm bpen pá-yaa-baan|My girlfriend’s a nurse.
+payaabaan|แฟนผมเป็นพยาบาล|faen phǒm bpen pá-yaa-baan|My partner’s a nurse.
 payaabaan|พยาบาลคนนี้ใจดีมาก|pá-yaa-baan khon née jai-dee mâag|This nurse is really kind.
 bpragan|ประกันจ่ายให้ไหมครับ|bprà-gan jàai hâi mái khráb|Will the insurance pay for it?
 bpragan|ประกันหมดเดือนหน้า ต้องต่อ|bprà-gan mòd duean nâa, dtông dtòh|My insurance runs out next month. I need to renew it.

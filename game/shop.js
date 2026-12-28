@@ -6,7 +6,7 @@ buarodnaam|super|hlaundry|110|424,528,454,534|อัน an,ต้น dtôn,ค�
 maigrataang|market|hkitchen|120|690,222,690,234|ต้น dtôn,ผืน pǔen,เล่ม lêm
 maidtiiyung|super|hlaundry|130|218,166,218,22|อัน an,คน khon,ต้น dtôn
 promched|super|hbath|135|612,552,560,522|ผืน pǔen,ใบ bai,ตัว dtua
-gluaymai|market|hbath|160|470,236,470,248|ต้น dtôn,ดอก dòhg,คัน kan
+gluaymai|market|hbath|160|470,236,470,248|ต้น dtôn,เล่ม lêm,คัน kan
 dtagraapaa|super|hbath|165|742,506,742,512|ใบ bai,ผืน pǔen,ต้น dtôn
 gradinglom|market|hlaundry|180|804,160,804,164|อัน an,คน khon,ต้น dtôn
 mohnkaang|market|hbed|220|366,460,338,482|ใบ bai,ต้น dtôn,คัน kan
@@ -15,12 +15,12 @@ krueangbpan|cafe|hkitchen|240|482,132,482,22|เครื่อง krûeang,ผ�
 ruubwaad|market|hliving|270|466,372,466,250|รูป rûub,ตัว dtua,คัน kan
 lampohng|super|hliving|280|42,264,46,272|ตัว dtua,ใบ bai,ผืน pǔen
 dtuggadtaa|market|hbed|290|516,452,532,494|ตัว dtua,ผืน pǔen,ต้น dtôn
-kohmhua|cafe|hbed|310|222,376,222,380|ดวง duang,ตัว dtua,เล่ม lêm
+kohmhua|cafe|hbed|310|222,376,222,380|ดวง duang,ต้น dtôn,เล่ม lêm
 giitaa|market|hliving|340|590,392,590,214|ตัว dtua,คัน kan,ใบ bai
-dtuujodmaai|super|hdoor|360|792,312,792,314|ตู้ dtûu,ผืน pǔen,ตัว dtua
-mohtohd|super|hkitchen|390|270,132,262,22|ใบ bai,ตัว dtua,เล่ม lêm
-dtuubplaa|market|hliving|420|784,298,784,206|ตู้ dtûu,ใบ bai,ตัว dtua
-krueangchong|cafe|hkitchen|450|376,132,376,138|เครื่อง krûeang,ตัว dtua,ใบ bai
+dtuujodmaai|super|hdoor|360|792,312,792,314|ตู้ dtûu,ผืน pǔen,คัน kan
+mohtohd|super|hkitchen|390|270,132,262,22|ใบ bai,ผืน pǔen,เล่ม lêm
+dtuubplaa|market|hliving|420|784,298,784,206|ตู้ dtûu,ผืน pǔen,เล่ม lêm
+krueangchong|cafe|hkitchen|450|376,132,376,138|เครื่อง krûeang,ต้น dtôn,ผืน pǔen
 grabpaodoentaang|super|hdoor|650|150,540,140,534|ใบ bai,ดวง duang,ผืน pǔen
 hunyon|super|hliving|890|790,550,790,502|ตัว dtua,คัน kan,ผืน pǔen
 krueangfohg|super|hbed|950|567,508,528,352|เครื่อง krûeang,ต้น dtôn,ผืน pǔen`.split('\n').map(r=>{const [id,shop,room,price,at,cl]=r.split('|');return {id,shop,room,price:+price,at:at.split(',').map(Number),cl:cl.split(',').map(c=>{const [th,rom]=c.split(' ');return {th,rom}})}});

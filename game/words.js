@@ -40,7 +40,7 @@ kaai|ขาย|{k:ข}ǎai|sell|
 sue|ซื้อ|súe|buy|
 lod|ลด*|{l:ล}ó{d:ด}|reduce (a price)|
 yuem|ยืม|{y:ย}ue{m:ม}|borrow|
-sohm|ซ่อม|sôh{m:ม}|repair|
+sohm|ซ่อม|sôh{m:ม}|repair; fix|
 bon|บ่น*|{b:บ}ò{n:น}|complain|
 kamoi|ข*/โมย|{k:ข}à-{m:ม}oi|steal|`;
 
@@ -154,7 +154,7 @@ r_dai|ได้|{d:ด}âai|can; get
 r_rohn|ร้อน|{r:ร}óh{n:น}|hot
 r_noi|น้อย|{n:น}ói|a little
 r_ngaan|งาน|{ng:ง}aa{n:น}|work; event
-r_nong|น้อง|{n:น}ó{ng:ง}|younger sibling
+r_nong|น้อง|{n:น}óh{ng:ง}|younger sibling
 r_glaang|กลาง|{g:ก}{l:ล}aa{ng:ง}|middle
 r_baan|บ้าน|{b:บ}âa{n:น}|house
 r_bohg|บอก|{b:บ}òh{g:ก}|tell
@@ -180,7 +180,7 @@ r_saam|สาม|{s:ส}ǎa{m:ม}|three
 r_suay|สวย|{s:ส}ǔay|beautiful
 r_haa|ห้า|{h:ห}âa|five
 r_maa|หมา|{m:ม}ǎa|dog
-r_hong|ห้อง|{h:ห}ô{ng:ง}|room
+r_hong|ห้อง|{h:ห}ôh{ng:ง}|room
 r_rag|รัก|{r:ร}á{g:ก}|love
 r_wan|วัน|{w:ว}a{n:น}|day
 r_gab|กับ|{g:ก}à{b:บ}|with; and
@@ -309,7 +309,7 @@ const LETTERS = [
  {c:'ึ', s:'ue (short)', name:'sà-rà ue', say:'อึ', of:'', tip:'The cap with a ring on the right: a short “ue”. ลึก is lúeg, deep. The long one, อื, has two ticks.', kind:'vowel', mark:true},
  {c:'ถ', s:'t (rising group)', name:'tǒh tǔng', say:'ถอ ถุง', of:'bag', tip:'Like ก with a loop at its left foot. The same “t” as ท, but often with a rising, low or falling tone: ถาม is tǎam, ask.'},
  {c:'์', s:'silencing mark', name:'gaa-ran', say:'การันต์', of:'', tip:'The letter under it is not said. เบอร์ is just boe, number: the ร is silent.', kind:'silent', mark:true},
- {c:'ณ', s:'n',  name:'noh neen', say:'ณอ เณร', of:'novice monk', tip:'Like ถ joined to the end of น. It sounds just like น but is much rarer. You’ll see it most in คุณ, khun (you).'},
+ {c:'ณ', s:'n',  name:'noh nayn', say:'ณอ เณร', of:'novice monk', tip:'Like ถ joined to the end of น. It sounds just like น but is much rarer. You’ll see it most in คุณ, khun (you).'},
  {c:'ธ', s:'t',  name:'toh tong', say:'ธอ ธง', of:'flag', tip:'A wavy top like ร, but closed into a box with no loop. It sounds just like ท but is rarer: วิธี is wí-tee, way.'},
 ];
 

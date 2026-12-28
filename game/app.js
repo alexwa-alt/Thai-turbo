@@ -621,8 +621,11 @@ const strip=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]
 // Two questions about the same thing in a row would give the second one away
 const spread=k=>{k=[...k];for(let i=1;i<k.length;i++)if(parts(k[i])[0]===parts(k[i-1])[0]){const j=k.findIndex((x,n)=>n>i&&parts(x)[0]!==parts(k[i])[0]);if(j>0)k.splice(i,0,k.splice(j,1)[0])}return k};
 function startSession(keys,title,isFresh){keys=(keys||due()).slice(0,isFresh?30:SESSION);if(!keys.length)return closeSheet();keys=spread(keys);ses={q:keys,i:0,right:0,seen:0,coins:0,title:title||'Review',again:{},fresh:isFresh};card()}
+// A wrong answer must not be right as well: nothing that sounds the same as the word asked about, or shares a meaning with it.
+const meanings=x=>String(x.en||'').toLowerCase().replace(/\(.*?\)/g,'').split(';').map(s=>s.trim()).filter(Boolean);
+const twin=(a,b)=>!!a.th&&(a.th===b.th||!!a.rom&&a.rom===b.rom||meanings(a).some(m=>meanings(b).includes(m)));
 // Wrong answers. "first" is used up before the rest of the pool, so the right answer is never the only familiar one.
-const others=(pool,f,right,n=3,first=[])=>{const out=[],seen=new Set([f(right)]);for(const x of [...first,...shuffle(pool)]){if(!seen.has(f(x))&&!(x.th&&x.th===right.th)){seen.add(f(x));out.push(x)}if(out.length===n)break}return out};
+const others=(pool,f,right,n=3,first=[])=>{const out=[],seen=new Set([f(right)]);for(const x of [...first,...shuffle(pool)]){if(!seen.has(f(x))&&!twin(x,right)){seen.add(f(x));out.push(x)}if(out.length===n)break}return out};
 // New words are tested against each other. Reviews use any words you have met. If there are too few, the newest words come next, then words from the same place.
 function rivals(w){const mates=shuffle([...new Set(ses.q.map(k=>parts(k)[0]))].map(word).filter(Boolean)),met=allWords().filter(x=>S.cards[x.id+'.hear']),recent=shuffle([...met].sort((a,b)=>(S.intro[b.id]||0)-(S.intro[a.id]||0)).slice(0,12)),near=shuffle(allWords().filter(x=>x.isNew&&x.place===w.place));
  return ses.fresh?[...mates,...recent,...near]:[...shuffle(met),...near]}

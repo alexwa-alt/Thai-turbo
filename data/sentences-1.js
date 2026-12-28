@@ -89,7 +89,7 @@ moh|อย่าลืมล้างหม้อด้วยนะ|yàa luem l�
 grata|กระทะใบนี้เล็กไปหน่อย|grà-tá bai née lég bpai nòi|This wok’s a bit too small.
 grata|ใช้กระทะหรือหม้อดี|chái grà-tá rǔe môh dee|Should I use a wok or a pot?
 krog|ครกหนักมาก ยกไม่ไหว|króg nàg mâag, yóg mâi wǎi|The mortar’s so heavy I can’t lift it.
-krog|ป้าครับ ขอยืมครกหน่อย|bpâa khráb, kǒh yuem króg nòi|Auntie, could I borrow your mortar?
+krog|ป้า ขอยืมครกหน่อยครับ|bpâa, kǒh yuem króg nòi khráb|Auntie, could I borrow your mortar?
 saag|มีครกแต่ไม่มีสาก|mee króg dtàe mâi mee sàag|We’ve got a mortar but no pestle.
 saag|เห็นสากไหม หาไม่เจอ|hěn sàag mái, hǎa-mâi-joe|Have you seen the pestle? I can’t find it.
 kiang|หั่นหมูแล้วล้างเขียงด้วย|hàn mǔu láew láang kǐang dûay|Wash the chopping board after you cut the pork.

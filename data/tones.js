@@ -72,7 +72,7 @@ sets:`มา maa m come;ม้า máa h horse;หมา mǎa r dog
 รู ruu m hole;รู้ rúu h know;หรู rǔu r fancy, luxurious
 ยิม yim m gym;ยิ้ม yím h smile
 หิ้ว hîu f carry in your hand;หิว hǐu r hungry
-คิว kiu m queue;คิ้ว kíu h eyebrow
+คิว kiw m queue;คิ้ว kíw h eyebrow
 เค็ม kem m salty;เข็ม kěm r needle
 ใส่ sài l put in, wear;ไส้ sâi f filling;ใส sǎi r clear, see-through
 ทาย taai m guess;ถ่าย tàai l take (a photo);ท้าย táai h the end, the back

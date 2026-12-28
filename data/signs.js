@@ -54,8 +54,8 @@ MORE.signs=`
 ขาเข้า|kǎa kâo|arrivals; into town|taxi|b|kǎa òhg,kǎai kâaw
 ขาออก|kǎa òhg|departures; out of town|taxi|b|kǎa kâo,kǎai òhg
 ไข่|kài|eggs|market|m|gài,kǎai,kâo
-ไข่ต้ม|kài dtôm|boiled eggs|food|k|gài dtôm,kài dao
-ไข่เยี่ยวม้า|kài-yîaw-máa|century eggs (dark preserved eggs)|super|p|kài jiaw mǔu,kài dao mǔu
+ไข่ต้ม|kài dtôm|boiled eggs|food|k|gài dtôm,kài-daao
+ไข่เยี่ยวม้า|kài-yîaw-máa|century eggs (dark preserved eggs)|super|p|kài jiaw mǔu,kài-daao mǔu
 ข้าวต้ม|kâaw-dtôm|rice soup|food|n|kâaw bplào,kâaw mòg
 ข้าวเปล่า|kâaw bplào|plain rice|food|k|kâaw-dtôm,kâaw gào
 ขนม|kà-nǒm|snacks and sweets|super|b|kà-nàad,kà-nǔn
@@ -82,9 +82,9 @@ MORE.signs=`
 เสีย|sǐa|out of order|condo|p|sǔea,sǐang,sěe
 หมด|mòd|sold out|food|k|sòd,lód,hòd
 ห้ามเข้า|hâam kâo|no entry|hospital|r|hâam kǎai,hâam jàb
-ห้ามรบกวน|hâam rób-guan|do not disturb|condo|r|hâam róhng pleng,hâam róhng hâi
+ห้ามรบกวน|hâam rób-guan|do not disturb|condo|r|hâam róhng playng,hâam róhng hâi
 หมูสด|mǔu sòd|fresh pork|market|m|mǔu sàb,mǔu yâang
-หมูแดง|mǔu daeng|red roast pork|food|w|mǔu yâang,mǔu dèng
+หมูแดง|mǔu daeng|red roast pork|food|w|mǔu yâang,mǔu dêng
 ห้องว่าง|hôhng wâang|rooms available|condo|g|kǒhng-wâang,hôhng lâang
 ห้องยา|hôhng yaa|where the hospital gives out medicine|hospital|g|hôhng yài,hôhng-náam
 อาหาร|aa-hǎan|food|super|b|aa-kaan,tá-hǎan

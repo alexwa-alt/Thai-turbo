@@ -66,7 +66,7 @@ man|มัน|it
 kàad|ขาด|torn; missing
 sàg|สัก|just; about
 yàang|อย่าง|kind; thing; way
-kan|คัน|(counts vehicles and umbrellas)
+kan|คัน|(counts vehicles, umbrellas and spoons); itchy
 châi|ใช่|yes, that’s right
 rôem|เริ่ม|start
 sǐa|เสีย|broken down; spoiled
@@ -92,7 +92,7 @@ gâo|เก้า|nine
 bai|ใบ|(counts bags, containers, lanterns and leaves)
 lûug|ลูก|(counts round things such as fruit); also “child”, “dear”
 fohng|ฟอง|(counts eggs)
-wěe|หวี|bunch of bananas
+wěe|หวี|comb; bunch of bananas
 hǔa|หัว|head; (counts heads of garlic)
 dtua|ตัว|body; (counts animals)
 gam|กำ|bunch; handful
@@ -110,7 +110,7 @@ méd|เม็ด|(counts pills and seeds)
 múan|ม้วน|roll
 pàen|แผ่น|sheet
 lêm|เล่ม|(counts candles, knives and books)
-dòhg|ดอก|(counts sticks of incense and flowers)
+dòhg|ดอก|(counts flowers, sticks of incense and keys)
 puang|พวง|bunch; garland
 pěun|ผืน|(counts cloth and flags)
 pǔen|ผืน|(counts cloth and flags)
@@ -215,7 +215,7 @@ kem|เค็ม|salty
 pèd|เผ็ด|spicy; hot
 sài|ใส่|put in; add; wear
 long|ลง|go down
-próh|เพราะ|because
+próh|เพราะ|because; lovely (of a sound)
 bplùug|ปลูก|plant; grow
 yàa|อย่า|don’t
 luem|ลืม|forget
@@ -247,7 +247,7 @@ dǐaw|เดี๋ยว|in a moment; or else
 gaeng|แกง|curry
 lǔam|หลวม|loose
 bplìan|เปลี่ยน|change
-boe|เบอร์|number
+boe|เบอร์|number; size
 glòhng|กล่อง|box
 sà-dtáad|สตาร์ท|start (an engine)
 sà-dtáad|สตาร์ต|start (an engine)
@@ -390,8 +390,8 @@ krûeng|ครึ่ง|half
 tòhd|ถอด|take off
 lòh|หล่อ|handsome
 paai-nai|ภายใน|within
-tǎew|แถว|loaf (counting word); row
-pǎeng|แผง|strip (of pills)
+tǎew|แถว|row; area; loaf (counting word)
+pǎeng|แผง|market stall; strip (of pills)
 dtûu-yen|ตู้เย็น|fridge
 taa|ทา|put on; rub on
 dùem|ดื่ม|drink
@@ -399,11 +399,11 @@ kǎen|แขน|arm
 sohng|ซอง|sachet; envelope
 gòd|กด|press
 gròhg|กรอก|fill in
-fàag|ฝาก|deposit; leave with someone
+fàag|ฝาก|leave with someone; deposit; bring as a gift
 ang-grìd|อังกฤษ|England; English
 naa-tee|นาที|minute
 sǎam-sìb|สามสิบ|thirty
-bpuu|ปู|lay out; spread
+bpuu|ปู|crab; lay out, spread
 dtem|เต็ม|full
 nǎao|หนาว|cold (feeling cold)
 nohn|นอน|lie down; sleep
@@ -450,7 +450,7 @@ bpàed-sìb|แปดสิบ|eighty
 gâo-sìb|เก้าสิบ|ninety
 èd|เอ็ด|one (at the end of a number)
 chéd|เช็ด|wipe
-nǔea|เหนือ|above
+nǔea|เหนือ|above; north
 rûub|รูป|picture
 kíd|คิด|think
 dtôn|ต้น|(counting word for plants)
@@ -571,7 +571,7 @@ rúu-jàg|รู้จัก|know (a person or place)
 kruu|ครู|teacher
 próhm|พร้อม|ready
 ròhg|หรอก|(softens a “no”: “not really”)
-gae|แก|he; she (casual)
+gae|แก|he; she; you (casual)
 aa-yú|อายุ|age
 gìaw-gàb|เกี่ยวกับ|about
 chûea|เชื่อ|believe
@@ -603,4 +603,11 @@ dtùen-dtên|ตื่นเต้น|excited
 chûang-née|ช่วงนี้|these days
 faen|แฟน|boyfriend, girlfriend, partner
 nôhg-jàag|นอกจาก|apart from
-rá-wàang|ระหว่าง|between; during`;
+rá-wàang|ระหว่าง|between; during
+sǎai|สาย|line; route; late
+dtaa|ตา|eye; grandfather
+dtee|ตี|hit; beat (a drum); o’clock (1 to 5 in the morning)
+bpaa|ปา|throw; (bplaa without the l: fish)
+bpám|ปั๊ม|petrol station; pump; stamp (a document)
+bpàn|ปั่น|blend; cycle (a bicycle)
+duang|ดวง|fortune; luck; (counts lights, stars and stamps)`;

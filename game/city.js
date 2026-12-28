@@ -190,7 +190,7 @@ rodpayaabaan|รถ*/พ*/ยา/บาล|{r:ร}ód-pá-{y:ย}aa-{b:บ}aan|a
 hohngchugchoen|ห้อง/ฉุก/เฉิน|{h:ห}ôh{ng:ง}-chù{g:ก}-chǒe{n:น}|accident and emergency|hôhng ห้อง|ห้องฉุกเฉินอยู่ทางไหนครับ|hôhng-chùg-chǒen yùu taang nǎi khráb|Which way is A&E?|chùg-chǒen on its own means emergency.
 wiuchae|วีล/แชร์|{w:ว}iu-chae|wheelchair|kan คัน|ขอวีลแชร์ให้ยายหน่อย|kǒh wiu-chae hâi yaai nòi|Could we have a wheelchair for my grandma?|From English. ród-kěn, trolley, is also used.
 naamgluea|น้ำ/เกลือ|{n:น}ám-{g:ก}{l:ล}uea|saline drip|kùad ขวด|ต้องให้น้ำเกลือก่อน|dtông hâi nám-gluea gòhn|You need a drip first.|nám (water) + gluea (salt).
-egsaray|เอก/ซ*/เรย์|é{g:ก}-sà-{r:ร}ay|X-ray||ต้องเอกซเรย์แขนก่อน|dtông ég-sà-ray kǎen gòhn|We need to X-ray your arm first.|
+egsaray|เอก/ซ*/เรย์|è{g:ก}-sá-{r:ร}ay|X-ray||ต้องเอกซเรย์แขนก่อน|dtông èg-sá-ray kǎen gòhn|We need to X-ray your arm first.|
 fueag|เฝือก|fùea{g:ก}|plaster cast||ใส่เฝือกหกอาทิตย์|sài fùeag hòg aa-tíd|You’ll wear a cast for six weeks.|
 kwaamdan|เครื่อง/วัด/ความ/ดัน|krûea{ng:ง}-{w:ว}á{d:ด}-kwaa{m:ม}-{d:ด}a{n:น}|blood pressure monitor|krûeang เครื่อง|เครื่องวัดความดันอยู่ตรงนี้|krûeang-wád-kwaam-dan yùu dtrong-née|The blood pressure monitor is here.|wád (measure) + kwaam-dan (pressure).
 baisangyaa|ใบ/สั่ง/ยา|{b:บ}ai-{s:ส}à{ng:ง}-{y:ย}aa|prescription|bai ใบ|เอาใบสั่งยาไปร้านขายยา|ao bai-sàng-yaa bpai ráan-kǎai-yaa|Take the prescription to the pharmacy.|bai (sheet) + sàng (order) + yaa (medicine).
@@ -229,7 +229,7 @@ pad|ผัด|pà{d:ด}|stir-fry||ผัดผักใส่กระเที
 tohd|ทอด|tôh{d:ด}|fry in oil||ทอดไข่สองฟอง|tôhd kài sǒng fohng|Fry two eggs.|
 chim|ชิม|chi{m:ม}|taste (to check)||ลองชิมดูสิ|lohng chim duu sì|Try a taste.|
 laangjaan|ล้าง/จาน|{l:ล}áa{ng:ง}-jaa{n:น}|do the washing-up||วันนี้ใครล้างจาน|wan-née krai láang-jaan|Who’s washing up today?|
-dtaeg|แตก|{dt:ต}àe{g:ก}|break; shattered||ระวังแก้วแตก|rá-wang gâew dtàeg|Careful, the glass is broken.|For glass, plates and anything that breaks into pieces.`,
+dtaeg|แตก|{dt:ต}àe{g:ก}|break; shattered||ระวังแก้วแตก|rá-wang gâew dtàeg|Careful you don’t break the glass.|For glass, plates and anything that breaks into pieces.`,
 hliving:`
 sohfaa|โซ/ฟา|soh-faa|sofa|dtua ตัว|แมวหลับอยู่บนโซฟา|maew làb yùu bon soh-faa|The cat is asleep on the sofa.|From English.
 tiiwii|ที/วี|tee-{w:ว}ee|TV|krûeang เครื่อง|เบาเสียงทีวีหน่อย|bao sǐang tee-wee nòi|Turn the TV down a bit.|From English. The full word is toh-rá-tád.
@@ -297,7 +297,7 @@ giitaa|กี/ตาร์|{g:ก}ee-{dt:ต}âa|guitar|dtua ตัว|เล่
 ruubwaad|รูป/วาด|{r:ร}ûub-{w:ว}âa{d:ด}|painting; drawing|rûub รูป|แขวนรูปวาดเหนือโซฟา|kwǎen rûub-wâad nǔea soh-faa|Hang the painting above the sofa.|rûub (picture) + wâad (draw, paint).
 dtuubplaa|ตู้/ปลา|{dt:ต}ûu-{bp:ป}{l:ล}aa|fish tank|dtûu ตู้|ในตู้ปลามีปลาสองตัว|nai dtûu-bplaa mee bplaa sǒng dtua|There are two fish in the tank.|dtûu (cabinet) + bplaa (fish).
 puangmaalai|พวง/มา/ลัย/มะ/ลิ|pua{ng:ง}-{m:ม}aa-{l:ล}ai-{m:ม}á-{l:ล}í|jasmine garland|puang พวง|แขวนพวงมาลัยมะลิไว้หน้าห้อง|kwǎen puang-maa-lai-má-lí wái nâa hôhng|Hang the garland outside the flat.|puang is a bunch of something that hangs. It’s the counting word too.
-gaprao|กะ/เพรา|{g:ก}à-prao|holy basil|dtôn ต้น|ปลูกกะเพราไว้ที่ระเบียง|bplùug gà-prao wái têe rá-biang|I grow holy basil on the balcony.|The leaf in pàd gà-prao, stir-fried with chilli and rice.
+gaprao|กะ/เพรา|{g:ก}à-prao|holy basil|dtôn ต้น|ปลูกกะเพราไว้ที่ระเบียง|bplùug gà-prao wái têe rá-biang|I grow holy basil on the balcony.|The leaf in pàd gà-prao, a chilli stir-fry served with rice.
 gradinglom|กระ/ดิ่ง/ลม*|{g:ก}{r:ร}à-{d:ด}ì{ng:ง}-{l:ล}o{m:ม}|wind chime|an อัน|กระดิ่งลมเสียงเพราะ|grà-dìng-lom sǐang próh|The wind chime sounds lovely.|grà-dìng (small bell) + lom (wind).
 mohnkaang|หมอน/ข้าง|mǒh{n:น}-{k:ข}âa{ng:ง}|bolster; long pillow to hug|bai ใบ|นอนกอดหมอนข้าง|nohn gòhd mǒhn-kâang|I sleep hugging a bolster.|mǒhn (pillow) + kâang (side). Most Thai beds have one.
 dtuggadtaa|ตุ๊/ก*/ตา/หมี|{dt:ต}úg-{g:ก}à-{dt:ต}aa-měe|teddy bear|dtua ตัว|ตุ๊กตาหมีนั่งอยู่บนเตียง|dtúg-gà-dtaa-měe nâng yùu bon dtiang|The teddy bear is sitting on the bed.|dtúg-gà-dtaa (doll) + měe (bear).`;

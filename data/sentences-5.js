@@ -1,6 +1,6 @@
 // Two more sentences for each road-trip word, so a review shows the word in new company. Row: word|Thai|romanised|English.
 (MORE.ex??=[]).push(`
-rodtuu|ไปรถตู้เร็วกว่ารถบัส|bpai ród-dtûu reo gwàa ród-bád|It’s quicker by van than by bus.
+rodtuu|ไปรถตู้เร็วกว่ารถบัส|bpai ród-dtûu reo gwàa ród-bàd|It’s quicker by van than by bus.
 rodtuu|รถตู้คันนี้ไปไหนครับ|ród-dtûu kan née bpai nǎi khráb|Where does this van go?
 rodtua|รถทัวร์ถึงตอนเช้า|ród-tua tǔeng dtohn cháo|The coach arrives in the morning.
 rodtua|ผมหลับบนรถทัวร์ตลอดทาง|phǒm làb bon ród-tua dtà-lòhd taang|I slept on the coach the whole way.
@@ -22,7 +22,7 @@ tiinang|ที่นั่งนี้ว่างไหมครับ|têe-nâ
 tiinang|ขอที่นั่งข้างหน้าครับ|kǒh têe-nâng kâang-nâa khráb|Could I have a seat at the front?
 dtokrod|เมื่อวานผมตกรถ|mûea-waan phǒm dtòg-ród|I missed the bus yesterday.
 dtokrod|ตื่นสายเลยตกรถ|dtùen sǎai loei dtòg-ród|I got up late, so I missed the bus.
-dtohrod|ลงที่นี่แล้วต่อรถบัส|long têe-nêe láew dtòh-ród bád|Get off here and change to a bus.
+dtohrod|ลงที่นี่แล้วต่อรถบัส|long têe-nêe láew dtòh-ród bàd|Get off here and change to a bus.
 dtohrod|ผมไม่ชอบต่อรถ|phǒm mâi chôhb dtòh-ród|I don’t like having to change.
 maorod|ใครเมารถนั่งข้างหน้าได้|krai mao-ród nâng kâang-nâa dâai|Anyone who gets carsick can sit in front.
 maorod|กินยาแล้วไม่เมารถ|gin yaa láew mâi mao-ród|I took a pill, so I don’t feel carsick.
@@ -31,7 +31,7 @@ bpamnaamman|ห้องน้ำที่ปั๊มน้ำมันสะ�
 yaangalai|ยางอะไหล่อยู่ท้ายรถ|yaang-à-lài yùu táai ród|The spare tyre is in the back of the car.
 yaangalai|รถคันนี้ไม่มียางอะไหล่|ród kan née mâi mee yaang-à-lài|This car has no spare tyre.
 maeraeng|ใช้แม่แรงเป็นไหม|chái mâe-raeng bpen mái|Do you know how to use a jack?
-maeraeng|แม่แรงอยู่ใต้ที่นั่ง|mâe-raeng yùu dtâai têe-nâng|The jack is under the seat.
+maeraeng|แม่แรงอยู่ใต้ที่นั่ง|mâe-raeng yùu dtâi têe-nâng|The jack is under the seat.
 krueangyon|เสียงเครื่องยนต์ดังมาก|sǐang krûeang-yon dang mâag|The engine is very loud.
 krueangyon|ดับเครื่องยนต์ก่อนนะ|dàb krûeang-yon gòhn ná|Switch the engine off first.
 bpaai|ป้ายนี้เขียนว่าอะไร|bpâai née kǐan wâa à-rai|What does this sign say?
@@ -53,7 +53,7 @@ dtrongkaam|ร้านตรงข้ามถูกกว่า|ráan dtrong-k
 sanyaan|สัญญาณไม่ค่อยดีเลย|sǎn-yaan mâi kôi dee loei|The signal isn’t very good.
 sanyaan|ขึ้นไปบนดอยแล้วไม่มีสัญญาณ|kûen bpai bon doi láew mâi mee sǎn-yaan|Once you’re up the mountain there’s no signal.
 bple|เด็กหลับในเปล|dèg làb nai bplay|The child is asleep in the hammock.
-bple|ผูกเปลไว้กับต้นไม้|pùug bplay wái gàb dtôn-máai|Tie the hammock to the tree.
+bple|ผูกเปลไว้กับต้นไม้|pùug bplay wái gàb dtôn-mái|Tie the hammock to the tree.
 mung|มุ้งหลังนี้ขาดแล้ว|múng lǎng née kàad láew|This mosquito net is torn.
 mung|ยุงเข้ามาในมุ้ง|yung kâo maa nai múng|A mosquito has got inside the net.
 pukao|ภูเขาลูกนี้สูงมาก|puu-kǎo lûug née sǔung mâag|This mountain is very high.
@@ -64,7 +64,7 @@ faichaai|ไฟฉายถ่านหมด|fai-chǎai tàan mòd|The torch’
 faichaai|ไฟดับ หาไฟฉายหน่อย|fai dàb, hǎa fai-chǎai nòi|The power’s gone. Find a torch.
 gohngfai|ดับกองไฟก่อนนอน|dàb gohng-fai gòhn nohn|Put out the campfire before you go to bed.
 gohngfai|ร้องเพลงกันข้างกองไฟ|róhng-playng gan kâang gohng-fai|We sang together by the campfire.
-dtonson|นอนใต้ต้นสนเย็นดี|nohn dtâai dtôn-sǒn yen dee|It’s nice and cool lying under a pine tree.
+dtonson|นอนใต้ต้นสนเย็นดี|nohn dtâi dtôn-sǒn yen dee|It’s nice and cool lying under a pine tree.
 dtonson|ต้นสนต้นนี้สูงกว่าบ้าน|dtôn-sǒn dtôn née sǔung gwàa bâan|This pine tree is taller than the house.
 naao|หนาวไหม เอาผ้าห่มอีกไหม|nǎao mái, ao pâa-hòm ìig mái|Are you cold? Do you want another blanket?
 naao|กรุงเทพฯ ไม่ค่อยหนาว|grung-tâyb mâi kôi nǎao|Bangkok is rarely cold.
@@ -82,12 +82,12 @@ malaengtohd|ลองแมลงทอดหรือยัง|lohng má-laeng-
 malaengtohd|แมลงทอดถุงนี้กรอบมาก|má-laeng-tôhd tǔng née gròhb mâag|This bag of fried insects is really crispy.
 `);
 (MORE.gloss??=[]).push(`
-ród-bád|รถบัส|bus
-bád|บัส|bus
-dtâai|ใต้|under
+ród-bàd|รถบัส|bus
+bàd|บัส|bus
+dtâi|ใต้|under
 dtrong-nán|ตรงนั้น|over there; that spot
 pùug|ผูก|tie
-dtôn-máai|ต้นไม้|tree
+dtôn-mái|ต้นไม้|tree
 tàan|ถ่าน|battery; charcoal
 gròhb|กรอบ|crispy
 `);
