@@ -34,7 +34,7 @@ guest:`
 bple|เปล|{bp:ป}{l:ล}ay|hammock||นอนเปลสบายมาก|nohn bplay sà-baai mâag|Lying in a hammock is lovely.|
 mung|มุ้ง|{m:ม}ú{ng:ง}|mosquito net|lǎng หลัง|กางมุ้งก่อนนอนนะ|gaang múng gòhn nohn ná|Put up the mosquito net before you go to bed.|
 pukao|ภู/เขา|puu-{k:ข}ǎo|mountain|lûug ลูก|เห็นภูเขาจากห้องเลย|hěn puu-kǎo jàag hôhng loei|You can see the mountains from the room.|
-rabiang|ระ/เบียง|{r:ร}á-{b:บ}ia{ng:ง}|terrace; balcony||นั่งกินกาแฟที่ระเบียง|nâng gin gaa-fae têe rá-biang|Have your coffee on the terrace.|
+rabiang|ระ/เบียง|{r:ร}á-{b:บ}ia{ng:ง}|terrace; balcony||นั่งกินกาแฟที่ระเบียงสิ|nâng gin gaa-fae têe rá-biang sì|Have your coffee on the terrace.|
 faichaai|ไฟ/ฉาย|fai-chǎai|torch|grà-bòhg กระบอก|เอาไฟฉายไปด้วยนะ|ao fai-chǎai bpai dûay ná|Take a torch with you.|
 gohngfai|กอง/ไฟ|{g:ก}oh{ng:ง}-fai|campfire|gohng กอง|มานั่งข้างกองไฟสิ|maa nâng kâang gohng-fai sì|Come and sit by the fire.|gohng (pile) + fai (fire).
 dtonson|ต้น*/สน*|{dt:ต}ô{n:น}-{s:ส}ǒ{n:น}|pine tree|dtôn ต้น|หลังบ้านมีต้นสนเยอะ|lǎng bâan mee dtôn-sǒn yóe|There are lots of pine trees behind the house.|
@@ -54,7 +54,7 @@ for(const r of `vticket|ตั๋ว|dtǔa|tickets|ใบ|bai
 driedbanana|กล้วยตาก|glûay-dtàag|bags of dried bananas|ถุง|tǔng
 ricecracker|ข้าวแต๋น|kâaw-dtǎen|packs of crispy rice cakes|ห่อ|hòh
 greendip|น้ำพริกหนุ่ม|nám-príg-nùm|jars of green chilli dip|กระปุก|grà-bpùg
-inhaler|ยาดม|yaa-dom|nasal inhalers|อัน|an
+inhaler|ยาดม|yaa-dom|nasal inhalers|หลอด|lòhd
 blanket|ผ้าห่ม|pâa-hòm|blankets|ผืน|pǔen
 sweetpotato|มันเผา|man-pǎo|roast sweet potatoes|หัว|hǔa`.split('\n')){const [id,th,rom,en,cth,crom]=r.split('|');GOODS[id]={id,th,rom,en,cth,crom}}
 Object.assign(SELLS,{som:['vticket','driedbanana','ricecracker','greendip','inhaler'],dam:['yaang','alai','bprajae','cheuag','naam'],kaeo:['blanket','sweetpotato','faichaai','tian','gaafae']});
@@ -100,7 +100,7 @@ const TRIP_STORY_TALKS=[
   open:L('หาเสื้อกันหนาวเหรอคะ เหลือตัวเดียวค่ะ','hǎa sûea-gan-nǎao rǒe khá? lǔea dtua diaw khâ','Looking for a jumper? There’s only one left.')},
  {id:'t_ticket',who:'som',title:'Red cliff or red forest?',words:['btua','rohb','dtem','tiinang','rodtua'],goal:'Buy three tickets to the right town, at a time that works.',
   you:'You need three seats to Pǎa-daeng, and the ten o’clock van is full.',idea:'Say how many of you there are, and that you’re going to the hills.',
-  brief:'You are Pêe Sôm, a quick, kind woman who sells tickets at a van station. The learner wants three tickets to Pǎa-daeng (ผาแดง, red cliff), up in the hills. There is another town called Bpàa-daeng (ป่าแดง, red forest), four hours the other way, and people mix them up every week. You are not sure which one they said, so check: ask whether they are going to the mountains, or who they are visiting. The ten o’clock van is full. There are three seats on the eleven o’clock van, not together, or a coach at three that arrives at midnight. The van is 250 baht each. Let them ask about both, and recommend the van. Last Friday you sent three bird-watchers to the wrong one, and you still feel bad about it.',
+  brief:'You are Pêe Sôm, a quick, kind woman who sells tickets at a van station. The learner wants three tickets to Pǎa-daeng (ผาแดง, red cliff), up in the hills. There is another town called Bpàa-daeng (ป่าแดง, red forest), four hours the other way, and people mix them up every week. You are not sure which one they said, so check: ask whether they are going to the mountains, or who they are visiting. The ten o’clock van is full. There are three seats on the eleven o’clock van, not together, or a coach at three that arrives at midnight. The van is 600 baht each. Let them ask about both, and recommend the van. Last Friday you sent three bird-watchers to the wrong one, and you still feel bad about it.',
   open:L('รอบสิบโมงเต็มแล้วค่ะ จะไปไหนคะ','rôhb sìb mohng dtem láew khâ. jà bpai nǎi khá?','The ten o’clock van is full. Where are you going?')},
  {id:'t_stop',who:'som',at:'roadside',role:'Ticket seller at the van station, on the phone',title:'The van has gone',words:['dtokrod','bpamnaamman','saalaa','grabpaobpee','tiinang'],goal:'Explain where you are and what has happened, and get your van back.',
   you:'The van has gone, with your bag and both your friends on it. The van station’s number is on your ticket.',idea:'Say that the van has left without you, and what you can see around you.',
@@ -112,7 +112,7 @@ const TRIP_STORY_TALKS=[
   open:L('ลุงดูให้นะ รถเป็นอะไรมา','lung duu hâi ná. ród bpen à-rai maa?','I’ll take a look for you. What happened to the van?')},
  {id:'t_lost',who:'dam',role:'Mechanic, on the phone',title:'Left at the buffalo',words:['longtaang','taangyaeg','dtrongbpai','liaw','dtrongkaam'],goal:'Describe what you can see, and follow the directions back to the shop.',
   you:'You’re on top of a hill with one bar of signal and a mechanic’s phone number.',idea:'Say that you’re lost, and what you can see in front of you.',
-  brief:'You are Lung Dam, a slow-spoken mechanic in his sixties. You call yourself lung. This is a phone call: the learner walked off to find a signal, got lost, and the van is mended and waiting. You know every tree here but cannot see them. Ask what they can see, one thing at a time, and give one direction at a time: back to the fork, then turn left at the buffalo. When they do that, it is wrong, because the buffalo has walked off somewhere else, as buffaloes do. Be calm about it. In the end the way is straight on past the shelter, and your shop is opposite the petrol station. Have them say each step back to you.',
+  brief:'You are Lung Dam, a slow-spoken mechanic in his sixties. You call yourself lung. This is a phone call: the learner walked off to find a signal, got lost, and the van is mended and waiting. There is no signal at your shop, so you have crossed the road to the petrol station to ring. You know every tree here but cannot see them. Ask what they can see, one thing at a time, and give one direction at a time: back to the fork, then turn left at the buffalo. When they do that, it is wrong, because the buffalo has walked off somewhere else, as buffaloes do. Be calm about it. In the end the way is straight on past the shelter, and your shop is opposite the petrol station. Have them say each step back to you.',
   open:L('ไม่ต้องกลัวนะ ตรงนั้นเห็นอะไรบ้าง','mâi dtông glua ná. dtrong nán hěn à-rai bâang?','Don’t be scared. What can you see from there?')},
  {id:'t_room',who:'kaeo',title:'Dinner for three, last Friday',words:['chekin','rabiang','bple','mung','paahom'],goal:'Sort out the mix-up kindly, and settle where the three of you will sleep.',
   you:'It’s dark, it’s cold, and Auntie Gâew was expecting you a week ago.',idea:'Apologise for the mix-up, or ask if there’s anywhere at all to sleep.',
@@ -125,7 +125,7 @@ const TRIP_STORY_TALKS=[
  {id:'t_jumper',who:'dam',at:'guest',role:'Mechanic, who has driven up the hill to find you',title:'The buffalo’s new clothes',words:['sueagannao','kwaai','siadaai','naamjai','gohngfai'],goal:'Thank Lung Dam for coming, decide who keeps the jumper, and get him to stay.',
   you:'Lung Dam has ridden two hours up the hill with a bag on his handlebars.',idea:'Thank him for coming so far, or ask what happened to the jumper.',
   brief:'You are Lung Dam, a slow-spoken mechanic in his sixties, shy away from your workshop. You call yourself lung. The learner left their orange jumper, with a buffalo on the front, at your shop. You have ridden your old motorbike two hours up the hill to bring it back. The truth comes out bit by bit: the nights were cold, so you put it over your buffalo’s shoulders, she liked it, and now she will not go to sleep without it. One sleeve has been chewed. Offer to pay. If the learner gives it to the buffalo, be more moved than you want to show. You mean to go straight home, but you can smell the sweet potatoes. If they invite you to the fire, refuse once, then sit down.',
-  open:L('ลุงเอาเสื้อมาคืน ควายใส่ทุกคืนเลย','lung ao sûea maa kuen. kwaai sài túg kuen loei','I’ve brought your jumper back. The buffalo has worn it every night.')},
+  open:L('ลุงเอาเสื้อมาคืน ควายลุงใส่ทุกคืนเลย','lung ao sûea maa kuen. kwaai lung sài túg kuen loei','I’ve brought your jumper back. My buffalo has worn it every night.')},
  {id:'t_fire',who:'kaeo',title:'Tell us everything',words:['laorueang','dtokrod','rodsia','longtaang','duudaao'],goal:'Tell everyone round the fire the story of the whole trip.',
   you:'The fire is warm, everyone has a sweet potato, and they’re all looking at you.',idea:'Start at the van station, or with the ten-minute stop.',
   brief:'You are Auntie Gâew at the campfire on the learner’s last night. Dtây, Bee, Lung Dam and Pêe Sôm, who came up on the last van, are all there. You were not there for the journey, so you want the story from the beginning. Get it out of the learner bit by bit: what went wrong, what they thought at that moment, what happened next. React with surprise and laughter, and now and then let one of the others put in a short comment. Ask who was kindest, and which part they would happily do again. On your closing line, tell everyone to be quiet and look up: the bird that the bird-watchers have been looking for all week is sitting on your roof.',
@@ -187,7 +187,7 @@ STORIES.push({id:'trip',title:'The road trip',face:'dtay',hook:'A new story',ask
    story:'Your last night. You’re well again, the fire is lit and the kettle is on. Auntie Gâew needs a hand to get everything ready. Far below, one small headlight is coming up the hill, very slowly.',
    intro:L('คืนสุดท้ายแล้ว มานั่งใกล้ๆ ไฟสิ','kuen sùd-táai láew. maa nâng glâi-glâi fai sì','It’s our last night. Come and sit close to the fire.'),
    steps:[{t:'order',who:'kaeo',lv:1,n:2},{t:'talk',id:'t_jumper'},{t:'talk',id:'t_fire'}],
-   outro:L('ปีหน้าไปเที่ยวอีกนะ ไปป่าแดงดีไหม','bpee nâa bpai tîaw ìig ná. bpai bpàa-daeng dee mái?','Let’s go away again next year. How about Bpàa-daeng?')}]},
+   outro:L('ปีหน้าไปเที่ยวกันอีกนะ ไปป่าแดงดีไหม','bpee nâa bpai tîaw gan ìig ná. bpai bpàa-daeng dee mái?','Let’s go away again next year. How about Bpàa-daeng?')}]},
  ],
  end:'The bird stayed on the roof just long enough for everyone to see it. The buffalo kept the jumper. In the morning you read the sign on the front of the van twice, and it said Bangkok.'});
 
@@ -195,7 +195,7 @@ STORIES.push({id:'trip',title:'The road trip',face:'dtay',hook:'A new story',ask
 const TRIP_ALSO={vans:['naaligaa','btua','yaadom'],roadside:['kwaai','yaang','oil','baen','liaw'],guest:['gaanaam','paahom','mohn'],mall:['sueagannao','grabpaobpee'],clinic:['malaengtohd','gluearae']};
 const TRIP_LINKS=[
  {title:'Going a long way by road',note:'Both leave from a station and have a timetable.',m:[{id:'rodtuu',cue:'You want to get there fast and don’t mind sitting close to people.'},{id:'rodtua',cue:'It’s an eight-hour trip and you want room for your legs.'}]},
- {title:'When a journey goes wrong',note:'Each one starts with what went wrong: dtòg, fall behind; lǒng, lose the way. ród-sǐa puts the car first.',m:[{id:'dtokrod',cue:'You reach the stop and it has just left.'},{id:'rodsia',cue:'Smoke is coming out of the engine.'},{id:'longtaang',cue:'You’ve walked past the same shelter three times.'}]},
+ {title:'When a journey goes wrong',note:'Two start with what went wrong: dtòg, miss; lǒng, lose the way. ród-sǐa puts the car first.',m:[{id:'dtokrod',cue:'You reach the stop and it has just left.'},{id:'rodsia',cue:'Smoke is coming out of the engine.'},{id:'longtaang',cue:'You’ve walked past the same shelter three times.'}]},
  {title:'Giving directions',note:'Two tell you how to move. dtrong-kâam says where something is.',m:[{id:'dtrongbpai',cue:'There’s a fork, but you don’t need either side road.'},{id:'liaw',cue:'You need the road on the left.'},{id:'dtrongkaam',cue:'The shop is on the other side of the road, facing you.'}]}];
 
 // Extra meanings for tapped words in this file: romanised|Thai|meaning, as in gloss.js

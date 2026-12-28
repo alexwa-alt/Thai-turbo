@@ -120,6 +120,7 @@ button.w[aria-expanded=true]{background:var(--pink);color:var(--onpink);text-dec
 header h1 button{all:unset;cursor:pointer;font:inherit;color:inherit}header h1 button:focus-visible{outline:3px solid var(--pink);outline-offset:4px;border-radius:6px}#home h2:focus{outline:none}
 #home{position:relative}#home .up{position:absolute;z-index:1;left:max(12px,2vw);top:14px;background:var(--paper);border:3px solid #d9a336;border-radius:99px;padding:6px 16px 6px 12px;font-size:16px}#home .up::before{content:'';display:inline-block;width:9px;height:9px;border:solid currentColor;border-width:0 0 3px 3px;rotate:45deg;margin:0 8px 1px 3px}
 .cards.areas{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}.areas strong{font-size:21px}.areas span{padding:12px 16px 14px}.cards .pv{overflow:hidden}
+@media(min-width:561px){.cards.areas:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:960px){.cards.areas:has(>:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}}
 .lastspot{display:flex;align-items:center;gap:14px;text-align:left;background:var(--paper);border:3px solid #d9a336;border-radius:16px;padding:8px 18px 8px 8px;margin:14px 0 0}.lastspot img{width:78px;height:auto;border-radius:9px}.lastspot small,.lastspot strong{display:block}.lastspot small{font-weight:400;font-size:14px;color:var(--soft)}
 @media(max-width:560px){.cards.areas{grid-template-columns:1fr;gap:12px}.areas button{flex-direction:row;align-items:stretch}.areas .pv{width:46%;flex:none}.areas .pv img{height:100%;object-fit:cover;border-bottom:0;border-right:3px solid #8f281d}.areas span{flex:1;align-self:center}.areas strong{font-size:18px}.lastspot{width:100%}}
 .rig,.ride{position:absolute}.ride{inset:0}.train.big{width:71.4%;top:13.1%}
@@ -149,6 +150,7 @@ header h1 button{all:unset;cursor:pointer;font:inherit;color:inherit}header h1 b
 .hello{display:flex;align-items:center;gap:14px;border:1px solid transparent;border-image:var(--plain) 13 fill/13px stretch;padding:16px 22px;margin:14px auto 20px;max-width:620px}.hello div{flex:1}.hello strong,.hello span{display:block}.hello button{flex:none}
 .help .wlist{margin:8px 0}.help .ex{margin:10px 0 4px}.help .soft{margin-top:8px}.fix summary{cursor:pointer;padding:8px 0;font-weight:600}
 #body textarea{width:100%;box-sizing:border-box;font:13px/1.4 monospace;padding:10px;border:1.5px solid var(--edge,#999);border-radius:4px;background:var(--paper);color:inherit;resize:vertical;overflow-wrap:anywhere}
+.alive .flick{animation:flick .9s ease-in-out var(--w,0s) infinite alternate}@keyframes flick{0%{scale:1 1;rotate:-2deg}30%{scale:.93 1.09;rotate:2deg}60%{scale:1.05 .94;rotate:-1deg}100%{scale:.96 1.05;rotate:3deg}}.alive .spin.slow{animation-duration:2.6s}
 /* extra activities */
 .unchk{display:inline-block;font:400 12.5px/1.3 inherit;font-size:12.5px;color:inherit;opacity:.8;background:none;border:0;border-bottom:1.5px dotted currentColor;border-radius:0;padding:3px 0;margin:2px 0 4px;min-height:0;box-shadow:none;cursor:pointer}
 span.unchk{border:0;cursor:auto}

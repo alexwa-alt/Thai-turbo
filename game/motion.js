@@ -15,6 +15,7 @@ function roomHTML(p,night){return PANES[p].map(([view,look,x,y,w,h],i)=>{const t
  return `<div class="pane" style="left:${c(x,2000)};top:${c(y,1120)};width:${c(w,2000)};height:${c(h,1120)}"><div class="live" style="inset:auto;left:${c(-look*k,w)};top:${c(-top*k,h)};width:${c(W,w)}">${liveHTML(view,night,s=>s>look-30&&s<look+w/k+30)}</div></div><img alt="" src="art/w-${p}-${i}-${night?'night':'day'}.webp" style="left:${c(x,2000)};top:${c(y,1120)};width:${c(w,2000)}">`}).join('')}
 function liveHTML(p,night,seen=()=>true){if(PANES[p])return roomHTML(p,night);const m=night?'n':'d',t=night?'night':'day',L=LIVE[p],f=`${p}-${t}`,[ox,oy,r]=L.orb;
  const back=full(f)+starsOf(m,seen)+at('ring',ox,oy,r/100,'ring')+cloudsOf(p,m),crowns=L.palms.map(crown).join('');
+ if(PLACE_ART[p])return full(f)+PLACE_ART[p](m,night)+crowns;
  if(AREAS[p])return back+full(f+'-1')+AREA_ART[p](m,night,f,crowns);
  if(p!=='home')return back+full(f+'-1')+crowns;
  const half=k=>`<img alt="" src="art/v-train${m}.webp" class="${k}">`;
@@ -31,14 +32,14 @@ function depart(el){const cq=n=>`${(n/20).toFixed(2)}cqw`,go=(q,k,d,t0=0)=>{cons
  go('.wh',legs.map(([t,x],i)=>{roll+=i?Math.abs(x-legs[i-1][1])/24.5*57.3:0;return {offset:t/D,rotate:`${roll.toFixed(0)}deg`,easing:'ease-in-out'}}),D)}
 // Draws a layered picture once and leaves it alone, so redrawing the rest of the page never restarts it.
 let watcher;
-function paintLive(el,p,night){document.documentElement.classList.toggle('alive',!still());const key=p&&p+(night?' night':' day')+still();if(el.dataset.key===key)return;el.dataset.key=key;if(el.parentNode.matches('.hero'))return showHero(el,p,night,key);el.innerHTML=p?liveHTML(p,night):'';if(!p)return;if(p==='home')depart(el);else if(AREAS[p])runArea(el,p);else if(PANES[p])el.querySelectorAll('.pane .live').forEach(v=>v.querySelector('.train')&&depart(v));
+function paintLive(el,p,night){document.documentElement.classList.toggle('alive',!still());const key=p&&p+(night?' night':' day')+still();if(el.dataset.key===key)return;el.dataset.key=key;if(el.parentNode.matches('.hero'))return showHero(el,p,night,key);el.innerHTML=p?liveHTML(p,night):'';if(!p)return;if(p==='home')depart(el);else if(TIMES[p])runArea(el,p);else if(PANES[p])el.querySelectorAll('.pane .live').forEach(v=>v.querySelector('.train')&&depart(v));
  rest(el)}
 // The picture at the top of the home and area screens. A finished still of it (the poster) shows at once. The moving version is
 // put together out of sight and takes over when every piece has arrived, so you never see it half built.
 async function showHero(el,p,night,key){const poster=el.parentNode.querySelector('.poster'),still1=`art/t-${p}-${night?'night':'day'}.webp`,mine=()=>el.dataset.key===key;
  el.classList.add('wait');el.innerHTML='';if(poster.getAttribute('src')!==still1)poster.src=still1;
  grab(still1,1).then(()=>{if(mine()&&poster.complete&&!poster.naturalWidth)reload(poster,'src')}).catch(()=>{});
- try{if(AREAS[p])await sprites();const html=liveHTML(p,night);await Promise.all([...new Set([...html.matchAll(/src="(art\/[^"]+)"/g)].map(m=>m[1]))].map(u=>grab(u,1)));if(!mine())return;
+ try{if(AREAS[p])await sprites(p==='upcountry'?2:1);const html=liveHTML(p,night);await Promise.all([...new Set([...html.matchAll(/src="(art\/[^"]+)"/g)].map(m=>m[1]))].map(u=>grab(u,1)));if(!mine())return;
   el.innerHTML=html;await Promise.all([...el.querySelectorAll('img.full')].map(i=>i.decode().catch(()=>{})));if(!mine())return;
   if(p==='home')depart(el);else runArea(el,p);rest(el);el.classList.remove('wait');fetchLater(night)
  }catch{if(mine()){el.dataset.key='';fetchLater(night);setTimeout(()=>{if(!el.dataset.key)render()},12000)}}} // still offline: the poster stays, and it tries again

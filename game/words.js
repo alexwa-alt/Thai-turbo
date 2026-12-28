@@ -50,7 +50,7 @@ naa|นา|{n:น}aa|rice field||ลุงไปนาทุกวัน|lung bp
 sug|สุก|{s:ส}ù{g:ก}|ripe||มะม่วงลูกนี้สุกแล้ว|má-mûang lûug née sùg láew|This mango is ripe now.|Also means "cooked".
 dib|ดิบ|{d:ด}ì{b:บ}|unripe||มะม่วงดิบเปรี้ยวมาก|má-mûang dìb bprîaw mâag|Unripe mango is very sour.|Also means "raw". The opposite of sùg.
 dtagraa|ตะ/กร้า|{dt:ต}à-{g:ก}{r:ร}âa|basket|bai ใบ|เอาไข่ใส่ตะกร้า|ao kài sài dtà-grâa|Put the eggs in the basket.|
-kwaai|ควาย|kwaai|buffalo|dtua ตัว|ควายลงไปในน้ำ|kwaai long bpai nai náam|The buffalo went down into the water.|
+kwaai|ควาย|kwaai|buffalo|dtua ตัว|ควายลงไปในน้ำ|kwaai long bpai nai náam|The buffalo went down into the water.|Never say it to or about a person: it means “stupid”.
 rua|รั้ว|{r:ร}úa|fence||รั้วพังเพราะควาย|rúa pang próh kwaai|The fence broke because of the buffalo.|
 maled|เม*/ล็ด|{m:ม}á-{l:ล}é{d:ด}|seed||เอาเมล็ดไปปลูก|ao má-léd bpai bplùug|Take the seeds and plant them.|
 bpui|ปุ๋ย|{bp:ป}ǔi|fertiliser||ใส่ปุ๋ยนิดหน่อยก็พอ|sài bpǔi níd-nòi gôh poh|A little fertiliser is enough.|

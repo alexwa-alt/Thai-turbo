@@ -12,5 +12,7 @@ function grab(u,first){return GOT[u]??=(async()=>{for(let n=0;;n++){try{const i=
 async function mend(t,a,u){while(t.isConnected&&t.getAttribute(a)===u){try{await grab(u);if(t.getAttribute(a)===u)reload(t,a);return}catch{await pause(12000)}}}
 document.addEventListener('error',e=>{const t=e.target,a=t instanceof HTMLImageElement?'src':t instanceof SVGImageElement?'href':'',u=a&&t.getAttribute(a);if(u?.startsWith('art/')&&(t.tries=(t.tries||0)+1)<=3)mend(t,a,u)},true);
 // sprites.js is half of all the code by size, and the home screen needs none of it, so it comes afterwards.
-let spriteJob;function sprites(){return spriteJob??=(async()=>{for(let n=0;;n++){try{await new Promise((ok,no)=>{const s=document.createElement('script');s.src='sprites.js';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});break}catch{if(n===4){spriteJob=null;throw new Error('no small pictures')}await again(n)}}
- for(const [q,a] of [['img','src'],['image','href']])for(const el of document.querySelectorAll(`${q}[${a}^="${BLANK}"]`))el.setAttribute(a,SPRITE[el.getAttribute(a).split('#')[1]])})()}
+// sprites2.js holds the road trip's pictures. It follows the first file, so nothing else waits for it. sprites(2) resolves when both are here.
+const spriteJob={};function sprites(n=1){return spriteJob[n]??=(async()=>{if(n===2)await sprites();for(let k=0;;k++){try{await new Promise((ok,no)=>{const s=document.createElement('script');s.src=n===2?'sprites2.js':'sprites.js';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});break}catch{if(k===4){delete spriteJob[n];throw new Error('no small pictures')}await again(k)}}
+ for(const [q,a] of [['img','src'],['image','href']])for(const el of document.querySelectorAll(`${q}[${a}^="${BLANK}"]`)){const u=SPRITE[el.getAttribute(a).split('#')[1]];if(u)el.setAttribute(a,u)}
+ if(n===1)sprites(2).catch(()=>{})})()}
