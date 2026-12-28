@@ -116,7 +116,7 @@ sohm|มอเตอร์ไซค์คันนี้ซ่อมไม่ไ
 sohm|ช่วยซ่อมก๊อกน้ำให้หน่อยครับ|chûay sôhm góhg-náam hâi nòi khráb|Could you repair the tap for me, please?
 bon|บ่นอะไรอีกล่ะ|bòn à-rai ìig lâ|What are you complaining about now?
 bon|เขาบ่นว่าร้อนทุกวัน|kǎo bòn wâa róhn túg-wan|They complain about the heat every day.
-bon|หยุดบ่นได้แล้ว|yùud bòn dâai láew|That’s enough complaining.
+bon|หยุดบ่นได้แล้ว|yùd bòn dâai láew|That’s enough complaining.
 kamoi|ใครขโมยรองเท้าผม|krai kà-moi rohng-táao phǒm|Who stole my shoes?
 kamoi|จักรยานผมโดนขโมยเมื่อคืน|jàg-grà-yaan phǒm dohn kà-moi mûea-kuen|My bike got stolen last night.
 kamoi|แมวขโมยปลาไปแล้ว|maew kà-moi bplaa bpai láew|The cat’s stolen the fish.

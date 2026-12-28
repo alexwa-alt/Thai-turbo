@@ -2,7 +2,7 @@
 (MORE.ex??=[]).push(`
 naa|นาตรงนี้ของใครครับ|naa dtrong-née kǒhng krai khráb|Whose rice field is this?
 naa|ปีนี้ในนาไม่มีน้ำเลย|bpee née nai naa mâi mee náam loei|There’s no water in the rice fields at all this year.
-sug|กล้วยยังไม่สุกเลย|glûay yang mâi sùg loei|The bananas aren’t ripe yet.
+sug|มะม่วงลูกนี้สุกหรือยัง|má-mûang lûug née sùg rǔe yang|Is this mango ripe yet?
 sug|เอาลูกที่สุกแล้วนะครับ|ao lûug têe sùg láew ná khráb|I’d like a ripe one, please.
 dib|ลูกนี้ยังดิบอยู่หรือเปล่า|lûug née yang dìb yùu rǔe bplào|Is this one still unripe?
 dib|กินมะม่วงดิบเยอะๆ เดี๋ยวปวดท้อง|gin má-mûang dìb yóe-yóe, dǐaw bpùad tóhng|Eat too much unripe mango and you’ll get stomach ache.
