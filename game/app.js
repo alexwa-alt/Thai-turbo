@@ -220,13 +220,19 @@ const keep=k=>S.x[k]||{}, setKeep=(k,o)=>{S.x[k]={...S.x[k],...o,t:now()};save()
 const checked=th=>!!self.MORE?.checked?.includes(th);
 const unsure=l=>!l||checked(l.th)?'':Object.values(S.tutor).some(x=>!x.gone&&x.th===l.th)?'<span class="unchk">On your tutor list</span>':`<button class="unchk" data-act="flag" data-th="${esc(l.th)}" data-rom="${esc(l.rom)}" data-en="${esc(l.en)}">Not checked yet</button>`;
 Object.assign(EXTRA,{flag:b=>{addTutor(b.dataset);b.outerHTML='<span class="unchk">On your tutor list</span>'},
- practice:()=>practice(),'visit-more':()=>practice(place),feat:async b=>{const f=FEATS.find(f=>f.id===b.dataset.id),p=b.dataset.p;try{if(!self.MORE)sheet('wait',f.title,'<p class="lead">Fetching it…</p>');await more();p?f.startHere(p):f.start()}catch(e){sheet('wait',f.title,`<p class="err" role="alert">That didn’t load. Check your connection and try again.</p><button class="go" data-act="feat" data-id="${f.id}"${p?` data-p="${p}"`:''}>Try again</button>`)}},
+ practice:()=>practice(),'visit-more':()=>practice(place),feat:async b=>{const f=FEATS.find(f=>f.id===b.dataset.id),p=b.dataset.p;try{if(!self.MORE)sheet('wait',f.title,'<p class="lead">Fetching it…</p>');await more();if(f.start)setKeep('try',{[f.id]:now()});p?f.startHere(p):f.start()}catch(e){sheet('wait',f.title,`<p class="err" role="alert">That didn’t load. Check your connection and try again.</p><button class="go" data-act="feat" data-id="${f.id}"${p?` data-p="${p}"`:''}>Try again</button>`)}},
+ try:b=>EXTRA.feat({dataset:{id:b.dataset.f}}),
  switches:()=>switches(),'switch':b=>{setS('off_'+b.dataset.id,on(b.dataset.id)?1:0);switches()}});
 const txt=x=>typeof x==='function'?x():x||'';
 const hereFor=p=>self.MORE?FEATS.filter(f=>on(f.id)&&f.here?.(p)):[];
+const GROUPS=['Words','Listening','Reading','Conversation','Speaking','Your progress'], TRY=['common','read','who','fast','signs','count','small','tones','family','tell','walk'];
+// One suggestion, so nobody has to choose from the whole list: the activity left alone the longest.
+const nextTry=l=>{const o=keep('try');return TRY.map(id=>l.find(f=>f.id===id)).filter(Boolean).sort((a,b)=>(o[a.id]||0)-(o[b.id]||0))[0]};
 function practice(p){const row=(f,s)=>`<button data-act="feat" data-id="${f.id}"${p?` data-p="${p}"`:''}><strong>${f.title}</strong><small>${s}</small></button>`;
  if(p)return sheet('practice',`More practice ${placeAt(p)}`,`<div class="rows">${hereFor(p).map(f=>row(f,f.here(p))).join('')}</div>`);
- const l=FEATS.filter(f=>f.start&&on(f.id));sheet('practice','Extra practice',[...new Set(l.map(f=>f.group))].map(g=>`<h3>${g}</h3><div class="rows">${l.filter(f=>f.group===g).map(f=>row(f,txt(f.sub))).join('')}</div>`).join(''))}
+ const l=FEATS.filter(f=>f.start&&on(f.id)),t=nextTry(l);
+ sheet('practice','Extra practice',(t?`<button class="try" data-act="try" data-f="${t.id}"><small>Try this one next</small><strong>${t.title}</strong><small>${txt(t.sub)}</small></button>`:'')
+  +GROUPS.filter(g=>l.some(f=>f.group===g)).map(g=>`<h3>${g}</h3><div class="rows duo">${l.filter(f=>f.group===g).map(f=>row(f,txt(f.sub))).join('')}</div>`).join(''))}
 function switches(){const y=$('#body').scrollTop,was=screen;sheet('switches','Turn activities on or off',`<p class="lead">If one of the newer activities misbehaves or isn’t for you, switch it off here. Your progress in it is kept.</p><div class="rows">${FEATS.filter(f=>!DOWN.has(f.id)).map(f=>`<button data-act="switch" data-id="${f.id}" role="switch" aria-checked="${on(f.id)}" class="${on(f.id)?'':'offed'}"><strong>${f.title}</strong><small><b>${on(f.id)?'On':'Off'}</b>${f.about?`. ${f.about}`:''}</small></button>`).join('')}</div><button class="go" data-act="menu">Back to the Menu</button>`);if(was==='switches')$('#body').scrollTop=y}
 /* ---------- a run of tap-the-answer questions, shared by the extra activities ---------- */
 // drill({id, title, items, card(x,i)->{ask, body, opts:[[html,right?1:0]…], one}, after(x)->html shown once right, miss(x)->html after a wrong tap,

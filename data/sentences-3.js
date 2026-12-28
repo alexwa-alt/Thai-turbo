@@ -43,7 +43,7 @@ badkreedid|ที่นี่ไม่รับบัตรเครดิตค
 baisamag|ใบสมัครต้องใช้รูปถ่ายไหม|bai-sà-màg dtông chái rûub-tàai mái|Do I need a photo for the application form?
 baisamag|ส่งใบสมัครไปแล้ว ยังไม่ตอบเลย|sòng bai-sà-màg bpai láew, yang mâi dtòhb loei|I’ve sent the application form, but they still haven’t replied.
 cheg|อย่าลืมเซ็นเช็คนะครับ|yàa luem sen chég ná khráb|Don’t forget to sign the cheque.
-cheg|เขาจ่ายเป็นเช็ค|kǎo jàai bpen chég|They paid by cheque.
+cheg|เขาจ่ายเป็นเช็ค|káo jàai bpen chég|They paid by cheque.
 banchee|เงินเข้าบัญชีหรือยัง|ngoen kâo ban-chee rǔe yang|Has the money gone into your account yet?
 banchee|บัญชีนี้เหลือเงินเท่าไหร่|ban-chee née lǔea ngoen tâo-rài|How much is left in this account?
 ohn|โอนแล้วนะ ดูให้หน่อย|ohn láew ná, duu hâi nòi|I’ve transferred it. Could you check?
@@ -115,7 +115,7 @@ faem|เก็บเอกสารใส่แฟ้มด้วยนะ|gèb 
 samnao|ใช้สำเนาแทนได้ไหมครับ|chái sǎm-nao taen dâai mái khráb|Can I use a photocopy instead?
 samnao|เซ็นชื่อบนสำเนาทุกใบนะคะ|sen chûe bon sǎm-nao túg bai ná khá|Please sign every photocopy.
 tongchaad|ธงชาติไทยมีกี่สี|tong-châad tai mee gèe sěe|How many colours are there on the Thai flag?
-tongchaad|เขาติดธงชาติไว้หน้าร้าน|kǎo dtìd tong-châad wái nâa ráan|They’ve put a national flag up outside the shop.
+tongchaad|เขาติดธงชาติไว้หน้าร้าน|káo dtìd tong-châad wái nâa ráan|They’ve put a national flag up outside the shop.
 dtohwiisaa|ต่อวีซ่าต้องใช้อะไรบ้าง|dtòh-wee-sâa dtông chái à-rai bâang|What do I need to extend my visa?
 dtohwiisaa|พรุ่งนี้ผมต้องไปต่อวีซ่า|prûng-née phǒm dtông bpai dtòh-wee-sâa|I have to go and extend my visa tomorrow.
 teeyuu|ส่งที่อยู่มาให้หน่อย|sòng têe-yùu maa hâi nòi|Could you send me the address?

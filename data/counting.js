@@ -21,7 +21,7 @@ grabprohng|skirts
 sohfaa|sofas
 giitaa|guitars`),
  use:[l('เอาเสื้อสองตัวครับ','ao sûea sǒng dtua khráb','I’ll take two shirts, please.'),l('เอาสามตัวนี้ครับ','ao sǎam dtua née khráb','I’ll take these three shirts.'),l('เอาตัวไหนดีครับ','ao dtua nǎi dee khráb','Which shirt shall I get?')]},
-{id:'an',th:'อัน',rom:'an',near:['dtua','bai','chin','kan','lem'],
+{id:'an',th:'อัน',rom:'an',near:['dtua','bai','chin','kan','lem','paen'],
  share:'Small objects that have no special counting word of their own. It’s also the safe choice when you don’t know the right one, but never for people or animals.',
  items:items(`
 maikwaen|coat hangers
@@ -97,7 +97,7 @@ paadbpohd|passports
 menuu|menus
 meed|knives
 gangrai|pairs of scissors
-tianhohm|scented candles`),
+candle|เทียน|tian|candle|candles|`),
  use:[l('ขอเมนูสองเล่มครับ','kǒh may-nuu sǒng lêm khráb','Could we have two menus, please?'),l('ขอดูเล่มนั้นหน่อยครับ','kǒh duu lêm nán nòi khráb','Could I see that book, please?'),l('เล่มไหนสนุกครับ','lêm nǎi sà-nùg khráb','Which book is good fun?')]},
 {id:'jaan',th:'จาน',rom:'jaan',near:['tung','glohng','chin','bai'],
  share:'Food served on a plate: you count the plates. Soup and noodles in broth come in a bowl, so they take chaam or tûay.',

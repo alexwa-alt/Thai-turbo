@@ -37,7 +37,7 @@ gai|ขอข้าวผัดไก่จานหนึ่งครับ|kǒ
 gai|ไก่ทอดหมดแล้วค่ะ|gài tôhd mòd láew khâ|The fried chicken’s all gone.
 gai|บ้านยายมีไก่สิบตัว|bâan yaai mee gài sìb dtua|There are ten chickens at Grandma’s.
 glai|สถานีอยู่ไกลไหมครับ|sà-tǎa-nee yùu glai mái khráb|Is the station far?
-glai|บ้านเขาอยู่ไกลจากตลาด|bâan kǎo yùu glai jàag dtà-làad|Their house is a long way from the market.
+glai|บ้านเขาอยู่ไกลจากตลาด|bâan káo yùu glai jàag dtà-làad|Their house is a long way from the market.
 glai|ไกลจัง เดินไม่ไหวแล้ว|glai jang, doen mâi wǎi láew|It’s so far. I can’t walk any more.
 gee|ตอนนี้กี่โมงแล้วครับ|dtohn-née gèe mohng láew khráb|What time is it now?
 gee|ต้องรออีกกี่นาที|dtông roh ìig gèe naa-tee|How many more minutes do I have to wait?
@@ -110,12 +110,12 @@ lod|ซื้อสองตัว ลดให้ห้าสิบบาท|s�
 lod|ลดไม่ได้แล้วจ้ะ ถูกมากแล้ว|lód mâi dâai láew jâ, tùug mâag láew|I can’t go any lower. It’s already very cheap.
 yuem|ขอยืมปากกาหน่อยครับ|kǒh yuem bpàag-gaa nòi khráb|Could I borrow a pen, please?
 yuem|ใครยืมร่มผมไป|krai yuem rôm phǒm bpai|Who borrowed my umbrella?
-yuem|เขายืมไปแล้วไม่คืนเลย|kǎo yuem bpai láew mâi kuen loei|They borrowed it and never gave it back.
+yuem|เขายืมไปแล้วไม่คืนเลย|káo yuem bpai láew mâi kuen loei|They borrowed it and never gave it back.
 sohm|ซ่อมแอร์กี่วันเสร็จครับ|sôhm ae gèe wan sèd khráb|How many days will it take to repair the air con?
 sohm|มอเตอร์ไซค์คันนี้ซ่อมไม่ได้แล้ว|moh-dtoe-sai kan née sôhm mâi dâai láew|This motorbike can’t be repaired any more.
 sohm|ช่วยซ่อมก๊อกน้ำให้หน่อยครับ|chûay sôhm góhg-náam hâi nòi khráb|Could you repair the tap for me, please?
 bon|บ่นอะไรอีกล่ะ|bòn à-rai ìig lâ|What are you complaining about now?
-bon|เขาบ่นว่าร้อนทุกวัน|kǎo bòn wâa róhn túg-wan|They complain about the heat every day.
+bon|เขาบ่นว่าร้อนทุกวัน|káo bòn wâa róhn túg-wan|They complain about the heat every day.
 bon|หยุดบ่นได้แล้ว|yùd bòn dâai láew|That’s enough complaining.
 kamoi|ใครขโมยรองเท้าผม|krai kà-moi rohng-táao phǒm|Who stole my shoes?
 kamoi|จักรยานผมโดนขโมยเมื่อคืน|jàg-grà-yaan phǒm dohn kà-moi mûea-kuen|My bike got stolen last night.
