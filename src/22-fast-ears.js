@@ -13,7 +13,7 @@ const feShow=x=>{const e=$('#fe-line');if(e)e.innerHTML=`<div class="rom sm">${e
 function feGo(p){const l=MORE.fast.filter(x=>!p||x.at===p);let ear=0,gap=0;const xs=fePick(l);
  drill({id:'fast',title:'Fast ears',items:xs.flatMap(x=>[{x,q:'ear'},{x,q:'gap'}]),
   card:({x,q})=>q==='ear'?{ask:'What does it mean?',one:1,body:`<div class="card">${spk(x.fth,1)}<div id="fe-line">${silent()?`<div class="rom sm">${esc(x.from)}</div>`:'<button class="link" data-act="fe-show">I can’t hear it. Show the line</button>'}</div></div>`,
-    opts:[[esc(x.en),1],...others(MORE.fast,y=>y.en,x).map(y=>[esc(y.en),0])]}
+    opts:[[esc(x.en),1],...unlike(MORE.fast,x).map(y=>[esc(y.en),0])]}
    :{ask:'What did they say in the gap?',one:1,body:`<div class="card">${spk(x.fth,1)}<div class="rom sm">${feLine(x.from,x.gap[1],()=>'<span class="fe-gap" role="img" aria-label="gap"></span>')}</div><p>${esc(x.en)}</p></div>`,
     opts:x.gap.map((g,i)=>[`<b>${esc(g)}</b>`,i===1])},
   // if the voice turns out not to work, the line appears instead

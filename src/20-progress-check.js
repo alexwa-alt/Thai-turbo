@@ -1,17 +1,19 @@
 /* ---------- how am I doing? 30 words you haven't practised lately, 10 fast lines and 10 signs. Kept, so you can compare months ---------- */
 const CHK_WORDS=30;let pc=null;
 const restful=n=>shuffle(allWords().filter(w=>w.en&&known(w.id))).sort((a,b)=>(S.cards[a.id+'.hear']?.t||0)-(S.cards[b.id+'.hear']?.t||0)).slice(0,n*2);
-const checkLog=()=>keep('check.log').l||[];
+// Oldest first, each once: combining two devices can leave them out of order, or repeat one whose parts were stored in another order.
+const checkLog=()=>{const has=new Set(),id=r=>JSON.stringify([r.d,r.w,r.f,r.s]);return [...(keep('check.log').l||[])].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0).filter(r=>!has.has(id(r))&&has.add(id(r)))};
 function checkStart(){const l=checkLog(),last=l.at(-1),w=allWords().filter(w=>known(w.id)).length;
  const row=x=>`<tr><td>${esc(x.d)}</td>${['w','f','s'].map(k=>`<td>${x[k]?`${x[k][0]} of ${x[k][1]}`:'–'}</td>`).join('')}</tr>`;
  sheet('check','How am I doing?',`<p class="lead">A quick check of what has stuck: words you haven’t practised lately, everyday-speed lines and signs. No help and no coins, just an honest count. Every two months is plenty.</p>${l.length?`<table class="log"><thead><tr><th>Date</th><th>Words</th><th>Fast lines</th><th>Signs</th></tr></thead><tbody>${l.slice(-6).map(row).join('')}</tbody></table>`:''}${w<8?'<p class="hint">Meet at least eight words first.</p>':`<button class="go" data-act="check-go">${last?'Check again':'Take the first check'}</button>`}<button class="soft wide" data-act="practice">Back</button>`)}
 function checkGo(){const ws=shuffle(restful(CHK_WORDS).slice(0,CHK_WORDS)).map(w=>({k:'w',w})),fl=shuffle(!silent()&&self.MORE?.fast||[]).slice(0,10).map(f=>({k:'f',f})),sg=shuffle((self.MORE?.signs||[]).filter(s=>[...s.th].every(knows))).slice(0,10).map(s=>({k:'s',s}));
  pc={q:[...ws,...fl,...sg],i:0,n:{}};for(const x of pc.q)pc.n[x.k]??=[0,0];checkCard()}
-function checkCard(){const x=pc.q[pc.i];if(!x)return checkEnd();let ask,body='',o;
+function checkCard(){if(silent()){pc.q=pc.q.filter((x,i)=>i<pc.i||x.k!=='f');if(!pc.q.some(x=>x.k==='f'))delete pc.n.f} // a line you can’t hear would only count against you
+ const x=pc.q[pc.i];if(!x)return checkEnd();let ask,body='',o;
  if(x.k==='w'){ask='What does this mean?';body=`<div class="card">${spk(x.w.th,1)}<div class="rom">${hy(x.w)}</div></div>`;o=[[esc(x.w.en),1],...others(allWords().filter(w=>known(w.id)),w=>w.en,x.w).map(w=>[esc(w.en),0])]}
- if(x.k==='f'){ask='What did they say?';body=`<div class="card">${spk(x.f.fth,1)}</div>`;o=[[esc(x.f.en),1],...others(self.MORE.fast,f=>f.en,x.f).map(f=>[esc(f.en),0])]}
- if(x.k==='s'){ask='What does this sign say?';body=`<div class="card"><div class="glyph word sans" lang="th">${esc(x.s.th)}</div></div>`;o=[[esc(x.s.en),1],...others(self.MORE.signs,s=>s.en,x.s).map(s=>[esc(s.en),0])]}
- sheet('check',`Check: ${pc.i+1} of ${pc.q.length}`,`<p class="ask">${ask}</p>${body}<div class="opts">${shuffle(o).map(([t,k])=>`<button data-act="check-pick" data-ok="${k}">${t}</button>`).join('')}</div><button class="soft wide" data-act="check-pick" data-ok="0">I don’t know</button>`);if(x.k==='w')say(x.w.th);if(x.k==='f')say(x.f.fth)}
-function checkEnd(){const r={d:today(),...pc.n},l=checkLog(),old=l.at(-1);setKeep('check.log',{l:[...l,r].slice(-24)});const T={w:'words',f:'fast lines',s:'signs'};
+ if(x.k==='f'){ask='What did they say?';body=`<div class="card">${spk(x.f.fth,1)}</div>`;o=[[esc(x.f.en),1],...unlike(MORE.fast,x.f).map(f=>[esc(f.en),0])]}
+ if(x.k==='s'){ask='What does this sign say?';body=`<div class="card"><div class="glyph word sans" lang="th">${esc(x.s.th)}</div></div>`;o=[[esc(x.s.en),1],...unlike(MORE.signs,x.s).map(s=>[esc(s.en),0])]}
+ sheet('check',`Check: ${pc.i+1} of ${pc.q.length}`,`<p class="ask">${ask}</p>${body}<div class="opts">${shuffle(o).map(([t,k])=>`<button data-act="check-pick" data-ok="${k}">${t}</button>`).join('')}</div><button class="soft wide" data-act="check-pick" data-ok="0">I don’t know</button>`);steady();if(x.k==='w')say(x.w.th);if(x.k==='f')say(x.f.fth).then(()=>{if(audioFailed&&screen==='check'&&pc.q[pc.i]===x)checkCard()})}
+function checkEnd(){const r={d:today(),...pc.n},l=checkLog(),old=l.at(-1);setKeep('check.log',{l:[...l,r].slice(-24)});goalTick();const T={w:'words',f:'fast lines',s:'signs'};
  sheet('check','Your check',`<ul class="tally">${Object.keys(pc.n).map(k=>`<li><strong>${pc.n[k][0]} of ${pc.n[k][1]}</strong> ${T[k]}${old?.[k]?`<br><small>Last time ${old[k][0]} of ${old[k][1]}</small>`:''}</li>`).join('')}</ul><p class="lead">Saved. Come back in about two months and compare.</p><button class="go" data-act="close">Done</button>`)}
 feature({id:'check',title:'How am I doing?',group:'Your progress',sub:()=>{const l=checkLog().at(-1);return l?`Last checked ${l.d}`:'A five-minute check of what has stuck'},start:checkStart,act:{'check-go':checkGo,'check-pick':b=>{const x=pc.q[pc.i],n=pc.n[x.k];n[1]++;if(b.dataset.ok==='1')n[0]++;pc.i++;checkCard()}}});

@@ -92,3 +92,5 @@ bpà-dtuu|ปะตู|(bprà-dtuu without the r: door)
 gàb-bâan|กับบ้าน|(glàb-bâan without the l: go home)
 dì|ดิ|(everyday sound of sì: urges someone on)
 `);
+// Lines whose English could answer for each other, so they are never offered together.
+(MORE.alike??=[]).push(['I’m off now.','I’ll be off, then.']);

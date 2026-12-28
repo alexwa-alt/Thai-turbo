@@ -28,9 +28,9 @@ const PM_WHY={NotFoundError:'No microphone was found on this device. You can sti
 async function pmRec(){if(pm)return pm.done?.()??pmStop();hush();pmSay('');pmMine=null;const m=pm={};pmPaint();
  try{const c=m.c=new (pmAudio())();c.resume().catch(()=>{});const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
   if(pm!==m){s.getTracks().forEach(x=>x.stop());return} // the screen was closed while the browser was asking
-  m.s=s;await c.resume();if(pm!==m)return;const a=c.createAnalyser();a.fftSize=2048;c.createMediaStreamSource(s).connect(a);const buf=new Float32Array(2048),raw=[],t0=performance.now();let quiet=0,heard=0;
+  m.s=s;await c.resume();if(pm!==m)return;const a=c.createAnalyser(),k=2**Math.max(0,Math.round(Math.log2(c.sampleRate/48000)));a.fftSize=2048*k;c.createMediaStreamSource(s).connect(a);const buf=new Float32Array(2048*k),raw=[],t0=performance.now();let quiet=0,heard=0;
   m.done=()=>{pmMine=tidyPitch(raw);if(pmMine){pmHist.push(...pmMine.filter((_,i)=>i%5===0).map(p=>p.y));pmHist=pmHist.slice(-200)}pmStop();pmSay(pmMine?'':'No clear line that time. Hold the word a little longer, close to the microphone.')};
-  m.id=setInterval(()=>{a.getFloatTimeDomainData(buf);const f=pitchOf(buf,c.sampleRate),t=performance.now()-t0;raw.push({t,f});if(f){heard++;quiet=0}else if(heard>6)quiet++;if(quiet>22||t>5000)m.done()},15);pmPaint();
+  m.id=setInterval(()=>{a.getFloatTimeDomainData(buf);const f=pitchOf(k>1?buf.filter((_,i)=>i%k===0):buf,c.sampleRate/k),t=performance.now()-t0;raw.push({t,f});if(f){heard++;quiet=0}else if(heard>6)quiet++;if(quiet>22||t>5000)m.done()},15);pmPaint();
  }catch(e){if(pm===m){pmStop();pmSay(PM_WHY[e?.name]||'The microphone didn’t start. Press Say it to try again.')}else m.c?.close().catch(()=>{})}}
 Object.assign(EXTRA,{pitch:pmOpen,'pitch-rec':pmRec,'pitch-word':b=>{pmStop();pmWord=b.dataset.th;pmMine=null;pmSay('');pmPaint();if(tnPass(tnVoice()))say(pmWord)},'pitch-hear':()=>{pmStop();say(pmWord)}});
 // The microphone goes off whenever this screen does: the sheet is closed, shows something else, or the page is hidden.

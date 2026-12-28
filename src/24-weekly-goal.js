@@ -13,7 +13,7 @@ function wgDid(d,what=wgSet().what){const x=S.days[d]||{};if(Object.keys(x).some
 const wgCount=w=>w.filter(d=>wgDid(d)).length, wgDays=n=>`${n} ${n===1?'day':'days'}`;
 const wgDots=w=>`<span class="wgdots" role="img" aria-label="${w.some(d=>wgDid(d))?'Practised on '+w.map((d,i)=>wgDid(d)?['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i]:'').filter(Boolean).join(', '):'A week from Monday to Sunday'}">${w.map((d,i)=>`<i class="${wgDid(d)?'on':''} ${d===today()?'now':''}"></i>`).join('')}</span>`;
 // Told each time an activity is finished. Reaching the number you chose gets one quiet line that week.
-function goalTick(kind){if(kind)day()[kind]??=1;const g=wgSet(),w=wgWeek();if(!g.n||!on('goal')||keep('goal.met').w===w[0]||!wgDid(today())||wgCount(w)<g.n)return;setKeep('goal.met',{w:w[0]});toast(`That makes ${wgDays(g.n)} this week, as you planned.`)}
+function goalTick(kind){if(kind)day()[kind]??=1;const g=wgSet(),w=wgWeek();if(!g.n||!on('goal')||keep('goal.met').w===w[0]||!wgDid(today())||wgCount(w)<g.n)return;setKeep('goal.met',{w:w[0]});const n=wgCount(w);toast(`That makes ${wgDays(n)} this week, ${n>g.n?`and you planned ${g.n}`:'as you planned'}.`)}
 function wgSheet(){const g=wgSet(),y=screen==='goal'?$('#body').scrollTop:0,old=[1,2,3,4].map(b=>wgWeek(b)).filter(wgCount);
  const pick=(k,v,t,s)=>{const yes=g[k]===v;return `<button data-act="goal-pick" data-k="${k}" data-v="${v}" aria-pressed="${yes}" class="${yes?'yes':''}"><b>${t}</b>${s?`<small>${s}</small>`:''}</button>`};
  sheet('goal','Your week',`<p class="lead">Choose a number of days that would feel easy in a normal week. It’s only for you. If a week goes another way, nothing changes.</p>

@@ -292,3 +292,5 @@ sàg-krûu|สักครู่|a moment
 tá-naa-kaan|ธนาคาร|bank
 sǎa-taa-rá-ná|สาธารณะ|public
 `);
+// Signs whose English could answer for each other, so they are never offered together in the progress check.
+(MORE.alike??=[]).push(['reduced','sale: prices cut'],['snacks and sweets','desserts'],['medicines given out here','where the hospital gives out medicine']);

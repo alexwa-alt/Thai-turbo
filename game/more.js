@@ -747,6 +747,8 @@ bpà-dtuu|ปะตู|(bprà-dtuu without the r: door)
 gàb-bâan|กับบ้าน|(glàb-bâan without the l: go home)
 dì|ดิ|(everyday sound of sì: urges someone on)
 `);
+// Lines whose English could answer for each other, so they are never offered together.
+(MORE.alike??=[]).push(['I’m off now.','I’ll be off, then.']);
 // CONTENT ONLY. "This week's mission": one small thing to do in Thai in real life.
 // id: never change one, the log uses it. do: the mission. say: lines to have ready, written with phǒm and khráb
 MORE.missions=[
@@ -2149,6 +2151,8 @@ sàg-krûu|สักครู่|a moment
 tá-naa-kaan|ธนาคาร|bank
 sǎa-taa-rá-ná|สาธารณะ|public
 `);
+// Signs whose English could answer for each other, so they are never offered together in the progress check.
+(MORE.alike??=[]).push(['reduced','sale: prices cut'],['snacks and sweets','desserts'],['medicines given out here','where the hospital gives out medicine']);
 // CONTENT ONLY. "Small words": the same sentence with and without a small word, or with a different one.
 // Word: Thai, romanised, what it does.
 MORE.smallWords=[

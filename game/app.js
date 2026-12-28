@@ -251,9 +251,13 @@ function switches(){const y=$('#body').scrollTop,was=screen;sheet('switches','Tu
 // drill({id, title, items, card(x,i)->{ask, body, opts:[[html,right?1:0]…], one}, after(x)->html shown once right, miss(x)->html after a wrong tap,
 //        say(x)->Thai to play as the card opens, score(x,firstTime), done({right,of})->extra html at the end, again()})
 let dr=null;
+// The second half of a double tap lands on the next question, so its answers take no taps for the first moment.
+const steady=()=>{const l=[...document.querySelectorAll('#sheet [data-ok]')];for(const b of l)b.style.pointerEvents='none';setTimeout(()=>{for(const b of l)b.style.pointerEvents=''},300)};
+// Wrong answers for x from a list in MORE, by their English. Never one that means the same: MORE.alike lists those that do.
+const unlike=(pool,x)=>others(pool.filter(y=>!MORE.alike?.some(g=>g.includes(x.en)&&g.includes(y.en))),y=>y.en,x);
 function drill(d){dr={...d,i:0,right:0,slips:0};drillCard()}
 function drillCard(){const x=dr.items[dr.i];if(x===undefined)return drillDone();dr.slips=0;const c=dr.card(x,dr.i),o=c.keep?c.opts:shuffle(c.opts);
- sheet('drill',`${dr.title}: ${dr.i+1} of ${dr.items.length}`,`${c.ask?`<p class="ask">${c.ask}</p>`:''}${c.body||''}<div class="opts ${c.one?'one':''}">${o.map(([t,ok])=>`<button data-act="drill-pick" data-ok="${ok?1:0}">${t}</button>`).join('')}</div><div id="after" role="status"></div>`);const s=dr.say?.(x);if(s)say(s)}
+ sheet('drill',`${dr.title}: ${dr.i+1} of ${dr.items.length}`,`${c.ask?`<p class="ask">${c.ask}</p>`:''}${c.body||''}<div class="opts ${c.one?'one':''}">${o.map(([t,ok])=>`<button data-act="drill-pick" data-ok="${ok?1:0}">${t}</button>`).join('')}</div><div id="after" role="status"></div>`);steady();const s=dr.say?.(x);if(s)say(s)}
 function drillPick(b){const x=dr.items[dr.i],ok=b.dataset.ok==='1';if(!ok){dr.slips++;b.disabled=true;b.classList.add('no');$('#after').innerHTML=dr.miss?.(x,b)||'';return}
  b.classList.add('yes');document.querySelectorAll('#sheet .opts button').forEach(b=>b.disabled=true);if(!dr.slips)dr.right++;dr.score?.(x,!dr.slips);
  $('#after').innerHTML=(dr.after?.(x)||'')+'<button class="go" data-act="drill-next">Next</button>';const n=$('#after .go');n.focus({preventScroll:true});n.scrollIntoView({block:'nearest'})}
@@ -868,18 +872,20 @@ feature({id:'common',title:'Everyday words',group:'Words',sub:()=>{const s=commo
 /* ---------- how am I doing? 30 words you haven't practised lately, 10 fast lines and 10 signs. Kept, so you can compare months ---------- */
 const CHK_WORDS=30;let pc=null;
 const restful=n=>shuffle(allWords().filter(w=>w.en&&known(w.id))).sort((a,b)=>(S.cards[a.id+'.hear']?.t||0)-(S.cards[b.id+'.hear']?.t||0)).slice(0,n*2);
-const checkLog=()=>keep('check.log').l||[];
+// Oldest first, each once: combining two devices can leave them out of order, or repeat one whose parts were stored in another order.
+const checkLog=()=>{const has=new Set(),id=r=>JSON.stringify([r.d,r.w,r.f,r.s]);return [...(keep('check.log').l||[])].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0).filter(r=>!has.has(id(r))&&has.add(id(r)))};
 function checkStart(){const l=checkLog(),last=l.at(-1),w=allWords().filter(w=>known(w.id)).length;
  const row=x=>`<tr><td>${esc(x.d)}</td>${['w','f','s'].map(k=>`<td>${x[k]?`${x[k][0]} of ${x[k][1]}`:'–'}</td>`).join('')}</tr>`;
  sheet('check','How am I doing?',`<p class="lead">A quick check of what has stuck: words you haven’t practised lately, everyday-speed lines and signs. No help and no coins, just an honest count. Every two months is plenty.</p>${l.length?`<table class="log"><thead><tr><th>Date</th><th>Words</th><th>Fast lines</th><th>Signs</th></tr></thead><tbody>${l.slice(-6).map(row).join('')}</tbody></table>`:''}${w<8?'<p class="hint">Meet at least eight words first.</p>':`<button class="go" data-act="check-go">${last?'Check again':'Take the first check'}</button>`}<button class="soft wide" data-act="practice">Back</button>`)}
 function checkGo(){const ws=shuffle(restful(CHK_WORDS).slice(0,CHK_WORDS)).map(w=>({k:'w',w})),fl=shuffle(!silent()&&self.MORE?.fast||[]).slice(0,10).map(f=>({k:'f',f})),sg=shuffle((self.MORE?.signs||[]).filter(s=>[...s.th].every(knows))).slice(0,10).map(s=>({k:'s',s}));
  pc={q:[...ws,...fl,...sg],i:0,n:{}};for(const x of pc.q)pc.n[x.k]??=[0,0];checkCard()}
-function checkCard(){const x=pc.q[pc.i];if(!x)return checkEnd();let ask,body='',o;
+function checkCard(){if(silent()){pc.q=pc.q.filter((x,i)=>i<pc.i||x.k!=='f');if(!pc.q.some(x=>x.k==='f'))delete pc.n.f} // a line you can’t hear would only count against you
+ const x=pc.q[pc.i];if(!x)return checkEnd();let ask,body='',o;
  if(x.k==='w'){ask='What does this mean?';body=`<div class="card">${spk(x.w.th,1)}<div class="rom">${hy(x.w)}</div></div>`;o=[[esc(x.w.en),1],...others(allWords().filter(w=>known(w.id)),w=>w.en,x.w).map(w=>[esc(w.en),0])]}
- if(x.k==='f'){ask='What did they say?';body=`<div class="card">${spk(x.f.fth,1)}</div>`;o=[[esc(x.f.en),1],...others(self.MORE.fast,f=>f.en,x.f).map(f=>[esc(f.en),0])]}
- if(x.k==='s'){ask='What does this sign say?';body=`<div class="card"><div class="glyph word sans" lang="th">${esc(x.s.th)}</div></div>`;o=[[esc(x.s.en),1],...others(self.MORE.signs,s=>s.en,x.s).map(s=>[esc(s.en),0])]}
- sheet('check',`Check: ${pc.i+1} of ${pc.q.length}`,`<p class="ask">${ask}</p>${body}<div class="opts">${shuffle(o).map(([t,k])=>`<button data-act="check-pick" data-ok="${k}">${t}</button>`).join('')}</div><button class="soft wide" data-act="check-pick" data-ok="0">I don’t know</button>`);if(x.k==='w')say(x.w.th);if(x.k==='f')say(x.f.fth)}
-function checkEnd(){const r={d:today(),...pc.n},l=checkLog(),old=l.at(-1);setKeep('check.log',{l:[...l,r].slice(-24)});const T={w:'words',f:'fast lines',s:'signs'};
+ if(x.k==='f'){ask='What did they say?';body=`<div class="card">${spk(x.f.fth,1)}</div>`;o=[[esc(x.f.en),1],...unlike(MORE.fast,x.f).map(f=>[esc(f.en),0])]}
+ if(x.k==='s'){ask='What does this sign say?';body=`<div class="card"><div class="glyph word sans" lang="th">${esc(x.s.th)}</div></div>`;o=[[esc(x.s.en),1],...unlike(MORE.signs,x.s).map(s=>[esc(s.en),0])]}
+ sheet('check',`Check: ${pc.i+1} of ${pc.q.length}`,`<p class="ask">${ask}</p>${body}<div class="opts">${shuffle(o).map(([t,k])=>`<button data-act="check-pick" data-ok="${k}">${t}</button>`).join('')}</div><button class="soft wide" data-act="check-pick" data-ok="0">I don’t know</button>`);steady();if(x.k==='w')say(x.w.th);if(x.k==='f')say(x.f.fth).then(()=>{if(audioFailed&&screen==='check'&&pc.q[pc.i]===x)checkCard()})}
+function checkEnd(){const r={d:today(),...pc.n},l=checkLog(),old=l.at(-1);setKeep('check.log',{l:[...l,r].slice(-24)});goalTick();const T={w:'words',f:'fast lines',s:'signs'};
  sheet('check','Your check',`<ul class="tally">${Object.keys(pc.n).map(k=>`<li><strong>${pc.n[k][0]} of ${pc.n[k][1]}</strong> ${T[k]}${old?.[k]?`<br><small>Last time ${old[k][0]} of ${old[k][1]}</small>`:''}</li>`).join('')}</ul><p class="lead">Saved. Come back in about two months and compare.</p><button class="go" data-act="close">Done</button>`)}
 feature({id:'check',title:'How am I doing?',group:'Your progress',sub:()=>{const l=checkLog().at(-1);return l?`Last checked ${l.d}`:'A five-minute check of what has stuck'},start:checkStart,act:{'check-go':checkGo,'check-pick':b=>{const x=pc.q[pc.i],n=pc.n[x.k];n[1]++;if(b.dataset.ok==='1')n[0]++;pc.i++;checkCard()}}});
 /* ---------- read the sign: real Bangkok signs made only of symbols you know, in the lettering signs use ---------- */
@@ -924,7 +930,7 @@ const feShow=x=>{const e=$('#fe-line');if(e)e.innerHTML=`<div class="rom sm">${e
 function feGo(p){const l=MORE.fast.filter(x=>!p||x.at===p);let ear=0,gap=0;const xs=fePick(l);
  drill({id:'fast',title:'Fast ears',items:xs.flatMap(x=>[{x,q:'ear'},{x,q:'gap'}]),
   card:({x,q})=>q==='ear'?{ask:'What does it mean?',one:1,body:`<div class="card">${spk(x.fth,1)}<div id="fe-line">${silent()?`<div class="rom sm">${esc(x.from)}</div>`:'<button class="link" data-act="fe-show">I can’t hear it. Show the line</button>'}</div></div>`,
-    opts:[[esc(x.en),1],...others(MORE.fast,y=>y.en,x).map(y=>[esc(y.en),0])]}
+    opts:[[esc(x.en),1],...unlike(MORE.fast,x).map(y=>[esc(y.en),0])]}
    :{ask:'What did they say in the gap?',one:1,body:`<div class="card">${spk(x.fth,1)}<div class="rom sm">${feLine(x.from,x.gap[1],()=>'<span class="fe-gap" role="img" aria-label="gap"></span>')}</div><p>${esc(x.en)}</p></div>`,
     opts:x.gap.map((g,i)=>[`<b>${esc(g)}</b>`,i===1])},
   // if the voice turns out not to work, the line appears instead
@@ -1035,9 +1041,9 @@ const PM_WHY={NotFoundError:'No microphone was found on this device. You can sti
 async function pmRec(){if(pm)return pm.done?.()??pmStop();hush();pmSay('');pmMine=null;const m=pm={};pmPaint();
  try{const c=m.c=new (pmAudio())();c.resume().catch(()=>{});const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
   if(pm!==m){s.getTracks().forEach(x=>x.stop());return} // the screen was closed while the browser was asking
-  m.s=s;await c.resume();if(pm!==m)return;const a=c.createAnalyser();a.fftSize=2048;c.createMediaStreamSource(s).connect(a);const buf=new Float32Array(2048),raw=[],t0=performance.now();let quiet=0,heard=0;
+  m.s=s;await c.resume();if(pm!==m)return;const a=c.createAnalyser(),k=2**Math.max(0,Math.round(Math.log2(c.sampleRate/48000)));a.fftSize=2048*k;c.createMediaStreamSource(s).connect(a);const buf=new Float32Array(2048*k),raw=[],t0=performance.now();let quiet=0,heard=0;
   m.done=()=>{pmMine=tidyPitch(raw);if(pmMine){pmHist.push(...pmMine.filter((_,i)=>i%5===0).map(p=>p.y));pmHist=pmHist.slice(-200)}pmStop();pmSay(pmMine?'':'No clear line that time. Hold the word a little longer, close to the microphone.')};
-  m.id=setInterval(()=>{a.getFloatTimeDomainData(buf);const f=pitchOf(buf,c.sampleRate),t=performance.now()-t0;raw.push({t,f});if(f){heard++;quiet=0}else if(heard>6)quiet++;if(quiet>22||t>5000)m.done()},15);pmPaint();
+  m.id=setInterval(()=>{a.getFloatTimeDomainData(buf);const f=pitchOf(k>1?buf.filter((_,i)=>i%k===0):buf,c.sampleRate/k),t=performance.now()-t0;raw.push({t,f});if(f){heard++;quiet=0}else if(heard>6)quiet++;if(quiet>22||t>5000)m.done()},15);pmPaint();
  }catch(e){if(pm===m){pmStop();pmSay(PM_WHY[e?.name]||'The microphone didn’t start. Press Say it to try again.')}else m.c?.close().catch(()=>{})}}
 Object.assign(EXTRA,{pitch:pmOpen,'pitch-rec':pmRec,'pitch-word':b=>{pmStop();pmWord=b.dataset.th;pmMine=null;pmSay('');pmPaint();if(tnPass(tnVoice()))say(pmWord)},'pitch-hear':()=>{pmStop();say(pmWord)}});
 // The microphone goes off whenever this screen does: the sheet is closed, shows something else, or the page is hidden.
@@ -1057,7 +1063,7 @@ function wgDid(d,what=wgSet().what){const x=S.days[d]||{};if(Object.keys(x).some
 const wgCount=w=>w.filter(d=>wgDid(d)).length, wgDays=n=>`${n} ${n===1?'day':'days'}`;
 const wgDots=w=>`<span class="wgdots" role="img" aria-label="${w.some(d=>wgDid(d))?'Practised on '+w.map((d,i)=>wgDid(d)?['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i]:'').filter(Boolean).join(', '):'A week from Monday to Sunday'}">${w.map((d,i)=>`<i class="${wgDid(d)?'on':''} ${d===today()?'now':''}"></i>`).join('')}</span>`;
 // Told each time an activity is finished. Reaching the number you chose gets one quiet line that week.
-function goalTick(kind){if(kind)day()[kind]??=1;const g=wgSet(),w=wgWeek();if(!g.n||!on('goal')||keep('goal.met').w===w[0]||!wgDid(today())||wgCount(w)<g.n)return;setKeep('goal.met',{w:w[0]});toast(`That makes ${wgDays(g.n)} this week, as you planned.`)}
+function goalTick(kind){if(kind)day()[kind]??=1;const g=wgSet(),w=wgWeek();if(!g.n||!on('goal')||keep('goal.met').w===w[0]||!wgDid(today())||wgCount(w)<g.n)return;setKeep('goal.met',{w:w[0]});const n=wgCount(w);toast(`That makes ${wgDays(n)} this week, ${n>g.n?`and you planned ${g.n}`:'as you planned'}.`)}
 function wgSheet(){const g=wgSet(),y=screen==='goal'?$('#body').scrollTop:0,old=[1,2,3,4].map(b=>wgWeek(b)).filter(wgCount);
  const pick=(k,v,t,s)=>{const yes=g[k]===v;return `<button data-act="goal-pick" data-k="${k}" data-v="${v}" aria-pressed="${yes}" class="${yes?'yes':''}"><b>${t}</b>${s?`<small>${s}</small>`:''}</button>`};
  sheet('goal','Your week',`<p class="lead">Choose a number of days that would feel easy in a normal week. It’s only for you. If a week goes another way, nothing changes.</p>
@@ -1353,15 +1359,20 @@ feature({id:'mission',title:'This week’s mission',group:'Speaking',sub:()=>{co
 /* ---------- a round without looking: English, a gap to say it, then the Thai twice ---------- */
 let walk=null;
 const waitFor=s=>new Promise(r=>setTimeout(r,s*1000));
-const sayEn=t=>new Promise(ok=>{try{const v=speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(!v)return ok(false);const u=new SpeechSynthesisUtterance(t.replace(/[;(].*/,''));u.voice=v;u.lang=v.lang;u.onend=()=>ok(true);u.onerror=()=>ok(false);speechSynthesis.speak(u);setTimeout(()=>ok(true),6000)}catch{ok(false)}});
+const sayEn=t=>new Promise(ok=>{try{const v=speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(!v)return ok(false);const u=new SpeechSynthesisUtterance(t.replace(/^\([^)]*\)\s*/,'').replace(/[;(].*/,''));u.voice=v;u.lang=v.lang;u.onend=()=>ok(true);u.onerror=()=>ok(false);speechSynthesis.speak(u);setTimeout(()=>ok(true),6000)}catch{ok(false)}});
+// Moves on by itself if the voice never says it has finished, as happens when a phone hides the page.
+const sayOn=t=>Promise.race([say(t),waitFor(15)]);
 const walkWords=()=>{const l=allWords().filter(w=>known(w.id)&&w.en).sort((a,b)=>(S.cards[a.id+'.say']?.due||0)-(S.cards[b.id+'.say']?.due||0));return shuffle(l.slice(0,24)).slice(0,12)};
 function walkStart(){walk=null;const n=walkWords().length;sheet('walk','Hands-free round',n<4?'<p class="lead">Meet at least four words first, then come back.</p>':`<p class="lead">For walking, cooking or sitting on the train. You hear the English, then have ${GAP} seconds to say it in Thai before you hear the answer twice. Nothing to tap.</p>${canSpeak()?'':'<p class="hint">There’s no Thai voice here yet. Choose one in the Menu, under Sound and voices.</p>'}<p class="hint">Keep the screen on. Some phones stop the sound when the screen locks.</p><button class="go" data-act="walk-go">Start ${n} words</button>`)}
 const GAP=5;
-async function walkGo(){const me=walk={q:walkWords(),i:0,on:true},here=()=>walk===me&&me.on&&screen==='walk'&&$('#sheet').open;try{me.lock=await navigator.wakeLock?.request('screen')}catch{}
- if(here())for(;me.i<me.q.length;me.i++){const w=company(me.q[me.i],me.q[me.i].id+'.say');walkShow(w,0);if(!here())break;if(await sayEn(w.en)===false&&here())await waitFor(1);await waitFor(GAP);if(!here())break;walkShow(w,1);await say(w.th);await waitFor(1.2);if(!here())break;await say(w.th);await waitFor(.8);if(!here())break;if(w.ex){await say(w.ex);await waitFor(1)}if(!here())break}
+async function walkGo(){const me=walk={q:walkWords(),i:0,on:true},here=()=>walk===me&&me.on&&screen==='walk'&&$('#sheet').open;
+ me.hold=async()=>{if(here())try{const l=await navigator.wakeLock?.request('screen');here()?me.lock=l:l?.release()}catch{}};await me.hold();
+ if(here())for(;me.i<me.q.length;me.i++){const w=company(me.q[me.i],me.q[me.i].id+'.say');walkShow(w,0);if(!here())break;if(await sayEn(w.en)===false&&here())await waitFor(1);await waitFor(GAP);if(!here())break;walkShow(w,1);await sayOn(w.th);await waitFor(silent()?3:1.2);if(!here())break;await sayOn(w.th);await waitFor(.8);if(!here())break;if(w.ex){await sayOn(w.ex);await waitFor(1)}if(!here())break}
  me.lock?.release?.().catch?.(()=>{});if(!here())return;walk=null;const pay=me.q.length;reward(pay);bump('drill');goalTick('walk');save();render();sheet('done','Round finished',`<ul class="tally"><li><strong>${me.q.length}</strong> words</li><li><strong>${pay}</strong> coins earned</li></ul><button class="go" data-act="walk-go">Another round</button><button class="soft wide" data-act="close">Finish</button>`)}
 function walkShow(w,open){const m=walk;if(!m)return;sheet('walk',`Hands-free: ${m.i+1} of ${m.q.length}`,`<div class="card"><p class="ans">${esc(w.en)}</p>${open?`<div class="rom">${hy(w)}</div>`:'<p class="note">Say it in Thai.</p>'}</div>${open?exBox(w):''}<button class="soft wide" data-act="walk-stop">Stop</button>`)}
 feature({id:'walk',title:'Hands-free round',group:'Listening',sub:'Say the Thai before you hear it, without touching the screen',start:walkStart,act:{'walk-go':()=>{sheet('walk','Hands-free','');walkGo()},'walk-stop':()=>{walk&&(walk.on=false);closeSheet()}}});
+// The browser lets the screen sleep again once the page has been hidden, so ask again on the way back.
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)walk?.hold?.()});
 /* ---------- events ---------- */
 const setS=(k,v)=>{S.set={...S.set,[k]:v,t:now()};save()};
 const ACT={close:closeSheet,speak:b=>say(b.dataset.t),say:b=>item(b.dataset.id),reveal:b=>{b.hidden=true;$('.ans').hidden=false},
