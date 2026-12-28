@@ -12,6 +12,7 @@ function rivals(w){const mates=shuffle([...new Set(ses.q.map(k=>parts(k)[0]))].m
 function card(){const k=ses.q[ses.i];if(!k)return sesDone();if(!live(k)){ses.i++;return card()}
  const [id,skill]=parts(k),T=`${ses.title}: ${ses.i+1} of ${ses.q.length}`;ses.tries=0;
  const opts=(list,f,ok)=>`<div class="opts">${shuffle([ok,...list]).map(x=>`<button data-act="pick" data-ok="${x===ok?1:0}">${f(x)}</button>`).join('')}</div><div id="after"></div>`;
+ if(SKILLS[skill])return SKILLS[skill].card(id,T,opts);
  if(SYM.has(skill))return symCard(LETTERS.find(x=>x.c===id),skill,T,opts);
  if(skill==='fix'){const f=S.fixes[id];return sheet('ses',T,`<p class="ask">Last time this came out a bit unnatural. How would you say it now?</p><div class="card"><p class="ans">${esc(f.en)}</p></div>${sayBox()}<button class="go" data-act="reveal-say">Show a natural version</button><div id="after" hidden><div class="ex">${spk(f.th)}<div>${tapLine(f)}<span lang="th">${esc(f.th)}</span><br>${esc(f.why)}</div></div>${grades()}</div>`)}
  const w=word(id);
@@ -23,14 +24,14 @@ function card(){const k=ses.q[ses.i];if(!k)return sesDone();if(!live(k)){ses.i++
 const sayBox=()=>`<div class="say"><input id="try" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Speak, or type it if you like" aria-label="Your answer">${micBtn('try')}</div>`;
 const grades=()=>`<p class="hint">How did that go?</p><div class="row3"><button data-act="grade" data-r="1">Missed it</button><button data-act="grade" data-r="2">Nearly</button><button data-act="grade" data-r="3">Got it</button></div>`;
 function revealSay(){stopMic();const [id,skill]=parts(ses.q[ses.i]),v=$('#try').value.trim();$('[data-act=reveal-say]').hidden=true;$('#after').hidden=false;
- const o=skill==='fix'?S.fixes[id]:word(id);if(skill==='say'&&v){const w=x=>' '+x.split(/[\s-]+/).map(strip).join(' ')+' ',hit=v.replace(/\s/g,'').includes(o.th)||w(v).includes(w(o.rom))||strip(v)===strip(o.rom);$('#match').textContent=hit?'That matches. Check your tone against the audio.':`I got “${v}”. Compare it with the audio.`}
+ const o=SKILLS[skill]?SKILLS[skill].item(id):skill==='fix'?S.fixes[id]:word(id);if(skill==='say'&&v){const w=x=>' '+x.split(/[\s-]+/).map(strip).join(' ')+' ',hit=v.replace(/\s/g,'').includes(o.th)||w(v).includes(w(o.rom))||strip(v)===strip(o.rom);$('#match').textContent=hit?'That matches. Check your tone against the audio.':`I got “${v}”. Compare it with the audio.`}
  say(o.th)}
 function pick(b){const ok=b.dataset.ok==='1',k=ses.q[ses.i],[id,skill]=parts(k);
- if(!ok){ses.tries++;b.disabled=true;b.classList.add('no');if(SYM.has(skill))$('#after').innerHTML=`<p class="note">${esc(LETTERS.find(l=>l.c===id).tip)}</p>`;if(skill==='read'||skill==='lword')$('#after').innerHTML=breakdown(word(id));return}
+ if(!ok){ses.tries++;b.disabled=true;b.classList.add('no');if(SYM.has(skill))$('#after').innerHTML=`<p class="note">${esc(LETTERS.find(l=>l.c===id).tip)}</p>`;if(skill==='read'||skill==='lword')$('#after').innerHTML=breakdown(word(id));if(SKILLS[skill]?.miss)$('#after').innerHTML=SKILLS[skill].miss(id);return}
  b.classList.add('yes');document.querySelectorAll('.opts button').forEach(x=>x.disabled=true);
  const l=SYM.has(skill)&&LETTERS.find(l=>l.c===id),w=l?null:word(id);if(l)say(l.say);else if(skill==='read'||PSEUDO.has(skill))say(w.th);
  if($('#peek')){$('#peek').hidden=false;$('[data-act=peek]')?.remove()}
- $('#after').innerHTML=(l?symNote(l):skill==='read'||skill==='lword'?`<p class="note"><b>${esc(w.rom)}</b> means ${esc(w.en)}.</p>`:skill==='fit'?`<p class="note">${esc(linksOf(id).filter(g=>knownIn(g).length>1)[0].note)}</p>${cmpRows(knownIn(linksOf(id).filter(g=>knownIn(g).length>1)[0]),id)}`:'')+'<button class="go" data-act="next">Next</button>';$('[data-act=next]').focus();
+ $('#after').innerHTML=(l?symNote(l):SKILLS[skill]?SKILLS[skill].after?.(id)||'':skill==='read'||skill==='lword'?`<p class="note"><b>${esc(w.rom)}</b> means ${esc(w.en)}.</p>`:skill==='fit'?`<p class="note">${esc(linksOf(id).filter(g=>knownIn(g).length>1)[0].note)}</p>${cmpRows(knownIn(linksOf(id).filter(g=>knownIn(g).length>1)[0]),id)}`:'')+'<button class="go" data-act="next">Next</button>';$('[data-act=next]').focus();
  score(k,ses.tries?R.Again:R.Good)}
 const breakdown=w=>`<div class="bits">${[...w.th].map(c=>LETTERS.find(l=>l.c===c)).map(l=>`<span><b>${glyph(l)}</b>${esc(l.s)}</span>`).join('')}</div>`;
 // "back" and "fit" have no schedule of their own: a miss makes the word come round sooner, and it doesn't count towards watering.

@@ -1,0 +1,7 @@
+/* extra activities */
+.unchk{display:inline-block;font:400 12.5px/1.3 inherit;font-size:12.5px;color:inherit;opacity:.8;background:none;border:0;border-bottom:1.5px dotted currentColor;border-radius:0;padding:3px 0;margin:2px 0 4px;min-height:0;box-shadow:none;cursor:pointer}
+span.unchk{border:0;cursor:auto}
+.offed{opacity:.6}
+.days:has(:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:900px){.days:has(:nth-child(4)){grid-template-columns:1fr 1fr}}
+.center{text-align:center}.kick{font-size:14px;opacity:.8;margin:0 0 6px}
+.log table,table.log{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 14px}table.log td,table.log th{text-align:left;padding:6px 8px;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}

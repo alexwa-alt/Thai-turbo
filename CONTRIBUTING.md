@@ -1,0 +1,47 @@
+# How to add to Naa Dee
+
+Read this before writing anything. The player is an adult in Bangkok whose spoken Thai is quite good, whose vocabulary is limited, and who barely reads Thai script. A few friends, some of them beginners, play too. They use an iPhone and a laptop trackpad.
+
+## Where things go
+
+| Folder | What | Becomes |
+|---|---|---|
+| `src/NN-name.js` | Behaviour. All pieces share one scope and are joined in number order. New activities use 20 to 89. | `game/app.js` |
+| `css/NN-name.css` | Styling, one file per activity | `game/style.css` |
+| `data/name.js` | Content for extra activities: `MORE.name=…`. No behaviour | `game/more.js`, fetched after the home screen is up |
+| `game/words.js`, `game/common.js`, `game/trip.js` and other files in `game/` | Content needed from the start | loaded as they are |
+
+Run `./build.sh` after every change. Never edit `game/app.js`, `game/style.css` or `game/more.js` by hand. **Do not commit these three built files from a branch**; the main session rebuilds them when it combines work.
+
+## An activity
+
+`src/06a-features.js` explains `feature({...})`. `src/06b-drill.js` is a ready-made run of tap-the-answer questions: use it unless you have a good reason not to. `src/20-progress-check.js` is a complete small example. Useful helpers: `esc()` (escape all text), `sheet(name,title,html)`, `spk(thai,big)` (speaker button), `say(thai)`, `tapLine({th,rom,en})` (a romanised line whose words can be tapped), `hy(word)`, `BY[id]`/`word(id)`, `known(id)`, `knows(symbol)`, `readable(word)`, `shuffle`, `others(pool,f,right,n)` (wrong answers), `placeAt(id)`, `PLACES`, `PEOPLE`, `FACE(personId)` (portrait), `keep(key)`/`setKeep(key,obj)` (your own saved facts), `unsure({th,rom,en})` (the "Not checked yet" mark), `S.set.lvl` (`new`, `some`, `good`), `me()` (how the player speaks), `asShe(th,rom)` (turns a phǒm/khráb line into the chǎn/khâ version: use it for every line the player would say, when `S.set.me==='f'`).
+
+Rules:
+- Saved progress only grows. Never rename or delete saved keys.
+- Every screen works at 390 and 1100 px wide, light and dark, by tap and by keyboard, and with no sound (show the line if `silent()`).
+- Show Thai script only where reading is the point. Romanised Thai is the default.
+- Where new Thai is shown after an answer or in a list, add `unsure(line)` beside it.
+- Colours come from the existing CSS variables (`--paper`, `--board`, `--cloth`…) and classes (`card`, `opts`, `rows`, `ex`, `note`, `hint`, `lead`, `ask`, `go`, `soft wide`, `link`). No new fonts, no emoji, no gradients.
+- Reward effort lightly: the drill does this for you. No streaks, timers, lives or lost points.
+
+## Words on screen
+
+Plain British English, short sentences, second person, sentence case, curly apostrophes (’). Say what to do. No linguistics terms ("classifier", "particle", "phoneme"); say "counting word", "small word", "sound". No exclamation marks. Don't mention features, tests or code.
+
+## Writing Thai
+
+- Everyday spoken Bangkok Thai that a real person would say in that situation. Not textbook, not translated English. If you aren't confident that a line is natural and correct, choose a simpler line you are sure of. Fewer good lines beat many doubtful ones.
+- The player's own lines are written with ผม and ครับ. Other people use the particles that suit them.
+- Romanisation follows `SPELLING` in `game/words.js` exactly. The same Thai word is always spelt the same way: search `game/*.js` for how it's already written before inventing a spelling. Spaces separate words; hyphens join syllables of one word. Vowels carry their tone mark: à low, â falling, á high, ǎ rising, nothing for mid. Work out each tone from the Thai spelling (class, live or dead ending, tone mark), then check it again.
+- `node tests/rom.js` and `node tests/gl.js` check the game's lines for mixed spellings and words with no meaning. Every word in a line that can be tapped needs a meaning, either in the word lists or in `game/gloss.js` (row: `romanised|Thai|meaning`). Put new rows in the gloss file named in your task, not in `gloss.js`.
+- List anything you are less than sure of in your final report, with the reason.
+- Nothing about real private people. No brand names beyond those already used, no politics or monarchy, nothing sexual, no alcohol drills.
+
+## Tests
+
+Write `tests/<name>.js` with `tests/lib.js`, covering phone and laptop: opening, right and wrong answers, finishing, what is saved, and that the page doesn't scroll sideways. Prove it can fail: break the feature on purpose once and see the test go red. Look at your own screenshots and fix what looks wrong. Several agents share this machine, so run only your own test plus `content.js`, `rom.js` and `gl.js`, not the whole suite, and never leave processes running.
+
+## Finishing
+
+Commit on your branch with a clear message ending with the two attribution lines in `.gitmessage`. Don't push, don't touch other branches, don't publish anything. Report briefly: files changed, how it works, test results, doubts about the Thai.

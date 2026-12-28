@@ -15,7 +15,7 @@ const ACT={close:closeSheet,speak:b=>say(b.dataset.t),say:b=>item(b.dataset.id),
  gloss,flip:b=>{b.parentNode.outerHTML=`<p>${esc(b.dataset.t)}</p>`},subs:()=>{setS('subs',!S.set.subs);chat.draft=$('#line')?.value||'';paintChat()},'talk-skip':skipTalk,
  more:b=>qty(b.dataset.id,1),less:b=>qty(b.dataset.id,-1),'order-give':giveOrder,'order-next':()=>{ord.i++;ord.done=0;nextOrder()},errands:errandSheet,errand:b=>errandGo(+b.dataset.i),
  mic:b=>listen($('#'+b.dataset.for),b,b.dataset.e)};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled){if(hunt&&/^(plot|letter|talk-menu)$/.test(b.dataset.act)&&b.closest('#scene'))return toast('Keep looking, or press Stop.');ACT[b.dataset.act]?.(b)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled){if(hunt&&/^(plot|letter|talk-menu)$/.test(b.dataset.act)&&b.closest('#scene'))return toast('Keep looking, or press Stop.');(ACT[b.dataset.act]||EXTRA[b.dataset.act])?.(b)}});
 document.addEventListener('keydown',e=>{const b=e.target.closest?.('g[data-act]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ACT[b.dataset.act]?.(b)}
  if(e.key==='Enter'&&!e.isComposing){if(e.target.id==='line')send();if(e.target.id==='try'&&!$('[data-act=reveal-say]').hidden)revealSay()}});
 document.addEventListener('input',e=>{if(e.target.id==='find')book(e.target.value);if(e.target.id==='line'&&chat)chat.draft=e.target.value});
@@ -29,6 +29,7 @@ S=tidy(merge(blank(),local.get()));
 const boot=d=>{render();if(d?.chat){chat=d.chat;chat.busy=false;if(chat.msgs.at(-1)?.who==='me')chat.err='The page was updated. Your chat is still here.';paintChat()}};
 const hot=self.claude?.hot;hot?.snapshot?.(()=>({chat:chat&&screen==='chat'?chat:null}));
 render();if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+if(FEATS.length)setTimeout(()=>more().catch(()=>{}),2500);
 setTimeout(settle1,self.claude?.use?6000:0);
 if(self.claude?.use){connect();
  const got=(n,f)=>claude.use(n).then(x=>{if(x){f(x);if(screen==='sound')soundCheck();if(screen==='talks')closeSheet()}}).catch(()=>{});

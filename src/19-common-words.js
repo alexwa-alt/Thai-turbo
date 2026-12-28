@@ -1,0 +1,5 @@
+/* ---------- the commonest words, which belong to no single place (COMMON_SETS in common.js) ---------- */
+const commonSets=()=>Object.keys(COMMON_SETS).map(t=>{const l=WORDS.filter(w=>w.set===t);return {t,l,n:l.filter(w=>known(w.id)).length}});
+function commonStart(){const s=commonSets(),all=s.reduce((a,x)=>a+x.l.length,0),n=s.reduce((a,x)=>a+x.n,0);
+ sheet('common','Everyday words',`<p class="lead">Small words that turn up in almost every conversation. Each one comes inside a phrase you can use as it is.</p>${progressBar(n,all)}${n<all?`<button class="go" data-act="common-go">Learn the next ${Math.min(5,all-n)}</button>`:''}${s.map(x=>`<h3>${esc(x.t)}</h3><p class="wordrun">${x.l.map(w=>`<button class="link ${known(w.id)?'':'dim'}" data-act="say" data-id="${w.id}">${esc(w.rom)}</button> <small>${esc(w.en)}</small>`).join('<br>')}</p>`).join('')}`)}
+feature({id:'common',title:'Everyday words',group:'Words',sub:()=>{const s=commonSets(),n=s.reduce((a,x)=>a+x.n,0),all=s.reduce((a,x)=>a+x.l.length,0);return n<all?`${n} of ${all} met`:`All ${all} met`},start:commonStart,act:{'common-go':()=>startMeet('common',5)}});

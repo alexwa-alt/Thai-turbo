@@ -1,0 +1,29 @@
+/* ---------- extra activities: each can be switched off alone, and brings its own screens and cards ---------- */
+// To add one, call feature({...}) from a file of its own (src/2x-name.js):
+//   id, title, sub (text or a function), group   how it is listed under Extra practice
+//   start()        opens it. Content comes from data/ by way of self.MORE, which is ready by then
+//   here(place)    optional: text for the button in a place, or '' if there is nothing for it there. startHere(place) opens it
+//   act            its buttons, {name: button=>...}, as in ACT
+//   skills         its review cards, {skill:{live:id=>bool, card:(id,title,opts)=>..., item:id=>({th,rom}), after:id=>html, miss:id=>html}}
+const FEATS=[], SKILLS={}, EXTRA={};
+const DOWN=new Set([]); // put an id here to switch a faulty activity off for everybody
+const on=id=>!DOWN.has(id)&&!S.set['off_'+id];
+function feature(f){FEATS.push(f);Object.assign(EXTRA,f.act);for(const k in f.skills)SKILLS[k]={...f.skills[k],feat:f.id}}
+// more.js holds the content. A file in data/ can add meanings for its own lines: (MORE.gloss??=[]).push(`romanised|Thai|meaning`). It arrives after the home screen, or when something first needs it.
+let moreJob;
+function more(){return moreJob??=(async()=>{for(let n=0;;n++){try{await new Promise((ok,no)=>{const s=document.createElement('script');s.src='more.js';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});break}catch{if(n===4){moreJob=null;throw new Error('no content')}await again(n)}}
+ for(const t of MORE.gloss||[])addGloss(glossRows(t));for(const f of FEATS)f.ready?.();if(!$('#sheet').open)render()})()}
+// Small facts each activity keeps for itself, saved with everything else. Keys start with the activity's id.
+const keep=k=>S.x[k]||{}, setKeep=(k,o)=>{S.x[k]={...S.x[k],...o,t:now()};save()};
+// New Thai carries this mark until it is listed in data/checked.js. One tap puts it on the tutor list.
+const checked=th=>!!self.MORE?.checked?.includes(th);
+const unsure=l=>!l||checked(l.th)?'':Object.values(S.tutor).some(x=>!x.gone&&x.th===l.th)?'<span class="unchk">On your tutor list</span>':`<button class="unchk" data-act="flag" data-th="${esc(l.th)}" data-rom="${esc(l.rom)}" data-en="${esc(l.en)}">Not checked yet</button>`;
+Object.assign(EXTRA,{flag:b=>{addTutor(b.dataset);b.outerHTML='<span class="unchk">On your tutor list</span>'},
+ practice:()=>practice(),'visit-more':()=>practice(place),feat:async b=>{const f=FEATS.find(f=>f.id===b.dataset.id),p=b.dataset.p;try{if(!self.MORE)sheet('wait',f.title,'<p class="lead">Fetching it…</p>');await more();p?f.startHere(p):f.start()}catch(e){sheet('wait',f.title,`<p class="err" role="alert">That didn’t load. Check your connection and try again.</p><button class="go" data-act="feat" data-id="${f.id}"${p?` data-p="${p}"`:''}>Try again</button>`)}},
+ switches:()=>switches(),'switch':b=>{setS('off_'+b.dataset.id,on(b.dataset.id)?1:0);switches()}});
+const txt=x=>typeof x==='function'?x():x||'';
+const hereFor=p=>self.MORE?FEATS.filter(f=>on(f.id)&&f.here?.(p)):[];
+function practice(p){const row=(f,s)=>`<button data-act="feat" data-id="${f.id}"${p?` data-p="${p}"`:''}><strong>${f.title}</strong><small>${s}</small></button>`;
+ if(p)return sheet('practice',`More practice ${placeAt(p)}`,`<div class="rows">${hereFor(p).map(f=>row(f,f.here(p))).join('')}</div>`);
+ const l=FEATS.filter(f=>f.start&&on(f.id));sheet('practice','Extra practice',[...new Set(l.map(f=>f.group))].map(g=>`<h3>${g}</h3><div class="rows">${l.filter(f=>f.group===g).map(f=>row(f,txt(f.sub))).join('')}</div>`).join(''))}
+function switches(){const y=$('#body').scrollTop,was=screen;sheet('switches','Turn activities on or off',`<p class="lead">If one of the newer activities misbehaves or isn’t for you, switch it off here. Your progress in it is kept.</p><div class="rows">${FEATS.filter(f=>!DOWN.has(f.id)).map(f=>`<button data-act="switch" data-id="${f.id}" role="switch" aria-checked="${on(f.id)}" class="${on(f.id)?'':'offed'}"><strong>${f.title}</strong><small>${on(f.id)?'On':'Off'}</small></button>`).join('')}</div><button class="go" data-act="menu">Back to the Menu</button>`);if(was==='switches')$('#body').scrollTop=y}

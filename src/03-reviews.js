@@ -5,6 +5,6 @@ const unpack=c=>{const {t,...x}=c;return {...x,due:new Date(c.due),last_review:c
 const fresh=(due=now())=>({...pack(FSRS.createEmptyCard(new Date(due)))});
 function grade(k,r){S.cards[k]=pack((S.set.light?LIGHT:F).next(S.cards[k]?unpack(S.cards[k]):FSRS.createEmptyCard(),new Date(),r).card)}
 const parts=k=>{const i=k.lastIndexOf('.');return [k.slice(0,i),k.slice(i+1)]};
-const live=k=>{const [id,s]=parts(k);return SYM.has(s)?LETTERS.some(l=>l.c===id):s==='lword'?!!BY[id]:s==='fix'?S.fixes[id]&&!S.fixes[id].gone:!!word(id)};
+const live=k=>{const [id,s]=parts(k),x=SKILLS[s];return x?on(x.feat)&&!!self.MORE&&x.live(id):SYM.has(s)?LETTERS.some(l=>l.c===id):s==='lword'?!!BY[id]:s==='fix'?S.fixes[id]&&!S.fixes[id].gone:!!word(id)};
 const due=()=>Object.keys(S.cards).filter(k=>S.cards[k].due<=now()&&live(k)).sort((a,b)=>S.cards[a].due-S.cards[b].due);
 
