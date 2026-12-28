@@ -11,7 +11,7 @@ MORE.signs=`
 ตาก|dtàag|Tak, a province in the north|taxi|b|bpàag,dtaa,mâag
 ตลาด|dtà-làad|market|market|w|dtà-lòhd,dtà-lòg
 ตลาดปลา|dtà-làad bplaa|fish market|market|b|dtà-làad yaa,dtà-lòhd bpee
-ไตปลา|dtai-bplaa|fish-innards sauce, for a hot southern curry|food|m|dtaa bplaa,kài bplaa
+ไตปลา|dtai-bplaa|fish-innards sauce, for a hot southern curry|market|m|dtaa bplaa,kài bplaa
 น่าน|nâan|Nan, a province in the north|taxi|b|nâa,mâan,nân
 ม่าน|mâan|curtains|mall|w|nâan,bâan,mâag
 ไก่|gài|chicken|food|m|kài,bpai,gàe
@@ -67,7 +67,6 @@ MORE.signs=`
 ยาแก้ไอ|yaa-gâe-ai|cough medicine|pharm|p|yaa-gâe-bpùad,yaa-gâe-páe
 ปู|bpuu|crab|market|m|duu,nguu,bpee
 ดูดวง|duu duang|fortune telling|market|n|duu daao,duu dtua
-อู่|ùu|garage, for repairs|garage|w|yùu,dtûu
 ลูกอม|lûug-om|boiled sweets|super|p|lûug óhd,lûug mǎa
 สด|sòd|fresh|market|m|sòb,mòd,lód
 นมสด|nom sòd|fresh milk|cafe|k|nom mòd,nom yen
@@ -95,7 +94,6 @@ MORE.signs=`
 ห้ามเลี้ยวขวา|hâam líaw kwǎa|no right turn|taxi|r|hâam líaw sáai,hâam líang kwaai
 สายไหม|sǎai-mǎi|candyfloss|market|n|sǔay mái,sài mái
 ข้าวเหนียว|kâaw-nǐaw|sticky rice|market|m|kâaw kǐaw,kâaw gào
-วัด|wád|temple|temple|w|wan,bàd,wâad
 รับบัตร|ráb bàd|take a ticket (going into a car park)|mall|b|ráb dtàd,gèb bàd
 ตัดแว่น|dtàd wâen|glasses made|mall|b|dtàd phǒm,dtàd sùud
 ตลาดนัด|dtà-làad nád|street market held on set days|market|n|dtà-làad náam,dtà-làad sòd
@@ -108,7 +106,7 @@ MORE.signs=`
 ทางม้าลาย|taang-máa-laai|zebra crossing|taxi|b|taang maa bâan,taang maa dtà-làad
 ทองหล่อ|tohng-lòh|Thong Lo, an area and BTS station|bts|b|klohng-dtoei,sǒng lóh
 ร้านทอง|ráan tohng|gold shop|market|r|ráan dohng,ráan kǒhng
-นวดไทย|nûad tai|Thai massage|massage|w|nûad táo,nûad lài
+นวดไทย|nûad tai|Thai massage|massage|w|nûad táao,nûad lài
 ทางด่วน|taang-dùan|expressway|taxi|b|taang dtan,taang doen
 สั่งที่นี่|sàng têe-nêe|order here|cafe|k|sòng têe-nêe,nâng têe-nêe
 เย็น|yen|iced|cafe|k|bpen,len,hěn
@@ -128,10 +126,10 @@ MORE.signs=`
 มะนาว|má-naao|limes|market|m|mâi nǎao,má-práao
 มะละกอ|má-lá-goh|papaya|market|m|má-gòhg,má-lí
 ระวัง|rá-wang|be careful|condo|r|rá-kang,rá-yohng,rá-wàang
-ระวังต่างระดับ|rá-wang dtàang rá-dàb|careful: uneven floor|bts|r|rá-wang dtòg rá-biang,rá-wang taang kóhng
+ระวังพื้นต่างระดับ|rá-wang púen dtàang rá-dàb|careful: uneven floor|bts|r|rá-wang púen lûen,rá-wang taang dtàang bprà-têed
 จองแล้ว|johng láew|reserved|food|p|jòhd láew,jàai láew
 ห้ามจอด|hâam jòhd|no parking|condo|r|hâam johng,hâam jàb
-จอดรับส่ง|jòhd ráb sòng|stop here to pick up or drop off|hospital|b|johng láew sòng,jàd sòng dùan
+จุดรับส่ง|jùd ráb sòng|pick-up and drop-off point|hospital|b|jòhd láew sòng,jàd sòng dùan
 จ่ายยา|jàai yaa|medicines given out here|clinic|g|jàai láew,hǎa yaa
 อาหารเจ|aa-hǎan jay|food with no meat, for the vegetarian festival|food|r|aa-hǎan jeen,aa-hǎan yen
 ใหม่|mài|new|mall|r|hâi,nǎi,yài
@@ -140,7 +138,7 @@ MORE.signs=`
 สินค้าใหม่|sǐn-káa mài|new products|super|r|sǐn-káa mòd,sǐn-káa tai
 เปิด|bpòed|open|cafe|g|bpìd,gòed
 ปิด|bpìd|closed|cafe|r|bpòed,dtìd
-คลินิก|klí-nìg|clinic|clinic|g|bpíg-níg,klaa-sìg
+คลินิก|klí-nìg|clinic|clinic|g|bpìg-níg,klaa-sìg
 บัตรคิว|bàd-kiw|queue tickets|bank|b|dtàd kiw,bàd dtem
 แลกเงิน|lâeg ngoen|money changed|bank|b|jàeg ngoen,jàai ngoen
 จ่ายเงิน|jàai ngoen|pay here|super|b|dâai ngoen,lâeg ngoen
@@ -153,7 +151,7 @@ MORE.signs=`
 เสื้อยืด|sûea-yûed|T-shirts|mall|m|sǔea yuen,sûea yeen
 เนื้อย่าง|núea yâang|grilled beef|food|n|mǔu yâang,núea nûm
 ตรวจคนเข้าเมือง|dtrùad khon kâo mueang|immigration|immig|b|dtrùad kǒhng kâo mueang,dtam-rùad nai mueang
-พักเที่ยง|pág tîang|closed for lunch|bank|p|pàg yâang,pág têe-nêe
+พักเที่ยง|pág tîang|closed for lunch|immig|p|pàg yâang,pág têe-nêe
 ห้ามพิง|hâam ping|do not lean here|bts|r|hâam tíng,hâam bpîng,hâam ying
 กะเพรา|gà-prao|stir-fry with holy basil|food|k|grà-bpǎo,má-práao
 สะพานควาย|sà-paan-kwaai|Saphan Khwai, an area and BTS station|bts|b|sà-paan-dtàag-sǐn,sà-paan kwǎa
@@ -161,7 +159,7 @@ MORE.signs=`
 ให้เช่า|hâi châo|for rent|condo|g|hâi kâo,hâi kâaw
 บ้านเช่า|bâan châo|house for rent|hdoor|r|bâan gào,bâan rao
 ชาย|chaai|men|mall|b|chaa,yaai,sǎai
-ชำระเงิน|cham-rá ngoen|pay here|bank|b|chûay ráb ngoen,chà-ná ngoen
+ชำระเงิน|cham-rá ngoen|pay here|bank|b|chûay ráb ngoen,chá-ná ngoen
 ห้องน้ำ|hôhng-náam|toilets|mall|b|hôhng nohn,hôhng yaa
 น้ำแข็ง|nám-kǎeng|ice|market|b|nám gaeng,nám daeng
 น้ำดื่ม|nám-dùem|drinking water|gym|b|nám-sôm,nám daeng

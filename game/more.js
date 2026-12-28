@@ -272,6 +272,387 @@ MORE.chapters=[
 ];
 // Thai that a Thai speaker has checked. Add the Thai line or word here, exactly as written, and its "Not checked yet" mark disappears.
 MORE.checked=[];
+// CONTENT ONLY. Counting things: which counting word goes with what.
+// One set per counting word: id, th, rom | share: what these things have in common, honestly | near: sets that could also be right for some of these things, so they are never offered as wrong answers
+// an:1 means อัน is an acceptable fallback in speech for these things | times:1 means the set counts occasions, not things
+// items, one per row. A word from the word lists: id|English for several of them. Any other word: id|Thai|romanised|English|English for several|picture
+//   A ~ before the id turns the set's an rule round for that one thing (~kwaai: never อัน, although its set allows it). A picture that starts with @ is a person's portrait
+// use: whole requests and questions, said by the player unless the ending shows otherwise. A noun followed by a number and the counting word also gives a wrong-order answer
+{const l=(th,rom,en)=>({th,rom,en});
+ const items=t=>t.trim().split('\n').map(r=>{let [id,...c]=r.split('|');const flip=id[0]==='~';if(flip)id=id.slice(1);return c.length===1?{id,flip,many:c[0]}:{id,flip,th:c[0],rom:c[1],en:c[2],many:c[3],pic:c[4]}});
+MORE.count=[
+{id:'dtua',th:'ตัว',rom:'dtua',an:1,near:['krueang','an'],
+ share:'Animals, clothes and furniture: things with a body, or with arms and legs. Fans, speakers and guitars are in the group too, so the rule isn’t perfect.',
+ items:items(`
+gaoii|chairs
+dto|tables
+suea|shirts
+gaanggeeng|pairs of trousers
+grabprohng|skirts
+~kwaai|buffalo
+~gai|chickens
+~cat|แมว|maew|cat|cats|cat
+sohfaa|sofas
+giitaa|guitars`),
+ use:[l('เอาเสื้อสองตัวครับ','ao sûea sǒng dtua khráb','I’ll take two shirts, please.'),l('เอาสามตัวนี้ครับ','ao sǎam dtua née khráb','I’ll take these three shirts.'),l('เอาตัวไหนดีครับ','ao dtua nǎi dee khráb','Which shirt shall I get?')]},
+{id:'an',th:'อัน',rom:'an',near:['dtua','bai','chin','kan','lem'],
+ share:'Small objects that have no special counting word of their own. It’s also the safe choice when you don’t know the right one, but never for people or animals.',
+ items:items(`
+maikwaen|coat hangers
+kaikuang|screwdrivers
+kohn|hammers
+dtaliw|spatulas
+tabpee|ladles
+kiang|chopping boards
+tiibpidtaa|eye masks
+maitao|walking sticks`),
+ use:[l('เอาไม้แขวนเสื้อห้าอันครับ','ao mái-kwǎen-sûea hâa an khráb','I’ll take five coat hangers, please.'),l('เอาสามอันนี้ครับ','ao sǎam an née khráb','I’ll take these three hangers.'),l('ใช้อันไหนดีครับ','chái an nǎi dee khráb','Which screwdriver should I use?')]},
+{id:'bai',th:'ใบ',rom:'bai',an:1,near:['luug','paen','an','kuad','gaew','jaan','tung','glohng'],
+ share:'Things that hold something, such as bags, pots and plates, and also cards and tickets. Hats and pillows are in the group too, for no obvious reason.',
+ items:items(`
+grabpao|bags
+jaan|plates
+muag|hats
+mohn|pillows
+moh|pots
+grata|woks
+btua|tickets
+bad|cards
+grabpaodoentaang|suitcases`),
+ use:[l('ขอจานสองใบครับ','kǒh jaan sǒng bai khráb','Could I have two plates, please?'),l('เอาใบนี้ครับ','ao bai née khráb','I’ll take this bag.'),l('ใบไหนถูกกว่าครับ','bai nǎi tùug gwàa khráb','Which bag is cheaper?')]},
+{id:'gaew',th:'แก้ว',rom:'gâew',near:['kuad','tung','glohng','bai'],
+ share:'Drinks served in a glass or a cup. You count the container, so the same water in a bottle takes a different word.',
+ items:items(`
+coffee|กาแฟ|gaa-fae|coffee|cups of coffee|gaew
+icedtea|ชาเย็น|chaa-yen|Thai iced tea|glasses of iced tea|
+orangejuice|น้ำส้ม|nám-sôm|orange juice|glasses of orange juice|
+naam|glasses of water
+nom|glasses of milk`),
+ use:[l('ขอกาแฟสองแก้วครับ','kǒh gaa-fae sǒng gâew khráb','Two coffees, please.'),l('ขอน้ำอีกแก้วครับ','kǒh náam ìig gâew khráb','Another glass of water, please.'),l('แก้วละเท่าไหร่ครับ','gâew lá tâo-rài khráb','How much is it for a glass?')]},
+{id:'kuad',th:'ขวด',rom:'kùad',near:['gaew','tung','glohng','bai'],
+ share:'Liquids that come in a bottle: you count the bottles. An empty bottle is different, because then it’s a container and takes bai.',
+ items:items(`
+naam|bottles of water
+nambplaa|bottles of fish sauce
+yaasaphom|bottles of shampoo
+yaagaeai|bottles of cough medicine
+naamyaa|bottles of washing-up liquid
+naammannuad|bottles of massage oil`),
+ use:[l('เอาน้ำสองขวดครับ','ao náam sǒng kùad khráb','Two bottles of water, please.'),l('เอาขวดเล็กครับ','ao kùad lég khráb','I’ll have the small bottle.'),l('ขวดนี้เท่าไหร่ครับ','kùad née tâo-rài khráb','How much is this bottle?')]},
+{id:'khon',th:'คน',rom:'khon',living:1,near:[],
+ share:'People of every kind. It’s also the word for “person”. Monks are the exception: they’re counted with rûub.',
+ items:items(`
+doctor|หมอ|mǒh|doctor|doctors|@ploi
+changbpaa|plumbers
+kaeg|guests
+payaabaan|nurses
+friend|เพื่อน|pûean|friend|friends|@bee
+kid|เด็ก|dèg|child|children|
+teacher|ครู|kruu|teacher|teachers|`),
+ use:[l('มาสองคนครับ','maa sǒng khon khráb','There are two of us.'),l('มีลูกสามคนครับ','mee lûug sǎam khon khráb','I have three children.'),l('มากี่คนคะ','maa gèe khon khá','How many of you are there?')]},
+{id:'kan',th:'คัน',rom:'kan',near:['an'],
+ share:'Things you drive or push, and things you hold by a long handle, such as umbrellas, spoons and forks. Trains and planes take other words.',
+ items:items(`
+tagsii|taxis
+mohdtoesai|motorbikes
+dtugdtug|tuk-tuks
+jaggrayaan|bicycles
+graba|pickup trucks
+~rom|umbrellas
+~chohn|spoons
+~sohmfork|forks`),
+ use:[l('ขอร่มสองคันครับ','kǒh rôm sǒng kan khráb','Two umbrellas, please.'),l('คันนี้ไปสยามไหมครับ','kan née bpai sà-yǎam mái khráb','Does this bus go to Siam?'),l('คันไหนของคุณครับ','kan nǎi kǒhng khun khráb','Which car is yours?')]},
+{id:'lem',th:'เล่ม',rom:'lêm',an:1,near:['paen','an'],
+ share:'Books and anything bound like a book, and also knives, scissors, needles and candles. The two halves have nothing obvious in common, so learn both.',
+ items:items(`
+book|หนังสือ|nǎng-sǔe|book|books|
+notebook|สมุด|sà-mùd|notebook|notebooks|samudbanchee
+paadbpohd|passports
+menuu|menus
+meed|knives
+gangrai|pairs of scissors
+tianhohm|scented candles`),
+ use:[l('ขอเมนูสองเล่มครับ','kǒh may-nuu sǒng lêm khráb','Could we have two menus, please?'),l('ขอดูเล่มนั้นหน่อยครับ','kǒh duu lêm nán nòi khráb','Could I see that book, please?'),l('เล่มไหนสนุกครับ','lêm nǎi sà-nùg khráb','Which book is good fun?')]},
+{id:'jaan',th:'จาน',rom:'jaan',near:['tung','glohng','chin','bai'],
+ share:'Food served on a plate: you count the plates. Soup and noodles in broth come in a bowl, so they take chaam or tûay.',
+ items:items(`
+somdtam|plates of papaya salad
+friedrice|ข้าวผัด|kâaw-pàd|fried rice|plates of fried rice|
+padthai|ผัดไทย|pàd-tai|pad thai|plates of pad thai|
+chickenrice|ข้าวมันไก่|kâaw-man-gài|chicken rice|plates of chicken rice|
+basil|ผัดกะเพรา|pàd-gà-prao|stir-fry with holy basil|plates of basil stir-fry|`),
+ use:[l('ขอข้าวผัดสองจานครับ','kǒh kâaw-pàd sǒng jaan khráb','Two plates of fried rice, please.'),l('เอาส้มตำจานหนึ่งครับ','ao sôm-dtam jaan nùeng khráb','One plate of papaya salad, please.'),l('ขออีกจานครับ','kǒh ìig jaan khráb','Another plate of that, please.')]},
+{id:'luug',th:'ลูก',rom:'lûug',near:['bai','tung','glohng'],
+ share:'Round things, mostly fruit and balls. Bananas count too, though they aren’t round, and so does a car battery.',
+ items:items(`
+manaao|limes
+mango|มะม่วง|má-mûang|mango|mangoes|
+dtaengmoh|watermelons
+gluay|bananas
+coconut|มะพร้าว|má-práaw|coconut|coconuts|
+ball|ลูกบอล|lûug-bohn|ball|balls|
+baed|car batteries`),
+ use:[l('เอามะม่วงสามลูกครับ','ao má-mûang sǎam lûug khráb','Three mangoes, please.'),l('เอาสองลูกนี้ครับ','ao sǒng lûug née khráb','I’ll take these two mangoes.'),l('ลูกไหนสุกแล้วครับ','lûug nǎi sùg láew khráb','Which mango is ripe?')]},
+{id:'paen',th:'แผ่น',rom:'pàen',near:['bai','chin','lem','glohng','puen'],
+ share:'Flat, thin things: sheets of paper, slices of bread, tiles. Cards and tickets look as if they belong here, but they usually take bai.',
+ items:items(`
+paper|กระดาษ|grà-dàad|paper|sheets of paper|
+~plaaddtoe|sticking plasters
+~paentii|maps
+kanombpang|slices of bread
+tile|กระเบื้อง|grà-bûeang|tile|tiles|`),
+ use:[l('ขอกระดาษสองแผ่นครับ','kǒh grà-dàad sǒng pàen khráb','Two sheets of paper, please.'),l('เอาขนมปังสามแผ่นครับ','ao kà-nǒm-bpang sǎam pàen khráb','Three slices of bread, please.'),l('ขออีกแผ่นครับ','kǒh ìig pàen khráb','Another sheet of paper, please.')]},
+{id:'hohng',th:'ห้อง',rom:'hôhng',near:[],
+ share:'Every kind of room. The word simply repeats: two bedrooms is hôhng-nohn sǒng hôhng. A whole house takes lǎng.',
+ items:items(`
+bedroom|ห้องนอน|hôhng-nohn|bedroom|bedrooms|
+hohngnaam|bathrooms
+hohnglohng|fitting rooms
+classroom|ห้องเรียน|hôhng-rian|classroom|classrooms|
+meetingroom|ห้องประชุม|hôhng-bprà-chum|meeting room|meeting rooms|`),
+ use:[l('ขอสองห้องครับ','kǒh sǒng hôhng khráb','Two rooms, please.'),l('มีห้องนอนกี่ห้องครับ','mee hôhng-nohn gèe hôhng khráb','How many bedrooms are there?'),l('เอาห้องนี้ครับ','ao hôhng née khráb','I’ll take this room.')]},
+{id:'kuu',th:'คู่',rom:'kûu',near:[],
+ share:'Things that come in twos. One shoe on its own is kâang. Trousers and scissors are pairs in English but not in Thai.',
+ items:items(`
+rohngtaao|pairs of shoes
+tungtaao|pairs of socks
+dtagiab|pairs of chopsticks
+rohngtaaodtae|pairs of flip-flops
+glove|ถุงมือ|tǔng-mue|gloves|pairs of gloves|
+earring|ต่างหู|dtàang-hǔu|earrings|pairs of earrings|`),
+ use:[l('ขอตะเกียบสองคู่ครับ','kǒh dtà-gìab sǒng kûu khráb','Two pairs of chopsticks, please.'),l('เอารองเท้าคู่นี้ครับ','ao rohng-táao kûu née khráb','I’ll take this pair of shoes.'),l('คู่ไหนสวยกว่าครับ','kûu nǎi sǔay gwàa khráb','Which pair of shoes looks nicer?')]},
+{id:'chin',th:'ชิ้น',rom:'chín',an:1,near:['an','paen','glohng','jaan','tung','dtua'],
+ share:'Pieces and single items: a slice of cake, a spare part, a parcel. A slice of bread is flat and thin, so it takes pàen instead.',
+ items:items(`
+keg|pieces of cake
+pizza|พิซซ่า|píd-sâa|pizza|slices of pizza|
+sandwich|แซนด์วิช|saen-wíd|sandwich|sandwiches|
+friedchicken|ไก่ทอด|gài-tôhd|fried chicken|pieces of fried chicken|
+alai|spare parts
+pasadu|parcels
+naagaag|masks`),
+ use:[l('ขอเค้กสองชิ้นครับ','kǒh kég sǒng chín khráb','Two pieces of cake, please.'),l('เอาสามชิ้นนี้ครับ','ao sǎam chín née khráb','I’ll take these three pieces of cake.'),l('ชิ้นละเท่าไหร่ครับ','chín lá tâo-rài khráb','How much is it for a piece?')]},
+{id:'tung',th:'ถุง',rom:'tǔng',near:['glohng','gaew','kuad','jaan','chin','luug','bai'],
+ share:'Anything sold by the bag: you count the bags. A bag with nothing in it is just a container, so it takes bai.',
+ items:items(`
+namkaeng|bags of ice
+gunghaeng|bags of dried shrimp
+bpui|bags of fertiliser
+snack|ขนม|kà-nǒm|snack; sweet|bags of snacks|
+rawrice|ข้าวสาร|kâaw-sǎan|uncooked rice|bags of uncooked rice|
+fruit|ผลไม้|pǒn-lá-mái|fruit|bags of fruit|`),
+ use:[l('เอาน้ำแข็งสองถุงครับ','ao nám-kǎeng sǒng tǔng khráb','Two bags of ice, please.'),l('เอาถุงใหญ่ครับ','ao tǔng yài khráb','I’ll take the big bag.'),l('ถุงละเท่าไหร่ครับ','tǔng lá tâo-rài khráb','How much is it for a bag?')]},
+{id:'glohng',th:'กล่อง',rom:'glòhng',near:['tung','gaew','kuad','jaan','chin','paen','luug','bai'],
+ share:'Anything sold by the box or the carton: you count the boxes. Change the packet and the word changes with it.',
+ items:items(`
+pongsagfohg|boxes of washing powder
+nom|cartons of milk
+plaaddtoe|boxes of plasters
+naagaag|boxes of masks
+cookie|คุกกี้|kúg-gêe|biscuit; cookie|boxes of biscuits|
+tea|ชา|chaa|tea|boxes of tea|`),
+ use:[l('เอานมสองกล่องครับ','ao nom sǒng glòhng khráb','Two cartons of milk, please.'),l('เอากล่องเล็กครับ','ao glòhng lég khráb','I’ll take the small box.'),l('กล่องนี้เท่าไหร่ครับ','glòhng née tâo-rài khráb','How much is this box?')]},
+{id:'krang',th:'ครั้ง',rom:'kráng',times:1,near:[],
+ share:'Not things but occasions: how many times something happens. In everyday speech you’ll also hear tee used the same way.',
+ items:items(`
+ringbell|ตีระฆัง|dtee rá-kang|ring the bell|ring the bell|rakang
+takepill|กินยา|gin yaa|take medicine|take medicine|pill
+gonorth|ไปเชียงใหม่|bpai chiang-mài|go to Chiang Mai|go to Chiang Mai|
+washhands|ล้างมือ|láang mue|wash your hands|wash your hands|sabuu
+seedoctor|ไปหาหมอ|bpai hǎa mǒh|go to the doctor|go to the doctor|@ploi`),
+ use:[l('เคยไปเชียงใหม่สองครั้งครับ','koei bpai chiang-mài sǒng kráng khráb','I’ve been to Chiang Mai twice.'),l('ขออีกครั้งครับ','kǒh ìig kráng khráb','One more time, please.'),l('กินวันละสามครั้งค่ะ','gin wan lá sǎam kráng khâ','Take it three times a day.')]},
+{id:'krueang',th:'เครื่อง',rom:'krûeang',an:1,near:['dtua','bai'],
+ share:'Machines, mostly the kind you plug in, and phones. Fans and speakers usually take dtua, and cars take kan.',
+ items:items(`
+ae|air conditioners
+tiiwii|TVs
+krueangsagpaa|washing machines
+maikrowef|microwaves
+krueangbpan|blenders
+krueangchong|coffee machines
+phone|มือถือ|mue-tǔe|mobile phone|mobile phones|
+computer|คอมพิวเตอร์|kohm-piw-dtôe|computer|computers|`),
+ use:[l('ห้องนี้มีแอร์สองเครื่องครับ','hôhng née mee ae sǒng krûeang khráb','This room has two air conditioners.'),l('เครื่องนี้เสียครับ','krûeang née sǐa khráb','This washing machine is broken.'),l('เครื่องไหนดีกว่าครับ','krûeang nǎi dee gwàa khráb','Which phone is better?')]},
+{id:'puen',th:'ผืน',rom:'pǔen',an:1,near:['paen'],
+ share:'Pieces of cloth and mats that lie or hang flat: towels, blankets, curtains, flags. Once cloth is made into clothes it takes dtua.',
+ items:items(`
+paakonnuu|towels
+paahom|blankets
+paamaan|curtains
+prom|rugs
+tong|flags
+sueayohka|yoga mats`),
+ use:[l('ขอผ้าขนหนูสองผืนครับ','kǒh pâa-kǒn-nǔu sǒng pǔen khráb','Two towels, please.'),l('ผืนนี้นุ่มกว่าครับ','pǔen née nûm gwàa khráb','This blanket is softer.'),l('เอาผืนไหนดีครับ','ao pǔen nǎi dee khráb','Which rug shall I get?')]},
+{id:'sen',th:'เส้น',rom:'sên',an:1,near:[],
+ share:'Long, thin things that bend: belts, ropes, cables, necklaces. A tyre is in the group too, although it’s a ring.',
+ items:items(`
+kemkad|belts
+yaang|tyres
+saaichaad|charger cables
+cheuaggradohd|skipping ropes
+rope|เชือก|chûeag|rope|ropes|
+necklace|สร้อยคอ|sôi-koh|necklace|necklaces|`),
+ use:[l('เปลี่ยนยางสองเส้นครับ','bplìan yaang sǒng sên khráb','I need two tyres changed.'),l('เอาเข็มขัดเส้นนี้ครับ','ao kěm-kàd sên née khráb','I’ll take this belt.'),l('เส้นไหนยาวกว่าครับ','sên nǎi yaao gwàa khráb','Which cable is longer?')]},
+];
+(MORE.gloss??=[]).push(MORE.count.flatMap(s=>s.items).filter(i=>i.th&&!i.rom.includes(' ')).map(i=>`${i.rom}|${i.th}|${i.en}`).join('\n'));
+}
+(MORE.gloss??=[]).push(`kûu|คู่|pair; (counts things that come in twos)
+láang|ล้าง|wash
+chiang-mài|เชียงใหม่|Chiang Mai (a city)`);
+// CONTENT ONLY. Word families: words that share a part, so a new one can be guessed.
+// Family: id | parts: the shared part or parts | about: one sentence on how it works
+// Words: id|Thai|romanised|English|its parts, romanised=meaning, joined by +|example|romanised|English|note (optional)
+{const words=t=>t.trim().split('\n').map(r=>{const [id,th,rom,en,parts,ex,exr,exe,note]=r.split('|');return {id,th,rom,en,note,parts:parts.split('+').map(p=>p.split('=')),ex:{th:ex,rom:exr,en:exe}}});
+MORE.families=[
+{id:'jai',parts:[{th:'ใจ',rom:'jai',en:'heart; mind'}],
+ about:'Feelings and character. With jai at the end it’s usually how you feel. With jai at the front it’s usually what someone is like.',
+ words:words(`
+deejai|ดีใจ|dee-jai|glad|dee=good+jai=heart|ดีใจที่ได้เจอนะครับ|dee-jai têe dâai joe ná khráb|I’m glad to see you.
+siajai|เสียใจ|sǐa-jai|sad; sorry|sǐa=broken, lost+jai=heart|เสียใจด้วยนะครับ|sǐa-jai dûay ná khráb|I’m so sorry to hear that.|For sympathy. To apologise, say kǒh-tôhd.
+dtogjai|ตกใจ|dtòg-jai|startled|dtòg=fall+jai=heart|ตกใจหมดเลย|dtòg-jai mòd loei|You made me jump.
+sonjai|สนใจ|sǒn-jai|interested in|sǒn=take notice+jai=mind|ผมสนใจห้องนี้ครับ|phǒm sǒn-jai hôhng née khráb|I’m interested in this room.
+kaojai|เข้าใจ|kâo-jai|understand|kâo=enter+jai=mind|เข้าใจแล้วครับ|kâo-jai láew khráb|I understand now.
+naejai|แน่ใจ|nâe-jai|sure|nâe=certain+jai=mind|แน่ใจไหมครับ|nâe-jai mái khráb|Are you sure?
+dtangjai|ตั้งใจ|dtâng-jai|mean to; do on purpose|dtâng=set up+jai=mind|ขอโทษครับ ไม่ได้ตั้งใจ|kǒh-tôhd khráb. mâi dâai dtâng-jai|Sorry, I didn’t mean to.
+jaidee|ใจดี|jai-dee|kind|jai=heart+dee=good|ป้าใจดีมาก|bpâa jai-dee mâag|Auntie is very kind.|Turn it round and you get dee-jai, glad.
+jairohn|ใจร้อน|jai-róhn|hot-tempered; impatient|jai=heart+róhn=hot|เขาเป็นคนใจร้อน|káo bpen khon jai-róhn|He’s an impatient person.
+jaiyen|ใจเย็น|jai-yen|calm; patient|jai=heart+yen=cool|ครูใจเย็นมาก|kruu jai-yen mâag|The teacher is very patient.|Say jai-yen-yen to calm someone down.
+naamjai|น้ำใจ|náam-jai|kindness; generosity|náam=water+jai=heart|เขามีน้ำใจมาก|káo mee náam-jai mâag|She’s very kind and helpful.`)},
+{id:'naam',parts:[{th:'น้ำ',rom:'náam',en:'water; liquid'}],
+ about:'Almost anything liquid. At the front of a longer word it’s usually said short, as nám.',
+ words:words(`
+namkaeng|น้ำแข็ง|nám-kǎeng|ice|nám=water+kǎeng=hard|ไม่ใส่น้ำแข็งครับ|mâi sài nám-kǎeng khráb|No ice, please.
+nambplaa|น้ำปลา|nám-bplaa|fish sauce|nám=liquid+bplaa=fish|เติมน้ำปลาอีกหน่อย|dtoem nám-bplaa ìig nòi|Add a bit more fish sauce.
+namman|น้ำมัน|nám-man|oil; petrol|nám=liquid+man=oily|เติมน้ำมันก่อนนะ|dtoem nám-man gòhn ná|Let’s fill up with petrol first.
+namsom|น้ำส้ม|nám-sôm|orange juice|nám=water+sôm=orange|ขอน้ำส้มแก้วหนึ่งครับ|kǒh nám-sôm gâew nùeng khráb|An orange juice, please.
+namsub|น้ำซุป|nám-súb|broth|nám=water+súb=soup|น้ำซุปอร่อยมาก|nám-súb à-ròi mâag|The broth is delicious.
+namdtaa|น้ำตา|nám-dtaa|tears|nám=water+dtaa=eye|น้ำตาไหลเลย|nám-dtaa lǎi loei|I had tears running down my face.
+namhohm|น้ำหอม|nám-hǒhm|perfume|nám=water+hǒhm=smells nice|เขาชอบน้ำหอมกลิ่นนี้|káo chôhb nám-hǒhm glìn née|She likes the smell of this perfume.
+namnag|น้ำหนัก|nám-nàg|weight|nám=water+nàg=heavy|น้ำหนักขึ้นสองกิโล|nám-nàg kûen sǒng gì-loh|I’ve put on two kilos.|No water in this one. The parts don’t always explain a word.`)},
+{id:'rod',parts:[{th:'รถ',rom:'ród',en:'car; vehicle'}],
+ about:'Anything on wheels, from a trolley to a train. The second part says what kind.',
+ words:words(`
+rodfai|รถไฟ|ród-fai|train|ród=vehicle+fai=fire|ไปรถไฟดีกว่า|bpai ród-fai dee gwàa|It’s better to go by train.|The first trains ran on coal fires.
+rodfaifaa|รถไฟฟ้า|ród-fai-fáa|Skytrain; electric train|ród=vehicle+fai-fáa=electricity|นั่งรถไฟฟ้าเร็วกว่า|nâng ród-fai-fáa reo gwàa|Taking the Skytrain is faster.
+rodmay|รถเมล์|ród-may|bus|ród=vehicle+may=mail (from English)|รถเมล์คันนี้ไปสยามไหมครับ|ród-may kan née bpai sà-yǎam mái khráb|Does this bus go to Siam?
+roddtuu|รถตู้|ród-dtûu|minivan|ród=vehicle+dtûu=cupboard|เราเช่ารถตู้ไป|rao châo ród-dtûu bpai|We went in a hired minivan.
+roddtid|รถติด|ród-dtìd|traffic jam|ród=car+dtìd=stuck|วันนี้รถติดมาก|wan-née ród-dtìd mâag|The traffic is terrible today.
+rodpayaabaan|รถพยาบาล|ród-pá-yaa-baan|ambulance|ród=vehicle+pá-yaa-baan=nurse; to nurse|เรียกรถพยาบาลหน่อยครับ|rîag ród-pá-yaa-baan nòi khráb|Please call an ambulance.
+rodken|รถเข็น|ród-kěn|trolley|ród=vehicle+kěn=push|ขอรถเข็นหน่อยครับ|kǒh ród-kěn nòi khráb|Could I have a trolley, please?|Also a pushchair, a wheelchair or a street food cart.
+rodtua|รถทัวร์|ród-tua|long-distance coach|ród=vehicle+tua=tour (from English)|รถทัวร์ออกกี่โมงครับ|ród-tua òhg gèe mohng khráb|What time does the coach leave?`)},
+{id:'hohng',parts:[{th:'ห้อง',rom:'hôhng',en:'room'}],
+ about:'Every room is hôhng plus what you do in it or what it’s for.',
+ words:words(`
+hohngnaam|ห้องน้ำ|hôhng-náam|bathroom; toilet|hôhng=room+náam=water|ห้องน้ำอยู่ไหนครับ|hôhng-náam yùu nǎi khráb|Where’s the toilet, please?
+hohngnohn|ห้องนอน|hôhng-nohn|bedroom|hôhng=room+nohn=sleep|มีกี่ห้องนอนครับ|mee gèe hôhng-nohn khráb|How many bedrooms does it have?
+hohngkrua|ห้องครัว|hôhng-krua|kitchen|hôhng=room+krua=kitchen|ห้องครัวเล็กไปหน่อย|hôhng-krua lég bpai nòi|The kitchen is a bit small.
+hohngnanglen|ห้องนั่งเล่น|hôhng-nâng-lên|living room|hôhng=room+nâng-lên=sit and relax|พ่ออยู่ในห้องนั่งเล่น|pôh yùu nai hôhng-nâng-lên|Dad’s in the living room.
+hohngrian|ห้องเรียน|hôhng-rian|classroom|hôhng=room+rian=study|ครูอยู่ในห้องเรียน|kruu yùu nai hôhng-rian|The teacher is in the classroom.
+hohngbprachum|ห้องประชุม|hôhng-bprà-chum|meeting room|hôhng=room+bprà-chum=hold a meeting|ห้องประชุมอยู่ชั้นสาม|hôhng-bprà-chum yùu chán sǎam|The meeting room is on the third floor.
+hohnglohng|ห้องลอง|hôhng-lohng|fitting room|hôhng=room+lohng=try|ห้องลองอยู่ตรงไหนครับ|hôhng-lohng yùu dtrong nǎi khráb|Where’s the fitting room, please?
+hohngwaang|ห้องว่าง|hôhng-wâang|vacant room|hôhng=room+wâang=free|มีห้องว่างไหมครับ|mee hôhng-wâang mái khráb|Do you have any rooms free?
+hohngchugchoen|ห้องฉุกเฉิน|hôhng-chùg-chǒen|accident and emergency|hôhng=room+chùg-chǒen=emergency|ห้องฉุกเฉินไปทางไหนครับ|hôhng-chùg-chǒen bpai taang nǎi khráb|Which way is accident and emergency?`)},
+{id:'tee',parts:[{th:'ที่',rom:'têe',en:'place; thing for'}],
+ about:'Put têe in front of an action and you get the place where you do it, or the thing you do it with.',
+ words:words(`
+teejohdrod|ที่จอดรถ|têe-jòhd-ród|parking space|têe=place+jòhd=park+ród=car|มีที่จอดรถไหมครับ|mee têe-jòhd-ród mái khráb|Is there anywhere to park?
+teenohn|ที่นอน|têe-nohn|mattress; bed|têe=place+nohn=sleep|ที่นอนนุ่มมาก|têe-nohn nûm mâag|The mattress is very soft.
+teenang|ที่นั่ง|têe-nâng|seat|têe=place+nâng=sit|มีที่นั่งว่างไหมครับ|mee têe-nâng wâang mái khráb|Are there any free seats?
+teeyuu|ที่อยู่|têe-yùu|address|têe=place+yùu=be, live|ส่งที่อยู่มาหน่อยครับ|sòng têe-yùu maa nòi khráb|Send me the address, please.
+teetamngaan|ที่ทำงาน|têe-tam-ngaan|workplace|têe=place+tam-ngaan=work|ที่ทำงานไกลบ้านมาก|têe-tam-ngaan glai bâan mâag|My workplace is a long way from home.
+teechaad|ที่ชาร์จ|têe-cháad|charger|têe=thing for+cháad=charge|ขอยืมที่ชาร์จหน่อยครับ|kǒh yuem têe-cháad nòi khráb|Could I borrow a charger?
+teebpoedkuad|ที่เปิดขวด|têe-bpòed-kùad|bottle opener|têe=thing for+bpòed=open+kùad=bottle|มีที่เปิดขวดไหมครับ|mee têe-bpòed-kùad mái khráb|Have you got a bottle opener?
+teedin|ที่ดิน|têe-din|land|têe=place+din=soil|เขามีที่ดินเยอะ|káo mee têe-din yóe|He owns a lot of land.`)},
+{id:'kwaam',parts:[{th:'ความ',rom:'kwaam',en:'-ness'},{th:'การ',rom:'gaan',en:'-ing'}],
+ about:'These two turn words into things. As a rule, kwaam goes with qualities and feelings, and gaan goes with actions.',
+ words:words(`
+kwaamsug|ความสุข|kwaam-sùg|happiness|kwaam=-ness+sùg=happy|ขอให้มีความสุขนะครับ|kǒh hâi mee kwaam-sùg ná khráb|I hope you’ll be very happy.
+kwaamrag|ความรัก|kwaam-rág|love|kwaam=-ness+rág=to love|เพลงนี้เกี่ยวกับความรัก|playng née gìaw-gàb kwaam-rág|This song is about love.
+kwaamjing|ความจริง|kwaam-jing|truth|kwaam=-ness+jing=true|พูดความจริงเถอะ|pûud kwaam-jing tòe|Just tell the truth.
+kwaamruu|ความรู้|kwaam-rúu|knowledge|kwaam=-ness+rúu=know|เขามีความรู้เยอะ|káo mee kwaam-rúu yóe|He knows a great deal.
+kwaamkid|ความคิด|kwaam-kíd|idea; thought|kwaam=-ness+kíd=think|เป็นความคิดที่ดีครับ|bpen kwaam-kíd têe dee khráb|That’s a good idea.
+kwaamfan|ความฝัน|kwaam-fǎn|dream|kwaam=-ness+fǎn=to dream|มันเป็นความฝันของผม|man bpen kwaam-fǎn kǒhng phǒm|It’s my dream.
+gaanbaan|การบ้าน|gaan-bâan|homework|gaan=-ing; work+bâan=home|ยังไม่ได้ทำการบ้านเลย|yang mâi dâai tam gaan-bâan loei|I haven’t done my homework yet.|An older meaning: here gaan is “work”.
+gaandoentaang|การเดินทาง|gaan-doen-taang|travelling|gaan=-ing+doen-taang=travel|การเดินทางใช้เวลานาน|gaan-doen-taang chái way-laa naan|The journey takes a long time.
+gaanrian|การเรียน|gaan-rian|studying; studies|gaan=-ing+rian=study|การเรียนเป็นยังไงบ้าง|gaan-rian bpen yang-ngai bâang|How are your studies going?`)},
+{id:'chaang',parts:[{th:'ช่าง',rom:'châang',en:'skilled worker'},{th:'นัก',rom:'nág',en:'person who does it a lot'},{th:'คน',rom:'khon',en:'person'}],
+ about:'Three ways to name people by what they do. A châang works with their hands, a nág does it as a job or a serious interest, and khon is any person.',
+ words:words(`
+chaangfai|ช่างไฟ|châang-fai|electrician|châang=skilled worker+fai=electricity|เรียกช่างไฟมาดูหน่อย|rîag châang-fai maa duu nòi|Get an electrician to look at it.
+changbpaa|ช่างประปา|châang-bprà-bpaa|plumber|châang=skilled worker+bprà-bpaa=mains water|ต้องเรียกช่างประปา|dtông rîag châang-bprà-bpaa|We’ll have to call a plumber.
+chaangdtadphom|ช่างตัดผม|châang-dtàd-phǒm|barber; hairdresser|châang=skilled worker+dtàd-phǒm=cut hair|ช่างตัดผมคนนี้เก่งมาก|châang-dtàd-phǒm khon née gèng mâag|This barber is very good.
+chaangpaab|ช่างภาพ|châang-pâab|photographer|châang=skilled worker+pâab=picture|พี่เขาเป็นช่างภาพ|pêe káo bpen châang-pâab|He’s a photographer.
+nagrian|นักเรียน|nág-rian|pupil; school student|nág=person who does+rian=study|นักเรียนกลับบ้านแล้ว|nág-rian glàb bâan láew|The pupils have gone home.
+nagrohng|นักร้อง|nág-róhng|singer|nág=person who does+róhng=sing|นักร้องคนนี้เสียงดีมาก|nág-róhng khon née sǐang dee mâag|This singer has a great voice.
+nagtohngtiaw|นักท่องเที่ยว|nág-tôhng-tîaw|tourist|nág=person who does+tôhng-tîaw=travel for fun|ที่นี่นักท่องเที่ยวเยอะ|têe-nêe nág-tôhng-tîaw yóe|There are lots of tourists here.
+khonkab|คนขับ|khon-kàb|driver|khon=person+kàb=drive|คนขับใจดีมาก|khon-kàb jai-dee mâag|The driver was very kind.
+khonkai|คนไข้|khon-kâi|patient|khon=person+kâi=fever|วันนี้คนไข้เยอะมาก|wan-née khon-kâi yóe mâag|There are a lot of patients today.
+khonkaai|คนขาย|khon-kǎai|seller|khon=person+kǎai=sell|ถามคนขายก่อน|tǎam khon-kǎai gòhn|Ask the seller first.`)},
+{id:'raan',parts:[{th:'ร้าน',rom:'ráan',en:'shop'}],
+ about:'Every shop, café and restaurant is ráan plus what it sells or does.',
+ words:words(`
+raanaahaan|ร้านอาหาร|ráan-aa-hǎan|restaurant|ráan=shop+aa-hǎan=food|แถวนี้มีร้านอาหารไหมครับ|tǎew-née mee ráan-aa-hǎan mái khráb|Is there a restaurant near here?
+raangaafae|ร้านกาแฟ|ráan-gaa-fae|café|ráan=shop+gaa-fae=coffee|เจอกันที่ร้านกาแฟนะ|joe gan têe ráan-gaa-fae ná|See you at the café.
+raankaaiyaa|ร้านขายยา|ráan-kǎai-yaa|pharmacy|ráan=shop+kǎai=sell+yaa=medicine|ร้านขายยาปิดกี่โมงครับ|ráan-kǎai-yaa bpìd gèe mohng khráb|What time does the pharmacy close?
+raanguaydtiaw|ร้านก๋วยเตี๋ยว|ráan-gǔay-dtǐaw|noodle shop|ráan=shop+gǔay-dtǐaw=noodles|ร้านก๋วยเตี๋ยวนี้อร่อยมาก|ráan-gǔay-dtǐaw née à-ròi mâag|This noodle shop is really good.
+raandtadphom|ร้านตัดผม|ráan-dtàd-phǒm|barber’s; hairdresser’s|ráan=shop+dtàd-phǒm=cut hair|วันนี้ร้านตัดผมปิด|wan-née ráan-dtàd-phǒm bpìd|The barber’s is closed today.
+raannangsue|ร้านหนังสือ|ráan-nǎng-sǔe|bookshop|ráan=shop+nǎng-sǔe=book|ร้านหนังสืออยู่ชั้นสอง|ráan-nǎng-sǔe yùu chán sǒng|The bookshop is on the second floor.
+raansagpaa|ร้านซักผ้า|ráan-ság-pâa|laundry|ráan=shop+ság-pâa=wash clothes|แถวนี้มีร้านซักผ้าไหมครับ|tǎew-née mee ráan-ság-pâa mái khráb|Is there a laundry near here?
+raandohgmai|ร้านดอกไม้|ráan-dòhg-mái|flower shop|ráan=shop+dòhg-mái=flower|ร้านดอกไม้อยู่ข้างวัด|ráan-dòhg-mái yùu kâang wád|The flower shop is next to the temple.`)},
+{id:'krueang',parts:[{th:'เครื่อง',rom:'krûeang',en:'machine; set of things'}],
+ about:'Usually a machine, followed by what it does. In a few words it means a set of things instead.',
+ words:words(`
+krueangsagpaa|เครื่องซักผ้า|krûeang-ság-pâa|washing machine|krûeang=machine+ság-pâa=wash clothes|เครื่องซักผ้าเสียครับ|krûeang-ság-pâa sǐa khráb|The washing machine is broken.
+krueangbin|เครื่องบิน|krûeang-bin|plane|krûeang=machine+bin=fly|เครื่องบินออกกี่โมงครับ|krûeang-bin òhg gèe mohng khráb|What time does the plane leave?
+krueangbpan|เครื่องปั่น|krûeang-bpàn|blender|krûeang=machine+bpàn=spin, blend|เครื่องปั่นเสียงดังมาก|krûeang-bpàn sǐang dang mâag|The blender is very loud.
+krueangchong|เครื่องชงกาแฟ|krûeang-chong-gaa-fae|coffee machine|krûeang=machine+chong=brew+gaa-fae=coffee|ที่ทำงานมีเครื่องชงกาแฟ|têe-tam-ngaan mee krûeang-chong-gaa-fae|There’s a coffee machine at work.
+krueangkidlayg|เครื่องคิดเลข|krûeang-kíd-lâyg|calculator|krûeang=machine+kíd=think+lâyg=number|ขอยืมเครื่องคิดเลขหน่อยครับ|kǒh yuem krûeang-kíd-lâyg nòi khráb|Could I borrow a calculator?
+krueangduem|เครื่องดื่ม|krûeang-dùem|drinks|krûeang=set of things+dùem=drink|รับเครื่องดื่มอะไรดีคะ|ráb krûeang-dùem à-rai dee khá|What would you like to drink?
+krueangkian|เครื่องเขียน|krûeang-kǐan|stationery|krûeang=set of things+kǐan=write|เครื่องเขียนอยู่ชั้นสอง|krûeang-kǐan yùu chán sǒng|Stationery is on the second floor.
+krueangbprung|เครื่องปรุง|krûeang-bprung|seasonings|krûeang=set of things+bprung=season|เครื่องปรุงอยู่บนโต๊ะ|krûeang-bprung yùu bon dtó|The seasonings are on the table.`)},
+{id:'dtuu',parts:[{th:'ตู้',rom:'dtûu',en:'cupboard; cabinet'}],
+ about:'Anything like a cupboard or a big box you put things in or get things out of.',
+ words:words(`
+dtuuyen|ตู้เย็น|dtûu-yen|fridge|dtûu=cupboard+yen=cold|นมอยู่ในตู้เย็น|nom yùu nai dtûu-yen|The milk is in the fridge.
+dtuusueapaa|ตู้เสื้อผ้า|dtûu-sûea-pâa|wardrobe|dtûu=cupboard+sûea-pâa=clothes|แขวนไว้ในตู้เสื้อผ้า|kwǎen wái nai dtûu-sûea-pâa|Hang it in the wardrobe.
+dtuubplaa|ตู้ปลา|dtûu-bplaa|fish tank|dtûu=cabinet+bplaa=fish|ต้องล้างตู้ปลาแล้ว|dtông láang dtûu-bplaa láew|The fish tank needs cleaning.
+dtuujodmaai|ตู้จดหมาย|dtûu-jòd-mǎai|letterbox|dtûu=cabinet+jòd-mǎai=letter|ในตู้จดหมายไม่มีอะไร|nai dtûu-jòd-mǎai mâi mee à-rai|There’s nothing in the letterbox.
+dtuuatm|ตู้เอทีเอ็ม|dtûu-ay-tee-em|cash machine|dtûu=cabinet+ay-tee-em=ATM|แถวนี้มีตู้เอทีเอ็มไหมครับ|tǎew-née mee dtûu-ay-tee-em mái khráb|Is there a cash machine near here?
+tuukaai|ตู้ขายตั๋ว|dtûu-kǎai-dtǔa|ticket machine|dtûu=cabinet+kǎai=sell+dtǔa=ticket|ซื้อที่ตู้ขายตั๋วได้เลย|súe têe dtûu-kǎai-dtǔa dâai loei|You can buy one at the ticket machine.
+dtuunangsue|ตู้หนังสือ|dtûu-nǎng-sǔe|bookcase|dtûu=cupboard+nǎng-sǔe=book|ตู้หนังสือเต็มแล้ว|dtûu-nǎng-sǔe dtem láew|The bookcase is full.
+dtuuchae|ตู้แช่|dtûu-châe|drinks chiller (in a shop)|dtûu=cabinet+châe=keep chilled; soak|น้ำอยู่ในตู้แช่|náam yùu nai dtûu-châe|The water is in the chiller.`)},
+{id:'naa',parts:[{th:'หน้า',rom:'nâa',en:'face; front; season; page'}],
+ about:'A face, the front of something, a page or a time of year. The other part tells you which.',
+ words:words(`
+naarohn|หน้าร้อน|nâa-róhn|hot season|nâa=season+róhn=hot|หน้าร้อนปีนี้ร้อนมาก|nâa-róhn bpee née róhn mâag|This year’s hot season is really hot.
+naafon|หน้าฝน|nâa-fǒn|rainy season|nâa=season+fǒn=rain|หน้าฝนต้องมีร่ม|nâa-fǒn dtông mee rôm|You need an umbrella in the rainy season.
+naanaao|หน้าหนาว|nâa-nǎao|cool season|nâa=season+nǎao=cold|หน้าหนาวอากาศดี|nâa-nǎao aa-gàad dee|The weather is lovely in the cool season.
+naabaan|หน้าบ้าน|nâa-bâan|in front of the house|nâa=front+bâan=house|จอดหน้าบ้านได้เลย|jòhd nâa-bâan dâai loei|You can park in front of the house.
+kaangnaa|ข้างหน้า|kâang-nâa|up ahead; in front|kâang=side+nâa=front|จอดข้างหน้าครับ|jòhd kâang-nâa khráb|Stop just up ahead, please.
+naajoh|หน้าจอ|nâa-joh|screen|nâa=front+joh=screen|หน้าจอแตกแล้ว|nâa-joh dtàeg láew|The screen has cracked.
+naadtaa|หน้าตา|nâa-dtaa|looks; appearance|nâa=face+dtaa=eye|เขาหน้าตาดีมาก|káo nâa-dtaa dee mâag|He’s very good-looking.
+naamaa|หน้าม้า|nâa-máa|fringe (hair)|nâa=face+máa=horse|ตัดหน้าม้าด้วยไหมคะ|dtàd nâa-máa dûay mái khá|Shall I cut your fringe too?
+naaraeg|หน้าแรก|nâa-râeg|first page|nâa=page+râeg=first|ดูหน้าแรกก่อน|duu nâa-râeg gòhn|Look at the first page first.`)},
+{id:'kohng',parts:[{th:'ของ',rom:'kǒhng',en:'things'}],
+ about:'Things of one kind: things to eat, things to play with, things to give.',
+ words:words(`
+kohnggin|ของกิน|kǒhng-gin|things to eat|kǒhng=things+gin=eat|ซื้อของกินมาเยอะเลย|súe kǒhng-gin maa yóe loei|I’ve bought lots of things to eat.
+kohngkwan|ของขวัญ|kǒhng-kwǎn|present; gift|kǒhng=things+kwǎn=good spirits|ซื้อของขวัญให้แม่|súe kǒhng-kwǎn hâi mâe|I’m buying a present for Mum.
+kohngfaag|ของฝาก|kǒhng-fàag|small gift from a trip|kǒhng=things+fàag=leave with someone|มีของฝากมาให้|mee kǒhng-fàag maa hâi|I’ve brought you something from my trip.
+kohnglen|ของเล่น|kǒhng-lên|toy|kǒhng=things+lên=play|เก็บของเล่นด้วยนะ|gèb kǒhng-lên dûay ná|Put your toys away too.
+kohngwaan|ของหวาน|kǒhng-wǎan|dessert|kǒhng=things+wǎan=sweet|รับของหวานไหมคะ|ráb kǒhng-wǎan mái khá|Would you like dessert?
+kohngsod|ของสด|kǒhng-sòd|fresh food|kǒhng=things+sòd=fresh|ของสดอยู่ข้างใน|kǒhng-sòd yùu kâang-nai|The fresh food is inside.
+kohnggao|ของเก่า|kǒhng-gào|old things; antiques|kǒhng=things+gào=old|ร้านนี้ขายของเก่า|ráan née kǎai kǒhng-gào|This shop sells old things.
+kohngtae|ของแท้|kǒhng-táe|the real thing, not a fake|kǒhng=things+táe=genuine|ของแท้ไหมครับ|kǒhng-táe mái khráb|Is it genuine?`)},
+];
+(MORE.gloss??=[]).push(MORE.families.flatMap(f=>[...f.parts,...f.words]).map(w=>`${w.rom}|${w.th}|${w.en}`).join('\n'));
+}
+(MORE.gloss??=[]).push(`nág|นัก|person who does something a lot or as a job
+châo|เช่า|rent; hire
+tǎew-née|แถวนี้|around here
+láang|ล้าง|wash; clean
+kâang-nai|ข้างใน|inside
+dtàeg|แตก|crack; break`);
 // Fast ears: the careful form of a line, then how it sounds at everyday speed.
 // careful Thai | romanised | everyday Thai | romanised | English | careful form, everyday form, wrong form | kind of change | place it belongs to, or empty | note
 MORE.fastKinds={
@@ -366,6 +747,79 @@ bpà-dtuu|ปะตู|(bprà-dtuu without the r: door)
 gàb-bâan|กับบ้าน|(glàb-bâan without the l: go home)
 dì|ดิ|(everyday sound of sì: urges someone on)
 `);
+// CONTENT ONLY. "This week's mission": one small thing to do in Thai in real life.
+// id: never change one, the log uses it. do: the mission. say: lines to have ready, written with phǒm and khráb
+MORE.missions=[
+{id:'food',title:'Food and markets',list:[
+{id:'mango',do:'Ask a stallholder where the mangoes come from.',say:[L('มะม่วงมาจากไหนครับ','má-mûang maa jàag nǎi khráb?','Where do the mangoes come from?'),L('หวานไหมครับ','wǎan mái khráb?','Are they sweet?'),L('เอากิโลหนึ่งครับ','ao gì-loh nùeng khráb','I’ll take a kilo.')]},
+{id:'taste',do:'Ask to try a piece of fruit before you buy it.',say:[L('ขอชิมหน่อยได้ไหมครับ','kǒh chim nòi dâai mái khráb?','Can I try a bit?'),L('หวานดีครับ','wǎan dee khráb','It’s nice and sweet.')]},
+{id:'today',do:'Ask someone selling food what’s good today, and order it.',say:[L('วันนี้มีอะไรอร่อยครับ','wan-née mee à-rai à-ròi khráb?','What’s good today?'),L('อันนี้เผ็ดไหมครับ','an-née pèd mái khráb?','Is this one spicy?'),L('งั้นเอาอันนี้ครับ','ngán ao an-née khráb','I’ll have this one, then.')]},
+{id:'drink',do:'Order a drink exactly the way you like it, without pointing.',say:[L('ขอชาเย็นหวานน้อยครับ','kǒh chaa-yen wǎan-nói khráb','A Thai iced tea, less sweet, please.'),L('ไม่ใส่นมครับ','mâi sài nom khráb','No milk, please.'),L('กลับบ้านครับ','glàb-bâan khráb','To take away, please.')]},
+{id:'name',do:'Ask the name of a fruit or vegetable you don’t know.',say:[L('อันนี้เรียกว่าอะไรครับ','an-née rîag wâa à-rai khráb?','What’s this called?'),L('กินยังไงครับ','gin yang-ngai khráb?','How do you eat it?'),L('พูดอีกครั้งได้ไหมครับ','pûud ìig kráng dâai mái khráb?','Could you say that again?')]},
+{id:'open',do:'Ask a stallholder how late they stay open.',say:[L('เปิดทุกวันไหมครับ','bpòed túg-wan mái khráb?','Are you open every day?'),L('ขายถึงกี่โมงครับ','kǎai tǔeng gèe mohng khráb?','What time do you sell until?'),L('พรุ่งนี้มาใหม่ครับ','prûng-née maa mài khráb','I’ll come back tomorrow.')]},
+{id:'praise',do:'Tell a cook what you liked about the food.',say:[L('อร่อยมากครับ','à-ròi mâag khráb','That was delicious.'),L('ผมชอบน้ำซุปครับ','phǒm chôhb nám-súb khráb','I like the broth.'),L('แล้วจะมาอีกครับ','láew jà maa ìig khráb','I’ll come again.')]},
+{id:'spice',do:'Order a dish and say how spicy you want it.',say:[L('เผ็ดนิดเดียวครับ','pèd níd-diaw khráb','Just a tiny bit spicy, please.'),L('ไม่ใส่ผักชีครับ','mâi sài pàg-chee khráb','No coriander, please.'),L('ขอไข่ดาวด้วยครับ','kǒh kài-daao dûay khráb','A fried egg too, please.')]},
+{id:'half',do:'Buy something by weight and say how much you want.',say:[L('ขอครึ่งกิโลครับ','kǒh krûeng gì-loh khráb','Half a kilo, please.'),L('ทั้งหมดเท่าไหร่ครับ','táng-mòd tâo-rài khráb?','How much is it altogether?'),L('ไม่เอาถุงครับ','mâi ao tǔng khráb','I don’t need a bag.')]},
+{id:'ripe',do:'Ask a fruit seller to choose one that’s ready to eat today.',say:[L('ช่วยเลือกให้หน่อยครับ','chûay lûeag hâi nòi khráb','Could you choose one for me?'),L('กินวันนี้ได้เลยไหมครับ','gin wan-née dâai loei mái khráb?','Is it ready to eat today?')]},
+{id:'years',do:'Ask a stallholder if they have been selling there long.',say:[L('ขายที่นี่นานหรือยังครับ','kǎai têe-nêe naan rǔe yang khráb?','Have you been selling here long?'),L('วันนี้ขายดีไหมครับ','wan-née kǎai dee mái khráb?','Is business good today?'),L('ขอให้ขายดีนะครับ','kǒh hâi kǎai dee ná khráb','I hope it sells well.')]},
+{id:'bill',do:'Ask for the bill, how to pay and a receipt, all in Thai.',say:[L('คิดเงินด้วยครับ','kíd ngoen dûay khráb','Can I pay, please?'),L('สแกนได้ไหมครับ','sà-gaen dâai mái khráb?','Can I pay by scanning?'),L('ขอใบเสร็จด้วยครับ','kǒh bai-sèd dûay khráb','Could I have a receipt too?')]}]},
+{id:'go',title:'Getting around',list:[
+{id:'lights',do:'Ask a driver to stop after the traffic lights.',say:[L('ผ่านไฟแดงแล้วจอดได้เลยครับ','pàan fai-daeng láew jòhd dâai loei khráb','You can stop once we’re past the traffic lights.'),L('ตรงนี้ครับ','dtrong-née khráb','Right here, please.')]},
+{id:'soi',do:'Guide a driver to your door in Thai, turn by turn.',say:[L('เลี้ยวซ้ายซอยหน้าครับ','líaw sáai soi nâa khráb','Turn left at the next side street.'),L('ตรงไปอีกนิดครับ','dtrong bpai ìig níd khráb','Straight on a little further.'),L('จอดหน้าตึกเลยครับ','jòhd nâa dtùeg loei khráb','Stop right in front of the building.')]},
+{id:'traffic',do:'Ask a driver which way is quicker.',say:[L('วันนี้รถติดไหมครับ','wan-née ród-dtìd mái khráb?','Is the traffic bad today?'),L('ทางไหนเร็วกว่าครับ','taang nǎi reo gwàa khráb?','Which way is quicker?'),L('ไม่รีบครับ','mâi rêeb khráb','I’m not in a hurry.')]},
+{id:'driver',do:'Ask a driver how their day is going.',say:[L('วันนี้ขับทั้งวันเลยเหรอครับ','wan-née kàb táng wan loei rǒe khráb?','Have you been driving all day?'),L('เหนื่อยไหมครับ','nùeay mái khráb?','Are you tired?'),L('ขับรถดีๆ นะครับ','kàb-ród dee-dee ná khráb','Drive safely.')]},
+{id:'exit',do:'Ask station staff which exit you need.',say:[L('ไปตลาดออกทางไหนครับ','bpai dtà-làad òhg taang nǎi khráb?','Which way out is it for the market?'),L('ทางออกนี้มีลิฟต์ไหมครับ','taang-òhg née mee líb mái khráb?','Is there a lift at this exit?')]},
+{id:'bike',do:'Agree the fare with a motorbike taxi before you get on.',say:[L('ไปสถานีเท่าไหร่ครับ','bpai sà-tǎa-nee tâo-rài khráb?','How much is it to the station?'),L('ขอหมวกกันน็อกด้วยครับ','kǒh mùag-gan-nóg dûay khráb','Could I have a helmet too?'),L('ไปช้าๆ นะครับ','bpai cháa-cháa ná khráb','Go slowly, please.')]},
+{id:'way',do:'Ask a stranger the way, even if you already know it.',say:[L('ขอโทษครับ','kǒh-tôhd khráb','Excuse me.'),L('สถานีไปทางไหนครับ','sà-tǎa-nee bpai taang nǎi khráb?','Which way is the station?'),L('เดินไปได้ไหมครับ','doen bpai dâai mái khráb?','Can I walk there?')]},
+{id:'bus',do:'Ask on a bus whether it goes where you want.',say:[L('คันนี้ไปสยามไหมครับ','kan née bpai sà-yǎam mái khráb?','Does this one go to Siam?'),L('ลงป้ายไหนครับ','long bpâai nǎi khráb?','Which stop do I get off at?'),L('ถึงแล้วบอกด้วยนะครับ','tǔeng láew bòhg dûay ná khráb','Please tell me when we get there.')]},
+{id:'seat',do:'Offer someone your seat.',say:[L('เชิญนั่งครับ','choen nâng khráb','Please, have a seat.'),L('ผมยืนได้ครับ','phǒm yuen dâai khráb','I’m fine standing.'),L('ไม่เป็นไรครับ','mâi-bpen-rai khráb','It’s no trouble.')]},
+{id:'time',do:'Ask a driver how long the trip will take.',say:[L('ใช้เวลานานไหมครับ','chái way-laa naan mái khráb?','Will it take long?'),L('ประมาณกี่นาทีครับ','bprà-maan gèe naa-tee khráb?','About how many minutes?'),L('ไม่ขึ้นทางด่วนนะครับ','mâi kûen taang-dùan ná khráb','Not the expressway, please.')]},
+{id:'aircon',do:'Ask a taxi driver to turn the air con down.',say:[L('ช่วยเบาแอร์หน่อยได้ไหมครับ','chûay bao ae nòi dâai mái khráb?','Could you turn the air con down a bit?'),L('เย็นพอดีครับ','yen poh-dee khráb','That’s just right.')]}]},
+{id:'home',title:'Neighbours and home',list:[
+{id:'greet',do:'Greet a neighbour and ask one thing.',say:[L('สวัสดีครับ','sà-wàd-dee khráb','Hello.'),L('ไปไหนมาครับ','bpai nǎi maa khráb?','Where have you been? (a friendly hello)'),L('วันนี้ร้อนนะครับ','wan-née róhn ná khráb','It’s hot today, isn’t it?')]},
+{id:'guard',do:'Learn the name of the guard or someone at the front desk.',say:[L('พี่ชื่ออะไรครับ','pêe chûe à-rai khráb?','What’s your name? (to someone a bit older)'),L('ผมอยู่ชั้นห้าครับ','phǒm yùu chán hâa khráb','I live on the fifth floor.'),L('กินข้าวหรือยังครับ','gin kâaw rǔe yang khráb?','Have you eaten yet? (a friendly question)')]},
+{id:'parcel',do:'Ask whether a parcel has come for you.',say:[L('มีพัสดุของผมไหมครับ','mee pád-sà-dù kǒhng phǒm mái khráb?','Is there a parcel for me?'),L('ห้องสามศูนย์สองครับ','hôhng sǎam sǔun sǒng khráb','Room 302.')]},
+{id:'cleaner',do:'Thank a cleaner and say something about their work.',say:[L('สะอาดมากครับ','sà-àad mâag khráb','It’s very clean.'),L('เหนื่อยไหมครับ','nùeay mái khráb?','Are you tired?'),L('ขอบคุณมากครับ','kòhb-khun mâag khráb','Thank you very much.')]},
+{id:'pet',do:'Ask someone about their dog or cat.',say:[L('น่ารักจังเลยครับ','nâa-rág jang loei khráb','So cute.'),L('ชื่ออะไรครับ','chûe à-rai khráb?','What’s its name?'),L('จับได้ไหมครับ','jàb dâai mái khráb?','Can I stroke it?')]},
+{id:'plant',do:'Ask someone about a plant they look after.',say:[L('ต้นนี้ชื่ออะไรครับ','dtôn née chûe à-rai khráb?','What’s this plant called?'),L('ต้องรดน้ำทุกวันไหมครับ','dtông ród-náam túg-wan mái khráb?','Do you have to water it every day?'),L('สวยมากครับ','sǔay mâag khráb','It’s beautiful.')]},
+{id:'repair',do:'Report something broken at home, in Thai.',say:[L('แอร์ห้องผมเสียครับ','ae hôhng phǒm sǐa khráb','The air con in my flat is broken.'),L('ช่างมาได้เมื่อไหร่ครับ','châang maa dâai mûea-rài khráb?','When can the repair person come?'),L('ตอนเช้าสะดวกครับ','dtohn cháo sà-dùag khráb','Mornings are good for me.')]},
+{id:'lift',do:'Say something to a stranger in the lift.',say:[L('ชั้นไหนครับ','chán nǎi khráb?','Which floor?'),L('ไปทำงานเหรอครับ','bpai tam-ngaan rǒe khráb?','Off to work?'),L('ไปก่อนนะครับ','bpai gòhn ná khráb','I’ll be off, then.')]},
+{id:'share',do:'Give a neighbour or a guard something to eat.',say:[L('ผมซื้อขนมมาฝากครับ','phǒm súe kà-nǒm maa fàag khráb','I’ve brought you some snacks.'),L('ลองชิมดูครับ','lohng chim duu khráb','Have a taste.')]},
+{id:'bins',do:'Ask where to put bottles and rubbish in your building.',say:[L('ทิ้งขวดตรงไหนครับ','tíng kùad dtrong nǎi khráb?','Where do I put bottles?'),L('ต้องแยกไหมครับ','dtông yâeg mái khráb?','Do I need to separate things?'),L('เข้าใจแล้วครับ','kâo-jai láew khráb','I see.')]},
+{id:'local',do:'Ask a neighbour where they like to eat nearby.',say:[L('แถวนี้ร้านไหนอร่อยครับ','tǎew-née ráan nǎi à-ròi khráb?','Which place is good around here?'),L('ปกติสั่งอะไรครับ','bpòg-gà-dtì sàng à-rai khráb?','What do you usually order?'),L('เดี๋ยวไปลองครับ','dǐaw bpai lohng khráb','I’ll give it a try.')]}]},
+{id:'work',title:'Work and friends',list:[
+{id:'weekend',do:'Ask someone at work about their weekend.',say:[L('เสาร์อาทิตย์ไปไหนมาครับ','sǎo-aa-tíd bpai nǎi maa khráb?','Where did you go at the weekend?'),L('สนุกไหมครับ','sà-nùg mái khráb?','Was it fun?'),L('ผมอยู่บ้านครับ','phǒm yùu bâan khráb','I stayed at home.')]},
+{id:'lunch',do:'Ask someone to have lunch with you.',say:[L('ไปกินข้าวกันไหมครับ','bpai gin kâaw gan mái khráb?','Shall we go and eat?'),L('อยากกินอะไรครับ','yàag gin à-rai khráb?','What do you feel like eating?'),L('งั้นไปกันเลยครับ','ngán bpai gan loei khráb','Let’s go, then.')]},
+{id:'help',do:'Offer someone a hand.',say:[L('ให้ช่วยไหมครับ','hâi chûay mái khráb?','Would you like some help?'),L('เดี๋ยวผมทำให้ครับ','dǐaw phǒm tam hâi khráb','I’ll do it for you.'),L('ไม่เป็นไรครับ','mâi-bpen-rai khráb','It’s no trouble.')]},
+{id:'coffee',do:'Offer to get someone a coffee, and check how they like it.',say:[L('เอากาแฟไหมครับ','ao gaa-fae mái khráb?','Would you like a coffee?'),L('ร้อนหรือเย็นครับ','róhn rǔe yen khráb?','Hot or iced?'),L('เดี๋ยวผมซื้อให้ครับ','dǐaw phǒm súe hâi khráb','I’ll get it for you.')]},
+{id:'word',do:'Ask a Thai friend about a word you keep hearing.',say:[L('คำนี้แปลว่าอะไรครับ','kam née bplae wâa à-rai khráb?','What does this word mean?'),L('ใช้ตอนไหนครับ','chái dtohn nǎi khráb?','When do you use it?'),L('พูดแบบนี้ได้ไหมครับ','pûud bàeb-née dâai mái khráb?','Can I say it like this?')]},
+{id:'nice',do:'Say something nice about what someone is wearing.',say:[L('เสื้อสวยครับ','sûea sǔay khráb','That’s a lovely top.'),L('ซื้อที่ไหนครับ','súe têe-nǎi khráb?','Where did you buy it?')]},
+{id:'phone',do:'Phone someone in Thai instead of sending a message.',say:[L('ตอนนี้คุยได้ไหมครับ','dtohn-née kui dâai mái khráb?','Can you talk now?'),L('พูดช้าๆ หน่อยได้ไหมครับ','pûud cháa-cháa nòi dâai mái khráb?','Could you speak a bit more slowly?'),L('แค่นี้นะครับ','kâe-née ná khráb','That’s all. Bye.')]},
+{id:'busy',do:'Ask someone at work how busy they are.',say:[L('วันนี้ยุ่งไหมครับ','wan-née yûng mái khráb?','Are you busy today?'),L('งานเยอะไหมครับ','ngaan yóe mái khráb?','Have you got a lot of work?'),L('พักบ้างนะครับ','pág bâang ná khráb','Get some rest too.')]},
+{id:'meet',do:'Arrange to meet a friend, all in Thai.',say:[L('วันเสาร์ว่างไหมครับ','wan-sǎo wâang mái khráb?','Are you free on Saturday?'),L('เจอกันที่ไหนดีครับ','joe gan têe-nǎi dee khráb?','Where shall we meet?'),L('บ่ายสองได้ไหมครับ','bàai sǒng dâai mái khráb?','Is two o’clock all right?')]},
+{id:'bye',do:'Say a proper goodbye when you leave work or a friend.',say:[L('กลับก่อนนะครับ','glàb gòhn ná khráb','I’m heading home.'),L('เจอกันพรุ่งนี้ครับ','joe gan prûng-née khráb','See you tomorrow.'),L('กลับบ้านดีๆ นะครับ','glàb bâan dee-dee ná khráb','Get home safely.')]},
+{id:'hometown',do:'Ask someone about the place they grew up.',say:[L('บ้านเกิดอยู่ที่ไหนครับ','bâan-gòed yùu têe-nǎi khráb?','Where is your home town?'),L('ที่นั่นมีอะไรอร่อยครับ','têe-nân mee à-rai à-ròi khráb?','What’s good to eat there?'),L('กลับบ้านบ่อยไหมครับ','glàb bâan bòi mái khráb?','Do you go home often?')]},
+{id:'film',do:'Ask someone to recommend a film or a series.',say:[L('แนะนำหนังหน่อยครับ','náe-nam nǎng nòi khráb','Can you recommend a film?'),L('เรื่องนี้สนุกไหมครับ','rûeang née sà-nùg mái khráb?','Is this one good?'),L('เดี๋ยวไปดูครับ','dǐaw bpai duu khráb','I’ll go and watch it.')]}]}
+];
+(MORE.gloss??=[]).push(`
+kài-daao|ไข่ดาว|fried egg
+táng-mòd|ทั้งหมด|altogether; all of it
+pàan|ผ่าน|pass; go past
+kàb|ขับ|drive
+dee-dee|ดีๆ|carefully; nicely
+cháa-cháa|ช้าๆ|slowly
+bpâai|ป้าย|stop; sign
+sǔun|ศูนย์|zero
+sà-àad|สะอาด|clean
+jàb|จับ|touch; hold
+kà-nǒm|ขนม|snacks; sweets
+tíng|ทิ้ง|throw away
+yâeg|แยก|separate
+tǎew-née|แถวนี้|around here
+bplae|แปล|translate; (bplae wâa = it means)
+kâe-née|แค่นี้|just this; that’s all
+bâan-gòed|บ้านเกิด|home town
+têe-nân|ที่นั่น|there`);
 // CONTENT ONLY. Example sentences for the first words, which had none. Row: word id | Thai | romanised | English
 (MORE.ex??=[]).push(`
 maa|พี่นิดมาหรือยัง|pêe níd maa rǔe yang|Is Níd here yet?
@@ -1321,7 +1775,7 @@ MORE.signs=`
 ตาก|dtàag|Tak, a province in the north|taxi|b|bpàag,dtaa,mâag
 ตลาด|dtà-làad|market|market|w|dtà-lòhd,dtà-lòg
 ตลาดปลา|dtà-làad bplaa|fish market|market|b|dtà-làad yaa,dtà-lòhd bpee
-ไตปลา|dtai-bplaa|fish-innards sauce, for a hot southern curry|food|m|dtaa bplaa,kài bplaa
+ไตปลา|dtai-bplaa|fish-innards sauce, for a hot southern curry|market|m|dtaa bplaa,kài bplaa
 น่าน|nâan|Nan, a province in the north|taxi|b|nâa,mâan,nân
 ม่าน|mâan|curtains|mall|w|nâan,bâan,mâag
 ไก่|gài|chicken|food|m|kài,bpai,gàe
@@ -1377,7 +1831,6 @@ MORE.signs=`
 ยาแก้ไอ|yaa-gâe-ai|cough medicine|pharm|p|yaa-gâe-bpùad,yaa-gâe-páe
 ปู|bpuu|crab|market|m|duu,nguu,bpee
 ดูดวง|duu duang|fortune telling|market|n|duu daao,duu dtua
-อู่|ùu|garage, for repairs|garage|w|yùu,dtûu
 ลูกอม|lûug-om|boiled sweets|super|p|lûug óhd,lûug mǎa
 สด|sòd|fresh|market|m|sòb,mòd,lód
 นมสด|nom sòd|fresh milk|cafe|k|nom mòd,nom yen
@@ -1405,7 +1858,6 @@ MORE.signs=`
 ห้ามเลี้ยวขวา|hâam líaw kwǎa|no right turn|taxi|r|hâam líaw sáai,hâam líang kwaai
 สายไหม|sǎai-mǎi|candyfloss|market|n|sǔay mái,sài mái
 ข้าวเหนียว|kâaw-nǐaw|sticky rice|market|m|kâaw kǐaw,kâaw gào
-วัด|wád|temple|temple|w|wan,bàd,wâad
 รับบัตร|ráb bàd|take a ticket (going into a car park)|mall|b|ráb dtàd,gèb bàd
 ตัดแว่น|dtàd wâen|glasses made|mall|b|dtàd phǒm,dtàd sùud
 ตลาดนัด|dtà-làad nád|street market held on set days|market|n|dtà-làad náam,dtà-làad sòd
@@ -1418,7 +1870,7 @@ MORE.signs=`
 ทางม้าลาย|taang-máa-laai|zebra crossing|taxi|b|taang maa bâan,taang maa dtà-làad
 ทองหล่อ|tohng-lòh|Thong Lo, an area and BTS station|bts|b|klohng-dtoei,sǒng lóh
 ร้านทอง|ráan tohng|gold shop|market|r|ráan dohng,ráan kǒhng
-นวดไทย|nûad tai|Thai massage|massage|w|nûad táo,nûad lài
+นวดไทย|nûad tai|Thai massage|massage|w|nûad táao,nûad lài
 ทางด่วน|taang-dùan|expressway|taxi|b|taang dtan,taang doen
 สั่งที่นี่|sàng têe-nêe|order here|cafe|k|sòng têe-nêe,nâng têe-nêe
 เย็น|yen|iced|cafe|k|bpen,len,hěn
@@ -1438,10 +1890,10 @@ MORE.signs=`
 มะนาว|má-naao|limes|market|m|mâi nǎao,má-práao
 มะละกอ|má-lá-goh|papaya|market|m|má-gòhg,má-lí
 ระวัง|rá-wang|be careful|condo|r|rá-kang,rá-yohng,rá-wàang
-ระวังต่างระดับ|rá-wang dtàang rá-dàb|careful: uneven floor|bts|r|rá-wang dtòg rá-biang,rá-wang taang kóhng
+ระวังพื้นต่างระดับ|rá-wang púen dtàang rá-dàb|careful: uneven floor|bts|r|rá-wang púen lûen,rá-wang taang dtàang bprà-têed
 จองแล้ว|johng láew|reserved|food|p|jòhd láew,jàai láew
 ห้ามจอด|hâam jòhd|no parking|condo|r|hâam johng,hâam jàb
-จอดรับส่ง|jòhd ráb sòng|stop here to pick up or drop off|hospital|b|johng láew sòng,jàd sòng dùan
+จุดรับส่ง|jùd ráb sòng|pick-up and drop-off point|hospital|b|jòhd láew sòng,jàd sòng dùan
 จ่ายยา|jàai yaa|medicines given out here|clinic|g|jàai láew,hǎa yaa
 อาหารเจ|aa-hǎan jay|food with no meat, for the vegetarian festival|food|r|aa-hǎan jeen,aa-hǎan yen
 ใหม่|mài|new|mall|r|hâi,nǎi,yài
@@ -1450,7 +1902,7 @@ MORE.signs=`
 สินค้าใหม่|sǐn-káa mài|new products|super|r|sǐn-káa mòd,sǐn-káa tai
 เปิด|bpòed|open|cafe|g|bpìd,gòed
 ปิด|bpìd|closed|cafe|r|bpòed,dtìd
-คลินิก|klí-nìg|clinic|clinic|g|bpíg-níg,klaa-sìg
+คลินิก|klí-nìg|clinic|clinic|g|bpìg-níg,klaa-sìg
 บัตรคิว|bàd-kiw|queue tickets|bank|b|dtàd kiw,bàd dtem
 แลกเงิน|lâeg ngoen|money changed|bank|b|jàeg ngoen,jàai ngoen
 จ่ายเงิน|jàai ngoen|pay here|super|b|dâai ngoen,lâeg ngoen
@@ -1463,7 +1915,7 @@ MORE.signs=`
 เสื้อยืด|sûea-yûed|T-shirts|mall|m|sǔea yuen,sûea yeen
 เนื้อย่าง|núea yâang|grilled beef|food|n|mǔu yâang,núea nûm
 ตรวจคนเข้าเมือง|dtrùad khon kâo mueang|immigration|immig|b|dtrùad kǒhng kâo mueang,dtam-rùad nai mueang
-พักเที่ยง|pág tîang|closed for lunch|bank|p|pàg yâang,pág têe-nêe
+พักเที่ยง|pág tîang|closed for lunch|immig|p|pàg yâang,pág têe-nêe
 ห้ามพิง|hâam ping|do not lean here|bts|r|hâam tíng,hâam bpîng,hâam ying
 กะเพรา|gà-prao|stir-fry with holy basil|food|k|grà-bpǎo,má-práao
 สะพานควาย|sà-paan-kwaai|Saphan Khwai, an area and BTS station|bts|b|sà-paan-dtàag-sǐn,sà-paan kwǎa
@@ -1471,7 +1923,7 @@ MORE.signs=`
 ให้เช่า|hâi châo|for rent|condo|g|hâi kâo,hâi kâaw
 บ้านเช่า|bâan châo|house for rent|hdoor|r|bâan gào,bâan rao
 ชาย|chaai|men|mall|b|chaa,yaai,sǎai
-ชำระเงิน|cham-rá ngoen|pay here|bank|b|chûay ráb ngoen,chà-ná ngoen
+ชำระเงิน|cham-rá ngoen|pay here|bank|b|chûay ráb ngoen,chá-ná ngoen
 ห้องน้ำ|hôhng-náam|toilets|mall|b|hôhng nohn,hôhng yaa
 น้ำแข็ง|nám-kǎeng|ice|market|b|nám gaeng,nám daeng
 น้ำดื่ม|nám-dùem|drinking water|gym|b|nám-sôm,nám daeng
@@ -1711,6 +2163,147 @@ dee-dee|ดีๆ|well; carefully
 nám-bplào|น้ำเปล่า|plain water
 máng|มั้ง|(I’m guessing: “probably”)
 làe|แหละ|(“that very one”)`);
+// CONTENT ONLY. "Tell it again": topics for a short story told three times.
+// title and hint are for the player. open: a way to begin (the player's own line). ask: three questions a listener might ask. words: useful words
+MORE.tell={
+hello:[
+ L('เล่าให้ฟังหน่อยสิ','lâo hâi fang nòi sì','Go on, tell me about it.'),
+ L('อยากฟังด้วย เล่าหน่อย','yàag fang dûay. lâo nòi','I want to hear it too. Tell me.'),
+ L('ยังไม่ได้ฟังเลย เล่าอีกครั้งได้ไหม','yang mâi dâai fang loei. lâo ìig kráng dâai mái?','I haven’t heard it yet. Can you tell it again?')],
+topics:[
+{id:'ate',title:'What you ate yesterday',
+ open:L('เมื่อวานตอนเช้าผมกิน…','mûea-waan dtohn cháo phǒm gin…','Yesterday morning I ate…'),
+ ask:[L('เมื่อวานกินอะไรบ้าง','mûea-waan gin à-rai bâang?','What did you eat yesterday?'),L('กินที่ไหน กับใคร','gin têe-nǎi, gàb krai?','Where did you eat, and who with?'),L('แล้วอร่อยไหม','láew à-ròi mái?','And was it good?')],
+ words:[L('ข้าวเที่ยง','kâaw-tîang','lunch'),L('ข้าวเย็น','kâaw-yen','dinner'),L('แล้วก็','láew gôh','and then'),L('อิ่ม','ìm','full (after eating)')]},
+{id:'journey',title:'A journey that went wrong',
+ open:L('วันนั้นผมจะไป…','wan nán phǒm jà bpai…','That day I was going to…'),
+ ask:[L('ตอนนั้นจะไปไหน','dtohn-nán jà bpai nǎi?','Where were you going?'),L('เกิดอะไรขึ้น','gòed à-rai kûen?','What happened?'),L('แล้วทำยังไงต่อ','láew tam yang-ngai dtòh?','What did you do next?')],
+ words:[L('หลงทาง','lǒng-taang','get lost'),L('ตกรถ','dtòg-ród','miss the bus or train'),L('รถติด','ród-dtìd','traffic jam'),L('ไปสาย','bpai-sǎai','be late'),L('สุดท้าย','sùd-táai','in the end')]},
+{id:'neighbour',title:'A neighbour',
+ open:L('เพื่อนบ้านผมชื่อ…','pûean-bâan phǒm chûe…','My neighbour is called…'),
+ ask:[L('เขาเป็นคนยังไง','kǎo bpen khon yang-ngai?','What are they like?'),L('รู้จักกันนานหรือยัง','rúu-jàg gan naan rǔe yang?','Have you known each other long?'),L('คุยกันเรื่องอะไรบ้าง','kui gan rûeang à-rai bâang?','What do you talk about?')],
+ words:[L('ใจดี','jai-dee','kind'),L('เงียบ','ngîab','quiet'),L('ข้างบ้าน','kâang bâan','next door'),L('ทักทาย','tág-taai','say hello')]},
+{id:'weekend',title:'Your weekend',
+ open:L('วันเสาร์ผม…','wan-sǎo phǒm…','On Saturday I…'),
+ ask:[L('เสาร์อาทิตย์ที่แล้วทำอะไรบ้าง','sǎo-aa-tíd têe láew tam à-rai bâang?','What did you do last weekend?'),L('ไปไหน กับใคร','bpai nǎi, gàb krai?','Where did you go, and who with?'),L('ชอบอะไรที่สุด','chôhb à-rai têe-sùd?','What did you like best?')],
+ words:[L('อยู่บ้าน','yùu bâan','stay at home'),L('ไปเที่ยว','bpai tîaw','go out for fun'),L('ดูหนัง','duu nǎng','watch a film'),L('ตื่นสาย','dtùen-sǎai','get up late'),L('พักผ่อน','pág-pòhn','rest')]},
+{id:'bought',title:'Something you bought',
+ open:L('ผมเพิ่งซื้อ…','phǒm pôeng súe…','I’ve just bought…'),
+ ask:[L('ซื้ออะไรมา','súe à-rai maa?','What did you buy?'),L('ซื้อที่ไหน เท่าไหร่','súe têe-nǎi, tâo-rài?','Where did you buy it, and how much was it?'),L('ทำไมถึงเลือกอันนี้','tam-mai tǔeng lûeag an-née?','What made you choose this one?')],
+ words:[L('คุ้ม','kúm','good value'),L('ลดราคา','lód raa-kaa','reduced in price'),L('ต่อราคา','dtòh raa-kaa','bargain'),L('ใช้ทุกวัน','chái túg-wan','use every day')]},
+{id:'home',title:'Where you live',
+ open:L('ตอนนี้ผมอยู่ที่…','dtohn-née phǒm yùu têe…','At the moment I live in…'),
+ ask:[L('บ้านอยู่ที่ไหน','bâan yùu têe-nǎi?','Where is your home?'),L('อยู่มานานหรือยัง','yùu maa naan rǔe yang?','Have you lived there long?'),L('ชอบอะไรที่สุด','chôhb à-rai têe-sùd?','What do you like best?')],
+ words:[L('คอนโด','kohn-doh','condo'),L('สะดวก','sà-dùag','convenient'),L('เงียบ','ngîab','quiet'),L('ใกล้รถไฟฟ้า','glâi ród-fai-fáa','near the Skytrain')]},
+{id:'rain',title:'Getting caught in the rain',
+ open:L('วันนั้นฝนตกหนักมาก','wan nán fǒn dtòg nàg mâag','It rained very hard that day.'),
+ ask:[L('ตอนนั้นอยู่ที่ไหน','dtohn-nán yùu têe-nǎi?','Where were you at the time?'),L('มีร่มไหม','mee rôm mái?','Did you have an umbrella?'),L('แล้วทำยังไง','láew tam yang-ngai?','So what did you do?')],
+ words:[L('เปียก','bpìag','wet'),L('หลบฝน','lòb fǒn','shelter from the rain'),L('ฝนหยุด','fǒn yùd','the rain stops'),L('น้ำท่วม','náam tûam','flooded')]},
+{id:'lost',title:'Something you lost',
+ open:L('วันนั้นผมหากุญแจไม่เจอ','wan nán phǒm hǎa gun-jae mâi joe','That day I couldn’t find my key.'),
+ ask:[L('อะไรหาย','à-rai hǎai?','What went missing?'),L('หายที่ไหน','hǎai têe-nǎi?','Where did you lose it?'),L('แล้วเจอไหม','láew joe mái?','And did you find it?')],
+ words:[L('ลืมไว้','luem wái','leave behind by mistake'),L('กระเป๋า','grà-bpǎo','bag; pocket'),L('เจอแล้ว','joe láew','found it'),L('โชคดี','chôhg-dee','lucky')]},
+{id:'morning',title:'Your usual morning',
+ open:L('ปกติผมตื่นหกโมง','bpòg-gà-dtì phǒm dtùen hòg mohng','I usually wake up at six.'),
+ ask:[L('ปกติตื่นกี่โมง','bpòg-gà-dtì dtùen gèe mohng?','What time do you usually wake up?'),L('ตื่นแล้วทำอะไรก่อน','dtùen láew tam à-rai gòhn?','What do you do first?'),L('ไปทำงานยังไง','bpai tam-ngaan yang-ngai?','How do you get to work?')],
+ words:[L('อาบน้ำ','àab-náam','have a shower'),L('แปรงฟัน','bpraeng-fan','brush your teeth'),L('ชงกาแฟ','chong gaa-fae','make coffee'),L('ออกจากบ้าน','òhg jàag bâan','leave the house'),L('รีบ','rêeb','hurry')]},
+{id:'work',title:'A busy day at work',
+ open:L('วันนั้นงานเยอะมาก','wan nán ngaan yóe mâag','There was a lot of work that day.'),
+ ask:[L('วันนั้นต้องทำอะไรบ้าง','wan nán dtông tam à-rai bâang?','What did you have to do that day?'),L('ทำไมยุ่ง','tam-mai yûng?','Why was it busy?'),L('เลิกงานกี่โมง','lôeg-ngaan gèe mohng?','What time did you finish?')],
+ words:[L('ประชุม','bprà-chum','have a meeting'),L('หัวหน้า','hǔa-nâa','boss'),L('เหนื่อย','nùeay','tired'),L('เสร็จ','sèd','finished')]},
+{id:'friend',title:'A friend',
+ open:L('ผมมีเพื่อนคนหนึ่ง','phǒm mee pûean khon nùeng','I have a friend.'),
+ ask:[L('รู้จักกันได้ยังไง','rúu-jàg gan dâai yang-ngai?','How did you get to know each other?'),L('เขาเป็นคนยังไง','kǎo bpen khon yang-ngai?','What are they like?'),L('เจอกันบ่อยไหม','joe gan bòi mái?','Do you see each other often?')],
+ words:[L('เพื่อนสนิท','pûean sà-nìd','close friend'),L('ตลก','dtà-lòg','funny'),L('นิสัยดี','ní-sǎi dee','nice (as a person)'),L('ตั้งแต่','dtâng-dtàe','since')]},
+{id:'market',title:'A trip to the market',
+ open:L('เมื่อเช้าผมไปตลาด','mûea-cháo phǒm bpai dtà-làad','I went to the market this morning.'),
+ ask:[L('ไปตลาดไหน','bpai dtà-làad nǎi?','Which market did you go to?'),L('ซื้ออะไรบ้าง','súe à-rai bâang?','What did you buy?'),L('คนเยอะไหม','khon yóe mái?','Was it crowded?')],
+ words:[L('แม่ค้า','mâe-káa','stallholder (a woman)'),L('สด','sòd','fresh'),L('ต่อราคา','dtòh raa-kaa','bargain'),L('แถม','tǎem','throw in for free')]},
+{id:'ill',title:'A time you were ill',
+ open:L('ตอนนั้นผมไม่สบาย','dtohn-nán phǒm mâi sà-baai','I was ill at the time.'),
+ ask:[L('เป็นอะไร','bpen à-rai?','What was wrong?'),L('ไปหาหมอไหม','bpai hǎa mǒh mái?','Did you go to the doctor?'),L('กี่วันถึงหาย','gèe wan tǔeng hǎai?','How many days did it take to get better?')],
+ words:[L('เป็นไข้','bpen-kâi','have a fever'),L('เจ็บคอ','jèb-koh','have a sore throat'),L('กินยา','gin yaa','take medicine'),L('หายแล้ว','hǎai láew','better now')]},
+{id:'cook',title:'A dish you can make',
+ open:L('ผมชอบทำไข่เจียว','phǒm chôhb tam kài-jiaw','I like making omelettes.'),
+ ask:[L('ใส่อะไรบ้าง','sài à-rai bâang?','What do you put in it?'),L('ทำยังไง','tam yang-ngai?','How do you make it?'),L('ใครสอน','krai sǒhn?','Who taught you?')],
+ words:[L('หั่น','hàn','slice'),L('ผัด','pàd','stir-fry'),L('ใส่','sài','put in'),L('ชิม','chim','taste (to check)'),L('หลังจากนั้น','lǎng jàag nán','after that')]},
+{id:'restaurant',title:'A place you like to eat',
+ open:L('ร้านประจำของผมอยู่ใกล้บ้าน','ráan bprà-jam kǒhng phǒm yùu glâi bâan','My regular place is near home.'),
+ ask:[L('ร้านอยู่ที่ไหน','ráan yùu têe-nǎi?','Where is it?'),L('ปกติสั่งอะไร','bpòg-gà-dtì sàng à-rai?','What do you usually order?'),L('แพงไหม','paeng mái?','Is it expensive?')],
+ words:[L('แนะนำ','náe-nam','recommend'),L('รอคิว','roh kiw','queue'),L('อร่อยที่สุด','à-ròi têe-sùd','the tastiest'),L('จอง','johng','book')]},
+{id:'child',title:'When you were a child',
+ open:L('ตอนเด็กผมชอบ…','dtohn-dèg phǒm chôhb…','When I was a child I liked…'),
+ ask:[L('ตอนเด็กอยู่ที่ไหน','dtohn-dèg yùu têe-nǎi?','Where did you live as a child?'),L('ชอบเล่นอะไร','chôhb lên à-rai?','What did you like to play?'),L('ไปโรงเรียนยังไง','bpai rohng-rian yang-ngai?','How did you get to school?')],
+ words:[L('พี่น้อง','pêe-nóhng','brothers and sisters'),L('ครู','kruu','teacher'),L('กลัว','glua','be afraid'),L('สนุก','sà-nùg','fun')]},
+{id:'animal',title:'An animal you know',
+ open:L('ข้างบ้านผมมีหมาตัวหนึ่ง','kâang bâan phǒm mee mǎa dtua nùeng','There’s a dog next door to me.'),
+ ask:[L('ตัวใหญ่ไหม','dtua yài mái?','Is it big?'),L('ชอบทำอะไร','chôhb tam à-rai?','What does it like doing?'),L('ดุไหม','dù mái?','Is it fierce?')],
+ words:[L('น่ารัก','nâa-rág','cute'),L('เห่า','hào','bark'),L('ซน','son','naughty; playful'),L('ขี้อาย','kêe-aai','shy')]},
+{id:'trip',title:'A trip out of town',
+ open:L('เดือนที่แล้วผมไป…','duean têe láew phǒm bpai…','Last month I went to…'),
+ ask:[L('ไปไหนมา','bpai nǎi maa?','Where have you been?'),L('ไปยังไง','bpai yang-ngai?','How did you get there?'),L('พักที่ไหน','pág têe-nǎi?','Where did you stay?')],
+ words:[L('ทะเล','tá-lay','sea'),L('ภูเขา','puu-kǎo','mountain'),L('โรงแรม','rohng-raem','hotel'),L('ค้างคืน','káang-kuen','stay the night'),L('ขับรถ','kàb-ród','drive')]},
+{id:'mixup',title:'A mix-up in Thai',
+ open:L('วันนั้นผมพูดผิด','wan nán phǒm pûud pìd','I said something wrong that day.'),
+ ask:[L('พูดว่าอะไร','pûud wâa à-rai?','What did you say?'),L('เขาเข้าใจว่าอะไร','kǎo kâo-jai wâa à-rai?','What did they think you meant?'),L('แล้วทำยังไง','láew tam yang-ngai?','So what did you do?')],
+ words:[L('เข้าใจผิด','kâo-jai-pìd','misunderstand'),L('ฟังไม่ออก','fang mâi òhg','can’t make out what someone says'),L('หัวเราะ','hǔa-róh','laugh'),L('อธิบาย','à-tí-baai','explain')]},
+{id:'broke',title:'Something that broke at home',
+ open:L('แอร์ที่บ้านผมเสีย','ae têe bâan phǒm sǐa','The air con at my place broke.'),
+ ask:[L('อะไรเสีย','à-rai sǐa?','What broke?'),L('ซ่อมเองหรือเรียกช่าง','sôhm ayng rǔe rîag châang?','Did you fix it yourself or call someone?'),L('ค่าซ่อมเท่าไหร่','kâa sôhm tâo-rài?','How much was the repair?')],
+ words:[L('รั่ว','rûa','leak'),L('พัง','pang','broken'),L('เปลี่ยน','bplìan','change'),L('รอช่าง','roh châang','wait for the repair person')]},
+{id:'plans',title:'Plans for next weekend',
+ open:L('เสาร์อาทิตย์หน้าผมจะ…','sǎo-aa-tíd nâa phǒm jà…','Next weekend I’m going to…'),
+ ask:[L('จะไปไหน','jà bpai nǎi?','Where are you going?'),L('ไปกับใคร','bpai gàb krai?','Who are you going with?'),L('ต้องเตรียมอะไรบ้าง','dtông dtriam à-rai bâang?','What do you need to get ready?')],
+ words:[L('ว่าง','wâang','free'),L('นัดเพื่อน','nád pûean','arrange to meet a friend'),L('อยาก','yàag','want to'),L('อาจจะ','àad-jà','might')]}
+]};
+(MORE.gloss??=[]).push(`
+kâaw-tîang|ข้าวเที่ยง|lunch
+kâaw-yen|ข้าวเย็น|dinner
+ìm|อิ่ม|full (after eating)
+dtohn-nán|ตอนนั้น|at that time
+lǒng-taang|หลงทาง|get lost
+dtòg-ród|ตกรถ|miss the bus or train
+bpai-sǎai|ไปสาย|be late
+sùd-táai|สุดท้าย|in the end
+pûean-bâan|เพื่อนบ้าน|neighbour
+kui|คุย|chat
+jai-dee|ใจดี|kind
+tág-taai|ทักทาย|say hello
+sǎo-aa-tíd|เสาร์อาทิตย์|weekend
+nǎng|หนัง|film
+dtùen-sǎai|ตื่นสาย|get up late
+sà-dùag|สะดวก|convenient
+lòb|หลบ|shelter from; dodge
+bpraeng-fan|แปรงฟัน|brush your teeth
+chong|ชง|make (a hot drink)
+lôeg-ngaan|เลิกงาน|finish work
+bprà-chum|ประชุม|have a meeting
+hǔa-nâa|หัวหน้า|boss
+bòi|บ่อย|often
+sà-nìd|สนิท|close (of friends)
+dtà-lòg|ตลก|funny
+ní-sǎi|นิสัย|character; what someone is like
+mûea-cháo|เมื่อเช้า|this morning
+mâe-káa|แม่ค้า|stallholder (a woman)
+kài-jiaw|ไข่เจียว|omelette
+bprà-jam|ประจำ|regular; usual
+náe-nam|แนะนำ|recommend
+kiw|คิว|queue
+dtohn-dèg|ตอนเด็ก|as a child
+pêe-nóhng|พี่น้อง|brothers and sisters
+dù|ดุ|fierce; strict
+nâa-rág|น่ารัก|cute; sweet
+hào|เห่า|bark
+son|ซน|naughty; playful
+kêe-aai|ขี้อาย|shy
+tá-lay|ทะเล|sea
+puu-kǎo|ภูเขา|mountain
+rohng-raem|โรงแรม|hotel
+káang-kuen|ค้างคืน|stay the night
+kàb-ród|ขับรถ|drive
+kâo-jai-pìd|เข้าใจผิด|misunderstand
+à-tí-baai|อธิบาย|explain
+kâa|ค่า|cost of; fee`);
 // Hearing tones (src/23-tones.js and src/23b-pitch.js).
 // shapes: tone letter -> name, what it does, and its line: points across (0 to 1) and up (0 low, 1 high).
 MORE.tones={shapes:{m:['Mid','stays level',[[0,.5],[1,.44]]],l:['Low','starts low and sinks a little',[[0,.3],[1,.12]]],f:['Falling','climbs to a peak, then drops',[[0,.72],[.3,.95],[1,.12]]],h:['High','drifts up and ends high',[[0,.62],[.4,.66],[1,.96]]],r:['Rising','dips, then climbs',[[0,.3],[.4,.1],[1,.88]]]},

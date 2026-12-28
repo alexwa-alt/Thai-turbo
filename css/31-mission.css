@@ -1,0 +1,4 @@
+/* this week's mission */
+.msdo{font-size:22px;font-weight:700;line-height:1.35;margin:0 0 6px}
+.msnote{display:block;margin-top:16px;font-weight:600}#body .msnote textarea{display:block;margin-top:6px;font:inherit;font-weight:400}
+.msrows{grid-template-columns:1fr}.msrows span{display:block;font-weight:400;margin-top:4px;overflow-wrap:anywhere}

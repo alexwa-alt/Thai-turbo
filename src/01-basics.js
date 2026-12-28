@@ -18,7 +18,7 @@ const WAYS={m:{i:'phǒm',end:'khráb',th:'สวัสดีครับ ผม�
 const me=()=>WAYS[S.set.me]||WAYS.m;
 const THEIRS=new Set(['sathaanii','taangduan','sensign','laeghohng']); // examples said to you by someone else, so they stay as they are
 // The word lists are written with phǒm and khráb. This turns a line you would say into its chǎn and khâ version.
-function asShe(th,rom){const q=/ไหม(?!้)|ไหน|อะไร|หรือเปล่า|เท่าไหร่|เมื่อไหร่/.test(th),self=/(^|\s)ph?ǒm(?=\s|$)/g,mine=self.test(rom);
+function asShe(th,rom){const q=/ไหม(?!้)|ไหน|อะไร|หรือเปล่า|เท่าไหร่|เมื่อไหร่|กี่|ยังไง|ใคร|ทำไม|เหรอ|หรือยัง/.test(th),self=/(^|\s)ph?ǒm(?=\s|$)/g,mine=self.test(rom);
  return [(mine?th.replaceAll('ผม','ฉัน'):th).replaceAll('นะครับ','นะคะ').replaceAll('ครับ',q?'คะ':'ค่ะ'),rom.replace(self,'$1chǎn').replaceAll('ná khráb','ná khá').replaceAll('khráb',q?'khá':'khâ')]}
 let spoken='m';
 function speakAs(){const k=S.set.me==='f'?'f':'m';if(k===spoken)return;spoken=k;for(const w of RW){if(!w.ex||!w.exr||THEIRS.has(w.id))continue;w.own??=[w.ex,w.exr];[w.ex,w.exr]=k==='f'?asShe(...w.own):w.own}}

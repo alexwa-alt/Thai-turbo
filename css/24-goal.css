@@ -1,0 +1,5 @@
+/* a gentle weekly goal */
+.wgdots{display:flex;gap:8px;margin:5px 0 6px}.wgdots i{width:13px;height:13px;border-radius:50%;border:1.5px solid color-mix(in srgb,currentColor 45%,transparent)}.wgdots i.on{background:var(--yes);border-color:var(--yes)}.wgdots i.now{outline:1.5px solid color-mix(in srgb,currentColor 55%,transparent);outline-offset:2px}
+.wgweek .wgdots,.wgnames{display:grid;grid-template-columns:repeat(7,1fr);width:min(100%,300px);justify-items:center;gap:0;margin:0}.wgweek .wgdots i{width:20px;height:20px}.wgnames{font-size:14px;color:var(--soft)}
+.wgn{grid-template-columns:repeat(6,minmax(0,1fr))}#body .wgn button{padding:8px 2px}@media(max-width:600px){.wgn{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.wgold>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
