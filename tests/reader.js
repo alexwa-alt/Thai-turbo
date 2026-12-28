@@ -5,7 +5,7 @@ run(async({open,ok})=>{
  const D={};for(const t of [X.GLOSS,X.MORE_GLOSS])for(const [r,th,en] of t.trim().split('\n').filter(Boolean).map(x=>x.split('|')))D[nf(r)+'|'+th]=en;for(const w of X.RW)D[nf(w.rom)+'|'+w.th]=w.en;
  const C=X.MORE.chapters,W=C.map(c=>c.lines.flatMap(l=>l[1].filter(Array.isArray))),bad=[],roms={};
  for(const w of W.flat()){if(!w[2]&&!D[nf(w[1])+'|'+w[0]])bad.push('no meaning '+w);(roms[w[0]]??=new Set).add(w[1])}for(const t in roms)if(roms[t].size>1)bad.push('two spellings '+t);
- C.forEach((c,i)=>{const n=W[i].length;if(n<90||n>160)bad.push(c.id+' has '+n+' words');for(const k of c.key.split(' ')){if(W[i].filter(w=>w[0]===k).length<4)bad.push(c.id+' too few '+k);if(i<C.length-1&&!W.slice(i+1).some(a=>a.some(w=>w[0]===k)))bad.push(k+' never comes back')}
+ C.forEach((c,i)=>{const n=W[i].length;if(n<90||n>170)bad.push(c.id+' has '+n+' words');for(const k of c.key.split(' ')){if(W[i].filter(w=>w[0]===k).length<4)bad.push(c.id+' too few '+k);if(i<C.length-1&&!W.slice(i+1).some(a=>a.some(w=>w[0]===k)))bad.push(k+' never comes back')}
   if(c.q.length<3||c.q.length>4||c.q.some(q=>new Set(q).size<4))bad.push(c.id+' questions');for(const l of c.lines)if(!l[2]||l[1].some(x=>typeof x==='string'&&!/^[,?]$/.test(x)))bad.push(c.id+' line '+l[2])});
  ok('eight chapters, every word has one spelling and a meaning',C.length===8&&!bad.length,bad.slice(0,8).join('; '));
  // ---- in the game

@@ -105,7 +105,7 @@ c_kriad|เครียด|krîa{d:ด}|stressed; stressful||ช่วงนี�
 'Getting there':`
 c_tueng|ถึง|tǔe{ng:ง}|arrive; reach||ถึงบ้านแล้วบอกด้วยนะ|tǔeng bâan láew bòhg dûay ná|Let me know when you get home.|
 c_reeb|รีบ|{r:ร}êe{b:บ}|hurry||ไม่ต้องรีบนะครับ|mâi dtông rêeb ná khráb|There’s no need to hurry.|
-c_long|หลง*|lǒ{ng:ง}|get lost||ผมหลงทางครับ|phǒm lǒng taang khráb|I’m lost.|For people losing their way. A lost thing is hǎai.
+c_long|หลง*|lǒ{ng:ง}|lose your way||ผมหลงทางครับ|phǒm lǒng taang khráb|I’m lost.|For people losing their way. A lost thing is hǎai.
 c_glaiclose|ใกล้|{g:ก}{l:ล}âi|near||ใกล้ถึงหรือยัง|glâi tǔeng rǔe yang|Are we nearly there?|Falling tone. With a level tone, glai means far.
 c_wae|แวะ|{w:ว}áe|stop by; drop in||แวะเซเว่นก่อนนะ|wáe say-wên gòhn ná|Let’s stop at 7-Eleven first.|`,
 'Making plans around work':`

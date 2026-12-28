@@ -4,7 +4,7 @@ let S=blank(), ref=null, remoteRead=false, saving=false, dirty=false, timer=0, s
 const KEY='naa-dee-v1';
 // Two copies of what an activity keeps for itself: the newer one wins item by item, and nothing finished on either device is dropped.
 function mergeX(x,y){if(!x||!y)return x||y;const [old,nu]=(y.t||0)>(x.t||0)?[x,y]:[y,x],o={...old,...nu};if(old.by&&nu.by)o.by={...old.by,...nu.by};
- if(old.l&&nu.l){const id=r=>r.k||JSON.stringify(r),has=new Set(nu.l.map(id)),at=r=>r.w||r.d||'';o.l=[...old.l.filter(r=>!has.has(id(r))),...nu.l];if(o.l.length>nu.l.length)o.l.sort((a,b)=>at(a)<at(b)?-1:at(a)>at(b)?1:0)}return o}
+ if(Array.isArray(old.l)&&Array.isArray(nu.l)){const id=r=>r.k||JSON.stringify(r),has=new Set(nu.l.map(id)),was=new Map(old.l.map(r=>[id(r),r])),at=r=>r.w||r.d||'';o.l=[...old.l.filter(r=>!has.has(id(r))),...nu.l.map(r=>({...was.get(id(r)),...r}))];if(o.l.length>nu.l.length)o.l.sort((a,b)=>at(a)<at(b)?-1:at(a)>at(b)?1:0)}return o}
 function merge(a,b){const o=blank();if(!a)return b;if(!b)return a;
  for(const k of ['cards','sort','gr','fixes','tutor','mine','talks'])for(const i of new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})])){const x=a[k]?.[i],y=b[k]?.[i];o[k][i]=!x?y:!y?x:(y.t||0)>(x.t||0)?y:x}
  for(const i of new Set([...Object.keys(a.x||{}),...Object.keys(b.x||{})]))o.x[i]=mergeX(a.x?.[i],b.x?.[i]);
@@ -41,8 +41,8 @@ async function connect(){
  try{const [d,u]=await Promise.all([service('db'),service('user')]);const id=u&&await u.id();if(!id)return settle1();
   const was=local.who();if(was&&was!==id){local.put(KEY+'.'+was);S=tidy(merge(blank(),local.get(KEY+'.'+id)));local.put();render()}local.who(id); // two people sharing one browser each keep their own progress
   if(!d)return settle1();ref=d.doc(`data/users/${id}/state`);let tries=0;
-  const listen=()=>ref.onSnapshot(s=>{if(s.metadata?.fromCache||s.metadata?.hasPendingWrites)return;const first=!remoteRead;remoteRead=true;setTimeout(settle1);
-   if(s.exists){const got=JSON.stringify(s.data());if(got===sent)return;const before=JSON.stringify(S);S=tidy(merge(S,unwire(s.data())));if(JSON.stringify(S)!==before){local.put();render()}
+  const listen=()=>ref.onSnapshot(s=>{if(s.metadata?.fromCache||s.metadata?.hasPendingWrites)return;const first=!remoteRead,both=s.exists?tidy(merge(S,unwire(s.data()))):S;remoteRead=true;setTimeout(settle1); // combined before anything may be sent: if that fails, the online copy is left alone
+   if(s.exists){const got=JSON.stringify(s.data());if(got===sent)return;const before=JSON.stringify(S);S=both;if(JSON.stringify(S)!==before){local.put();render()}
     if(first&&JSON.stringify(wire(S))!==got)save()}
    else if(first)save();
    if(!first||s.exists)syncNote='Saved to your Claude account';paintSync()},e=>{syncNote='Couldn’t reach online saving. Progress is kept on this device.';paintSync();settle1();if(e?.code==='unavailable'&&tries++<5)setTimeout(listen,3e4*tries)});listen()
