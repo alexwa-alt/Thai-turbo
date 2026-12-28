@@ -52,7 +52,7 @@ function paintQuest(){const q=quest(),el=$('#quest');if(hunt||place==='home'||CI
  if(!q){put(el,`${FACE('saa')}<div><small>Story complete</small><strong>The temple fair was a success</strong><span>There are new challenges every day.</span></div><button data-act="errands">Daily challenges</button>`);return}
  const s=qStep(),done=S.q.s>=q.steps.length;
  put(el,`${FACE(q.who)}<div><small>Quest ${S.q.q+1} of ${QUESTS.length}: ${esc(q.title)}</small><strong>${S.q.s<0?`${esc(PEOPLE[q.who].name)} needs you`:done?`Go back to ${esc(PEOPLE[q.who].name)}`:esc(stepText(s))}</strong><span class="pips" aria-label="${Math.max(0,S.q.s)} of ${q.steps.length} steps done">${q.steps.map((_,i)=>`<i class="${i<S.q.s?'did':''}"></i>`).join('')}${s&&need(s)>1?`<em>${S.q.n}/${need(s)}</em>`:''}</span></div><button data-act="quest">${S.q.s<0?'Hear them out':done?'Finish quest':stepVerb[s.t]}</button><button class="qlog" data-act="quest-log">Quest log</button>`)}
-const lineBox=(who,l,o={})=>`<div class="them">${FACE(who)}<div><div class="lines">${spk(l.th)}${subs(l,o.open)}</div>${o.en?`<p>${esc(l.en)}</p>`:`<div class="peeks"><button data-act="flip" data-t="${esc(l.en)}">English</button></div>`}</div></div>`;
+const lineBox=(who,l,o={})=>`<div class="them">${FACE(who)}<div><div class="lines">${spk(l.th)}${o.first?listenFirst(l):subs(l,o.open)}</div>${o.en?`<p>${esc(l.en)}</p>`:`<div class="peeks"><button data-act="flip" data-t="${esc(l.en)}">English</button></div>`}</div></div>`;
 const silent=()=>!canSpeak()||audioFailed;
 const subs=(l,open)=>S.set.subs||open||silent()?tapLine(l,S.set.tapped?'':'<span class="hint tip">Tap any word for its meaning</span>'):'<span class="hint">Listen first</span>';
 // Romanised lines you can tap word by word. The meaning appears under the line; the rest stays in Thai.
@@ -60,7 +60,7 @@ const wkey=t=>t.normalize('NFC').toLowerCase();
 const DICT={}, addGloss=l=>{for(const [r,th,en] of l){const a=DICT[wkey(r)]??=[];if(!a.some(x=>x.th===th))a.push({th,en})}}, glossRows=t=>t.trim().split('\n').filter(Boolean).map(x=>x.split('|'));
 addGloss([...glossRows(GLOSS),...RW.map(w=>[w.rom,w.th,w.en]),...glossRows(COMMON_GLOSS)]);
 const asked={}; // meanings Claude has looked up, by Thai line: a map of word to meaning
-const tapLine=(l,tip='')=>`<div class="taps" data-th="${esc(l.th)}" data-rom="${esc(l.rom)}" data-en="${esc(l.en||'')}"><b class="sub">${String(l.rom).split(/(\s+)/).map(t=>{const m=t.match(/^([^\p{L}]*)(\p{L}[\p{L}\p{M}'’-]*?)([^\p{L}\p{M}]*)$/u);return m?`<span class="nb">${esc(m[1])}<button class="w" data-act="gloss" aria-expanded="false">${esc(m[2])}</button>${esc(m[3])}</span>`:esc(t)}).join('')}</b><p class="gl" role="status" hidden></p>${tip}</div>`;
+const tapLine=(l,tip='')=>`<div class="taps" data-th="${esc(l.th)}" data-rom="${esc(l.rom)}" data-en="${esc(l.en||'')}"><b class="sub">${String(l.rom).split(/(\s+)/).map(t=>{const m=t.match(/^([^\p{L}]*)(\p{L}[\p{L}\p{M}'’-]*?)([^\p{L}\p{M}]*)$/u);if(!m)return esc(t);const s=inScript(wkey(m[2]),l.th);return `<span class="nb">${esc(m[1])}<button class="w ${s?'th':''}" data-act="gloss" aria-expanded="false" ${s?`data-k="${esc(m[2])}" aria-label="${esc(m[2])}"`:''}>${s?`<span lang="th">${esc(s)}</span>${scriptWord(s,l.th)?`<small>${esc(m[2])}</small>`:''}`:esc(m[2])}</button>${esc(m[3])}</span>`}).join('')}</b><p class="gl" role="status" hidden></p>${tip}</div>`;
 function meaning(k,th){let left=th;const hit=[];for(const x of DICT[k]||[])if(left.includes(x.th)){hit.push(x.en);left=left.split(x.th).join(' ')}return [...new Set(hit)].join(' / ')||asked[th]?.[k]||Object.values(S.mine).find(m=>!m.gone&&wkey(m.rom)===k&&th.includes(m.th))?.en||''}
 async function lookUp(d){const {th,rom,en}=d;if(asked[th]?.then)return asked[th];
  const need=[...new Set([...rom.matchAll(/\p{L}[\p{L}\p{M}'’-]*/gu)].map(m=>wkey(m[0])))].filter(k=>!meaning(k,th));
@@ -71,17 +71,17 @@ For each, give the English meaning it has in this sentence, 1 to 6 words, plain.
 OUTPUT: only a JSON object {"words":[["the romanised word exactly as given","meaning"]]}`,{cache:false,effort:'low'});
   const o={};for(const x of Array.isArray(r?.words)?r.words:[])if(Array.isArray(x)&&typeof x[0]==='string'&&typeof x[1]==='string')o[wkey(x[0])]=x[1].slice(0,80);return o})();
  asked[th]=job;try{asked[th]=await job}catch(e){delete asked[th];throw e}}
-async function gloss(b){const box=b.closest('.taps'),out=box.querySelector('.gl'),was=b.getAttribute('aria-expanded')==='true',k=wkey(b.textContent),d={...box.dataset};
+async function gloss(b){const box=b.closest('.taps'),out=box.querySelector('.gl'),was=b.getAttribute('aria-expanded')==='true',k=wkey(wordOf(b)),d={...box.dataset};bringBack(b);
  box.querySelectorAll('.w').forEach(x=>x.setAttribute('aria-expanded',x===b&&!was));out.hidden=was;box.querySelector('.gx')?.remove();if(was)return;
  if(!S.set.tapped){S.set.tapped=1;save();document.querySelectorAll('.tip').forEach(x=>x.remove())}
  if(hunt&&box.closest('#hunt')&&!/^(yùu|nǎi)$/.test(k))hunt.help=1; // same as pressing "What's that?"
- const put=t=>{if(b.getAttribute('aria-expanded')!=='true')return;out.innerHTML=`<b>${esc(b.textContent)}</b> ${esc(t)}`;if(!box.closest('#hunt')&&!box.querySelector('.gx'))out.insertAdjacentHTML('afterend',`<p class="gx">${tapped(k,d.th)?'<button class="link" data-act="keep">Practise this word</button>':''}<button class="link" data-act="ask-line">Ask my tutor</button></p>`);(box.querySelector('.gx')||out).scrollIntoView?.({block:'nearest'})};
+ const put=t=>{if(b.getAttribute('aria-expanded')!=='true')return;out.innerHTML=`<b>${esc(wordOf(b))}</b> ${esc(t)}`;if(!box.closest('#hunt')&&!box.querySelector('.gx'))out.insertAdjacentHTML('afterend',`<p class="gx">${tapped(k,d.th)?'<button class="link" data-act="keep">Practise this word</button>':''}<button class="link" data-act="ask-line">Ask my tutor</button></p>`);(box.querySelector('.gx')||out).scrollIntoView?.({block:'nearest'})};
  let m=meaning(k,d.th);if(m)return put(m);
  const spare=(DICT[k]||[]).map(x=>x.en).join(' / ');if(!sample)return put(spare||'isn’t in the dictionary yet.');
  put('…looking it up');try{await lookUp(d);put(meaning(k,d.th)||spare||'didn’t come back with a meaning. Try “English” for the whole line.')}catch(e){put(spare||(e?.code==='rate_limited'||e?.code==='not_granted'?whyAI(e):'couldn’t be looked up just now. Tap it twice to try again.'))}}
 // A tapped word can go straight into your reviews, with the line you met it in. Names and little words like ná have no English to practise from.
 const tapped=(k,th)=>RW.find(w=>wkey(w.rom)===k&&th.includes(w.th))||(DICT[k]||[]).find(x=>th.includes(x.th)&&!/^\(|name\)$|surprise|emphasis/.test(x.en));
-function keepWord(b){const d={...b.closest('.taps').dataset},el=b.closest('.taps').querySelector('.w[aria-expanded=true]'),x=el&&tapped(wkey(el.textContent),d.th);if(!x)return;
+function keepWord(b){const d={...b.closest('.taps').dataset},el=b.closest('.taps').querySelector('.w[aria-expanded=true]'),x=el&&tapped(wkey(wordOf(el)),d.th);if(!x)return;
  const w=x.id?x:allWords().find(m=>m.th===x.th),soon=id=>{for(const s of ['hear','say']){const k=id+'.'+s,c=S.cards[k];S.cards[k]=c?{...c,due:Math.min(c.due,now()),t:now()}:fresh()}};let t='It will come up in your next review.';
  if(w&&known(w.id)){soon(w.id);t='You’ve met this one, so it will come round again soon.'}else if(w)introduce(w,place==='home'?w.place:place);
  else{const id='m'+now();S.mine[id]={th:x.th,rom:el.textContent,en:x.en,ex:d.th,exr:d.rom,exe:d.en,t:now()};S.intro[id]=now();S.cards[id+'.hear']=fresh();S.cards[id+'.say']=fresh(now()+10*MIN)}

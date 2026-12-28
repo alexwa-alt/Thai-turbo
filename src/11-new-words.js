@@ -12,13 +12,13 @@ function unsort(){const id=sortHist.pop();if(!id)return;delete S.sort[id];for(co
 /* ---------- 2. meet new words ---------- */
 let meet=null;
 // Words close to ones you know come first, so the two can be compared while the old one is in mind.
-function startMeet(p,k){const l=placeWords(p).filter(w=>!known(w.id)),q=[...l.filter(linked),...l.filter(w=>!linked(w))].slice(0,k);if(p!=='common')travel(p);if(!q.length)return;meet={q,i:0,p};meetCard()}
+function startMeet(p,k){if(nudge(p,k))return;const l=placeWords(p).filter(w=>!known(w.id)),q=[...l.filter(linked),...l.filter(w=>!linked(w))].slice(0,k);if(p!=='common')travel(p);if(!q.length)return;meet={q,i:0,p};meetCard()}
 function meetFor(id){const t=TALKS.find(x=>x.id===id);meet={q:t.words.filter(w=>!known(w)).map(word),i:0,p:PEOPLE[t.who].place,then:id};meetCard()}
 function meetCard(){const w=meet.q[meet.i];if(!w){const q=[...shuffle(meet.q).map(x=>x.id+'.hear'),...shuffle(meet.q).map(x=>x.id+'.back')]; // Thai to English, then English to Thai
   const fit=meet.q.filter(linked).flatMap(w=>{const g=linksOf(w.id).find(g=>knownIn(g).length>1),o=shuffle(knownIn(g).filter(x=>x.id!==w.id))[0];return [w.id+'.fit',o.id+'.fit']});
   const then=meet.then;mark('meet',meet.p);save();startSession([...q,...shuffle([...new Set(fit)]).slice(0,6)],'New words: quick check',1);ses.then=then;return}
  const near=linksOf(w.id).filter(g=>g.m.some(x=>x.id!==w.id&&known(x.id)));
  sheet('meet',`New word ${meet.i+1} of ${meet.q.length}`,`<div class="card"><div class="rom">${hy(w)}</div>${spk(w.th,1)}<p class="ans">${esc(w.en)}</p>${w.cl?`<p class="note">Count them with <b>${esc(w.cl)}</b></p>`:''}${w.note?`<p class="note">${esc(w.note)}</p>`:''}</div>
- ${w.ex?`<div class="ex">${spk(w.ex)}<div>${tapLine({th:w.ex,rom:w.exr,en:w.exe})}${esc(w.exe)}${w.draft?`<br>${unsure({th:w.ex,rom:w.exr,en:w.exe})}`:''}</div></div>`:''}${near.map(g=>`<div class="near"><h3>Close to words you know</h3><p class="note">${esc(g.note)}</p>${cmpRows(g.m.filter(x=>x.id===w.id||known(x.id)),w.id)}</div>`).join('')}<button class="go" data-act="meet-next">${meet.i+1<meet.q.length?'Next word':'Try them out'}</button>`);say(w.th)}
+ ${exBox(w)}${near.map(g=>`<div class="near"><h3>Close to words you know</h3><p class="note">${esc(g.note)}</p>${cmpRows(g.m.filter(x=>x.id===w.id||known(x.id)),w.id)}</div>`).join('')}<button class="go" data-act="meet-next">${meet.i+1<meet.q.length?'Next word':'Try them out'}</button>`);say(w.th)}
 function meetNext(){const w=meet.q[meet.i];introduce(w,meet.p);save();meet.i++;meetCard()}
 
