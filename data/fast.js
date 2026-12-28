@@ -11,7 +11,7 @@ MORE.fast=`
 ไปด้วยกันไหม|bpai dûay-gan mái|ไปด้วยกันมะ|bpai dûay-gan má|Want to come along?|mái,má,ná|small||Between friends, mái is often cut down to a quick má.
 ไปแล้วนะ|bpai láew ná|ไปละนะ|bpai lá ná|I’m off now.|láew,lá,lâi|small||láew is one of the commonest words in Thai, so it wears down to lá.
 กินข้าวหรือยัง|gin kâaw rǔe yang|กินข้าวยัง|gin kâaw yang|Have you eaten yet?|rǔe yang,yang,yàang|small|kitchen|rǔe simply disappears. The question is still clear from yang.
-จริงหรือเปล่า|jing rǔe bplào|จริงป่ะ|jing bpà|Really?|rǔe bplào,bpà,bpai|joined||Three syllables become one: rǔe goes, and bplào shrinks to bpà.
+จริงหรือเปล่า|jing rǔe bplào|จริงป่ะ|jing bpà|Really?|rǔe bplào,bpà,bpai|joined||Two syllables become one: rǔe goes, and bplào shrinks to bpà.
 เขาไม่อยู่|kǎo mâi yùu|เค้าไม่อยู่|káo mâi yùu|She isn’t in.|kǎo,káo,kâo|tune|condo|Written with a rising tone, but nearly always said high: káo.
 ทำอย่างไรดี|tam yàang-rai dee|ทำไงดี|tam ngai dee|What should we do?|yàang-rai,ngai,nai|joined||yàang-rai is mostly for writing. In between is yang-ngai. At speed only ngai is left.
 อะไรนะ|à-rai ná|ไรนะ|rai ná|Sorry, what was that?|à-rai,rai,krai|first||The light à at the start is the first thing to go.
@@ -23,7 +23,7 @@ MORE.fast=`
 เรียนมหาวิทยาลัย|rian má-hǎa-wít-tá-yaa-lai|เรียนมหาลัย|rian má-hǎa-lai|I’m at university.|má-hǎa-wít-tá-yaa-lai,má-hǎa-lai,má-hǎa-chai|middle||Six syllables become three.
 ขอบคุณครับ|kòhb-khun khráb|ขอบคุณคับ|kòhb-khun kháb|Thank you.|khráb,kháb,khâ|rl||The r goes. People even spell it this way in messages.
 เปลี่ยนรถที่ไหน|bplìan ród têe-nǎi|เปี่ยนรถที่ไหน|bpìan ród têe-nǎi|Where do we change trains?|bplìan,bpìan,rian|rl|bts|The l goes, and bplìan becomes bpìan.
-เติมเงินเท่าไรดี|dtoem-ngoen tâo-rai dee|เติมเงินเท่าไหร่ดี|dtoem-ngoen tâo-rài dee|How much should we top up?|tâo-rai,tâo-rài,tâo-gan|tune|bts|tâo-rai is the older written form. In conversation the end is said low: tâo-rài.
+เติมเงินเท่าไรดี|dtoem-ngoen tâo-rai dee|เติมเงินเท่าไหร่ดี|dtoem-ngoen tâo-rài dee|How much should we top up?|tâo-rai,tâo-rài,tâo-gan|tune|bts|tâo-rai is the more formal form, used mostly in writing. In conversation the end is said low: tâo-rài.
 รอนานหรือยัง|roh naan rǔe yang|รอนานรึยัง|roh naan rúe yang|Have you been waiting long?|rǔe yang,rúe yang,láew yang|small|bts|rǔe turns short and high. Said faster still, it disappears.
 จอดตรงนี้ครับ|jòhd dtrong-née khráb|จอดตงนี้ครับ|jòhd dtong-née khráb|Stop here, please.|dtrong-née,dtong-née,dtohn-née|rl|taxi|The r of dtrong is often left out.
 จะไปอย่างไรดี|jà bpai yàang-rai dee|จะไปยังไงดี|jà bpai yang-ngai dee|What’s the best way to get there?|yàang-rai,yang-ngai,yàang-née|joined|taxi|The r turns into a second ng. This is the normal spoken word for “how”, not slang.
