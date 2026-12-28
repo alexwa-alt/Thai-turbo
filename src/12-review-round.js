@@ -1,0 +1,45 @@
+/* ---------- 3. watering session ---------- */
+let ses=null;
+const strip=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'');
+// Two questions about the same thing in a row would give the second one away
+const spread=k=>{k=[...k];for(let i=1;i<k.length;i++)if(parts(k[i])[0]===parts(k[i-1])[0]){const j=k.findIndex((x,n)=>n>i&&parts(x)[0]!==parts(k[i])[0]);if(j>0)k.splice(i,0,k.splice(j,1)[0])}return k};
+function startSession(keys,title,isFresh){keys=(keys||due()).slice(0,isFresh?30:SESSION);if(!keys.length)return closeSheet();keys=spread(keys);ses={q:keys,i:0,right:0,seen:0,coins:0,title:title||'Review',again:{},fresh:isFresh};card()}
+// Wrong answers. "first" is used up before the rest of the pool, so the right answer is never the only familiar one.
+const others=(pool,f,right,n=3,first=[])=>{const out=[],seen=new Set([f(right)]);for(const x of [...first,...shuffle(pool)]){if(!seen.has(f(x))){seen.add(f(x));out.push(x)}if(out.length===n)break}return out};
+// New words are tested against each other. Reviews use any words you have met. If there are too few, the newest words come next, then words from the same place.
+function rivals(w){const mates=shuffle([...new Set(ses.q.map(k=>parts(k)[0]))].map(word).filter(Boolean)),met=allWords().filter(x=>S.cards[x.id+'.hear']),recent=shuffle([...met].sort((a,b)=>(S.intro[b.id]||0)-(S.intro[a.id]||0)).slice(0,12)),near=shuffle(allWords().filter(x=>x.isNew&&x.place===w.place));
+ return ses.fresh?[...mates,...recent,...near]:[...shuffle(met),...near]}
+function card(){const k=ses.q[ses.i];if(!k)return sesDone();if(!live(k)){ses.i++;return card()}
+ const [id,skill]=parts(k),T=`${ses.title}: ${ses.i+1} of ${ses.q.length}`;ses.tries=0;
+ const opts=(list,f,ok)=>`<div class="opts">${shuffle([ok,...list]).map(x=>`<button data-act="pick" data-ok="${x===ok?1:0}">${f(x)}</button>`).join('')}</div><div id="after"></div>`;
+ if(SYM.has(skill))return symCard(LETTERS.find(x=>x.c===id),skill,T,opts);
+ if(skill==='fix'){const f=S.fixes[id];return sheet('ses',T,`<p class="ask">Last time this came out a bit unnatural. How would you say it now?</p><div class="card"><p class="ans">${esc(f.en)}</p></div>${sayBox()}<button class="go" data-act="reveal-say">Show a natural version</button><div id="after" hidden><div class="ex">${spk(f.th)}<div>${tapLine(f)}<span lang="th">${esc(f.th)}</span><br>${esc(f.why)}</div></div>${grades()}</div>`)}
+ const w=word(id);
+ if(skill==='hear'){const silent=!canSpeak()||audioFailed;sheet('ses',T,`<p class="ask">What does this mean?</p><div class="card">${spk(w.th,1)}<div class="rom" ${silent?'':'hidden'} id="peek">${hy(w)}</div>${silent?'':'<button class="soft" data-act="peek">Show the word</button>'}</div>${opts(others(allWords(),x=>x.en,w,3,rivals(w)),x=>esc(x.en),w)}`);if(!silent)say(w.th);return}
+ if(skill==='back')return sheet('ses',T,`<p class="ask">Which one means this?</p><div class="card"><p class="ans">${esc(w.en)}</p></div>${opts(others(allWords(),x=>x.rom,w,3,rivals(w)),x=>`<span class="pickword">${hy(x)}</span>`,w)}`);
+ if(skill==='fit'){const g=linksOf(id).filter(g=>knownIn(g).length>1)[0];if(!g){ses.i++;return card()}return sheet('ses',T,`<p class="ask">Which word fits?</p><div class="card"><p class="ans">${esc(g.m.find(x=>x.id===id).cue)}</p></div>${opts(knownIn(g).filter(x=>x.id!==id).map(x=>BY[x.id]),x=>`<span class="pickword">${hy(x)}</span>`,w)}`)}
+ if(skill==='read'||skill==='lword'){return sheet('ses',T,`<p class="ask">${skill==='lword'?'You can read this whole word now. What does it say?':'How do you say this?'}</p><div class="card"><div class="glyph word ${S.set.signs?'sans':''}" lang="th">${esc(w.th)}</div></div>${opts(others(RW.filter(x=>x.syl.length===w.syl.length),x=>x.rom,w),x=>`<b>${esc(x.rom)}</b>`,w)}`)}
+ sheet('ses',T,`<p class="ask">Say this in Thai, out loud.</p><div class="card"><p class="ans">${esc(w.en)}</p>${gapLine(w)}</div>${sayBox()}<button class="go" data-act="reveal-say">Show the answer</button><div id="after" hidden><p id="match" role="status"></p><div class="ex">${spk(w.th)}<div><span class="rom sm">${hy(w)}</span>${w.cl?`<br>Count with ${esc(w.cl)}`:''}${w.exr?`<br>${esc(w.exr)}`:''}</div></div>${grades()}</div>`)}
+const sayBox=()=>`<div class="say"><input id="try" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Speak, or type it if you like" aria-label="Your answer">${micBtn('try')}</div>`;
+const grades=()=>`<p class="hint">How did that go?</p><div class="row3"><button data-act="grade" data-r="1">Missed it</button><button data-act="grade" data-r="2">Nearly</button><button data-act="grade" data-r="3">Got it</button></div>`;
+function revealSay(){stopMic();const [id,skill]=parts(ses.q[ses.i]),v=$('#try').value.trim();$('[data-act=reveal-say]').hidden=true;$('#after').hidden=false;
+ const o=skill==='fix'?S.fixes[id]:word(id);if(skill==='say'&&v){const w=x=>' '+x.split(/[\s-]+/).map(strip).join(' ')+' ',hit=v.replace(/\s/g,'').includes(o.th)||w(v).includes(w(o.rom))||strip(v)===strip(o.rom);$('#match').textContent=hit?'That matches. Check your tone against the audio.':`I got “${v}”. Compare it with the audio.`}
+ say(o.th)}
+function pick(b){const ok=b.dataset.ok==='1',k=ses.q[ses.i],[id,skill]=parts(k);
+ if(!ok){ses.tries++;b.disabled=true;b.classList.add('no');if(SYM.has(skill))$('#after').innerHTML=`<p class="note">${esc(LETTERS.find(l=>l.c===id).tip)}</p>`;if(skill==='read'||skill==='lword')$('#after').innerHTML=breakdown(word(id));return}
+ b.classList.add('yes');document.querySelectorAll('.opts button').forEach(x=>x.disabled=true);
+ const l=SYM.has(skill)&&LETTERS.find(l=>l.c===id),w=l?null:word(id);if(l)say(l.say);else if(skill==='read'||PSEUDO.has(skill))say(w.th);
+ if($('#peek')){$('#peek').hidden=false;$('[data-act=peek]')?.remove()}
+ $('#after').innerHTML=(l?symNote(l):skill==='read'||skill==='lword'?`<p class="note"><b>${esc(w.rom)}</b> means ${esc(w.en)}.</p>`:skill==='fit'?`<p class="note">${esc(linksOf(id).filter(g=>knownIn(g).length>1)[0].note)}</p>${cmpRows(knownIn(linksOf(id).filter(g=>knownIn(g).length>1)[0]),id)}`:'')+'<button class="go" data-act="next">Next</button>';$('[data-act=next]').focus();
+ score(k,ses.tries?R.Again:R.Good)}
+const breakdown=w=>`<div class="bits">${[...w.th].map(c=>LETTERS.find(l=>l.c===c)).map(l=>`<span><b>${glyph(l)}</b>${esc(l.s)}</span>`).join('')}</div>`;
+// "back" and "fit" have no schedule of their own: a miss makes the word come round sooner, and it doesn't count towards watering.
+const PSEUDO=new Set(['back','fit','lword']);
+// self: you marked yourself. Those pay for having a go, whatever you say, so there is nothing to gain by being kind to yourself.
+function score(k,r,self){const [id,s]=parts(k);if(!PSEUDO.has(s))grade(k,r);else if(r<R.Good&&s!=='lword')grade(id+'.hear',r);ses.seen++;if(SYM.has(s))climb(id,s,r>=R.Good);
+ if(self?!ses.again[k]:r>=R.Good){const c=ses.les?1:{lwrite:4,say:3}[s]||2;ses.coins+=c;reward(c)}
+ if(r>=R.Good){ses.right++;if(s==='letter'&&!ses.les){const was=knows(id);addOk(id);if(!was&&knows(id))S.gr[id].first=today();if(!was&&knows(id))progress('letter')}}
+ else if(!ses.again[k]){ses.again[k]=1;ses.q.push(k)}
+ if(!PSEUDO.has(s)&&!ses.les){bump('rev');progress('water')}save()}
+function sesDone(){const s=ses;if(s.les)return letterDone();save();render();sheet('done',s.title==='Review'?'Review finished':'Check finished',`<ul class="tally"><li><strong>${s.right}</strong> right first time or recalled</li><li><strong>${s.coins}</strong> coins earned</li></ul><p class="lead">${due().length?due().length>SESSION?'More are ready whenever you are. There’s no rush, and a round a day is plenty.':`${due().length} more are due.`:'Words you missed will come back sooner; easy ones will wait longer.'}</p>${s.then?`<button class="go" data-act="talk-now" data-id="${s.then}">Start the conversation</button>`:`${due().length?'<button class="soft wide" data-act="water">Keep reviewing</button>':''}${qFoot()}`}`)}
+

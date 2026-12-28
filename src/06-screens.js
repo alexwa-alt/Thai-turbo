@@ -1,0 +1,54 @@
+/* ---------- small UI helpers ---------- */
+let toastT=0;const toast=m=>{if(!m)return;const t=$('#toast');t.textContent=m;try{t.hidePopover();}catch{}try{t.showPopover()}catch{}t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),4200)};
+const spk=(t,big)=>`<button class="spk ${big?'big':''}" data-act="speak" data-t="${esc(t)}" aria-label="Play the Thai audio"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5q3 3.5 0 7M18.5 6q5 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
+const micBtn=id=>canListen()?`<button class="mic" data-act="mic" data-for="${id}" aria-pressed="false" aria-label="Speak in Thai"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`:'';
+let screen='';
+function sheet(name,title,html){stopMic();screen=name;$('#sheet h2').textContent=title;$('#sheet h2').classList.toggle('plainer',/[ǎěǐǒǔ\u0e00-\u0e7f]/i.test(title));$('#body').innerHTML=html;$('#body').scrollTop=0;if(!$('#sheet').open)$('#sheet').showModal()}
+const closeSheet=()=>$('#sheet').close();
+function reward(n){S.earn+=n}
+
+/* ---------- the farm ---------- */
+const stageOf=id=>{const s=Math.max(...['hear','say'].map(k=>S.cards[id+'.'+k]?.stability||0));return s>14?3:s>3?2:1};
+function plots(){const d=new Set(due().map(k=>parts(k)[0]));const mine=allWords().filter(w=>S.cards[w.id+'.hear']||S.cards[w.id+'.say']);
+ const t=id=>Math.max(S.cards[id+'.hear']?.t||0,S.cards[id+'.say']?.t||0);
+ const a=mine.sort((x,y)=>d.has(y.id)-d.has(x.id)||t(y.id)-t(x.id)).slice(0,12).map(w=>({id:w.id,stage:stageOf(w.id),thirsty:d.has(w.id),label:w.rom}));
+ while(a.length<12)a.push({id:'',stage:0});return a}
+const unsorted=()=>WORDS.filter(w=>!w.isNew&&!S.sort[w.id]);
+let place='home';
+const CITY=new Set(PLACES.filter(p=>p.at).map(p=>p.id)), TOWN=new Set([...CITY,'clinic'].filter(p=>!HOUSE.has(p))); // TOWN: listed under Bangkok. CITY: also has no part in the farm story
+const label=id=>`${BY[id].rom}`;
+const sceneView=()=>{const q=quest(),st=q&&qStep();return {plots:plots(),letters:LETTERS.map((l,i)=>({c:l,state:knows(l.c)?'grown':i===nextLetter()?'next':'wait'})),own:S.own,sign,label:id=>hunt?'Something to look at':label(id),mark:taleHere()&&PEOPLE[taleWho()].place===place?taleWho():q?(st?.t==='order'?st.who:q.who):'',
+ broken:q?.id==='fence',mood:q?.id==='storm'?'storm':q?.id==='fair'||!q?'fair':'',
+ tag:id=>{const w=BY[id];if(hunt||!(S.intro[id]||S.cards[id+'.hear']))return null;return {html:sign(id),w:Math.max(44,tokens(w).reduce((n,x)=>n+[...x.t.normalize('NFC')].length,0)*10.5+16)}}}};
+// Redraws a part of the page only if it has changed, so what you were pointing at, and its animation, carries on.
+const put=(el,h)=>{if(el.was!==h){el.was=h;el.innerHTML=h}};
+function render(){speakAs();unlockReads();const home=place==='home';document.body.classList.remove('booting');if(!home)sprites().catch(()=>{});$('#home').hidden=!home;$('#places').hidden=$('.pan').hidden=$('.trim').hidden=home;paintHome();
+ stillSet=S.set.still;if(!home){const sv=sceneView();put($('#scene .fg'),place==='farm'?farmSVG(sv):placeSVG(place,sv,bought(place).map(h=>[h.id,...h.at])));paintLive($('#scene .live'),LIVE[place]||PANES[place]?place:'',isNight()||sv.mood==='fair'&&place==='temple');arrive(place);$('#scene').className=(place==='farm'?isNight()?'farm night':'farm':'')+(hunt?' hunting':'');$('#scene').style.backgroundImage=backdropOf(place,sv.mood)}else{lastPlace='home';paintLive($('#scene .live'),'')}
+ put($('#places'),home?'':`<button data-act="area" data-id="${areaOf(place)}" class="back"><b>${AREAS[areaOf(place)].name}</b><small>${AREAS[areaOf(place)].rom}</small></button>`+placesIn(areaOf(place)).map(p=>`<button data-act="go" data-id="${p.id}" ${p.id===place?'aria-current="page"':''}><b>${p.name}</b><small>${p.rom}</small></button>`).join(''));
+ paintHunt();paintVisit();paintQuest();paintTale();
+ $('#coins').textContent=coins();const nm=knows('น')&&knows('า')?'นา':knows('น')?'<b>น</b>aa':'Naa', dn=knows('ด')&&knows('ี')?'ดี':knows('ด')?'<b>ด</b>ee':'Dee';
+ $('h1 button').innerHTML=`${nm}${nm==='นา'&&dn==='ดี'?'':' '}${dn}`;
+ paintDaily();
+ const R1=RW.filter(readable).length,W1=allWords().filter(w=>known(w.id)).length;$('#read').innerHTML=W1||R1?`<span><b>${W1}</b> ${W1===1?'word':'words'} met</span>${R1?` <span><b>${R1}</b> you can read in Thai</span>`:''}`:'Everyday Thai, one place at a time';paintSync()}
+// Three things that work anywhere. They sit under the question on the home screen and under the place panel elsewhere.
+const DOCK=$('#dock');
+function paintDaily(){const d=due().length,li=nextLetter(),L=LETTERS[li],e=errands(),n=e.filter(x=>x.done).length,slot=place==='home'?$('#home .daily'):$('main');
+ if(DOCK.parentNode!==slot)place==='home'?slot.append(DOCK):slot.insertBefore(DOCK,$('#sync'));
+ const b=(a,i,t,s,off)=>`<button data-act="${a}" ${off?'disabled':''}>${ICON[i]}<span><strong>${t}</strong><small>${s}</small></span></button>`;
+ DOCK.hidden=!!hunt;put(DOCK,`<h3>Every day</h3><div class="days">${b('water','review','Review your words',d&&beenAway()?'Welcome back. One short round is plenty':d>SESSION?`A round of ${SESSION} is ready`:d?`${d} due now`:nextDue(),!d)}${b('letter-next','read','Learn to read Thai',L?`Symbol ${li+1} of ${LETTERS.length}`:`All ${LETTERS.length} lessons done`)}${b('errands','star','Daily challenges',n===e.length?'All done today':`${n} of ${e.length} done, for coins`)}</div>`)}
+// Everything you look up or set up.
+function menu(){const u=unsorted().length,nw=notesNew().length,li=nextLetter(),tl=Object.values(S.tutor).filter(x=>!x.gone).length,met=allWords().filter(w=>known(w.id)).length,sm=similarAt().length;
+ const r=(a,t,s)=>`<button data-act="${a}"><strong>${t}</strong><small>${s}</small></button>`;
+ sheet('menu','Menu',`<h3>Look something up</h3><div class="rows">${r('book','Word book',`Every word in the game. You’ve met ${met}`)}${r('similar','Similar words',sm?`${sm} ${sm===1?'set':'sets'} to compare`:'Fills up as you meet words')}${r('letters','Thai symbols',`${LETTERS.filter(l=>learnt(l.c)).length} of ${LETTERS.length} learnt`)}${r('tutor-list','Questions for your tutor',tl?`${tl} saved`:'Nothing saved yet')}</div>
+ <h3>Practise</h3><div class="rows">${r('talk-menu','All conversations','Pick any person, anywhere')}${u?r('sort','Check what you already know',`Tell the game which words are new. ${u} left`):nw?r('meet-notes','New starter words',`${nw} to meet`):''}</div>
+ <h3>Stories</h3><div class="rows">${STORIES.map(x=>`<button data-act="story-log" data-id="${x.id}"><strong>${x.title}</strong><small>${taleStatus(x)}</small></button>`).join('')}${r('quest-log','The farm story',quest()?`Quest ${S.q.q+1} of ${QUESTS.length}`:'Finished')}</div>
+ <h3>Extras</h3><div class="rows">${r('shop','Things for your home',`Spend your ${coins()} coins. You own ${bought().length} of ${HOMEWARE.length}`)}${r('how-speak','How you speak',`With ${me().i} and ${me().end}`)}${r('sound','Sound and voices','Choose a voice and its speed')}${r('hello','Your level',{new:'New to Thai',some:'You speak some',good:'You speak well'}[S.set.lvl]||'Sets how people talk to you')}${r('pace','How often you review',S.set.light?'Lighter':'Standard')}${r('backup','Back up or move your progress','Copy it to another browser or device')}</div>`)}
+const notesNew=()=>WORDS.filter(w=>!w.isNew&&S.sort[w.id]?.v==='new'&&!known(w.id));
+const mark=(k,p)=>{if(p)day()[p+'.'+k]=1}, did=(k,p)=>!!day()[p+'.'+k];
+const nextDue=()=>{const n=Object.keys(S.cards).filter(live).map(k=>S.cards[k].due).filter(x=>x>now());if(!n.length)return 'Meet some words first';const m=Math.min(...n)-now();return 'Next in '+(m<60*MIN?Math.ceil(m/MIN)+' min':m<DAY?Math.ceil(m/36e5)+' h':Math.ceil(m/DAY)+' days')};
+const paintSync=()=>{$('#sync').textContent=syncNote};
+const ICON={review:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 1 7.5 4L22 4.500V12h-7.500l2.700-2.700A6 6 0 1 0 18 14h3a9 9 0 1 1-9-11z"/></svg>',read:'<svg viewBox="0 0 24 24"><path d="M2 5q6-2 9 1v14q-3-3-9-1zM22 5q-6-2-9 1v14q3-3 9-1z"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 2l3 7 7.500.600-5.700 5 1.800 7.400L12 18l-6.600 4 1.800-7.400-5.700-5L9 9z"/></svg>'};
+
+
+/* ---------- quests ---------- */
+const quest=()=>QUESTS[S.q.q]||null, qStep=()=>quest()?.steps[S.q.s]||null;
