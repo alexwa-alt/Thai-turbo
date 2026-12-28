@@ -30,7 +30,7 @@ run(async({open,ok})=>{for(const phone of [true,false]){const T=phone?'phone':'l
  await ev(()=>{closeSheet();S.mine.m1={th:'กก',rom:'gòg',en:'reed',t:1};S.intro.m1=1;S.cards['m1.hear']=fresh(1);save();ACT.book()});await wait(30);await p.fill('#find','reed');ok(T+' due before',await ev(()=>due().includes('m1.hear')));await g.act('drop-word');ok(T+' a removed word is no longer reviewed',!await ev(()=>due().includes('m1.hear')));
  for(const t of ['chicken ',"can't sleep"]){await p.fill('#find',t);ok(T+' finds “'+t+'”',await p.locator('#blist>div').count()>0)}
  // bargaining, then closing it before the seller answers
- for(const pick of [['haggle','haggle-pick',1800],['buy-yes','unit-pick',2500]]){await ev(()=>{S.earn=9999;closeSheet();askPrice('gaprao')});await wait(30);await g.act(pick[0]);await g.act(pick[1],'[data-ok="1"]');await g.act('close','[aria-label=Close]');await ev(()=>menu());await wait(pick[2]);ok(T+' the seller waits after '+pick[1],await ev(()=>screen)==='menu',await ev(()=>screen))}
+ for(const pick of [['haggle','haggle-pick',1800],['buy-yes','unit-pick',2500]]){await ev(()=>{S.earn=9999;closeSheet();askPrice('gaprao')});await wait(30);await g.act(pick[0]);await g.act(pick[1],'[data-ok="1"]');await g.act('close','[aria-label=Close]');await wait(150);await ev(()=>menu());await wait(pick[2]);ok(T+' the seller waits after '+pick[1],await ev(()=>screen)==='menu',await ev(()=>screen))}
  // meanings already looked up are kept
  await ev(()=>closeSheet());await q([{words:[['xaa','one']]},{words:[]}]);const m=await ev(async()=>{const d={th:'ฆฆ',rom:'xaa xbb',en:'x'};await lookUp(d);await lookUp(d);return meaning('xaa','ฆฆ')});ok(T+' a second look-up keeps the first',m==='one',m);
  await p.context().close()}
