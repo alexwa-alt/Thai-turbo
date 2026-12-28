@@ -4,7 +4,7 @@ MORE.smallWords=[
  ['นะ','ná','Softens. It’s like adding “okay?” or “you know”.'],['หน่อย','nòi','Makes a request smaller: “just a little favour”.'],['สิ','sì','Pushes a little: “go on” or “of course”.'],
  ['ก็','gôh','Links to what was just said: “too”, or “well, all right”.'],['เลย','loei','Makes it stronger, or means “go right ahead”.'],['ด้วย','dûay','Adds on: “as well” or “me too”.'],
  ['จัง','jang','Lets your feeling out: “so…”.'],['เหรอ','rǒe','I’m surprised, or checking: “oh, really?”.'],['มั้ง','máng','I’m guessing: “probably”.'],
- ['แหละ','làe','That exact one: “that’s it”.'],['หรอก','ròhg','Goes with “not”. Reassures: “don’t worry, it isn’t”.'],['ล่ะ','lâ','Turns to something else: “and what about…?”.']
+ ['แหละ','làe','That exact one: “that’s it”.'],['หรอก','ròhg','Goes with “not”. Gently puts someone right: “it isn’t, really”.'],['ล่ะ','lâ','Turns to something else: “and what about…?”.']
 ].map(([th,rom,en])=>({th,rom,en}));
 // Item: id; w (the small word it teaches); t (food, go, home, work, friends); place (optional); s (the situation); b (the bare meaning); by:'them' when somebody else is speaking;
 //   v: the versions [Thai, romanised, how it comes across]. The first is the best one for the situation; the game mixes them up.
@@ -40,14 +40,14 @@ MORE.small=[
 {id:'true',w:'sì',t:'friends',s:'You say you ran ten kilometres. Your friend laughs, and you insist it really happened.',b:'It’s true.',v:[
  ['จริงสิ','jing sì','“Of course it’s true.” Pushes back at the doubt.'],['จริงเหรอ','jing rǒe?','“Really?” This is what your friend would say.'],['จริงมั้ง','jing máng','“Probably true.” Not much help to your story.']]},
 
-{id:'noodles',w:'gôh',t:'food',s:'You fancied rice, but your friend wants noodles. You don’t mind giving in.',b:'Okay.',v:[
+{id:'noodles',w:'gôh',t:'food',s:'You fancied rice, but your friend wants noodles. You’ll give in, but not very happily.',b:'Okay.',v:[
  ['ก็ได้','gôh dâai','“All right then.” You’re giving way, not jumping for joy.'],['ได้สิ','dâai sì','“Of course.” As if noodles were a favour you’re glad to do.'],['ได้เลย','dâai loei','“Go right ahead.” Gives permission with energy.']]},
 {id:'newjob',w:'gôh',t:'work',s:'Someone asks about your new job. It’s all right, nothing special.',b:'It’s good.',v:[
  ['ก็ดี','gôh dee','“It’s all right.” Quiet, a bit undecided.'],['ดี','dee','“Good.” Plain and positive.'],['ดีมากเลย','dee mâag loei','“Really good.” Full of enthusiasm.']]},
 {id:'metoo',w:'gôh',t:'work',s:'A colleague says she likes durian. So do you.',b:'I like it.',v:[
  ['ผมก็ชอบครับ','phǒm gôh chôhb khráb','“I like it too.” Joins your answer to hers.'],['ผมชอบครับ','phǒm chôhb khráb','“I like it.” As if she hadn’t spoken.']]},
 {id:'corner',w:'gôh',t:'go',place:'taxi',s:'Your driver offers to go all the way round to your gate. You don’t mind walking the last bit.',b:'Stop here.',v:[
- ['จอดตรงนี้ก็ได้ครับ','jòhd dtrong-née gôh dâai khráb','“Here is fine too.” Easy-going.'],['จอดตรงนี้เลยครับ','jòhd dtrong-née loei khráb','“Stop right here.” Firm, and it means now.'],['จอดตรงนี้ครับ','jòhd dtrong-née khráb','“Stop here, please.” Clear, with no hint that you’re being easy-going.']]},
+ ['จอดตรงนี้ก็ได้ครับ','jòhd dtrong-née gôh dâai khráb','“Here is fine too.” Easy-going.'],['จอดตรงนี้เลยครับ','jòhd dtrong-née loei khráb','“Right here, please.” Decided: this is the spot you want.'],['จอดตรงนี้ครับ','jòhd dtrong-née khráb','“Stop here, please.” Clear, with no hint that you’re being easy-going.']]},
 
 {id:'notspicy',w:'loei',t:'food',place:'kitchen',s:'The cook asks whether it’s too hot for you. You can’t taste any chilli at all.',b:'It isn’t spicy.',v:[
  ['ไม่เผ็ดเลยครับ','mâi pèd loei khráb','“Not spicy at all.” As strong as it gets.'],['ไม่เผ็ดครับ','mâi pèd khráb','“It isn’t spicy.” A plain answer.'],['ไม่เผ็ดมั้งครับ','mâi pèd máng khráb','“Probably not spicy.” As if you hadn’t tried it.']]},
@@ -84,7 +84,7 @@ MORE.small=[
 {id:'closed',w:'máng',t:'go',s:'From across the road, the shop looks dark. You think it’s shut, but you can’t be sure.',b:'It’s closed.',v:[
  ['ปิดแล้วมั้ง','bpìd láew máng','“It’s probably shut.” Leaves room to be wrong.'],['ปิดแล้ว','bpìd láew','“It’s shut.” No doubt about it.'],['ปิดแล้วเหรอ','bpìd láew rǒe?','“Is it shut already?” Asks your friend, who can’t see any better.']]},
 
-{id:'thatone',w:'làe',t:'food',place:'mall',s:'The assistant has held up five shirts. The sixth is the very one you saw in the window.',b:'This one.',v:[
+{id:'thatone',w:'làe',t:'food',place:'mall',s:'The assistant has held up five phone cases. The sixth is the very one you saw in the window.',b:'This one.',v:[
  ['อันนี้แหละครับ','an-née làe khráb','“That’s the one.” The search is over.'],['อันนี้ครับ','an-née khráb','“This one.” Picks it out, without the “at last”.'],['อันนี้มั้งครับ','an-née máng khráb','“This one, I think.” Still unsure.']]},
 {id:'righthere',w:'làe',t:'go',place:'taxi',s:'The driver slows down and asks “Here?” It’s exactly the spot.',b:'Here.',v:[
  ['ตรงนี้แหละครับ','dtrong-née làe khráb','“This is it.” The exact place.'],['ตรงนี้มั้งครับ','dtrong-née máng khráb','“Around here, I think.” He’ll keep driving slowly.'],['ตรงนี้เหรอครับ','dtrong-née rǒe khráb?','“Here?” You’ve asked him his own question.']]},

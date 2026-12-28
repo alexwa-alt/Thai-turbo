@@ -24,14 +24,14 @@ MORE.who=[
  ['stiff','คุณครับ ลดหน่อยได้ไหมครับ','khun khráb, lód nòi dâai mái khráb?','Khun is so formal that it doesn’t help you haggle.'],
  ['no','น้องครับ ลดหน่อยได้ไหมครับ','nóhng khráb, lód nòi dâai mái khráb?','Nóhng is for someone younger, and she’s ten years older than you.']]},
 {id:'hia',t:'food',who:'The owner of a hardware shop',f:['A man about ten years older than you','His staff call him hia'],s:'He’s at the counter with his accounts. You need a light bulb.',want:'Do you have light bulbs?',o:[
- ['yes','เฮียครับ มีหลอดไฟไหมครับ','hia khráb, mee lòhd-fai mái khráb?','Hia means big brother in Thai-Chinese families, and it’s what people already call him here.'],
+ ['yes','เฮียครับ มีหลอดไฟไหมครับ','hia khráb, mee lòhd-fai mái khráb?','Hia means big brother in Thai-Chinese families, and it’s what people already call him here. Keep the tone flat, because with a falling tone it’s a strong insult.'],
  ['yes','พี่ครับ มีหลอดไฟไหมครับ','pêe khráb, mee lòhd-fai mái khráb?','Pêe is the safe choice for any man somewhat older than you.'],
  ['stiff','คุณครับ มีหลอดไฟไหมครับ','khun khráb, mee lòhd-fai mái khráb?','It’s correct, but it sounds like a letter from the bank.'],
  ['no','ตาครับ มีหลอดไฟไหมครับ','dtaa khráb, mee lòhd-fai mái khráb?','Dtaa is for a man your grandfather’s age.']]},
 {id:'waiter',t:'food',place:'food',who:'A student waiting tables in the evening',f:['Clearly younger than you','You’ve never met'],s:'You’ve finished eating and you catch his eye.',want:'Could we have the bill, please?',o:[
  ['yes','น้องครับ เช็คบิลด้วยครับ','nóhng khráb, chég-bin dûay khráb','Nóhng is the usual friendly word for a younger waiter.'],
  ['stiff','คุณครับ เช็คบิลด้วยครับ','khun khráb, chég-bin dûay khráb','He’ll come, but khun sounds a little cool to someone so much younger.'],
- ['no','ลูกครับ เช็คบิลด้วยครับ','lûug khráb, chég-bin dûay khráb','Lûug means my child, so it belongs to parents and grandparents.']]},
+ ['no','ลูกครับ เช็คบิลด้วยครับ','lûug khráb, chég-bin dûay khráb','Lûug means my child, so it only suits someone old enough to be his parent.']]},
 {id:'till',t:'food',place:'super',face:'fon',who:'The cashier at the supermarket',f:['Younger than you','She’s already serving you'],s:'She’s scanning your shopping, and you’d like a bag.',want:'A bag too, please.',o:[
  ['yes','ขอถุงด้วยครับ','kǒh tǔng dûay khráb','She’s already looking at you, so you don’t need to call her anything.'],
  ['yes','น้องครับ ขอถุงด้วยครับ','nóhng khráb, kǒh tǔng dûay khráb','Nóhng is friendly, and handy if she has looked away.'],
@@ -59,7 +59,7 @@ MORE.who=[
 {id:'rider',t:'go',place:'hdoor',face:'gohf',who:'A delivery rider on the phone',f:['He sounds younger than you','He calls you pêe'],s:'He’s downstairs with your dinner. You tell him you’re on your way.',want:'I’ll be right down.',ask:'What do you call yourself?',o:[
  ['yes','เดี๋ยวพี่ลงไปนะครับ','dǐaw pêe long bpai ná khráb','He calls you pêe, so you can call yourself pêe too, and it sounds kind.'],
  ['yes','เดี๋ยวลงไปนะครับ','dǐaw long bpai ná khráb','Leaving yourself out is very natural, since it’s clear who is coming down.'],
- ['no','เดี๋ยวหนูลงไปนะครับ','dǐaw nǔu long bpai ná khráb','Nǔu makes you the younger one, and he has just called you pêe.']]},
+ ['no','เดี๋ยวหนูลงไปนะครับ','dǐaw nǔu long bpai ná khráb','Nǔu makes you the younger one, and he has just called you pêe. Grown men don’t normally call themselves nǔu at all.']]},
 {id:'oldman',t:'go',who:'An old man at the bus stop',f:['Your grandfather’s age','You’ve never met'],s:'He’s been sitting there a while, so he may know about the bus.',want:'Has the bus come yet?',o:[
  ['yes','คุณตาครับ รถเมล์มาหรือยังครับ','khun dtaa khráb, ród-may maa rǔe yang khráb?','Khun in front of dtaa makes it both warm and respectful.'],
  ['yes','ลุงครับ รถเมล์มาหรือยังครับ','lung khráb, ród-may maa rǔe yang khráb?','Lung is kind to any older man, and he won’t mind losing a few years.'],
@@ -189,7 +189,7 @@ MORE.who=[
 MORE.whoGuide=[
  ['พี่','pêe','a bit older than you, or you can’t tell'],['น้อง','nóhng','clearly younger than you'],['ป้า','bpâa','a woman about your mother’s age'],['ลุง','lung','a man about your father’s age'],
  ['ยาย','yaai','a woman about your grandmother’s age'],['ตา','dtaa','a man about your grandfather’s age'],['คุณ','khun','business, offices, and strangers about your age'],['ช่าง','châang','anyone who repairs or builds things'],
- ['หมอ','mǒh','doctors'],['ครู','kruu','teachers'],['อาจารย์','aa-jaan','university lecturers'],['เจ๊','jéh','an older woman in a Thai-Chinese shop, if others say it'],['เฮีย','hia','an older man in a Thai-Chinese shop, if others say it']
+ ['หมอ','mǒh','doctors'],['ครู','kruu','teachers'],['อาจารย์','aa-jaan','university lecturers'],['เจ๊','jéh','an older woman in a Thai-Chinese shop, if others say it'],['เฮีย','hia','an older man in a Thai-Chinese shop, if others say it; keep the tone flat, as a falling tone makes it a swear word']
 ].map(([th,rom,en])=>({th,rom,en}));
 (MORE.gloss??=[]).push(`
 hia|เฮีย|big brother (Thai-Chinese)

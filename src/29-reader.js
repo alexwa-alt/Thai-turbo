@@ -1,0 +1,62 @@
+/* ---------- stories to read: a serial in short chapters (data/chapters.js), read, heard, or both ---------- */
+let rc=null, playing=0; // rc: the open chapter. playing: goes up by one each time reading aloud starts or stops, so an old run knows to give up
+const isName=en=>/name\)$/.test(en), wordsOf=l=>l[1].filter(x=>Array.isArray(x));
+const wordMeaning=([th,rom,en])=>en||(DICT[wkey(rom)]||[]).find(x=>x.th===th)?.en||meaning(wkey(rom),th);
+const romOf=x=>isName(wordMeaning(x))?x[1].replace(/^./,c=>c.toUpperCase()):x[1]; // names get a capital on screen, or May would look like the English word
+const joined=(ws,k)=>ws.map(x=>Array.isArray(x)?(k?' ':'')+x[k]:k?x:' ').join('').trim(); // k: 0 Thai, 1 romanised
+const lineOf=l=>({th:joined(l[1],0),rom:joined(l[1],1),en:l[2]});
+const gameWord=([th,rom])=>RW.find(w=>w.th===th&&wkey(w.rom)===wkey(rom));
+const chapterDone=c=>keep('read.done')[c.id]!==undefined;
+// A chapter's different words, names left out, and how many of them you've met: in the game, or in a chapter you've finished
+const distinct=c=>[...new Map(c.lines.flatMap(wordsOf).map(x=>[x[0],x])).values()].filter(x=>!isName(wordMeaning(x)));
+const metWord=(x,c)=>{const w=gameWord(x);return !!w&&(known(w.id)||w.id.startsWith('r_')&&S.set.lvl!=='new')||Object.keys(S.mine).some(k=>!S.mine[k].gone&&S.mine[k].th===x[0])||MORE.chapters.some(o=>o!==c&&chapterDone(o)&&o.lines.some(l=>l[1].some(y=>y[0]===x[0])))};
+
+function readList(){stopReading();rc=null;const L=MORE.chapters,at=keep('read.place'),now=L.find(c=>c.id===at.c);
+ sheet('reader','Stories to read',`<p class="lead">One story in eight short chapters, easiest first. Things are going missing in a small Bangkok soi, and then coming back.</p>${now?`<button class="go" data-act="read-open" data-id="${now.id}">${at.l?'Carry on with':'Start'} chapter ${L.indexOf(now)+1}</button>`:''}<div class="rows chaps">${L.map((c,i)=>{const d=distinct(c);return `<button data-act="read-open" data-id="${c.id}"><b aria-hidden="true">${i+1}</b><span><strong>${esc(c.title)}</strong><small>${esc(c.tease)}</small><small>${c.lines.flatMap(wordsOf).length} words. You’ve met ${d.filter(x=>metWord(x,c)).length} of the ${d.length} different ones${chapterDone(c)?'. <i>✓ Read</i>':''}</small></span></button>`}).join('')}</div><button class="soft wide" data-act="practice">Back</button>`)}
+
+const inThai=th=>!S.set.readrom&&[...th].every(knows);
+const wordFace=x=>inThai(x[0])?`<span lang="th">${esc(x[0])}</span>`:esc(romOf(x));
+const lineWords=(l,i)=>{let j=-1;return l[1].map((x,k,a)=>{j++;if(!Array.isArray(x))return '';const p=typeof a[k+1]==='string'?a[k+1]:'';return `<span class="nb"><button class="rw" data-act="read-word" data-i="${i}" data-j="${j}" aria-expanded="false">${wordFace(x)}</button>${p}</span>`}).filter(Boolean).join(' ')};
+function readOpen(id,l){stopReading();const L=MORE.chapters,c=L.find(c=>c.id===id)||L[0],at=keep('read.place');l??=at.c===c.id?at.l||0:0;rc={c,l,to:0};
+ const some=c.lines.some(l=>wordsOf(l).some(x=>[...x[0]].every(knows)));
+ sheet('reader',`${L.indexOf(c)+1}. ${c.title}`,`<div class="rbar"><button class="go play" data-act="read-play">Play the whole chapter</button><button class="soft from" data-act="read-from" hidden>Play from here</button></div>
+ <p class="rtitle">${c.th.map(x=>esc(romOf(x))).join(' ')}</p><p class="hint">Tap any word for its meaning and sound.${some?' Words you can read are in Thai script.':' Words will turn into Thai script here as you learn its symbols.'}</p>${some?`<button class="link" data-act="read-script" role="switch" aria-checked="${!S.set.readrom}">Thai script: ${S.set.readrom?'off':'on'}</button>`:''}${c.lines.every(l=>checked(lineOf(l).th))?'':'<p class="hint">The Thai in this story hasn’t been checked by a Thai speaker yet.</p>'}
+ <ol class="rlines">${c.lines.map((l,i)=>{const x=lineOf(l);return `<li class="${l[0]?'said':''}" data-i="${i}">${spk(x.th).replace('data-act="speak"',`data-act="read-say" data-i="${i}"`)}<div class="taps" data-th="${esc(x.th)}" data-rom="${esc(x.rom)}" data-en="${esc(x.en)}">${l[0]?`<small class="rwho">${esc(l[0])}</small>`:''}<p class="rwords">${lineWords(l,i)}</p><p class="gl" role="status" hidden></p><div class="ren"><button class="link" data-act="read-en" data-i="${i}">English</button></div></div></li>`}).join('')}</ol>
+ <button class="go" data-act="read-quiz">Answer ${c.q.length} questions about it</button><button class="soft wide" data-act="read-list">All chapters</button>`);
+ if(l)goLine(l,1);setKeep('read.place',{c:c.id,l})}
+// The two buttons at the top. from: is there a marked line to carry on from?
+function paintBar(from){const b=$('#sheet .play');if(!b)return;b.textContent=rc.on?'Stop':from?'Play from the start':'Play the whole chapter';$('#sheet .from').hidden=!from||!!rc.on}
+const lineEl=i=>$(`#sheet .rlines li[data-i="${i}"]`);
+// Marks a line as the current one and brings it into view
+function goLine(i,quiet){rc.l=i;document.querySelectorAll('#sheet .rlines [aria-current]').forEach(x=>x.removeAttribute('aria-current'));const el=lineEl(i);if(!el)return;el.setAttribute('aria-current','true');paintBar(i>0);
+ const b=$('#body'),r=el.getBoundingClientRect(),v=b.getBoundingClientRect(),bar=$('#sheet .rbar').offsetHeight;if(quiet||r.top<v.top+bar+8||r.bottom>v.bottom-8)b.scrollTop+=r.top-v.top-bar-(v.height-bar)*.25}
+const keepPlace=()=>{const at=keep('read.place');if(rc&&(at.c!==rc.c.id||at.l!==rc.l))setKeep('read.place',{c:rc.c.id,l:rc.l})};
+
+function stopReading(){playing++;if(!rc?.on)return;rc.on=0;hush();paintBar(rc.l>0);keepPlace()}
+async function playFrom(i){stopReading();const me=playing,c=rc.c,here=()=>me===playing&&screen==='reader'&&$('#sheet').open;rc.on=1;paintBar();
+ for(;i<c.lines.length;i++){goLine(i);await say(lineOf(c.lines[i]).th);if(!here())return;if(audioFailed)break;await pause(350);if(!here())return}
+ const all=!audioFailed;stopReading();if(all){paintBar();$('#sheet [data-act=read-quiz]').scrollIntoView({block:'end'})}}
+function readWord(b){stopReading();const i=+b.dataset.i,x=rc.c.lines[i][1][+b.dataset.j],box=b.closest('.taps'),out=box.querySelector('.gl'),was=b.getAttribute('aria-expanded')==='true';
+ box.querySelectorAll('.rw').forEach(w=>w.setAttribute('aria-expanded',w===b&&!was));box.querySelector('.gx')?.remove();out.hidden=was;if(was)return;
+ const k=wkey(x[1]);out.innerHTML=`<b class="w" aria-expanded="true">${esc(romOf(x))}</b> ${esc(wordMeaning(x))}`; // marked like a tapped word anywhere else, so "Practise this word" works on it
+ if(!x[2]&&tapped(k,x[0]))out.insertAdjacentHTML('afterend','<p class="gx"><button class="link" data-act="keep">Practise this word</button></p>');
+ goLine(i);keepPlace();say(x[0])}
+function readEnglish(b){const l=lineOf(rc.c.lines[+b.dataset.i]);b.parentNode.innerHTML=`<p>${esc(l.en)}</p>${unsure(l)}`;}
+function readScript(b){setS('readrom',S.set.readrom?0:1);b.setAttribute('aria-checked',!S.set.readrom);b.textContent=`Thai script: ${S.set.readrom?'off':'on'}`;document.querySelectorAll('#sheet .rw').forEach(w=>w.innerHTML=wordFace(rc.c.lines[+w.dataset.i][1][+w.dataset.j]))}
+
+// The end of a chapter: what happened, then the words that were new. Words the game teaches can go into your reviews.
+function readQuiz(){stopReading();const L=MORE.chapters,c=rc.c,n=L.indexOf(c),next=L[n+1];
+ const key=c.key.split(' '),all=distinct(c),fresh5=[...key.map(k=>all.find(x=>x[0]===k)),...all.filter(x=>!key.includes(x[0])&&(gameWord(x)?.isNew||gameWord(x)&&S.set.lvl==='new'))].filter(x=>x&&!metWord(x,c)).slice(0,5);
+ drill({id:'read',title:'Questions',items:c.q,card:q=>({ask:esc(q[0]),one:1,opts:[[esc(q[1]),1],...q.slice(2).map(t=>[esc(t),0])]}),miss:()=>'<p class="hint">Not that one. Have another go.</p>',
+  done:({right})=>{setKeep('read.done',{[c.id]:Math.max(right,keep('read.done')[c.id]||0)});setKeep('read.place',{c:(next||c).id,l:0});
+   return `${fresh5.length?`<h3>New words in this chapter</h3><div class="wlist newin">${fresh5.map(x=>{const w=gameWord(x);return `<div>${spk(x[0])}<span><b>${esc(x[1])}</b> <span lang="th">${esc(x[0])}</span><br>${esc(w?.en||wordMeaning(x))}</span>${w?`<button data-act="read-add" data-id="${w.id}">Add to my reviews</button>`:''}</div>`}).join('')}</div>`:''}${next?`<button class="go" data-act="read-open" data-id="${next.id}">Next chapter: ${esc(next.title)}</button>`:'<p class="lead">That’s the end of the story. You can read any chapter again.</p>'}<button class="soft wide" data-act="read-list">All chapters</button>`}})}
+function readAdd(b){const w=BY[b.dataset.id];if(!w)return;introduce(w,w.place);save();b.outerHTML='<small role="status">Added to your reviews</small>'}
+
+// Your place follows you as you scroll, once you pause for a moment
+let readT=0;$('#body').addEventListener('scroll',()=>{if(screen!=='reader'||!rc||rc.on)return;clearTimeout(readT);const was=rc;readT=setTimeout(()=>{if(screen!=='reader'||rc!==was||rc.on)return;const y=$('#sheet .rbar').getBoundingClientRect().bottom,el=[...document.querySelectorAll('#sheet .rlines li')].find(x=>x.getBoundingClientRect().bottom>y+12);if(!el)return;
+ const cur=lineEl(rc.l)?.getBoundingClientRect(),v=$('#body').getBoundingClientRect();if(cur&&cur.bottom>y&&cur.top<v.bottom&&$('#sheet .rlines [aria-current]'))return; // a marked line still in view stays your place
+ $('#sheet .rlines [aria-current]')?.removeAttribute('aria-current');paintBar();rc.l=+el.dataset.i;keepPlace()},400)},{passive:true});
+$('#sheet').addEventListener('close',stopReading);
+
+feature({id:'read',title:'Stories to read',group:'Reading',sub:()=>{const n=Object.keys(keep('read.done')).filter(k=>k!=='t').length;return n?`${n} ${n===1?'chapter':'chapters'} read`:'A gentle mystery in eight short chapters'},start:readList,
+ act:{'read-list':readList,'read-open':b=>readOpen(b.dataset.id),'read-play':()=>rc.on?stopReading():playFrom(0),'read-from':()=>playFrom(rc.l),'read-say':b=>{stopReading();goLine(+b.dataset.i);keepPlace();say(b.dataset.t)},'read-word':readWord,'read-en':readEnglish,'read-script':readScript,'read-quiz':readQuiz,'read-add':readAdd}});
