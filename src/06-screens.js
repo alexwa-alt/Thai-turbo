@@ -3,7 +3,7 @@ let toastT=0;const toast=m=>{if(!m)return;const t=$('#toast');t.textContent=m;tr
 const spk=(t,big)=>`<button class="spk ${big?'big':''}" data-act="speak" data-t="${esc(t)}" aria-label="Play the Thai audio"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5q3 3.5 0 7M18.5 6q5 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
 const micBtn=id=>canListen()?`<button class="mic" data-act="mic" data-for="${id}" aria-pressed="false" aria-label="Speak in Thai"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`:'';
 let screen='';
-function sheet(name,title,html){stopMic();screen=name;$('#sheet h2').textContent=title;$('#sheet h2').classList.toggle('plainer',/[ǎěǐǒǔ\u0e00-\u0e7f]/i.test(title));$('#body').innerHTML=html;$('#body').scrollTop=0;if(!$('#sheet').open)$('#sheet').showModal()}
+function sheet(name,title,html){stopMic();screen=name;$('#sheet h2').textContent=title;$('#sheet h2').classList.toggle('plainer',/[ǎěǐǒǔ\u0e00-\u0e7f]/i.test(title));$('#body').innerHTML=html;$('#body').scrollTop=0;if(!$('#sheet').open)$('#sheet').showModal();else if(document.activeElement===document.body)$('#body').focus({preventScroll:true})} // the button you pressed is gone: a screen reader is told the new title, and Tab starts at the top of the new screen
 const closeSheet=()=>$('#sheet').close();
 function reward(n){S.earn+=n}
 
