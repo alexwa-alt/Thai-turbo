@@ -30,8 +30,8 @@ const boot=d=>{render();if(d?.chat){chat=d.chat;chat.busy=false;if(chat.msgs.at(
 const hot=self.claude?.hot;hot?.snapshot?.(()=>({chat:chat&&screen==='chat'?chat:null}));
 render();if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 if(FEATS.length)setTimeout(()=>more().catch(()=>{}),2500);
-setTimeout(settle1,self.claude?.use?6000:0);
-if(self.claude?.use){connect();
- const got=(n,f)=>claude.use(n).then(x=>{if(x){f(x);if(screen==='sound')soundCheck();if(screen==='talks')closeSheet()}}).catch(()=>{});
+setTimeout(settle1,hosted()?6000:0);
+if(hosted()){connect();
+ const got=(n,f)=>service(n).then(x=>{if(x){f(x);if(screen==='sound')soundCheck();if(screen==='talks')closeSheet()}}).catch(()=>{});
  got('sample',x=>sample=x);got('tts',x=>tts=x);got('dictation',x=>dict=x)}
 }

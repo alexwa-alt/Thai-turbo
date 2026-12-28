@@ -149,7 +149,7 @@ kaatamniam|ค่า/ธรรม*/เนียม|kâa-ta{m:ม}-{n:น}ia{m:�
 gym:`
 dambel|ดัม/เบล|{d:ด}a{m:ม}-{b:บ}en|dumbbell|an อัน|ดัมเบลอันนี้หนักไป|dam-ben an-née nàg bpai|This dumbbell is too heavy.|From English. A final l becomes n in Thai.
 luuwing|ลู่/วิ่ง|{l:ล}ûu-{w:ว}î{ng:ง}|treadmill|krûeang เครื่อง|ลู่วิ่งเสียสองเครื่อง|lûu-wîng sǐa sǒng krûeang|Two of the treadmills are broken.|lûu (track) + wîng (run).
-jaggrayaan|จัก/กร*/ยาน|jà{g:ก}-{g:ก}{r:ร}à-{y:ย}aa{n:น}|bicycle|kan คัน|ปั่นจักรยานสามสิบนาที|bpàn jàg-grà-yaan sǎam-sìb naa-tee|Cycle for thirty minutes.|
+jaggrayaan|จัก/ร*/ยาน|jà{g:ก}-{g:ก}{r:ร}à-{y:ย}aa{n:น}|bicycle|kan คัน|ปั่นจักรยานสามสิบนาที|bpàn jàg-grà-yaan sǎam-sìb naa-tee|Cycle for thirty minutes.|
 sueayohka|เสื่อ/โย/คะ|{s:ส}ùea-{y:ย}oh-ká|yoga mat|pǔen ผืน|ปูเสื่อโยคะตรงนี้|bpuu sùea-yoh-ká dtrong-née|Lay your yoga mat here.|sùea (mat) has a low tone. Sûea with a falling tone is a shirt.
 loggoe|ล็อก/เกอร์|{l:ล}ó{g:ก}-{g:ก}ôe|locker|dtûu ตู้|ล็อกเกอร์เต็มหมดแล้ว|lóg-gôe dtem mòd láew|The lockers are all full.|
 gradtignaam|กระ/ติก/น้ำ|{g:ก}{r:ร}à-{dt:ต}ì{g:ก}-{n:น}áam|water flask|bai ใบ|กระติกน้ำใบนี้ของใคร|grà-dtìg-náam bai née kǒhng krai|Whose water flask is this?|

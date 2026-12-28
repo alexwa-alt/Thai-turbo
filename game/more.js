@@ -2,3 +2,945 @@
 var MORE={};
 // Thai that a Thai speaker has checked. Add the Thai line or word here, exactly as written, and its "Not checked yet" mark disappears.
 MORE.checked=[];
+// CONTENT ONLY. Example sentences for the first words, which had none. Row: word id | Thai | romanised | English
+(MORE.ex??=[]).push(`
+maa|พี่นิดมาหรือยัง|pêe níd maa rǔe yang|Is Níd here yet?
+maa|เดี๋ยวช่างมาตอนเย็นนะ|dǐaw châang maa dtohn-yen ná|The repairman’s coming this evening.
+maa|มานั่งตรงนี้สิ|maa nâng dtrong-née sì|Come and sit here.
+mee|มีน้ำแข็งไหมครับ|mee nám-kǎeng mái khráb|Do you have any ice?
+mee|วันนี้ไม่มีเงินสดเลย|wan-née mâi mee ngoen-sòd loei|I’ve got no cash at all today.
+mee|ในตู้เย็นมีอะไรบ้าง|nai dtûu-yen mee à-rai bâang|What’s in the fridge?
+naan|รอนานไหมครับ|roh naan mái khráb|Have you been waiting long?
+naan|ไม่เจอกันนานเลยนะ|mâi joe gan naan loei ná|Long time no see.
+naan|อย่าไปนานนะ|yàa bpai naan ná|Don’t be gone long.
+maag|ส้มตำร้านนี้อร่อยมาก|sôm-dtam ráan née à-ròi mâag|The papaya salad here is really good.
+maag|วันนี้รถติดมากเลย|wan-née ród-dtìd mâag loei|The traffic’s terrible today.
+maag|อย่ากินเผ็ดมากนะ|yàa gin pèd mâag ná|Don’t eat too much spicy food.
+dee|หมอคนนี้ดีไหม|mǒh khon née dee mái|Is this doctor good?
+dee|วันนี้อากาศดีจัง|wan-née aa-gàad dee jang|The weather’s so good today.
+dee|แอร์ห้องผมไม่ค่อยดี|ae hôhng phǒm mâi kôi dee|The air con in my room isn’t very good.
+bpee|อยู่กรุงเทพกี่ปีแล้ว|yùu grung-têep gèe bpee láew|How many years have you been in Bangkok?
+bpee|ปีหน้าผมจะไปเชียงใหม่|bpee nâa phǒm jà bpai chiang-mài|I’m going to Chiang Mai next year.
+bpee|ปีนี้ร้อนมากเลย|bpee née róhn mâag loei|It’s really hot this year.
+bplaa|ปลาตัวนี้สดไหมครับ|bplaa dtua née sòd mái khráb|Is this fish fresh?
+bplaa|แม่กำลังทอดปลาอยู่|mâe gam-lang tôhd bplaa yùu|Mum’s frying fish.
+bplaa|ผมไม่ค่อยชอบกินปลา|phǒm mâi kôi chôhb gin bplaa|I don’t really like fish.
+dtaa|ฝุ่นเข้าตาผม|fùn kâo dtaa phǒm|I’ve got dust in my eye.
+dtaa|หลับตาก่อนนะ|làb dtaa gòhn ná|Close your eyes first, okay?
+dtaa|ทำไมตาแดงล่ะ|tam-mai dtaa daeng lâ|Why are your eyes red?
+dtee|อย่าตีน้องนะ|yàa dtee nóhng ná|Don’t hit your little brother.
+dtee|ใครตีกลองเสียงดังจัง|krai dtee glohng sǐang-dang jang|Who’s hitting that drum so loudly?
+dtee|แม่ไม่เคยตีผมเลย|mâe mâi koei dtee phǒm loei|My mum never hit me.
+bpai|พรุ่งนี้ไปไหนครับ|prûng-née bpai nǎi khráb|Where are you going tomorrow?
+bpai|ผมไปทำงานก่อนนะครับ|phǒm bpai tam-ngaan gòhn ná khráb|I’m off to work now.
+bpai|ไปด้วยกันไหม|bpai dûay-gan mái|Do you want to go together?
+mai|ผมไม่กินเผ็ดครับ|phǒm mâi gin pèd khráb|I don’t eat spicy food.
+mai|ทำไมยังไม่นอนอีก|tam-mai yang mâi nohn ìig|Why aren’t you in bed yet?
+mai|วันนี้ฝนไม่ตก|wan-née fǒn mâi dtòg|It’s not raining today.
+gai|ขอข้าวผัดไก่จานหนึ่งครับ|kǒh kâaw-pàd gài jaan nùeng khráb|One chicken fried rice, please.
+gai|ไก่ทอดหมดแล้วค่ะ|gài tôhd mòd láew khâ|The fried chicken’s all gone.
+gai|บ้านยายมีไก่สิบตัว|bâan yaai mee gài sìb dtua|There are ten chickens at Grandma’s.
+glai|สถานีอยู่ไกลไหมครับ|sà-tǎa-nee yùu glai mái khráb|Is the station far?
+glai|บ้านเขาอยู่ไกลจากตลาด|bâan kǎo yùu glai jàag dtà-làad|Their house is a long way from the market.
+glai|ไกลจัง เดินไม่ไหวแล้ว|glai jang, doen mâi wǎi láew|It’s so far. I can’t walk any more.
+gee|ตอนนี้กี่โมงแล้วครับ|dtohn-née gèe mohng láew khráb|What time is it now?
+gee|ต้องรออีกกี่นาที|dtông roh ìig gèe naa-tee|How many more minutes do I have to wait?
+gee|ยังไม่รู้ว่าจะมากี่คน|yang mâi rúu wâa jà maa gèe khon|I don’t know how many people are coming yet.
+bpaag|อ้าปากหน่อยครับ|âa bpàag nòi khráb|Open your mouth, please.
+bpaag|เจ็บปาก กินเผ็ดไม่ได้|jèb bpàag, gin pèd mâi dâai|My mouth’s sore. I can’t eat spicy food.
+bpaag|เช็ดปากก่อนนะลูก|chéd bpàag gòhn ná lûug|Wipe your mouth first, dear.
+meed|มีดเล่มนี้คมมาก ระวังนะ|mêed lêm née kom mâag, rá-wang ná|This knife’s very sharp. Be careful.
+meed|ขอยืมมีดหน่อยได้ไหม|kǒh yuem mêed nòi dâai mái|Could I borrow a knife?
+meed|เก็บมีดไว้ในลิ้นชักนะ|gèb mêed wái nai lín-chág ná|Put the knife away in the drawer, okay?
+kai|เอาไข่กี่ฟองคะ|ao kài gèe fohng khá|How many eggs would you like?
+kai|ไข่แตกหมดเลย|kài dtàeg mòd loei|The eggs are all broken.
+kai|ผมกินไข่ต้มทุกเช้า|phǒm gin kài dtôm túg cháo|I have boiled eggs every morning.
+kaaw|ขอข้าวอีกจานครับ|kǒh kâaw ìig jaan khráb|Another plate of rice, please.
+kaaw|หุงข้าวไว้แล้วนะ|hǔng kâaw wái láew ná|I’ve already cooked the rice.
+kaaw|ลุงปลูกข้าวที่ไหน|lung bplùug kâaw têe-nǎi|Where do you grow your rice, Uncle?
+naam|ขอน้ำหน่อยครับ|kǒh náam nòi khráb|Could I have some water, please?
+naam|น้ำไม่ไหลตั้งแต่เช้า|náam mâi lǎi dtâng-dtàe cháo|There’s been no water since this morning.
+naam|ดื่มน้ำเยอะๆ นะ|dùem náam yóe-yóe ná|Drink plenty of water.
+muu|เอาหมูหรือไก่คะ|ao mǔu rǔe gài khá|Would you like pork or chicken?
+muu|แฟนผมไม่กินหมูครับ|faen phǒm mâi gin mǔu khráb|My partner doesn’t eat pork.
+muu|โห หมูตัวนี้ใหญ่จัง|hǒh, mǔu dtua née yài jang|Wow, this pig’s huge.
+pag|ไม่ใส่ผักนะครับ|mâi sài pàg ná khráb|No vegetables in it, please.
+pag|เด็กคนนี้ไม่ชอบกินผัก|dèg khon née mâi chôhb gin pàg|This child doesn’t like vegetables.
+pag|ผักกำละเท่าไหร่ครับ|pàg gam lá tâo-rài khráb|How much are the vegetables a bunch?
+dtalaad|ตลาดเปิดกี่โมงครับ|dtà-làad bpòed gèe mohng khráb|What time does the market open?
+dtalaad|เดี๋ยวผมไปตลาด เอาอะไรไหม|dǐaw phǒm bpai dtà-làad, ao à-rai mái|I’m going to the market. Do you want anything?
+dtalaad|ของที่ตลาดถูกกว่าเยอะ|kǒhng têe dtà-làad tùug gwàa yóe|Things are much cheaper at the market.
+suan|ยายอยู่ในสวนหลังบ้าน|yaai yùu nai sǔan lǎng bâan|Grandma’s in the garden behind the house.
+suan|ไปนั่งในสวนกันไหม|bpai nâng nai sǔan gan mái|Shall we go and sit in the garden?
+suan|สวนบ้านพี่สวยจัง|sǔan bâan pêe sǔay jang|Your garden’s so pretty.
+dtonmai|ต้นไม้ต้นนี้สูงจัง|dtôn-mái dtôn née sǔung jang|This tree’s so tall.
+dtonmai|อย่าจอดรถใต้ต้นไม้|yàa jòhd ród dtâi dtôn-mái|Don’t park under the tree.
+dtonmai|ใครปลูกต้นไม้ตรงนี้|krai bplùug dtôn-mái dtrong-née|Who planted a tree here?
+dogmai|ซื้อดอกไม้ให้แม่หรือยัง|súe dòhg-mái hâi mâe rǔe yang|Have you bought flowers for Mum yet?
+dogmai|ดอกไม้หอมจังเลย|dòhg-mái hǒhm jang loei|The flowers smell so nice.
+dogmai|ขอดอกไม้สีขาวสิบดอกครับ|kǒh dòhg-mái sěe-kǎaw sìb dòhg khráb|Ten white flowers, please.
+fon|ฝนจะตกแล้ว รีบกลับเถอะ|fǒn jà dtòg láew, rêeb glàb tòe|It’s about to rain. Let’s hurry back.
+fon|ที่บ้านฝนตกไหม|têe bâan fǒn dtòg mái|Is it raining at home?
+fon|ฝนตกทุกวันเลย เบื่อจัง|fǒn dtòg túg-wan loei, bùea jang|It rains every day. I’m so fed up.
+tung|ไม่เอาถุงครับ|mâi ao tǔng khráb|I don’t need a bag, thanks.
+tung|ขอถุงใหญ่ใบหนึ่งได้ไหม|kǒh tǔng yài bai nùeng dâai mái|Could I have a big bag?
+tung|ถุงขาด ไข่แตกหมดเลย|tǔng kàad, kài dtàeg mòd loei|The bag tore and all the eggs broke.
+gluay|กล้วยหวีนี้เท่าไหร่ครับ|glûay wěe née tâo-rài khráb|How much is this bunch of bananas?
+gluay|กล้วยยังไม่สุกเลย|glûay yang mâi sùg loei|The bananas aren’t ripe yet.
+gluay|กินกล้วยก่อนไปวิ่งสิ|gin glûay gòhn bpai wîng sì|Have a banana before you go for a run.
+dtaengmoh|แตงโมลูกนี้หวานไหมครับ|dtaeng-moh lûug née wǎan mái khráb|Is this watermelon sweet?
+dtaengmoh|ช่วยหั่นแตงโมให้หน่อย|chûay hàn dtaeng-moh hâi nòi|Could you cut up the watermelon for me?
+dtaengmoh|ร้อนแบบนี้ อยากกินแตงโม|róhn bàeb-née, yàag gin dtaeng-moh|When it’s hot like this, I want watermelon.
+nom|กาแฟไม่ใส่นมนะครับ|gaa-fae mâi sài nom ná khráb|Coffee with no milk, please.
+nom|นมในตู้เย็นหมดอายุแล้ว|nom nai dtûu-yen mòd-aa-yú láew|The milk in the fridge is out of date.
+nom|แม่ซื้อนมมาหรือยัง|mâe súe nom maa rǔe yang|Has Mum bought the milk yet?
+kuad|เปิดขวดนี้ให้หน่อยได้ไหม|bpòed kùad née hâi nòi dâai mái|Could you open this bottle for me?
+kuad|ผมซื้อน้ำปลามาสองขวด|phǒm súe nám-bplaa maa sǒng kùad|I bought two bottles of fish sauce.
+kuad|ขวดเปล่าทิ้งที่ไหนครับ|kùad bplào tíng têe-nǎi khráb|Where do I throw away empty bottles?
+paeng|แพงไป ลดหน่อยได้ไหมครับ|paeng bpai, lód nòi dâai mái khráb|That’s too expensive. Could you lower it a bit?
+paeng|ค่าไฟเดือนนี้แพงมาก|kâa-fai duean née paeng mâag|The electricity’s really expensive this month.
+paeng|ทำไมร้านนี้แพงจัง|tam-mai ráan née paeng jang|Why is this shop so expensive?
+tuug|มีถูกกว่านี้ไหมครับ|mee tùug gwàa née mái khráb|Do you have anything cheaper?
+tuug|ซื้อตอนเย็นถูกกว่า|súe dtohn-yen tùug gwàa|It’s cheaper to buy in the evening.
+tuug|โห ถูกจัง เอาสองอันเลย|hǒh, tùug jang, ao sǒng an loei|Wow, that’s cheap. I’ll take two.
+kaai|ป้าขายอะไรบ้างครับ|bpâa kǎai à-rai bâang khráb|What do you sell, Auntie?
+kaai|ผมอยากขายรถคันเก่า|phǒm yàag kǎai ród kan gào|I want to sell my old car.
+kaai|เจ๊ขายหมดแล้วจ้ะ|jéh kǎai mòd láew jâ|I’ve sold out, dear.
+sue|เสื้อตัวนี้ซื้อที่ไหน|sûea dtua née súe têe-nǎi|Where did you buy this shirt?
+sue|ลืมซื้อไข่อีกแล้ว|luem súe kài ìig láew|I forgot to buy eggs again.
+sue|ซื้อน้ำแข็งมาด้วยนะ|súe nám-kǎeng maa dûay ná|Buy some ice too, okay?
+lod|ลดอีกนิดได้ไหมครับ|lód ìig níd dâai mái khráb|Could you come down a bit more?
+lod|ซื้อสองตัว ลดให้ห้าสิบบาท|súe sǒng dtua, lód hâi hâa-sìb bàad|Buy two and I’ll take fifty baht off.
+lod|ลดไม่ได้แล้วจ้ะ ถูกมากแล้ว|lód mâi dâai láew jâ, tùug mâag láew|I can’t go any lower. It’s already very cheap.
+yuem|ขอยืมปากกาหน่อยครับ|kǒh yuem bpàag-gaa nòi khráb|Could I borrow a pen, please?
+yuem|ใครยืมร่มผมไป|krai yuem rôm phǒm bpai|Who borrowed my umbrella?
+yuem|เขายืมไปแล้วไม่คืนเลย|kǎo yuem bpai láew mâi kuen loei|They borrowed it and never gave it back.
+sohm|ซ่อมแอร์กี่วันเสร็จครับ|sôhm ae gèe wan sèd khráb|How many days will it take to repair the air con?
+sohm|มอเตอร์ไซค์คันนี้ซ่อมไม่ได้แล้ว|moh-dtoe-sai kan née sôhm mâi dâai láew|This motorbike can’t be repaired any more.
+sohm|ช่วยซ่อมก๊อกน้ำให้หน่อยครับ|chûay sôhm góhg-náam hâi nòi khráb|Could you repair the tap for me, please?
+bon|บ่นอะไรอีกล่ะ|bòn à-rai ìig lâ|What are you complaining about now?
+bon|เขาบ่นว่าร้อนทุกวัน|kǎo bòn wâa róhn túg-wan|They complain about the heat every day.
+bon|หยุดบ่นได้แล้ว|yùud bòn dâai láew|That’s enough complaining.
+kamoi|ใครขโมยรองเท้าผม|krai kà-moi rohng-táao phǒm|Who stole my shoes?
+kamoi|จักรยานผมโดนขโมยเมื่อคืน|jàg-grà-yaan phǒm dohn kà-moi mûea-kuen|My bike got stolen last night.
+kamoi|แมวขโมยปลาไปแล้ว|maew kà-moi bplaa bpai láew|The cat’s stolen the fish.
+`);
+(MORE.gloss??=[]).push(`
+âa|อ้า|open wide (your mouth)
+hǔng|หุง|cook (rice)
+tíng|ทิ้ง|throw away
+dohn|โดน|have something bad done to you
+`);
+// Extra example sentences for the first hundred words, two each: word|Thai|romanised|English. The player meets them in reviews.
+(MORE.ex??=[]).push(`
+naa|นาตรงนี้ของใครครับ|naa dtrong-née kǒhng krai khráb|Whose rice field is this?
+naa|ปีนี้ในนาไม่มีน้ำเลย|bpee née nai naa mâi mee náam loei|There’s no water in the rice fields at all this year.
+sug|กล้วยยังไม่สุกเลย|glûay yang mâi sùg loei|The bananas aren’t ripe yet.
+sug|เอาลูกที่สุกแล้วนะครับ|ao lûug têe sùg láew ná khráb|I’d like a ripe one, please.
+dib|ลูกนี้ยังดิบอยู่หรือเปล่า|lûug née yang dìb yùu rǔe bplào|Is this one still unripe?
+dib|กินมะม่วงดิบเยอะๆ เดี๋ยวปวดท้อง|gin má-mûang dìb yóe-yóe, dǐaw bpùad tóhng|Eat too much unripe mango and you’ll get stomach ache.
+dtagraa|ตะกร้าใบนี้เท่าไหร่ครับ|dtà-grâa bai née tâo-rài khráb|How much is this basket?
+dtagraa|ตะกร้าหนักมาก ช่วยยกหน่อย|dtà-grâa nàg mâag, chûay yóg nòi|This basket’s really heavy. Help me lift it.
+kwaai|ควายตัวนี้ชื่ออะไร|kwaai dtua née chûe à-rai|What’s this buffalo called?
+kwaai|ระวัง ควายอยู่กลางถนน|rá-wang, kwaai yùu glaang tà-nǒn|Watch out, there’s a buffalo in the road.
+rua|แมวนั่งอยู่บนรั้ว|maew nâng yùu bon rúa|The cat’s sitting on the fence.
+rua|ต้องซ่อมรั้วก่อนฝนตก|dtông sôhm rúa gòhn fǒn dtòg|We need to mend the fence before it rains.
+maled|แตงโมลูกนี้ไม่มีเมล็ด|dtaeng-moh lûug née mâi mee má-léd|This watermelon is seedless.
+maled|เมล็ดนี้ปลูกยังไงครับ|má-léd née bplùug yang-ngai khráb|How do I plant these seeds?
+bpui|ปุ๋ยหมดแล้ว ซื้อที่ไหนดี|bpǔi mòd láew, súe têe-nǎi dee|We’re out of fertiliser. Where should we get some?
+bpui|อย่าใส่ปุ๋ยเยอะ เดี๋ยวต้นไม้ตาย|yàa sài bpǔi yóe, dǐaw dtôn-mái dtaai|Don’t use too much fertiliser or the plant will die.
+rodnaam|พรุ่งนี้ใครจะรดน้ำ|prûng-née krai jà ród-náam|Who’s watering the plants tomorrow?
+rodnaam|ฝนตกแล้ว ไม่ต้องรดน้ำหรอก|fǒn dtòg láew, mâi dtông ród-náam ròhg|It’s raining now, so there’s no need to water them.
+kum|แพงแต่คุ้มนะ|paeng dtàe kúm ná|It’s expensive, but it’s worth it.
+kum|ซ่อมแล้วจะคุ้มไหม|sôhm láew jà kúm mái|Would it be worth repairing?
+chang|ชั่งแล้วได้กี่กิโล|châng láew dâai gèe gì-loh|How many kilos did it come to?
+chang|ยังไม่ได้ชั่งเลยครับ|yang mâi dâai châng loei khráb|I haven’t weighed it yet.
+siadaai|เสียดายที่คุณมาไม่ได้|sǐa-daai têe khun maa mâi dâai|It’s a shame you can’t come.
+siadaai|อย่าเพิ่งทิ้ง เสียดาย|yàa pôeng tíng, sǐa-daai|Don’t throw it out yet. It’d be a shame.
+naamjai|ขอบคุณที่มีน้ำใจนะครับ|kòhb-khun têe mee náam-jai ná khráb|Thank you for being so kind.
+naamjai|เพื่อนบ้านไม่มีน้ำใจเลย|pûean-bâan mâi mee náam-jai loei|The neighbours are so unhelpful.
+jairohn|แฟนผมใจร้อนมาก|faen phǒm jai-róhn mâag|My partner is very impatient.
+jairohn|ทำไมคุณใจร้อนจัง|tam-mai khun jai-róhn jang|Why are you so impatient?
+gebgiaw|ปีนี้เก็บเกี่ยวช้าเพราะฝน|bpee née gèb-gìaw cháa próh fǒn|The harvest is late this year because of the rain.
+gebgiaw|จะเก็บเกี่ยวเมื่อไหร่ครับ|jà gèb-gìaw mûea-rài khráb|When are you going to harvest?
+nao|อะไรเน่าอยู่ในตู้เย็น|à-rai nâo yùu nai dtûu-yen|What’s gone rotten in the fridge?
+nao|รีบกินก่อนมันจะเน่า|rêeb gin gòhn man jà nâo|Eat it soon, before it goes rotten.
+bpaa|อย่าเข้าป่าคนเดียว|yàa kâo bpàa khon-diaw|Don’t go into the forest alone.
+bpaa|ในป่านี้มีงูไหม|nai bpàa née mee nguu mái|Are there snakes in this forest?
+dtaag|ฝนจะตก อย่าเพิ่งตากผ้า|fǒn jà dtòg, yàa pôeng dtàag pâa|It’s going to rain. Don’t hang the washing out yet.
+dtaag|ต้องตากกี่วันครับ|dtông dtàag gèe wan khráb|How many days does it need to dry in the sun?
+paayu|พายุมาแล้ว รีบเข้าบ้าน|paa-yú maa láew, rêeb kâo bâan|The storm’s here. Quick, get inside.
+paayu|เมื่อคืนพายุแรงมาก|mûea-kuen paa-yú raeng mâag|The storm was really strong last night.
+tuam|ถ้าฝนตกหนัก บ้านจะท่วมไหม|tâa fǒn dtòg nàg, bâan jà tûam mái|If it rains hard, will the house flood?
+tuam|ซอยนี้ท่วมทุกปีเลย|soi née tûam túg bpee loei|This street floods every year.
+dtaachang|ตาชั่งเสียหรือเปล่าครับ|dtaa-châng sǐa rǔe bplào khráb|Are the scales broken?
+dtaachang|ขอยืมตาชั่งหน่อยได้ไหม|kǒh yuem dtaa-châng nòi dâai mái|Could I borrow your scales?
+stall|แผงผลไม้อยู่ตรงไหนครับ|pǎeng pǒn-lá-mái yùu dtrong nǎi khráb|Where’s the fruit stall?
+stall|วันนี้แผงป้าปิด|wan-née pǎeng bpâa bpìd|Auntie’s stall is closed today.
+gunghaeng|ส้มตำไม่ใส่กุ้งแห้งได้ไหม|sôm-dtam mâi sài gûng-hâeng dâai mái|Can I have the papaya salad without dried shrimp?
+gunghaeng|กุ้งแห้งถุงนี้เค็มไปหน่อย|gûng-hâeng tǔng née kem bpai nòi|This bag of dried shrimp is a bit too salty.
+prig|ใส่พริกสองเม็ดพอ|sài príg sǒng méd poh|Just put two chillies in.
+prig|ที่บ้านมีพริกเหลือไหม|têe bâan mee príg lǔea mái|Do we have any chillies left at home?
+gratiam|ผมไม่กินกระเทียมครับ|phǒm mâi gin grà-tiam khráb|I don’t eat garlic.
+gratiam|ต้องใช้กระเทียมกี่หัว|dtông chái grà-tiam gèe hǔa|How many heads of garlic do we need?
+homdaeng|หอมแดงแพงขึ้นอีกแล้ว|hǒhm-daeng paeng kûen ìig láew|Shallots have gone up again.
+homdaeng|หั่นหอมแดงแล้วแสบตา|hàn hǒhm-daeng láew sàeb dtaa|Slicing shallots makes my eyes sting.
+manaao|มะนาวลูกนี้ไม่มีน้ำเลย|má-naao lûug née mâi mee náam loei|There’s no juice in this lime at all.
+manaao|ขอมะนาวเพิ่มได้ไหมครับ|kǒh má-naao pôem dâai mái khráb|Could I have some more lime?
+pagchee|ลืมบอกว่าไม่เอาผักชี|luem bòhg wâa mâi ao pàg-chee|I forgot to say no coriander.
+pagchee|ทำไมใส่ผักชีเยอะจัง|tam-mai sài pàg-chee yóe jang|Why did you put so much coriander in?
+ngoentohn|ลืมเงินทอนหรือเปล่าครับ|luem ngoen-tohn rǔe bplào khráb|Did you forget your change?
+ngoentohn|เงินทอนไม่ครบครับ|ngoen-tohn mâi krób khráb|You haven’t given me enough change.
+gam|กำละเท่าไหร่ครับ|gam lá tâo-rài khráb|How much is it per bunch?
+gam|ผักกำนี้ไม่สดเลย|pàg gam née mâi sòd loei|This bunch of greens isn’t fresh at all.
+taem|แถมให้หน่อยได้ไหม|tǎem hâi nòi dâai mái|Could you throw in a little extra?
+taem|ป้าแถมมะนาวให้สองลูก|bpâa tǎem má-naao hâi sǒng lûug|Auntie threw in two limes for free.
+mao|มีเท่าไหร่ เหมาหมดเลย|mee tâo-rài, mǎo mòd loei|However many you’ve got, I’ll take the lot.
+mao|เมื่อวานมีคนเหมาไปแล้ว|mûea-waan mee khon mǎo bpai láew|Someone bought the lot yesterday.
+maigrataang|ยกไม้กระถางเข้ามาหน่อย|yóg mái-grà-tǎang kâo maa nòi|Bring the pot plants in, would you?
+maigrataang|ไม้กระถางล้มเพราะลม|mái-grà-tǎang lóm próh lom|The wind knocked the pot plant over.
+gluaymai|กล้วยไม้ไม่ชอบแดดแรง|glûay-mái mâi chôhb dàed raeng|Orchids don’t like strong sun.
+gluaymai|ซื้อกล้วยไม้ไปฝากแม่ดีไหม|súe glûay-mái bpai fàag mâe dee mái|Shall we get Mum an orchid?
+giitaa|กีตาร์ตัวนี้ของใคร|gee-dtâa dtua née kǒhng krai|Whose guitar is this?
+giitaa|ดึกแล้ว อย่าเล่นกีตาร์|dùeg láew, yàa lên gee-dtâa|It’s late. Don’t play the guitar.
+ruubwaad|รูปวาดนี้คุณวาดเองเหรอ|rûub-wâad née khun wâad ayng rǒe|Did you paint this yourself?
+ruubwaad|รูปวาดใหญ่ไป แขวนไม่ได้|rûub-wâad yài bpai, kwǎen mâi dâai|The painting’s too big to hang.
+dtuubplaa|ต้องล้างตู้ปลาทุกอาทิตย์|dtông láang dtûu-bplaa túg aa-tíd|The fish tank needs cleaning every week.
+dtuubplaa|ตู้ปลารั่ว น้ำเต็มพื้นเลย|dtûu-bplaa rûa, náam dtem púen loei|The fish tank’s leaking. There’s water all over the floor.
+puangmaalai|พวงมาลัยมะลิหอมจัง|puang-maa-lai-má-lí hǒhm jang|The jasmine garland smells lovely.
+puangmaalai|ขอพวงมาลัยมะลิสองพวงครับ|kǒh puang-maa-lai-má-lí sǒng puang khráb|Two jasmine garlands, please.
+gaprao|ขอกะเพราหมูไม่เผ็ดครับ|kǒh gà-prao mǔu mâi pèd khráb|Pork with holy basil, not spicy, please.
+gaprao|ลืมซื้อกะเพรา ทำยังไงดี|luem súe gà-prao, tam yang-ngai dee|I forgot to buy holy basil. What shall we do?
+gradinglom|ลมแรง กระดิ่งลมดังทั้งคืน|lom raeng, grà-dìng-lom dang táng kuen|It was so windy that the wind chime rang all night.
+gradinglom|แขวนกระดิ่งลมตรงนี้ดีไหม|kwǎen grà-dìng-lom dtrong-née dee mái|Shall we hang the wind chime here?
+mohnkaang|มีหมอนข้างขายไหมครับ|mee mǒhn-kâang kǎai mái khráb|Do you sell bolsters?
+mohnkaang|ไม่มีหมอนข้างแล้วนอนไม่หลับ|mâi mee mǒhn-kâang láew nohn-mâi-làb|I can’t sleep without a bolster.
+dtuggadtaa|น้องร้องหาตุ๊กตาหมี|nóng róhng hǎa dtúg-gà-dtaa-měe|The little one’s crying for the teddy bear.
+dtuggadtaa|ตุ๊กตาหมีตัวใหญ่ราคาเท่าไหร่|dtúg-gà-dtaa-měe dtua yài raa-kaa tâo-rài|How much is the big teddy bear?
+moh|หม้อใหญ่กว่านี้มีไหม|môh yài gwàa née mee mái|Do you have a bigger pot than this?
+moh|อย่าลืมล้างหม้อด้วยนะ|yàa luem láang môh dûay ná|Don’t forget to wash the pot too.
+grata|กระทะใบนี้เล็กไปหน่อย|grà-tá bai née lég bpai nòi|This wok’s a bit too small.
+grata|ใช้กระทะหรือหม้อดี|chái grà-tá rǔe môh dee|Should I use a wok or a pot?
+krog|ครกหนักมาก ยกไม่ไหว|króg nàg mâag, yóg mâi wǎi|The mortar’s so heavy I can’t lift it.
+krog|ป้าครับ ขอยืมครกหน่อย|bpâa khráb, kǒh yuem króg nòi|Auntie, could I borrow your mortar?
+saag|มีครกแต่ไม่มีสาก|mee króg dtàe mâi mee sàag|We’ve got a mortar but no pestle.
+saag|เห็นสากไหม หาไม่เจอ|hěn sàag mái, hǎa-mâi-joe|Have you seen the pestle? I can’t find it.
+kiang|หั่นหมูแล้วล้างเขียงด้วย|hàn mǔu láew láang kǐang dûay|Wash the chopping board after you cut the pork.
+kiang|เขียงอันไหนใช้หั่นผัก|kǐang an nǎi chái hàn pàg|Which chopping board is for vegetables?
+dtaliw|ตะหลิวอยู่ในลิ้นชักไหน|dtà-lǐw yùu nai lín-chág nǎi|Which drawer is the spatula in?
+dtaliw|ตะหลิวหัก ต้องซื้อใหม่|dtà-lǐw hàg, dtông súe mài|The spatula’s snapped. We need to buy a new one.
+tabpee|ขอทัพพีตักข้าวหน่อย|kǒh táb-pee dtàg kâaw nòi|Pass me the ladle for the rice, please.
+tabpee|ทัพพีตกพื้น ล้างก่อนนะ|táb-pee dtòg púen, láang gòhn ná|The ladle fell on the floor. Wash it first.
+nambplaa|ขอพริกน้ำปลาด้วยครับ|kǒh príg nám-bplaa dûay khráb|Some fish sauce with chillies too, please.
+nambplaa|น้ำปลาหมด ใช้เกลือแทนได้ไหม|nám-bplaa mòd, chái gluea taen dâai mái|We’re out of fish sauce. Can I use salt instead?
+sab|สับพริกแล้วล้างมือด้วยนะ|sàb príg láew láang mue dûay ná|Wash your hands after you chop the chillies.
+sab|ต้องสับละเอียดแค่ไหน|dtông sàb lá-ìad kâe-nǎi|How finely should I chop it?
+glomglohm|ยังไม่กลมกล่อม เติมน้ำตาลอีกนิด|yang mâi glom-glòhm, dtoem nám-dtaan ìig níd|It’s not quite balanced yet. Add a touch more sugar.
+glomglohm|ทำยังไงให้กลมกล่อมแบบนี้|tam yang-ngai hâi glom-glòhm bàeb-née|How do you get the taste so well balanced?
+burnt|ไข่ไหม้แล้ว ทอดใหม่ดีกว่า|kài mâi láew, tôhd mài dee gwàa|The egg’s burnt. Better fry another one.
+burnt|ได้กลิ่นอะไรไหม้ไหม|dâai glìn à-rai mâi mái|Can you smell something burning?
+lian|เลี่ยนจัง ขอมะนาวหน่อย|lîan jang, kǒh má-naao nòi|This is so rich. Pass me some lime.
+lian|ใส่กะทิเยอะจะเลี่ยนไหม|sài gà-tí yóe jà lîan mái|Will it be too rich with a lot of coconut milk?
+loh|ล้อกระเป๋าหักแล้ว|lóh grà-bpǎo hàg láew|The wheel on my suitcase has broken.
+loh|ช่วยดูล้อหน้าให้หน่อยครับ|chûay duu lóh nâa hâi nòi khráb|Could you look at the front wheel for me?
+yaang|ยางเส้นนี้ใช้ได้อีกนานไหม|yaang sên née chái dâai ìig naan mái|Will this tyre last much longer?
+yaang|เติมลมยางด้วยครับ|dtoem lom yaang dûay khráb|Put some air in the tyres too, please.
+baed|แบตเหลือนิดเดียว รีบพูดเลย|bàed lǔea níd-diaw, rêeb pûud loei|My battery’s nearly gone. Say it quickly.
+baed|เปลี่ยนแบตราคาเท่าไหร่ครับ|bplìan bàed raa-kaa tâo-rài khráb|How much is it to change the battery?
+oil|น้ำมันเครื่องเหลือน้อยแล้ว|nám-man-krûeang lǔea nói láew|The engine oil is getting low.
+oil|ใช้น้ำมันเครื่องแบบไหนดีครับ|chái nám-man-krûeang bàeb nǎi dee khráb|Which engine oil should I use?
+bprajae|ประแจอันนี้ใหญ่เกินไป|bprà-jae an-née yài goen bpai|This spanner’s too big.
+bprajae|ใครเอาประแจผมไป|krai ao bprà-jae phǒm bpai|Who’s taken my spanner?
+kaikuang|มีไขควงให้ยืมไหมครับ|mee kǎi-kuang hâi yuem mái khráb|Have you got a screwdriver I could borrow?
+kaikuang|ไม่มีไขควงก็ซ่อมไม่ได้|mâi mee kǎi-kuang gôh sôhm mâi dâai|I can’t fix it without a screwdriver.
+kohn|ค้อนหนักนะ ระวังมือ|kóhn nàg ná, rá-wang mue|The hammer’s heavy. Mind your hands.
+kohn|ค้อนอยู่ไหน เมื่อกี้ยังเห็นอยู่|kóhn yùu nǎi, mûea-gêe yang hěn yùu|Where’s the hammer? I saw it just now.
+alai|ไม่มีอะไหล่ ต้องสั่งก่อน|mâi mee à-lài, dtông sàng gòhn|We don’t have the part. We’ll have to order it.
+alai|ค่าอะไหล่เท่าไหร่ครับ|kâa à-lài tâo-rài khráb|How much are the parts?
+graba|เช่ารถกระบะขนของดีกว่า|châo ród-grà-bà kǒn kǒhng dee gwàa|Better to rent a pickup to move the stuff.
+graba|รถกระบะใครจอดหน้าบ้าน|ród-grà-bà krai jòhd nâa bâan|Whose pickup is parked outside the house?
+leak|ท่อรั่ว ต้องเรียกช่าง|tôh rûa, dtông rîak châang|The pipe’s leaking. We need to call a plumber.
+leak|น้ำรั่วจากตรงไหนครับ|náam rûa jàag dtrong nǎi khráb|Where’s the water leaking from?
+baen|ยางจักรยานแบนหรือเปล่า|yaang jàg-grà-yaan baen rǔe bplào|Is the bike tyre flat?
+baen|ยางแบน วันนี้ไปไม่ได้|yaang baen, wan-née bpai mâi dâai|I’ve got a flat tyre. I can’t go today.
+dab|ไฟดับทั้งซอยเลย|fai dàb táng soi loei|The power’s out on the whole street.
+dab|ทำไมเครื่องดับบ่อยจัง|tam-mai krûeang dàb bòi jang|Why does the engine keep cutting out?
+syringe|ใช้เข็มฉีดยาอันใหม่นะครับ|chái kěm-chèed-yaa an mài ná khráb|Use a new syringe, please.
+syringe|อย่ามองเข็มฉีดยา มองหมอนะ|yàa mohng kěm-chèed-yaa, mohng mǒh ná|Don’t look at the needle. Look at the doctor.
+bandage|ผ้าพันแผลแน่นไปไหมครับ|pâa-pan-plǎe nâen bpai mái khráb|Is the bandage too tight?
+bandage|อย่าให้ผ้าพันแผลเปียกน้ำ|yàa hâi pâa-pan-plǎe bpìag náam|Don’t get the bandage wet.
+pill|มียาเม็ดไหม ผมไม่ชอบยาน้ำ|mee yaa-méd mái, phǒm mâi chôhb yaa-náam|Do you have it in pills? I don’t like liquid medicine.
+pill|ยาเม็ดใหญ่ไป กลืนไม่ลง|yaa-méd yài bpai, gluen mâi long|The pill’s too big. I can’t swallow it.
+bparohd|ปรอทเสีย วัดไข้ไม่ได้|bpà-ròhd sǐa, wád kâi mâi dâai|The thermometer’s broken, so I can’t take your temperature.
+bparohd|ที่บ้านมีปรอทไหมครับ|têe bâan mee bpà-ròhd mái khráb|Do you have a thermometer at home?
+khonkai|วันนี้คนไข้เยอะมาก|wan-née khon-kâi yóe mâag|There are a lot of patients today.
+khonkai|คนไข้ชื่ออะไรคะ|khon-kâi chûe à-rai khá|What’s the patient’s name?
+maitao|ยายลืมไม้เท้าไว้ในรถ|yaai luem mái-táo wái nai ród|Grandma left her walking stick in the car.
+maitao|เอาไม้เท้าไปด้วยไหมครับ|ao mái-táo bpai dûay mái khráb|Do you want to take your walking stick?
+naagaag|ต้องใส่หน้ากากไหมครับ|dtông sài nâa-gàag mái khráb|Do I need to wear a mask?
+naagaag|หน้ากากหมด ต้องไปซื้อ|nâa-gàag mòd, dtông bpai súe|We’re out of masks. I need to go and buy some.
+aagaan|วันนี้อาการดีขึ้นแล้ว|wan-née aa-gaan dee kûen láew|The symptoms are better today.
+aagaan|มีอาการตั้งแต่เมื่อไหร่ครับ|mee aa-gaan dtâng-dtàe mûea-rài khráb|When did the symptoms start?
+wianhua|เวียนหัว ขอนั่งพักก่อน|wian-hǔa, kǒh nâng pág gòhn|I’m dizzy. Let me sit down for a bit.
+wianhua|ยังเวียนหัวอยู่ไหมครับ|yang wian-hǔa yùu mái khráb|Are you still dizzy?
+buam|ทำไมหน้าบวมแบบนี้|tam-mai nâa buam bàeb-née|Why is your face so swollen?
+buam|ยุงกัด แขนบวมเลย|yung gàd, kǎen buam loei|A mosquito bit me and my arm’s swollen up.
+kled|ข้อเท้าเคล็ด เดินไม่ไหว|kôh-táo kléd, doen mâi wǎi|I’ve sprained my ankle. I can’t walk.
+kled|คอเคล็ด ช่วยนวดให้หน่อย|koh kléd, chûay nûad hâi nòi|I’ve strained my neck. Could you massage it for me?
+pagpohn|วันเสาร์อยากพักผ่อนอยู่บ้าน|wan-sǎo yàag pág-pòhn yùu bâan|I want to rest at home on Saturday.
+pagpohn|ช่วงนี้ได้พักผ่อนบ้างไหม|chûang-née dâai pág-pòhn bâang mái|Have you been getting any rest lately?
+jaydee|ถ่ายรูปกับเจดีย์ได้ไหมครับ|tàai-rûub gàb jay-dee dâai mái khráb|Can I take a photo with the stupa?
+jaydee|ต้องถอดรองเท้าก่อนขึ้นเจดีย์|dtông tòhd rohng-táao gòhn kûen jay-dee|You have to take your shoes off before you go up the stupa.
+rakang|ระฆังใบนี้ใหญ่จัง|rá-kang bai née yài jang|This bell is huge.
+rakang|ได้ยินเสียงระฆังไหม|dâai-yin sǐang rá-kang mái|Can you hear the temple bell?
+tuub|ซื้อธูปได้ที่ไหนครับ|súe tûub dâai têe-nǎi khráb|Where can I buy incense?
+tuub|ธูปดับแล้ว จุดใหม่นะ|tûub dàb láew, jùd mài ná|The incense has gone out. Light it again.
+kohmfai|โคมไฟดับสองดวง|kohm-fai dàb sǒng duang|Two of the lanterns have gone out.
+kohmfai|โคมไฟสีแดงราคาเท่าไหร่|kohm-fai sěe-daeng raa-kaa tâo-rài|How much is the red lantern?
+puang|พวงมาลัยพวงละเท่าไหร่ครับ|puang-maa-lai puang lá tâo-rài khráb|How much are the garlands each?
+puang|วางพวงมาลัยไว้ตรงไหนดี|waang puang-maa-lai wái dtrong nǎi dee|Where should I put the garland?
+glohng|ใครตีกลองดังจัง|krai dtee glohng dang jang|Who’s drumming so loudly?
+glohng|อยากลองตีกลองดูไหม|yàag lohng dtee glohng duu mái|Do you want to have a go on the drum?
+waytee|ขึ้นไปร้องเพลงบนเวทีสิ|kûen bpai róhng-playng bon way-tee sì|Get up on stage and sing.
+waytee|นั่งใกล้เวทีดีกว่าไหม|nâng glâi way-tee dee gwàa mái|Wouldn’t it be better to sit near the stage?
+tong|ธงผืนนี้ของประเทศอะไร|tong pǔen née kǒhng bprà-tâyd à-rai|Which country’s flag is this?
+tong|ธงตกพื้น ช่วยเก็บหน่อย|tong dtòg púen, chûay gèb nòi|A flag’s fallen on the ground. Could you pick it up?
+borijaag|บริจาคเสื้อผ้าเก่าได้ไหมครับ|boh-rí-jàag sûea-pâa gào dâai mái khráb|Can I donate old clothes?
+borijaag|ผมบริจาคไปแล้วครับ|phǒm boh-rí-jàag bpai láew khráb|I’ve already donated.
+tambun|วันเกิดอยากไปทำบุญ|wan-gòed yàag bpai tam-bun|I want to go and make merit on my birthday.
+tambun|ไปทำบุญด้วยกันไหม|bpai tam-bun dûay-gan mái|Do you want to come and make merit together?
+kwaen|แขวนเสื้อไว้ตรงนี้ได้ไหม|kwǎen sûea wái dtrong-née dâai mái|Can I hang my shirt here?
+kwaen|แขวนสูงไป มองไม่เห็น|kwǎen sǔung bpai, mohng mâi hěn|It’s hung too high. I can’t see it.
+kabuan|รถติดเพราะมีขบวน|ród-dtìd próh mee kà-buan|The traffic’s bad because there’s a procession.
+kabuan|ขบวนจะผ่านตรงนี้ไหมครับ|kà-buan jà pàan dtrong-née mái khráb|Will the procession come past here?
+rodfaifaa|รถไฟฟ้าหมดกี่โมงครับ|ród-fai-fáa mòd gèe mohng khráb|What time does the Skytrain stop running?
+rodfaifaa|รถติด ไปรถไฟฟ้าเถอะ|ród-dtìd, bpai ród-fai-fáa tòe|The traffic’s bad. Let’s take the Skytrain.
+sathaanii|อีกกี่สถานีถึงครับ|ìig gèe sà-tǎa-nee tǔeng khráb|How many more stations till we get there?
+sathaanii|บ้านผมอยู่ใกล้สถานี|bâan phǒm yùu glâi sà-tǎa-nee|My place is near the station.
+bad|บัตรใบนี้เหลือเงินเท่าไหร่|bàd bai née lǔea ngoen tâo-rài|How much money is left on this card?
+bad|ทำบัตรหาย ทำยังไงดีครับ|tam bàd hǎai, tam yang-ngai dee khráb|I’ve lost my card. What should I do?
+btua|ตั๋วหมดแล้ว มาช้าไป|dtǔa mòd láew, maa cháa bpai|The tickets have sold out. We got here too late.
+btua|จองตั๋วไว้สองใบครับ|johng dtǔa wái sǒng bai khráb|I’ve booked two tickets.
+tuukaai|ตู้ขายตั๋วอยู่ตรงไหนครับ|dtûu-kǎai-dtǔa yùu dtrong nǎi khráb|Where’s the ticket machine?
+tuukaai|ตู้ขายตั๋วเสีย ใช้อีกตู้นะ|dtûu-kǎai-dtǔa sǐa, chái ìig dtûu ná|This ticket machine’s broken. Use the other one.
+paentii|ช่วยส่งแผนที่ให้หน่อยครับ|chûay sòng pǎen-têe hâi nòi khráb|Could you send me the map?
+paentii|แผนที่บอกให้เลี้ยวซ้าย|pǎen-têe bòhg hâi líaw sáai|The map says to turn left.
+chaanchaalaa|ไปเชียงใหม่ชานชาลาไหนครับ|bpai chiang-mài chaan-chaa-laa nǎi khráb|Which platform is it for Chiang Mai?
+chaanchaalaa|ชานชาลานี้คนแน่นมาก|chaan-chaa-laa née khon nâen mâag|This platform is packed.
+bandailuean|ของหนัก ใช้บันไดเลื่อนดีกว่า|kǒhng nàg, chái ban-dai-lûean dee gwàa|These things are heavy. Let’s take the escalator.
+bandailuean|บันไดเลื่อนอยู่ทางไหนครับ|ban-dai-lûean yùu taang nǎi khráb|Which way is the escalator?
+taangohg|ทางออกไหนใกล้ตลาดที่สุด|taang-òhg nǎi glâi dtà-làad têe-sùd|Which exit is nearest the market?
+taangohg|ทางออกนี้ปิด ต้องไปอีกทาง|taang-òhg née bpìd, dtông bpai ìig taang|This exit’s closed. We’ll have to go another way.
+dtoemngoen|ลืมเติมเงิน เข้าไม่ได้|luem dtoem-ngoen, kâo mâi dâai|I forgot to top up, so I can’t get in.
+dtoemngoen|บัตรนี้เติมเงินที่ไหนครับ|bàd née dtoem-ngoen têe-nǎi khráb|Where can I top up this card?
+`);
+(MORE.gloss??=[]).push(`
+tóhng|ท้อง|stomach; belly
+tíng|ทิ้ง|throw away
+pûean-bâan|เพื่อนบ้าน|neighbour
+khon-diaw|คนเดียว|alone; by yourself
+pâa|ผ้า|cloth; washing
+pǒn-lá-mái|ผลไม้|fruit
+sàeb|แสบ|sting; burn
+pôem|เพิ่ม|more; add
+lóm|ล้ม|fall over
+dùeg|ดึก|late at night
+wâad|วาด|draw; paint
+láang|ล้าง|wash
+róhng|ร้อง|cry; call out; sing
+gluea|เกลือ|salt
+gà-tí|กะทิ|coconut milk
+kâe-nǎi|แค่ไหน|how much; to what extent
+mûea-gêe|เมื่อกี้|just now; a moment ago
+kâa|ค่า|cost; fee
+châo|เช่า|rent
+kǒn|ขน|move; carry (a load)
+bòi|บ่อย|often
+yaa-náam|ยาน้ำ|liquid medicine
+gluen|กลืน|swallow
+gàd|กัด|bite
+tàai-rûub|ถ่ายรูป|take a photo
+duang|ดวง|(counts lights, stars and stamps)
+sěe-daeng|สีแดง|red
+sûea-pâa|เสื้อผ้า|clothes
+wan-gòed|วันเกิด|birthday
+pàan|ผ่าน|pass; go past
+`);
+// Extra example sentences for reviews: wordId|Thai|romanised|English. Words 100 to 199.
+(MORE.ex??=[]).push(`
+saai|ไปตลาดต้องขึ้นสายไหนครับ|bpai dtà-làad dtông kûen sǎai nǎi khráb|Which line do I take to the market?
+saai|สายนี้ไม่ผ่านบ้านผม|sǎai née mâi pàan bâan phǒm|This line doesn’t go past my place.
+naen|แน่นไป รอคันหน้าดีกว่า|nâen bpai, roh kan nâa dee gwàa|This one’s too packed. Let’s wait for the next one.
+naen|วันเสาร์ร้านนี้แน่นไหมคะ|wan-sǎo ráan née nâen mái khá|Is this place packed on Saturdays?
+rodken|ของเยอะ เอารถเข็นดีกว่า|kǒhng yóe, ao ród-kěn dee gwàa|There’s a lot to carry. Let’s take a trolley.
+rodken|รถเข็นคันนี้ล้อพัง|ród-kěn kan née lóh pang|This trolley’s got a broken wheel.
+tungpaa|อ้าว ลืมถุงผ้าไว้ที่บ้าน|âaw, luem tǔng-pâa wái têe bâan|Oh no, I’ve left my cloth bag at home.
+tungpaa|ใส่ถุงผ้าใบนี้เลยครับ|sài tǔng-pâa bai née loei khráb|Just put it in this cloth bag.
+baised|คืนของต้องมีใบเสร็จไหมครับ|kuen-kǒhng dtông mee bai-sèd mái khráb|Do I need the receipt to return something?
+baised|ใบเสร็จอยู่ในถุงแล้วนะคะ|bai-sèd yùu nai tǔng láew ná khá|Your receipt’s in the bag.
+kanombpang|เช้านี้กินขนมปังกับไข่|cháo née gin kà-nǒm-bpang gàb kài|I’m having bread and eggs this morning.
+kanombpang|ซื้อขนมปังมาให้หน่อยได้ไหม|súe kà-nǒm-bpang maa hâi nòi dâai mái|Could you get me some bread?
+sabuu|สบู่หมดแล้ว อย่าลืมซื้อนะ|sà-bùu mòd láew, yàa luem súe ná|We’re out of soap. Don’t forget to buy some.
+sabuu|ล้างมือด้วยสบู่ก่อนกินข้าว|láang mue dûay sà-bùu gòhn gin kâaw|Wash your hands with soap before you eat.
+tidchuu|มีทิชชู่ไหม น้ำมูกไหล|mee tíd-chûu mái? nám-mûug-lǎi|Have you got a tissue? My nose is running.
+tidchuu|อย่าทิ้งทิชชู่ลงชักโครกนะคะ|yàa tíng tíd-chûu long chág-krôhg ná khá|Please don’t put tissues down the toilet.
+yaasiifan|ยาสีฟันหลอดนี้ใกล้หมดแล้ว|yaa-sěe-fan lòhd née glâi mòd láew|This tube of toothpaste is nearly finished.
+yaasiifan|ขอใช้ยาสีฟันหน่อยได้ไหม|kǒh chái yaa-sěe-fan nòi dâai mái|Can I use some of your toothpaste?
+kidngoen|เครื่องคิดเงินเสีย รอหน่อยนะคะ|krûeang-kíd-ngoen sǐa, roh nòi ná khá|The till isn’t working. Could you wait a moment?
+kidngoen|ทำไมเครื่องคิดเงินเปิดแค่เครื่องเดียว|tam-mai krûeang-kíd-ngoen bpòed kâe krûeang diaw|Why is only one till open?
+jaai|มื้อนี้ผมจ่ายเอง|múe née phǒm jàai ayng|This meal’s on me.
+jaai|จ่ายค่าไฟหรือยัง|jàai kâa-fai rǔe yang|Have you paid the electricity bill yet?
+ngoensod|ร้านนี้รับแต่เงินสดเหรอครับ|ráan née ráb dtàe ngoen-sòd rǒe khráb|Do you only take cash here?
+ngoensod|จ่ายเงินสดลดได้ไหม|jàai ngoen-sòd lód dâai mái|Is there a discount if I pay cash?
+sagaen|สแกนไม่ได้ ขอจ่ายเงินสดครับ|sà-gaen mâi dâai, kǒh jàai ngoen-sòd khráb|It won’t scan. I’ll pay cash, please.
+sagaen|ที่นี่สแกนจ่ายได้ไหม|têe-nêe sà-gaen jàai dâai mái|Can I scan to pay here?
+modaayu|ยานี้หมดอายุเมื่อไหร่|yaa née mòd-aa-yú mûea-rài|When does this medicine go out of date?
+modaayu|วีซ่าผมหมดอายุเดือนหน้า|wee-sâa phǒm mòd-aa-yú duean nâa|My visa runs out next month.
+mohtohd|เอาไก่ใส่หม้อทอดไร้น้ำมันเลย|ao gài sài môh-tôhd-rái-nám-man loei|Just put the chicken in the air fryer.
+mohtohd|หม้อทอดไร้น้ำมันเครื่องนี้ราคาเท่าไหร่|môh-tôhd-rái-nám-man krûeang née raa-kaa tâo-rài|How much is this air fryer?
+promched|พรมเช็ดเท้าเปียกแล้ว เอาไปตากหน่อย|prom-chéd-táao bpìag láew, ao bpai dtàag nòi|The bath mat’s wet. Hang it out to dry, will you?
+promched|แมวนอนบนพรมเช็ดเท้าอีกแล้ว|maew nohn bon prom-chéd-táao ìig láew|The cat’s lying on the doormat again.
+dtagraapaa|ตะกร้าผ้าเต็มแล้ว ต้องซักผ้า|dtà-grâa-pâa dtem láew, dtông ság-pâa|The laundry basket’s full. I’ve got to do the washing.
+dtagraapaa|ถุงเท้าเปื้อนใส่ตะกร้าผ้านะ|tǔng-táao bpûean sài dtà-grâa-pâa ná|Dirty socks go in the laundry basket, OK?
+lampohng|เบาเสียงลำโพงหน่อย ดึกแล้ว|bao sǐang lam-pohng nòi, dùeg láew|Turn the speaker down a bit. It’s late.
+lampohng|ลำโพงนี้ต่อกับทีวีได้ไหม|lam-pohng née dtòh gàb tee-wee dâai mái|Can you connect this speaker to the TV?
+hunyon|หุ่นยนต์ดูดฝุ่นติดอยู่ใต้โซฟา|hùn-yon-dùud-fùn dtìd yùu dtâi soh-faa|The robot vacuum’s stuck under the sofa.
+hunyon|เปิดหุ่นยนต์ดูดฝุ่นก่อนออกจากบ้านนะ|bpòed hùn-yon-dùud-fùn gòhn òhg jàag bâan ná|Turn the robot vacuum on before you go out, OK?
+gangrai|ขอยืมกรรไกรหน่อยได้ไหม|kǒh yuem gan-grai nòi dâai mái|Can I borrow some scissors?
+gangrai|เก็บกรรไกรไว้ในลิ้นชักนะ|gèb gan-grai wái nai lín-chág ná|Put the scissors away in the drawer, OK?
+wii|เห็นหวีในห้องน้ำไหม|hěn wěe nai hôhng-náam mái|Did you see a comb in the bathroom?
+wii|หวีเล่มนี้หักแล้ว ต้องซื้อใหม่|wěe lêm née hàg láew, dtông súe mài|This comb’s broken. I need to buy a new one.
+dai|ในห้องมีไดร์เป่าผมไหมครับ|nai hôhng mee dai-bpào-phǒm mái khráb|Is there a hairdryer in the room?
+dai|อย่าใช้ไดร์เป่าผมใกล้น้ำนะ|yàa chái dai-bpào-phǒm glâi náam ná|Don’t use the hairdryer near water, OK?
+grajog|ใครทำกระจกแตก|krai tam grà-jòg dtàeg|Who broke the mirror?
+grajog|ดูในกระจกสิ หล่อมาก|duu nai grà-jòg sì, lòh mâag|Look in the mirror. Very handsome.
+yaasaphom|ยาสระผมเข้าตา แสบมาก|yaa-sà-phǒm kâo dtaa, sàeb mâag|I’ve got shampoo in my eyes. It really stings.
+yaasaphom|เด็กใช้ยาสระผมนี้ได้ไหมคะ|dèg chái yaa-sà-phǒm née dâai mái khá|Can children use this shampoo?
+gaoii|เก้าอี้ไม่พอ เอามาอีกตัว|gâo-êe mâi poh, ao maa ìig dtua|There aren’t enough chairs. Bring one more.
+gaoii|เก้าอี้ตัวนี้มีคนนั่งไหมครับ|gâo-êe dtua née mee khon nâng mái khráb|Is anyone sitting in this chair?
+paakonnuu|ลืมเอาผ้าขนหนูเข้าห้องน้ำ|luem ao pâa-kǒn-nǔu kâo hôhng-náam|I forgot to take a towel into the bathroom.
+paakonnuu|ผ้าขนหนูผืนนี้ยังเปียกอยู่เลย|pâa-kǒn-nǔu pǔen née yang bpìag yùu loei|This towel’s still wet.
+siiyohm|ใช้สีย้อมผมสีอะไรดีคะ|chái sěe-yóhm-phǒm sěe à-rai dee khá|What colour hair dye should I use?
+siiyohm|สีย้อมผมเปื้อนเสื้อแล้ว|sěe-yóhm-phǒm bpûean sûea láew|I’ve got hair dye on my shirt.
+dtadphom|ตัดผมที่ไหนมา หล่อจัง|dtàd-phǒm têe-nǎi maa? lòh jang|Where did you get your hair cut? You look great.
+dtadphom|พรุ่งนี้จะไปตัดผม|prûng-née jà bpai dtàd-phǒm|I’m getting my hair cut tomorrow.
+lem|เล็มอย่างเดียวค่ะ ไม่ตัดสั้น|lem yàang diaw khâ, mâi dtàd sân|Just a trim, please. I don’t want it short.
+lem|เล็มหน้าม้าให้หน่อยได้ไหมคะ|lem nâa-máa hâi nòi dâai mái khá|Could you trim my fringe for me?
+san|กระโปรงตัวนี้สั้นไปไหมคะ|grà-bprohng dtua née sân bpai mái khá|Is this skirt too short?
+san|ครั้งนี้เอาสั้นกว่าเดิมครับ|kráng née ao sân gwàa doem khráb|I’ll have it shorter than before this time.
+naamaa|หน้าม้ายาวจนเข้าตาแล้ว|nâa-máa yaao jon kâo dtaa láew|My fringe is so long it’s getting in my eyes.
+naamaa|ตัดหน้าม้าแล้วดูเด็กลง|dtàd nâa-máa láew duu dèg long|You look younger with a fringe.
+maidtiiyung|ไม้ตียุงแบตหมด ชาร์จหน่อย|mái-dtee-yung bàed mòd, cháad nòi|The mosquito racket’s flat. Charge it, will you?
+maidtiiyung|อย่าให้เด็กเล่นไม้ตียุงนะ|yàa hâi dèg lên mái-dtee-yung ná|Don’t let the kids play with the mosquito racket.
+buarodnaam|บัวรดน้ำรั่ว เปียกหมดเลย|bua-ród-náam rûa, bpìag mòd loei|The watering can’s leaking. Everything’s wet.
+buarodnaam|เติมน้ำในบัวรดน้ำให้หน่อย|dtoem náam nai bua-ród-náam hâi nòi|Could you fill up the watering can for me?
+dtuujodmaai|ฝากกุญแจไว้ในตู้จดหมายได้ไหม|fàag gun-jae wái nai dtûu-jòd-mǎai dâai mái|Can I leave the key in the letterbox?
+dtuujodmaai|ตู้จดหมายห้องผมเปิดไม่ออก|dtûu-jòd-mǎai hôhng phǒm bpòed mâi òhg|My letterbox won’t open.
+grabpaodoentaang|ฝากกระเป๋าเดินทางไว้ก่อนได้ไหมครับ|fàag grà-bpǎo-doen-taang wái gòhn dâai mái khráb|Can I leave my suitcase here for now?
+grabpaodoentaang|จัดกระเป๋าเดินทางเสร็จหรือยัง|jàd grà-bpǎo-doen-taang sèd rǔe yang|Have you finished packing your suitcase?
+krueangfohg|เปิดเครื่องฟอกอากาศทั้งคืนได้ไหม|bpòed krûeang-fôhg-aa-gàad táng kuen dâai mái|Can I leave the air purifier on all night?
+krueangfohg|เครื่องฟอกอากาศเครื่องนี้เงียบดี|krûeang-fôhg-aa-gàad krûeang née ngîab dee|This air purifier is nice and quiet.
+gaew|แก้วใบนี้ยังไม่ได้ล้าง|gâew bai née yang mâi dâai láang|This glass hasn’t been washed yet.
+gaew|เอาน้ำกี่แก้วคะ|ao náam gèe gâew khá|How many glasses of water would you like?
+lohd|ขอหลอดสองอันได้ไหมครับ|kǒh lòhd sǒng an dâai mái khráb|Could I have two straws?
+lohd|อ้าว ลืมใส่หลอดมาให้|âaw, luem sài lòhd maa hâi|Oh, they forgot to put a straw in.
+keg|ใครกินเค้กของผมไป|krai gin kég kǒhng phǒm bpai|Who ate my cake?
+keg|วันเกิดแม่ สั่งเค้กหรือยัง|wan-gòed mâe, sàng kég rǔe yang|It’s Mum’s birthday. Have you ordered a cake yet?
+namkaeng|ขอน้ำแข็งเพิ่มหน่อยครับ|kǒh nám-kǎeng pôem nòi khráb|Could I have some more ice?
+namkaeng|น้ำแข็งละลายหมดแล้ว|nám-kǎeng lá-laai mòd láew|The ice has all melted.
+namdtaan|ใส่น้ำตาลกี่ช้อนครับ|sài nám-dtaan gèe chóhn khráb|How many spoons of sugar would you like?
+namdtaan|หมอบอกให้กินน้ำตาลน้อยลง|mǒh bòhg hâi gin nám-dtaan nói long|The doctor told me to eat less sugar.
+chaa|ชาแก้วนี้หวานไปหน่อย|chaa gâew née wǎan bpai nòi|This tea’s a bit too sweet.
+chaa|รับชาหรือกาแฟดีคะ|ráb chaa rǔe gaa-fae dee khá|Would you like tea or coffee?
+bplag|แถวนี้มีปลั๊กชาร์จมือถือไหมครับ|tǎew née mee bplág cháad mue-tǔe mái khráb|Is there a socket around here where I can charge my phone?
+bplag|ถอดปลั๊กก่อนออกจากบ้านนะ|tòhd bplág gòhn òhg jàag bâan ná|Unplug it before you go out, OK?
+menuu|มีเมนูภาษาอังกฤษไหมครับ|mee may-nuu paa-sǎa ang-grìd mái khráb|Do you have an English menu?
+menuu|เมนูร้านนี้เยอะมาก เลือกยาก|may-nuu ráan née yóe mâag, lûeag yâag|There’s so much on the menu here. It’s hard to choose.
+waannoi|สั่งหวานน้อย แต่ยังหวานอยู่เลย|sàng wǎan-nói, dtàe yang wǎan yùu loei|I asked for less sweet, but it’s still sweet.
+waannoi|หวานน้อยหรือหวานปกติคะ|wǎan-nói rǔe wǎan bpòg-gà-dtì khá|Less sweet or normal?
+glabbaan|ข้าวผัดสองกล่อง กลับบ้านครับ|kâaw-pàd sǒng glòhng, glàb-bâan khráb|Two boxes of fried rice to take away, please.
+glabbaan|สั่งกลับบ้านได้ไหมครับ|sàng glàb-bâan dâai mái khráb|Can I order to take away?
+bpan|เอามะม่วงปั่นแก้วหนึ่งครับ|ao má-mûang bpàn gâew nùeng khráb|I’ll have a mango smoothie, please.
+bpan|กาแฟนี้ปั่นได้ไหมคะ|gaa-fae née bpàn dâai mái khá|Can I have this coffee blended?
+rahad|ลืมรหัสเข้าตึก ทำยังไงดี|luem rá-hàd kâo dtùeg, tam yang-ngai dee|I’ve forgotten the code for the building. What should I do?
+rahad|อย่าบอกรหัสกับใครนะ|yàa bòhg rá-hàd gàb krai ná|Don’t tell anyone the password, OK?
+krueangchong|เครื่องชงกาแฟใช้ยังไงครับ|krûeang-chong-gaa-fae chái yang-ngai khráb|How do you use the coffee machine?
+krueangchong|เครื่องชงกาแฟเสีย ต้องไปซื้อข้างนอก|krûeang-chong-gaa-fae sǐa, dtông bpai súe kâang-nôhg|The coffee machine’s broken. I’ll have to go out for a coffee.
+krueangbpan|ใส่น้ำแข็งในเครื่องปั่นได้ไหม|sài nám-kǎeng nai krûeang-bpàn dâai mái|Can you put ice in the blender?
+krueangbpan|ใช้เครื่องปั่นเสร็จแล้วล้างด้วยนะ|chái krûeang-bpàn sèd láew láang dûay ná|Wash the blender when you’ve finished with it, OK?
+tianhohm|เทียนหอมกลิ่นนี้แรงไปหน่อย|tian-hǒhm glìn née raeng bpai nòi|This scented candle smells a bit too strong.
+tianhohm|อย่าลืมดับเทียนหอมก่อนนอน|yàa luem dàb tian-hǒhm gòhn nohn|Don’t forget to put out the scented candle before bed.
+maewgwag|แมวกวักตัวนี้น่ารักจัง|maew-gwàg dtua née nâa-rág jang|This beckoning cat is so cute.
+maewgwag|วางแมวกวักไว้หน้าร้านดีไหม|waang maew-gwàg wái nâa ráan dee mái|Shall we put the beckoning cat at the front of the shop?
+kohmhua|ปิดโคมไฟหัวเตียงหน่อย นอนไม่หลับ|bpìd kohm-fai-hǔa-dtiang nòi, nohn-mâi-làb|Turn off the bedside lamp, will you? I can’t sleep.
+kohmhua|โคมไฟหัวเตียงเปิดไม่ติด|kohm-fai-hǔa-dtiang bpòed mâi dtìd|The bedside lamp won’t come on.
+chohn|ทำช้อนตก ขอคันใหม่ครับ|tam chóhn dtòg, kǒh kan mài khráb|I’ve dropped my spoon. Could I have a new one?
+chohn|ใส่เกลือครึ่งช้อนพอ|sài gluea krûeng chóhn poh|Half a spoon of salt is enough.
+sohmfork|มีส้อมไหมครับ ใช้ตะเกียบไม่เป็น|mee sôhm mái khráb? chái dtà-gìab mâi bpen|Do you have a fork? I can’t use chopsticks.
+sohmfork|คนไทยใช้ช้อนกับส้อม|khon tai chái chóhn gàb sôhm|Thai people use a spoon and fork.
+dtagiab|กินก๋วยเตี๋ยวใช้ตะเกียบง่ายกว่า|gin gǔay-dtǐaw chái dtà-gìab ngâai gwàa|It’s easier to eat noodles with chopsticks.
+dtagiab|ร้านไม่ได้ให้ตะเกียบมา|ráan mâi dâai hâi dtà-gìab maa|The shop didn’t give us any chopsticks.
+jaan|ขอจานเพิ่มสองใบครับ|kǒh jaan pôem sǒng bai khráb|Could we have two more plates?
+jaan|ข้าวผัดจานละเท่าไหร่|kâaw-pàd jaan lá tâo-rài|How much is a plate of fried rice?
+dto|มีโต๊ะว่างไหมครับ สองคน|mee dtó wâang mái khráb? sǒng khon|Do you have a free table? There are two of us.
+dto|เช็ดโต๊ะให้หน่อยได้ไหมครับ|chéd dtó hâi nòi dâai mái khráb|Could you wipe the table for us?
+kaawniaw|เอาข้าวเหนียวหรือข้าวสวยคะ|ao kâaw-nǐaw rǔe kâaw-sǔay khá|Would you like sticky rice or steamed rice?
+kaawniaw|ข้าวเหนียวมะม่วงร้านนี้อร่อยที่สุด|kâaw-nǐaw má-mûang ráan née à-ròi têe-sùd|This place does the best mango sticky rice.
+somdtam|ส้มตำใส่พริกกี่เม็ดคะ|sôm-dtam sài príg gèe méd khá|How many chillies would you like in your papaya salad?
+somdtam|เที่ยงนี้กินส้มตำกันไหม|tîang née gin sôm-dtam gan mái|Shall we have papaya salad for lunch today?
+dtomyam|ต้มยำถ้วยนี้เปรี้ยวไปหน่อย|dtôm-yam tûay née bprîaw bpai nòi|This tom yam’s a bit too sour.
+dtomyam|ต้มยำเผ็ดมากไหมคะ|dtôm-yam pèd mâag mái khá|Is the tom yam very spicy?
+sang|อันนี้ผมไม่ได้สั่งครับ|an-née phǒm mâi dâai sàng khráb|I didn’t order this.
+sang|สั่งอะไรดี หิวแล้ว|sàng à-rai dee? hǐu láew|What shall we order? I’m hungry.
+chegbin|เช็คบิลแยกกันได้ไหมครับ|chég-bin yâeg gan dâai mái khráb|Could we have separate bills?
+chegbin|เช็คบิลเลยไหม ดึกแล้ว|chég-bin loei mái? dùeg láew|Shall we get the bill? It’s late.
+hoh|เป็นของขวัญครับ ช่วยห่อให้หน่อย|bpen kǒhng-kwǎn khráb, chûay hòh hâi nòi|It’s a present. Could you wrap it for me?
+hoh|ห่อนี้หนักจัง มีอะไรข้างใน|hòh née nàg jang, mee à-rai kâang-nai|This parcel’s so heavy. What’s inside?
+pae|คุณแพ้ยาอะไรไหมคะ|khun páe yaa à-rai mái khá|Are you allergic to any medicines?
+pae|เมื่อคืนทีมผมแพ้อีกแล้ว|mûea-kuen teem phǒm páe ìig láew|My team lost again last night.
+pasadu|ผมมารับพัสดุครับ|phǒm maa ráb pád-sà-dù khráb|I’m here to pick up a parcel.
+pasadu|พัสดุยังไม่มาเลย ช้ามาก|pád-sà-dù yang mâi maa loei, cháa mâag|My parcel still hasn’t come. It’s so slow.
+lif|ลิฟต์เต็มแล้ว ไปก่อนเลยครับ|líb dtem láew, bpai gòhn loei khráb|The lift’s full. You go ahead.
+lif|กดลิฟต์ให้หน่อยครับ ชั้นห้า|gòd líb hâi nòi khráb, chán hâa|Could you press the lift button for me? Fifth floor.
+gunjae|ใครเห็นกุญแจรถบ้าง|krai hěn gun-jae ród bâang|Has anyone seen the car keys?
+gunjae|อย่าลืมเอากุญแจไปด้วยนะ|yàa luem ao gun-jae bpai dûay ná|Don’t forget to take your key with you.
+keegaad|ทำคีย์การ์ดหาย ต้องจ่ายเท่าไหร่|tam kee-gáad hǎai, dtông jàai tâo-rài|I’ve lost my key card. How much do I have to pay?
+keegaad|แตะคีย์การ์ดตรงนี้นะคะ|dtàe kee-gáad dtrong-née ná khá|Tap your key card here, please.
+ae|หนาวจัง เบาแอร์หน่อยได้ไหม|nǎao jang, bao ae nòi dâai mái|I’m so cold. Can you turn the air con down a bit?
+ae|แอร์น้ำหยดอีกแล้ว|ae náam yòd ìig láew|The air con’s dripping again.
+jodmaai|มีจดหมายมาบ้างไหมครับ|mee jòd-mǎai maa bâang mái khráb|Have any letters come?
+jodmaai|จดหมายนี้ไม่ใช่ของผมครับ|jòd-mǎai née mâi châi kǒhng phǒm khráb|This letter isn’t mine.
+tangkaya|ถังขยะเต็มแล้ว ใครจะเอาไปทิ้ง|tǎng-kà-yà dtem láew, krai jà ao bpai tíng|The bin’s full. Who’s going to empty it?
+tangkaya|ทิ้งในถังขยะสิ อย่าวางไว้ตรงนี้|tíng nai tǎng-kà-yà sì, yàa waang wái dtrong-née|Put it in the bin. Don’t leave it here.
+bpradtuu|ปิดประตูด้วยนะ ยุงเข้า|bpìd bprà-dtuu dûay ná, yung kâo|Shut the door, will you? Mosquitoes are getting in.
+bpradtuu|ล็อกประตูหรือยัง|lóg bprà-dtuu rǔe yang|Have you locked the door yet?
+kaachao|ค่าเช่ารวมค่าน้ำค่าไฟไหมครับ|kâa-châo ruam kâa-náam kâa-fai mái khráb|Does the rent include water and electricity?
+kaachao|เดือนหน้าค่าเช่าจะขึ้นอีกแล้ว|duean nâa kâa-châo jà kûen ìig láew|The rent’s going up again next month.
+kaafai|เปิดแอร์ทั้งวัน ค่าไฟขึ้นแน่นอน|bpòed ae táng wan, kâa-fai kûen nâe-nohn|If the air con’s on all day, the electricity bill will definitely go up.
+kaafai|จ่ายค่าไฟที่เซเว่นได้ไหมครับ|jàai kâa-fai têe say-wên dâai mái khráb|Can I pay my electricity bill at 7-Eleven?
+laangae|ล้างแอร์เครื่องละเท่าไหร่ครับ|láang-ae krûeang lá tâo-rài khráb|How much do you charge to clean each air con?
+laangae|ไม่ได้ล้างแอร์มานานแล้ว|mâi dâai láang-ae maa naan láew|I haven’t had the air con cleaned for ages.
+siangdang|ขอโทษที่เมื่อคืนเสียงดังนะครับ|kǒh-tôhd têe mûea-kuen sǐang-dang ná khráb|Sorry about the noise last night.
+siangdang|อย่าเสียงดัง ลูกหลับอยู่|yàa sǐang-dang, lûug làb yùu|Don’t be noisy. My child’s asleep.
+tagsii|ฝนตก หาแท็กซี่ไม่ได้เลย|fǒn dtòg, hǎa tág-sêe mâi dâai loei|It’s raining and I can’t find a taxi anywhere.
+tagsii|ไปแท็กซี่หรือรถไฟฟ้าดี|bpai tág-sêe rǔe ród-fai-fáa dee|Shall we go by taxi or Skytrain?
+faidaeng|ไฟแดงนี้นานมาก|fai-daeng née naan mâag|These lights take ages.
+faidaeng|จอดก่อนถึงไฟแดงนะครับ|jòhd gòhn tǔeng fai-daeng ná khráb|Stop before you get to the traffic lights, please.
+sapaanloi|แถวนี้มีสะพานลอยไหมครับ|tǎew née mee sà-paan-loi mái khráb|Is there a footbridge around here?
+sapaanloi|เจอกันใต้สะพานลอยนะ|joe gan dtâi sà-paan-loi ná|Let’s meet under the footbridge, OK?
+mohdtoesai|เช่ามอเตอร์ไซค์วันละเท่าไหร่ครับ|châo moh-dtoe-sai wan lá tâo-rài khráb|How much is it to rent a motorbike for a day?
+mohdtoesai|ข้ามถนนระวังมอเตอร์ไซค์ด้วยนะ|kâam tà-nǒn rá-wang moh-dtoe-sai dûay ná|Watch out for motorbikes when you cross the road.
+soi|ซอยนี้รถเข้าได้ไหมครับ|soi née ród kâo dâai mái khráb|Can cars get into this soi?
+soi|เข้าผิดซอยแล้วครับ|kâo pìd soi láew khráb|We’ve gone down the wrong soi.
+bpaairodmee|ป้ายรถเมล์ที่ใกล้ที่สุดอยู่ไหนครับ|bpâai-ród-may têe glâi têe-sùd yùu nǎi khráb|Where’s the nearest bus stop?
+bpaairodmee|ที่ป้ายรถเมล์คนเยอะ ไปแท็กซี่ดีกว่า|têe bpâai-ród-may khon yóe, bpai tág-sêe dee gwàa|There are a lot of people at the bus stop. Let’s get a taxi.
+dtugdtug|นั่งตุ๊กตุ๊กสนุกดีนะ|nâng dtúg-dtúg sà-nùg dee ná|Riding in a tuk-tuk is good fun, isn’t it?
+dtugdtug|เรียกตุ๊กตุ๊กไปวัดกันไหม|rîag dtúg-dtúg bpai wád gan mái|Shall we get a tuk-tuk to the temple?
+muaggannog|มีหมวกกันน็อกอีกใบไหมครับ|mee mùag-gan-nóg ìig bai mái khráb|Do you have another helmet?
+muaggannog|หมวกกันน็อกใบนี้หลวมไป|mùag-gan-nóg bai née lǔam bpai|This helmet’s too loose.
+liaw|อย่าเพิ่งเลี้ยวนะครับ ตรงไปก่อน|yàa pôeng líaw ná khráb, dtrong bpai gòhn|Don’t turn yet. Go straight on first.
+liaw|ข้างหน้าเลี้ยวซ้ายหรือขวาครับ|kâang-nâa líaw sáai rǔe kwǎa khráb|Do I turn left or right up ahead?
+roddtid|ขอโทษที่มาช้าครับ รถติดมาก|kǒh-tôhd têe maa cháa khráb, ród-dtìd mâag|Sorry I’m late. The traffic was awful.
+roddtid|รีบไปก่อนรถติดดีกว่า|rêeb bpai gòhn ród-dtìd dee gwàa|We’d better hurry and go before the traffic gets bad.
+johd|จอดรถไว้ที่ไหน จำไม่ได้|jòhd ród wái têe-nǎi, jam mâi dâai|Where did I park the car? I can’t remember.
+johd|ห้ามจอดหน้าบ้านนะคะ|hâam jòhd nâa bâan ná khá|No parking in front of the house, please.
+taangduan|ไม่ต้องขึ้นทางด่วนครับ ไม่รีบ|mâi dtông kûen taang-dùan khráb, mâi rêeb|No need to take the expressway. I’m not in a hurry.
+taangduan|ค่าทางด่วนเท่าไหร่ครับ|kâa taang-dùan tâo-rài khráb|How much is the expressway toll?
+suea|เสื้อเปียกหมดเลย ต้องเปลี่ยน|sûea bpìag mòd loei, dtông bplìan|My top’s soaked. I need to change.
+suea|พรุ่งนี้ใส่เสื้อตัวไหนดี|prûng-née sài sûea dtua nǎi dee|Which top should I wear tomorrow?
+gaanggeeng|กางเกงตัวนี้ซักหรือยัง|gaang-gayng dtua née ság rǔe yang|Have these trousers been washed yet?
+gaanggeeng|เข้าวัดต้องใส่กางเกงขายาวนะ|kâo wád dtông sài gaang-gayng kǎa yaao ná|You have to wear long trousers in the temple.
+grabprohng|กระโปรงตัวนี้ใส่กับเสื้ออะไรดี|grà-bprohng dtua née sài gàb sûea à-rai dee|What top should I wear with this skirt?
+grabprohng|อยากได้กระโปรงยาวกว่านี้ค่ะ|yàag dâai grà-bprohng yaao gwàa née khâ|I’d like a longer skirt than this.
+rohngtaao|ใส่รองเท้าเบอร์อะไรคะ|sài rohng-táao boe à-rai khá|What size shoes do you take?
+rohngtaao|รองเท้าใหม่กัด เจ็บเท้ามาก|rohng-táao mài gàd, jèb táao mâag|My new shoes are rubbing. My feet really hurt.
+muag|แดดแรง เอาหมวกไปด้วยนะ|dàed raeng, ao mùag bpai dûay ná|The sun’s strong. Take a hat with you.
+muag|หมวกใบนี้ลดได้อีกไหม|mùag bai née lód dâai ìig mái|Can you bring the price of this hat down any more?
+grabpao|ใครลืมกระเป๋าไว้ตรงนี้|krai luem grà-bpǎo wái dtrong-née|Who left their bag here?
+grabpao|เงินอยู่ในกระเป๋ากางเกง|ngoen yùu nai grà-bpǎo gaang-gayng|The money’s in my trouser pocket.
+hohnglohng|ห้องลองเต็ม รอหน่อยนะคะ|hôhng-lohng dtem, roh nòi ná khá|The fitting rooms are full. Could you wait a moment?
+hohnglohng|เอาเข้าห้องลองได้กี่ตัวคะ|ao kâo hôhng-lohng dâai gèe dtua khá|How many things can I take into the fitting room?
+kemkad|กางเกงหลวม ต้องใส่เข็มขัด|gaang-gayng lǔam, dtông sài kěm-kàd|My trousers are loose. I need to wear a belt.
+kemkad|เข็มขัดเส้นนี้ลดราคาไหมครับ|kěm-kàd sên née lód raa-kaa mái khráb|Is this belt in the sale?
+lohng|ลองชิมดูไหมคะ อร่อยนะ|lohng chim duu mái khá? à-ròi ná|Would you like to try some? It’s delicious.
+lohng|ลองแล้ว แต่ไม่ชอบครับ|lohng láew, dtàe mâi chôhb khráb|I’ve tried it on, but I don’t like it.
+kab|รองเท้าคับมาก เดินไม่ไหว|rohng-táao káb mâag, doen mâi wǎi|These shoes are so tight I can’t walk.
+kab|ช่วงนี้อ้วนขึ้น กางเกงคับหมด|chûang-née ûan kûen, gaang-gayng káb mòd|I’ve put on weight lately. All my trousers are too tight.
+sai|มีไซซ์เล็กกว่านี้ไหมครับ|mee sái lég gwàa née mái khráb|Do you have a smaller size than this?
+sai|ไซซ์นี้เหลือสีเดียวค่ะ|sái née lǔea sěe diaw khâ|There’s only one colour left in this size.
+`);
+(MORE.gloss??=[]).push(`
+pàan|ผ่าน|pass; go past
+láang|ล้าง|wash
+tíng|ทิ้ง|throw away
+diaw|เดียว|only one; single
+múe|มื้อ|meal
+dùeg|ดึก|late at night
+sàeb|แสบ|sting
+cháad|ชาร์จ|charge
+wan-gòed|วันเกิด|birthday
+pôem|เพิ่ม|more; add
+lá-laai|ละลาย|melt
+mue-tǔe|มือถือ|mobile phone
+kâang-nôhg|ข้างนอก|outside
+kâang-nai|ข้างใน|inside
+kâang-nâa|ข้างหน้า|ahead; in front
+nâa-rág|น่ารัก|cute; lovely
+gluea|เกลือ|salt
+kâaw-sǔay|ข้าวสวย|steamed rice
+tîang|เที่ยง|midday
+yâeg|แยก|separate
+kǒhng-kwǎn|ของขวัญ|present; gift
+teem|ทีม|team
+dtàe|แตะ|tap; touch
+lóg|ล็อก|lock
+ruam|รวม|include; together
+kâa-náam|ค่าน้ำ|water bill
+kâa|ค่า|cost; fee
+châo|เช่า|rent; hire
+hâam|ห้าม|not allowed
+gàd|กัด|bite; rub (shoes)
+ûan|อ้วน|fat
+`);
+// Two more example sentences for words 200 to 299, so a review meets each word in new company. wordId|Thai|romanised|English
+(MORE.ex??=[]).push(`
+kuenkohng|เมื่อวานไปคืนของมา|mûea-waan bpai kuen-kǒhng maa|I went and returned something yesterday.
+kuenkohng|ไม่มีใบเสร็จ คืนของได้ไหม|mâi mee bai-sèd, kuen-kǒhng dâai mái|Can I return something without a receipt?
+yaagaeai|กินยาแก้ไอหรือยัง|gin yaa-gâe-ai rǔe yang|Have you taken your cough medicine yet?
+yaagaeai|ยาแก้ไอขวดนี้หวานมาก|yaa-gâe-ai kùad née wǎan mâag|This cough medicine is really sweet.
+yaagaebpuad|ปวดหัวมาก มียาแก้ปวดไหม|bpùad hǔa mâag, mee yaa-gâe-bpùad mái|I’ve got a terrible headache. Have you got any painkillers?
+yaagaebpuad|อย่ากินยาแก้ปวดเยอะนะ|yàa gin yaa-gâe-bpùad yóe ná|Don’t take too many painkillers.
+plaaddtoe|เจ็บเท้าเหรอ เอาพลาสเตอร์ไหม|jèb táao rǒe, ao pláad-dtôe mái|Is your foot sore? Do you want a plaster?
+plaaddtoe|เปลี่ยนพลาสเตอร์ทุกวันนะคะ|bplìan pláad-dtôe túg-wan ná khá|Change the plaster every day.
+yaayohddtaa|ตาแดงจัง มียาหยอดตาไหม|dtaa daeng jang, mee yaa-yòhd-dtaa mái|Your eyes are so red. Have you got any eye drops?
+yaayohddtaa|ใช้ยาหยอดตาวันละสามครั้ง|chái yaa-yòhd-dtaa wan lá sǎam kráng|Use the eye drops three times a day.
+kreemgandaed|ครีมกันแดดหมดแล้วเหรอ|kreem-gan-dàed mòd láew rǒe|Has the sunscreen run out already?
+kreemgandaed|ครีมกันแดดหลอดนี้แพงไป|kreem-gan-dàed lòhd née paeng bpai|This tube of sunscreen is too expensive.
+yaaganyung|ยุงเยอะมาก เอายากันยุงมาไหม|yung yóe mâag, ao yaa-gan-yung maa mái|There are so many mosquitoes. Did you bring any repellent?
+yaaganyung|ทายากันยุงก่อนออกไปนะ|taa yaa-gan-yung gòhn òhg bpai ná|Put some mosquito repellent on before you go out.
+gluearae|ท้องเสียเหรอ กินเกลือแร่สิ|tóhng-sǐa rǒe, gin gluea-râe sì|Upset stomach? Have some rehydration salts.
+gluearae|เกลือแร่ซองละกี่บาท|gluea-râe sohng lá gèe bàad|How much is a sachet of rehydration salts?
+widtaamin|วิตามินกินก่อนหรือหลังอาหาร|wí-dtaa-min gin gòhn rǔe lǎng-aa-hǎan|Do I take the vitamins before or after meals?
+widtaamin|ลืมกินวิตามินอีกแล้ว|luem gin wí-dtaa-min ìig láew|I forgot to take my vitamins again.
+tohngsia|วันนี้ไปไม่ได้ ท้องเสีย|wan-née bpai mâi dâai, tóhng-sǐa|I can’t go today. I’ve got an upset stomach.
+tohngsia|กินอะไรมา ทำไมท้องเสีย|gin à-rai maa, tam-mai tóhng-sǐa|What did you eat to give you an upset stomach?
+aicough|ทำไมไอเยอะจัง|tam-mai ai yóe jang|Why are you coughing so much?
+aicough|ลูกไอทั้งคืน ไม่ได้นอนเลย|lûug ai táng kuen, mâi dâai nohn loei|My kid coughed all night. We didn’t sleep at all.
+langaahaan|ยานี้กินหลังอาหารใช่ไหม|yaa née gin lǎng-aa-hǎan châi mái|I take this medicine after meals, right?
+langaahaan|หลังอาหารอย่าเพิ่งนอนนะ|lǎng-aa-hǎan yàa pôeng nohn ná|Don’t lie down straight after a meal.
+pueen|ผื่นหายหรือยังคะ|pùen hǎai rǔe yang khá|Has the rash gone yet?
+pueen|แพ้กุ้ง กินแล้วผื่นขึ้น|páe gûng, gin láew pùen kûen|I’m allergic to prawns. They bring me out in a rash.
+raankaaiyaa|แถวนี้มีร้านขายยาไหม|tǎew-née mee ráan-kǎai-yaa mái|Is there a pharmacy around here?
+raankaaiyaa|ผมจะไปร้านขายยา เอาอะไรไหม|phǒm jà bpai ráan-kǎai-yaa, ao à-rai mái|I’m going to the pharmacy. Do you want anything?
+dtuuatm|ตู้เอทีเอ็มอยู่ตรงไหนครับ|dtûu-ay-tee-em yùu dtrong nǎi khráb|Where’s the cash machine?
+dtuuatm|ตู้เอทีเอ็มเสีย กดเงินไม่ได้|dtûu-ay-tee-em sǐa, gòd ngoen mâi dâai|The cash machine’s broken. I can’t get any money out.
+samudbanchee|ขอดูสมุดบัญชีหน่อยค่ะ|kǒh duu sà-mùd-ban-chee nòi khâ|Could I see your bank book, please?
+samudbanchee|สมุดบัญชีเต็มแล้ว ขอเล่มใหม่|sà-mùd-ban-chee dtem láew, kǒh lêm mài|My bank book is full. Could I have a new one?
+rian|แลกเหรียญได้ที่ไหน|lâeg rǐan dâai têe-nǎi|Where can I get some coins?
+rian|เครื่องซักผ้าใช้เหรียญเท่านั้น|krûeang-ság-pâa chái rǐan tâo-nán|The washing machine only takes coins.
+badkiw|มีบัตรคิวหรือยังคะ|mee bàd-kiw rǔe yang khá|Have you got a queue ticket yet?
+badkiw|บัตรคิวหาย ขอใหม่ได้ไหม|bàd-kiw hǎai, kǒh mài dâai mái|I’ve lost my queue ticket. Can I have a new one?
+bpaaggaa|ใครเอาปากกาผมไป|krai ao bpàag-gaa phǒm bpai|Who’s taken my pen?
+bpaaggaa|ปากกาเขียนไม่ติด|bpàag-gaa kǐan mâi dtìd|This pen won’t write.
+badkreedid|จ่ายด้วยบัตรเครดิตได้ไหม|jàai dûay bàd-kray-dìd dâai mái|Can I pay by credit card?
+badkreedid|ที่นี่ไม่รับบัตรเครดิตค่ะ|têe-nêe mâi ráb bàd-kray-dìd khâ|We don’t take credit cards here.
+baisamag|ใบสมัครต้องใช้รูปถ่ายไหม|bai-sà-màg dtông chái rûub-tàai mái|Do I need a photo for the application form?
+baisamag|ส่งใบสมัครไปแล้ว ยังไม่ตอบเลย|sòng bai-sà-màg bpai láew, yang mâi dtòhb loei|I’ve sent the application form, but they still haven’t replied.
+cheg|อย่าลืมเซ็นเช็คนะครับ|yàa luem sen chég ná khráb|Don’t forget to sign the cheque.
+cheg|เขาจ่ายเป็นเช็ค|kǎo jàai bpen chég|They paid by cheque.
+banchee|เงินเข้าบัญชีหรือยัง|ngoen kâo ban-chee rǔe yang|Has the money gone into your account yet?
+banchee|บัญชีนี้เหลือเงินเท่าไหร่|ban-chee née lǔea ngoen tâo-rài|How much is left in this account?
+ohn|โอนแล้วนะ ดูให้หน่อย|ohn láew ná, duu hâi nòi|I’ve transferred it. Could you check?
+ohn|โอนผิดบัญชี ทำยังไงดี|ohn pìd ban-chee, tam yang-ngai dee|I transferred it to the wrong account. What should I do?
+tohnngoen|เงินสดหมด ต้องไปถอนเงิน|ngoen-sòd mòd, dtông bpai tǒhn-ngoen|I’m out of cash. I need to go and withdraw some money.
+tohnngoen|ถอนเงินที่ตู้นี้ได้ไหม|tǒhn-ngoen têe dtûu née dâai mái|Can I withdraw money from this machine?
+kaatamniam|ทำไมค่าธรรมเนียมแพงจัง|tam-mai kâa-tam-niam paeng jang|Why is the fee so high?
+kaatamniam|โอนแบบนี้ไม่มีค่าธรรมเนียมค่ะ|ohn bàeb-née mâi mee kâa-tam-niam khâ|There’s no fee for this kind of transfer.
+dambel|ใช้ดัมเบลเสร็จหรือยังครับ|chái dam-ben sèd rǔe yang khráb|Have you finished with the dumbbells?
+dambel|ซื้อดัมเบลมา ไม่เคยใช้เลย|súe dam-ben maa, mâi koei chái loei|I bought some dumbbells and I’ve never used them.
+luuwing|ลู่วิ่งเครื่องนี้ว่างไหมครับ|lûu-wîng krûeang née wâang mái khráb|Is this treadmill free?
+luuwing|ไม่ชอบลู่วิ่ง วิ่งในสวนดีกว่า|mâi chôhb lûu-wîng, wîng nai sǔan dee gwàa|I don’t like the treadmill. I’d rather run in the park.
+jaggrayaan|จอดจักรยานตรงนี้ได้ไหม|jòhd jàg-grà-yaan dtrong-née dâai mái|Can I park my bike here?
+jaggrayaan|ยางจักรยานแบนอีกแล้ว|yaang jàg-grà-yaan baen ìig láew|My bike’s got a flat tyre again.
+sueayohka|ต้องเอาเสื่อโยคะไปเองไหม|dtông ao sùea-yoh-ká bpai ayng mái|Do I need to bring my own yoga mat?
+sueayohka|เสื่อโยคะผืนนี้นุ่มดี|sùea-yoh-ká pǔen née nûm dee|This yoga mat is nice and soft.
+loggoe|เก็บกระเป๋าไว้ในล็อกเกอร์นะคะ|gèb grà-bpǎo wái nai lóg-gôe ná khá|Please keep your bag in a locker.
+loggoe|ลืมกุญแจล็อกเกอร์อีกแล้ว|luem gun-jae lóg-gôe ìig láew|I’ve forgotten my locker key again.
+gradtignaam|เอากระติกน้ำไปด้วยนะ อากาศร้อน|ao grà-dtìg-náam bpai dûay ná, aa-gàad róhn|Take your water flask with you. It’s hot out.
+gradtignaam|ลืมกระติกน้ำไว้บนรถ|luem grà-dtìg-náam wái bon ród|I left my water flask in the car.
+naaligaa|นาฬิกาสวยจัง ซื้อที่ไหน|naa-lí-gaa sǔay jang, súe têe-nǎi|What a nice watch. Where did you get it?
+naaligaa|วันนี้ผมไม่ได้ใส่นาฬิกามา|wan-née phǒm mâi dâai sài naa-lí-gaa maa|I haven’t got my watch on today.
+cheuaggradohd|เชือกกระโดดเส้นนี้สั้นไป|chûeag-grà-dòhd sên née sân bpai|This skipping rope is too short.
+cheuaggradohd|ซื้อเชือกกระโดดให้ลูกดีไหม|súe chûeag-grà-dòhd hâi lûug dee mái|Shall we get the kids a skipping rope?
+ohggamlang|ช่วงนี้ไม่ได้ออกกำลังกายเลย|chûang-née mâi dâai òhg-gam-lang-gaai loei|I haven’t been exercising at all lately.
+ohggamlang|ไปออกกำลังกายด้วยกันไหม|bpai òhg-gam-lang-gaai dûay-gan mái|Do you want to go and work out together?
+glaamneua|ปวดกล้ามเนื้อมาก ยกแขนไม่ไหว|bpùad glâam-núea mâag, yóg kǎen mâi wǎi|My muscles ache so much I can’t lift my arms.
+glaamneua|กล้ามเนื้อขาแข็งแรงมากเลย|glâam-núea kǎa kǎeng-raeng mâag loei|Your leg muscles are really strong.
+ngueasweat|เช็ดเหงื่อก่อนสิ|chéd ngùea gòhn sì|Wipe the sweat off first.
+ngueasweat|เสื้อเปียกเหงื่อหมดเลย|sûea bpìag ngùea mòd loei|My shirt’s soaked with sweat.
+yued|ยืดขาแบบนี้ใช่ไหมครับ|yûed kǎa bàeb-née châi mái khráb|I stretch my legs like this, right?
+yued|ยืดหลังทุกเช้า ไม่ปวดแล้ว|yûed lǎng túg cháo, mâi bpùad láew|I stretch my back every morning, and it doesn’t ache any more.
+luugbprakob|ใช้ลูกประคบด้วยไหมคะ|chái lûug-bprà-kób dûay mái khá|Would you like a herbal compress as well?
+luugbprakob|ผมชอบกลิ่นลูกประคบ|phǒm chôhb glìn lûug-bprà-kób|I like the smell of herbal compresses.
+naammannuad|ไม่ใช้น้ำมันนวดได้ไหมครับ|mâi chái nám-man-nûad dâai mái khráb|Could you do it without massage oil?
+naammannuad|น้ำมันนวดเปื้อนเสื้อผมแล้ว|nám-man-nûad bpûean sûea phǒm láew|I’ve got massage oil on my shirt.
+mohn|เอาหมอนวางใต้ขานะคะ|ao mǒhn waang dtâi kǎa ná khá|Put the pillow under your legs.
+mohn|หมอนใบนี้นุ่มไป นอนไม่หลับ|mǒhn bai née nûm bpai, nohn-mâi-làb|This pillow’s too soft. I can’t sleep.
+paahom|ผ้าห่มผืนนี้อุ่นดี|pâa-hòm pǔen née ùn dee|This blanket is nice and warm.
+paahom|ตื่นแล้วพับผ้าห่มด้วยนะ|dtùen láew páb pâa-hòm dûay ná|Fold your blanket when you get up.
+dtiang|แมวนอนอยู่ใต้เตียง|maew nohn yùu dtâi dtiang|The cat’s asleep under the bed.
+dtiang|เตียงนี้เล็กไปสำหรับสองคน|dtiang née lég bpai sǎm-ràb sǒng khon|This bed’s too small for two people.
+yaamohng|เมื่อยคอเหรอ เอายาหม่องไหม|mûeay koh rǒe, ao yaa-mòhng mái|Is your neck stiff? Do you want some balm?
+yaamohng|ระวังยาหม่องเข้าตานะ|rá-wang yaa-mòhng kâo dtaa ná|Careful not to get the balm in your eyes.
+galamang|ซักเสื้อในกะละมังได้ไหม|ság sûea nai gà-lá-mang dâai mái|Can I wash my shirt in the basin?
+galamang|กะละมังรั่ว ซื้อใหม่เถอะ|gà-lá-mang rûa, súe mài tòe|The basin leaks. Let’s buy a new one.
+paamaan|ผ้าม่านสีนี้สวยไหม|pâa-mâan sěe née sǔay mái|Do you like this colour for the curtains?
+paamaan|แดดเข้าตา ต้องซื้อผ้าม่าน|dàed kâo dtaa, dtông súe pâa-mâan|The sun gets in my eyes. I need to buy curtains.
+nuad|นวดเท้าก่อนกลับบ้านไหม|nûad táao gòhn glàb bâan mái|Shall we get a foot massage before we go home?
+nuad|นวดแรงไปไหมคะ|nûad raeng bpai mái khá|Is the massage too hard?
+bao|กระเป๋าใบนี้เบามาก|grà-bpǎo bai née bao mâag|This bag is really light.
+bao|นวดเบาไป แรงอีกหน่อยครับ|nûad bao bpai, raeng ìig nòi khráb|That’s too gentle. A bit harder, please.
+lai|นวดไหล่ให้หน่อยสิ|nûad lài hâi nòi sì|Give my shoulders a rub, would you?
+lai|เจ็บไหล่ ยกแขนไม่ขึ้น|jèb lài, yóg kǎen mâi kûen|My shoulder hurts. I can’t lift my arm.
+mueay|เมื่อยแล้ว นั่งพักก่อนเถอะ|mûeay láew, nâng pág gòhn tòe|I’m getting achy. Let’s sit down for a bit.
+mueay|นั่งทั้งวัน เมื่อยหลังจัง|nâng táng wan, mûeay lǎng jang|I’ve been sitting all day. My back’s so stiff.
+paadbpohd|ขอดูพาสปอร์ตหน่อยครับ|kǒh duu páad-bpòhd nòi khráb|Could I see your passport, please?
+paadbpohd|พาสปอร์ตหมดอายุเดือนไหน|páad-bpòhd mòd-aa-yú duean nǎi|Which month does your passport run out?
+ruubtaai|ต้องใช้รูปถ่ายกี่ใบครับ|dtông chái rûub-tàai gèe bai khráb|How many photos do I need?
+ruubtaai|รูปถ่ายใบนี้สวยจัง|rûub-tàai bai née sǔay jang|What a lovely photo.
+dtraayaang|ตรายางอยู่ในลิ้นชักไหม|dtraa-yaang yùu nai lín-chág mái|Is the rubber stamp in the drawer?
+dtraayaang|เอกสารนี้ต้องปั๊มตรายางด้วย|àyg-gà-sǎan née dtông bpám dtraa-yaang dûay|This document has to be stamped too.
+baebfohm|เขียนผิด ขอแบบฟอร์มใหม่ได้ไหม|kǐan pìd, kǒh bàeb-fohm mài dâai mái|I’ve made a mistake. Can I have a new form?
+baebfohm|แบบฟอร์มนี้มีภาษาอังกฤษไหม|bàeb-fohm née mee paa-sǎa ang-grìd mái|Is there an English version of this form?
+gaao|ใช้กาวติดรูปได้ไหม|chái gaao dtìd rûub dâai mái|Can I stick the photo on with glue?
+gaao|กาวติดมือหมดเลย|gaao dtìd mue mòd loei|I’ve got glue all over my hands.
+faem|แฟ้มสีแดงอยู่ไหน|fáem sěe-daeng yùu nǎi|Where’s the red folder?
+faem|เก็บเอกสารใส่แฟ้มด้วยนะ|gèb àyg-gà-sǎan sài fáem dûay ná|Put the documents away in a folder, please.
+samnao|ใช้สำเนาแทนได้ไหมครับ|chái sǎm-nao taen dâai mái khráb|Can I use a photocopy instead?
+samnao|เซ็นชื่อบนสำเนาทุกใบนะคะ|sen chûe bon sǎm-nao túg bai ná khá|Please sign every photocopy.
+tongchaad|ธงชาติไทยมีกี่สี|tong-châad tai mee gèe sěe|How many colours are there on the Thai flag?
+tongchaad|เขาติดธงชาติไว้หน้าร้าน|kǎo dtìd tong-châad wái nâa ráan|They’ve put a national flag up outside the shop.
+dtohwiisaa|ต่อวีซ่าต้องใช้อะไรบ้าง|dtòh-wee-sâa dtông chái à-rai bâang|What do I need to extend my visa?
+dtohwiisaa|พรุ่งนี้ผมต้องไปต่อวีซ่า|prûng-née phǒm dtông bpai dtòh-wee-sâa|I have to go and extend my visa tomorrow.
+teeyuu|ส่งที่อยู่มาให้หน่อย|sòng têe-yùu maa hâi nòi|Could you send me the address?
+teeyuu|ย้ายบ้านแล้ว นี่ที่อยู่ใหม่ครับ|yáai bâan láew, nêe têe-yùu mài khráb|I’ve moved. Here’s my new address.
+sensign|ต้องเซ็นตรงไหนครับ|dtông sen dtrong nǎi khráb|Where do I sign?
+sensign|อย่าเพิ่งเซ็น อ่านก่อน|yàa pôeng sen, àan gòhn|Don’t sign yet. Read it first.
+baianuyaad|มีใบอนุญาตทำงานหรือยังครับ|mee bai-à-nú-yâad-tam-ngaan rǔe yang khráb|Have you got a work permit yet?
+baianuyaad|ทำใบอนุญาตทำงานกี่วันเสร็จ|tam bai-à-nú-yâad-tam-ngaan gèe wan sèd|How many days does it take to get a work permit?
+rodpayaabaan|ทำไมรถพยาบาลยังไม่มา|tam-mai ród-pá-yaa-baan yang mâi maa|Why isn’t the ambulance here yet?
+rodpayaabaan|ได้ยินเสียงรถพยาบาลไหม|dâai-yin sǐang ród-pá-yaa-baan mái|Can you hear the ambulance?
+hohngchugchoen|ไปห้องฉุกเฉินเลยดีกว่า|bpai hôhng-chùg-chǒen loei dee gwàa|We’d better go straight to A&E.
+hohngchugchoen|เมื่อคืนพาลูกไปห้องฉุกเฉิน|mûea-kuen paa lûug bpai hôhng-chùg-chǒen|I took my kid to A&E last night.
+wiuchae|ทางนี้วีลแชร์ขึ้นได้ไหม|taang née wiu-chae kûen dâai mái|Can a wheelchair get up this way?
+wiuchae|นั่งวีลแชร์ก่อนนะคะ อย่าเพิ่งเดิน|nâng wiu-chae gòhn ná khá, yàa pôeng doen|Sit in the wheelchair for now. Don’t walk yet.
+naamgluea|น้ำเกลือจะหมดแล้วค่ะ|nám-gluea jà mòd láew khâ|The drip’s about to run out.
+naamgluea|ให้น้ำเกลือแล้วรู้สึกดีขึ้น|hâi nám-gluea láew rúu-sùeg dee kûen|I feel better after the drip.
+egsaray|ไปห้องเอกซเรย์ทางไหนครับ|bpai hôhng ég-sà-ray taang nǎi khráb|Which way is the X-ray room?
+egsaray|เอกซเรย์แล้ว ไม่มีอะไรหัก|ég-sà-ray láew, mâi mee à-rai hàg|They’ve done an X-ray. Nothing’s broken.
+fueag|ถอดเฝือกวันไหนครับ|tòhd fùeag wan nǎi khráb|What day does the cast come off?
+fueag|อย่าให้เฝือกเปียกนะคะ|yàa hâi fùeag bpìag ná khá|Don’t let the cast get wet.
+kwaamdan|ยืมเครื่องวัดความดันได้ไหมครับ|yuem krûeang-wád-kwaam-dan dâai mái khráb|Could I borrow the blood pressure monitor?
+kwaamdan|ซื้อเครื่องวัดความดันให้แม่แล้ว|súe krûeang-wád-kwaam-dan hâi mâe láew|I’ve bought my mum a blood pressure monitor.
+baisangyaa|ไม่มีใบสั่งยา ซื้อได้ไหม|mâi mee bai-sàng-yaa, súe dâai mái|Can I buy it without a prescription?
+baisangyaa|หมอเขียนใบสั่งยาให้แล้ว|mǒh kǐan bai-sàng-yaa hâi láew|The doctor’s written me a prescription.
+rohngpayaabaan|ไปโรงพยาบาลไหม เดี๋ยวพาไป|bpai rohng-pá-yaa-baan mái, dǐaw paa bpai|Do you want to go to hospital? I’ll take you.
+rohngpayaabaan|แม่ออกจากโรงพยาบาลแล้ว|mâe òhg jàag rohng-pá-yaa-baan láew|Mum’s out of hospital now.
+payaabaan|แฟนผมเป็นพยาบาล|faen phǒm bpen pá-yaa-baan|My girlfriend’s a nurse.
+payaabaan|พยาบาลคนนี้ใจดีมาก|pá-yaa-baan khon née jai-dee mâag|This nurse is really kind.
+bpragan|ประกันจ่ายให้ไหมครับ|bprà-gan jàai hâi mái khráb|Will the insurance pay for it?
+bpragan|ประกันหมดเดือนหน้า ต้องต่อ|bprà-gan mòd duean nâa, dtông dtòh|My insurance runs out next month. I need to renew it.
+paadtad|กลัวผ่าตัดมากเลย|glua pàa-dtàd mâag loei|I’m really scared of having an operation.
+paadtad|ผ่าตัดเสร็จแล้ว ไม่ต้องเป็นห่วง|pàa-dtàd sèd láew, mâi dtông bpen-hùang|The operation’s over. Don’t worry.
+nadmoh|ขอเลื่อนนัดหมอได้ไหมครับ|kǒh lûean nád-mǒh dâai mái khráb|Could I move my doctor’s appointment?
+nadmoh|เกือบลืมนัดหมอแล้ว|gùeab luem nád-mǒh láew|I almost forgot my doctor’s appointment.
+klinig|คลินิกนี้หมอเก่งไหม|klí-nìg née mǒh gèng mái|Are the doctors at this clinic any good?
+klinig|คลินิกแถวนี้ปิดวันอาทิตย์|klí-nìg tǎew-née bpìd wan-aa-tíd|The clinics around here are closed on Sundays.
+hohngnaam|ขอเข้าห้องน้ำหน่อยครับ|kǒh kâo hôhng-náam nòi khráb|Could I use the toilet, please?
+hohngnaam|ใครอยู่ในห้องน้ำ เร็วหน่อย|krai yùu nai hôhng-náam, reo nòi|Who’s in the bathroom? Hurry up.
+gohgnaam|ลืมปิดก๊อกน้ำหรือเปล่า|luem bpìd góhg-náam rǔe bplào|Did you forget to turn the tap off?
+gohgnaam|ก๊อกน้ำเสีย ปิดไม่ได้|góhg-náam sǐa, bpìd mâi dâai|The tap’s broken. It won’t turn off.
+fagbua|ห้องนี้มีฝักบัวไหมครับ|hôhng née mee fàg-bua mái khráb|Does this room have a shower?
+fagbua|ฝักบัวอันเก่ารั่ว เปลี่ยนเถอะ|fàg-bua an gào rûa, bplìan tòe|The old shower head leaks. Let’s change it.
+aanglaangnaa|ล้างอ่างล้างหน้าหรือยัง|láang àang-láang-nâa rǔe yang|Have you cleaned the washbasin yet?
+aanglaangnaa|แปรงสีฟันตกในอ่างล้างหน้า|bpraeng-sěe-fan dtòg nai àang-láang-nâa|My toothbrush fell in the washbasin.
+chagkroog|อย่าทิ้งทิชชู่ลงชักโครกนะ|yàa tíng tíd-chûu long chág-krôhg ná|Don’t throw tissues down the toilet.
+chagkroog|กุญแจตกในชักโครกแล้ว|gun-jae dtòg nai chág-krôhg láew|My keys have fallen in the toilet.
+saaichid|สายฉีดชำระน้ำแรงไป|sǎai-chèed-cham-rá náam raeng bpai|The spray hose is too strong.
+saaichid|ห้องน้ำนี้ไม่มีสายฉีดชำระเหรอ|hôhng-náam née mâi mee sǎai-chèed-cham-rá rǒe|Isn’t there a spray hose in this toilet?
+bpraengsiifan|แปรงสีฟันอันไหนของผม|bpraeng-sěe-fan an nǎi kǒhng phǒm|Which toothbrush is mine?
+bpraengsiifan|เปลี่ยนแปรงสีฟันทุกสามเดือน|bplìan bpraeng-sěe-fan túg sǎam duean|Change your toothbrush every three months.
+krueangnaamun|เปิดเครื่องทำน้ำอุ่นยังไงครับ|bpòed krûeang-tam-nám-ùn yang-ngai khráb|How do I turn on the water heater?
+krueangnaamun|หนาวมาก อยากได้เครื่องทำน้ำอุ่น|nǎao mâag, yàag dâai krûeang-tam-nám-ùn|I’m freezing. I want a water heater.
+toh|กลิ่นนี้มาจากท่อหรือเปล่า|glìn née maa jàag tôh rǔe bplào|Is that smell coming from the drain?
+toh|ท่อเก่ามาก ต้องเปลี่ยนใหม่|tôh gào mâag, dtông bplìan mài|The pipes are really old. They need replacing.
+changbpaa|ช่างประปามากี่โมง|châang-bprà-bpaa maa gèe mohng|What time is the plumber coming?
+changbpaa|ช่างประปาคนนี้เก่งมาก|châang-bprà-bpaa khon née gèng mâag|This plumber is really good.
+dtan|ชักโครกตัน ใช้ไม่ได้|chág-krôhg dtan, chái mâi dâai|The toilet’s blocked. You can’t use it.
+dtan|อย่าทิ้งผักลงอ่าง เดี๋ยวตัน|yàa tíng pàg long àang, dǐaw dtan|Don’t put vegetables down the sink, or it’ll get blocked.
+yod|ทำไมแอร์น้ำหยดอีกแล้ว|tam-mai ae náam yòd ìig láew|Why is the air con dripping again?
+yod|กาแฟหยดใส่เสื้อแล้ว|gaa-fae yòd sài sûea láew|You’ve dripped coffee on your shirt.
+sia|ลิฟต์เสียอีกแล้วเหรอ|líb sǐa ìig láew rǒe|Is the lift broken again?
+sia|แอร์เสีย ร้อนมากเลย|ae sǐa, róhn mâag loei|The air con’s broken. It’s so hot.
+aabnaam|เดี๋ยวโทรกลับ อาบน้ำอยู่|dǐaw toh glàb, àab-náam yùu|I’ll call you back. I’m in the shower.
+aabnaam|อาบน้ำหรือยัง จะไปแล้วนะ|àab-náam rǔe yang, jà bpai láew ná|Have you had a shower yet? We’re about to go.
+dtuuyen|เก็บนมไว้ในตู้เย็นด้วยนะ|gèb nom wái nai dtûu-yen dûay ná|Put the milk in the fridge, please.
+dtuuyen|ตู้เย็นไม่เย็น เสียหรือเปล่า|dtûu-yen mâi yen, sǐa rǔe bplào|The fridge isn’t cold. Is it broken?
+maikrowef|จานนี้เข้าไมโครเวฟได้ไหม|jaan née kâo mai-kroh-wáyb dâai mái|Can this plate go in the microwave?
+maikrowef|ที่ห้องมีแค่ไมโครเวฟ|têe hôhng mee kâe mai-kroh-wáyb|I’ve only got a microwave in my room.
+mohhungkaaw|กดหม้อหุงข้าวหรือยัง|gòd môh-hǔng-kâaw rǔe yang|Have you switched the rice cooker on yet?
+mohhungkaaw|ในหม้อหุงข้าวยังมีข้าวเหลือ|nai môh-hǔng-kâaw yang mee kâaw lǔea|There’s still some rice left in the rice cooker.
+dtaogaed|เตาแก๊สจุดไม่ติด|dtao-gáed jùd mâi dtìd|The gas stove won’t light.
+dtaogaed|ได้กลิ่นไหม เตาแก๊สรั่วหรือเปล่า|dâai glìn mái, dtao-gáed rûa rǔe bplào|Can you smell that? Is the gas stove leaking?
+aanglaangjaan|ล้างมือที่อ่างล้างจานได้ไหม|láang mue têe àang-láang-jaan dâai mái|Can I wash my hands in the kitchen sink?
+aanglaangjaan|จานเต็มอ่างล้างจานเลย|jaan dtem àang-láang-jaan loei|The sink’s full of plates.
+gaanaam|เติมน้ำในกาน้ำหน่อย|dtoem náam nai gaa-náam nòi|Could you put some water in the kettle?
+gaanaam|กาน้ำดังแล้ว ปิดไฟด้วย|gaa-náam dang láew, bpìd fai dûay|The kettle’s whistling. Turn the heat off, please.
+fohngnaam|เอาฟองน้ำเช็ดโต๊ะหน่อย|ao fohng-náam chéd dtó nòi|Could you wipe the table with the sponge?
+fohngnaam|ฟองน้ำอันนี้ใช้ล้างจานหรือเปล่า|fohng-náam an-née chái láang-jaan rǔe bplào|Is this sponge for washing the dishes?
+naamyaa|ใช้น้ำยาล้างจานนิดเดียวก็พอ|chái nám-yaa-láang-jaan níd-diaw gôh poh|You only need a tiny bit of washing-up liquid.
+naamyaa|น้ำยาล้างจานขวดนี้หอมดี|nám-yaa-láang-jaan kùad née hǒhm dee|This washing-up liquid smells nice.
+han|หั่นแตงโมกินกันไหม|hàn dtaeng-moh gin gan mái|Shall we cut up a watermelon?
+han|มีดไม่คม หั่นไม่เข้า|mêed mâi kom, hàn mâi kâo|The knife isn’t sharp. It won’t cut.
+pad|เย็นนี้ผัดอะไรกินดี|yen née pàd à-rai gin dee|What shall we stir-fry this evening?
+pad|อย่าผัดนานนะ ผักจะไม่อร่อย|yàa pàd naan ná, pàg jà mâi à-ròi|Don’t stir-fry it for long, or the vegetables won’t taste good.
+`);
+(MORE.gloss??=[]).push(`
+lâeg|แลก|change (money); swap
+lûean|เลื่อน|move to another time; put off
+láang|ล้าง|wash; clean
+tíng|ทิ้ง|throw away
+jai-dee|ใจดี|kind
+wan-aa-tíd|วันอาทิตย์|Sunday
+sěe-daeng|สีแดง|red
+tǎew-née|แถวนี้|around here
+bpám|ปั๊ม|stamp (a document)
+`);
+// Two more sentences for each word in the home part of the word list, so a review shows the word in new company. Row: word|Thai|romanised|English.
+(MORE.ex??=[]).push(`
+tohd|ปลาตัวนี้จะทอดหรือต้ม|bplaa dtua née jà tôhd rǔe dtôm|Shall we fry this fish or boil it?
+tohd|อย่าทอดนาน เดี๋ยวไหม้|yàa tôhd naan, dǐaw mâi|Don’t fry it too long or it’ll burn.
+chim|ขอชิมก่อนซื้อได้ไหม|kǒh chim gòhn súe dâai mái|Can I try some before I buy it?
+chim|ชิมแล้ว ยังไม่ค่อยเค็ม|chim láew, yang mâi kôi kem|I’ve tasted it. It’s not very salty yet.
+laangjaan|พี่ทำอาหาร เดี๋ยวผมล้างจานเอง|pêe tam aa-hǎan, dǐaw phǒm láang-jaan ayng|You cook and I’ll do the washing-up.
+laangjaan|เบื่อล้างจานทุกวัน|bùea láang-jaan túg-wan|I’m fed up with washing up every day.
+dtaeg|ใครทำแก้วแตก|krai tam gâew dtàeg|Who broke the glass?
+dtaeg|จานไม่แตก โชคดีจัง|jaan mâi dtàeg, chôhg-dee jang|The plate didn’t break. That was lucky.
+sohfaa|โซฟาตัวนี้นั่งสบายไหม|soh-faa dtua née nâng sà-baai mái|Is this sofa comfy?
+sohfaa|เดี๋ยวผมนอนโซฟาเอง|dǐaw phǒm nohn soh-faa ayng|I’ll sleep on the sofa.
+tiiwii|คืนนี้ทีวีมีอะไรดูบ้าง|kuen-née tee-wee mee à-rai duu bâang|What’s on TV tonight?
+tiiwii|ช่วงนี้ไม่ค่อยได้ดูทีวี|chûang-née mâi kôi dâai duu tee-wee|I haven’t been watching much TV lately.
+riimohd|ส่งรีโมทให้หน่อย|sòng ree-môhd hâi nòi|Could you pass me the remote?
+riimohd|รีโมทเสียหรือแบตหมด|ree-môhd sǐa rǔe bàed mòd|Is the remote broken, or is the battery dead?
+padlom|ห้องนี้มีแต่พัดลม ไม่มีแอร์|hôhng née mee dtàe pád-lom, mâi mee ae|This room only has a fan, no air con.
+padlom|พัดลมตัวนี้เสียงดังมาก|pád-lom dtua née sǐang-dang mâag|This fan is really noisy.
+prom|พรมนี้ซักยังไง|prom née ság yang-ngai|How do you wash this rug?
+prom|อย่าใส่รองเท้าเดินบนพรม|yàa sài rohng-táao doen bon prom|Don’t walk on the rug with your shoes on.
+lohdfai|หลอดไฟในห้องน้ำเสียอีกแล้ว|lòhd-fai nai hôhng-náam sǐa ìig láew|The bathroom bulb has gone again.
+lohdfai|หลอดไฟแบบนี้มีขายไหมครับ|lòhd-fai bàeb-née mee kǎai mái khráb|Do you sell bulbs like this?
+channangsue|ชั้นหนังสือเต็มแล้ว วางตรงไหนดี|chán-nǎng-sǔe dtem láew, waang dtrong nǎi dee|The bookshelf is full. Where should I put this?
+channangsue|อยากได้ชั้นหนังสือใหม่|yàag dâai chán-nǎng-sǔe mài|I want a new bookshelf.
+sawidfai|หาสวิตช์ไฟไม่เจอ มืดมาก|hǎa sà-wíd-fai mâi joe, mûed mâag|I can’t find the light switch. It’s so dark.
+sawidfai|กดสวิตช์ไฟแล้วไฟไม่ติด|gòd sà-wíd-fai láew fai mâi dtìd|I pressed the switch but the light won’t come on.
+bpoed|ร้านเปิดกี่โมง|ráan bpòed gèe mohng|What time does the shop open?
+bpoed|ใครเปิดหน้าต่างไว้|krai bpòed nâa-dtàang wái|Who left the window open?
+bpid|วันนี้ร้านปิดเหรอ|wan-née ráan bpìd rǒe|Is the shop closed today?
+bpid|ลืมปิดหน้าต่างอีกแล้ว|luem bpìd nâa-dtàang ìig láew|I forgot to close the window again.
+kaeg|แขกจะมากี่คน|kàeg jà maa gèe khon|How many guests are coming?
+kaeg|แขกกลับหมดแล้ว เหนื่อยมาก|kàeg glàb mòd láew, nùeay mâag|The guests have all gone. I’m worn out.
+kaad|กางเกงขาดตั้งแต่เมื่อไหร่|gaang-gayng kàad dtâng-dtàe mûea-rài|How long have these trousers been torn?
+kaad|ถุงขาด ของตกหมดเลย|tǔng kàad, kǒhng dtòg mòd loei|The bag tore and everything fell out.
+hag|อย่านั่งแรง เดี๋ยวหัก|yàa nâng raeng, dǐaw hàg|Don’t sit down hard or it’ll snap.
+hag|กุญแจหัก เข้าห้องไม่ได้|gun-jae hàg, kâo hôhng mâi dâai|My key snapped and I can’t get into my room.
+nanglen|นั่งเล่นตรงนี้ได้ไหมครับ|nâng-lên dtrong-née dâai mái khráb|Is it OK to sit here for a bit?
+nanglen|วันเสาร์ไปนั่งเล่นร้านกาแฟกัน|wan-sǎo bpai nâng-lên ráan gaa-fae gan|Let’s hang out at a café on Saturday.
+dtuusueapaa|หาในตู้เสื้อผ้าหรือยัง|hǎa nai dtûu-sûea-pâa rǔe yang|Have you looked in the wardrobe yet?
+dtuusueapaa|เสื้อเยอะจนตู้เสื้อผ้าปิดไม่ได้|sûea yóe jon dtûu-sûea-pâa bpìd mâi dâai|I’ve got so many clothes the wardrobe won’t shut.
+naaligaabplug|ไม่ได้ยินนาฬิกาปลุกเลย|mâi dâai-yin naa-lí-gaa-bplùg loei|I didn’t hear the alarm at all.
+naaligaabplug|พรุ่งนี้ไม่ต้องตั้งนาฬิกาปลุก|prûng-née mâi dtông dtâng naa-lí-gaa-bplùg|No need to set an alarm tomorrow.
+chudnohn|ชุดนอนนี้ใส่สบายมาก|chúd-nohn née sài sà-baai mâag|These pyjamas are really comfy.
+chudnohn|ใส่ชุดนอนไปเซเว่นได้ไหม|sài chúd-nohn bpai say-wên dâai mái|Can I go to 7-Eleven in my pyjamas?
+maikwaen|ขอไม้แขวนเสื้ออีกห้าอันครับ|kǒh mái-kwǎen-sûea ìig hâa an khráb|Could I have five more hangers?
+maikwaen|ใช้ไม้แขวนเสื้อตากผ้าก็ได้|chái mái-kwǎen-sûea dtàag pâa gôh dâai|You can just use hangers to dry the clothes.
+linchag|ลิ้นชักนี้เปิดยากจัง|lín-chág née bpòed yâag jang|This drawer is so hard to open.
+linchag|อย่าลืมปิดลิ้นชักด้วย|yàa luem bpìd lín-chág dûay|Don’t forget to shut the drawer.
+saaichaad|สายชาร์จผมหายไปไหน|sǎai-cháad phǒm hǎai bpai nǎi|Where’s my charger gone?
+saaichaad|มีสายชาร์จยาวกว่านี้ไหม|mee sǎai-cháad yaao gwàa née mái|Do you have a longer charger cable than this?
+tiibpidtaa|ลืมเอาที่ปิดตามา|luem ao têe-bpìd-dtaa maa|I forgot to bring my eye mask.
+tiibpidtaa|ถ้าห้องไม่มืด ใช้ที่ปิดตาสิ|tâa hôhng mâi mûed, chái têe-bpìd-dtaa sì|If the room isn’t dark, use an eye mask.
+yaadom|ยาดมกลิ่นนี้แรงไปไหม|yaa-dom glìn née raeng bpai mái|Does this inhaler smell too strong?
+yaadom|ป้ามียาดมในกระเป๋าตลอด|bpâa mee yaa-dom nai grà-bpǎo dtà-lòhd|My aunt always has an inhaler in her bag.
+bpenkai|เป็นไข้ก็พักผ่อนเถอะ|bpen-kâi gôh pág-pòhn tòe|If you’ve got a fever, just rest.
+bpenkai|ลูกเป็นไข้ ไปทำงานไม่ได้|lûug bpen-kâi, bpai tam-ngaan mâi dâai|My kid has a fever, so I can’t go to work.
+naammuuglai|น้ำมูกไหล มีทิชชู่ไหม|nám-mûug-lǎi, mee tíd-chûu mái|My nose is running. Have you got a tissue?
+naammuuglai|น้ำมูกไหลแต่ไม่มีไข้|nám-mûug-lǎi dtàe mâi mee kâi|I’ve got a runny nose but no fever.
+jebkoh|มียาแก้เจ็บคอไหมครับ|mee yaa gâe jèb-koh mái khráb|Do you have anything for a sore throat?
+jebkoh|เจ็บคอตั้งแต่เมื่อไหร่|jèb-koh dtâng-dtàe mûea-rài|How long have you had a sore throat?
+dtuen|ตื่นได้แล้ว แปดโมงแล้ว|dtùen dâai láew, bpàed mohng láew|Time to wake up. It’s eight already.
+dtuen|ผมตื่นก่อนนาฬิกาปลุกทุกวัน|phǒm dtùen gòhn naa-lí-gaa-bplùg túg-wan|I wake up before the alarm every day.
+nohnmailab|กินกาแฟตอนเย็นแล้วนอนไม่หลับ|gin gaa-fae dtohn-yen láew nohn-mâi-làb|If I have coffee in the evening, I can’t sleep.
+nohnmailab|ทำไมนอนไม่หลับ มีเรื่องอะไรเหรอ|tam-mai nohn-mâi-làb, mee rûeang à-rai rǒe|Why can’t you sleep? Is something up?
+faan|ฝันดีนะ|fǎn dee ná|Sweet dreams.
+faan|ฝันเห็นงูอีกแล้ว|fǎn hěn nguu ìig láew|I dreamt about a snake again.
+krueangsagpaa|เครื่องซักผ้าเสีย ต้องเรียกช่าง|krûeang-ság-pâa sǐa, dtông rîag châang|The washing machine is broken. We need to get someone to fix it.
+krueangsagpaa|ใครใช้เครื่องซักผ้าอยู่|krai chái krûeang-ság-pâa yùu|Who’s using the washing machine?
+raaodtaagpaa|ฝนตกแล้ว ยกราวตากผ้าเข้ามา|fǒn dtòg láew, yóg raao-dtàag-pâa kâo maa|It’s raining. Bring the clothes rail in.
+raaodtaagpaa|วางราวตากผ้าที่ระเบียงดีไหม|waang raao-dtàag-pâa têe rá-biang dee mái|Shall we put the clothes rail on the balcony?
+maineeb|ลมแรง ใช้ไม้หนีบด้วย|lom raeng, chái mái-nèeb dûay|It’s windy, so use pegs.
+maineeb|ไม้หนีบหักไปหลายตัวแล้ว|mái-nèeb hàg bpai lǎai dtua láew|Quite a few of the pegs have snapped.
+pongsagfohg|ใส่ผงซักฟอกนิดเดียวพอ|sài pǒng-ság-fôhg níd-diaw poh|You only need a little washing powder.
+pongsagfohg|ผงซักฟอกถุงนี้เท่าไหร่ครับ|pǒng-ság-fôhg tǔng née tâo-rài khráb|How much is this bag of washing powder?
+bprabpaanum|ไม่ต้องใส่น้ำยาปรับผ้านุ่มนะ|mâi dtông sài nám-yaa-bpràb-pâa-nûm ná|You don’t need to put softener in.
+bprabpaanum|ผมแพ้น้ำยาปรับผ้านุ่มครับ|phǒm páe nám-yaa-bpràb-pâa-nûm khráb|I’m allergic to fabric softener.
+dtaoriid|ที่นี่มีเตารีดให้ยืมไหมครับ|têe-nêe mee dtao-rêed hâi yuem mái khráb|Do you have an iron I could borrow?
+dtaoriid|ลืมปิดเตารีด ต้องกลับบ้าน|luem bpìd dtao-rêed, dtông glàb bâan|I left the iron on. I have to go home.
+tiirohngriid|ที่รองรีดเก็บไว้ที่ไหน|têe-rohng-rêed gèb wái têe-nǎi|Where do you keep the ironing board?
+tiirohngriid|ไม่มีที่รองรีด รีดบนเตียงแทน|mâi mee têe-rohng-rêed, rêed bon dtiang taen|There’s no ironing board, so I iron on the bed.
+maigwaad|แก้วแตก เอาไม้กวาดมาหน่อย|gâew dtàeg, ao mái-gwàad maa nòi|A glass broke. Could you bring the broom?
+maigwaad|ไม้กวาดเก่าแล้ว ซื้อใหม่เถอะ|mái-gwàad gào láew, súe mài tòe|This broom is old. Let’s get a new one.
+maituupuen|พื้นเปียก ไม้ถูพื้นอยู่ไหน|púen bpìag, mái-tǔu-púen yùu nǎi|The floor’s wet. Where’s the mop?
+maituupuen|ไม้ถูพื้นอันนี้ใช้ดีกว่า|mái-tǔu-púen an-née chái dee gwàa|This mop works better.
+tungtaao|เข้าบ้านต้องถอดถุงเท้าไหม|kâo bâan dtông tòhd tǔng-táao mái|Do I have to take my socks off to come in?
+tungtaao|เท้าเย็น ขอใส่ถุงเท้าก่อน|táao yen, kǒh sài tǔng-táao gòhn|My feet are cold. Let me put some socks on.
+sagpaa|ฝนตกแบบนี้ อย่าเพิ่งซักผ้า|fǒn dtòg bàeb-née, yàa pôeng ság-pâa|Don’t do the laundry yet, not in this rain.
+sagpaa|ซักผ้าเสร็จแล้ว ตากให้ด้วยนะ|ság-pâa sèd láew, dtàag hâi dûay ná|The washing’s done. Could you hang it out?
+riid|รีดกางเกงให้หน่อยได้ไหม|rêed gaang-gayng hâi nòi dâai mái|Could you iron these trousers for me?
+riid|รอก่อน กำลังรีดเสื้ออยู่|roh gòhn, gam-lang rêed sûea yùu|Hang on, I’m ironing my shirt.
+pab|ช่วยพับผ้าห่มหน่อย|chûay páb pâa-hòm nòi|Could you fold the blanket, please?
+pab|เสื้อแบบนี้พับยังไง|sûea bàeb-née páb yang-ngai|How do you fold a shirt like this?
+bpuean|มือเปื้อน ขอล้างก่อน|mue bpûean, kǒh láang gòhn|My hands are dirty. Let me wash them first.
+bpuean|อย่าใส่สีขาว เดี๋ยวเปื้อน|yàa sài sěe-kǎaw, dǐaw bpûean|Don’t wear white, it’ll get dirty.
+chanrohngtaao|ชั้นวางรองเท้าอยู่นอกห้องนะ|chán-waang-rohng-táao yùu nôhg hôhng ná|The shoe rack is outside the room.
+chanrohngtaao|ต้องซื้อชั้นวางรองเท้าอันใหญ่กว่านี้|dtông súe chán-waang-rohng-táao an yài gwàa née|We need to buy a bigger shoe rack than this.
+rohngtaaodtae|ใส่รองเท้าแตะเข้าวัดได้ไหม|sài rohng-táao-dtàe kâo wád dâai mái|Can I wear flip-flops to the temple?
+rohngtaaodtae|รองเท้าแตะขาด เดินไม่ได้เลย|rohng-táao-dtàe kàad, doen mâi dâai loei|My flip-flop broke and I can’t walk.
+rom|ใครเอาร่มผมไป|krai ao rôm phǒm bpai|Who took my umbrella?
+rom|ลืมร่มไว้บนรถไฟฟ้า|luem rôm wái bon ród-fai-fáa|I left my umbrella on the Skytrain.
+gring|ได้ยินเสียงกริ่งไหม|dâai-yin sǐang grìng mái|Did you hear the doorbell?
+gring|กริ่งเสีย ถึงแล้วโทรมานะ|grìng sǐa, tǔeng láew toh maa ná|The bell’s broken, so call me when you get here.
+dtaamaew|ประตูห้องผมไม่มีตาแมว|bprà-dtuu hôhng phǒm mâi mee dtaa-maew|My door doesn’t have a peephole.
+dtaamaew|มองผ่านตาแมวแล้วไม่เห็นใคร|mohng pàan dtaa-maew láew mâi hěn krai|I looked through the peephole but didn’t see anyone.
+laeghohng|จำเลขห้องไม่ได้ครับ|jam lâyg-hôhng mâi dâai khráb|I can’t remember the room number.
+laeghohng|เขียนเลขห้องไว้บนกล่องด้วย|kǐan lâyg-hôhng wái bon glòhng dûay|Write the room number on the box too.
+sueagunfon|เซเว่นมีเสื้อกันฝนขายไหม|say-wên mee sûea-gan-fǒn kǎai mái|Do they sell raincoats at 7-Eleven?
+sueagunfon|เสื้อกันฝนขาด เปียกหมดเลย|sûea-gan-fǒn kàad, bpìag mòd loei|My raincoat’s torn and I’m soaked.
+tangdabploeng|ใช้ถังดับเพลิงเป็นไหม|chái tǎng-dàb-ploeng bpen mái|Do you know how to use a fire extinguisher?
+tangdabploeng|ทุกชั้นต้องมีถังดับเพลิง|túg chán dtông mee tǎng-dàb-ploeng|Every floor has to have a fire extinguisher.
+glohngwongjohn|ขอดูกล้องวงจรปิดได้ไหมครับ|kǒh duu glôhng-wong-john-bpìd dâai mái khráb|Could I see the security camera footage?
+glohngwongjohn|กล้องวงจรปิดตัวนี้เสียมานานแล้ว|glôhng-wong-john-bpìd dtua née sǐa maa naan láew|This security camera has been broken for ages.
+bandainiifai|บันไดหนีไฟไปทางไหนครับ|ban-dai-něe-fai bpai taang nǎi khráb|Which way are the fire stairs?
+bandainiifai|อย่าวางของไว้ตรงบันไดหนีไฟ|yàa waang kǒhng wái dtrong ban-dai-něe-fai|Don’t leave things on the fire stairs.
+chan|ร้านอาหารอยู่ชั้นไหนครับ|ráan aa-hǎan yùu chán nǎi khráb|Which floor is the restaurant on?
+chan|กดลิฟต์ผิดชั้น|gòd líb pìd chán|I pressed the wrong floor in the lift.
+dtueg|ตึกนี้มีกี่ชั้น|dtùeg née mee gèe chán|How many floors does this building have?
+dtueg|เจอกันหน้าตึกนะ|joe gan nâa dtùeg ná|See you in front of the building.
+haamaijoe|หาไม่เจอเลย ช่วยหาหน่อย|hǎa-mâi-joe loei, chûay hǎa nòi|I can’t find it anywhere. Could you help me look?
+haamaijoe|ถ้าหาไม่เจอ โทรมานะ|tâa hǎa-mâi-joe, toh maa ná|If you can’t find it, give me a call.
+faag|ขอฝากกระเป๋าไว้ที่นี่ได้ไหมครับ|kǒh fàag grà-bpǎo wái têe-nêe dâai mái khráb|Could I leave my bag here?
+faag|ฝากกุญแจไว้กับป้าแล้ว|fàag gun-jae wái gàb bpâa láew|I’ve left the key with Auntie.
+`);
+(MORE.gloss??=[]).push(`
+pâa|ผ้า|cloth; clothes
+láang|ล้าง|wash
+pàan|ผ่าน|through; past
+`);

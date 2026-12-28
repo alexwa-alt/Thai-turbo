@@ -23,6 +23,12 @@ function asShe(th,rom){const q=/ไหม(?!้)|ไหน|อะไร|หร�
 let spoken='m';
 function speakAs(){const k=S.set.me==='f'?'f':'m';if(k===spoken)return;spoken=k;for(const w of RW){if(!w.ex||!w.exr||THEIRS.has(w.id))continue;w.own??=[w.ex,w.exr];[w.ex,w.exr]=k==='f'?asShe(...w.own):w.own}}
 
+/* ---------- where Claude, the voices, speech-to-text and online saving come from ---------- */
+// The only place that asks the page's host for anything. To run the game elsewhere (with a server of its own), change this file:
+//   service('sample') -> {json(prompt or turns, options) -> the reply as an object}      service('tts') -> {speak(text,{language,rate}), stop()}
+//   service('dictation') -> {start({language}), stop(), onPartial, onFinal, onState}     service('db') and service('user') -> online saving, see 02-saving.js
+const hosted=()=>!!self.claude?.use;
+const service=n=>hosted()?claude.use(n):Promise.resolve(null);
 /* ---------- saved state ---------- */
 const blank=()=>({v:1,cards:{},sort:{},intro:{},gr:{},own:{},days:{},fixes:{},tutor:{},mine:{},talks:{},x:{},seen:{},q:{q:0,s:-1,n:0},st:{},earn:0,spent:0,set:{subs:true,voice:'auto',rate:.85,signs:false,t:0}});
 let S=blank(), ref=null, remoteRead=false, saving=false, dirty=false, timer=0, syncNote='Saving on this device only';
@@ -56,7 +62,7 @@ async function push(){if(!ref||!remoteRead||saving||!dirty)return;saving=true;di
 // Leaving the page sends the last answer at once instead of waiting for the pause.
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty){clearTimeout(timer);push()}});
 async function connect(){
- try{const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);const id=u&&await u.id();if(!id)return settle1();
+ try{const [d,u]=await Promise.all([service('db'),service('user')]);const id=u&&await u.id();if(!id)return settle1();
   const was=local.who();if(was&&was!==id){local.put(KEY+'.'+was);S=tidy(merge(blank(),local.get(KEY+'.'+id)));local.put();render()}local.who(id); // two people sharing one browser each keep their own progress
   if(!d)return settle1();ref=d.doc(`data/users/${id}/state`);let tries=0;
   const listen=()=>ref.onSnapshot(s=>{if(s.metadata?.fromCache||s.metadata?.hasPendingWrites)return;const first=!remoteRead;remoteRead=true;setTimeout(settle1);
@@ -201,7 +207,7 @@ const quest=()=>QUESTS[S.q.q]||null, qStep=()=>quest()?.steps[S.q.s]||null;
 //   act            its buttons, {name: button=>...}, as in ACT
 //   skills         its review cards, {skill:{live:id=>bool, card:(id,title,opts)=>..., item:id=>({th,rom}), after:id=>html, miss:id=>html}}
 const FEATS=[], SKILLS={}, EXTRA={};
-const DOWN=new Set(['common']); // put an id here to switch a faulty activity off for everybody
+const DOWN=new Set([]); // put an id here to switch a faulty activity off for everybody
 const on=id=>!DOWN.has(id)&&!S.set['off_'+id];
 function feature(f){FEATS.push(f);Object.assign(EXTRA,f.act);for(const k in f.skills)SKILLS[k]={...f.skills[k],feat:f.id}}
 // more.js holds the content. A file in data/ can add meanings for its own lines: (MORE.gloss??=[]).push(`romanised|Thai|meaning`). It arrives after the home screen, or when something first needs it.
@@ -844,6 +850,18 @@ function checkEnd(){const r={d:today(),...pc.n},l=checkLog(),old=l.at(-1);setKee
 feature({id:'check',title:'How am I doing?',group:'Your progress',sub:()=>{const l=checkLog().at(-1);return l?`Last checked ${l.d}`:'A five-minute check of what has stuck'},start:checkStart,act:{'check-go':checkGo,'check-pick':b=>{const x=pc.q[pc.i],n=pc.n[x.k];n[1]++;if(b.dataset.ok==='1')n[0]++;pc.i++;checkCard()}}});
 /* ---------- a gentle weekly goal: nothing is lost if you miss it ---------- */
 const goalTick=()=>{}; // told each time an activity is finished
+/* ---------- a round without looking: English, a gap to say it, then the Thai twice ---------- */
+let walk=null;
+const waitFor=s=>new Promise(r=>setTimeout(r,s*1000));
+const sayEn=t=>new Promise(ok=>{try{const v=speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(!v)return ok(false);const u=new SpeechSynthesisUtterance(t.replace(/[;(].*/,''));u.voice=v;u.lang=v.lang;u.onend=()=>ok(true);u.onerror=()=>ok(false);speechSynthesis.speak(u);setTimeout(()=>ok(true),6000)}catch{ok(false)}});
+const walkWords=()=>{const l=allWords().filter(w=>known(w.id)&&w.en).sort((a,b)=>(S.cards[a.id+'.say']?.due||0)-(S.cards[b.id+'.say']?.due||0));return shuffle(l.slice(0,24)).slice(0,12)};
+function walkStart(){const n=walkWords().length;sheet('walk','Hands-free round',n<4?'<p class="lead">Meet at least four words first, then come back.</p>':`<p class="lead">For walking, cooking or sitting on the train. You hear the English, then have ${GAP} seconds to say it in Thai before you hear the answer twice. Nothing to tap.</p>${canSpeak()?'':'<p class="hint">There’s no Thai voice here yet. Choose one in the Menu, under Sound and voices.</p>'}<p class="hint">Keep the screen on. Some phones stop the sound when the screen locks.</p><button class="go" data-act="walk-go">Start ${n} words</button>`)}
+const GAP=5;
+async function walkGo(){const me=walk={q:walkWords(),i:0,on:true},here=()=>walk===me&&me.on&&screen==='walk'&&$('#sheet').open;try{me.lock=await navigator.wakeLock?.request('screen')}catch{}
+ for(;me.i<me.q.length;me.i++){const w=company(me.q[me.i],me.q[me.i].id+'.say');walkShow(w,0);if(!here())break;if(await sayEn(w.en)===false&&here())await waitFor(1);await waitFor(GAP);if(!here())break;walkShow(w,1);await say(w.th);await waitFor(1.2);if(!here())break;await say(w.th);await waitFor(.8);if(!here())break;if(w.ex){await say(w.ex);await waitFor(1)}if(!here())break}
+ me.lock?.release?.().catch?.(()=>{});if(!here())return;walk=null;const pay=me.q.length;reward(pay);bump('drill');goalTick('walk');save();render();sheet('done','Round finished',`<ul class="tally"><li><strong>${me.q.length}</strong> words</li><li><strong>${pay}</strong> coins earned</li></ul><button class="go" data-act="walk-go">Another round</button><button class="soft wide" data-act="close">Finish</button>`)}
+function walkShow(w,open){const m=walk;if(!m)return;sheet('walk',`Hands-free: ${m.i+1} of ${m.q.length}`,`<div class="card"><p class="ans">${esc(w.en)}</p>${open?`<div class="rom">${hy(w)}</div>`:'<p class="note">Say it in Thai.</p>'}</div>${open?exBox(w):''}<button class="soft wide" data-act="walk-stop">Stop</button>`)}
+feature({id:'walk',title:'Hands-free round',group:'Listening',sub:'Say the Thai before you hear it, without touching the screen',start:walkStart,act:{'walk-go':()=>{sheet('walk','Hands-free','');walkGo()},'walk-stop':()=>{walk&&(walk.on=false);closeSheet()}}});
 /* ---------- events ---------- */
 const setS=(k,v)=>{S.set={...S.set,[k]:v,t:now()};save()};
 const ACT={close:closeSheet,speak:b=>say(b.dataset.t),say:b=>item(b.dataset.id),reveal:b=>{b.hidden=true;$('.ans').hidden=false},
@@ -876,8 +894,8 @@ const boot=d=>{render();if(d?.chat){chat=d.chat;chat.busy=false;if(chat.msgs.at(
 const hot=self.claude?.hot;hot?.snapshot?.(()=>({chat:chat&&screen==='chat'?chat:null}));
 render();if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 if(FEATS.length)setTimeout(()=>more().catch(()=>{}),2500);
-setTimeout(settle1,self.claude?.use?6000:0);
-if(self.claude?.use){connect();
- const got=(n,f)=>claude.use(n).then(x=>{if(x){f(x);if(screen==='sound')soundCheck();if(screen==='talks')closeSheet()}}).catch(()=>{});
+setTimeout(settle1,hosted()?6000:0);
+if(hosted()){connect();
+ const got=(n,f)=>service(n).then(x=>{if(x){f(x);if(screen==='sound')soundCheck();if(screen==='talks')closeSheet()}}).catch(()=>{});
  got('sample',x=>sample=x);got('tts',x=>tts=x);got('dictation',x=>dict=x)}
 }

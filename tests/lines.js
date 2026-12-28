@@ -8,6 +8,7 @@ for(const n of names)if(typeof X[n]==='object')walk(X[n]);
 for(const r in X.SPOTS)for(const p of X.SPOTS[r])for(const o of X.LOST)lines.push([o[2]+' yùu '+p[3],'where',o[1]+'อยู่'+p[2]]);
 for(const h of X.HOMEWARE){{const w=X.WORDS.find(w=>w.id===h.id);lines.push([w.rom+' tâo-rài','how much',w.th+'เท่าไหร่'])};for(const k of [1,.95,.9]){const b=X.baht(Math.round(h.price*k/5)*5);lines.push(['lód hâi lǔea '+b.rom,'price','ลดให้เหลือ'+b.th])};}lines.push(['kǒh kíd duu gòhn','think','ขอคิดดูก่อน'],['yang mâi krób khráb','short','ยังไม่ครบครับ'],['goen maa jâ','over','เกินมาจ้ะ'],['yang mâi krób khâ','short','ยังไม่ครบค่ะ']);
 for(const w of X.RW)if(w.exr)lines.push([w.exr,w.exe,w.ex]);
+for(const t of (X.MORE||{}).ex||[])for(const r of t.trim().split('\n')){const [,th,rom,en]=r.split('|');lines.push([rom,en,th])}
 module.exports={X,lines,names};
 if(require.main===module){const seen=new Map();for(const [r,e] of lines)for(const t of r.toLowerCase().normalize('NFC').split(/\s+/)){const k=t.replace(/^[^\p{L}]+|[^\p{L}\p{M}]+$/gu,'');if(k&&!seen.has(k))seen.set(k,r+' = '+e)}
  const by=new Map(X.RW.map(w=>[w.rom.toLowerCase().normalize('NFC'),w.en]));

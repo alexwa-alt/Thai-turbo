@@ -31,7 +31,7 @@ async function push(){if(!ref||!remoteRead||saving||!dirty)return;saving=true;di
 // Leaving the page sends the last answer at once instead of waiting for the pause.
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty){clearTimeout(timer);push()}});
 async function connect(){
- try{const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);const id=u&&await u.id();if(!id)return settle1();
+ try{const [d,u]=await Promise.all([service('db'),service('user')]);const id=u&&await u.id();if(!id)return settle1();
   const was=local.who();if(was&&was!==id){local.put(KEY+'.'+was);S=tidy(merge(blank(),local.get(KEY+'.'+id)));local.put();render()}local.who(id); // two people sharing one browser each keep their own progress
   if(!d)return settle1();ref=d.doc(`data/users/${id}/state`);let tries=0;
   const listen=()=>ref.onSnapshot(s=>{if(s.metadata?.fromCache||s.metadata?.hasPendingWrites)return;const first=!remoteRead;remoteRead=true;setTimeout(settle1);

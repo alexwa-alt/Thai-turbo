@@ -63,7 +63,7 @@ bpen|เป็น|be; also “have” an illness
 bâang|บ้าง|some; at all (expects a list or details)
 wâa|ว่า|that; think or say that
 man|มัน|it
-kàad|ขาด|be missing; lack
+kàad|ขาด|torn; missing
 sàg|สัก|just; about
 yàang|อย่าง|kind; thing; way
 kan|คัน|(counts vehicles and umbrellas)
@@ -116,7 +116,7 @@ pěun|ผืน|(counts cloth and flags)
 pǔen|ผืน|(counts cloth and flags)
 grà-bòhg|กระบอก|tube; (counts torches)
 tǔng|ถุง|bag
-kuu|คู่|pair
+kûu|คู่|pair
 dtàe|แต่|but
 yang|ยัง|still; yet
 dtrong|ตรง|at (an exact spot); straight
@@ -301,7 +301,7 @@ kâw-jai|เข้าใจ|understand
 kâo-jai|เข้าใจ|understand
 kít|คิด|think
 chôhb|ชอบ|like
-yùud|หยุด|stop
+yùd|หยุด|stop
 bpìd|ปิด|close; turn off
 bpòed|เปิด|open; turn on
 hěn|เห็น|see
