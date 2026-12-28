@@ -82,7 +82,7 @@ gradinglom|ลมแรง กระดิ่งลมดังทั้งค�
 gradinglom|แขวนกระดิ่งลมตรงนี้ดีไหม|kwǎen grà-dìng-lom dtrong-née dee mái|Shall we hang the wind chime here?
 mohnkaang|มีหมอนข้างขายไหมครับ|mee mǒhn-kâang kǎai mái khráb|Do you sell bolsters?
 mohnkaang|ไม่มีหมอนข้างแล้วนอนไม่หลับ|mâi mee mǒhn-kâang láew nohn-mâi-làb|I can’t sleep without a bolster.
-dtuggadtaa|น้องร้องหาตุ๊กตาหมี|nóng róhng hǎa dtúg-gà-dtaa-měe|The little one’s crying for the teddy bear.
+dtuggadtaa|น้องร้องหาตุ๊กตาหมี|nóhng róhng hǎa dtúg-gà-dtaa-měe|The little one’s crying for the teddy bear.
 dtuggadtaa|ตุ๊กตาหมีตัวใหญ่ราคาเท่าไหร่|dtúg-gà-dtaa-měe dtua yài raa-kaa tâo-rài|How much is the big teddy bear?
 moh|หม้อใหญ่กว่านี้มีไหม|môh yài gwàa née mee mái|Do you have a bigger pot than this?
 moh|อย่าลืมล้างหม้อด้วยนะ|yàa luem láang môh dûay ná|Don’t forget to wash the pot too.
@@ -126,7 +126,7 @@ alai|ไม่มีอะไหล่ ต้องสั่งก่อน|mâi
 alai|ค่าอะไหล่เท่าไหร่ครับ|kâa à-lài tâo-rài khráb|How much are the parts?
 graba|เช่ารถกระบะขนของดีกว่า|châo ród-grà-bà kǒn kǒhng dee gwàa|Better to rent a pickup to move the stuff.
 graba|รถกระบะใครจอดหน้าบ้าน|ród-grà-bà krai jòhd nâa bâan|Whose pickup is parked outside the house?
-leak|ท่อรั่ว ต้องเรียกช่าง|tôh rûa, dtông rîak châang|The pipe’s leaking. We need to call a plumber.
+leak|ท่อรั่ว ต้องเรียกช่าง|tôh rûa, dtông rîag châang|The pipe’s leaking. We need to call a plumber.
 leak|น้ำรั่วจากตรงไหนครับ|náam rûa jàag dtrong nǎi khráb|Where’s the water leaking from?
 baen|ยางจักรยานแบนหรือเปล่า|yaang jàg-grà-yaan baen rǔe bplào|Is the bike tyre flat?
 baen|ยางแบน วันนี้ไปไม่ได้|yaang baen, wan-née bpai mâi dâai|I’ve got a flat tyre. I can’t go today.
@@ -142,8 +142,8 @@ bparohd|ปรอทเสีย วัดไข้ไม่ได้|bpà-ròhd
 bparohd|ที่บ้านมีปรอทไหมครับ|têe bâan mee bpà-ròhd mái khráb|Do you have a thermometer at home?
 khonkai|วันนี้คนไข้เยอะมาก|wan-née khon-kâi yóe mâag|There are a lot of patients today.
 khonkai|คนไข้ชื่ออะไรคะ|khon-kâi chûe à-rai khá|What’s the patient’s name?
-maitao|ยายลืมไม้เท้าไว้ในรถ|yaai luem mái-táo wái nai ród|Grandma left her walking stick in the car.
-maitao|เอาไม้เท้าไปด้วยไหมครับ|ao mái-táo bpai dûay mái khráb|Do you want to take your walking stick?
+maitao|ยายลืมไม้เท้าไว้ในรถ|yaai luem mái-táao wái nai ród|Grandma left her walking stick in the car.
+maitao|เอาไม้เท้าไปด้วยไหมครับ|ao mái-táao bpai dûay mái khráb|Do you want to take your walking stick?
 naagaag|ต้องใส่หน้ากากไหมครับ|dtông sài nâa-gàag mái khráb|Do I need to wear a mask?
 naagaag|หน้ากากหมด ต้องไปซื้อ|nâa-gàag mòd, dtông bpai súe|We’re out of masks. I need to go and buy some.
 aagaan|วันนี้อาการดีขึ้นแล้ว|wan-née aa-gaan dee kûen láew|The symptoms are better today.
@@ -152,7 +152,7 @@ wianhua|เวียนหัว ขอนั่งพักก่อน|wian-h�
 wianhua|ยังเวียนหัวอยู่ไหมครับ|yang wian-hǔa yùu mái khráb|Are you still dizzy?
 buam|ทำไมหน้าบวมแบบนี้|tam-mai nâa buam bàeb-née|Why is your face so swollen?
 buam|ยุงกัด แขนบวมเลย|yung gàd, kǎen buam loei|A mosquito bit me and my arm’s swollen up.
-kled|ข้อเท้าเคล็ด เดินไม่ไหว|kôh-táo kléd, doen mâi wǎi|I’ve sprained my ankle. I can’t walk.
+kled|ข้อเท้าเคล็ด เดินไม่ไหว|kôh-táao kléd, doen mâi wǎi|I’ve sprained my ankle. I can’t walk.
 kled|คอเคล็ด ช่วยนวดให้หน่อย|koh kléd, chûay nûad hâi nòi|I’ve strained my neck. Could you massage it for me?
 pagpohn|วันเสาร์อยากพักผ่อนอยู่บ้าน|wan-sǎo yàag pág-pòhn yùu bâan|I want to rest at home on Saturday.
 pagpohn|ช่วงนี้ได้พักผ่อนบ้างไหม|chûang-née dâai pág-pòhn bâang mái|Have you been getting any rest lately?

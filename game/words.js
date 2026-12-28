@@ -114,11 +114,11 @@ bandage|ผ้า/พัน/แผล|pâa-pa{n:น}-p{l:ล}ǎe|bandage|múan �
 pill|ยา/เม็ด|{y:ย}aa-{m:ม}é{d:ด}|pill|méd เม็ด|กินยาเม็ดหลังอาหาร|gin yaa-méd lǎng aa-hǎan|Take the pills after food.|
 bparohd|ป*/รอท|{bp:ป}à-{r:ร}òhd|thermometer|an อัน|เอาปรอทวัดไข้|ao bpà-ròhd wád kâi|Use the thermometer to check for a fever.|
 khonkai|คน*/ไข้|kho{n:น}-{k:ข}âi|patient|khon คน|คนไข้นอนพักอยู่|khon-kâi nohn pág yùu|The patient is lying down resting.|khon (person) + kâi (fever).
-maitao|ไม้/เท้า|{m:ม}ái-táo|walking stick|an อัน|ลุงต้องใช้ไม้เท้า|lung dtông chái mái-táo|Uncle has to use a walking stick.|mái (wood) + táo (foot).
+maitao|ไม้/เท้า|{m:ม}ái-táao|walking stick|an อัน|ลุงต้องใช้ไม้เท้า|lung dtông chái mái-táao|Uncle has to use a walking stick.|mái (wood) + táo (foot).
 naagaag|หน้า/กาก|nâa-{g:ก}àa{g:ก}|mask|chín ชิ้น|ใส่หน้ากากด้วยนะ|sài nâa-gàag dûay ná|Put a mask on too.|
 aagaan|อา/การ*|aa-{g:ก}aan|symptom; condition||อาการเป็นยังไงบ้าง|aa-gaan bpen yang-ngai bâang|What are the symptoms?|
 wianhua|เวียน/หัว|{w:ว}ia{n:น}-{h:ห}ǔa|dizzy||ลุกแล้วเวียนหัว|lúg láew wian-hǔa|I get dizzy when I stand up.|
-buam|บวม|{b:บ}ua{m:ม}|swollen||ข้อเท้าบวม|kôh-táo buam|My ankle is swollen.|
+buam|บวม|{b:บ}ua{m:ม}|swollen||ข้อเท้าบวม|kôh-táao buam|My ankle is swollen.|
 kled|เคล็ด|k{l:ล}é{d:ด}|sprained; strained||หลังเคล็ดเพราะยกของหนัก|lǎng kléd próh yóg kǒhng nàg|I strained my back lifting something heavy.|
 pagpohn|พัก/ผ่อน|pá{g:ก}-pòh{n:น}|rest||ต้องพักผ่อนเยอะๆ|dtông pág-pòhn yóe-yóe|You need plenty of rest.|`,
 temple:`

@@ -335,7 +335,7 @@ const wkey=t=>t.normalize('NFC').toLowerCase();
 const DICT={}, addGloss=l=>{for(const [r,th,en] of l){const a=DICT[wkey(r)]??=[];if(!a.some(x=>x.th===th))a.push({th,en})}}, glossRows=t=>t.trim().split('\n').filter(Boolean).map(x=>x.split('|'));
 addGloss([...glossRows(GLOSS),...RW.map(w=>[w.rom,w.th,w.en]),...glossRows(COMMON_GLOSS)]);
 const asked={}; // meanings Claude has looked up, by Thai line: a map of word to meaning
-const tapLine=(l,tip='')=>`<div class="taps" data-th="${esc(l.th)}" data-rom="${esc(l.rom)}" data-en="${esc(l.en||'')}"><b class="sub">${String(l.rom).split(/(\s+)/).map(t=>{const m=t.match(/^([^\p{L}]*)(\p{L}[\p{L}\p{M}'’-]*?)([^\p{L}\p{M}]*)$/u);if(!m)return esc(t);const s=inScript(wkey(m[2]),l.th);return `<span class="nb">${esc(m[1])}<button class="w ${s?'th':''}" data-act="gloss" aria-expanded="false" ${s?`data-k="${esc(m[2])}" aria-label="${esc(m[2])}"`:''}>${s?`<span lang="th">${esc(s)}</span>${scriptWord(s,l.th)?`<small>${esc(m[2])}</small>`:''}`:esc(m[2])}</button>${esc(m[3])}</span>`}).join('')}</b><p class="gl" role="status" hidden></p>${tip}</div>`;
+const tapLine=(l,tip='')=>`<div class="taps" data-th="${esc(l.th)}" data-rom="${esc(l.rom)}" data-en="${esc(l.en||'')}"><b class="sub">${String(l.rom).split(/(\s+)/).map(t=>{const m=t.match(/^([^\p{L}]*)(\p{L}[\p{L}\p{M}'’-]*?)([^\p{L}\p{M}]*)$/u);if(!m)return esc(t);const s=l.plain?'':inScript(wkey(m[2]),l.th);return `<span class="nb">${esc(m[1])}<button class="w${s?' th':''}" data-act="gloss" aria-expanded="false"${s?` data-k="${esc(m[2])}" aria-label="${esc(m[2])}"`:''}>${s?`<span lang="th">${esc(s)}</span>${scriptWord(s,l.th)?`<small>${esc(m[2])}</small>`:''}`:esc(m[2])}</button>${esc(m[3])}</span>`}).join('')}</b><p class="gl" role="status" hidden></p>${tip}</div>`;
 function meaning(k,th){let left=th;const hit=[];for(const x of DICT[k]||[])if(left.includes(x.th)){hit.push(x.en);left=left.split(x.th).join(' ')}return [...new Set(hit)].join(' / ')||asked[th]?.[k]||Object.values(S.mine).find(m=>!m.gone&&wkey(m.rom)===k&&th.includes(m.th))?.en||''}
 async function lookUp(d){const {th,rom,en}=d;if(asked[th]?.then)return asked[th];
  const need=[...new Set([...rom.matchAll(/\p{L}[\p{L}\p{M}'’-]*/gu)].map(m=>wkey(m[0])))].filter(k=>!meaning(k,th));
@@ -848,6 +848,39 @@ function checkCard(){const x=pc.q[pc.i];if(!x)return checkEnd();let ask,body='',
 function checkEnd(){const r={d:today(),...pc.n},l=checkLog(),old=l.at(-1);setKeep('check.log',{l:[...l,r].slice(-24)});const T={w:'words',f:'fast lines',s:'signs'};
  sheet('check','Your check',`<ul class="tally">${Object.keys(pc.n).map(k=>`<li><strong>${pc.n[k][0]} of ${pc.n[k][1]}</strong> ${T[k]}${old?.[k]?`<br><small>Last time ${old[k][0]} of ${old[k][1]}</small>`:''}</li>`).join('')}</ul><p class="lead">Saved. Come back in about two months and compare.</p><button class="go" data-act="close">Done</button>`)}
 feature({id:'check',title:'How am I doing?',group:'Your progress',sub:()=>{const l=checkLog().at(-1);return l?`Last checked ${l.d}`:'A five-minute check of what has stuck'},start:checkStart,act:{'check-go':checkGo,'check-pick':b=>{const x=pc.q[pc.i],n=pc.n[x.k];n[1]++;if(b.dataset.ok==='1')n[0]++;pc.i++;checkCard()}}});
+/* ---------- fast ears: what everyday-speed Thai leaves out. Lines and kinds of change in data/fast.js ---------- */
+// What happened last time is kept for each line: {n: times heard, ear: understood first time, gap: shortened part found first time}
+const FE_ROUND=7,feKey=x=>'fast.'+x.fth,feOf=x=>keep(feKey(x)),feBad=x=>{const k=feOf(x);return !!k.n&&!(k.ear&&k.gap)};
+const FE_VOICE='<p class="hint">You’ll hear a computer voice reading a casual spelling, not a real person. It’s closer to real speech than the careful version, but people run their words together even more.</p>';
+// up to three that went wrong, then ones never heard, then whatever was heard longest ago
+function fePick(l){const old=(a,b)=>(feOf(a).t||0)-(feOf(b).t||0),bad=l.filter(feBad).sort(old),fresh=shuffle(l.filter(x=>!feOf(x).n)),rest=l.filter(x=>feOf(x).n&&!feBad(x)).sort(old);
+ return shuffle([...bad.slice(0,3),...fresh,...bad.slice(3),...rest].slice(0,FE_ROUND))}
+const feLine=(rom,g,h)=>{const i=` ${rom} `.indexOf(` ${g} `);return i<0?esc(rom):esc(rom.slice(0,i))+h(g)+esc(rom.slice(i+g.length))};
+// a tappable line with the changed part marked
+const feTap=(l,g)=>{const w=g.split(' '),s=tapLine({...l,plain:1});let i=0;return s.replace(/<button class="w"([^>]*)>([^<]*)<\/button>/g,(m,a,t)=>i<w.length&&t===w[i]&&(i||` ${l.rom} `.includes(` ${g} `))?(i++,`<button class="w fe-mark"${a}>${t}</button>`):m)};
+const fePair=x=>`<div class="fe-pair"><div>${spk(x.th)}<div><small>Careful</small>${feTap({th:x.th,rom:x.rom,en:x.en},x.gap[0])}</div></div><div>${spk(x.fth)}<div><small>Everyday</small>${feTap({th:x.fth,rom:x.from,en:x.en},x.gap[1])}</div></div><p class="note">${esc(x.note)}</p>${unsure({th:x.fth,rom:x.from,en:x.en})}</div>`;
+const feShow=x=>{const e=$('#fe-line');if(e)e.innerHTML=`<div class="rom sm">${esc(x.from)}</div>`};
+function feGo(p){const l=MORE.fast.filter(x=>!p||x.at===p);let ear=0,gap=0;const xs=fePick(l);
+ drill({id:'fast',title:'Fast ears',items:xs.flatMap(x=>[{x,q:'ear'},{x,q:'gap'}]),
+  card:({x,q})=>q==='ear'?{ask:'What does it mean?',one:1,body:`<div class="card">${spk(x.fth,1)}<div id="fe-line">${silent()?`<div class="rom sm">${esc(x.from)}</div>`:'<button class="link" data-act="fe-show">I can’t hear it. Show the line</button>'}</div></div>`,
+    opts:[[esc(x.en),1],...others(MORE.fast,y=>y.en,x).map(y=>[esc(y.en),0])]}
+   :{ask:'What did they say in the gap?',one:1,body:`<div class="card">${spk(x.fth,1)}<div class="rom sm">${feLine(x.from,x.gap[1],()=>'<span class="fe-gap" role="img" aria-label="gap"></span>')}</div><p>${esc(x.en)}</p></div>`,
+    opts:x.gap.map((g,i)=>[`<b>${esc(g)}</b>`,i===1])},
+  // if the voice turns out not to work, the line appears instead
+  say:({x,q})=>{say(x.fth).then(()=>{if(q==='ear'&&dr?.items[dr.i]?.x===x&&audioFailed)feShow(x)})},
+  miss:({x,q},b)=>{say(x.fth);return `<p class="hint">${q==='gap'&&b.textContent===x.gap[0]?'That’s the careful form. Listen again for what they really said.':'Not that one. Listen again.'}</p>`},
+  score:({x,q},first)=>{if(q==='ear'){ear+=first;setKeep(feKey(x),{n:(feOf(x).n||0)+1,ear:+first,gap:0})}else{gap+=first;setKeep(feKey(x),{gap:+first})}},
+  after:({x,q})=>q==='gap'?fePair(x):'',
+  done:()=>`<p class="lead">You understood ${ear} of ${xs.length} lines and found the shortened part in ${gap} of ${xs.length}, first time. Any you missed will come back soon.</p><button class="soft wide" data-act="fe-list">See what gets swallowed</button>`,
+  again:()=>feGo(p)})}
+function feStart(){const l=MORE.fast,n=l.filter(x=>feOf(x).n).length;
+ sheet('fast','Fast ears',`<p class="lead">In everyday Thai, small words shrink, light first syllables drop off, and r and l go missing. Listen to a line with nothing on screen and work out what it means. Then find the part that was shortened.</p><em class="fe-bar"><i style="width:${n/l.length*100}%"></i></em><p class="kick">${n} of ${l.length} lines heard</p><button class="go" data-act="fe-go">Start with seven lines</button><button class="soft wide" data-act="fe-list">What gets swallowed</button>${FE_VOICE}`)}
+function feList(){const K=MORE.fastKinds;sheet('fast-list','What gets swallowed',`<p class="lead">Play the careful version, then the everyday one. The part that changes is marked.</p>${FE_VOICE}${Object.keys(K).map(k=>{const l=MORE.fast.filter(x=>x.kind===k);return `<details class="fe-kind"><summary>${esc(K[k][0])} <small>${l.length} lines</small></summary><p>${esc(K[k][1])}</p>${l.map(x=>`<h3>${esc(x.en)}</h3>${fePair(x)}`).join('')}</details>`}).join('')}<button class="go" data-act="fe-go">Practise seven lines</button>`)}
+feature({id:'fast',title:'Fast ears',group:'Listening',sub:()=>{const l=self.MORE?.fast,n=l?.filter(x=>feOf(x).n).length;return n?`${n} of ${l.length} lines heard`:'Understand Thai at everyday speed'},start:feStart,
+ here:p=>MORE.fast.filter(x=>x.at===p).length>2?'Lines you might hear here, at everyday speed':'',startHere:feGo,
+ // these sound the same as other words the dictionary already has, so this meaning has to come first
+ ready:()=>{const first=(r,th,en)=>(DICT[wkey(r)]??=[]).unshift({th,en});for(const t of ['ไปละ','ถึงละ','อีกละ'])first('lá',t,'(short for láew: already)');first('chán','ชั้นไม่','(everyday sound of chǎn: I)')},
+ act:{'fe-go':()=>feGo(),'fe-list':feList,'fe-show':()=>{dr.slips++;feShow(dr.items[dr.i].x)}}});
 /* ---------- a gentle weekly goal: nothing is lost if you miss it ---------- */
 const goalTick=()=>{}; // told each time an activity is finished
 /* ---------- a round without looking: English, a gap to say it, then the Thai twice ---------- */

@@ -260,7 +260,7 @@ glua|กลัว|be afraid
 aa-hǎan|อาหาร|food
 kâi|ไข้|fever
 lúg|ลุก|get up; stand up
-kôh-táo|ข้อเท้า|ankle
+kôh-táao|ข้อเท้า|ankle
 yóg|ยก|lift
 nàg|หนัก|heavy
 ong|องค์|(counts stupas and Buddha images)

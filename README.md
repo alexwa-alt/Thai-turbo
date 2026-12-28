@@ -7,6 +7,7 @@ A game for learning everyday Thai: visit places around Bangkok, a village and a 
 | Folder | Holds |
 |---|---|
 | `game/` | The live game: plain HTML, CSS and JavaScript |
+| `src/`, `css/`, `data/` | The pieces that `build.sh` joins into the game: behaviour, look, and content for the extra activities |
 | `trials/` | Trial versions of bigger ideas, separate from the game |
 | `art/` | The scripts and word list that generate the pictures, `city.js`, `skin.css`, `scene.js` and `sprites.js` |
 | `tests/` | Automatic play-throughs on phone and laptop sizes |
@@ -15,18 +16,20 @@ The game runs as a Claude artifact. Conversations and online saving need Claude,
 
 ## Checking a change
 
-You need Node.js and Playwright. There are four groups, each taking one to two minutes:
+You need Node.js and Playwright. This joins the pieces, then runs every test, four at a time:
 
 ```bash
-tests/run.sh 1
+./build.sh && tests/run.sh
 ```
+
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how to add an activity or new Thai.
 
 ## Rules for changes
 
 - One change per commit, so each can be undone alone.
 - Never rename or delete anything in saved progress.
 - `city.js`, `skin.css`, `scene.js`, `sprites.js`, `small.js` and `live-data.js` are generated. Change their sources in `art/`.
-- New Thai stays switched off until a Thai speaker has checked it.
+- New Thai carries a “Not checked yet” mark until a Thai speaker has checked it. Then add it to `data/checked.js`.
 
 ## Credits
 

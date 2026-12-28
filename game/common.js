@@ -42,7 +42,7 @@ c_aadja|อาจ/จะ|àad-jà|might||เย็นนี้อาจจะก
 c_naejai|แน่/ใจ|{n:น}âe-jai|sure; certain||แน่ใจนะว่าร้านเปิด|nâe-jai ná wâa ráan bpòed|Are you sure the shop’s open?|
 c_songsai|สง*/สัย|{s:ส}ǒ{ng:ง}-{s:ส}ǎi|I suspect; wonder||สงสัยแบตหมด|sǒng-sǎi bàed mòd|The battery must be dead.|At the start of a sentence it means “it must be that…”.`,
 'Saying what you want':`
-c_yaag|อยาก*|yàa{g:ก}|want to||อยากกินอะไร|yàag gin à-rai|What do you feel like eating?|Use it before an action. For a thing, use ao.
+c_yaag|อยาก*|yàa{g:ก}|want to||อยากกินอะไร|yàag gin à-rai|What do you feel like eating?|Use it before an action. For a thing, use ao to choose it, or yàag dâai to say you’d like to have it.
 c_ao|เอา|ao|take; want (a thing)||เอาอันนี้ครับ|ao an-née khráb|I’ll take this one.|
 c_dtong|ต้อง|{dt:ต}ô{ng:ง}|must; have to||พรุ่งนี้ต้องตื่นเช้า|prûng-née dtông dtùen cháo|I have to get up early tomorrow.|mâi dtông means “don’t need to”, not “mustn’t”.
 c_chohb|ชอบ|chôh{b:บ}|like||ชอบแบบไหน|chôhb bàeb nǎi|Which kind do you like?|

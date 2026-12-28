@@ -19,7 +19,7 @@ tidchuu|อย่าทิ้งทิชชู่ลงชักโครกน
 yaasiifan|ยาสีฟันหลอดนี้ใกล้หมดแล้ว|yaa-sěe-fan lòhd née glâi mòd láew|This tube of toothpaste is nearly finished.
 yaasiifan|ขอใช้ยาสีฟันหน่อยได้ไหม|kǒh chái yaa-sěe-fan nòi dâai mái|Can I use some of your toothpaste?
 kidngoen|เครื่องคิดเงินเสีย รอหน่อยนะคะ|krûeang-kíd-ngoen sǐa, roh nòi ná khá|The till isn’t working. Could you wait a moment?
-kidngoen|ทำไมเครื่องคิดเงินเปิดแค่เครื่องเดียว|tam-mai krûeang-kíd-ngoen bpòed kâe krûeang diaw|Why is only one till open?
+kidngoen|ทำไมมีเครื่องคิดเงินแค่เครื่องเดียว|tam-mai mee krûeang-kíd-ngoen kâe krûeang diaw|Why is there only one till?
 jaai|มื้อนี้ผมจ่ายเอง|múe née phǒm jàai ayng|This meal’s on me.
 jaai|จ่ายค่าไฟหรือยัง|jàai kâa-fai rǔe yang|Have you paid the electricity bill yet?
 ngoensod|ร้านนี้รับแต่เงินสดเหรอครับ|ráan née ráb dtàe ngoen-sòd rǒe khráb|Do you only take cash here?
