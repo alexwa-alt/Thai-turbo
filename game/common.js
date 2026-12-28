@@ -50,7 +50,7 @@ c_lueag|เลือก|{l:ล}ûea{g:ก}|choose||ช่วยเลือก�
 'Giving your opinion':`
 c_kidwaa|คิด/ว่า|kí{d:ด}-{w:ว}âa|think (that)||คิดว่ายังไงบ้าง|kíd-wâa yang-ngai bâang|What do you think?|
 c_ruusueg|รู้/สึก|{r:ร}úu-{s:ส}ùe{g:ก}|feel||รู้สึกดีขึ้นแล้วครับ|rúu-sùeg dee kûen láew khráb|I’m feeling better now.|
-c_muean|เหมือน|mǔea{n:น}|like; as if||เหมือนฝนจะตก|mǔean fǒn jà dtòg|It looks like rain.|
+c_muean|เหมือน|mǔea{n:น}|similar to; as if||เหมือนฝนจะตก|mǔean fǒn jà dtòg|It looks like rain.|
 c_henduay|เห็น/ด้วย|{h:ห}ě{n:น}-{d:ด}ûay|agree||เห็นด้วยครับ ไปพรุ่งนี้ดีกว่า|hěn-dûay khráb. bpai prûng-née dee gwàa|I agree. It’s better to go tomorrow.|hěn (see) + dûay (too).
 c_laewdtae|แล้ว/แต่|{l:ล}áew-{dt:ต}àe|up to; depends on||แล้วแต่คุณเลยครับ|láew-dtàe khun loei khráb|It’s completely up to you.|
 c_jingjing|จริง*/ๆ|ji{ng:ง}-jing|really; truly||อร่อยจริงๆ ครับ|à-ròi jing-jing khráb|It’s really delicious.|`,
@@ -68,7 +68,7 @@ c_koi|ค่อย|kôi|(after mâi) not very; hardly||ช่วงนี้ไ�
 c_rohg|หรอก|ròh{g:ก}|(softens a no) not really||ไม่แพงหรอก|mâi paeng ròhg|It’s not that expensive.|It goes with a “no”, and gently corrects what someone thinks.
 c_grayngjai|เกรง/ใจ|{g:ก}{r:ร}ay{ng:ง}-jai|not want to trouble someone||เกรงใจครับ ผมทำเองได้|grayng-jai khráb, phǒm tam ayng dâai|I don’t want to trouble you. I can do it myself.|`,
 'Saying how much':`
-c_yoe|เยอะ|{y:ย}óe|a lot; lots||วันนี้คนเยอะมาก|wan-née khon yóe mâag|There are so many people today.|
+c_yoe|เยอะ|{y:ย}óe|loads of; so many||วันนี้คนเยอะมาก|wan-née khon yóe mâag|There are so many people today.|
 c_nidnoi|นิด/หน่อย|{n:น}í{d:ด}-nòi|a little||ใส่น้ำตาลนิดหน่อยครับ|sài nám-dtaan níd-nòi khráb|Just a little sugar, please.|
 c_poh|พอ|poh|enough||พอแล้วครับ ขอบคุณครับ|poh láew khráb. kòhb-khun khráb|That’s enough, thank you.|
 c_goen|เกิน|{g:ก}oe{n:น}|too (much); over||อันนี้ใหญ่เกินไป|an-née yài goen bpai|This one is too big.|goen bpai goes after the describing word.

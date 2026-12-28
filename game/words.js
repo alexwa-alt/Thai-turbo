@@ -180,7 +180,90 @@ r_saam|สาม|{s:ส}ǎa{m:ม}|three
 r_suay|สวย|{s:ส}ǔay|beautiful
 r_haa|ห้า|{h:ห}âa|five
 r_maa|หมา|{m:ม}ǎa|dog
-r_hong|ห้อง|{h:ห}ô{ng:ง}|room`;
+r_hong|ห้อง|{h:ห}ô{ng:ง}|room
+r_rag|รัก|{r:ร}á{g:ก}|love
+r_wan|วัน|{w:ว}a{n:น}|day
+r_gab|กับ|{g:ก}à{b:บ}|with; and
+r_wad|วัด|{w:ว}á{d:ด}|temple
+r_taang|ทาง|{t:ท}aa{ng:ง}|way; road
+r_tee|ที่|{t:ท}êe|at; that
+r_tohng|ทอง|{t:ท}oh{ng:ง}|gold
+r_tohngbelly|ท้อง|{t:ท}óh{ng:ง}|belly
+r_bpen|เป็น|{bp:ป}e{n:น}|be
+r_deg|เด็ก|{d:ด}è{g:ก}|child; young person
+r_leg|เล็ก|{l:ล}é{g:ก}|small
+r_hen|เห็น|{h:ห}ě{n:น}|see
+r_yen|เย็น|{y:ย}e{n:น}|cool; evening
+r_khrab|ครับ|{kh:ค}{r:ร}á{b:บ}|polite ending (men)
+r_kruu|ครู|{k:ค}{r:ร}uu|teacher
+r_krua|ครัว|{k:ค}{r:ร}ua|kitchen
+r_kem|เค็ม|{k:ค}e{m:ม}|salty
+r_na|นะ|{n:น}á|small word that softens a sentence
+r_lae|และ|{l:ล}áe|and
+r_kha|ค่ะ|{kh:ค}â|polite ending (women)
+r_khaask|คะ|{kh:ค}á|polite ending in questions (women)
+r_arai|อะ/ไร|à-{r:ร}ai|what
+r_ja|จะ|{j:จ}à|will; going to
+r_jaag|จาก|{j:จ}àa{g:ก}|from
+r_johng|จอง|{j:จ}oh{ng:ง}|book; reserve
+r_nai|ใน|{n:น}ai|in; inside
+r_hai|ให้|{h:ห}âi|give; let
+r_krai|ใคร|{k:ค}{r:ร}ai|who
+r_jai|ใจ|{j:จ}ai|heart; mind
+r_glainear|ใกล้|{g:ก}{l:ล}âi|near
+r_gin|กิน|{g:ก}i{n:น}|eat
+r_kid|คิด|{k:ค}í{d:ด}|think
+r_bin|บิน|{b:บ}i{n:น}|fly
+r_doen|เดิน|{d:ด}oe{n:น}|walk
+r_mue|มือ|{m:ม}ue|hand
+r_kuen|คืน|{k:ค}ue{n:น}|night; give back
+r_rue|หรือ|{r:ร}ǔe|or
+r_ruea|เรือ|{r:ร}uea|boat
+r_mueang|เมือง|{m:ม}uea{ng:ง}|town; city
+r_poh|พ่อ|{p:พ}ôh|father
+r_pee|พี่|{p:พ}êe|older brother or sister
+r_puud|พูด|{p:พ}ûu{d:ด}|speak
+r_puean|เพื่อน|{p:พ}ûea{n:น}|friend
+r_chaa|ช้า|{ch:ช}áa|slow
+r_chao|เช้า|{ch:ช}áo|morning
+r_chohb|ชอบ|{ch:ช}ôh{b:บ}|like
+r_chue|ชื่อ|{ch:ช}ûe|name; be called
+r_chuay|ช่วย|{ch:ช}ûay|help
+r_tam|ทำ|{t:ท}am|do; make
+r_dam|ดำ|{d:ด}am|black
+r_jam|จำ|{j:จ}am|remember
+r_kam|คำ|{k:ค}am|word
+r_tug|ทุก|{t:ท}ú{g:ก}|every
+r_lung|ลุง|{l:ล}u{ng:ง}|uncle
+r_yung|ยุง|{y:ย}u{ng:ง}|mosquito
+r_gung|กุ้ง|{g:ก}û{ng:ง}|prawn
+r_paa|ผ้า|{p:ผ}âa|cloth
+r_pid|ผิด|{p:ผ}ì{d:ด}|wrong
+r_ped|เผ็ด|{p:ผ}è{d:ด}|spicy
+r_puuchaai|ผู้/ชาย|{p:ผ}ûu-{ch:ช}aai|man
+r_dtoh|โต|{dt:ต}oh|big; grown up
+r_mohng|โมง|{m:ม}oh{ng:ง}|o’clock
+r_rohngrian|โรง/เรียน|{r:ร}oh{ng:ง}-{r:ร}ia{n:น}|school
+r_rohngraem|โรง/แรม|{r:ร}oh{ng:ง}-{r:ร}ae{m:ม}|hotel
+r_nueng|หนึ่ง|{n:น}ùe{ng:ง}|one
+r_lueg|ลึก|{l:ล}úe{g:ก}|deep
+r_dueng|ดึง|{d:ด}ue{ng:ง}|pull
+r_taam|ถาม|{t:ถ}ǎa{m:ม}|ask
+r_tueng|ถึง|{t:ถ}ǔe{ng:ง}|arrive; until
+r_taa|ถ้า|{t:ถ}âa|if
+r_tua|ถั่ว|{t:ถ}ùa|nuts; beans
+r_boe|เบอร์|{b:บ}oe|number
+r_sad|สัตว์|{s:ส}à{d:ต}|animal
+r_wansao|วัน/เสาร์|{w:ว}a{n:น}-{s:ส}ǎo|Saturday
+r_aatid|อา/ทิตย์|aa-{t:ท}í{d:ต}|week
+r_aajaan|อา/จารย์|aa-{j:จ}aa{n:ร}|teacher; lecturer
+r_khun|คุณ|{kh:ค}u{n:ณ}|you
+r_kohbkhun|ขอบ/คุณ|{k:ข}òh{b:บ}-{kh:ค}u{n:ณ}|thank you
+r_bpramaan|ประ/มาณ|{bp:ป}{r:ร}à-{m:ม}aa{n:ณ}|about; roughly
+r_bohraan|โบ/ราณ|{b:บ}oh-{r:ร}aa{n:ณ}|ancient
+r_witee|วิ/ธี|{w:ว}í-{t:ธ}ee|way; method
+r_tura|ธุ/ระ|{t:ธ}ú-{r:ร}á|errand; business
+r_wanpud|วัน/พุธ|{w:ว}a{n:น}-{p:พ}ú{d:ธ}|Wednesday`;
 
 // Symbols, in teaching order. say = what the voice reads out.
 const LETTERS = [
@@ -203,11 +286,31 @@ const LETTERS = [
  {c:'บ', s:'b',  name:'boh bai-mái', say:'บอ ใบไม้', of:'leaf', tip:'Like ป, but both sides are the same height.'},
  {c:'ว', s:'w',  name:'woh wǎen', say:'วอ แหวน', of:'ring', tip:'A loop at the bottom left and one curve over the top. Between two consonants it is the vowel “ua”.'},
  {c:'เ', s:'ay', name:'sà-rà ay', say:'เอ', of:'', tip:'Written before the consonant, said after it. Paired with า it makes “ao”: เรา is rao.', kind:'vowel'},
- {c:'ข', s:'k (rising group)',  name:'koh kài', say:'ขอ ไข่', of:'egg', tip:'A curled loop on the left, then a cup. Words starting with it often have a rising or low tone.'},
+ {c:'ข', s:'k (rising group)',  name:'kǒh kài', say:'ขอ ไข่', of:'egg', tip:'A curled loop on the left, then a cup. Words starting with it often have a rising or low tone.'},
  {c:'แ', s:'ae', name:'sà-rà ae', say:'แอ', of:'', tip:'Two เ side by side. It also goes before the consonant.', kind:'vowel'},
  {c:'ู', s:'uu', name:'sà-rà uu', say:'อู', of:'', tip:'Hangs underneath the consonant, with a tail that rises on the right.', kind:'vowel', mark:true, below:true},
  {c:'ส', s:'s',  name:'sǒh sǔea', say:'สอ เสือ', of:'tiger', tip:'Like ล with a small tail on its top right.'},
- {c:'ห', s:'h',  name:'hoh hèeb', say:'หอ หีบ', of:'chest', tip:'Two uprights joined by a knot. In front of ม, น or ล it is silent and only changes the tone: หมู is mǔu.'},
+ {c:'ห', s:'h',  name:'hǒh hèeb', say:'หอ หีบ', of:'chest', tip:'Two uprights joined by a knot. In front of ม, น or ล it is silent and only changes the tone: หมู is mǔu.'},
+ {c:'ั', s:'a', name:'mái hǎn-aa-gàad', say:'อะ', of:'', tip:'A small ring with a tail, above the consonant. It is a short “a” in the middle of a syllable: รัก is rág, love.', kind:'vowel', mark:true},
+ {c:'ท', s:'t',  name:'toh tá-hǎan', say:'ทอ ทหาร', of:'soldier', tip:'One loop at the top left; ห has a second one at the top right. It is “t” with a puff of air: ทาง is taang, way.'},
+ {c:'็', s:'shortening mark', name:'mái dtài-kúu', say:'ไม้ไต่คู้', of:'', tip:'It has no sound of its own; it makes the vowel short. เ is a long “ay”, but เป็น is a quick bpen.', kind:'short', mark:true},
+ {c:'ค', s:'k',  name:'koh kwaai', say:'คอ ควาย', of:'buffalo', tip:'The loop joins the left side up high; in ด its line runs down to the bottom corner. ครู is kruu, teacher.'},
+ {c:'ะ', s:'a', name:'sà-rà a', say:'อะ', of:'', tip:'Two small hooks after the consonant. A short, clipped “a” that ends the syllable: นะ is ná. The long one is า.', kind:'vowel'},
+ {c:'จ', s:'j',  name:'joh jaan', say:'จอ จาน', of:'plate', tip:'Like ว with a short foot under its loop, so the loop sits in the middle. จาก is jàag, from.'},
+ {c:'ใ', s:'ai', name:'mái múan', say:'ไอ', of:'', tip:'The same sound as ไ, but its top is a round curl, not a zigzag. Only twenty words use it, such as ใน, nai (in).', kind:'vowel'},
+ {c:'ิ', s:'i', name:'sà-rà i', say:'อิ', of:'', tip:'A plain cap with no tick. It is the short “i” in กิน, gin (eat); with a tick it is อี, the long “ee”.', kind:'vowel', mark:true},
+ {c:'ื', s:'ue (long)', name:'sà-rà ue', say:'อือ', of:'', tip:'The cap with two ticks. Say “ee”, then pull your tongue back, lips flat: มือ is mue, hand.', kind:'vowel', mark:true},
+ {c:'พ', s:'p',  name:'poh paan', say:'พอ พาน', of:'offering tray', tip:'A tall “w” whose loop faces outwards. It is “p” with a puff of air: พ่อ is pôh, father.'},
+ {c:'ช', s:'ch', name:'choh cháang', say:'ชอ ช้าง', of:'elephant', tip:'Like ข, but with a nick and a small tail at the top right. ช้า is cháa, slow.'},
+ {c:'ำ', s:'am', name:'sà-rà am', say:'อำ', of:'', tip:'A small ring above, then า. Together they say a short “am”, with the m built in: ทำ is tam, do.', kind:'vowel', mark:true},
+ {c:'ุ', s:'u', name:'sà-rà u', say:'อุ', of:'', tip:'One short leg underneath: a short “u”. ลุง is lung, uncle. With two sides it is อู, the long “uu”.', kind:'vowel', mark:true, below:true},
+ {c:'ผ', s:'p (rising group)', name:'pǒh pûeng', say:'ผอ ผึ้ง', of:'bee', tip:'The loop faces in; in พ it faces out. The same “p”, but its tone is often rising, low or falling: ผ้า is pâa, cloth.'},
+ {c:'โ', s:'oh', name:'sà-rà oh', say:'โอ', of:'', tip:'Written before the consonant, said after it: โต is dtoh, big. We spell อ “oh” too, but for โ push your lips forward, as in “go”.', kind:'vowel'},
+ {c:'ึ', s:'ue (short)', name:'sà-rà ue', say:'อึ', of:'', tip:'The cap with a ring on the right: a short “ue”. ลึก is lúeg, deep. The long one, อื, has two ticks.', kind:'vowel', mark:true},
+ {c:'ถ', s:'t (rising group)', name:'tǒh tǔng', say:'ถอ ถุง', of:'bag', tip:'Like ก with a loop at its left foot. The same “t” as ท, but often with a rising, low or falling tone: ถาม is tǎam, ask.'},
+ {c:'์', s:'silencing mark', name:'gaa-ran', say:'การันต์', of:'', tip:'The letter under it is not said. เบอร์ is just boe, number: the ร is silent.', kind:'silent', mark:true},
+ {c:'ณ', s:'n',  name:'noh neen', say:'ณอ เณร', of:'novice monk', tip:'Like ถ joined to the end of น. It sounds just like น but is much rarer. You’ll see it most in คุณ, khun (you).'},
+ {c:'ธ', s:'t',  name:'toh tong', say:'ธอ ธง', of:'flag', tip:'A wavy top like ร, but closed into a box with no loop. It sounds just like ท but is rarer: วิธี is wí-tee, way.'},
 ];
 
 const SPELLING = `Romanisation rules (follow exactly):

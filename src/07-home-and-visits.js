@@ -27,7 +27,7 @@ function paintHome(){if(place!=='home')return;const A=AREAS[area],line=A?A.line:
  ${A?`<h3>${A.name}</h3>${area==='house'?goalLine():''}<div class="cards">${placesIn(area).map(placeCard).join('')}</div>`:`<h3 class="sec">Explore Thailand</h3><p class="secsub">Go anywhere you like, in any order.</p><div class="cards areas">${Object.keys(AREAS).map(areaCard).join('')}</div>${lastSpot()}`}<div class="daily"></div>`;
  if(h!==homeHtml){homeHtml=h;$('#home .where').innerHTML=h}paintLive($('#home .live'),area||'home',isNight())} // the picture is separate, so new progress never restarts it
 function goHome(a=''){hunt=null;place='home';area=AREAS[a]?a:'';if($('#sheet').open)closeSheet();else render();scrollTo({top:0});$('#home h2').tabIndex=-1;$('#home h2').focus({preventScroll:true})}
-function goPlace(id){hunt=null;if(S.set.last!==id)setS('last',id);travel(id);const c=$('#places [aria-current]');if(c)$('#places').scrollLeft=c.offsetLeft-$('#places').clientWidth/2+c.offsetWidth/2;scrollTo({top:0});panFrom()}
+function goPlace(id){hunt=null;if(S.set.last!==id){S.set={...S.set,last:id};save()}travel(id);const c=$('#places [aria-current]');if(c)$('#places').scrollLeft=c.offsetLeft-$('#places').clientWidth/2+c.offsetWidth/2;scrollTo({top:0});panFrom()}
 // What you can do in this place. The first thing not yet done today is marked as next.
 function paintVisit(){const el=$('#visit');el.hidden=place==='home'||!!hunt;if(el.hidden)return put(el,'');
  const who=hostOf(place),all=placeWords(place).length,n=metIn(place),left=all-n,sim=similarAt(place).length,old=placeWords(place).filter(w=>known(w.id)&&homeOf(w.id)!==place),hosts=[...new Set(TALKS.filter(t=>!t.story).map(t=>t.who))].filter(x=>PEOPLE[x].place===place);
@@ -36,7 +36,7 @@ function paintVisit(){const el=$('#visit');el.hidden=place==='home'||!!hunt;if(e
  <div class="todo">${acts.map(a=>`<button data-act="${a[0]==='similar'?'similar-here':'visit-'+a[0]}" class="${a===next?'next':''}"><strong>${a[1]}</strong><small>${a[0]!=='shop'&&did(a[0],place)?'✓ Done today'+(a[0]==='meet'?`, ${left} left`:''):a[2]}</small>${a===next?'<i>Next</i>':''}</button>`).join('')}</div>
  ${old.length?`<details class="old"><summary>You already know ${old.length} of these words from elsewhere</summary><p>${old.map(w=>`${esc(w.rom)} <small>(${fromWhere(w.id)})</small>`).join(', ')}</p></details>`:''}`)}
 const level=()=>{const n=WORDS.filter(w=>known(w.id)).length;return S.q.q>6||n>180?3:S.q.q>2||n>60?2:1}; // how hard the orders are
-const placeName=id=>id==='farm'?'farm':PLACES.find(p=>p.id===id).name.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase());
+const placeName=id=>id==='farm'?'farm':id==='common'?'everyday words':PLACES.find(p=>p.id===id).name.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase());
 const placeAt=id=>id==='common'?'among the everyday words':PLACES.find(p=>p.id===id).at||(id==='farm'?'on the farm':`at the ${placeName(id)}`);
 const need=s=>s.n||1;
 const stepText=s=>s.t==='meet'?`Learn ${s.n} words for the ${placeName(s.place)}`:s.t==='hunt'?`Find ${s.n} things ${placeAt(s.place)}`:s.t==='talk'?`Talk to ${PEOPLE[TALKS.find(t=>t.id===s.id).who].name}: ${TALKS.find(t=>t.id===s.id).goal}`:s.t==='order'?`Fill ${s.n} orders for ${PEOPLE[s.who].name}`:s.t==='letter'?'Learn one Thai symbol':s.t==='where'?`Listen, and find lost things ${placeAt(s.place)}`:s.t==='fault'?`Say what’s broken ${placeAt(s.place)}`:s.t==='shop'?'Buy something for your flat':`Review ${s.n} words`;
@@ -45,7 +45,7 @@ let qNews='';
 // Some steps may already be satisfied when you reach them, such as words met earlier.
 function settle(){const s=qStep();if(!s)return;if(s.t==='meet')S.q.n=Math.max(S.q.n,metIn(s.place));if(s.t==='letter'&&nextLetter()<0)S.q.n=need(s);
  if(S.q.n>=need(s)){S.q={q:S.q.q,s:S.q.s+1,n:0};qNews='Quest step done.';settle()}}
-function progress(t,id,n=1){tellTale(t,id,n);const s=qStep();if(!s||s.t!==t)return;if(t==='talk'?s.id!==id:t==='hunt'||t==='meet'?s.place!==id:t==='order'?s.who!==id:0)return;S.q={...S.q,n:S.q.n+n};settle();save()}
+function progress(t,id,n=1){goalTick();tellTale(t,id,n);const s=qStep();if(!s||s.t!==t)return;if(t==='talk'?s.id!==id:t==='hunt'||t==='meet'?s.place!==id:t==='order'?s.who!==id:0)return;S.q={...S.q,n:S.q.n+n};settle();save()}
 const qFoot=()=>{const q=quest(),m=taleNews||qNews,tale=taleStarted()&&(taleNews||!qNews&&(CITY.has(place)||place==='home')),c=tale?'soft wide':'go';qNews=taleNews='';return `${m?`<p class="qnews" role="status">${m}</p>`:''}${tale?`<button class="go" data-act="story">Story: ${esc(taleVerb().replace(/^./,c=>c.toLowerCase()))}</button>`:''}${CITY.has(place)||place==='home'?`<button class="${c}" data-act="${place==='home'?'home':'area'}" data-id="${place==='home'?'':areaOf(place)}">Choose where to go next</button>`:q&&!tale?`<button class="go" data-act="quest">${qStep()?`Quest: ${stepVerb[qStep().t].toLowerCase()}`:S.q.s<0?'See the next quest':`Return to ${esc(PEOPLE[q.who].name)}`}</button>`:''}<button class="soft wide" data-act="close">${place==='home'?'Close':'Stay here'}</button>`};
 const steps=(q,at)=>`<ol class="steps">${q.steps.map((s,i)=>`<li class="${i<at?'did':i===at?'at':''}">${esc(stepText(s))}${i===at&&need(s)>1?` <b>${S.q.n}/${need(s)}</b>`:''}</li>`).join('')}</ol>`;
 function paintQuest(){const q=quest(),el=$('#quest');if(hunt||place==='home'||CITY.has(place)||taleStarted()&&taleEp().village){el.hidden=true;return}el.hidden=false;
@@ -84,7 +84,7 @@ const tapped=(k,th)=>RW.find(w=>wkey(w.rom)===k&&th.includes(w.th))||(DICT[k]||[
 function keepWord(b){const d={...b.closest('.taps').dataset},el=b.closest('.taps').querySelector('.w[aria-expanded=true]'),x=el&&tapped(wkey(wordOf(el)),d.th);if(!x)return;
  const w=x.id?x:allWords().find(m=>m.th===x.th),soon=id=>{for(const s of ['hear','say']){const k=id+'.'+s,c=S.cards[k];S.cards[k]=c?{...c,due:Math.min(c.due,now()),t:now()}:fresh()}};let t='It will come up in your next review.';
  if(w&&known(w.id)){soon(w.id);t='You’ve met this one, so it will come round again soon.'}else if(w)introduce(w,place==='home'?w.place:place);
- else{const id='m'+now();S.mine[id]={th:x.th,rom:el.textContent,en:x.en,ex:d.th,exr:d.rom,exe:d.en,t:now()};S.intro[id]=now();S.cards[id+'.hear']=fresh();S.cards[id+'.say']=fresh(now()+10*MIN)}
+ else{const id='m'+now();S.mine[id]={th:x.th,rom:wordOf(el),en:x.en,ex:d.th,exr:d.rom,exe:d.en,t:now()};S.intro[id]=now();S.cards[id+'.hear']=fresh();S.cards[id+'.say']=fresh(now()+10*MIN)}
  save();b.outerHTML=`<span class="hint">${t}</span>`}
 function askLine(b){const d=b.closest('.taps').dataset;if(!Object.values(S.tutor).some(x=>!x.gone&&x.th===d.th))addTutor(d);b.outerHTML='<span class="hint">On your tutor list, in the menu.</span>'}
 // The line a word came from, with the word left out. It helps for the first few goes, then you're on your own.

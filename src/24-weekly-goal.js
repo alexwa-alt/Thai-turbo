@@ -8,7 +8,7 @@ const WG_WHAT={any:['Anything you finish','A review, a symbol, a chat, a story, 
  say:['Speaking','A conversation, a story told aloud or a mission',k=>WG_SAY.test(k)||k.endsWith('.talk')],extra:['Extra practice','Anything finished from the Extra practice list',k=>!WG_WORDS.test(k)&&!/^(talk|e_)|\./.test(k)]};
 const wgSet=()=>{const g=keep('goal.set');return {n:g.n,what:WG_WHAT[g.what]?g.what:'any'}};
 // Learning a symbol and the check of what has stuck keep their own dates, so they are looked up there.
-function wgDid(d,what=wgSet().what){const x=S.days[d]||{};if(Object.keys(x).some(k=>x[k]&&WG_WHAT[what][2](k)))return true;
+function wgDid(d,what=wgSet().what){const x=S.days[d]||{};if(Object.keys(x).some(k=>k!=='nudged'&&x[k]&&WG_WHAT[what][2](k)))return true;
  return what==='any'&&Object.values(S.gr).some(g=>g.first===d)||/any|extra/.test(what)&&(keep('check.log').l||[]).some(r=>r.d===d)}
 const wgCount=w=>w.filter(d=>wgDid(d)).length, wgDays=n=>`${n} ${n===1?'day':'days'}`;
 const wgDots=w=>`<span class="wgdots" role="img" aria-label="${w.some(d=>wgDid(d))?'Practised on '+w.map((d,i)=>wgDid(d)?['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i]:'').filter(Boolean).join(', '):'A week from Monday to Sunday'}">${w.map((d,i)=>`<i class="${wgDid(d)?'on':''} ${d===today()?'now':''}"></i>`).join('')}</span>`;

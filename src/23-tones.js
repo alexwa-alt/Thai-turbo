@@ -59,5 +59,5 @@ function tnList(){const ok=tnPass(tnVoice());sheet('tones-list','Compare the ton
 feature({id:'tones',title:'Hearing tones',group:'Listening',sub:()=>tnPass(tnVoice())?'Same sound, different word':'Starts with a check of the voice',start:tnHome,act:{tones:tnHome,'tones-check':tnCheck,'tones-result':tnResult,'tones-which':tnWhich,'tones-spot':tnSpot,'tones-list':tnList,
  'tones-hear':b=>{const i=+b.dataset.i,x=tnc.l[i];if(!x.heard){x.heard=1;tnRedo(i,'.spk')}say(x.w.th)},
  'tones-mark':b=>{const i=+b.dataset.i,k=+b.dataset.k;tnc.l[i].ok=k;tnRedo(i,`[data-k="${k}"]`);tnCount()},
- 'tones-swap':b=>{const i=+b.dataset.i,t=tnc.l[i].w.t;tnc.l[i]={w:tnWord(tnc.spare[t].shift())};tnRedo(i,'.spk')},
+ 'tones-swap':b=>{const i=+b.dataset.i,t=tnc.l[i].w.t;if(!tnc.spare[t].length)return;tnc.l[i]={w:tnWord(tnc.spare[t].shift())};tnc.l.forEach((x,j)=>j!==i&&x.w.t===t&&tnRedo(j,'none'));tnRedo(i,'.spk')},
  'tones-voice':b=>{setS('voice',b.dataset.v);audioFailed=false;tnPass(tnVoice())?tnHome():tnCheck()}}});

@@ -10,10 +10,11 @@ const msNoteKey=()=>local.who()?MS_KEY+'.'+local.who():MS_KEY;
 function msNotes(){const k=msNoteKey();let n=local.get(k);if(!n&&k!==MS_KEY){n=local.get(MS_KEY);if(n)try{localStorage.setItem(k,JSON.stringify(n));localStorage.removeItem(MS_KEY)}catch{}}return n||{}}
 function msNote(k,t){const n=msNotes();if(t)n[k]=t.slice(0,300);else delete n[k];try{localStorage.setItem(msNoteKey(),JSON.stringify(n));return true}catch{return false}}
 // The next one: never the one just swapped, new ones first, then those longest ago. The week decides, so two devices offer the same.
-function msChoose(not=[]){const l=msLog(),last=id=>l.findLastIndex(x=>x.id===id),pool=msAll().filter(m=>!not.includes(m.id)),fresh=pool.filter(m=>last(m.id)<0),from=fresh.length?fresh:pool.sort((a,b)=>last(a.id)-last(b.id)).slice(0,10);
+function msChoose(not=[]){const l=msLog(),last=id=>l.findLastIndex(x=>x.id===id),left=msAll().filter(m=>!not.includes(m.id)),pool=left.length?left:msAll(),fresh=pool.filter(m=>last(m.id)<0),from=fresh.length?fresh:pool.sort((a,b)=>last(a.id)-last(b.id)).slice(0,10);
  const seed=[...msWeek()+not.length+l.length].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);return from[seed%from.length].id}
 const msTake=id=>msPut([...msLog(),{k:now().toString(36)+'-'+msLog().length,w:msWeek(),id}]);
 let msOff=[], msSee='';
+document.addEventListener('input',e=>{if(e.target.id==='msnote')msNote(msSee||msNow().k,e.target.value.trim())}); // kept while typing
 function msStart(){if(!msNow()||!msFind(msNow().id))msTake(msChoose());msSee='';msPaint()}
 const msDate=w=>new Date(w+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'});
 function msPaint(){const l=msLog(),x=msSee?l.find(e=>e.k===msSee):msNow(),m=msFind(x.id),cur=!msSee,note=msNotes()[x.k]||'',past=l.filter(e=>e!==msNow()&&msFind(e.id)).length;
@@ -23,7 +24,7 @@ function msPaint(){const l=msLog(),x=msSee?l.find(e=>e.k===msSee):msNow(),m=msFi
  <h3>How did it go?</h3><div class="row3">${Object.entries(MS_HOW).map(([k,t])=>`<button data-act="mission-how" data-v="${k}" aria-pressed="${x.how===k}" class="${x.how===k?'yes':''}">${t}</button>`).join('')}</div>
  ${x.how?`<p class="hint" role="status">${{did:'Good. That’s real Thai with a real person.',tried:'Trying counts. Whatever they said back is worth remembering.',no:'That’s fine. It stays in your list if you want it later.'}[x.how]}</p><label class="msnote" for="msnote">A note for yourself, if you like<textarea id="msnote" rows="3" maxlength="300" placeholder="What they said, or a word you needed">${esc(note)}</textarea></label><p class="hint" id="mskept" role="status">Your note stays in this browser and isn’t sent anywhere.</p><button class="go" data-act="mission-note">Save</button>${cur?'<button class="soft wide" data-act="mission-another">Take another one</button>':''}`:''}
  ${past||!cur?`<button class="soft wide" data-act="mission-log">Past missions</button>`:''}`)}
-function msHow(b){const v=b.dataset.v,l=msLog(),k=msSee||msNow().k,x=l.find(e=>e.k===k),t=$('#msnote')?.value.trim(),counts=v!=='no'&&!x.paid;if(t!==undefined)msNote(k,t);
+function msHow(b){const v=b.dataset.v,l=msLog(),k=msSee||msNow().k,x=l.find(e=>e.k===k),t=$('#msnote')?.value.trim(),counts=v!=='no'&&!l.some(e=>e.w===x.w&&e.paid);if(t!==undefined)msNote(k,t);
  msPut(l.map(e=>e.k===k?{...e,how:v,...(v!=='no'?{paid:1}:{})}:e));if(counts){reward(10);bump('mission');goalTick('mission');save();render()}
  const y=$('#body').scrollTop;msPaint();$('#body').scrollTop=y;const n=$(`#body [data-act=mission-how][data-v=${v}]`);n.focus({preventScroll:true});$('#body .go')?.scrollIntoView({block:'nearest'})}
 function msSwap(){const x=msNow();msOff.push(x.id);const all=msAll().length;if(msOff.length>=all)msOff=[x.id];msPut(msLog().map(e=>e.k===x.k?{...e,id:msChoose(msOff)}:e));msPaint()}

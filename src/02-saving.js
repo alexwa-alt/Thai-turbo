@@ -2,8 +2,12 @@
 const blank=()=>({v:1,cards:{},sort:{},intro:{},gr:{},own:{},days:{},fixes:{},tutor:{},mine:{},talks:{},x:{},seen:{},q:{q:0,s:-1,n:0},st:{},earn:0,spent:0,set:{subs:true,voice:'auto',rate:.85,signs:false,t:0}});
 let S=blank(), ref=null, remoteRead=false, saving=false, dirty=false, timer=0, syncNote='Saving on this device only';
 const KEY='naa-dee-v1';
+// Two copies of what an activity keeps for itself: the newer one wins item by item, and nothing finished on either device is dropped.
+function mergeX(x,y){if(!x||!y)return x||y;const [old,nu]=(y.t||0)>(x.t||0)?[x,y]:[y,x],o={...old,...nu};if(old.by&&nu.by)o.by={...old.by,...nu.by};
+ if(old.l&&nu.l){const id=r=>r.k||JSON.stringify(r),has=new Set(nu.l.map(id)),at=r=>r.w||r.d||'';o.l=[...old.l.filter(r=>!has.has(id(r))),...nu.l];if(o.l.length>nu.l.length)o.l.sort((a,b)=>at(a)<at(b)?-1:at(a)>at(b)?1:0)}return o}
 function merge(a,b){const o=blank();if(!a)return b;if(!b)return a;
- for(const k of ['cards','sort','gr','fixes','tutor','mine','talks','x'])for(const i of new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})])){const x=a[k]?.[i],y=b[k]?.[i];o[k][i]=!x?y:!y?x:(y.t||0)>(x.t||0)?y:x}
+ for(const k of ['cards','sort','gr','fixes','tutor','mine','talks'])for(const i of new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})])){const x=a[k]?.[i],y=b[k]?.[i];o[k][i]=!x?y:!y?x:(y.t||0)>(x.t||0)?y:x}
+ for(const i of new Set([...Object.keys(a.x||{}),...Object.keys(b.x||{})]))o.x[i]=mergeX(a.x?.[i],b.x?.[i]);
  for(const s of [a,b])for(const i in s.seen||{}){o.seen[i]??={};for(const p in s.seen[i])o.seen[i][p]=Math.max(o.seen[i][p]||0,s.seen[i][p])}
  for(const k of ['intro','own'])for(const s of [a,b])for(const i in s[k]||{})o[k][i]=Math.min(o[k][i]||Infinity,s[k][i]);
  for(const s of [a,b])for(const d in s.days||{}){o.days[d]??={};for(const n in s.days[d])o.days[d][n]=Math.max(o.days[d][n]||0,s.days[d][n])}
@@ -14,6 +18,9 @@ function merge(a,b){const o=blank();if(!a)return b;if(!b)return a;
 // The bedside lamp once shared its id with the temple lantern: keep it for anyone who bought it.
 // What you did in each place is only needed day by day for a couple of months. After that one shared record, "past", is enough.
 function tidy(s){const old=now()-60*DAY;for(const d in s.days){if(d==='past'||!(Date.parse(d)<old))continue;for(const k in s.days[d])if(k.includes('.')){(s.days.past??={})[k]=1;delete s.days[d][k]}}
+ for(const m of Object.values(s.mine))if(/[฀-๿]/.test(m.rom||''))m.rom=m.rom.replace(/[฀-๿]+/g,'');
+ // Anyone who said they read Thai already can read the symbols added since.
+ const at=LETTERS.slice(0,24);if(at.every(l=>s.gr[l.c]?.kept&&!s.gr[l.c].first))for(const l of LETTERS)s.gr[l.c]??={ok:3,met:1,kept:1,t:now()};
  if(s.own.kohmfai){s.own.kohmhua??=s.own.kohmfai;delete s.own.kohmfai}if(s.set.goal==='kohmfai')s.set={...s.set,goal:'kohmhua'};return s}
 const local={get(k=KEY){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},put(k=KEY){try{localStorage.setItem(k,JSON.stringify(S))}catch{}},who(id){try{return id?localStorage.setItem(KEY+'-who',id):localStorage.getItem(KEY+'-who')}catch{return null}}};
 // The online copy may hold 256 KB at most, and review cards written out in full would pass that. So each one travels as a short list

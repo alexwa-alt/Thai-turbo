@@ -18,7 +18,7 @@ const WAYS={m:{i:'phǒm',end:'khráb',th:'สวัสดีครับ ผม�
 const me=()=>WAYS[S.set.me]||WAYS.m;
 const THEIRS=new Set(['sathaanii','taangduan','sensign','laeghohng']); // examples said to you by someone else, so they stay as they are
 // The word lists are written with phǒm and khráb. This turns a line you would say into its chǎn and khâ version.
-function asShe(th,rom){const q=/ไหม(?!้)|ไหน|อะไร|หรือเปล่า|เท่าไหร่|เมื่อไหร่|กี่|ยังไง|ใคร|ทำไม|เหรอ|หรือยัง/.test(th),self=/(^|\s)ph?ǒm(?=\s|$)/g,mine=self.test(rom);
+function asShe(th,rom){const q=/ไหม(?!้)|ไหน|อะไร|หรือเปล่า|เท่าไหร่|เมื่อไหร่|กี่|ยังไง|ใคร|ทำไม|เหรอ|หรือยัง|ซ้ายหรือขวา/.test(th),self=/(^|\s)ph?ǒm(?![\p{L}\p{M}-])/gu,mine=self.test(rom);
  return [(mine?th.replaceAll('ผม','ฉัน'):th).replaceAll('นะครับ','นะคะ').replaceAll('ครับ',q?'คะ':'ค่ะ'),rom.replace(self,'$1chǎn').replaceAll('ná khráb','ná khá').replaceAll('khráb',q?'khá':'khâ')]}
 let spoken='m';
 function speakAs(){const k=S.set.me==='f'?'f':'m';if(k===spoken)return;spoken=k;for(const w of RW){if(!w.ex||!w.exr||THEIRS.has(w.id))continue;w.own??=[w.ex,w.exr];[w.ex,w.exr]=k==='f'?asShe(...w.own):w.own}}
@@ -33,8 +33,12 @@ const service=n=>hosted()?claude.use(n):Promise.resolve(null);
 const blank=()=>({v:1,cards:{},sort:{},intro:{},gr:{},own:{},days:{},fixes:{},tutor:{},mine:{},talks:{},x:{},seen:{},q:{q:0,s:-1,n:0},st:{},earn:0,spent:0,set:{subs:true,voice:'auto',rate:.85,signs:false,t:0}});
 let S=blank(), ref=null, remoteRead=false, saving=false, dirty=false, timer=0, syncNote='Saving on this device only';
 const KEY='naa-dee-v1';
+// Two copies of what an activity keeps for itself: the newer one wins item by item, and nothing finished on either device is dropped.
+function mergeX(x,y){if(!x||!y)return x||y;const [old,nu]=(y.t||0)>(x.t||0)?[x,y]:[y,x],o={...old,...nu};if(old.by&&nu.by)o.by={...old.by,...nu.by};
+ if(old.l&&nu.l){const id=r=>r.k||JSON.stringify(r),has=new Set(nu.l.map(id)),at=r=>r.w||r.d||'';o.l=[...old.l.filter(r=>!has.has(id(r))),...nu.l];if(o.l.length>nu.l.length)o.l.sort((a,b)=>at(a)<at(b)?-1:at(a)>at(b)?1:0)}return o}
 function merge(a,b){const o=blank();if(!a)return b;if(!b)return a;
- for(const k of ['cards','sort','gr','fixes','tutor','mine','talks','x'])for(const i of new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})])){const x=a[k]?.[i],y=b[k]?.[i];o[k][i]=!x?y:!y?x:(y.t||0)>(x.t||0)?y:x}
+ for(const k of ['cards','sort','gr','fixes','tutor','mine','talks'])for(const i of new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})])){const x=a[k]?.[i],y=b[k]?.[i];o[k][i]=!x?y:!y?x:(y.t||0)>(x.t||0)?y:x}
+ for(const i of new Set([...Object.keys(a.x||{}),...Object.keys(b.x||{})]))o.x[i]=mergeX(a.x?.[i],b.x?.[i]);
  for(const s of [a,b])for(const i in s.seen||{}){o.seen[i]??={};for(const p in s.seen[i])o.seen[i][p]=Math.max(o.seen[i][p]||0,s.seen[i][p])}
  for(const k of ['intro','own'])for(const s of [a,b])for(const i in s[k]||{})o[k][i]=Math.min(o[k][i]||Infinity,s[k][i]);
  for(const s of [a,b])for(const d in s.days||{}){o.days[d]??={};for(const n in s.days[d])o.days[d][n]=Math.max(o.days[d][n]||0,s.days[d][n])}
@@ -45,6 +49,9 @@ function merge(a,b){const o=blank();if(!a)return b;if(!b)return a;
 // The bedside lamp once shared its id with the temple lantern: keep it for anyone who bought it.
 // What you did in each place is only needed day by day for a couple of months. After that one shared record, "past", is enough.
 function tidy(s){const old=now()-60*DAY;for(const d in s.days){if(d==='past'||!(Date.parse(d)<old))continue;for(const k in s.days[d])if(k.includes('.')){(s.days.past??={})[k]=1;delete s.days[d][k]}}
+ for(const m of Object.values(s.mine))if(/[฀-๿]/.test(m.rom||''))m.rom=m.rom.replace(/[฀-๿]+/g,'');
+ // Anyone who said they read Thai already can read the symbols added since.
+ const at=LETTERS.slice(0,24);if(at.every(l=>s.gr[l.c]?.kept&&!s.gr[l.c].first))for(const l of LETTERS)s.gr[l.c]??={ok:3,met:1,kept:1,t:now()};
  if(s.own.kohmfai){s.own.kohmhua??=s.own.kohmfai;delete s.own.kohmfai}if(s.set.goal==='kohmfai')s.set={...s.set,goal:'kohmhua'};return s}
 const local={get(k=KEY){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},put(k=KEY){try{localStorage.setItem(k,JSON.stringify(S))}catch{}},who(id){try{return id?localStorage.setItem(KEY+'-who',id):localStorage.getItem(KEY+'-who')}catch{return null}}};
 // The online copy may hold 256 KB at most, and review cards written out in full would pass that. So each one travels as a short list
@@ -96,12 +103,17 @@ const learnt=c=>knows(c)&&(!S.gr[c].first||!!S.gr[c].kept);
 function openRung(l){if(!knows(l.c))return;const rs=rungs(l),i=rs.findIndex(s=>!S.cards[l.c+'.'+s]);if(i<0||rs[i]==='lwrite'&&S.gr[l.c].first&&run(l.c,'lfind')<2)return;S.cards[l.c+'.'+rs[i]]=fresh(now()+8*60*MIN)}
 function climb(c,s,ok){S.gr[c]={...S.gr[c],r:{...S.gr[c]?.r,[s]:ok?run(c,s)+1:0},t:now()};if(ok){if(S.gr[c].first&&S.gr[c].first!==today())S.gr[c].kept=1;openRung(LETTERS.find(l=>l.c===c))}}
 // Symbols that are easy to mix up. Some are not taught yet, but they make good decoys when you search for one.
-const LOOK=['บปษ','ดคตศ','ถภก','ผฝพฟ','ขชซบ','ทหมน','วรธ','อฮ','ลส','งวจ','ยญผ','เแ','\u0e35\u0e34\u0e37\u0e36','ไใโ','\u0e39\u0e38','\u0e48\u0e49\u0e4a\u0e4b','าว'], twins=c=>new Set(LOOK.filter(g=>g.includes(c)).join('').replaceAll(c,''));
-const char=c=>/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/.test(c)?`<span class="car">อ${c}</span>`:c;
+const LOOK=['บปษ','ดคตศ','ถภก','ผฝพฟ','ขชซบ','ทหมน','วรธ','อฮ','ลส','งวจ','ยญผ','เแ','\u0e35\u0e34\u0e37\u0e36','ไใโ','\u0e39\u0e38','\u0e48\u0e49\u0e4a\u0e4b','าว','ณถฌ','\u0e31\u0e49\u0e4c','\u0e47\u0e49\u0e4a'];
+// One way only: ำ is easy to take for า, but a grid that asks for every า shouldn’t hold one that is part of ำ.
+const LOOK1={'\u0e33':'าะ','ณ':'น'}, twins=c=>new Set((LOOK.filter(g=>g.includes(c)).join('')+(LOOK1[c]||'')).replaceAll(c,''));
+// Symbols that can’t stand alone: they are shown on a silent อ
+const HUNG=/[\u0e31\u0e33-\u0e3a\u0e47-\u0e4e]/;
+const char=c=>HUNG.test(c)?`<span class="car">อ${c}</span>`:c;
 // Wrong answers for a symbol: look-alikes you have met, then others you have met, and only then the next few to be taught.
-function decoys(l,f,ok=()=>true){const t=twins(l.c),m=shuffle(LETTERS.filter(x=>x!==l&&met(x.c)&&ok(x))),a=[...m.filter(x=>t.has(x.c)),...m.filter(x=>!t.has(x.c)&&!x.kind===!l.kind),...m.filter(x=>!t.has(x.c)&&!x.kind!==!l.kind)],own=others(a,f,l,3);
+function decoys(l,f,ok=()=>true){const sort=x=>x.kind?sounded(x)?1:2:0,t=twins(l.c),m=shuffle(LETTERS.filter(x=>x!==l&&met(x.c)&&ok(x))),a=[...m.filter(x=>t.has(x.c)),...m.filter(x=>!t.has(x.c)&&sort(x)===sort(l)),...m.filter(x=>!t.has(x.c)&&sort(x)!==sort(l))],own=others([],f,l,3,a);
  return own.length>1?own:[...own,...others(LETTERS.filter(x=>x!==l&&!met(x.c)&&ok(x)).slice(0,4),f,l,2-own.length)]}
 const FACES=['','sans','serif'], lettering=(c,s)=>S.set.signs?'sans':run(c,s)>1?FACES[Math.random()*3|0]:'';
+const KIND={vowel:'a vowel',tone:'a tone mark',short:'a mark that shortens',silent:'a mark that silences'}, sounded=l=>!l.kind||l.kind==='vowel'; // the other kinds change a sound but have none of their own
 const meansOf=l=>l.of?`${esc(l.name.split(' ')[1])} means ${esc(l.of)}`:'';
 const readableBy=(w,f)=>w.syl.length>0&&w.syl.every(s=>!s.hidden&&[...s.th].every(f));
 const readable=w=>readableBy(w,knows);
@@ -220,7 +232,7 @@ const keep=k=>S.x[k]||{}, setKeep=(k,o)=>{S.x[k]={...S.x[k],...o,t:now()};save()
 const checked=th=>!!self.MORE?.checked?.includes(th);
 const unsure=l=>!l||checked(l.th)?'':Object.values(S.tutor).some(x=>!x.gone&&x.th===l.th)?'<span class="unchk">On your tutor list</span>':`<button class="unchk" data-act="flag" data-th="${esc(l.th)}" data-rom="${esc(l.rom)}" data-en="${esc(l.en)}">Not checked yet</button>`;
 Object.assign(EXTRA,{flag:b=>{addTutor(b.dataset);b.outerHTML='<span class="unchk">On your tutor list</span>'},
- practice:()=>practice(),'visit-more':()=>practice(place),feat:async b=>{const f=FEATS.find(f=>f.id===b.dataset.id),p=b.dataset.p;try{if(!self.MORE)sheet('wait',f.title,'<p class="lead">Fetching it…</p>');await more();if(f.start)setKeep('try',{[f.id]:now()});p?f.startHere(p):f.start()}catch(e){sheet('wait',f.title,`<p class="err" role="alert">That didn’t load. Check your connection and try again.</p><button class="go" data-act="feat" data-id="${f.id}"${p?` data-p="${p}"`:''}>Try again</button>`)}},
+ practice:()=>practice(),'visit-more':()=>practice(place),feat:async b=>{const f=FEATS.find(f=>f.id===b.dataset.id),p=b.dataset.p,wait=!self.MORE;try{if(wait)sheet('wait',f.title,'<p class="lead">Fetching it…</p>');await more();if(wait&&screen!=='wait')return;if(f.start)setKeep('try',{[f.id]:now()});p?f.startHere(p):f.start()}catch(e){if(wait&&screen!=='wait')return;sheet('wait',f.title,`<p class="err" role="alert">That didn’t load. Check your connection and try again.</p><button class="go" data-act="feat" data-id="${f.id}"${p?` data-p="${p}"`:''}>Try again</button>`)}},
  try:b=>EXTRA.feat({dataset:{id:b.dataset.f}}),
  switches:()=>switches(),'switch':b=>{setS('off_'+b.dataset.id,on(b.dataset.id)?1:0);switches()}});
 const txt=x=>typeof x==='function'?x():x||'';
@@ -265,7 +277,7 @@ const bringBack=b=>{const th=b.querySelector('[lang=th]')?.textContent;if(!th||b
 
 // Listen first. The line stays hidden until asked for. shownLine remembers it while the screen is redrawn.
 let shownLine='';
-const listenFirst=(l,open)=>on('listen')&&S.set.lvl!=='new'&&!open&&!silent()&&shownLine!==l.th?`<div class="lf"><button class="link" data-act="show-line" data-th="${esc(l.th)}">Show the words</button><div hidden>${subs(l,1)}</div></div>`:subs(l,open);
+const listenFirst=(l,open)=>on('listen')&&S.set.lvl!=='new'&&!open&&!silent()&&shownLine!==l.th?`<div class="lf"><button class="link" data-act="show-line" data-th="${esc(l.th)}">Show the words</button><div hidden>${subs(l,1)}</div></div>`:subs(l,open||shownLine===l.th);
 EXTRA['show-line']=b=>{shownLine=b.dataset.th;b.nextElementSibling.hidden=false;b.remove()};
 
 // Another sentence each time a word comes round. MORE.ex rows: word id|Thai|romanised|English
@@ -308,7 +320,7 @@ function paintHome(){if(place!=='home')return;const A=AREAS[area],line=A?A.line:
  ${A?`<h3>${A.name}</h3>${area==='house'?goalLine():''}<div class="cards">${placesIn(area).map(placeCard).join('')}</div>`:`<h3 class="sec">Explore Thailand</h3><p class="secsub">Go anywhere you like, in any order.</p><div class="cards areas">${Object.keys(AREAS).map(areaCard).join('')}</div>${lastSpot()}`}<div class="daily"></div>`;
  if(h!==homeHtml){homeHtml=h;$('#home .where').innerHTML=h}paintLive($('#home .live'),area||'home',isNight())} // the picture is separate, so new progress never restarts it
 function goHome(a=''){hunt=null;place='home';area=AREAS[a]?a:'';if($('#sheet').open)closeSheet();else render();scrollTo({top:0});$('#home h2').tabIndex=-1;$('#home h2').focus({preventScroll:true})}
-function goPlace(id){hunt=null;if(S.set.last!==id)setS('last',id);travel(id);const c=$('#places [aria-current]');if(c)$('#places').scrollLeft=c.offsetLeft-$('#places').clientWidth/2+c.offsetWidth/2;scrollTo({top:0});panFrom()}
+function goPlace(id){hunt=null;if(S.set.last!==id){S.set={...S.set,last:id};save()}travel(id);const c=$('#places [aria-current]');if(c)$('#places').scrollLeft=c.offsetLeft-$('#places').clientWidth/2+c.offsetWidth/2;scrollTo({top:0});panFrom()}
 // What you can do in this place. The first thing not yet done today is marked as next.
 function paintVisit(){const el=$('#visit');el.hidden=place==='home'||!!hunt;if(el.hidden)return put(el,'');
  const who=hostOf(place),all=placeWords(place).length,n=metIn(place),left=all-n,sim=similarAt(place).length,old=placeWords(place).filter(w=>known(w.id)&&homeOf(w.id)!==place),hosts=[...new Set(TALKS.filter(t=>!t.story).map(t=>t.who))].filter(x=>PEOPLE[x].place===place);
@@ -317,7 +329,7 @@ function paintVisit(){const el=$('#visit');el.hidden=place==='home'||!!hunt;if(e
  <div class="todo">${acts.map(a=>`<button data-act="${a[0]==='similar'?'similar-here':'visit-'+a[0]}" class="${a===next?'next':''}"><strong>${a[1]}</strong><small>${a[0]!=='shop'&&did(a[0],place)?'✓ Done today'+(a[0]==='meet'?`, ${left} left`:''):a[2]}</small>${a===next?'<i>Next</i>':''}</button>`).join('')}</div>
  ${old.length?`<details class="old"><summary>You already know ${old.length} of these words from elsewhere</summary><p>${old.map(w=>`${esc(w.rom)} <small>(${fromWhere(w.id)})</small>`).join(', ')}</p></details>`:''}`)}
 const level=()=>{const n=WORDS.filter(w=>known(w.id)).length;return S.q.q>6||n>180?3:S.q.q>2||n>60?2:1}; // how hard the orders are
-const placeName=id=>id==='farm'?'farm':PLACES.find(p=>p.id===id).name.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase());
+const placeName=id=>id==='farm'?'farm':id==='common'?'everyday words':PLACES.find(p=>p.id===id).name.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase());
 const placeAt=id=>id==='common'?'among the everyday words':PLACES.find(p=>p.id===id).at||(id==='farm'?'on the farm':`at the ${placeName(id)}`);
 const need=s=>s.n||1;
 const stepText=s=>s.t==='meet'?`Learn ${s.n} words for the ${placeName(s.place)}`:s.t==='hunt'?`Find ${s.n} things ${placeAt(s.place)}`:s.t==='talk'?`Talk to ${PEOPLE[TALKS.find(t=>t.id===s.id).who].name}: ${TALKS.find(t=>t.id===s.id).goal}`:s.t==='order'?`Fill ${s.n} orders for ${PEOPLE[s.who].name}`:s.t==='letter'?'Learn one Thai symbol':s.t==='where'?`Listen, and find lost things ${placeAt(s.place)}`:s.t==='fault'?`Say what’s broken ${placeAt(s.place)}`:s.t==='shop'?'Buy something for your flat':`Review ${s.n} words`;
@@ -326,7 +338,7 @@ let qNews='';
 // Some steps may already be satisfied when you reach them, such as words met earlier.
 function settle(){const s=qStep();if(!s)return;if(s.t==='meet')S.q.n=Math.max(S.q.n,metIn(s.place));if(s.t==='letter'&&nextLetter()<0)S.q.n=need(s);
  if(S.q.n>=need(s)){S.q={q:S.q.q,s:S.q.s+1,n:0};qNews='Quest step done.';settle()}}
-function progress(t,id,n=1){tellTale(t,id,n);const s=qStep();if(!s||s.t!==t)return;if(t==='talk'?s.id!==id:t==='hunt'||t==='meet'?s.place!==id:t==='order'?s.who!==id:0)return;S.q={...S.q,n:S.q.n+n};settle();save()}
+function progress(t,id,n=1){goalTick();tellTale(t,id,n);const s=qStep();if(!s||s.t!==t)return;if(t==='talk'?s.id!==id:t==='hunt'||t==='meet'?s.place!==id:t==='order'?s.who!==id:0)return;S.q={...S.q,n:S.q.n+n};settle();save()}
 const qFoot=()=>{const q=quest(),m=taleNews||qNews,tale=taleStarted()&&(taleNews||!qNews&&(CITY.has(place)||place==='home')),c=tale?'soft wide':'go';qNews=taleNews='';return `${m?`<p class="qnews" role="status">${m}</p>`:''}${tale?`<button class="go" data-act="story">Story: ${esc(taleVerb().replace(/^./,c=>c.toLowerCase()))}</button>`:''}${CITY.has(place)||place==='home'?`<button class="${c}" data-act="${place==='home'?'home':'area'}" data-id="${place==='home'?'':areaOf(place)}">Choose where to go next</button>`:q&&!tale?`<button class="go" data-act="quest">${qStep()?`Quest: ${stepVerb[qStep().t].toLowerCase()}`:S.q.s<0?'See the next quest':`Return to ${esc(PEOPLE[q.who].name)}`}</button>`:''}<button class="soft wide" data-act="close">${place==='home'?'Close':'Stay here'}</button>`};
 const steps=(q,at)=>`<ol class="steps">${q.steps.map((s,i)=>`<li class="${i<at?'did':i===at?'at':''}">${esc(stepText(s))}${i===at&&need(s)>1?` <b>${S.q.n}/${need(s)}</b>`:''}</li>`).join('')}</ol>`;
 function paintQuest(){const q=quest(),el=$('#quest');if(hunt||place==='home'||CITY.has(place)||taleStarted()&&taleEp().village){el.hidden=true;return}el.hidden=false;
@@ -365,7 +377,7 @@ const tapped=(k,th)=>RW.find(w=>wkey(w.rom)===k&&th.includes(w.th))||(DICT[k]||[
 function keepWord(b){const d={...b.closest('.taps').dataset},el=b.closest('.taps').querySelector('.w[aria-expanded=true]'),x=el&&tapped(wkey(wordOf(el)),d.th);if(!x)return;
  const w=x.id?x:allWords().find(m=>m.th===x.th),soon=id=>{for(const s of ['hear','say']){const k=id+'.'+s,c=S.cards[k];S.cards[k]=c?{...c,due:Math.min(c.due,now()),t:now()}:fresh()}};let t='It will come up in your next review.';
  if(w&&known(w.id)){soon(w.id);t='You’ve met this one, so it will come round again soon.'}else if(w)introduce(w,place==='home'?w.place:place);
- else{const id='m'+now();S.mine[id]={th:x.th,rom:el.textContent,en:x.en,ex:d.th,exr:d.rom,exe:d.en,t:now()};S.intro[id]=now();S.cards[id+'.hear']=fresh();S.cards[id+'.say']=fresh(now()+10*MIN)}
+ else{const id='m'+now();S.mine[id]={th:x.th,rom:wordOf(el),en:x.en,ex:d.th,exr:d.rom,exe:d.en,t:now()};S.intro[id]=now();S.cards[id+'.hear']=fresh();S.cards[id+'.say']=fresh(now()+10*MIN)}
  save();b.outerHTML=`<span class="hint">${t}</span>`}
 function askLine(b){const d=b.closest('.taps').dataset;if(!Object.values(S.tutor).some(x=>!x.gone&&x.th===d.th))addTutor(d);b.outerHTML='<span class="hint">On your tutor list, in the menu.</span>'}
 // The line a word came from, with the word left out. It helps for the first few goes, then you're on your own.
@@ -583,7 +595,7 @@ const strip=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]
 const spread=k=>{k=[...k];for(let i=1;i<k.length;i++)if(parts(k[i])[0]===parts(k[i-1])[0]){const j=k.findIndex((x,n)=>n>i&&parts(x)[0]!==parts(k[i])[0]);if(j>0)k.splice(i,0,k.splice(j,1)[0])}return k};
 function startSession(keys,title,isFresh){keys=(keys||due()).slice(0,isFresh?30:SESSION);if(!keys.length)return closeSheet();keys=spread(keys);ses={q:keys,i:0,right:0,seen:0,coins:0,title:title||'Review',again:{},fresh:isFresh};card()}
 // Wrong answers. "first" is used up before the rest of the pool, so the right answer is never the only familiar one.
-const others=(pool,f,right,n=3,first=[])=>{const out=[],seen=new Set([f(right)]);for(const x of [...first,...shuffle(pool)]){if(!seen.has(f(x))){seen.add(f(x));out.push(x)}if(out.length===n)break}return out};
+const others=(pool,f,right,n=3,first=[])=>{const out=[],seen=new Set([f(right)]);for(const x of [...first,...shuffle(pool)]){if(!seen.has(f(x))&&!(x.th&&x.th===right.th)){seen.add(f(x));out.push(x)}if(out.length===n)break}return out};
 // New words are tested against each other. Reviews use any words you have met. If there are too few, the newest words come next, then words from the same place.
 function rivals(w){const mates=shuffle([...new Set(ses.q.map(k=>parts(k)[0]))].map(word).filter(Boolean)),met=allWords().filter(x=>S.cards[x.id+'.hear']),recent=shuffle([...met].sort((a,b)=>(S.intro[b.id]||0)-(S.intro[a.id]||0)).slice(0,12)),near=shuffle(allWords().filter(x=>x.isNew&&x.place===w.place));
  return ses.fresh?[...mates,...recent,...near]:[...shuffle(met),...near]}
@@ -626,10 +638,10 @@ function sesDone(){const s=ses;if(s.les)return letterDone();save();render();shee
 let les=null;
 const pips=l=>`<i class="pips" aria-hidden="true">${rungs(l).map(x=>`<i class="${run(l.c,x)>1?'on':''}"></i>`).join('')}</i>`;
 const ladder=l=>`<ul class="ladder">${rungs(l).map(x=>`<li class="${run(l.c,x)>1?'on':S.cards[l.c+'.'+x]?'now':''}">${RUNG[x]}<small>${run(l.c,x)>1?'Steady':S.cards[l.c+'.'+x]?'Practising':'Comes later'}</small></li>`).join('')}</ul>`;
-function letterMenu(){sheet('letters','Thai symbols',`<p class="lead">A short lesson opens each symbol and unlocks the next. Get it right again on another day and it counts as learnt. The dots show the skills you’re steady at.</p><div class="lets">${LETTERS.map((l,i)=>letterOpen(i)?`<button data-act="letter" data-i="${i}" class="${learnt(l.c)?'yes':''}" aria-label="${esc(l.name)}${learnt(l.c)?', learnt':''}"><b lang="th">${glyph(l)}</b><small>${esc(l.s)}</small>${pips(l)}</button>`:`<button disabled><b>?</b><small>locked</small></button>`).join('')}</div>`)}
+function letterMenu(){const more=LETTERS.filter((l,i)=>!letterOpen(i)).length;sheet('letters','Thai symbols',`<p class="lead">A short lesson opens each symbol and unlocks the next. Get it right again on another day and it counts as learnt. The dots show the skills you’re steady at.</p><div class="lets">${LETTERS.filter((l,i)=>letterOpen(i)).map((l,i)=>`<button data-act="letter" data-i="${i}" class="${learnt(l.c)?'yes':''}" aria-label="${esc(l.name)}${learnt(l.c)?', learnt':''}"><b lang="th">${glyph(l)}</b><small>${esc(l.s)}</small>${pips(l)}</button>`).join('')}</div>${more?`<p class="hint">${more===1?'One more opens':more+' more open, one at a time,'} as you learn these.</p>`:''}`)}
 function letter(i){if(!letterOpen(i)){return toast('Learn the earlier symbols first.')}
- les={i,l:LETTERS[i]};const l=les.l,ex=RW.filter(w=>readableBy(w,c=>c===l.c||knows(c))&&w.th.includes(l.c)).slice(0,8);les.words=ex;
- sheet('letter',`Symbol ${i+1}: ${l.kind==='tone'?'a tone mark':l.kind==='vowel'?'a vowel':'a consonant'}`,`<div class="card"><div class="glyph">${glyph(l)}</div>${spk(l.say,1)}<p class="ans">${esc(l.s)}</p><p class="note">Its name is <b>${esc(l.name)}</b>${l.of&&run(l.c,'lname')<2?`<br><small>${meansOf(l)}</small>`:''}</p></div><p class="lead">${esc(l.tip)}</p>${l.mark?'<p class="hint">The round letter underneath is only there to hold the mark.</p>':''}<button class="go" data-act="trace">Trace it</button>${met(l.c)?`<button class="soft wide" data-act="spot">Skip to practice</button><h3>Your skills with it</h3>${ladder(l)}`:''}`);say(l.say)}
+ les={i,l:LETTERS[i]};const l=les.l,mine=w=>w.id.startsWith('r_')||!!S.intro[w.id],ex=RW.filter(w=>readableBy(w,c=>c===l.c||knows(c))&&w.th.includes(l.c)).sort((a,b)=>mine(b)-mine(a)).slice(0,8);les.words=ex;
+ sheet('letter',`Symbol ${i+1}: ${KIND[l.kind]||'a consonant'}`,`<div class="card"><div class="glyph">${glyph(l)}</div>${spk(l.say,1)}<p class="ans">${esc(l.s)}</p><p class="note">Its name is <b>${esc(l.name)}</b>${l.of&&run(l.c,'lname')<2?`<br><small>${meansOf(l)}</small>`:''}</p></div><p class="lead">${esc(l.tip)}</p>${l.mark?`<p class="hint">The round letter just holds ${l.c==='\u0e33'?'the ring':l.below?'it':'it up'}.</p>`:''}<button class="go" data-act="trace">Trace it</button>${met(l.c)?`<button class="soft wide" data-act="spot">Skip to practice</button><h3>Your skills with it</h3>${ladder(l)}`:''}`);say(l.say)}
 // A drawing pad for one symbol. guide: show the pale shape to follow. drawn: told when there is something on the pad.
 async function padFor(l,o){const pad=$('#pad');
  try{await document.fonts.load('300px "Noto Sans Thai Looped"','กี')}catch{}
@@ -647,8 +659,8 @@ async function padFor(l,o){const pad=$('#pad');
  pad.onpointerdown=e=>{if(o.shown)return;o.drawn?.(true);pad.setPointerCapture(e.pointerId);last=at(e);ix.beginPath();ix.moveTo(...last);ix.lineTo(last[0]+.1,last[1]);ix.stroke();draw()};
  pad.onpointermove=e=>{if(!last)return;const p=at(e);ix.beginPath();ix.moveTo(...last);ix.lineTo(...p);ix.stroke();last=p;draw()};
  pad.onpointerup=pad.onpointercancel=()=>{last=null};draw();
- return {ink,guide,m2,N,l,clear(){if(o.shown)return;ix.clearRect(0,0,N,N);o.drawn?.(false);draw()},reveal(){o.shown=true;draw()},data:()=>ix.getImageData(0,0,N,N).data}}
-async function trace(){const l=les.l;sheet('trace','Trace it',`<p class="ask">Follow the pale shape with your finger or mouse.${/[มนดปลตไรยอบวเงแขสห]/.test(l.c)?' Start at the small loop.':''}</p><canvas id="pad" width="560" height="560" aria-label="Tracing pad"></canvas><p id="tmsg" class="hint" role="status">Lift off and carry on as often as you need.</p><div class="row3"><button data-act="trace-clear">Clear</button><button data-act="spot" id="enough">Skip</button><button data-act="trace-check" class="yes">Check</button></div>`);
+ return {ink,guide,m2,N,l,trim:3.8*N/size,clear(){if(o.shown)return;ix.clearRect(0,0,N,N);o.drawn?.(false);draw()},reveal(){o.shown=true;draw()},data:()=>ix.getImageData(0,0,N,N).data}}
+async function trace(){const l=les.l;sheet('trace','Trace it',`<p class="ask">Follow the pale shape with your finger or mouse.${/[มนดปลตไรยอบวเงแขสหทคจใพชผโถณ\u0e31\u0e38\u0e39\u0e4c\u0e49]/.test(l.c)?' Start at the small loop.':/[ะ\u0e33]/.test(l.c)?' Start at the top.':''}</p><canvas id="pad" width="560" height="560" aria-label="Tracing pad"></canvas><p id="tmsg" class="hint" role="status">Lift off and carry on as often as you need.</p><div class="row3"><button data-act="trace-clear">Clear</button><button data-act="spot" id="enough">Skip</button><button data-act="trace-check" class="yes">Check</button></div>`);
  const p=await padFor(l,{guide:true,drawn:y=>{const b=$('#enough');b.textContent=y?'Close enough':'Skip';b.dataset.act=y?'trace-ok':'spot'}});if(!p)return; // once you have drawn something, you can pass it yourself
  const {guide,ink,m2,N}=p;les.clear=()=>{p.clear();$('#tmsg').textContent='Cleared.'};
  les.pass=t=>{$('#tmsg').textContent=t;$('#sheet').querySelectorAll('.row3 button').forEach(b=>b.disabled=true);say(l.say);setTimeout(()=>screen==='trace'&&les.l===l&&spot(),900)};
@@ -664,8 +676,8 @@ function spot(){const l=les.l,c=l.c;S.gr[c]={ok:okOf(c),...S.gr[c],met:1,t:now()
 let wpad=null;
 const symNote=l=>`<p class="note"><b lang="th">${glyph(l)}</b> ${esc(l.s)}, <b>${esc(l.name)}</b>${l.of&&run(l.c,'lname')<2?`<br><small>${meansOf(l)}</small>`:''}</p>`;
 function symCard(l,skill,T,opts){const big=c=>`<div class="card"><div class="glyph ${c}" lang="th">${glyph(l)}</div></div>`,tile=x=>`<b lang="th">${glyph(x)}</b>`,plain=x=>!x.kind;
- if(skill==='letter')return sheet('ses',T,`<p class="ask">Which sound is this?</p>${big(lettering(l.c,skill))}${opts(decoys(l,x=>x.s),x=>`<b>${esc(x.s)}</b>`,l)}`);
- if(skill==='lfind'){sheet('ses',T,`<p class="ask">Which symbol makes this sound?</p><div class="card"><p class="ans">${esc(l.s)}</p>${spk(l.say)}</div><div class="tiled">${opts(decoys(l,x=>x.s),tile,l)}</div>`);return say(l.say)}
+ if(skill==='letter')return sheet('ses',T,`<p class="ask">${sounded(l)?'Which sound is this?':'What is this mark?'}</p>${big(lettering(l.c,skill))}${opts(decoys(l,x=>x.s),x=>`<b>${esc(x.s)}</b>`,l)}`);
+ if(skill==='lfind'){sheet('ses',T,`<p class="ask">${sounded(l)?'Which symbol makes this sound?':'Which symbol is this?'}</p><div class="card"><p class="ans">${esc(l.s)}</p>${spk(l.say)}</div><div class="tiled">${opts(decoys(l,x=>x.s),tile,l)}</div>`);return say(l.say)}
  if(skill==='lname'){if(Math.random()<.5)return sheet('ses',T,`<p class="ask">What is this one called?</p>${big(lettering(l.c,skill))}${opts(decoys(l,x=>x.name,plain),x=>`<b>${esc(x.name)}</b>`,l)}`);
   sheet('ses',T,`<p class="ask">Which one is called this?</p><div class="card"><p class="ans">${esc(l.name)}</p>${spk(l.say)}</div><div class="tiled">${opts(decoys(l,x=>x.name,plain),tile,l)}</div>`);return say(l.say)}
  if(skill==='lspot'){const t=[...twins(l.c)],pool=shuffle([...new Set([...t,...decoys(l,x=>x.c).map(x=>x.c)])]).sort((a,b)=>t.includes(b)-t.includes(a)).slice(0,4),f=shuffle([...Array(9).keys()]),n=2+(Math.random()*2|0);
@@ -675,10 +687,12 @@ function symCard(l,skill,T,opts){const big=c=>`<div class="card"><div class="gly
 function tilesCheck(){const b=[...document.querySelectorAll('.grid button')],on=x=>x.getAttribute('aria-pressed')==='true',ok=b.every(x=>on(x)===(x.dataset.ok==='1')),k=ses.q[ses.i],l=LETTERS.find(l=>l.c===parts(k)[0]);if(!b.some(on))return toast('Tap the ones that match first.');
  for(const x of b){x.disabled=true;if(x.dataset.ok==='1')x.classList.add(on(x)?'yes':'missed');else if(on(x))x.classList.add('no')}
  $('#after').innerHTML=`<p class="note">${ok?'You found them all.':'Not quite. The ones you should have tapped are outlined in green.'}</p>${ok?symNote(l):`<p class="note">${esc(l.tip)}</p>`}<button class="go" data-act="next">Next</button>`;$('[data-act=next]').focus();say(l.say);score(k,ok?R.Good:R.Again)}
-const plainPic=c=>{const k=document.createElement('canvas');k.width=k.height=560;const x=k.getContext('2d');x.font='400 300px "Noto Sans Thai Looped"';x.fillText(c,130,400);return k};
-function writeCheck(give){if(!wpad)return;const l=wpad.l,k=ses.q[ses.i],m=give?{}:MARK(wpad.ink,wpad.guide,[...twins(l.c)].filter(c=>!/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/.test(c)).map(c=>[c,plainPic(c)]));if(m.empty)return void($('#tmsg').textContent='Draw it first, or choose I don’t know.');wpad.reveal();say(l.say);setTimeout(()=>$('#after')?.scrollIntoView({block:'end'}),0);
+// Small marks are printed thick for their size, so their rings close up when MARK shrinks them. Taking a little off all round keeps the rings open.
+const slim=(pic,by)=>{const k=document.createElement('canvas');k.width=k.height=pic.width;const x=k.getContext('2d');x.drawImage(pic,0,0);x.globalCompositeOperation='destination-in';for(let a=0;a<16;a++)x.drawImage(pic,by*Math.cos(a*Math.PI/8),by*Math.sin(a*Math.PI/8));return k};
+const plainPic=c=>{const k=document.createElement('canvas');k.width=k.height=560;const x=k.getContext('2d');x.font='400 300px "Noto Sans Thai Looped"';if(!HUNG.test(c))x.fillText(c,130,400);else{x.fillText('อ'+c,130,400);x.globalCompositeOperation='destination-out';x.lineWidth=6;x.fillText('อ',130,400);x.strokeText('อ',130,400);return slim(k,2.7)}return k};
+function writeCheck(give){if(!wpad)return;const l=wpad.l,k=ses.q[ses.i],m=give?{}:MARK(wpad.ink,l.mark?slim(wpad.guide,wpad.trim):wpad.guide,[...twins(l.c)].filter(c=>HUNG.test(c)===!!l.mark).map(c=>[c,plainPic(c)]));if(m.empty)return void($('#tmsg').textContent='Draw it first, or choose I don’t know.');wpad.reveal();say(l.say);setTimeout(()=>$('#after')?.scrollIntoView({block:'end'}),0);
  if(give||m.ok){$('#tmsg').textContent=give?'Here it is in green.':'Good match. The green shape is the printed one.';$('#after').innerHTML=`${give?`<p class="note">${esc(l.tip)}</p>`:symNote(l)}<button class="go" data-act="next">Next</button>`;$('[data-act=next]').focus();return score(k,give?R.Again:R.Good)}
- $('#tmsg').textContent=m.other?`That looks more like ${m.other} to me. Compare it with the green shape.`:'That looks different to me. Compare it with the green shape.';$('#after').innerHTML=`<p class="note">${esc(l.tip)}</p><div class="row2"><button data-act="grade" data-r="1">Not yet</button><button data-act="grade" data-r="3" class="yes">Close enough</button></div>`}
+ $('#tmsg').textContent=m.other?`That looks more like ${HUNG.test(m.other)?'อ'+m.other:m.other} to me. Compare it with the green shape.`:'That looks different to me. Compare it with the green shape.';$('#after').innerHTML=`<p class="note">${esc(l.tip)}</p><div class="row2"><button data-act="grade" data-r="1">Not yet</button><button data-act="grade" data-r="3" class="yes">Close enough</button></div>`}
 function letterDone(){const l=ses.les,c=l.c,was=knows(c),i=LETTERS.indexOf(l);if(!was){S.gr[c]={...S.gr[c],ok:3,first:today(),t:now()};progress('letter')}openRung(l);save();render();
  const chg=[...allWords(),...READS].filter(w=>w.syl.some(s=>s.rom.includes(':'+c+'}'))||(readable(w)&&w.th.includes(c))).slice(0,6);
  sheet('done',was?'Practice finished':'Lesson finished',`<div class="card"><div class="glyph sm">${glyph(l)}</div></div><p class="lead">${learnt(c)?'You’ve learnt this one. Reviews will keep it fresh.':'It will come back in your reviews. Get it right on another day and it counts as learnt.'}</p>${ladder(l)}${chg.length?`<h3>You’ll now see it in</h3><div class="chips">${chg.map(w=>`<button data-act="speak" data-t="${esc(w.th)}">${hy(w)}</button>`).join('')}</div>`:''}<div class="row2"><button data-act="${nextLetter()<0?'close':'letter-next'}">${nextLetter()<0?'Done':'Next symbol'}</button><button data-act="letters">All symbols</button></div>${qFoot()}`)}
@@ -844,7 +858,7 @@ const checkLog=()=>keep('check.log').l||[];
 function checkStart(){const l=checkLog(),last=l.at(-1),w=allWords().filter(w=>known(w.id)).length;
  const row=x=>`<tr><td>${esc(x.d)}</td>${['w','f','s'].map(k=>`<td>${x[k]?`${x[k][0]} of ${x[k][1]}`:'–'}</td>`).join('')}</tr>`;
  sheet('check','How am I doing?',`<p class="lead">A quick check of what has stuck: words you haven’t practised lately, everyday-speed lines and signs. No help and no coins, just an honest count. Every two months is plenty.</p>${l.length?`<table class="log"><thead><tr><th>Date</th><th>Words</th><th>Fast lines</th><th>Signs</th></tr></thead><tbody>${l.slice(-6).map(row).join('')}</tbody></table>`:''}${w<8?'<p class="hint">Meet at least eight words first.</p>':`<button class="go" data-act="check-go">${last?'Check again':'Take the first check'}</button>`}<button class="soft wide" data-act="practice">Back</button>`)}
-function checkGo(){const ws=shuffle(restful(CHK_WORDS).slice(0,CHK_WORDS)).map(w=>({k:'w',w})),fl=shuffle(self.MORE?.fast||[]).slice(0,10).map(f=>({k:'f',f})),sg=shuffle((self.MORE?.signs||[]).filter(s=>[...s.th].every(knows))).slice(0,10).map(s=>({k:'s',s}));
+function checkGo(){const ws=shuffle(restful(CHK_WORDS).slice(0,CHK_WORDS)).map(w=>({k:'w',w})),fl=shuffle(!silent()&&self.MORE?.fast||[]).slice(0,10).map(f=>({k:'f',f})),sg=shuffle((self.MORE?.signs||[]).filter(s=>[...s.th].every(knows))).slice(0,10).map(s=>({k:'s',s}));
  pc={q:[...ws,...fl,...sg],i:0,n:{}};for(const x of pc.q)pc.n[x.k]??=[0,0];checkCard()}
 function checkCard(){const x=pc.q[pc.i];if(!x)return checkEnd();let ask,body='',o;
  if(x.k==='w'){ask='What does this mean?';body=`<div class="card">${spk(x.w.th,1)}<div class="rom">${hy(x.w)}</div></div>`;o=[[esc(x.w.en),1],...others(allWords().filter(w=>known(w.id)),w=>w.en,x.w).map(w=>[esc(w.en),0])]}
@@ -975,7 +989,7 @@ function tnList(){const ok=tnPass(tnVoice());sheet('tones-list','Compare the ton
 feature({id:'tones',title:'Hearing tones',group:'Listening',sub:()=>tnPass(tnVoice())?'Same sound, different word':'Starts with a check of the voice',start:tnHome,act:{tones:tnHome,'tones-check':tnCheck,'tones-result':tnResult,'tones-which':tnWhich,'tones-spot':tnSpot,'tones-list':tnList,
  'tones-hear':b=>{const i=+b.dataset.i,x=tnc.l[i];if(!x.heard){x.heard=1;tnRedo(i,'.spk')}say(x.w.th)},
  'tones-mark':b=>{const i=+b.dataset.i,k=+b.dataset.k;tnc.l[i].ok=k;tnRedo(i,`[data-k="${k}"]`);tnCount()},
- 'tones-swap':b=>{const i=+b.dataset.i,t=tnc.l[i].w.t;tnc.l[i]={w:tnWord(tnc.spare[t].shift())};tnRedo(i,'.spk')},
+ 'tones-swap':b=>{const i=+b.dataset.i,t=tnc.l[i].w.t;if(!tnc.spare[t].length)return;tnc.l[i]={w:tnWord(tnc.spare[t].shift())};tnc.l.forEach((x,j)=>j!==i&&x.w.t===t&&tnRedo(j,'none'));tnRedo(i,'.spk')},
  'tones-voice':b=>{setS('voice',b.dataset.v);audioFailed=false;tnPass(tnVoice())?tnHome():tnCheck()}}});
 /* ---------- see your own voice: a mirror, not a test. Nothing is recorded, saved or sent: each slice of sound becomes one number, then is dropped ---------- */
 // Finds the pitch of a short stretch of voice (the YIN method): slide the sound along itself and see at which delay it matches best.
@@ -1024,7 +1038,7 @@ const WG_WHAT={any:['Anything you finish','A review, a symbol, a chat, a story, 
  say:['Speaking','A conversation, a story told aloud or a mission',k=>WG_SAY.test(k)||k.endsWith('.talk')],extra:['Extra practice','Anything finished from the Extra practice list',k=>!WG_WORDS.test(k)&&!/^(talk|e_)|\./.test(k)]};
 const wgSet=()=>{const g=keep('goal.set');return {n:g.n,what:WG_WHAT[g.what]?g.what:'any'}};
 // Learning a symbol and the check of what has stuck keep their own dates, so they are looked up there.
-function wgDid(d,what=wgSet().what){const x=S.days[d]||{};if(Object.keys(x).some(k=>x[k]&&WG_WHAT[what][2](k)))return true;
+function wgDid(d,what=wgSet().what){const x=S.days[d]||{};if(Object.keys(x).some(k=>k!=='nudged'&&x[k]&&WG_WHAT[what][2](k)))return true;
  return what==='any'&&Object.values(S.gr).some(g=>g.first===d)||/any|extra/.test(what)&&(keep('check.log').l||[]).some(r=>r.d===d)}
 const wgCount=w=>w.filter(d=>wgDid(d)).length, wgDays=n=>`${n} ${n===1?'day':'days'}`;
 const wgDots=w=>`<span class="wgdots" role="img" aria-label="${w.some(d=>wgDid(d))?'Practised on '+w.map((d,i)=>wgDid(d)?['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i]:'').filter(Boolean).join(', '):'A week from Monday to Sunday'}">${w.map((d,i)=>`<i class="${wgDid(d)?'on':''} ${d===today()?'now':''}"></i>`).join('')}</span>`;
@@ -1296,10 +1310,11 @@ const msNoteKey=()=>local.who()?MS_KEY+'.'+local.who():MS_KEY;
 function msNotes(){const k=msNoteKey();let n=local.get(k);if(!n&&k!==MS_KEY){n=local.get(MS_KEY);if(n)try{localStorage.setItem(k,JSON.stringify(n));localStorage.removeItem(MS_KEY)}catch{}}return n||{}}
 function msNote(k,t){const n=msNotes();if(t)n[k]=t.slice(0,300);else delete n[k];try{localStorage.setItem(msNoteKey(),JSON.stringify(n));return true}catch{return false}}
 // The next one: never the one just swapped, new ones first, then those longest ago. The week decides, so two devices offer the same.
-function msChoose(not=[]){const l=msLog(),last=id=>l.findLastIndex(x=>x.id===id),pool=msAll().filter(m=>!not.includes(m.id)),fresh=pool.filter(m=>last(m.id)<0),from=fresh.length?fresh:pool.sort((a,b)=>last(a.id)-last(b.id)).slice(0,10);
+function msChoose(not=[]){const l=msLog(),last=id=>l.findLastIndex(x=>x.id===id),left=msAll().filter(m=>!not.includes(m.id)),pool=left.length?left:msAll(),fresh=pool.filter(m=>last(m.id)<0),from=fresh.length?fresh:pool.sort((a,b)=>last(a.id)-last(b.id)).slice(0,10);
  const seed=[...msWeek()+not.length+l.length].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);return from[seed%from.length].id}
 const msTake=id=>msPut([...msLog(),{k:now().toString(36)+'-'+msLog().length,w:msWeek(),id}]);
 let msOff=[], msSee='';
+document.addEventListener('input',e=>{if(e.target.id==='msnote')msNote(msSee||msNow().k,e.target.value.trim())}); // kept while typing
 function msStart(){if(!msNow()||!msFind(msNow().id))msTake(msChoose());msSee='';msPaint()}
 const msDate=w=>new Date(w+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'});
 function msPaint(){const l=msLog(),x=msSee?l.find(e=>e.k===msSee):msNow(),m=msFind(x.id),cur=!msSee,note=msNotes()[x.k]||'',past=l.filter(e=>e!==msNow()&&msFind(e.id)).length;
@@ -1309,7 +1324,7 @@ function msPaint(){const l=msLog(),x=msSee?l.find(e=>e.k===msSee):msNow(),m=msFi
  <h3>How did it go?</h3><div class="row3">${Object.entries(MS_HOW).map(([k,t])=>`<button data-act="mission-how" data-v="${k}" aria-pressed="${x.how===k}" class="${x.how===k?'yes':''}">${t}</button>`).join('')}</div>
  ${x.how?`<p class="hint" role="status">${{did:'Good. That’s real Thai with a real person.',tried:'Trying counts. Whatever they said back is worth remembering.',no:'That’s fine. It stays in your list if you want it later.'}[x.how]}</p><label class="msnote" for="msnote">A note for yourself, if you like<textarea id="msnote" rows="3" maxlength="300" placeholder="What they said, or a word you needed">${esc(note)}</textarea></label><p class="hint" id="mskept" role="status">Your note stays in this browser and isn’t sent anywhere.</p><button class="go" data-act="mission-note">Save</button>${cur?'<button class="soft wide" data-act="mission-another">Take another one</button>':''}`:''}
  ${past||!cur?`<button class="soft wide" data-act="mission-log">Past missions</button>`:''}`)}
-function msHow(b){const v=b.dataset.v,l=msLog(),k=msSee||msNow().k,x=l.find(e=>e.k===k),t=$('#msnote')?.value.trim(),counts=v!=='no'&&!x.paid;if(t!==undefined)msNote(k,t);
+function msHow(b){const v=b.dataset.v,l=msLog(),k=msSee||msNow().k,x=l.find(e=>e.k===k),t=$('#msnote')?.value.trim(),counts=v!=='no'&&!l.some(e=>e.w===x.w&&e.paid);if(t!==undefined)msNote(k,t);
  msPut(l.map(e=>e.k===k?{...e,how:v,...(v!=='no'?{paid:1}:{})}:e));if(counts){reward(10);bump('mission');goalTick('mission');save();render()}
  const y=$('#body').scrollTop;msPaint();$('#body').scrollTop=y;const n=$(`#body [data-act=mission-how][data-v=${v}]`);n.focus({preventScroll:true});$('#body .go')?.scrollIntoView({block:'nearest'})}
 function msSwap(){const x=msNow();msOff.push(x.id);const all=msAll().length;if(msOff.length>=all)msOff=[x.id];msPut(msLog().map(e=>e.k===x.k?{...e,id:msChoose(msOff)}:e));msPaint()}
@@ -1322,10 +1337,10 @@ let walk=null;
 const waitFor=s=>new Promise(r=>setTimeout(r,s*1000));
 const sayEn=t=>new Promise(ok=>{try{const v=speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(!v)return ok(false);const u=new SpeechSynthesisUtterance(t.replace(/[;(].*/,''));u.voice=v;u.lang=v.lang;u.onend=()=>ok(true);u.onerror=()=>ok(false);speechSynthesis.speak(u);setTimeout(()=>ok(true),6000)}catch{ok(false)}});
 const walkWords=()=>{const l=allWords().filter(w=>known(w.id)&&w.en).sort((a,b)=>(S.cards[a.id+'.say']?.due||0)-(S.cards[b.id+'.say']?.due||0));return shuffle(l.slice(0,24)).slice(0,12)};
-function walkStart(){const n=walkWords().length;sheet('walk','Hands-free round',n<4?'<p class="lead">Meet at least four words first, then come back.</p>':`<p class="lead">For walking, cooking or sitting on the train. You hear the English, then have ${GAP} seconds to say it in Thai before you hear the answer twice. Nothing to tap.</p>${canSpeak()?'':'<p class="hint">There’s no Thai voice here yet. Choose one in the Menu, under Sound and voices.</p>'}<p class="hint">Keep the screen on. Some phones stop the sound when the screen locks.</p><button class="go" data-act="walk-go">Start ${n} words</button>`)}
+function walkStart(){walk=null;const n=walkWords().length;sheet('walk','Hands-free round',n<4?'<p class="lead">Meet at least four words first, then come back.</p>':`<p class="lead">For walking, cooking or sitting on the train. You hear the English, then have ${GAP} seconds to say it in Thai before you hear the answer twice. Nothing to tap.</p>${canSpeak()?'':'<p class="hint">There’s no Thai voice here yet. Choose one in the Menu, under Sound and voices.</p>'}<p class="hint">Keep the screen on. Some phones stop the sound when the screen locks.</p><button class="go" data-act="walk-go">Start ${n} words</button>`)}
 const GAP=5;
 async function walkGo(){const me=walk={q:walkWords(),i:0,on:true},here=()=>walk===me&&me.on&&screen==='walk'&&$('#sheet').open;try{me.lock=await navigator.wakeLock?.request('screen')}catch{}
- for(;me.i<me.q.length;me.i++){const w=company(me.q[me.i],me.q[me.i].id+'.say');walkShow(w,0);if(!here())break;if(await sayEn(w.en)===false&&here())await waitFor(1);await waitFor(GAP);if(!here())break;walkShow(w,1);await say(w.th);await waitFor(1.2);if(!here())break;await say(w.th);await waitFor(.8);if(!here())break;if(w.ex){await say(w.ex);await waitFor(1)}if(!here())break}
+ if(here())for(;me.i<me.q.length;me.i++){const w=company(me.q[me.i],me.q[me.i].id+'.say');walkShow(w,0);if(!here())break;if(await sayEn(w.en)===false&&here())await waitFor(1);await waitFor(GAP);if(!here())break;walkShow(w,1);await say(w.th);await waitFor(1.2);if(!here())break;await say(w.th);await waitFor(.8);if(!here())break;if(w.ex){await say(w.ex);await waitFor(1)}if(!here())break}
  me.lock?.release?.().catch?.(()=>{});if(!here())return;walk=null;const pay=me.q.length;reward(pay);bump('drill');goalTick('walk');save();render();sheet('done','Round finished',`<ul class="tally"><li><strong>${me.q.length}</strong> words</li><li><strong>${pay}</strong> coins earned</li></ul><button class="go" data-act="walk-go">Another round</button><button class="soft wide" data-act="close">Finish</button>`)}
 function walkShow(w,open){const m=walk;if(!m)return;sheet('walk',`Hands-free: ${m.i+1} of ${m.q.length}`,`<div class="card"><p class="ans">${esc(w.en)}</p>${open?`<div class="rom">${hy(w)}</div>`:'<p class="note">Say it in Thai.</p>'}</div>${open?exBox(w):''}<button class="soft wide" data-act="walk-stop">Stop</button>`)}
 feature({id:'walk',title:'Hands-free round',group:'Listening',sub:'Say the Thai before you hear it, without touching the screen',start:walkStart,act:{'walk-go':()=>{sheet('walk','Hands-free','');walkGo()},'walk-stop':()=>{walk&&(walk.on=false);closeSheet()}}});
