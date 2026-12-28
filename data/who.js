@@ -118,12 +118,12 @@ MORE.who=[
  ['close','พี่สมชายครับ เชิญนั่งครับ','pêe sǒm-chaai khráb, choen nâng khráb','Many customers do become pêe, but it’s better to wait until you know each other.'],
  ['no','สมชาย เชิญนั่งครับ','sǒm-chaai, choen nâng khráb','First names are normal in Thailand, but not without khun or pêe in front.']]},
 {id:'intro',t:'work',who:'A room of new customers',f:['Most are older than you','A formal meeting'],s:'It’s your turn to introduce yourself. You begin with where you work.',want:'I work in Bangkok.',ask:'What do you call yourself?',o:[
- ['yes','ผมทำงานที่กรุงเทพครับ','phǒm tam-ngaan têe grung-têep khráb','Phǒm is right for a man in any meeting, from the newest member of staff to the boss.'],
- ['close','เราทำงานที่กรุงเทพครับ','rao tam-ngaan têe grung-têep khráb','Rao is relaxed and can also mean we, so it’s a little loose for a formal meeting.'],
- ['no','พี่ทำงานที่กรุงเทพครับ','pêe tam-ngaan têe grung-têep khráb','Pêe puts you above a room of people older than you.']],fo:[
- ['yes','ดิฉันทำงานที่กรุงเทพค่ะ','dì-chǎn tam-ngaan têe grung-têep khâ','Dì-chǎn is the formal way for a woman to say I, and this is the place for it.'],
- ['close','เราทำงานที่กรุงเทพค่ะ','rao tam-ngaan têe grung-têep khâ','Rao is relaxed and can also mean we, so it’s a little loose for a formal meeting.'],
- ['no','พี่ทำงานที่กรุงเทพค่ะ','pêe tam-ngaan têe grung-têep khâ','Pêe puts you above a room of people older than you.']]},
+ ['yes','ผมทำงานที่กรุงเทพครับ','phǒm tam-ngaan têe grung-tâyb khráb','Phǒm is right for a man in any meeting, from the newest member of staff to the boss.'],
+ ['close','เราทำงานที่กรุงเทพครับ','rao tam-ngaan têe grung-tâyb khráb','Rao is relaxed and can also mean we, so it’s a little loose for a formal meeting.'],
+ ['no','พี่ทำงานที่กรุงเทพครับ','pêe tam-ngaan têe grung-tâyb khráb','Pêe puts you above a room of people older than you.']],fo:[
+ ['yes','ดิฉันทำงานที่กรุงเทพค่ะ','dì-chǎn tam-ngaan têe grung-tâyb khâ','Dì-chǎn is the formal way for a woman to say I, and this is the place for it.'],
+ ['close','เราทำงานที่กรุงเทพค่ะ','rao tam-ngaan têe grung-tâyb khâ','Rao is relaxed and can also mean we, so it’s a little loose for a formal meeting.'],
+ ['no','พี่ทำงานที่กรุงเทพค่ะ','pêe tam-ngaan têe grung-tâyb khâ','Pêe puts you above a room of people older than you.']]},
 {id:'teacher',t:'work',who:'Your Thai teacher',f:['Younger than you','She teaches at a language school'],s:'There’s a word on the board you don’t know.',want:'What does this word mean?',o:[
  ['yes','ครูครับ คำนี้แปลว่าอะไรครับ','kruu khráb, kam née bplae wâa à-rai khráb?','Her job matters more than her age, so a younger teacher is still kruu.'],
  ['stiff','อาจารย์ครับ คำนี้แปลว่าอะไรครับ','aa-jaan khráb, kam née bplae wâa à-rai khráb?','Aa-jaan is respectful but a little grand here, as it’s used mostly at universities.'],

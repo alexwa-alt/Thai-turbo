@@ -455,7 +455,7 @@ rûub|รูป|picture
 kíd|คิด|think
 dtôn|ต้น|(counting word for plants)
 tam-ngaan|ทำงาน|work
-grung-têep|กรุงเทพ|Bangkok
+grung-tâyb|กรุงเทพ|Bangkok
 mùu-bâan|หมู่บ้าน|village
 jíab|ป้าเจี๊ยบ|Jíab (her name)
 dtǐm|ป้าติ๋ม|Dtǐm (her name)

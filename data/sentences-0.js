@@ -15,7 +15,7 @@ maag|อย่ากินเผ็ดมากนะ|yàa gin pèd mâag ná|Do
 dee|หมอคนนี้ดีไหม|mǒh khon née dee mái|Is this doctor good?
 dee|วันนี้อากาศดีจัง|wan-née aa-gàad dee jang|The weather’s so good today.
 dee|แอร์ห้องผมไม่ค่อยดี|ae hôhng phǒm mâi kôi dee|The air con in my room isn’t very good.
-bpee|อยู่กรุงเทพกี่ปีแล้ว|yùu grung-têep gèe bpee láew|How many years have you been in Bangkok?
+bpee|อยู่กรุงเทพกี่ปีแล้ว|yùu grung-tâyb gèe bpee láew|How many years have you been in Bangkok?
 bpee|ปีหน้าผมจะไปเชียงใหม่|bpee nâa phǒm jà bpai chiang-mài|I’m going to Chiang Mai next year.
 bpee|ปีนี้ร้อนมากเลย|bpee née róhn mâag loei|It’s really hot this year.
 bplaa|ปลาตัวนี้สดไหมครับ|bplaa dtua née sòd mái khráb|Is this fish fresh?
