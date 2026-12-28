@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Naa Dee</title>
+<meta name="claude:search" content="A cosy game of everyday life in Bangkok, for widening spoken Thai vocabulary and learning Thai script one symbol at a time. A story about a housewarming where everything goes wrong suggests what to do next, or the player picks any place in Bangkok, the home or the village, meets words, finds and names things, reviews with spaced repetition, traces letters, shops with coins and role-plays in Thai with people played by Claude. Animated watercolour scenes with Thai temple-mural gold: Sukhumvit and the Skytrain, a village with a buffalo. Also a language learning game, flashcards, Thai alphabet.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Charm:wght@700&family=Noto+Sans+Thai+Looped:wght@400;600&family=Kanit:wght@500&family=Noto+Serif+Thai:wght@500&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="skin.css"></head><body class="booting">
+<header><h1><button data-act="home" aria-label="Naa Dee, back to the home screen">Naa Dee</button></h1><p id="read"></p><button data-act="shop" class="purse" aria-label="Your coins, and what to spend them on"><i></i><span id="coins">0</span></button><button data-act="menu" class="menu">Menu</button></header>
+<section id="home" aria-label="Choose where to go"><div id="upbox"></div><div class="hero" role="img"><img class="poster" alt="" width="1000" height="560" fetchpriority="high"><div class="live wait"></div></div><div class="where"><div class="q"><h2>Where are you going today?</h2></div></div></section>
+<script>/* Show the painted home screen before the game's code arrives, and start on its layers. load.js picks EARLY up. */
+{const t=document.documentElement.dataset.theme,n=(t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches)?'night':'day',p=document.querySelector('.poster');self.EARLY={};
+p.onload=p.onerror=()=>{p.onload=p.onerror=null;for(const k of ['','-1','-2']){const u=`art/l-home-${n}${k}.webp`;if(typeof GOT!=='undefined'&&GOT[u])continue;(EARLY[u]=new Image()).src=u}};p.src=`art/t-home-${n}.webp`}</script>
+<nav id="places" aria-label="Places"></nav><section id="hunt" aria-live="polite" hidden></section>
+<div class="stage"><div class="pan" tabindex="0" aria-label="Scene"><div id="scene"><div class="live"></div><div class="fg"></div></div></div><button class="aim l" aria-label="Look left" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button class="aim r" aria-label="Look right" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
+<div class="trim"></div>
+<main><section id="visit" aria-label="What to do here"></section><section id="quest" aria-label="Your quest"></section><section id="dock" aria-label="Every day"></section>
+<p id="sync"></p></main>
+<dialog id="sheet" aria-labelledby="st"><div class="top"><h2 id="st"></h2><button data-act="close" aria-label="Close">✕</button></div><div id="body"></div></dialog>
+<div id="toast" role="status" popover="manual"></div>
+<script src="fsrs.js"></script><script src="words.js"></script><script src="quests.js"></script><script src="city.js"></script><script src="roles.js"></script><script src="story.js"></script><script src="links.js"></script><script src="gloss.js"></script><script src="small.js"></script><script src="load.js"></script><script src="scene.js"></script><script src="shop.js"></script><script src="house.js"></script><script src="places.js"></script><script src="live-data.js"></script><script src="hubs.js"></script><script src="motion.js"></script><script src="mark.js"></script><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,2 @@
+const fs=require('fs');let s=fs.readFileSync(__dirname+'/story.js','utf8');s=s.slice(0,s.indexOf(" const p=await mk({viewport:{width:1100"));
+s+=` const p=await mk({viewport:{width:1000,height:900}},1);await rwx(p);await p.waitForTimeout(1200);await p.screenshot({path:OUT+'/home.png',fullPage:true});log('ERRORS',errs,await p.locator('#home [data-id]').count());await b.close();srv.close()})();`;fs.writeFileSync(__dirname+'/homegen.js',s);require('./homegen.js');

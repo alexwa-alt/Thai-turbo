@@ -1,0 +1,10 @@
+const fs=require('fs');let s=fs.readFileSync(__dirname+'/story.js','utf8');s=s.slice(0,s.indexOf(" const p=await mk({viewport:{width:1100"));
+s+=` for(const vp of [{width:1100,height:900},{width:360,height:740}]){const p=await mk({viewport:vp,colorScheme:'dark'},1);
+ const open=async()=>{await p.evaluate(()=>letter(0));await p.click('[data-act=trace]');await p.waitForTimeout(500)};
+ const M=[[500,551],[475,550],[402,522],[402,490],[425,445],[470,428],[510,432],[535,475],[522,560],[522,670],[545,760],[545,840],[525,890],[470,926],[430,922],[416,850],[420,775],[470,760],[550,762],[650,820],[775,883],[800,830],[800,760],[786,690],[784,600],[784,480],[790,415]].map(([x,y])=>[(x-252)*560/712,(y-314)*560/712]);
+ const stroke=async pts=>{const b=await p.locator('#pad').boundingBox(),k=b.width/560;await p.mouse.move(b.x+pts[0][0]*k,b.y+pts[0][1]*k);await p.mouse.down();for(const [x,y] of pts.slice(1))await p.mouse.move(b.x+x*k,b.y+y*k,{steps:4});await p.mouse.up()};
+ const msg=()=>p.innerText('#tmsg'),btn=()=>p.innerText('#enough');
+ await open();log(vp.width,'letter','','button:',await btn());await stroke(M);log('your drawing: button',await btn());await p.click('[data-act=trace-check]');log(await msg());await p.waitForTimeout(1100);log('moved on',await p.locator('#pad').count()===0);
+ await open();await stroke(M.slice(0,18));await p.click('[data-act=trace-check]');log('left half only:',await msg());await p.screenshot({path:OUT+'/en'+vp.width+'.png'});await p.click('[data-act=trace-clear]');log('after clear',await btn());
+ await stroke([[100,100],[460,480],[100,480],[460,100]]);await p.click('[data-act=trace-check]');log('scribble:',await msg());await p.click('#enough');log('close enough:',await msg());await p.waitForTimeout(1100);log('moved on',await p.locator('#pad').count()===0,'met',await p.evaluate(()=>Object.keys(JSON.parse(localStorage['naa-dee-v1']).gr).join()));}
+ log('ERRORS',errs);await b.close();srv.close()})();`;fs.writeFileSync(__dirname+'/enoughgen.js',s);require('./enoughgen.js');

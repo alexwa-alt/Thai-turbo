@@ -1,0 +1,10 @@
+const fs=require('fs');let s=fs.readFileSync(__dirname+'/story.js','utf8');s=s.slice(0,s.indexOf(" const p=await mk({viewport:{width:1100"));
+s+=` const run=async(w,h,o={})=>{const p=await mk({viewport:{width:w,height:h},...o},1);await rwx(p);await p.waitForTimeout(500);await p.screenshot({path:OUT+'/nv-home-'+w+'.png'});
+ const seq=[];await p.click('#home [data-id=mall]');await p.waitForTimeout(80);const nx=async()=>seq.push(await p.locator('.todo .next strong').allInnerTexts()+'');await nx();
+ await p.click('#visit [data-act=visit-meet]');await solve(p);await close(p);await nx();await p.click('#visit [data-act=visit-hunt]');await p.waitForTimeout(60);await solve(p);await close(p);await nx();
+ await p.waitForTimeout(3000);await p.evaluate(()=>document.querySelector('#visit').scrollIntoView());await p.screenshot({path:OUT+'/nv-mall-'+w+'.png'});log(w,seq.join(' > '),'|',(await p.innerText('main')).replace(/\\n+/g,' / '));
+ await p.click('header [data-act=menu]');await p.waitForTimeout(80);await p.screenshot({path:OUT+'/nv-menu-'+w+'.png'});log((await p.innerText('#body')).replace(/\\n+/g,' / '));await close(p);
+ await p.click('#places [data-id=farm]');await p.waitForTimeout(80);log('farm:',(await p.innerText('main')).replace(/\\n+/g,' / '));await p.click('#visit [data-act=visit-talk]');log('farm talks',(await p.locator('#body strong').allInnerTexts()).join(', '));await close(p);
+ await p.click('#places [data-act=home]');await p.waitForTimeout(50);log('home dock back',await p.locator('#home .daily #dock .days button').count());for(const a of ['letter-next','errands']){await p.click('#dock [data-act='+a+']');log(await p.innerText('#sheet h2'));await close(p)}
+ log('wide',await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))};
+ await Promise.all([run(760,900,{colorScheme:'dark'}),run(390,844,{isMobile:true,hasTouch:true})]);log('ERRORS',[...new Set(errs)]);await b.close();srv.close()})().catch(e=>{console.log('FAIL',e.message.slice(0,900));process.exit(1)});`;fs.writeFileSync(__dirname+'/navgen.js',s);require('./navgen.js');

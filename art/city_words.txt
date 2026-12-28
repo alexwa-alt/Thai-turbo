@@ -1,0 +1,303 @@
+@bts
+rodfaifaa|รถ/ไฟ/ฟ้า|ród-fai-fáa|Skytrain; electric train|kà-buan ขบวน|นั่งรถไฟฟ้าเร็วกว่า|nâng ród-fai-fáa reo gwàa|Taking the Skytrain is quicker.|ród (vehicle) + fai-fáa (electricity).
+sathaanii|ส/ถา/นี|sà-tǎa-nee|station|sà-tǎa-nee สถานี|ลงสถานีไหนครับ|long sà-tǎa-nee nǎi khráb|Which station are you getting off at?|
+bad|บัตร|bàd|card; pass|bai ใบ|ขอซื้อบัตรใหม่ครับ|kǒh súe bàd mài khráb|I’d like to buy a new card, please.|
+btua|ตั๋ว|dtǔa|ticket|bai ใบ|ตั๋วใบนี้ใช้ไม่ได้|dtǔa bai née chái mâi dâai|This ticket doesn’t work.|
+tuukaai|ตู้/ขาย/ตั๋ว|dtûu-kǎai-dtǔa|ticket machine|dtûu ตู้|ตู้ขายตั๋วรับแต่เหรียญ|dtûu-kǎai-dtǔa ráb dtàe rǐan|The ticket machine only takes coins.|dtûu (cabinet) + kǎai (sell) + dtǔa (ticket).
+paentii|แผน/ที่|pǎen-têe|map|pàen แผ่น|ดูแผนที่ก่อนนะ|duu pǎen-têe gòhn ná|Have a look at the map first.|
+chaanchaalaa|ชาน/ชา/ลา|chaan-chaa-laa|platform||รอที่ชานชาลาสอง|roh têe chaan-chaa-laa sǒng|Wait on platform two.|
+bandailuean|บัน/ได/เลื่อน|ban-dai-lûean|escalator|dtua ตัว|บันไดเลื่อนเสียอีกแล้ว|ban-dai-lûean sǐa ìig láew|The escalator is broken again.|ban-dai (stairs) + lûean (slide along).
+taangohg|ทาง/ออก|taang-òhg|exit||เจอกันที่ทางออกสาม|joe gan têe taang-òhg sǎam|Let’s meet at exit three.|taang (way) + òhg (go out).
+dtoemngoen|เติม/เงิน|dtoem-ngoen|top up||เติมเงินสองร้อยครับ|dtoem-ngoen sǒng rói khráb|Top it up by two hundred, please.|Works for travel cards and phones.
+saai|สาย|sǎai|line; route|sǎai สาย|เปลี่ยนสายที่สยาม|bplìan sǎai têe sà-yǎam|Change lines at Siam.|It also means late: maa sǎai, to arrive late.
+naen|แน่น|nâen|packed; tight||ตอนเช้าคนแน่นมาก|dtohn cháo khon nâen mâag|It’s packed in the mornings.|
+@super
+rodken|รถ/เข็น|ród-kěn|trolley|kan คัน|รถเข็นอยู่หน้าร้าน|ród-kěn yùu nâa ráan|The trolleys are in front of the shop.|ród (vehicle) + kěn (push).
+tungpaa|ถุง/ผ้า|tǔng-pâa|cloth bag|bai ใบ|มีถุงผ้าแล้วครับ|mee tǔng-pâa láew khráb|I’ve already got a bag.|
+baised|ใบ/เสร็จ|bai-sèd|receipt|bai ใบ|ขอใบเสร็จด้วยครับ|kǒh bai-sèd dûay khráb|Could I have the receipt too?|
+kanombpang|ข/นม/ปัง|kà-nǒm-bpang|bread|tǎew แถว|ขนมปังหมดแล้ว|kà-nǒm-bpang mòd láew|The bread has sold out.|
+sabuu|ส/บู่|sà-bùu|soap|gôhn ก้อน|สบู่ก้อนนี้หอมดี|sà-bùu gôhn née hǒhm dee|This bar of soap smells nice.|
+tidchuu|ทิช/ชู่|tíd-chûu|tissues|hòh ห่อ|ทิชชู่สองห่อครับ|tíd-chûu sǒng hòh khráb|Two packs of tissues, please.|
+yaasiifan|ยา/สี/ฟัน|yaa-sěe-fan|toothpaste|lòhd หลอด|ยาสีฟันซื้อหนึ่งแถมหนึ่ง|yaa-sěe-fan súe nùeng tǎem nùeng|Toothpaste is buy one, get one free.|yaa (medicine) + sěe (rub) + fan (teeth).
+kidngoen|เครื่อง/คิด/เงิน|krûeang-kíd-ngoen|till|krûeang เครื่อง|เครื่องคิดเงินเครื่องนี้ปิดแล้ว|krûeang-kíd-ngoen krûeang née bpìd láew|This till is closed.|kíd-ngoen on its own is what you say to ask to pay.
+jaai|จ่าย|jàai|pay||จ่ายด้วยบัตรได้ไหม|jàai dûay bàd dâai mái|Can I pay by card?|
+ngoensod|เงิน/สด|ngoen-sòd|cash||ไม่มีเงินสดครับ|mâi mee ngoen-sòd khráb|I haven’t got any cash.|ngoen (money) + sòd (fresh).
+sagaen|ส/แกน|sà-gaen|scan (a QR code)||สแกนตรงนี้ได้เลย|sà-gaen dtrong-née dâai-loei|You can scan here.|
+modaayu|หมด/อา/ยุ|mòd-aa-yú|out of date||นมขวดนี้หมดอายุแล้ว|nom kùad née mòd-aa-yú láew|This bottle of milk is out of date.|mòd (used up) + aa-yú (age).
+@salon
+gangrai|กรร/ไกร|gan-grai|scissors|lêm เล่ม|กรรไกรคมมาก|gan-grai kom mâag|The scissors are very sharp.|
+wii|หวี|wěe|comb|lêm เล่ม|ใช้หวีเล่มนี้|chái wěe lêm née|Use this comb.|It also counts bunches of bananas, which look like combs.
+dai|ไดร์/เป่า/ผม|dai-bpào-phǒm|hairdryer|dtua ตัว|ไดร์เป่าผมร้อนเกินไป|dai-bpào-phǒm róhn goen bpai|The hairdryer is too hot.|bpào (blow) + phǒm (hair).
+grajog|กระ/จก|grà-jòg|mirror|baan บาน|ขอดูกระจกหน่อย|kǒh duu grà-jòg nòi|Could I have a look in the mirror?|
+yaasaphom|ยา/สระ/ผม|yaa-sà-phǒm|shampoo|kùad ขวด|ยาสระผมขวดใหญ่ถูกกว่า|yaa-sà-phǒm kùad yài tùug gwàa|The big bottle of shampoo is better value.|sà-phǒm on its own is to wash your hair.
+gaoii|เก้า/อี้|gâo-êe|chair|dtua ตัว|เชิญนั่งเก้าอี้ตัวนี้ค่ะ|choen nâng gâo-êe dtua née khâ|Please take this chair.|
+paakonnuu|ผ้า/ขน/หนู|pâa-kǒn-nǔu|towel|pǔen ผืน|ขอผ้าขนหนูอีกผืน|kǒh pâa-kǒn-nǔu ìig pǔen|Could I have another towel?|
+siiyohm|สี/ย้อม/ผม|sěe-yóhm-phǒm|hair dye||แพ้สีย้อมผมไหมคะ|páe sěe-yóhm-phǒm mái khá|Are you allergic to hair dye?|sěe (colour) + yóhm (dye) + phǒm (hair).
+dtadphom|ตัด/ผม|dtàd-phǒm|have a haircut||อยากตัดผมครับ|yàag dtàd-phǒm khráb|I’d like a haircut, please.|
+lem|เล็ม|lem|trim||เล็มข้างๆ นิดหน่อย|lem kâang-kâang níd-nòi|Just trim the sides a little.|
+san|สั้น|sân|short (length)||อย่าตัดสั้นเกินไปนะ|yàa dtàd sân goen bpai ná|Don’t cut it too short, will you?|The opposite is yaao, long.
+naamaa|หน้า/ม้า|nâa-máa|fringe||เอาหน้าม้าไหมคะ|ao nâa-máa mái khá|Would you like a fringe?|Literally horse face.
+maidtiiyung|ไม้/ตี/ยุง|mái-dtee-yung|electric mosquito racket|an อัน|ไม้ตียุงอยู่ไหน ยุงเยอะมาก|mái-dtee-yung yùu nǎi? yung yóe mâag|Where’s the mosquito racket? There are so many mosquitoes.|mái (stick) + dtee (hit) + yung (mosquito).
+buarodnaam|บัว/รด/น้ำ|bua-ród-náam|watering can|an อัน|ใช้บัวรดน้ำรดน้ำต้นไม้|chái bua-ród-náam ród-náam dtôn-mái|Use the watering can to water the plants.|bua is a lotus: the spout looks like a lotus seed head. ród-náam means to water.
+dtuujodmaai|ตู้/จด/หมาย|dtûu-jòd-mǎai|letterbox|dtûu ตู้|มีบิลค่าไฟอยู่ในตู้จดหมาย|mee bin kâa-fai yùu nai dtûu-jòd-mǎai|There’s an electricity bill in the letterbox.|dtûu (cabinet) + jòd-mǎai (letter).
+grabpaodoentaang|กระ/เป๋า/เดิน/ทาง|grà-bpǎo-doen-taang|suitcase|bai ใบ|กระเป๋าเดินทางใบนี้หนักมาก|grà-bpǎo-doen-taang bai née nàg mâag|This suitcase is very heavy.|grà-bpǎo (bag) + doen-taang (travel).
+krueangfohg|เครื่อง/ฟอก/อา/กาศ|krûeang-fôhg-aa-gàad|air purifier|krûeang เครื่อง|วันนี้ฝุ่นเยอะ เปิดเครื่องฟอกอากาศหน่อย|wan-née fùn yóe, bpòed krûeang-fôhg-aa-gàad nòi|It’s dusty today. Turn on the air purifier.|krûeang (machine) + fôhg (clean) + aa-gàad (air).
+@cafe
+gaew|แก้ว|gâew|cup; glass|bai ใบ|ขออีกแก้วหนึ่ง|kǒh ìig gâew nùeng|One more cup, please.|
+lohd|หลอด|lòhd|straw; tube|lòhd หลอด|ไม่เอาหลอดครับ|mâi ao lòhd khráb|No straw, thanks.|
+keg|เค้ก|kég|cake|chín ชิ้น|เค้กชิ้นนี้อร่อยมาก|kég chín née à-ròi mâag|This slice of cake is delicious.|
+namkaeng|น้ำ/แข็ง|nám-kǎeng|ice|gôhn ก้อน|ไม่ใส่น้ำแข็ง|mâi sài nám-kǎeng|No ice.|nám (water) + kǎeng (hard).
+namdtaan|น้ำ/ตาล|nám-dtaan|sugar||น้ำตาลหมดแล้ว|nám-dtaan mòd láew|The sugar has run out.|It also means brown.
+chaa|ชา|chaa|tea|gâew แก้ว|ขอชาร้อนแก้วหนึ่ง|kǒh chaa róhn gâew nùeng|A cup of hot tea, please.|
+bplag|ปลั๊ก|bplág|plug; socket|dtua ตัว|นั่งใกล้ปลั๊กได้ไหม|nâng glâi bplág dâai mái|Can I sit near a socket?|
+menuu|เม/นู|may-nuu|menu|lêm เล่ม|ขอดูเมนูหน่อยครับ|kǒh duu may-nuu nòi khráb|Could I see the menu?|
+waannoi|หวาน/น้อย|wǎan-nói|less sweet||กาแฟเย็นหวานน้อยครับ|gaa-fae yen wǎan-nói khráb|An iced coffee, not too sweet.|wǎan (sweet) + nói (little).
+glabbaan|กลับ/บ้าน|glàb-bâan|take away||กลับบ้านหรือทานนี่คะ|glàb-bâan rǔe taan nêe khá|Take away or eat in?|Literally go home.
+bpan|ปั่น|bpàn|blended||เอาแบบปั่น|ao bàeb bpàn|I’ll have it blended.|Also used for cycling: bpàn jàg-grà-yaan.
+rahad|ร/หัส|rá-hàd|password; code||รหัสไวไฟอะไรครับ|rá-hàd waai-faai à-rai khráb|What’s the wifi password?|
+@food
+chohn|ช้อน|chóhn|spoon|kan คัน|ขอช้อนอีกคัน|kǒh chóhn ìig kan|Another spoon, please.|
+sohmfork|ส้อม|sôhm|fork|kan คัน|ส้อมอยู่ข้างช้อน|sôhm yùu kâang chóhn|The fork is next to the spoon.|It sounds just like sôhm, to repair.
+dtagiab|ตะ/เกียบ|dtà-gìab|chopsticks|kûu คู่|ใช้ตะเกียบเป็นไหม|chái dtà-gìab bpen mái|Can you use chopsticks?|
+jaan|จาน|jaan|plate; dish|bai ใบ|จานนี้ร้อน ระวังนะ|jaan née róhn, rá-wang ná|Careful, this plate is hot.|
+dto|โต๊ะ|dtó|table|dtua ตัว|จองโต๊ะไว้แล้วครับ|johng dtó wái láew khráb|I’ve booked a table.|
+kaawniaw|ข้าว/เหนียว|kâaw-nǐaw|sticky rice|hòh ห่อ|ข้าวเหนียวสองห่อ|kâaw-nǐaw sǒng hòh|Two portions of sticky rice.|
+somdtam|ส้ม/ตำ|sôm-dtam|papaya salad|jaan จาน|ส้มตำไม่เผ็ดมีไหม|sôm-dtam mâi pèd mee mái|Do you do a papaya salad that isn’t spicy?|
+dtomyam|ต้ม/ยำ|dtôm-yam|spicy sour soup|tûay ถ้วย|ต้มยำใส่กุ้งเยอะๆ|dtôm-yam sài gûng yóe-yóe|Tom yam with plenty of prawns.|
+sang|สั่ง|sàng|order||สั่งอาหารได้เลยค่ะ|sàng aa-hǎan dâai-loei khâ|You can order now.|
+chegbin|เช็ค/บิล|chég-bin|get the bill||เช็คบิลด้วยครับ|chég-bin dûay khráb|Could we have the bill, please?|
+hoh|ห่อ|hòh|wrap up; parcel||ที่เหลือห่อกลับบ้านได้ไหม|têe lǔea hòh glàb-bâan dâai mái|Can you wrap up the leftovers to take home?|
+pae|แพ้|páe|allergic; lose||ผมแพ้ถั่วครับ|phǒm páe tùa khráb|I’m allergic to nuts.|In a match, it means to lose.
+@condo
+pasadu|พั/ส/ดุ|pád-sà-dù|parcel|chín ชิ้น|มีพัสดุมาส่งค่ะ|mee pád-sà-dù maa sòng khâ|A parcel has arrived for you.|
+lif|ลิฟต์|líb|lift|dtua ตัว|ลิฟต์เสีย ต้องเดินขึ้น|líb sǐa, dtông doen kûen|The lift is broken. We’ll have to walk up.|From English. Many people say líf.
+gunjae|กุญ/แจ|gun-jae|key|dòhg ดอก|ลืมกุญแจไว้ในห้อง|luem gun-jae wái nai hôhng|I left my key in the room.|
+keegaad|คีย์/การ์ด|kee-gáad|key card|bai ใบ|คีย์การ์ดใช้ไม่ได้|kee-gáad chái mâi dâai|The key card doesn’t work.|
+ae|แอร์|ae|air conditioner|krûeang เครื่อง|แอร์ไม่เย็นเลยครับ|ae mâi yen loei khráb|The air con isn’t cold at all.|
+jodmaai|จด/หมาย|jòd-mǎai|letter (post)|chà-bàb ฉบับ|มีจดหมายถึงคุณ|mee jòd-mǎai tǔeng khun|There’s a letter for you.|
+tangkaya|ถัง/ข/ยะ|tǎng-kà-yà|bin|bai ใบ|ถังขยะอยู่หลังตึก|tǎng-kà-yà yùu lǎng dtùeg|The bins are behind the building.|tǎng (bucket) + kà-yà (rubbish).
+bpradtuu|ประ/ตู|bprà-dtuu|door|baan บาน|ช่วยเปิดประตูให้หน่อย|chûay bpòed bprà-dtuu hâi nòi|Could you open the door for me?|
+kaachao|ค่า/เช่า|kâa-châo|rent||ค่าเช่าเดือนละเท่าไหร่|kâa-châo duean lá tâo-rài|How much is the rent per month?|kâa (cost) + châo (rent).
+kaafai|ค่า/ไฟ|kâa-fai|electricity bill||เดือนนี้ค่าไฟแพงมาก|duean née kâa-fai paeng mâag|The electricity bill is very high this month.|
+laangae|ล้าง/แอร์|láang-ae|clean the air con||นัดช่างมาล้างแอร์|nád châang maa láang-ae|Book someone to come and clean the air con.|
+siangdang|เสียง/ดัง|sǐang-dang|noisy; loud||ห้องข้างบนเสียงดัง|hôhng kâang-bon sǐang-dang|The flat upstairs is noisy.|
+@taxi
+tagsii|แท็ก/ซี่|tág-sêe|taxi|kan คัน|เรียกแท็กซี่ให้หน่อยครับ|rîag tág-sêe hâi nòi khráb|Could you call me a taxi?|
+faidaeng|ไฟ/แดง|fai-daeng|traffic lights; red light||เลี้ยวซ้ายที่ไฟแดง|líaw sáai têe fai-daeng|Turn left at the traffic lights.|
+sapaanloi|สะ/พาน/ลอย|sà-paan-loi|footbridge|sà-paan สะพาน|ข้ามสะพานลอยดีกว่า|kâam sà-paan-loi dee gwàa|It’s better to cross by the footbridge.|sà-paan (bridge) + loi (float).
+mohdtoesai|มอ/เตอร์/ไซค์|moh-dtoe-sai|motorbike|kan คัน|นั่งมอเตอร์ไซค์เร็วกว่า|nâng moh-dtoe-sai reo gwàa|A motorbike taxi is quicker.|
+soi|ซอย|soi|side street|soi ซอย|บ้านผมอยู่ในซอยนี้|bâan phǒm yùu nai soi née|My home is down this soi.|bpàag soi is the mouth of the soi, where it meets the main road.
+bpaairodmee|ป้าย/รถ/เมล์|bpâai-ród-may|bus stop|bpâai ป้าย|รอตรงป้ายรถเมล์|roh dtrong bpâai-ród-may|Wait at the bus stop.|bpâai is any sign.
+dtugdtug|ตุ๊ก/ตุ๊ก|dtúg-dtúg|tuk-tuk|kan คัน|ตุ๊กตุ๊กแพงกว่าแท็กซี่|dtúg-dtúg paeng gwàa tág-sêe|Tuk-tuks cost more than taxis.|
+muaggannog|หมวก/กัน/น็อก|mùag-gan-nóg|helmet|bai ใบ|ใส่หมวกกันน็อกด้วยนะ|sài mùag-gan-nóg dûay ná|Put a helmet on too.|
+liaw|เลี้ยว|líaw|turn||เลี้ยวขวาหน้าเซเว่น|líaw kwǎa nâa say-wên|Turn right in front of the 7-Eleven.|
+roddtid|รถ/ติด|ród-dtìd|traffic jam||วันนี้รถติดมาก|wan-née ród-dtìd mâag|The traffic is terrible today.|ród (vehicle) + dtìd (stuck).
+johd|จอด|jòhd|stop; park||จอดตรงนี้ได้เลยครับ|jòhd dtrong-née dâai-loei khráb|You can stop just here.|
+taangduan|ทาง/ด่วน|taang-dùan|expressway||ขึ้นทางด่วนไหมครับ|kûen taang-dùan mái khráb|Shall we take the expressway?|dùan means urgent or express.
+@mall
+suea|เสื้อ|sûea|shirt; top|dtua ตัว|เสื้อตัวนี้มีสีดำไหม|sûea dtua née mee sěe dam mái|Does this top come in black?|
+gaanggeeng|กาง/เกง|gaang-gayng|trousers|dtua ตัว|กางเกงยาวเกินไป|gaang-gayng yaao goen bpai|The trousers are too long.|
+grabprohng|กระ/โปรง|grà-bprohng|skirt|dtua ตัว|กระโปรงนี้ลดครึ่งราคา|grà-bprohng née lód krûeng raa-kaa|This skirt is half price.|
+rohngtaao|รอง/เท้า|rohng-táao|shoes|kûu คู่|ถอดรองเท้าก่อนนะ|tòhd rohng-táao gòhn ná|Take your shoes off first.|rohng (support) + táao (foot).
+muag|หมวก|mùag|hat|bai ใบ|ใส่หมวกใบนี้แล้วหล่อ|sài mùag bai née láew lòh|You look handsome in this hat.|
+grabpao|กระ/เป๋า|grà-bpǎo|bag; pocket|bai ใบ|กระเป๋าใบนี้หนักไป|grà-bpǎo bai née nàg bpai|This bag is too heavy.|
+hohnglohng|ห้อง/ลอง|hôhng-lohng|fitting room|hôhng ห้อง|ห้องลองอยู่ทางไหนครับ|hôhng-lohng yùu taang nǎi khráb|Which way is the fitting room?|hôhng (room) + lohng (try).
+kemkad|เข็ม/ขัด|kěm-kàd|belt|sên เส้น|เข็มขัดยาวไปหน่อย|kěm-kàd yaao bpai nòi|The belt is a bit too long.|
+lohng|ลอง|lohng|try; try on||ขอลองได้ไหมครับ|kǒh lohng dâai mái khráb|Can I try it on?|
+kab|คับ|káb|too tight||คับไปหน่อย มีใหญ่กว่านี้ไหม|káb bpai nòi. mee yài gwàa née mái|It’s a bit tight. Do you have a bigger one?|The opposite is lǔam, loose.
+sai|ไซซ์|sái|size||ใส่ไซซ์อะไรคะ|sài sái à-rai khá|What size do you take?|From English.
+kuenkohng|คืน/ของ|kuen-kǒhng|return something||คืนของได้ภายในเจ็ดวัน|kuen-kǒhng dâai paai-nai jèd wan|You can return things within seven days.|
+@pharm
+yaagaeai|ยา/แก้/ไอ|yaa-gâe-ai|cough medicine|kùad ขวด|ขอยาแก้ไอขวดหนึ่ง|kǒh yaa-gâe-ai kùad nùeng|A bottle of cough medicine, please.|yaa (medicine) + gâe (fix) + ai (cough).
+yaagaebpuad|ยา/แก้/ปวด|yaa-gâe-bpùad|painkiller|pǎeng แผง|ยาแก้ปวดแผงละเท่าไหร่|yaa-gâe-bpùad pǎeng lá tâo-rài|How much is a strip of painkillers?|
+plaaddtoe|พลาส/เตอร์|pláad-dtôe|sticking plaster|pàen แผ่น|ขอพลาสเตอร์กล่องหนึ่ง|kǒh pláad-dtôe glòhng nùeng|A box of plasters, please.|From English.
+yaayohddtaa|ยา/หยอด/ตา|yaa-yòhd-dtaa|eye drops|kùad ขวด|ยาหยอดตาอยู่ในตู้เย็น|yaa-yòhd-dtaa yùu nai dtûu-yen|The eye drops are in the fridge.|yòhd (put in drops) + dtaa (eye).
+kreemgandaed|ครีม/กัน/แดด|kreem-gan-dàed|sunscreen|lòhd หลอด|อย่าลืมทาครีมกันแดด|yàa luem taa kreem-gan-dàed|Don’t forget to put on sunscreen.|gan (protect from) + dàed (sun).
+yaaganyung|ยา/กัน/ยุง|yaa-gan-yung|mosquito repellent||ยากันยุงแบบไหนดี|yaa-gan-yung bàeb nǎi dee|Which mosquito repellent is good?|gan (protect from) + yung (mosquito).
+gluearae|เกลือ/แร่|gluea-râe|rehydration salts|sohng ซอง|ดื่มเกลือแร่เยอะๆ|dùem gluea-râe yóe-yóe|Drink plenty of rehydration salts.|
+widtaamin|วิ/ตา/มิน|wí-dtaa-min|vitamins|méd เม็ด|กินวิตามินทุกวัน|gin wí-dtaa-min túg-wan|I take vitamins every day.|
+tohngsia|ท้อง/เสีย|tóhng-sǐa|have diarrhoea||ท้องเสียตั้งแต่เมื่อวาน|tóhng-sǐa dtâng-dtàe mûea-waan|I’ve had an upset stomach since yesterday.|tóhng (stomach) + sǐa (broken).
+aicough|ไอ|ai|cough||ไอมาสามวันแล้ว|ai maa sǎam wan láew|I’ve been coughing for three days.|
+langaahaan|หลัง/อา/หาร|lǎng-aa-hǎan|after meals||กินหลังอาหารนะคะ|gin lǎng-aa-hǎan ná khá|Take it after meals.|Before meals is gòhn aa-hǎan.
+pueen|ผื่น|pùen|rash||มีผื่นขึ้นที่แขน|mee pùen kûen têe kǎen|A rash has come up on my arm.|
+raankaaiyaa|ร้าน/ขาย/ยา|ráan-kǎai-yaa|pharmacy|ráan ร้าน|ร้านขายยาเปิดถึงกี่โมง|ráan-kǎai-yaa bpòed tǔeng gèe mohng|What time is the pharmacy open until?|ráan (shop) + kǎai (sell) + yaa (medicine).
+@bank
+dtuuatm|ตู้/เอ/ที/เอ็ม|dtûu-ay-tee-em|cash machine|dtûu ตู้|ตู้เอทีเอ็มกินบัตรผม|dtûu-ay-tee-em gin bàd phǒm|The cash machine has swallowed my card.|dtûu (cabinet) + ATM.
+samudbanchee|ส/มุด/บัญ/ชี|sà-mùd-ban-chee|bank book|lêm เล่ม|ลืมสมุดบัญชีไว้ที่บ้าน|luem sà-mùd-ban-chee wái têe bâan|I left my bank book at home.|sà-mùd (notebook) + ban-chee (account).
+rian|เหรียญ|rǐan|coin|rǐan เหรียญ|มีเหรียญสิบไหม|mee rǐan sìb mái|Have you got a ten-baht coin?|It is also a medal.
+badkiw|บัตร/คิว|bàd-kiw|queue ticket|bai ใบ|กดบัตรคิวก่อนนะคะ|gòd bàd-kiw gòhn ná khá|Please take a queue ticket first.|kiw comes from English queue.
+bpaaggaa|ปาก/กา|bpàag-gaa|pen|dâam ด้าม|ขอยืมปากกาหน่อย|kǒh yuem bpàag-gaa nòi|Could I borrow a pen?|Literally crow’s mouth.
+badkreedid|บัตร/เคร/ดิต|bàd-kray-dìd|credit card|bai ใบ|บัตรเครดิตหายครับ|bàd-kray-dìd hǎai khráb|I’ve lost my credit card.|
+baisamag|ใบ/ส/มัคร|bai-sà-màg|application form|bai ใบ|กรอกใบสมัครตรงนี้|gròhg bai-sà-màg dtrong-née|Fill in the application form here.|sà-màg means to apply or sign up.
+cheg|เช็ค|chég|cheque|bai ใบ|เช็คใบนี้ฝากได้ไหม|chég bai née fàag dâai mái|Can I pay this cheque in?|It also means to check.
+banchee|บัญ/ชี|ban-chee|account|ban-chee บัญชี|อยากเปิดบัญชีใหม่|yàag bpòed ban-chee mài|I’d like to open a new account.|
+ohn|โอน|ohn|transfer||โอนเงินไปอังกฤษได้ไหม|ohn ngoen bpai ang-grìd dâai mái|Can I transfer money to England?|
+tohnngoen|ถอน/เงิน|tǒhn-ngoen|withdraw money||ถอนเงินห้าพันครับ|tǒhn-ngoen hâa pan khráb|I’d like to withdraw five thousand.|tǒhn is to pull out. Ngoen-tohn, with a mid tone, is change.
+kaatamniam|ค่า/ธรรม/เนียม|kâa-tam-niam|fee||ค่าธรรมเนียมเท่าไหร่|kâa-tam-niam tâo-rài|How much is the fee?|
+@gym
+dambel|ดัม/เบล|dam-ben|dumbbell|an อัน|ดัมเบลอันนี้หนักไป|dam-ben an-née nàg bpai|This dumbbell is too heavy.|From English. A final l becomes n in Thai.
+luuwing|ลู่/วิ่ง|lûu-wîng|treadmill|krûeang เครื่อง|ลู่วิ่งเสียสองเครื่อง|lûu-wîng sǐa sǒng krûeang|Two of the treadmills are broken.|lûu (track) + wîng (run).
+jaggrayaan|จัก/กร/ยาน|jàg-grà-yaan|bicycle|kan คัน|ปั่นจักรยานสามสิบนาที|bpàn jàg-grà-yaan sǎam-sìb naa-tee|Cycle for thirty minutes.|
+sueayohka|เสื่อ/โย/คะ|sùea-yoh-ká|yoga mat|pǔen ผืน|ปูเสื่อโยคะตรงนี้|bpuu sùea-yoh-ká dtrong-née|Lay your yoga mat here.|sùea (mat) has a low tone. Sûea with a falling tone is a shirt.
+loggoe|ล็อก/เกอร์|lóg-gôe|locker|dtûu ตู้|ล็อกเกอร์เต็มหมดแล้ว|lóg-gôe dtem mòd láew|The lockers are all full.|
+gradtignaam|กระ/ติก/น้ำ|grà-dtìg-náam|water flask|bai ใบ|กระติกน้ำใบนี้ของใคร|grà-dtìg-náam bai née kǒhng krai|Whose water flask is this?|
+naaligaa|นา/ฬิ/กา|naa-lí-gaa|clock; watch|ruean เรือน|นาฬิกาช้าไปห้านาที|naa-lí-gaa cháa bpai hâa naa-tee|The clock is five minutes slow.|
+cheuaggradohd|เชือก/กระ/โดด|chûeag-grà-dòhd|skipping rope|sên เส้น|ขอยืมเชือกกระโดดหน่อย|kǒh yuem chûeag-grà-dòhd nòi|Could I borrow the skipping rope?|chûeag (rope) + grà-dòhd (jump).
+ohggamlang|ออก/กำ/ลัง/กาย|òhg-gam-lang-gaai|exercise; work out||ออกกำลังกายทุกวันเหรอ|òhg-gam-lang-gaai túg-wan rǒe|Do you work out every day?|Literally put out the body’s strength.
+glaamneua|กล้าม/เนื้อ|glâam-núea|muscle||อยากมีกล้ามเนื้อครับ|yàag mee glâam-núea khráb|I’d like to build some muscle.|
+ngueasweat|เหงื่อ|ngùea|sweat||เหงื่อออกเยอะมาก|ngùea òhg yóe mâag|I’m sweating a lot.|
+yued|ยืด|yûed|stretch||ยืดก่อนนะ เดี๋ยวเจ็บ|yûed gòhn ná, dǐaw jèb|Stretch first, or you’ll hurt yourself.|
+@massage
+luugbprakob|ลูก/ประ/คบ|lûug-bprà-kób|herbal compress|lûug ลูก|ลูกประคบร้อนไปหน่อย|lûug-bprà-kób róhn bpai nòi|The herbal compress is a bit too hot.|
+naammannuad|น้ำ/มัน/นวด|nám-man-nûad|massage oil|kùad ขวด|น้ำมันนวดหอมมาก|nám-man-nûad hǒhm mâag|The massage oil smells lovely.|nám-man (oil) + nûad (massage).
+mohn|หมอน|mǒhn|pillow|bai ใบ|ขอหมอนอีกใบ|kǒh mǒhn ìig bai|Could I have another pillow?|
+paahom|ผ้า/ห่ม|pâa-hòm|blanket|pǔen ผืน|หนาวครับ ขอผ้าห่มหน่อย|nǎao khráb. kǒh pâa-hòm nòi|I’m cold. Could I have a blanket?|
+dtiang|เตียง|dtiang|bed|dtiang เตียง|นอนบนเตียงนี้ค่ะ|nohn bon dtiang née khâ|Please lie down on this bed.|
+yaamohng|ยา/หม่อง|yaa-mòhng|balm|kùad ขวด|ทายาหม่องตรงนี้|taa yaa-mòhng dtrong-née|Put some balm on just here.|
+galamang|กะ/ละ/มัง|gà-lá-mang|basin; washing-up bowl|bai ใบ|แช่เท้าในกะละมัง|châe táao nai gà-lá-mang|Soak your feet in the basin.|
+paamaan|ผ้า/ม่าน|pâa-mâan|curtain|pǔen ผืน|ปิดผ้าม่านให้หน่อย|bpìd pâa-mâan hâi nòi|Could you close the curtain for me?|
+nuad|นวด|nûad|massage||นวดไทยหนึ่งชั่วโมง|nûad tai nùeng chûa-mohng|A Thai massage for one hour.|
+bao|เบา|bao|light; gentle||เบาหน่อยครับ|bao nòi khráb|A bit softer, please.|The opposite is nàg, heavy or hard.
+lai|ไหล่|lài|shoulder|kâang ข้าง|ปวดไหล่มาก|bpùad lài mâag|My shoulders really ache.|
+mueay|เมื่อย|mûeay|stiff; achy||เมื่อยขามากเลย|mûeay kǎa mâag loei|My legs are so achy.|
+@immig
+paadbpohd|พาส/ปอร์ต|páad-bpòhd|passport|lêm เล่ม|พาสปอร์ตหายครับ|páad-bpòhd hǎai khráb|I’ve lost my passport.|The full Thai name is nǎng-sǔe-doen-taang.
+ruubtaai|รูป/ถ่าย|rûub-tàai|photo|bai ใบ|ขอรูปถ่ายสองใบ|kǒh rûub-tàai sǒng bai|Two photos, please.|
+dtraayaang|ตรา/ยาง|dtraa-yaang|rubber stamp|an อัน|ตรายางอันนี้ไม่ชัด|dtraa-yaang an-née mâi chád|This stamp isn’t clear.|dtraa (seal) + yaang (rubber).
+baebfohm|แบบ/ฟอร์ม|bàeb-fohm|form|bai ใบ|กรอกแบบฟอร์มนี้ก่อน|gròhg bàeb-fohm née gòhn|Fill in this form first.|
+gaao|กาว|gaao|glue|lòhd หลอด|กาวหมดแล้วครับ|gaao mòd láew khráb|The glue has run out.|
+faem|แฟ้ม|fáem|folder|fáem แฟ้ม|เอกสารอยู่ในแฟ้ม|àyg-gà-sǎan yùu nai fáem|The documents are in the folder.|
+samnao|สำ/เนา|sǎm-nao|photocopy|chà-bàb ฉบับ|ขอสำเนาพาสปอร์ตด้วย|kǒh sǎm-nao páad-bpòhd dûay|I need a copy of your passport too.|
+tongchaad|ธง/ชาติ|tong-châad|national flag|pǔen ผืน|ธงชาติอยู่หน้าตึก|tong-châad yùu nâa dtùeg|The national flag is in front of the building.|tong (flag) + châad (nation).
+dtohwiisaa|ต่อ/วี/ซ่า|dtòh-wee-sâa|extend a visa||มาต่อวีซ่าครับ|maa dtòh-wee-sâa khráb|I’m here to extend my visa.|dtòh means to continue or extend.
+teeyuu|ที่/อยู่|têe-yùu|address||เขียนที่อยู่ตรงนี้|kǐan têe-yùu dtrong-née|Write your address here.|têe (place) + yùu (live).
+sensign|เซ็น|sen|sign (your name)||เซ็นชื่อทุกหน้าครับ|sen chûe túg nâa khráb|Sign your name on every page.|
+baianuyaad|ใบ/อ/นุ/ญาต/ทำ/งาน|bai-à-nú-yâad-tam-ngaan|work permit|bai ใบ|ใบอนุญาตทำงานหมดอายุเดือนหน้า|bai-à-nú-yâad-tam-ngaan mòd-aa-yú duean nâa|My work permit runs out next month.|bai-à-nú-yâad (permit) + tam-ngaan (work).
+@hospital
+rodpayaabaan|รถ/พ/ยา/บาล|ród-pá-yaa-baan|ambulance|kan คัน|เรียกรถพยาบาลให้หน่อย|rîag ród-pá-yaa-baan hâi nòi|Could you call an ambulance?|ród (vehicle) + pá-yaa-baan (nursing).
+hohngchugchoen|ห้อง/ฉุก/เฉิน|hôhng-chùg-chǒen|accident and emergency|hôhng ห้อง|ห้องฉุกเฉินอยู่ทางไหนครับ|hôhng-chùg-chǒen yùu taang nǎi khráb|Which way is A&E?|chùg-chǒen on its own means emergency.
+wiuchae|วีล/แชร์|wiu-chae|wheelchair|kan คัน|ขอวีลแชร์ให้ยายหน่อย|kǒh wiu-chae hâi yaai nòi|Could we have a wheelchair for my grandma?|From English. ród-kěn, trolley, is also used.
+naamgluea|น้ำ/เกลือ|nám-gluea|saline drip|kùad ขวด|ต้องให้น้ำเกลือก่อน|dtông hâi nám-gluea gòhn|You need a drip first.|nám (water) + gluea (salt).
+egsaray|เอก/ซ/เรย์|ég-sà-ray|X-ray||ต้องเอกซเรย์แขนก่อน|dtông ég-sà-ray kǎen gòhn|We need to X-ray your arm first.|
+fueag|เฝือก|fùeag|plaster cast||ใส่เฝือกหกอาทิตย์|sài fùeag hòg aa-tíd|You’ll wear a cast for six weeks.|
+kwaamdan|เครื่อง/วัด/ความ/ดัน|krûeang-wád-kwaam-dan|blood pressure monitor|krûeang เครื่อง|เครื่องวัดความดันอยู่ตรงนี้|krûeang-wád-kwaam-dan yùu dtrong-née|The blood pressure monitor is here.|wád (measure) + kwaam-dan (pressure).
+baisangyaa|ใบ/สั่ง/ยา|bai-sàng-yaa|prescription|bai ใบ|เอาใบสั่งยาไปร้านขายยา|ao bai-sàng-yaa bpai ráan-kǎai-yaa|Take the prescription to the pharmacy.|bai (sheet) + sàng (order) + yaa (medicine).
+rohngpayaabaan|โรง/พ/ยา/บาล|rohng-pá-yaa-baan|hospital|rohng โรง|โรงพยาบาลอยู่ใกล้สถานี|rohng-pá-yaa-baan yùu glâi sà-tǎa-nee|The hospital is near the station.|
+payaabaan|พ/ยา/บาล|pá-yaa-baan|nurse|khon คน|เรียกพยาบาลให้หน่อยครับ|rîag pá-yaa-baan hâi nòi khráb|Could you call the nurse, please?|
+bpragan|ประ/กัน|bprà-gan|insurance||มีประกันหรือเปล่าคะ|mee bprà-gan rǔe bplào khá|Do you have insurance?|
+paadtad|ผ่า/ตัด|pàa-dtàd|operation; operate||ต้องผ่าตัดไหมครับ|dtông pàa-dtàd mái khráb|Will I need an operation?|pàa (split) + dtàd (cut).
+nadmoh|นัด/หมอ|nád-mǒh|doctor’s appointment||มีนัดหมอสิบโมงครับ|mee nád-mǒh sìb mohng khráb|I have a doctor’s appointment at ten.|nád (appointment) + mǒh (doctor).
+klinig|คลิ/นิก|klí-nìg|clinic|hàeng แห่ง|ไปคลินิกเร็วกว่า|bpai klí-nìg reo gwàa|Going to the clinic is quicker.|From English.
+@hbath
+hohngnaam|ห้อง/น้ำ|hôhng-náam|bathroom; toilet|hôhng ห้อง|ห้องน้ำอยู่ข้างห้องนอน|hôhng-náam yùu kâang hôhng-nohn|The bathroom is next to the bedroom.|hôhng (room) + náam (water).
+gohgnaam|ก๊อก/น้ำ|góhg-náam|tap|hǔa หัว|ก๊อกน้ำหยดทั้งคืน|góhg-náam yòd táng kuen|The tap drips all night.|
+fagbua|ฝัก/บัว|fàg-bua|shower|an อัน|ฝักบัวน้ำไม่แรงเลย|fàg-bua náam mâi raeng loei|The shower isn’t strong at all.|It looks like a lotus pod, which is what the word means.
+aanglaangnaa|อ่าง/ล้าง/หน้า|àang-láang-nâa|washbasin|àang อ่าง|อ่างล้างหน้าตันอีกแล้ว|àang-láang-nâa dtan ìig láew|The washbasin is blocked again.|àang (basin) + láang (wash) + nâa (face).
+chagkroog|ชัก/โครก|chág-krôhg|toilet (the thing you flush)|an อัน|กดชักโครกไม่ลง|gòd chág-krôhg mâi long|The toilet won’t flush.|hôhng-náam is the room. chág-krôhg is the thing you sit on and flush.
+saaichid|สาย/ฉีด/ชำ/ระ|sǎai-chèed-cham-rá|spray hose (by the toilet)|sǎai สาย|สายฉีดชำระรั่ว|sǎai-chèed-cham-rá rûa|The spray hose is leaking.|sǎai (hose) + chèed (spray) + cham-rá (wash clean).
+bpraengsiifan|แปรง/สี/ฟัน|bpraeng-sěe-fan|toothbrush|dâam ด้าม|ลืมเอาแปรงสีฟันมา|luem ao bpraeng-sěe-fan maa|I forgot to bring my toothbrush.|bpraeng (brush) + sěe (rub) + fan (teeth).
+krueangnaamun|เครื่อง/ทำ/น้ำ/อุ่น|krûeang-tam-nám-ùn|water heater|krûeang เครื่อง|เครื่องทำน้ำอุ่นไม่ร้อนเลย|krûeang-tam-nám-ùn mâi róhn loei|The water heater isn’t heating at all.|krûeang (machine) + tam (make) + nám-ùn (warm water).
+toh|ท่อ|tôh|pipe; drain|tôh ท่อ|ท่อรั่วใต้อ่าง|tôh rûa dtâi àang|The pipe under the basin is leaking.|
+changbpaa|ช่าง/ประ/ปา|châang-bprà-bpaa|plumber|khon คน|เรียกช่างประปามาดูหน่อย|rîag châang-bprà-bpaa maa duu nòi|Get a plumber to come and have a look.|châang (tradesperson) + bprà-bpaa (mains water).
+dtan|ตัน|dtan|blocked||ท่อตันอีกแล้ว|tôh dtan ìig láew|The drain is blocked again.|
+yod|หยด|yòd|drip; a drop|yòd หยด|น้ำหยดจากเพดาน|náam yòd jàag pay-daan|Water is dripping from the ceiling.|
+sia|เสีย|sǐa|broken (not working)||เครื่องซักผ้าเสีย|krûeang-ság-pâa sǐa|The washing machine is broken.|For machines that have stopped working. Food that has gone off is sǐa too.
+aabnaam|อาบ/น้ำ|àab-náam|have a shower||อาบน้ำก่อนนอน|àab-náam gòhn nohn|Have a shower before bed.|
+@hkitchen
+dtuuyen|ตู้/เย็น|dtûu-yen|fridge|krûeang เครื่อง|ในตู้เย็นไม่มีอะไรเลย|nai dtûu-yen mâi mee à-rai loei|There’s nothing in the fridge.|dtûu (cabinet) + yen (cold).
+maikrowef|ไม/โคร/เวฟ|mai-kroh-wáyb|microwave|krûeang เครื่อง|อุ่นในไมโครเวฟสองนาที|ùn nai mai-kroh-wáyb sǒng naa-tee|Warm it in the microwave for two minutes.|From English. Many people just say wáyb.
+mohhungkaaw|หม้อ/หุง/ข้าว|môh-hǔng-kâaw|rice cooker|bai ใบ|หม้อหุงข้าวใบนี้เล็กไป|môh-hǔng-kâaw bai née lég bpai|This rice cooker is too small.|môh (pot) + hǔng (cook rice) + kâaw (rice).
+dtaogaed|เตา/แก๊ส|dtao-gáed|gas stove|dtao เตา|ปิดเตาแก๊สหรือยัง|bpìd dtao-gáed rǔe yang|Have you turned the stove off yet?|
+aanglaangjaan|อ่าง/ล้าง/จาน|àang-láang-jaan|kitchen sink|àang อ่าง|วางไว้ในอ่างล้างจานได้เลย|waang wái nai àang-láang-jaan dâai loei|Just leave it in the sink.|àang (basin) + láang (wash) + jaan (plate).
+gaanaam|กา/น้ำ|gaa-náam|kettle|bai ใบ|กาน้ำร้อนมากระวังนะ|gaa-náam róhn mâag, rá-wang ná|The kettle is very hot, be careful.|
+fohngnaam|ฟอง/น้ำ|fohng-náam|sponge|gôhn ก้อน|ฟองน้ำเก่าแล้ว|fohng-náam gào láew|The sponge is old.|fohng (bubble) + náam (water).
+naamyaa|น้ำ/ยา/ล้าง/จาน|nám-yaa-láang-jaan|washing-up liquid|kùad ขวด|น้ำยาล้างจานหมดแล้ว|nám-yaa-láang-jaan mòd láew|The washing-up liquid has run out.|
+han|หั่น|hàn|slice; cut up||หั่นผักให้หน่อย|hàn pàg hâi nòi|Could you cut up the vegetables?|
+pad|ผัด|pàd|stir-fry||ผัดผักใส่กระเทียม|pàd pàg sài grà-tiam|Stir-fry the vegetables with garlic.|
+tohd|ทอด|tôhd|fry in oil||ทอดไข่สองฟอง|tôhd kài sǒng fohng|Fry two eggs.|
+chim|ชิม|chim|taste (to check)||ลองชิมดูสิ|lohng chim duu sì|Try a taste.|
+laangjaan|ล้าง/จาน|láang-jaan|do the washing-up||วันนี้ใครล้างจาน|wan-née krai láang-jaan|Who’s washing up today?|
+dtaeg|แตก|dtàeg|break; shattered||ระวังแก้วแตก|rá-wang gâew dtàeg|Careful, the glass is broken.|For glass, plates and anything that breaks into pieces.
+@hliving
+sohfaa|โซ/ฟา|soh-faa|sofa|dtua ตัว|แมวหลับอยู่บนโซฟา|maew làb yùu bon soh-faa|The cat is asleep on the sofa.|From English.
+tiiwii|ที/วี|tee-wee|TV|krûeang เครื่อง|เบาเสียงทีวีหน่อย|bao sǐang tee-wee nòi|Turn the TV down a bit.|From English. The full word is toh-rá-tád.
+riimohd|รี/โมท|ree-môhd|remote control|an อัน|รีโมทอยู่ไหน|ree-môhd yùu nǎi|Where’s the remote?|
+padlom|พัด/ลม|pád-lom|fan|dtua ตัว|เปิดพัดลมหน่อย|bpòed pád-lom nòi|Could you turn the fan on?|pád (blow) + lom (wind).
+prom|พรม|prom|rug; carpet|pǔen ผืน|พรมผืนนี้นุ่มดี|prom pǔen née nûm dee|This rug is nice and soft.|
+lohdfai|หลอด/ไฟ|lòhd-fai|light bulb|lòhd หลอด|ต้องเปลี่ยนหลอดไฟ|dtông bplìan lòhd-fai|The bulb needs changing.|lòhd (tube) + fai (light).
+channangsue|ชั้น/หนัง/สือ|chán-nǎng-sǔe|bookshelf|chán ชั้น|วางไว้บนชั้นหนังสือ|waang wái bon chán-nǎng-sǔe|Put it on the bookshelf.|chán (shelf) + nǎng-sǔe (book).
+sawidfai|ส/วิตช์/ไฟ|sà-wíd-fai|light switch|an อัน|สวิตช์ไฟอยู่ข้างประตู|sà-wíd-fai yùu kâang bprà-dtuu|The light switch is next to the door.|
+bpoed|เปิด|bpòed|open; turn on||เปิดแอร์ให้หน่อย|bpòed ae hâi nòi|Could you turn the air con on?|One word for doors, lights and machines.
+bpid|ปิด|bpìd|close; turn off||ปิดไฟด้วยนะ|bpìd fai dûay ná|Turn the light off too, please.|The opposite of bpòed.
+kaeg|แขก|kàeg|guest; visitor|khon คน|เย็นนี้มีแขกมาบ้าน|yen née mee kàeg maa bâan|We’ve got guests coming this evening.|
+kaad|ขาด|kàad|torn; blown (a bulb)||หลอดไฟขาดแล้ว|lòhd-fai kàad láew|The bulb has blown.|For cloth, paper, string and wires. It also means to be short of something.
+hag|หัก|hàg|snap; broken off||ขาเก้าอี้หัก|kǎa gâo-êe hàg|The chair leg has snapped.|For long, stiff things: legs, sticks, bones.
+nanglen|นั่ง/เล่น|nâng-lên|sit and relax||มานั่งเล่นที่บ้านสิ|maa nâng-lên têe bâan sì|Come and hang out at my place.|hôhng-nâng-lên is a living room.
+@hbed
+dtuusueapaa|ตู้/เสื้อ/ผ้า|dtûu-sûea-pâa|wardrobe|bai ใบ|แขวนไว้ในตู้เสื้อผ้า|kwǎen wái nai dtûu-sûea-pâa|Hang it in the wardrobe.|dtûu (cabinet) + sûea-pâa (clothes).
+naaligaabplug|นา/ฬิ/กา/ปลุก|naa-lí-gaa-bplùg|alarm clock|ruean เรือน|ตั้งนาฬิกาปลุกไว้หกโมง|dtâng naa-lí-gaa-bplùg wái hòg mohng|I’ve set the alarm for six.|naa-lí-gaa (clock) + bplùg (wake someone up).
+chudnohn|ชุด/นอน|chúd-nohn|pyjamas|chúd ชุด|ใส่ชุดนอนทั้งวัน|sài chúd-nohn táng wan|I’ve been in my pyjamas all day.|chúd (outfit) + nohn (sleep).
+maikwaen|ไม้/แขวน/เสื้อ|mái-kwǎen-sûea|coat hanger|an อัน|ไม้แขวนเสื้อไม่พอ|mái-kwǎen-sûea mâi poh|There aren’t enough hangers.|mái (stick) + kwǎen (hang) + sûea (shirt).
+linchag|ลิ้น/ชัก|lín-chág|drawer|lín-chág ลิ้นชัก|ยาอยู่ในลิ้นชัก|yaa yùu nai lín-chág|The medicine is in the drawer.|lín is also a tongue, and a drawer sticks out like one.
+saaichaad|สาย/ชาร์จ|sǎai-cháad|charger cable|sên เส้น|ขอยืมสายชาร์จหน่อย|kǒh yuem sǎai-cháad nòi|Could I borrow your charger?|sǎai (cable) + cháad (charge, from English).
+tiibpidtaa|ที่/ปิด/ตา|têe-bpìd-dtaa|eye mask|an อัน|ใส่ที่ปิดตาแล้วหลับง่าย|sài têe-bpìd-dtaa láew làb ngâai|I fall asleep easily with an eye mask on.|têe (thing for) + bpìd (close) + dtaa (eye).
+yaadom|ยา/ดม|yaa-dom|nasal inhaler|lòhd หลอด|เวียนหัว ขอยาดมหน่อย|wian-hǔa, kǒh yaa-dom nòi|I’m dizzy. Could I have the inhaler?|yaa (medicine) + dom (sniff).
+bpenkai|เป็น/ไข้|bpen-kâi|have a fever||เป็นไข้ตั้งแต่เมื่อวาน|bpen-kâi dtâng-dtàe mûea-waan|I’ve had a fever since yesterday.|
+naammuuglai|น้ำ/มูก/ไหล|nám-mûug-lǎi|have a runny nose||น้ำมูกไหลทั้งวัน|nám-mûug-lǎi táng wan|My nose has been running all day.|nám-mûug (snot) + lǎi (flow).
+jebkoh|เจ็บ/คอ|jèb-koh|have a sore throat||เจ็บคอ กินอะไรไม่ได้|jèb-koh, gin à-rai mâi dâai|My throat hurts and I can’t eat anything.|jèb (hurt) + koh (throat, neck).
+dtuen|ตื่น|dtùen|wake up||วันนี้ตื่นกี่โมง|wan-née dtùen gèe mohng|What time did you wake up today?|
+nohnmailab|นอน/ไม่/หลับ|nohn-mâi-làb|can’t sleep||เมื่อคืนนอนไม่หลับ|mûea-kuen nohn-mâi-làb|I couldn’t sleep last night.|nohn (lie down) + mâi-làb (not asleep).
+faan|ฝัน|fǎn|dream||เมื่อคืนฝันแปลกมาก|mûea-kuen fǎn bplàeg mâag|I had a very strange dream last night.|
+@hlaundry
+krueangsagpaa|เครื่อง/ซัก/ผ้า|krûeang-ság-pâa|washing machine|krûeang เครื่อง|ใส่ในเครื่องซักผ้าได้ไหม|sài nai krûeang-ság-pâa dâai mái|Can this go in the washing machine?|krûeang (machine) + ság (wash) + pâa (cloth).
+raaodtaagpaa|ราว/ตาก/ผ้า|raao-dtàag-pâa|clothes rail|raao ราว|ราวตากผ้าเต็มแล้ว|raao-dtàag-pâa dtem láew|The clothes rail is full.|raao (rail) + dtàag (dry in the sun) + pâa (cloth).
+maineeb|ไม้/หนีบ|mái-nèeb|clothes peg|dtua ตัว|ขอไม้หนีบอีกสองตัว|kǒh mái-nèeb ìig sǒng dtua|Could I have two more pegs?|mái (stick) + nèeb (pinch).
+pongsagfohg|ผง/ซัก/ฟอก|pǒng-ság-fôhg|washing powder|glòhng กล่อง|ผงซักฟอกใกล้หมดแล้ว|pǒng-ság-fôhg glâi mòd láew|The washing powder has nearly run out.|pǒng (powder) + ság (wash clothes) + fôhg (bleach).
+bprabpaanum|น้ำ/ยา/ปรับ/ผ้า/นุ่ม|nám-yaa-bpràb-pâa-nûm|fabric softener|kùad ขวด|น้ำยาปรับผ้านุ่มกลิ่นนี้หอมดี|nám-yaa-bpràb-pâa-nûm glìn née hǒhm dee|This softener smells nice.|nám-yaa (liquid) + bpràb (adjust) + pâa (cloth) + nûm (soft).
+dtaoriid|เตา/รีด|dtao-rêed|iron|an อัน|ระวัง เตารีดยังร้อนอยู่|rá-wang, dtao-rêed yang róhn yùu|Careful, the iron is still hot.|dtao (stove) + rêed (press).
+tiirohngriid|ที่/รอง/รีด|têe-rohng-rêed|ironing board|dtua ตัว|พับที่รองรีดเก็บให้หน่อย|páb têe-rohng-rêed gèb hâi nòi|Could you fold the ironing board away?|têe (thing for) + rohng (support) + rêed (press).
+maigwaad|ไม้/กวาด|mái-gwàad|broom|dâam ด้าม|ไม้กวาดอยู่ข้างประตู|mái-gwàad yùu kâang bprà-dtuu|The broom is next to the door.|mái (stick) + gwàad (sweep).
+maituupuen|ไม้/ถู/พื้น|mái-tǔu-púen|mop|dâam ด้าม|เอาไม้ถูพื้นมาเร็ว|ao mái-tǔu-púen maa reo|Bring the mop, quick!|mái (stick) + tǔu (rub) + púen (floor).
+tungtaao|ถุง/เท้า|tǔng-táao|socks|kûu คู่|ถุงเท้าหายไปข้างหนึ่ง|tǔng-táao hǎai bpai kâang nùeng|One of my socks has gone missing.|tǔng (bag) + táao (foot).
+sagpaa|ซัก/ผ้า|ság-pâa|do the laundry||ซักผ้าทุกวันเสาร์|ság-pâa túg wan-sǎo|I do the laundry every Saturday.|For clothes only. Plates and hands use láang.
+riid|รีด|rêed|iron (clothes)||ตัวนี้ไม่ต้องรีด|dtua née mâi dtông rêed|This one doesn’t need ironing.|
+pab|พับ|páb|fold||พับแล้วใส่ตู้ได้เลย|páb láew sài dtûu dâai loei|Just fold them and put them in the wardrobe.|
+bpuean|เปื้อน|bpûean|stained; dirty||เสื้อเปื้อนกาแฟ|sûea bpûean gaa-fae|There’s coffee on my shirt.|You can say what it’s stained with straight after.
+@hdoor
+chanrohngtaao|ชั้น/วาง/รอง/เท้า|chán-waang-rohng-táao|shoe rack|chán ชั้น|วางไว้บนชั้นวางรองเท้า|waang wái bon chán-waang-rohng-táao|Leave it on top of the shoe rack.|chán (shelf) + waang (put down) + rohng-táao (shoes).
+rohngtaaodtae|รอง/เท้า/แตะ|rohng-táao-dtàe|flip-flops|kûu คู่|ใส่รองเท้าแตะลงไปรับของ|sài rohng-táao-dtàe long bpai ráb kǒhng|I’ll go down in my flip-flops to pick it up.|
+rom|ร่ม*|rôm|umbrella|kan คัน|ฝนจะตก เอาร่มไปด้วย|fǒn jà dtòg, ao rôm bpai dûay|It’s going to rain. Take an umbrella.|The same word means shade.
+gring|กริ่ง|grìng|doorbell|an อัน|ถึงแล้วกดกริ่งได้เลย|tǔeng láew gòd grìng dâai loei|Just ring the bell when you get here.|
+dtaamaew|ตา/แมว|dtaa-maew|peephole|an อัน|ดูที่ตาแมวก่อนเปิดประตู|duu têe dtaa-maew gòhn bpòed bprà-dtuu|Look through the peephole before you open the door.|It means cat’s eye.
+laeghohng|เลข/ห้อง|lâyg-hôhng|room number||เลขห้องอะไรครับ|lâyg-hôhng à-rai khráb|What’s your room number?|lâyg (number) + hôhng (room).
+sueagunfon|เสื้อ/กัน/ฝน|sûea-gan-fǒn|raincoat|dtua ตัว|ใส่เสื้อกันฝนด้วยนะ|sài sûea-gan-fǒn dûay ná|Put your raincoat on.|sûea (shirt) + gan (keep out) + fǒn (rain).
+tangdabploeng|ถัง/ดับ/เพลิง|tǎng-dàb-ploeng|fire extinguisher|tǎng ถัง|ถังดับเพลิงอยู่ข้างลิฟต์|tǎng-dàb-ploeng yùu kâang líb|The fire extinguisher is next to the lift.|tǎng (tank) + dàb (put out) + ploeng (fire).
+glohngwongjohn|กล้อง/วง/จร/ปิด|glôhng-wong-john-bpìd|security camera|dtua ตัว|หน้าลิฟต์มีกล้องวงจรปิด|nâa líb mee glôhng-wong-john-bpìd|There’s a security camera by the lift.|glôhng (camera) + wong-john-bpìd (closed circuit, as in CCTV).
+bandainiifai|บัน/ได/หนี/ไฟ|ban-dai-něe-fai|fire stairs||ลิฟต์เสีย ใช้บันไดหนีไฟแทน|líb sǐa, chái ban-dai-něe-fai taen|The lift is broken. Use the fire stairs instead.|ban-dai (stairs) + něe (escape) + fai (fire).
+chan|ชั้น|chán|floor; storey|chán ชั้น|ผมอยู่ชั้นแปด|phǒm yùu chán bpàed|I live on the eighth floor.|The same word means a shelf.
+dtueg|ตึก|dtùeg|building|dtùeg ตึก|ตึกเอหรือตึกบี|dtùeg ay rǔe dtùeg bee|Building A or building B?|
+haamaijoe|หา/ไม่/เจอ|hǎa-mâi-joe|can’t find it||หาห้องไม่เจอครับ|hǎa hôhng mâi joe khráb|I can’t find the room.|hǎa (look for) + mâi (not) + joe (find). The thing you’re looking for goes after hǎa.
+faag|ฝาก|fàag|leave (something with someone)||ฝากไว้กับรปภ.ได้ไหม|fàag wái gàb roh-bpoh-poh dâai mái|Could you leave it with security?|
+@super
+mohtohd|หม้อ/ทอด/ไร้/น้ำ/มัน|môh-tôhd-rái-nám-man|air fryer|bai ใบ|ใช้หม้อทอดไร้น้ำมันง่ายดี|chái môh-tôhd-rái-nám-man ngâai dee|The air fryer is nice and easy to use.|môh-tôhd (frying pot) + rái (without) + nám-man (oil).
+promched|พรม/เช็ด/เท้า|prom-chéd-táao|bath mat; doormat|pǔen ผืน|เช็ดเท้าบนพรมเช็ดเท้าก่อน|chéd táao bon prom-chéd-táao gòhn|Wipe your feet on the mat first.|prom (rug) + chéd (wipe) + táao (foot).
+dtagraapaa|ตะ/กร้า/ผ้า|dtà-grâa-pâa|laundry basket|bai ใบ|เสื้ออยู่ในตะกร้าผ้า|sûea yùu nai dtà-grâa-pâa|The shirt is in the laundry basket.|dtà-grâa (basket) + pâa (cloth).
+lampohng|ลำ/โพง|lam-pohng|speaker|dtua ตัว|ลำโพงตัวนี้เสียงดี|lam-pohng dtua née sǐang dee|This speaker sounds good.|
+hunyon|หุ่น/ยนต์/ดูด/ฝุ่น|hùn-yon-dùud-fùn|robot vacuum|dtua ตัว|หุ่นยนต์ดูดฝุ่นทำงานทุกวัน|hùn-yon-dùud-fùn tam-ngaan túg wan|The robot vacuum runs every day.|hùn-yon (robot) + dùud (suck) + fùn (dust).
+@cafe
+krueangchong|เครื่อง/ชง/กา/แฟ|krûeang-chong-gaa-fae|coffee machine|krûeang เครื่อง|ซื้อเครื่องชงกาแฟมาใหม่|súe krûeang-chong-gaa-fae maa mài|I’ve bought a new coffee machine.|krûeang (machine) + chong (brew) + gaa-fae (coffee).
+krueangbpan|เครื่อง/ปั่น|krûeang-bpàn|blender|krûeang เครื่อง|เครื่องปั่นเสียงดังมาก|krûeang-bpàn sǐang-dang mâag|The blender is very loud.|krûeang (machine) + bpàn (blend).
+tianhohm|เทียน/หอม|tian-hǒhm|scented candle|lêm เล่ม|จุดเทียนหอมในห้องน้ำ|jùd tian-hǒhm nai hôhng-náam|Light a scented candle in the bathroom.|Candles are counted with lêm, the same as books and knives.
+maewgwag|แมว/กวัก|maew-gwàg|lucky beckoning cat|dtua ตัว|แมวกวักเรียกลูกค้า|maew-gwàg rîag lûug-káa|The beckoning cat calls customers in.|maew (cat) + gwàg (beckon). You see them by the till in Thai shops.
+kohmhua|โคม/ไฟ/หัว/เตียง|kohm-fai-hǔa-dtiang|bedside lamp|duang ดวง|เปิดโคมไฟหัวเตียงอ่านหนังสือ|bpòed kohm-fai-hǔa-dtiang àan nǎng-sǔe|Turn on the bedside lamp to read.|Lamps and lights are counted with duang, the same as stars.
+@+market
+maigrataang|ไม้/กระ/ถาง|mái-grà-tǎang|pot plant|dtôn ต้น|รดน้ำไม้กระถางหรือยัง|ród-náam mái-grà-tǎang rǔe yang|Have you watered the pot plant yet?|mái (plant) + grà-tǎang (pot).
+gluaymai|กล้วย/ไม้|glûay-mái|orchid|dtôn ต้น|กล้วยไม้ต้นนี้สวยมาก|glûay-mái dtôn née sǔay mâag|This orchid is beautiful.|glûay on its own is a banana.
+giitaa|กี/ตาร์|gee-dtâa|guitar|dtua ตัว|เล่นกีตาร์เป็นไหม|lên gee-dtâa bpen mái|Can you play the guitar?|From English.
+ruubwaad|รูป/วาด|rûub-wâad|painting; drawing|rûub รูป|แขวนรูปวาดเหนือโซฟา|kwǎen rûub-wâad nǔea soh-faa|Hang the painting above the sofa.|rûub (picture) + wâad (draw, paint).
+dtuubplaa|ตู้/ปลา|dtûu-bplaa|fish tank|dtûu ตู้|ในตู้ปลามีปลาสองตัว|nai dtûu-bplaa mee bplaa sǒng dtua|There are two fish in the tank.|dtûu (cabinet) + bplaa (fish).
+puangmaalai|พวง/มา/ลัย/มะ/ลิ|puang-maa-lai-má-lí|jasmine garland|puang พวง|แขวนพวงมาลัยมะลิไว้หน้าห้อง|kwǎen puang-maa-lai-má-lí wái nâa hôhng|Hang the garland outside the flat.|puang is a bunch of something that hangs. It’s the counting word too.
+gaprao|กะ/เพรา|gà-prao|holy basil|dtôn ต้น|ปลูกกะเพราไว้ที่ระเบียง|bplùug gà-prao wái têe rá-biang|I grow holy basil on the balcony.|The leaf in pàd gà-prao, stir-fried with chilli and rice.
+gradinglom|กระ/ดิ่ง/ลม|grà-dìng-lom|wind chime|an อัน|กระดิ่งลมเสียงเพราะ|grà-dìng-lom sǐang próh|The wind chime sounds lovely.|grà-dìng (small bell) + lom (wind).
+mohnkaang|หมอน/ข้าง|mǒhn-kâang|bolster; long pillow to hug|bai ใบ|นอนกอดหมอนข้าง|nohn gòhd mǒhn-kâang|I sleep hugging a bolster.|mǒhn (pillow) + kâang (side). Most Thai beds have one.
+dtuggadtaa|ตุ๊/ก/ตา/หมี|dtúg-gà-dtaa-měe|teddy bear|dtua ตัว|ตุ๊กตาหมีนั่งอยู่บนเตียง|dtúg-gà-dtaa-měe nâng yùu bon dtiang|The teddy bear is sitting on the bed.|dtúg-gà-dtaa (doll) + měe (bear).

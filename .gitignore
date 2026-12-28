@@ -1,0 +1,7 @@
+# made by the tests and the art tools each time they run
+tests/*gen*.js
+tests/houserooms.js
+tests/**/*.png
+tests/**/*.log
+art/work/**/*.png
+__pycache__/
