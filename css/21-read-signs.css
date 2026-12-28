@@ -19,4 +19,4 @@
 .signbits .on{border-color:currentColor}
 .signsym{font:600 1.25em/1.2 "Noto Sans Thai Looped",Mali,sans-serif;color:var(--thai)}
 .signneed{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;font-size:44px}
-.signbits.long{gap:4px}.signbits.long button{min-width:36px;padding:0 4px}.signbits.long b{font-size:22px}.signbits.long small{font-size:12px;max-width:64px}
+.signbits.long{gap:4px}.signbits.long button{min-width:40px;padding:0 4px}.signbits.long b{font-size:22px}.signbits.long small{font-size:12px;max-width:64px}

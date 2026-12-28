@@ -1,5 +1,5 @@
 // CONTENT ONLY. Things for your home: id | shop | room | price in baht (1 coin = 1 baht) | x,y in the room, then the label's x,y | counting word first, then two that don't fit
-const HOMEWARE=`puangmaalai|market|hdoor|60|498,212,428,216|พวง puang,ตัว dtua,เล่ม lêm
+const HOMEWARE=`puangmaalai|market|hdoor|60|498,212,392,216|พวง puang,ตัว dtua,เล่ม lêm
 gaprao|market|hlaundry|75|716,372,716,376|ต้น dtôn,ผืน pǔen,ตัว dtua
 tianhohm|cafe|hbath|95|356,378,300,314|เล่ม lêm,ใบ bai,ตัว dtua
 buarodnaam|super|hlaundry|110|424,528,454,534|อัน an,ต้น dtôn,คน khon
@@ -13,7 +13,7 @@ mohnkaang|market|hbed|220|366,460,338,482|ใบ bai,ต้น dtôn,คัน k
 maewgwag|cafe|hdoor|230|748,416,806,420|ตัว dtua,ผืน pǔen,คัน kan
 krueangbpan|cafe|hkitchen|240|482,132,482,22|เครื่อง krûeang,ผืน pǔen,เล่ม lêm
 ruubwaad|market|hliving|270|466,372,466,250|รูป rûub,ตัว dtua,คัน kan
-lampohng|super|hliving|280|42,264,46,272|ตัว dtua,ใบ bai,ผืน pǔen
+lampohng|super|hliving|280|42,264,60,272|ตัว dtua,ใบ bai,ผืน pǔen
 dtuggadtaa|market|hbed|290|516,452,532,494|ตัว dtua,ผืน pǔen,ต้น dtôn
 kohmhua|cafe|hbed|310|222,376,222,380|ดวง duang,ต้น dtôn,เล่ม lêm
 giitaa|market|hliving|340|590,392,590,214|ตัว dtua,คัน kan,ใบ bai

@@ -45,6 +45,8 @@ async function showHero(el,p,night,key){const poster=el.parentNode.querySelector
  }catch{if(mine()){el.dataset.key='';fetchLater(night);setTimeout(()=>{if(!el.dataset.key)render()},12000)}}} // still offline: the poster stays, and it tries again
 // Once the first screen is finished: the small pictures, then the three area pictures, one at a time.
 let ahead='';async function fetchLater(night){sprites().catch(()=>{});const m=night?'night':'day';if(ahead===m||navigator.connection?.saveData)return;ahead=m;await pause(1200);for(const a in AREAS)for(const k of ['','-1','-2']){if(ahead!==m)return;await grab(`art/l-${a}-${m}${k}.webp`).catch(()=>{})}}
+// The people and things drawn over a scene move too. They rest while the scene is out of sight, and behind an open sheet (see 00-base.css).
+new IntersectionObserver(l=>l.forEach(e=>e.target.classList.toggle('unseen',!e.isIntersecting))).observe(document.querySelector('.stage'));
 function rest(el){watcher?.unobserve(el);watcher??=new IntersectionObserver(l=>l.forEach(e=>{if(!still())e.target.getAnimations({subtree:true}).forEach(a=>e.isIntersecting?a.play():a.pause())}));watcher.observe(el)}
 // Marigold garlands: loops (i) and tassels (b). A breeze runs along them, because each starts a little after the one before.
 function garland(el,cls,loops){const g=document.createElement('div');g.className='garland '+cls;g.ariaHidden='true';g.innerHTML=Array.from({length:loops+1},(_,n)=>(n<loops?`<i style="--n:${n}"></i>`:'')+`<b style="--n:${n}"></b>`).join('');el.append(g);return g}

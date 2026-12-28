@@ -9,7 +9,7 @@ const unlike=(pool,x)=>others(pool.filter(y=>!MORE.alike?.some(g=>g.includes(x.e
 function drill(d){dr={...d,i:0,right:0,slips:0};drillCard()}
 function drillCard(){const x=dr.items[dr.i];if(x===undefined)return drillDone();dr.slips=0;const c=dr.card(x,dr.i),o=c.keep?c.opts:shuffle(c.opts);
  sheet('drill',`${dr.title}: ${dr.i+1} of ${dr.items.length}`,`${c.ask?`<p class="ask">${c.ask}</p>`:''}${c.body||''}<div class="opts ${c.one?'one':''}">${o.map(([t,ok])=>`<button data-act="drill-pick" data-ok="${ok?1:0}">${t}</button>`).join('')}</div><div id="after" role="status"></div>`);steady();const s=dr.say?.(x);if(s)say(s)}
-function drillPick(b){const x=dr.items[dr.i],ok=b.dataset.ok==='1';if(!ok){dr.slips++;b.disabled=true;b.classList.add('no');$('#after').innerHTML=dr.miss?.(x,b)||'';return}
+function drillPick(b){const x=dr.items[dr.i],ok=b.dataset.ok==='1';if(!ok){dr.slips++;b.disabled=true;b.classList.add('no');$('#after').innerHTML=dr.miss?.(x,b)||'';return showAfter()}
  b.classList.add('yes');document.querySelectorAll('#sheet .opts button').forEach(b=>b.disabled=true);if(!dr.slips)dr.right++;dr.score?.(x,!dr.slips);
  $('#after').innerHTML=(dr.after?.(x)||'')+'<button class="go" data-act="drill-next">Next</button>';const n=$('#after .go');n.focus({preventScroll:true});n.scrollIntoView({block:'nearest'})}
 function drillDone(){const d=dr,pay=d.items.length+d.right;reward(pay);bump('drill');goalTick('drill');save();render();

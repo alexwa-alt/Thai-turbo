@@ -177,7 +177,9 @@ let toastT=0;const toast=m=>{if(!m)return;const t=$('#toast');t.textContent=m;tr
 const spk=(t,big)=>`<button class="spk ${big?'big':''}" data-act="speak" data-t="${esc(t)}" aria-label="Play the Thai audio"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5q3 3.5 0 7M18.5 6q5 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
 const micBtn=id=>canListen()?`<button class="mic" data-act="mic" data-for="${id}" aria-pressed="false" aria-label="Speak in Thai"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`:'';
 let screen='';
-function sheet(name,title,html){stopMic();screen=name;$('#sheet h2').textContent=title;$('#sheet h2').classList.toggle('plainer',/[ǎěǐǒǔ\u0e00-\u0e7f]/i.test(title));$('#body').innerHTML=html;$('#body').scrollTop=0;if(!$('#sheet').open)$('#sheet').showModal();else if(document.activeElement===document.body)$('#body').focus({preventScroll:true})} // the button you pressed is gone: a screen reader is told the new title, and Tab starts at the top of the new screen
+function sheet(name,title,html){stopMic();screen=name;$('#sheet h2').textContent=title;$('#sheet h2').classList.toggle('plainer',/[ǎěǐǒǔ\u0e00-\u0e7f]/i.test(title));$('#body').innerHTML=html;if(!$('#sheet').open)$('#sheet').showModal();else if(document.activeElement===document.body)$('#body').focus({preventScroll:true});$('#body').scrollTop=0} // the button you pressed is gone: a screen reader is told the new title, and Tab starts at the top of the new screen
+// What came back after an answer. On a small phone it can land below the fold.
+const showAfter=()=>{const a=$('#after');if(a?.textContent.trim())a.scrollIntoView({block:'nearest'})}
 const closeSheet=()=>$('#sheet').close();
 function reward(n){S.earn+=n}
 
@@ -193,11 +195,11 @@ const CITY=new Set(PLACES.filter(p=>p.at).map(p=>p.id)), TOWN=new Set([...CITY,'
 const label=id=>`${BY[id].rom}`;
 const sceneView=()=>{const q=quest(),st=q&&qStep();return {plots:plots(),letters:LETTERS.map((l,i)=>({c:l,state:knows(l.c)?'grown':i===nextLetter()?'next':'wait'})),own:S.own,sign,label:id=>hunt?'Something to look at':label(id),mark:taleHere()&&PEOPLE[taleWho()].place===place?taleWho():q?(st?.t==='order'?st.who:q.who):'',
  broken:q?.id==='fence',mood:q?.id==='storm'?'storm':q?.id==='fair'||!q?'fair':'',
- tag:id=>{const w=BY[id];if(hunt||!(S.intro[id]||S.cards[id+'.hear']))return null;return {html:sign(id),w:Math.max(44,tokens(w).reduce((n,x)=>n+[...x.t.normalize('NFC')].length,0)*10.5+16)}}}};
+ tag:id=>{const w=BY[id];if(hunt||!(S.intro[id]||S.cards[id+'.hear']))return null;return {html:sign(id),w:Math.max(44,tokens(w).reduce((n,x)=>n+[...x.t.normalize('NFC')].reduce((k,c)=>k+(/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/.test(c)?0:/[\u0e00-\u0e7f]/.test(c)?13.8:10.5),0),0)+16)}}}};
 // Redraws a part of the page only if it has changed, so what you were pointing at, and its animation, carries on.
 const put=(el,h)=>{if(el.was!==h){el.was=h;el.innerHTML=h}};
-function render(){speakAs();unlockReads();const home=place==='home';document.body.classList.remove('booting');if(!home)sprites(2).catch(()=>{});$('#home').hidden=!home;$('#places').hidden=$('.pan').hidden=$('.trim').hidden=home;paintHome();
- stillSet=S.set.still;if(!home){const sv=sceneView();put($('#scene .fg'),place==='farm'?farmSVG(sv):placeSVG(place,sv,bought(place).map(h=>[h.id,...h.at])));paintLive($('#scene .live'),LIVE[place]||PANES[place]?place:'',isNight()||sv.mood==='fair'&&place==='temple');arrive(place);$('#scene').className=(place==='farm'?isNight()?'farm night':'farm':'')+(hunt?' hunting':'');$('#scene').style.backgroundImage=backdropOf(place,sv.mood)}else{lastPlace='home';paintLive($('#scene .live'),'')}
+function render(){stillSet=S.set.still;speakAs();unlockReads();const home=place==='home';document.body.classList.remove('booting');if(!home)sprites(2).catch(()=>{});$('#home').hidden=!home;$('#places').hidden=$('.pan').hidden=$('.trim').hidden=home;paintHome();
+ if(!home){const sv=sceneView();put($('#scene .fg'),place==='farm'?farmSVG(sv):placeSVG(place,sv,bought(place).map(h=>[h.id,...h.at])));paintLive($('#scene .live'),LIVE[place]||PANES[place]?place:'',isNight()||sv.mood==='fair'&&place==='temple');arrive(place);$('#scene').className=(place==='farm'?isNight()?'farm night':'farm':'')+(hunt?' hunting':'');$('#scene').style.backgroundImage=backdropOf(place,sv.mood)}else{lastPlace='home';paintLive($('#scene .live'),'')}
  put($('#places'),home?'':`<button data-act="area" data-id="${areaOf(place)}" class="back"><b>${AREAS[areaOf(place)].name}</b><small>${AREAS[areaOf(place)].rom}</small></button>`+placesIn(areaOf(place)).map(p=>`<button data-act="go" data-id="${p.id}" ${p.id===place?'aria-current="page"':''}><b>${p.name}</b><small>${p.rom}</small></button>`).join(''));
  paintHunt();paintVisit();paintQuest();paintTale();
  $('#coins').textContent=coins();const nm=knows('น')&&knows('า')?'นา':knows('น')?'<b>น</b>aa':'Naa', dn=knows('ด')&&knows('ี')?'ดี':knows('ด')?'<b>ด</b>ee':'Dee';
@@ -272,7 +274,7 @@ const unlike=(pool,x)=>others(pool.filter(y=>!MORE.alike?.some(g=>g.includes(x.e
 function drill(d){dr={...d,i:0,right:0,slips:0};drillCard()}
 function drillCard(){const x=dr.items[dr.i];if(x===undefined)return drillDone();dr.slips=0;const c=dr.card(x,dr.i),o=c.keep?c.opts:shuffle(c.opts);
  sheet('drill',`${dr.title}: ${dr.i+1} of ${dr.items.length}`,`${c.ask?`<p class="ask">${c.ask}</p>`:''}${c.body||''}<div class="opts ${c.one?'one':''}">${o.map(([t,ok])=>`<button data-act="drill-pick" data-ok="${ok?1:0}">${t}</button>`).join('')}</div><div id="after" role="status"></div>`);steady();const s=dr.say?.(x);if(s)say(s)}
-function drillPick(b){const x=dr.items[dr.i],ok=b.dataset.ok==='1';if(!ok){dr.slips++;b.disabled=true;b.classList.add('no');$('#after').innerHTML=dr.miss?.(x,b)||'';return}
+function drillPick(b){const x=dr.items[dr.i],ok=b.dataset.ok==='1';if(!ok){dr.slips++;b.disabled=true;b.classList.add('no');$('#after').innerHTML=dr.miss?.(x,b)||'';return showAfter()}
  b.classList.add('yes');document.querySelectorAll('#sheet .opts button').forEach(b=>b.disabled=true);if(!dr.slips)dr.right++;dr.score?.(x,!dr.slips);
  $('#after').innerHTML=(dr.after?.(x)||'')+'<button class="go" data-act="drill-next">Next</button>';const n=$('#after .go');n.focus({preventScroll:true});n.scrollIntoView({block:'nearest'})}
 function drillDone(){const d=dr,pay=d.items.length+d.right;reward(pay);bump('drill');goalTick('drill');save();render();
@@ -339,7 +341,7 @@ function paintHome(){if(place!=='home')return;const A=AREAS[area],line=A?A.line:
  ${A?`<h3>${A.name}</h3>${area==='house'?goalLine():''}<div class="cards">${placesIn(area).map(placeCard).join('')}</div>`:`<h3 class="sec">Explore Thailand</h3><p class="secsub">Go anywhere you like, in any order.</p><div class="cards areas">${Object.keys(AREAS).filter(a=>placesIn(a).length).map(areaCard).join('')}</div>${lastSpot()}`}<div class="daily"></div>`;
  if(h!==homeHtml){homeHtml=h;$('#home .where').innerHTML=h}paintLive($('#home .live'),area||'home',isNight())} // the picture is separate, so new progress never restarts it
 function goHome(a=''){hunt=null;place='home';area=AREAS[a]?a:'';if($('#sheet').open)closeSheet();else render();scrollTo({top:0});$('#home h2').tabIndex=-1;$('#home h2').focus({preventScroll:true})}
-function goPlace(id){hunt=null;if(S.set.last!==id){S.set={...S.set,last:id};save()}travel(id);const c=$('#places [aria-current]');if(c)$('#places').scrollLeft=c.offsetLeft-$('#places').clientWidth/2+c.offsetWidth/2;scrollTo({top:0});panFrom()}
+function goPlace(id){hunt=null;if(S.set.last!==id){S.set={...S.set,last:id};save()}travel(id);const c=$('#places [aria-current]');if(c&&document.activeElement===document.body)c.focus({preventScroll:true});if(c)$('#places').scrollLeft=c.offsetLeft-$('#places').clientWidth/2+c.offsetWidth/2;scrollTo({top:0});panFrom()}
 // What you can do in this place. The first thing not yet done today is marked as next.
 function paintVisit(){const el=$('#visit');el.hidden=place==='home'||!!hunt;if(el.hidden)return put(el,'');
  const who=hostOf(place),all=placeWords(place).length,n=metIn(place),left=all-n,sim=similarAt(place).length,old=placeWords(place).filter(w=>known(w.id)&&homeOf(w.id)!==place),hosts=[...new Set(TALKS.filter(t=>!t.story).map(t=>t.who))].filter(x=>PEOPLE[x].place===place);
@@ -524,7 +526,7 @@ const whereLine=({o,s})=>({th:o[1]+'อยู่'+s[2],rom:`${o[2]} yùu ${s[3]}
 function whereCard(){if(job.i>=job.q.length)return jobEnd('Found everything');const {o}=job.q[job.i],l=whereLine(job.q[job.i]);
  sheet('where',`Where is it? ${job.i+1} of ${job.q.length}`,`<p class="ask">Find ${esc(o[3])}. Listen, then tap where to look.</p><div class="lines mid">${spk(l.th)}${listenFirst(l,job.tries)}</div>${roomArt(job.p,{label:'Places to look',over:SPOTS[job.p].map((s,i)=>[s,i]).filter(([s])=>spotsIn(job.p).includes(s)).map(([[x,y,,,en],i])=>`<g class="look" role="button" tabindex="0" data-act="look" data-i="${i}" aria-label="Look ${esc(en)}" transform="translate(${x} ${y-20})"><circle r="60" fill="transparent"/><circle class="ring" r="42"/><text y="17" text-anchor="middle">?</text></g>`).join('')})}<div id="after"></div><details class="how" ${job.first&&!job.i?'open':''}><summary>Words for where things are</summary><ul class="mini">${WHERE.map(w=>`<li>${spk(w[0])}<b>${w[1]}</b> ${w[2]}</li>`).join('')}</ul></details>`);say(l.th)}
 function lookThere(b){const q=job.q[job.i],s=SPOTS[job.p][+b.dataset.i],l=whereLine(q);if(!b.closest('svg').querySelector('.look'))return;
- if(s!==q.s){job.tries++;b.classList.add('gone');b.removeAttribute('data-act');$('#after').innerHTML=`<p class="note" role="status">Nothing there. That was <b>${esc(s[3])}</b>, ${esc(s[4])}. Listen again.</p>`;return say(l.th)}
+ if(s!==q.s){job.tries++;b.classList.add('gone');b.removeAttribute('data-act');$('#after').innerHTML=`<p class="note" role="status">Nothing there. That was <b>${esc(s[3])}</b>, ${esc(s[4])}. Listen again.</p>`;showAfter();return say(l.th)}
  const svg=b.closest('svg');svg.querySelectorAll('.look').forEach(x=>x.remove());svg.insertAdjacentHTML('beforeend',`<ellipse cx="${s[0]}" cy="${s[1]-26}" rx="66" ry="58" fill="#ffe08a" opacity=".55"/><g class="pop" transform="translate(${s[0]} ${s[1]})">${pic(q.o[0],0,0,q.o[0]==='cat'?1.7:1.2)}</g>`);
  $('#after').innerHTML=`<p class="note" role="status"><b>Found it.</b> ${esc(l.en)}</p>${tapLine(l)}<button class="go" data-act="job-next">Next</button>`;say(l.th);jobRight();jobNext()}
 function startFaults(p){travel(p);job={k:'fault',p,q:shuffle(FAULTS[p]),i:0,got:0,tries:0,show:faultCard,first:once('x_fault',p)};faultCard()}
@@ -647,7 +649,7 @@ function revealSay(){stopMic();const [id,skill]=parts(ses.q[ses.i]),v=$('#try').
  const o=SKILLS[skill]?SKILLS[skill].item(id):skill==='fix'?S.fixes[id]:word(id);if(skill==='say'&&v){const w=x=>' '+x.split(/[\s-]+/).map(strip).join(' ')+' ',hit=v.replace(/\s/g,'').includes(o.th)||w(v).includes(w(o.rom))||strip(v)===strip(o.rom);$('#match').textContent=hit?'That matches. Check your tone against the audio.':`I got “${v}”. Compare it with the audio.`}
  say(o.th)}
 function pick(b){const ok=b.dataset.ok==='1',k=ses.q[ses.i],[id,skill]=parts(k);
- if(!ok){ses.tries++;b.disabled=true;b.classList.add('no');if(SYM.has(skill))$('#after').innerHTML=`<p class="note">${esc(LETTERS.find(l=>l.c===id).tip)}</p>`;if(skill==='read'||skill==='lword')$('#after').innerHTML=breakdown(word(id));if(SKILLS[skill]?.miss)$('#after').innerHTML=SKILLS[skill].miss(id);return}
+ if(!ok){ses.tries++;b.disabled=true;b.classList.add('no');if(SYM.has(skill))$('#after').innerHTML=`<p class="note">${esc(LETTERS.find(l=>l.c===id).tip)}</p>`;if(skill==='read'||skill==='lword')$('#after').innerHTML=breakdown(word(id));if(SKILLS[skill]?.miss)$('#after').innerHTML=SKILLS[skill].miss(id);return showAfter()}
  b.classList.add('yes');document.querySelectorAll('.opts button').forEach(x=>x.disabled=true);
  const l=SYM.has(skill)&&LETTERS.find(l=>l.c===id),w=l?null:word(id);if(l)say(l.say);else if(skill==='read'||PSEUDO.has(skill))say(w.th);
  if($('#peek')){$('#peek').hidden=false;$('[data-act=peek]')?.remove()}
@@ -1408,9 +1410,10 @@ const ACT={close:closeSheet,speak:b=>say(b.dataset.t),say:b=>item(b.dataset.id),
  gloss,flip:b=>{b.parentNode.outerHTML=`<p>${esc(b.dataset.t)}</p>`},subs:()=>{setS('subs',!S.set.subs);chat.draft=$('#line')?.value||'';paintChat(-1)},'talk-skip':skipTalk,
  more:b=>qty(b.dataset.id,1),less:b=>qty(b.dataset.id,-1),'order-give':giveOrder,'order-next':()=>{ord.i++;ord.done=0;nextOrder()},errands:errandSheet,errand:b=>errandGo(+b.dataset.i),
  mic:b=>listen($('#'+b.dataset.for),b,b.dataset.e)};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled){if(e.detail>1&&b.dataset.act==='meet-next')return; // a double click would pass over a new word unseen
- if(hunt&&/^(plot|letter|talk-menu)$/.test(b.dataset.act)&&b.closest('#scene'))return toast('Keep looking, or press Stop.');(ACT[b.dataset.act]||EXTRA[b.dataset.act])?.(b)}});
-document.addEventListener('keydown',e=>{const b=e.target.closest?.('g[data-act]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ACT[b.dataset.act]?.(b)}
+const busyLooking=b=>{if(!hunt||!/^(plot|letter|talk-menu)$/.test(b.dataset.act)||!b.closest('#scene'))return false;toast('Keep looking, or press Stop.');return true};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled){if(busyLooking(b)||e.detail>1&&b.dataset.act==='meet-next')return; // a double click on Next would pass over a new word unseen
+ (ACT[b.dataset.act]||EXTRA[b.dataset.act])?.(b)}});
+document.addEventListener('keydown',e=>{const b=e.target.closest?.('g[data-act]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(!busyLooking(b))ACT[b.dataset.act]?.(b)}
  if(e.key==='Enter'&&!e.isComposing){if(e.target.id==='line')send();if(e.target.id==='try'&&!$('[data-act=reveal-say]').hidden)revealSay()}});
 document.addEventListener('input',e=>{if(e.target.id==='find')book(e.target.value);if(e.target.id==='line'&&chat)chat.draft=e.target.value});
 document.addEventListener('change',e=>{if(e.target.id==='rate')setS('rate',+e.target.value);if(e.target.id==='signs')setS('signs',e.target.checked);if(e.target.id==='still'){setS('still',e.target.checked);render()}if(e.target.id==='subs')setS('subs',e.target.checked)});

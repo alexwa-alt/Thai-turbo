@@ -2,6 +2,12 @@
 <html lang="en"><head><meta charset="utf-8"><title>Naa Dee</title>
 <meta name="claude:search" content="A cosy game of everyday life in Bangkok, for widening spoken Thai vocabulary and learning Thai script one symbol at a time. A story about a housewarming where everything goes wrong suggests what to do next, or the player picks any place in Bangkok, the home or the village, meets words, finds and names things, reviews with spaced repetition, traces letters, shops with coins and role-plays in Thai with people played by Claude. Animated watercolour scenes with Thai temple-mural gold: Sukhumvit and the Skytrain, a village with a buffalo. Also a language learning game, flashcards, Thai alphabet.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>/* A download can fail. The game's own files are asked for again on the spot, in the same order. If one still won't come, or it is all very slow, you get a button instead of a page that does nothing. */
+{const n={},wait=()=>new Promise(r=>setTimeout(r,1500));self.stuck=t=>{const q=document.querySelector('.booting .q');if(q&&!q.querySelector('.stuck'))q.insertAdjacentHTML('beforeend',`<p class="stuck" role="alert">${t}</p><button class="stuck go" onclick="location.reload()">Try again</button>`)};
+addEventListener('error',async e=>{const t=e.target,u=t.getAttribute?.(t.tagName==='LINK'?'href':'src');if(!u||!/^[\w-]+\.(js|css)$/.test(u))return;n[u]=(n[u]||0)+1;
+if(t.tagName==='LINK'){if(n[u]<6){await wait();const c=t.cloneNode();t.replaceWith(c)}}
+else if(t.tagName==='SCRIPT'&&!t.onerror&&document.readyState==='loading'){if(n[u]<4)document.write(`<script src="${u}"><\/script>`);else self.lost=1}},true);
+addEventListener('DOMContentLoaded',()=>{if(self.lost)stuck('Part of the game didn’t arrive. Check your connection.')});setTimeout(()=>stuck('This is taking a while. It may still open by itself.'),25000)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Charm:wght@700&family=Noto+Sans+Thai+Looped:wght@400;600&family=Kanit:wght@500&family=Noto+Serif+Thai:wght@500&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="skin.css"></head><body class="booting">
