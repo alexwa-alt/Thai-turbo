@@ -13,7 +13,7 @@ function unsort(){const id=sortHist.pop();if(!id)return;delete S.sort[id];for(co
 let meet=null;
 // Words close to ones you know come first, so the two can be compared while the old one is in mind.
 function startMeet(p,k){if(nudge(p,k))return;const l=placeWords(p).filter(w=>!known(w.id)),q=[...l.filter(linked),...l.filter(w=>!linked(w))].slice(0,k);if(p!=='common')travel(p);if(!q.length)return;meet={q,i:0,p};meetCard()}
-function meetFor(id){const t=TALKS.find(x=>x.id===id);meet={q:t.words.filter(w=>!known(w)).map(word),i:0,p:PEOPLE[t.who].place,then:id};meetCard()}
+function meetFor(id){const t=TALKS.find(x=>x.id===id);meet={q:t.words.filter(w=>!known(w)).map(word),i:0,p:talkAt(t),then:id};meetCard()}
 function meetCard(){const w=meet.q[meet.i];if(!w){const q=[...shuffle(meet.q).map(x=>x.id+'.hear'),...shuffle(meet.q).map(x=>x.id+'.back')]; // Thai to English, then English to Thai
   const fit=meet.q.filter(linked).flatMap(w=>{const g=linksOf(w.id).find(g=>knownIn(g).length>1),o=shuffle(knownIn(g).filter(x=>x.id!==w.id))[0];return [w.id+'.fit',o.id+'.fit']});
   const then=meet.then;mark('meet',meet.p);save();startSession([...q,...shuffle([...new Set(fit)]).slice(0,6)],'New words: quick check',1);ses.then=then;return}

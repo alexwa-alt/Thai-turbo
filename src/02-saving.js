@@ -13,6 +13,7 @@ function merge(a,b){const o=blank();if(!a)return b;if(!b)return a;
  for(const s of [a,b])for(const d in s.days||{}){o.days[d]??={};for(const n in s.days[d])o.days[d][n]=Math.max(o.days[d][n]||0,s.days[d][n])}
  const qv=x=>x?.q?x.q.q*1e4+(x.q.s+1)*1e2+x.q.n:-1;o.q={...o.q,...(qv(b)>qv(a)?b.q:a.q)};
  const sv=x=>x?x.e*1e4+(x.s+1)*1e2+x.n:-1;for(const s of [a,b])for(const i in s.st||{})if(!o.st[i]||sv(s.st[i])>sv(o.st[i])||sv(s.st[i])===sv(o.st[i])&&(s.st[i].t||0)>(o.st[i].t||0))o.st[i]=s.st[i]; // furthest along wins
+ for(const i in o.st)for(const s of [a,b]){const p=s.st?.[i],l=STORIES.find(x=>x.id===i)?.eps;if(p&&l&&o.st[i].k?.length)o.st[i]={...o.st[i],k:o.st[i].k.filter(id=>p.k?.includes(id)||l.findIndex(e=>e.id===id)>=p.e)}} // an episode played on one device isn't skipped
  o.earn=Math.max(a.earn||0,b.earn||0);o.spent=Math.max(a.spent||0,b.spent||0);
  o.set={...o.set,...((b.set?.t||0)>(a.set?.t||0)?b.set:a.set)};return o}
 // The bedside lamp once shared its id with the temple lantern: keep it for anyone who bought it.
