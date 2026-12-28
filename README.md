@@ -1,6 +1,6 @@
 # Naa Dee
 
-A game for learning everyday Thai: visit places around Bangkok, a village and a home, talk to the people there, and review the words you meet. It replaces the earlier Thai Turbo alphabet trainer, which is [still in the history](https://github.com/alexwa-alt/Thai-turbo/tree/d5b7cacaf957512de9fe305053e1b3cff26c67b2).
+A game for learning everyday Thai: visit places around Bangkok, a village, a home and the hills upcountry, talk to the people there, and review the words you meet. It replaces the earlier Thai Turbo alphabet trainer, which is [still in the history](https://github.com/alexwa-alt/Thai-turbo/tree/d5b7cacaf957512de9fe305053e1b3cff26c67b2).
 
 ## What's here
 
@@ -13,6 +13,15 @@ A game for learning everyday Thai: visit places around Bangkok, a village and a 
 | `tests/` | Automatic play-throughs on phone and laptop sizes |
 
 The game runs as a Claude artifact. Conversations and online saving need Claude, so they don't work if you open `game/index.html` elsewhere. Reviews, lessons and stories keep progress in the browser.
+
+## What you can do in it
+
+- **Two storylines:** a housewarming that keeps going wrong, then a road trip upcountry.
+- **29 places** to visit, with words to meet, people to talk to and small jobs to do.
+- **Thai script, one symbol at a time:** 44 symbols. Words turn into Thai in the subtitles once you know their symbols.
+- **Extra practice:** everyday words, counting words, word families, fast speech, tones, a hands-free round, signs, an eight-chapter mystery, what to call people, small words such as ná, telling a story three times, and a weekly real-life mission.
+
+Each extra activity can be switched off in the Menu.
 
 ## Checking a change
 
@@ -28,7 +37,7 @@ You need Node.js and Playwright. This joins the pieces, then runs every test, fo
 
 - One change per commit, so each can be undone alone.
 - Never rename or delete anything in saved progress.
-- `city.js`, `skin.css`, `scene.js`, `sprites.js`, `small.js` and `live-data.js` are generated. Change their sources in `art/`.
+- `city.js`, `skin.css`, `scene.js`, `sprites.js`, `sprites2.js`, `small.js` and `live-data.js` are generated. Change their sources in `art/`.
 - New Thai carries a “Not checked yet” mark until a Thai speaker has checked it. Then add it to `data/checked.js`.
 
 ## Credits
