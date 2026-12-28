@@ -22,7 +22,7 @@ function whoCard(){const s=wh.l[wh.i];if(!s)return whoEnd();
  wh.first=null;wh.over=false;wh.o=shuffle(S.set.me==='f'&&s.fo||s.o.map(asHer));
  sheet('who-q',`Person ${wh.i+1} of ${wh.l.length}`,`<div class="who-p">${s.face?FACE(s.face):stranger}<div><strong>${esc(s.who)}</strong><ul>${s.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
  <p class="who-s">${esc(s.s)}</p><p class="ask">${esc(s.ask||'What do you say?')}<small>“${esc(s.want)}”</small></p>
- <div class="opts one who-o">${wh.o.map((o,i)=>`<button data-act="who-pick" data-i="${i}" data-g="${o.g}"><span class="who-l">${oddOnes(o,wh.o)}</span><span class="who-w" hidden></span></button>`).join('')}</div><div id="after" role="status"></div>`)}
+ <div class="opts one who-o">${wh.o.map((o,i)=>`<button data-act="who-pick" data-i="${i}" data-g="${o.g}"><span class="who-l">${oddOnes(o,wh.o)}</span><span class="who-w" hidden></span></button>`).join('')}</div><div id="after" role="status"></div>`);steady('[data-act=who-pick]')}
 const whoShow=b=>{const o=wh.o[b.dataset.i],w=b.querySelector('.who-w');w.innerHTML=`<em>${WHO_G[o.g]}</em> ${esc(o.why)}`;w.hidden=false;b.classList.add('who-'+(o.g==='yes'||o.g==='no'?o.g:'mid'));b.classList.toggle('yes',o.g==='yes');return o};
 function whoPick(b){const s=wh.l[wh.i],was=!b.querySelector('.who-w').hidden,o=whoShow(b);say(o.th);if(was)return;
  if(wh.over)return;
