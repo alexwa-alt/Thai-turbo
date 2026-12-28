@@ -15,7 +15,7 @@ function cntRound(){sprites().catch(()=>{});const two=cntPick(2),old=cntPick(MOR
  for(const s of two){const t=shuffle(s.items.map(cntThing)).sort((a,b)=>!!b.pic-!!a.pic),show=t.slice(0,3),rest=shuffle(t.slice(3));items.push({k:'next',s,show,i:rest[0]},{k:'same',s,i:rest[1]||show[0]},{k:'use',s,l:cntUse(s),also:cntUse(s,1)})}
  if(old){const t=shuffle(old.items.map(cntThing));items.push({k:'next',s:old,show:t.slice(1,4),i:t[0],back:1})}
  for(const x of items)if(x.k==='next'){x.n=2+(Math.random()*2|0);x.l=cntOf(x.s,x.i,x.n);x.a=others(cntFar(x.s).filter(o=>!cntHas(o,x.i)),o=>o.rom,x.s,3);if(x.s.id!=='an'&&Math.random()<.6)x.a[2]=cntSet('an')}
- else if(x.k==='same'){x.l=cntOf(x.s,x.i,2);x.a=shuffle(cntFar(x.s)).flatMap(o=>shuffle(o.items.map(cntThing)).filter(i=>!cntHas(x.s,i)).sort((a,b)=>!!b.pic-!!a.pic).slice(0,1).map(i=>({s:o,i}))).slice(0,3)}
+ else if(x.k==='same'){x.l=cntOf(x.s,x.i,2);x.a=shuffle(cntFar(x.s)).flatMap(o=>shuffle(o.items.map(cntThing)).filter(i=>!cntHas(x.s,i)&&!(x.s.id==='an'&&cntAn(o,i))).sort((a,b)=>!!b.pic-!!a.pic).slice(0,1).map(i=>({s:o,i}))).slice(0,3)}
  else{const far=others(cntFar(x.s),o=>o.rom,x.s,3).map(o=>cntSwap(x.l,x.s,o)),mix=cntMix(x.l,x.s);x.a=mix?[...far.slice(0,2),{...mix,order:1}]:far}
  drill({title:'Counting things',items,card:cntCard,after:cntAfter,miss:cntMiss,score:cntScore,again:cntRound,done:()=>`<div class="wlist">${two.map(s=>`<div>${spk(s.th)}<span><b class="rom sm">${esc(s.rom)}</b><br>${esc(s.share)}</span></div>`).join('')}</div>`})}
 const cntHas=(s,i)=>s.items.some(j=>(j.th||BY[j.id].th)===i.th);

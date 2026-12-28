@@ -2598,7 +2598,10 @@ MORE.who=[
 {id:'rider',t:'go',place:'hdoor',face:'gohf',who:'A delivery rider on the phone',f:['He sounds younger than you','He calls you pêe'],s:'He’s downstairs with your dinner. You tell him you’re on your way.',want:'I’ll be right down.',ask:'What do you call yourself?',o:[
  ['yes','เดี๋ยวพี่ลงไปนะครับ','dǐaw pêe long bpai ná khráb','He calls you pêe, so you can call yourself pêe too, and it sounds kind.'],
  ['yes','เดี๋ยวลงไปนะครับ','dǐaw long bpai ná khráb','Leaving yourself out is very natural, since it’s clear who is coming down.'],
- ['no','เดี๋ยวหนูลงไปนะครับ','dǐaw nǔu long bpai ná khráb','Nǔu makes you the younger one, and he has just called you pêe. Grown men don’t normally call themselves nǔu at all.']]},
+ ['no','เดี๋ยวหนูลงไปนะครับ','dǐaw nǔu long bpai ná khráb','Nǔu makes you the younger one, and he has just called you pêe. Grown men don’t normally call themselves nǔu at all.']],fo:[
+ ['yes','เดี๋ยวพี่ลงไปนะคะ','dǐaw pêe long bpai ná khá','He calls you pêe, so you can call yourself pêe too, and it sounds kind.'],
+ ['yes','เดี๋ยวลงไปนะคะ','dǐaw long bpai ná khá','Leaving yourself out is very natural, since it’s clear who is coming down.'],
+ ['no','เดี๋ยวหนูลงไปนะคะ','dǐaw nǔu long bpai ná khá','Nǔu makes you the younger one, and he has just called you pêe.']]},
 {id:'oldman',t:'go',who:'An old man at the bus stop',f:['Your grandfather’s age','You’ve never met'],s:'He’s been sitting there a while, so he may know about the bus.',want:'Has the bus come yet?',o:[
  ['yes','คุณตาครับ รถเมล์มาหรือยังครับ','khun dtaa khráb, ród-may maa rǔe yang khráb?','Khun in front of dtaa makes it both warm and respectful.'],
  ['yes','ลุงครับ รถเมล์มาหรือยังครับ','lung khráb, ród-may maa rǔe yang khráb?','Lung is kind to any older man, and he won’t mind losing a few years.'],

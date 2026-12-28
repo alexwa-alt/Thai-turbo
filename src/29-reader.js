@@ -57,6 +57,7 @@ let readT=0;$('#body').addEventListener('scroll',()=>{if(screen!=='reader'||!rc|
  const cur=lineEl(rc.l)?.getBoundingClientRect(),v=$('#body').getBoundingClientRect();if(cur&&cur.bottom>y&&cur.top<v.bottom&&$('#sheet .rlines [aria-current]'))return; // a marked line still in view stays your place
  $('#sheet .rlines [aria-current]')?.removeAttribute('aria-current');paintBar();rc.l=+el.dataset.i;keepPlace()},400)},{passive:true});
 $('#sheet').addEventListener('close',stopReading);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&rc?.on)keepPlace()}); // locking the phone while it reads aloud may be the last we hear
 
 feature({id:'read',title:'Stories to read',group:'Reading',sub:()=>{const n=Object.keys(keep('read.done')).filter(k=>k!=='t').length;return n?`${n} ${n===1?'chapter':'chapters'} read`:'A gentle mystery in eight short chapters'},start:readList,
  act:{'read-list':readList,'read-open':b=>readOpen(b.dataset.id),'read-play':()=>rc.on?stopReading():playFrom(0),'read-from':()=>playFrom(rc.l),'read-say':b=>{stopReading();goLine(+b.dataset.i);keepPlace();say(b.dataset.t)},'read-word':readWord,'read-en':readEnglish,'read-script':readScript,'read-quiz':readQuiz,'read-add':readAdd}});
