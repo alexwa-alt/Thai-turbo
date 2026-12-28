@@ -4,4 +4,7 @@
 #   css/*.css -> game/style.css   the look
 #   data/*.js -> game/more.js     content for the extra activities, fetched after the home screen is up
 cd "$(dirname "$0")"; export LC_ALL=C
-cat src/*.js > game/app.js && cat css/*.css > game/style.css && { echo '// Content for the extra activities. MADE BY build.sh from data/: change it there.'; echo 'var MORE={};'; cat data/*.js; } > game/more.js && node --check game/app.js && node --check game/more.js && echo "app.js $(wc -c < game/app.js), style.css $(wc -c < game/style.css), more.js $(wc -c < game/more.js) bytes"
+# A piece that doesn't end its last line gets that added, or a closing comment would swallow the start of the next piece. Nothing in game/ changes unless the result can run.
+join(){ local f;for f in "$@";do cat "$f";[ -z "$(tail -c1 "$f")" ]||echo;done;}
+t=$(mktemp -d)||exit 1;trap 'rm -rf "$t"' EXIT
+join src/*.js > "$t/app.js" && join css/*.css > "$t/style.css" && { echo '// Content for the extra activities. MADE BY build.sh from data/: change it there.'; echo 'var MORE={};'; join data/*.js; } > "$t/more.js" && node --check "$t/app.js" && node --check "$t/more.js" && for f in app.js style.css more.js;do cat "$t/$f" > "game/$f"||exit 1;done && echo "app.js $(wc -c < game/app.js), style.css $(wc -c < game/style.css), more.js $(wc -c < game/more.js) bytes"

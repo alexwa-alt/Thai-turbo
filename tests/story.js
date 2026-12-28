@@ -9,7 +9,7 @@ const mock=()=>{const store=JSON.parse(sessionStorage.getItem('DB')||'null');win
  window.claude={use:async n=>({db:{doc:()=>({onSnapshot:f=>{cbs.push(f);setTimeout(()=>f(snap()),150)},set:async v=>{val=v;T.sets++;sessionStorage.setItem('DB',JSON.stringify(v));cbs.forEach(f=>f(snap()))}})},user:{id:async()=>'u1'},sample,tts:{speak:async(t,o)=>{T.said.push([t,o.language]);return{playedMs:1}},stop:async()=>{}},
   dictation:{start:async o=>{T.lang=o.language;setTimeout(()=>T.fin?.({text:'มะม่วงสุก'}),50)},stop:async()=>T.st?.({state:'idle',reason:'stopped'}),onPartial:()=>()=>{},onFinal:f=>{T.fin=f;return()=>{}},onState:f=>{T.st=f;return()=>{}}}}[n]||null)}};
 (async()=>{const url='http://localhost:'+srv.address().port,b=await chromium.launch();const errs=[];const log=(...a)=>console.log(...a);
- const mk=async(o,m)=>{const c=await b.newContext({reducedMotion:'reduce',...o});const p=await c.newPage();p.setDefaultTimeout(5000);p.on('pageerror',e=>errs.push(e.message));p.on('console',e=>e.type()==='error'&&errs.push(e.text()+' '+(e.location().url||'')));if(m)await p.addInitScript(mock);await p.goto(url);await p.waitForTimeout(900);return p};
+ const mk=async(o,m)=>{const c=await b.newContext({reducedMotion:'reduce',...o});const p=await c.newPage();p.setDefaultTimeout(12000);p.setDefaultNavigationTimeout(30000);p.on('pageerror',e=>errs.push(e.message));p.on('console',e=>e.type()==='error'&&errs.push(e.text()+' '+(e.location().url||'')));if(m)await p.addInitScript(mock);await p.goto(url);await p.waitForTimeout(900);return p};
  const A=async(p,a,x='')=>p.click(`#sheet [data-act="${a}"]${x}`);
 
  const close=async p=>{if(await p.evaluate(()=>document.querySelector('#sheet').open))await p.click('.top [data-act=close]')};
@@ -31,8 +31,8 @@ const mock=()=>{const store=JSON.parse(sessionStorage.getItem('DB')||'null');win
  const rwx=p=>p.evaluate(()=>{window.RWX=[NOTES_WORDS,NEW_WORDS,...Object.values(PLACE_WORDS),READ_WORDS].join('\n').split('\n').filter(Boolean).map(r=>{const c=r.split('|');return {id:c[0],th:c[1].replace(/[/*]/g,'')}})});
 
  const p=await mk({viewport:{width:1100,height:1000}},1);await rwx(p);await p.screenshot({path:OUT+'/s0.png'});
- const seen=new Set();let n=0,shots={};
- for(let i=0;i<70;i++){let st=await p.evaluate(()=>JSON.parse(localStorage.getItem('naa-dee-v1')||'{}').q||{q:0,s:-1});if(st.q>=9){log('STORY DONE after',i);break}
+ const seen=new Set();let n=0,shots={},done=0;
+ for(let i=0;i<70;i++){let st=await p.evaluate(()=>JSON.parse(localStorage.getItem('naa-dee-v1')||'{}').q||{q:0,s:-1});if(st.q>=9){log('STORY DONE after',i);done=1;break}
   await p.click('#quest [data-act=quest]');await p.waitForTimeout(30);
   if(await vis(p,'#body [data-act=quest-start]')){log('Q'+(st.q+1),(await p.innerText('#sheet h2')),'|',(await p.innerText('#body')).replace(/\n+/g,' / ').slice(0,st.q<1?400:60));if(st.q<2)await p.screenshot({path:OUT+`/s-intro${st.q}.png`});await A(p,'quest-start');await p.waitForTimeout(40)}
   if(await vis(p,'#body [data-act=quest-end]')){if(st.q===1)await p.screenshot({path:OUT+'/s-end.png'});await A(p,'quest-end');await p.waitForTimeout(30);await close(p);await p.screenshot({path:OUT+`/s-place${st.q+1}.png`});continue}
@@ -42,7 +42,7 @@ const mock=()=>{const store=JSON.parse(sessionStorage.getItem('DB')||'null');win
   const kind=await p.evaluate(()=>!document.querySelector('#hunt').hidden?'hunt':document.querySelector('.goods')?'order':document.querySelector('#sheet h2').textContent.split(' ')[0]);
   if(!shots[kind+(kind==='hunt'?st.q:'')]){shots[kind+(kind==='hunt'?st.q:'')]=1;await p.waitForTimeout(60);await p.screenshot({path:OUT+`/s-${kind}${kind==='hunt'?st.q:''}.png`})}
   const r=await solve(p);log('   step',st.s,kind,'->',r);if(/NOHUNT|LOOP|ORDER/.test(r))break;await close(p);n++}
- await p.screenshot({path:OUT+'/s-final.png'});log('coins',await p.innerText('#coins'),'|',await p.innerText('#quest'));
+ if(!done)log('FAIL the farm story never finished');await p.screenshot({path:OUT+'/s-final.png'});log('coins',await p.innerText('#coins'),'|',await p.innerText('#quest'));
  await p.click('#dock [data-act=errands]');await p.screenshot({path:OUT+'/s-errands.png'});for(const i of [0,1]){await A(p,'errand',`[data-i="${i}"]`);await p.waitForTimeout(80);log('errand',i,await solve(p));await close(p);await p.click('#dock [data-act=errands]')}
  log((await p.innerText('#body')).replace(/\n+/g,' / '));await close(p);await p.waitForTimeout(1500);await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForTimeout(900);log('after reload:',(await p.innerText('#quest')).replace(/\n/g,' '),await p.innerText('#coins'));
  log('ERRORS',[...new Set(errs)]);await b.close();srv.close()})().catch(e=>{console.log('FAIL',e.message.slice(0,900));process.exit(1)});

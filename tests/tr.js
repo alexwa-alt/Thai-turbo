@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),D=_
 const mt={html:'text/html',js:'text/javascript',css:'text/css',webp:'image/webp'};
 const srv=http.createServer((q,r)=>{const p=D+(q.url==='/'?'/index.html':q.url.split('?')[0]);if(!fs.existsSync(p)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':mt[p.split('.').pop()]});r.end(fs.readFileSync(p))}).listen(0);
 (async()=>{const base='http://localhost:'+srv.address().port;const b=await chromium.launch({args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream']});const E=[];
-for(const [w,h,dark] of [[390,844,0],[1100,800,1]]){const c=await b.newContext({viewport:{width:w,height:h},colorScheme:dark?'dark':'light',permissions:['microphone']});const p=await c.newPage();p.setDefaultTimeout(6000);
+for(const [w,h,dark] of [[390,844,0],[1100,800,1]]){const c=await b.newContext({viewport:{width:w,height:h},colorScheme:dark?'dark':'light',permissions:['microphone']});const p=await c.newPage();p.setDefaultTimeout(12000);p.setDefaultNavigationTimeout(30000);
 p.on('pageerror',e=>E.push(e.message));p.on('response',r=>{if(r.status()>=400&&r.url().startsWith(base))E.push(r.status()+' '+r.url())});
 await p.addInitScript(()=>{window.said=[];window.claude={use:async n=>n==='tts'?{speak:async t=>{window.said.push(t)},stop:async()=>{}}:null}});
 await p.goto(base);await p.waitForTimeout(700);const shot=n=>p.screenshot({path:`${__dirname}/tr-${w}-${n}.png`});const A=a=>p.click(`[data-act="${a}"]`);

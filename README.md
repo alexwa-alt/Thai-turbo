@@ -9,8 +9,9 @@ A game for learning everyday Thai: visit places around Bangkok, a village, a hom
 | `game/` | The live game: plain HTML, CSS and JavaScript |
 | `src/`, `css/`, `data/` | The pieces that `build.sh` joins into the game: behaviour, look, and content for the extra activities |
 | `trials/` | Trial versions of bigger ideas, separate from the game |
-| `art/` | The scripts and word list that generate the pictures, `city.js`, `skin.css`, `scene.js` and `sprites.js` |
+| `art/` | The scripts and word list that generate the pictures and the generated files listed below |
 | `tests/` | Automatic play-throughs on phone and laptop sizes |
+| `tools/` | Short scripts for combining and checking changes |
 
 The game runs as a Claude artifact. Conversations and online saving need Claude, so they don't work if you open `game/index.html` elsewhere. Reviews, lessons and stories keep progress in the browser.
 
@@ -25,7 +26,7 @@ Each extra activity can be switched off in the Menu.
 
 ## Checking a change
 
-You need Node.js and Playwright. This joins the pieces, then runs every test, four at a time:
+You need Node.js and Playwright. This joins the pieces, then runs every test, four at a time. It ends with an error if any fail:
 
 ```bash
 ./build.sh && tests/run.sh
@@ -42,4 +43,8 @@ You need Node.js and Playwright. This joins the pieces, then runs every test, fo
 
 ## Credits
 
-Review timing uses [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) (MIT License).
+Review timing uses [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) (MIT License; the full text is at the top of `game/fsrs.js`).
+
+The fonts come from Google Fonts when the page opens: Mali, Charm and Kanit by Cadson Demak, and Noto Sans Thai Looped and Noto Serif Thai by the Noto Project, all under the SIL Open Font License 1.1.
+
+The pictures are drawn by the scripts in `art/`. The reading figures in `trials/` were counted from the Thai National Corpus word list.

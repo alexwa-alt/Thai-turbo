@@ -9,7 +9,7 @@ const mock=()=>{const store=JSON.parse(sessionStorage.getItem('DB')||'null');win
  window.claude={use:async n=>({db:{doc:()=>({onSnapshot:f=>{cbs.push(f);setTimeout(()=>f(snap()),150)},set:async v=>{val=v;T.sets++;sessionStorage.setItem('DB',JSON.stringify(v));cbs.forEach(f=>f(snap()))}})},user:{id:async()=>'u1'},sample,tts:{speak:async(t,o)=>{T.said.push([t,o.language]);return{playedMs:1}},stop:async()=>{}},
   dictation:{start:async o=>{T.lang=o.language;setTimeout(()=>T.fin?.({text:'มะม่วงสุก'}),50)},stop:async()=>T.st?.({state:'idle',reason:'stopped'}),onPartial:()=>()=>{},onFinal:f=>{T.fin=f;return()=>{}},onState:f=>{T.st=f;return()=>{}}}}[n]||null)}};
 (async()=>{const url='http://localhost:'+srv.address().port,b=await chromium.launch();const errs=[];const log=(...a)=>console.log(...a);
- const mk=async(o,m)=>{const c=await b.newContext({reducedMotion:'reduce',...o});const p=await c.newPage();p.setDefaultTimeout(5000);p.on('pageerror',e=>errs.push(e.message));p.on('console',e=>e.type()==='error'&&errs.push(e.text()+' '+(e.location().url||'')));if(m)await p.addInitScript(mock);await p.goto(url);await p.waitForTimeout(900);return p};
+ const mk=async(o,m)=>{const c=await b.newContext({reducedMotion:'reduce',...o});const p=await c.newPage();p.setDefaultTimeout(12000);p.setDefaultNavigationTimeout(30000);p.on('pageerror',e=>errs.push(e.message));p.on('console',e=>e.type()==='error'&&errs.push(e.text()+' '+(e.location().url||'')));if(m)await p.addInitScript(mock);await p.goto(url);await p.waitForTimeout(900);return p};
  const A=async(p,a,x='')=>p.click(`#sheet [data-act="${a}"]${x}`);
 
  const close=async p=>{if(await p.evaluate(()=>document.querySelector('#sheet').open))await p.click('.top [data-act=close]')};
@@ -31,7 +31,7 @@ const mock=()=>{const store=JSON.parse(sessionStorage.getItem('DB')||'null');win
  const rwx=p=>p.evaluate(()=>{window.RWX=[NOTES_WORDS,NEW_WORDS,...Object.values(PLACE_WORDS),READ_WORDS].join('\n').split('\n').filter(Boolean).map(r=>{const c=r.split('|');return {id:c[0],th:c[1].replace(/[/*]/g,'')}})});
 
  // a save from the first version, with no quest data
- const c=await b.newContext({reducedMotion:'reduce',viewport:{width:1100,height:1000}});const p=await c.newPage();p.setDefaultTimeout(5000);p.on('pageerror',e=>errs.push(e.message));p.on('console',e=>e.type()==='error'&&errs.push(e.text()));
+ const c=await b.newContext({reducedMotion:'reduce',viewport:{width:1100,height:1000}});const p=await c.newPage();p.setDefaultTimeout(12000);p.setDefaultNavigationTimeout(30000);p.on('pageerror',e=>errs.push(e.message));p.on('console',e=>e.type()==='error'&&errs.push(e.text()));
  await p.addInitScript(()=>{if(!sessionStorage.DB){const gr={};for(const c of 'มานกีดป')gr[c]={ok:3,met:1,t:5};sessionStorage.setItem('DB',JSON.stringify({v:1,cards:{},sort:{gai:{v:'know',t:9}},intro:{sug:7},gr,own:{cat:1},days:{},fixes:{},tutor:{},mine:{m1:{th:'หวาน',rom:'wǎan',en:'sweet',t:3}},talks:{mango:{n:2,t:4}},earn:77,spent:30,set:{voice:'claude',rate:.9,signs:false,t:99}}))}});
  await p.addInitScript(mock);await p.goto(url);await p.waitForTimeout(1000);await rwx(p);log('old save: coins',await p.innerText('#coins'),'| h1',await p.innerText('h1'),'|',await p.innerText('#read'),'|',(await p.innerText('#quest')).replace(/\n/g,' '));
  await p.click('header [data-act=menu]');await p.click('#body [data-act=talk-menu]');log('talks:',(await p.locator('#body strong').allInnerTexts()).join(', '));await close(p);

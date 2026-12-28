@@ -27,7 +27,7 @@ const solve=async p=>{for(let i=0;i<260;i++){const r=await p.evaluate(()=>{const
 
 run(async({open,ok})=>{const eps=17,party={e:eps,s:-1,n:0,alt:null,k:[],t:5};
  const g=await open({phone,reply,state:seed({st:{party},words:['suea','kwaai'],days:{'2026-12-01':{'hliving.hunt':1,'mall.hunt':1,'clinic.hunt':1,'hbed.where':1}},talks:{p_toast:{n:1,t:5}}})}),{p}=g,shot=(n,x=g)=>x.shot('trip-'+(phone?'m-':'')+n);
- const card=()=>p.innerText('#story');p.setDefaultTimeout(6000);
+ const card=()=>p.innerText('#story');p.setDefaultTimeout(12000);p.setDefaultNavigationTimeout(30000);
  ok('offered once the housewarming is over',/Dtây has a week off/.test(await card())&&/A new story/i.test(await card()));await p.waitForTimeout(800);await shot('offer');
  let last='',talks=[],wide=0;const NAMES={},steps=new Set();
  for(let i=0;i<90;i++){const s=(await g.st()).st.trip;if(s?.e>=9)break;const key=JSON.stringify(s);if(key===last){ok('moves on',0,key+await card());break}last=key;

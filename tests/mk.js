@@ -14,4 +14,4 @@ s+=` const p=await mk({viewport:{width:600,height:700}},1);
   LS.forEach((l,i)=>{for(const amp of [3,7,11]){let ok=0;for(let n=0;n<8;n++){T++;if(MARK(hand(SP[i],amp),R[i],RT[i]).ok)ok++}(res.own[l.c]??=[]).push(ok)}});
   const ms=(performance.now()-t0)/T;let W=0,P=0;LS.forEach((a,i)=>LS.forEach((b,j)=>{if(i===j)return;let ok=0;for(let n=0;n<3;n++){W++;if(MARK(hand(SP[i],5),R[j],RT[j]).ok){ok++;P++}}if(ok)res.wrong[a.c+' taken for '+b.c]=ok}));
   return {...res,ms,sum:[3,7,11].map((a,k)=>Object.values(res.own).reduce((s,v)=>s+v[k],0)+'/'+LS.length*8),P,W}});
- log(JSON.stringify(out,null,0));log('ERRORS',errs);await b.close();srv.close()})();`;fs.writeFileSync(__dirname+'/mkgen'+(process.env.SLIM||'')+'.js',s);require('./mkgen'+(process.env.SLIM||'')+'.js');
+ log(JSON.stringify(out,null,0));const own=out.sum.map(x=>+x.split('/')[0]/+x.split('/')[1]);if(Math.min(...own)<.85||out.P/out.W>.03)log('FAIL good writing accepted:',out.sum.join(' '),'other symbols accepted:',out.P,'of',out.W);log('ERRORS',errs);await b.close();srv.close()})();`;fs.writeFileSync(__dirname+'/mkgen'+(process.env.SLIM||'')+'.js',s);require('./mkgen'+(process.env.SLIM||'')+'.js');

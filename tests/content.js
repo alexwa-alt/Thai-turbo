@@ -16,3 +16,5 @@ const cnt={};for(const g of LINKS){if(g.m.length<2||!g.note)lb.push('link '+g.ti
 console.log('links',LINKS.length,'words linked',Object.keys(cnt).length,'in two sets',Object.keys(cnt).filter(k=>cnt[k]>1),'BAD',lb);
 const sb=[];for(const x of STORIES)for(const c of x.chapters)for(const e of c.eps||[]){if(!PEOPLE[e.who]||!e.so)sb.push(e.id);for(const s of e.steps)if(s.t==='talk'&&!TALKS.some(t=>t.id===s.id)||s.place&&!PLACES.some(p=>p.id===s.place)||s.who&&!SELLS[s.who])sb.push(e.id+' '+s.t)}
 for(const t of STORY_TALKS)if(!STORIES.some(x=>x.chapters.some(c=>c.eps?.some(e=>e.steps.some(s=>s.id===t.id)))))sb.push('unused '+t.id);console.log('story BAD',sb);
+// Twenty small words are taught twice on purpose: once to say (c_) and once to read (r_).
+const wrong=[...bad.filter(x=>!/^dup thai \S+ c_\w+ r_\w+$/.test(x)),...lb,...sb];if(wrong.length){console.log('FAIL',wrong.join('; '));process.exitCode=1}
