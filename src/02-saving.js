@@ -1,12 +1,13 @@
 /* ---------- saved state ---------- */
 const blank=()=>({v:1,cards:{},sort:{},intro:{},gr:{},own:{},days:{},fixes:{},tutor:{},mine:{},talks:{},x:{},seen:{},q:{q:0,s:-1,n:0},st:{},earn:0,spent:0,set:{subs:true,voice:'auto',rate:.85,signs:false,t:0}});
-let S=blank(), uid=null, had=null, ref=null, remoteRead=false, saving=false, dirty=false, timer=0, syncNote='Saving on this device only';
+let S=blank(), uid=null, had=null, ref=null, remoteRead=false, saving=false, dirty=false, owed=false, timer=0, syncNote='Saving on this device only';
 const KEY='naa-dee-v1';
 // Two copies of what an activity keeps for itself: the newer one wins item by item, and nothing finished on either device is dropped.
 function mergeX(x,y){if(!x||!y)return x||y;const [old,nu]=(y.t||0)>(x.t||0)?[x,y]:[y,x],o={...old,...nu};if(old.by&&nu.by)o.by={...old.by,...nu.by};
- if(Array.isArray(old.l)&&Array.isArray(nu.l)){const id=r=>r.k||JSON.stringify(r),has=new Set(nu.l.map(id)),was=new Map(old.l.map(r=>[id(r),r])),at=r=>r.w||r.d||'';o.l=[...old.l.filter(r=>!has.has(id(r))),...nu.l.map(r=>({...was.get(id(r)),...r}))];if(o.l.length>nu.l.length)o.l.sort((a,b)=>at(a)<at(b)?-1:at(a)>at(b)?1:0)}return o}
+ if(Array.isArray(old.l)&&Array.isArray(nu.l)){const id=r=>r.k||flat(r),has=new Set(nu.l.map(id)),was=new Map(old.l.map(r=>[id(r),r])),at=r=>r.w||r.d||'';o.l=[...old.l.filter(r=>!has.has(id(r))),...nu.l.map(r=>({...was.get(id(r)),...r}))];if(o.l.length>nu.l.length)o.l.sort((a,b)=>at(a)<at(b)?-1:at(a)>at(b)?1:0)}return o}
 // A symbol’s record only ever grows, so an older device can’t undo what you have learnt. A card you have reviewed beats a brand new one for the same word.
-function mergeOne(k,x,y){const [old,nu]=(y.t||0)>(x.t||0)?[x,y]:[y,x];
+// A card dated by a clock that ran ahead would beat every later review, so one with more reviews behind it wins over it.
+function mergeOne(k,x,y){const late=(p,q)=>k==='cards'&&p.t>now()+DAY&&!(q.t>now()+DAY)&&(q.reps||0)>(p.reps||0),[old,nu]=late(x,y)||!late(y,x)&&(y.t||0)>(x.t||0)?[x,y]:[y,x];
  if(k==='cards')return !old.reps===!nu.reps||nu.reps?nu:old;if(k==='talks')return {...nu,n:Math.max(x.n||0,y.n||0)};if(k!=='gr')return nu;
  const o={...old,...nu,ok:Math.max(x.ok||0,y.ok||0)};if(old.r&&nu.r)o.r={...old.r,...nu.r};if(old.first&&nu.first&&old.first<nu.first)o.first=old.first;return o}
 function merge(a,b){const o=blank();if(!a)return b;if(!b)return a;
@@ -39,25 +40,27 @@ const unwire=d=>{const cards={...d.cards};for(const k in d.kc||{}){const [t,due,
 // Someone who has met every word would still pass the limit, so a big save is squeezed into one text, z.
 const BIG=2e5, squeeze=async w=>{const j=JSON.stringify(w);if(new Blob([j]).size<BIG)return w;try{return {v:1,z:b64(await zip(j,CompressionStream))}}catch{return w}};
 const unsqueeze=async z=>JSON.parse(new TextDecoder().decode(await zip(Uint8Array.from(atob(z),c=>c.charCodeAt(0)),DecompressionStream)));
+// The same facts may come back with their parts in another order. That is no difference.
+const flat=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.entries(x).sort(([a],[b])=>a<b?-1:a>b?1:0)):x);
 let sent='', wait=15000;
 const saveIn=ms=>{clearTimeout(timer);timer=setTimeout(push,ms)};
 function save(){if(!putLocal()&&!remoteRead){syncNote='This browser isn’t letting the game save. Copy your progress from the Menu before you close it.';paintSync()}dirty=true;saveIn(1200)}
-async function push(){if(!ref||!remoteRead||saving||!dirty)return;saving=true;dirty=false;let again=0;
- try{const w=await squeeze(wire(S));sent=JSON.stringify(w);await ref.set(w);syncNote='Saved to your Claude account';wait=15000;again=300}
+async function push(){if(!ref||!remoteRead||saving||!dirty&&!owed)return;saving=true;dirty=owed=false;let again=0;
+ try{const w=await squeeze(wire(S));sent=flat(w);await ref.set(w);syncNote='Saved to your Claude account';wait=15000;again=300}
  catch(e){dirty=true;if(/^(invalid_argument|quota_exceeded|revoked|not_granted|capability_)/.test(e?.code))syncNote='Your progress is saved in this browser only. This account can’t save online here.'; // trying again by itself wouldn't help
   else{syncNote='Couldn’t save online just now. Your progress is safe on this device.';again=wait;wait=Math.min(wait*2,3e5)}}
  saving=false;paintSync();if(dirty&&again)saveIn(again)}
 // Leaving the page sends the last answer at once instead of waiting for the pause.
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty){clearTimeout(timer);push()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(dirty||owed)){clearTimeout(timer);push()}});
 async function connect(){
  try{const [d,u]=await Promise.all([service('db'),service('user')]);const id=u&&await u.id();if(!id)return settle1();
   const was=uid,who=local.who();uid=id;if(was&&was!==id){const kept=local.put(KEY+'.'+was);S=tidy(merge(blank(),local.get(who===id?KEY:KEY+'.'+id)));if(who===id||kept&&local.put())local.who(id);render()}else if(!who)local.who(id); // two people sharing one browser each keep their own progress
   if(!d)return settle1();ref=d.doc(`data/users/${id}/state`);let tries=0;
   const off=e=>{syncNote='Couldn’t reach online saving. Progress is kept on this device.';paintSync();settle1();if(e?.code==='unavailable'&&tries++<5)setTimeout(listen,3e4*tries)};
-  const listen=()=>ref.onSnapshot(s=>{if(s.metadata?.fromCache||s.metadata?.hasPendingWrites)return;const d=s.exists?s.data():null;if(!d?.z)return take(d);if(JSON.stringify(d)!==sent)unsqueeze(d.z).then(take).catch(off)},off);
+  const listen=()=>ref.onSnapshot(s=>{if(s.metadata?.fromCache||s.metadata?.hasPendingWrites)return;const d=s.exists?s.data():null;if(!d?.z)return take(d);if(flat(d)!==sent)unsqueeze(d.z).then(take).catch(off)},off);
   const take=d=>{const first=!remoteRead,both=d?tidy(merge(S,unwire(d))):S;remoteRead=true;setTimeout(settle1); // combined before anything may be sent: if that fails, the online copy is left alone
-   if(d){const got=JSON.stringify(d);if(got===sent)return;const before=JSON.stringify(S);S=both;if(JSON.stringify(S)!==before){putLocal();render()}
-    if(JSON.stringify(wire(S))!==got)first?save():dirty=true} // another device may have written over something of ours: it goes with the next save, or as you leave
+   if(d){const got=flat(d);if(got===sent)return;const before=JSON.stringify(S);S=both;if(JSON.stringify(S)!==before){putLocal();render()}
+    if(flat(wire(S))!==got)first?save():owed=true} // another device may have written over something of ours: it goes with the next save, or as you leave. Never straight away, or two devices could answer each other for ever
    else if(first)save();
    if(!first||d)syncNote='Saved to your Claude account';paintSync()};listen()
  }catch{settle1()}}
