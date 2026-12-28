@@ -3,11 +3,11 @@ let sortHist=[];
 function sortNext(){const l=unsorted(),w=l[0];if(!w){save();render();return sheet('done','All checked',`<p class="lead">The game now knows where to start.</p><ul class="tally">${[['know','You know well'],['shaky','To firm up'],['new','To learn']].map(([k,t])=>`<li><strong>${Object.values(S.sort).filter(x=>x.v===k).length}</strong> ${t}</li>`).join('')}</ul><button class="go" data-act="${due().length?'water':'close'}">${due().length?'Review the shaky ones':'Done'}</button>`)}
  sheet('sort',`Do you know this? ${l.length} left`,`<div class="card"><div class="rom">${hy(w)}</div>${spk(w.th)}<button class="soft" data-act="reveal">Show meaning</button><p class="ans" hidden>${esc(w.en)}</p></div>
  <div class="row3"><button data-act="sorted" data-v="new" data-id="${w.id}">New to me</button><button data-act="sorted" data-v="shaky" data-id="${w.id}">Shaky</button><button data-act="sorted" data-v="know" data-id="${w.id}">I know it</button></div><p class="hint">${sortHist.length?'<button class="link" data-act="unsort">Undo last</button> · ':''}Choose “I know it” only if you could use it in conversation.</p>`)}
-function sorted(id,v){S.sort[id]={v,t:now()};sortHist.push(id);
+function sorted(id,v){const was={};for(const s of ['hear','say','read'])was[s]=S.cards[`${id}.${s}`];S.sort[id]={v,t:now()};sortHist.push([id,was]);
  if(v==='know')for(const s of ['hear','say'])grade(`${id}.${s}`,R.Easy);
- if(v==='shaky')for(const s of ['hear','say'])S.cards[`${id}.${s}`]=fresh();
+ if(v==='shaky')for(const s of ['hear','say'])S.cards[`${id}.${s}`]=was[s]?{...was[s],due:Math.min(was[s].due,now()),t:now()}:fresh(); // you may have met it already, in a conversation
  save();sortNext()}
-function unsort(){const id=sortHist.pop();if(!id)return;delete S.sort[id];for(const s of ['hear','say','read'])delete S.cards[`${id}.${s}`];save();sortNext()}
+function unsort(){const [id,was]=sortHist.pop()||[];if(!id)return;delete S.sort[id];for(const s in was)if(was[s])S.cards[`${id}.${s}`]={...was[s],t:now()};else delete S.cards[`${id}.${s}`];save();sortNext()}
 
 /* ---------- 2. meet new words ---------- */
 let meet=null;

@@ -31,13 +31,17 @@ const hosted=()=>!!self.claude?.use;
 const service=n=>hosted()?claude.use(n):Promise.resolve(null);
 /* ---------- saved state ---------- */
 const blank=()=>({v:1,cards:{},sort:{},intro:{},gr:{},own:{},days:{},fixes:{},tutor:{},mine:{},talks:{},x:{},seen:{},q:{q:0,s:-1,n:0},st:{},earn:0,spent:0,set:{subs:true,voice:'auto',rate:.85,signs:false,t:0}});
-let S=blank(), ref=null, remoteRead=false, saving=false, dirty=false, timer=0, syncNote='Saving on this device only';
+let S=blank(), uid=null, had=null, ref=null, remoteRead=false, saving=false, dirty=false, timer=0, syncNote='Saving on this device only';
 const KEY='naa-dee-v1';
 // Two copies of what an activity keeps for itself: the newer one wins item by item, and nothing finished on either device is dropped.
 function mergeX(x,y){if(!x||!y)return x||y;const [old,nu]=(y.t||0)>(x.t||0)?[x,y]:[y,x],o={...old,...nu};if(old.by&&nu.by)o.by={...old.by,...nu.by};
  if(Array.isArray(old.l)&&Array.isArray(nu.l)){const id=r=>r.k||JSON.stringify(r),has=new Set(nu.l.map(id)),was=new Map(old.l.map(r=>[id(r),r])),at=r=>r.w||r.d||'';o.l=[...old.l.filter(r=>!has.has(id(r))),...nu.l.map(r=>({...was.get(id(r)),...r}))];if(o.l.length>nu.l.length)o.l.sort((a,b)=>at(a)<at(b)?-1:at(a)>at(b)?1:0)}return o}
+// A symbol’s record only ever grows, so an older device can’t undo what you have learnt. A card you have reviewed beats a brand new one for the same word.
+function mergeOne(k,x,y){const [old,nu]=(y.t||0)>(x.t||0)?[x,y]:[y,x];
+ if(k==='cards')return !old.reps===!nu.reps||nu.reps?nu:old;if(k==='talks')return {...nu,n:Math.max(x.n||0,y.n||0)};if(k!=='gr')return nu;
+ const o={...old,...nu,ok:Math.max(x.ok||0,y.ok||0)};if(old.r&&nu.r)o.r={...old.r,...nu.r};if(old.first&&nu.first&&old.first<nu.first)o.first=old.first;return o}
 function merge(a,b){const o=blank();if(!a)return b;if(!b)return a;
- for(const k of ['cards','sort','gr','fixes','tutor','mine','talks'])for(const i of new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})])){const x=a[k]?.[i],y=b[k]?.[i];o[k][i]=!x?y:!y?x:(y.t||0)>(x.t||0)?y:x}
+ for(const k of ['cards','sort','gr','fixes','tutor','mine','talks'])for(const i of new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})])){const x=a[k]?.[i],y=b[k]?.[i];if(x||y)o[k][i]=!x?y:!y?x:mergeOne(k,x,y)}
  for(const i of new Set([...Object.keys(a.x||{}),...Object.keys(b.x||{})]))o.x[i]=mergeX(a.x?.[i],b.x?.[i]);
  for(const s of [a,b])for(const i in s.seen||{}){o.seen[i]??={};for(const p in s.seen[i])o.seen[i][p]=Math.max(o.seen[i][p]||0,s.seen[i][p])}
  for(const k of ['intro','own'])for(const s of [a,b])for(const i in s[k]||{})o[k][i]=Math.min(o[k][i]||Infinity,s[k][i]);
@@ -46,7 +50,7 @@ function merge(a,b){const o=blank();if(!a)return b;if(!b)return a;
  const sv=x=>x?x.e*1e4+(x.s+1)*1e2+x.n:-1;for(const s of [a,b])for(const i in s.st||{})if(!o.st[i]||sv(s.st[i])>sv(o.st[i])||sv(s.st[i])===sv(o.st[i])&&(s.st[i].t||0)>(o.st[i].t||0))o.st[i]=s.st[i]; // furthest along wins
  for(const i in o.st)for(const s of [a,b]){const p=s.st?.[i],l=STORIES.find(x=>x.id===i)?.eps;if(p&&l&&o.st[i].k?.length)o.st[i]={...o.st[i],k:o.st[i].k.filter(id=>p.k?.includes(id)||l.findIndex(e=>e.id===id)>=p.e)}} // an episode played on one device isn't skipped
  o.earn=Math.max(a.earn||0,b.earn||0);o.spent=Math.max(a.spent||0,b.spent||0);
- o.set={...o.set,...((b.set?.t||0)>(a.set?.t||0)?b.set:a.set)};return o}
+ const [old,nu]=(b.set?.t||0)>(a.set?.t||0)?[a.set,b.set]:[b.set,a.set];o.set={...o.set,...old,...nu};return o} // a choice made on only one device is kept
 // The bedside lamp once shared its id with the temple lantern: keep it for anyone who bought it.
 // What you did in each place is only needed day by day for a couple of months. After that one shared record, "past", is enough.
 function tidy(s){const old=now()-60*DAY;for(const d in s.days){if(d==='past'||!(Date.parse(d)<old))continue;for(const k in s.days[d])if(k.includes('.')){(s.days.past??={})[k]=1;delete s.days[d][k]}}
@@ -54,16 +58,23 @@ function tidy(s){const old=now()-60*DAY;for(const d in s.days){if(d==='past'||!(
  // Anyone who said they read Thai already can read the symbols added since.
  const at=LETTERS.slice(0,24);if(at.every(l=>s.gr[l.c]?.kept&&!s.gr[l.c].first))for(const l of LETTERS)s.gr[l.c]??={ok:3,met:1,kept:1,t:now()};
  if(s.own.kohmfai){s.own.kohmhua??=s.own.kohmfai;delete s.own.kohmfai}if(s.set.goal==='kohmfai')s.set={...s.set,goal:'kohmhua'};return s}
-const local={get(k=KEY){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},put(k=KEY){try{localStorage.setItem(k,JSON.stringify(S))}catch{}},who(id){try{return id?localStorage.setItem(KEY+'-who',id):localStorage.getItem(KEY+'-who')}catch{return null}}};
+// uid: whose progress this page holds. had: what this page last read or wrote in the browser.
+const local={get(k=KEY){try{const j=localStorage.getItem(k);if(k===KEY)had=j;return JSON.parse(j)}catch{return null}},put(k=KEY){try{const j=JSON.stringify(S);localStorage.setItem(k,j);had=j;return true}catch{return false}},who(id){try{return id?localStorage.setItem(KEY+'-who',id):localStorage.getItem(KEY+'-who')}catch{return null}}};
+// The game may be open in two tabs. If the other one has saved since, the two are combined instead of one writing over the other.
+// If somebody else has signed in there meanwhile, this page keeps to its own person’s copy.
+function putLocal(){const who=local.who(),k=uid&&who&&who!==uid?KEY+'.'+uid:KEY;try{const j=localStorage.getItem(k);if(j&&j!==had)S=tidy(merge(S,JSON.parse(j)))}catch{}return local.put(k)}
 // The online copy may hold 256 KB at most, and review cards written out in full would pass that. So each one travels as a short list
 // of numbers: when it changed, then due and last review measured from that, then the schedule's own figures.
 const wire=s=>{const kc={},n=x=>Math.round((x||0)*1e4)/1e4;for(const k in s.cards){const c=s.cards[k],t=c.t||0;kc[k]=[t,c.due-t,c.last_review?t-c.last_review:null,n(c.stability),n(c.difficulty),c.elapsed_days||0,c.scheduled_days||0,c.learning_steps||0,c.reps||0,c.lapses||0,c.state||0]}return JSON.parse(JSON.stringify({...s,cards:{},kc}))};
 const unwire=d=>{const cards={...d.cards};for(const k in d.kc||{}){const [t,due,last,stability,difficulty,elapsed_days,scheduled_days,learning_steps,reps,lapses,state]=d.kc[k];if(!(cards[k]?.t>t))cards[k]={due:t+due,stability,difficulty,elapsed_days,scheduled_days,learning_steps,reps,lapses,state,last_review:last===null?null:t-last,t}}return {...d,cards}};
+// Someone who has met every word would still pass the limit, so a big save is squeezed into one text, z.
+const BIG=2e5, squeeze=async w=>{const j=JSON.stringify(w);if(new Blob([j]).size<BIG)return w;try{return {v:1,z:b64(await zip(j,CompressionStream))}}catch{return w}};
+const unsqueeze=async z=>JSON.parse(new TextDecoder().decode(await zip(Uint8Array.from(atob(z),c=>c.charCodeAt(0)),DecompressionStream)));
 let sent='', wait=15000;
 const saveIn=ms=>{clearTimeout(timer);timer=setTimeout(push,ms)};
-function save(){local.put();dirty=true;saveIn(1200)}
+function save(){if(!putLocal()&&!remoteRead){syncNote='This browser isn’t letting the game save. Copy your progress from the Menu before you close it.';paintSync()}dirty=true;saveIn(1200)}
 async function push(){if(!ref||!remoteRead||saving||!dirty)return;saving=true;dirty=false;let again=0;
- try{const w=wire(S);sent=JSON.stringify(w);await ref.set(w);syncNote='Saved to your Claude account';wait=15000;again=300}
+ try{const w=await squeeze(wire(S));sent=JSON.stringify(w);await ref.set(w);syncNote='Saved to your Claude account';wait=15000;again=300}
  catch(e){dirty=true;if(/^(invalid_argument|quota_exceeded|revoked|not_granted|capability_)/.test(e?.code))syncNote='Your progress is saved in this browser only. This account can’t save online here.'; // trying again by itself wouldn't help
   else{syncNote='Couldn’t save online just now. Your progress is safe on this device.';again=wait;wait=Math.min(wait*2,3e5)}}
  saving=false;paintSync();if(dirty&&again)saveIn(again)}
@@ -71,13 +82,15 @@ async function push(){if(!ref||!remoteRead||saving||!dirty)return;saving=true;di
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty){clearTimeout(timer);push()}});
 async function connect(){
  try{const [d,u]=await Promise.all([service('db'),service('user')]);const id=u&&await u.id();if(!id)return settle1();
-  const was=local.who();if(was&&was!==id){local.put(KEY+'.'+was);S=tidy(merge(blank(),local.get(KEY+'.'+id)));local.put();render()}local.who(id); // two people sharing one browser each keep their own progress
+  const was=uid,who=local.who();uid=id;if(was&&was!==id){const kept=local.put(KEY+'.'+was);S=tidy(merge(blank(),local.get(who===id?KEY:KEY+'.'+id)));if(who===id||kept&&local.put())local.who(id);render()}else if(!who)local.who(id); // two people sharing one browser each keep their own progress
   if(!d)return settle1();ref=d.doc(`data/users/${id}/state`);let tries=0;
-  const listen=()=>ref.onSnapshot(s=>{if(s.metadata?.fromCache||s.metadata?.hasPendingWrites)return;const first=!remoteRead,both=s.exists?tidy(merge(S,unwire(s.data()))):S;remoteRead=true;setTimeout(settle1); // combined before anything may be sent: if that fails, the online copy is left alone
-   if(s.exists){const got=JSON.stringify(s.data());if(got===sent)return;const before=JSON.stringify(S);S=both;if(JSON.stringify(S)!==before){local.put();render()}
-    if(first&&JSON.stringify(wire(S))!==got)save()}
+  const off=e=>{syncNote='Couldn’t reach online saving. Progress is kept on this device.';paintSync();settle1();if(e?.code==='unavailable'&&tries++<5)setTimeout(listen,3e4*tries)};
+  const listen=()=>ref.onSnapshot(s=>{if(s.metadata?.fromCache||s.metadata?.hasPendingWrites)return;const d=s.exists?s.data():null;if(!d?.z)return take(d);if(JSON.stringify(d)!==sent)unsqueeze(d.z).then(take).catch(off)},off);
+  const take=d=>{const first=!remoteRead,both=d?tidy(merge(S,unwire(d))):S;remoteRead=true;setTimeout(settle1); // combined before anything may be sent: if that fails, the online copy is left alone
+   if(d){const got=JSON.stringify(d);if(got===sent)return;const before=JSON.stringify(S);S=both;if(JSON.stringify(S)!==before){putLocal();render()}
+    if(JSON.stringify(wire(S))!==got)first?save():dirty=true} // another device may have written over something of ours: it goes with the next save, or as you leave
    else if(first)save();
-   if(!first||s.exists)syncNote='Saved to your Claude account';paintSync()},e=>{syncNote='Couldn’t reach online saving. Progress is kept on this device.';paintSync();settle1();if(e?.code==='unavailable'&&tries++<5)setTimeout(listen,3e4*tries)});listen()
+   if(!first||d)syncNote='Saved to your Claude account';paintSync()};listen()
  }catch{settle1()}}
 const day=()=>S.days[today()]??={};
 const bump=(k,n=1)=>{day()[k]=(day()[k]||0)+n};
@@ -88,10 +101,11 @@ const F=FSRS.fsrs({request_retention:.9,enable_fuzz:true}), LIGHT=FSRS.fsrs({req
 const pack=c=>({...c,due:+new Date(c.due),last_review:c.last_review?+new Date(c.last_review):null,t:now()});
 const unpack=c=>{const {t,...x}=c;return {...x,due:new Date(c.due),last_review:c.last_review?new Date(c.last_review):undefined}};
 const fresh=(due=now())=>({...pack(FSRS.createEmptyCard(new Date(due)))});
-function grade(k,r){S.cards[k]=pack((S.set.light?LIGHT:F).next(S.cards[k]?unpack(S.cards[k]):FSRS.createEmptyCard(),new Date(),r).card)}
+// A device whose clock ran ahead leaves reviews dated later than now. Those count as just done. A card without usable figures starts again.
+function grade(k,r){let c=S.cards[k]&&unpack(S.cards[k]);const t=new Date();if(c?.state&&!(c.stability>0&&c.difficulty>0))c=null;if(c?.last_review>t)c.last_review=t;S.cards[k]=pack((S.set.light?LIGHT:F).next(c||FSRS.createEmptyCard(),t,r).card)}
 const parts=k=>{const i=k.lastIndexOf('.');return [k.slice(0,i),k.slice(i+1)]};
 const live=k=>{const [id,s]=parts(k),x=SKILLS[s];return x?on(x.feat)&&!!self.MORE&&x.live(id):SYM.has(s)?LETTERS.some(l=>l.c===id):s==='lword'?!!BY[id]:s==='fix'?S.fixes[id]&&!S.fixes[id].gone:!!word(id)&&!S.mine[id]?.gone};
-const due=()=>Object.keys(S.cards).filter(k=>S.cards[k].due<=now()&&live(k)).sort((a,b)=>S.cards[a].due-S.cards[b].due);
+const due=()=>Object.keys(S.cards).filter(k=>(S.cards[k].due<=now()||S.cards[k].t>now()+DAY)&&live(k)).sort((a,b)=>S.cards[a].due-S.cards[b].due);
 
 /* ---------- script ---------- */
 const okOf=c=>S.gr[c]?.ok||0, met=c=>!!S.gr[c]?.met, knows=c=>okOf(c)>=3;
@@ -555,7 +569,7 @@ const isNewHere=()=>settled&&!S.set.lvl&&!Object.keys(S.cards).length&&!Object.k
 let hi={};
 function helloSheet(again){if(again!==1)hi={lvl:S.set.lvl,read:''};const q=(k,l)=>`<div class="opts one">${l.map(([v,t,s])=>`<button data-act="hello-pick" data-k="${k}" data-v="${v}" aria-pressed="${hi[k]===v}" class="${hi[k]===v?'yes':''}"><b>${t}</b><small>${s}</small></button>`).join('')}</div>`,y=$('#body').scrollTop;
  sheet('hello','Your level',`<h3>How much Thai do you speak?</h3>${q('lvl',[['new','I’m new to it','Short, simple lines, with English underneath'],['some','I can get by','Everyday lines, kept simple'],['good','I speak it well, but want more words','Natural lines, with English a tap away']])}<h3>Can you read Thai script?</h3>${q('read',[['no','Not yet, or only a little','You’ll learn it one symbol at a time'],['yes','Yes','Words appear in Thai script from the start']])}<h3>How do you speak?</h3><div class="ways">${wayPick()}</div><button class="go" data-act="hello-go" ${hi.lvl?'':'disabled'}>${isNewHere()?'Start':'Save'}</button>`);if(again===1)$('#body').scrollTop=y}
-function helloGo(){const first=isNewHere();setS('lvl',hi.lvl);if(hi.lvl==='new')for(const w of unsorted())S.sort[w.id]={v:'new',t:now()};
+function helloGo(){const first=isNewHere();setS('lvl',hi.lvl);if(hi.lvl==='new')for(const w of unsorted())S.sort[w.id]={v:'new',t:1}; // t:1, so an answer you gave yourself on another device wins
  if(hi.read==='yes')for(const l of LETTERS)if(!knows(l.c))S.gr[l.c]={...S.gr[l.c],ok:3,met:1,kept:1,t:now()};
  save();render();if(!first){closeSheet();return toast('Saved. New conversations will follow it.')}
  const go=(a,t)=>`<button class="go" data-act="${a}">${t}</button>`,or=(a,t)=>`<button class="soft wide" data-act="${a}">${t}</button>`;
@@ -572,8 +586,9 @@ const zip=(d,C)=>new Response(new Blob([d]).stream().pipeThrough(new C('gzip')))
 async function backup(){sheet('backup','Back up or move your progress',`<p class="lead">${syncNote==='Saved to your Claude account'?'Your progress is already saved to your Claude account and follows you to any device. This is a spare copy.':'Your progress is in this browser only. Copy this code and keep it somewhere safe, or paste it into the game on another device.'}</p><h3>Copy</h3><textarea id="code" readonly rows="3" aria-label="Your progress code">Preparing…</textarea><button class="go" data-act="backup-copy">Copy my progress code</button><h3>Paste</h3><textarea id="paste" rows="3" aria-label="Paste a progress code" placeholder="Paste a progress code here"></textarea><button class="soft wide" data-act="backup-add">Add it to this browser</button><p class="hint" id="tmsg" role="status">Adding a code never removes anything. The two sets of progress are combined.</p>`);
  const j=JSON.stringify(wire(S));let c;try{c='ND1.'+b64(await zip(j,CompressionStream))}catch{c='ND0.'+b64(new TextEncoder().encode(j))}if($('#code'))$('#code').value=c}
 async function backupCopy(){const c=$('#code');try{await navigator.clipboard.writeText(c.value);toast('Copied.')}catch{c.focus();c.select();toast('Copying was blocked here. The code is selected, so copy it yourself.')}}
+const SAID=/^(th|rom|en|said|why|ex|exr|exe)$/; // the only saved facts that are free text. They are always escaped when shown
 async function backupAdd(){const v=$('#paste').value.replace(/\s/g,''),say=t=>{if($('#tmsg'))$('#tmsg').textContent=t};if(!v)return say('Paste a code first.');
- try{const m=/^ND([01])\.([\w+/=]+)$/.exec(v),raw=Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0)),j=new TextDecoder().decode(m[1]==='1'?await zip(raw,DecompressionStream):raw),d=JSON.parse(j,(k,x)=>{if(/[<>"&]/.test(k)||k==='__proto__')throw 0;return x});
+ try{const m=/^ND([01])\.([\w+/=]+)$/.exec(v),raw=Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0)),j=new TextDecoder().decode(m[1]==='1'?await zip(raw,DecompressionStream):raw),d=JSON.parse(j,(k,x)=>{if(/[<>"&]/.test(k)||k==='__proto__'||typeof x==='string'&&/[<>"&]/.test(x)&&!SAID.test(k))throw 0;return x});
   if(d.v!==1||!d.set||typeof d.earn!=='number')throw 0;S=tidy(merge(S,unwire(d)));save();render();say('Done. Your progress has been combined.')}catch{say('That code didn’t work. Make sure you copied all of it.')}}
 
 /* ---------- 1. sort ---------- */
@@ -581,11 +596,11 @@ let sortHist=[];
 function sortNext(){const l=unsorted(),w=l[0];if(!w){save();render();return sheet('done','All checked',`<p class="lead">The game now knows where to start.</p><ul class="tally">${[['know','You know well'],['shaky','To firm up'],['new','To learn']].map(([k,t])=>`<li><strong>${Object.values(S.sort).filter(x=>x.v===k).length}</strong> ${t}</li>`).join('')}</ul><button class="go" data-act="${due().length?'water':'close'}">${due().length?'Review the shaky ones':'Done'}</button>`)}
  sheet('sort',`Do you know this? ${l.length} left`,`<div class="card"><div class="rom">${hy(w)}</div>${spk(w.th)}<button class="soft" data-act="reveal">Show meaning</button><p class="ans" hidden>${esc(w.en)}</p></div>
  <div class="row3"><button data-act="sorted" data-v="new" data-id="${w.id}">New to me</button><button data-act="sorted" data-v="shaky" data-id="${w.id}">Shaky</button><button data-act="sorted" data-v="know" data-id="${w.id}">I know it</button></div><p class="hint">${sortHist.length?'<button class="link" data-act="unsort">Undo last</button> · ':''}Choose “I know it” only if you could use it in conversation.</p>`)}
-function sorted(id,v){S.sort[id]={v,t:now()};sortHist.push(id);
+function sorted(id,v){const was={};for(const s of ['hear','say','read'])was[s]=S.cards[`${id}.${s}`];S.sort[id]={v,t:now()};sortHist.push([id,was]);
  if(v==='know')for(const s of ['hear','say'])grade(`${id}.${s}`,R.Easy);
- if(v==='shaky')for(const s of ['hear','say'])S.cards[`${id}.${s}`]=fresh();
+ if(v==='shaky')for(const s of ['hear','say'])S.cards[`${id}.${s}`]=was[s]?{...was[s],due:Math.min(was[s].due,now()),t:now()}:fresh(); // you may have met it already, in a conversation
  save();sortNext()}
-function unsort(){const id=sortHist.pop();if(!id)return;delete S.sort[id];for(const s of ['hear','say','read'])delete S.cards[`${id}.${s}`];save();sortNext()}
+function unsort(){const [id,was]=sortHist.pop()||[];if(!id)return;delete S.sort[id];for(const s in was)if(was[s])S.cards[`${id}.${s}`]={...was[s],t:now()};else delete S.cards[`${id}.${s}`];save();sortNext()}
 
 /* ---------- 2. meet new words ---------- */
 let meet=null;
@@ -1390,7 +1405,8 @@ const ACT={close:closeSheet,speak:b=>say(b.dataset.t),say:b=>item(b.dataset.id),
  gloss,flip:b=>{b.parentNode.outerHTML=`<p>${esc(b.dataset.t)}</p>`},subs:()=>{setS('subs',!S.set.subs);chat.draft=$('#line')?.value||'';paintChat(-1)},'talk-skip':skipTalk,
  more:b=>qty(b.dataset.id,1),less:b=>qty(b.dataset.id,-1),'order-give':giveOrder,'order-next':()=>{ord.i++;ord.done=0;nextOrder()},errands:errandSheet,errand:b=>errandGo(+b.dataset.i),
  mic:b=>listen($('#'+b.dataset.for),b,b.dataset.e)};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled){if(hunt&&/^(plot|letter|talk-menu)$/.test(b.dataset.act)&&b.closest('#scene'))return toast('Keep looking, or press Stop.');(ACT[b.dataset.act]||EXTRA[b.dataset.act])?.(b)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled){if(e.detail>1&&b.dataset.act==='meet-next')return; // a double click would pass over a new word unseen
+ if(hunt&&/^(plot|letter|talk-menu)$/.test(b.dataset.act)&&b.closest('#scene'))return toast('Keep looking, or press Stop.');(ACT[b.dataset.act]||EXTRA[b.dataset.act])?.(b)}});
 document.addEventListener('keydown',e=>{const b=e.target.closest?.('g[data-act]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ACT[b.dataset.act]?.(b)}
  if(e.key==='Enter'&&!e.isComposing){if(e.target.id==='line')send();if(e.target.id==='try'&&!$('[data-act=reveal-say]').hidden)revealSay()}});
 document.addEventListener('input',e=>{if(e.target.id==='find')book(e.target.value);if(e.target.id==='line'&&chat)chat.draft=e.target.value});
@@ -1400,7 +1416,7 @@ $('#sheet').addEventListener('close',()=>{stopMic();hush();screen='';render()});
 setInterval(()=>{if(!$('#sheet').open&&!document.hidden&&!$('#scene').contains(document.activeElement))render()},60000);
 
 /* ---------- start ---------- */
-S=tidy(merge(blank(),local.get()));
+S=tidy(merge(blank(),local.get()));uid=local.who();
 const boot=d=>{render();if(TALKS.some(t=>t.id===d?.chat?.id)){chat=d.chat;chat.busy=false;if(chat.help?.busy)chat.help=null;if(chat.msgs.at(-1)?.who==='me')chat.err='The page was updated. Your chat is still here.';paintChat()}};
 const hot=self.claude?.hot;hot?.snapshot?.(()=>({chat:chat&&screen==='chat'?chat:null}));
 render();if(hot?.ready)hot.ready(boot);else boot(hot?.data);

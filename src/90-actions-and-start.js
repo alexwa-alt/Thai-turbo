@@ -15,7 +15,8 @@ const ACT={close:closeSheet,speak:b=>say(b.dataset.t),say:b=>item(b.dataset.id),
  gloss,flip:b=>{b.parentNode.outerHTML=`<p>${esc(b.dataset.t)}</p>`},subs:()=>{setS('subs',!S.set.subs);chat.draft=$('#line')?.value||'';paintChat(-1)},'talk-skip':skipTalk,
  more:b=>qty(b.dataset.id,1),less:b=>qty(b.dataset.id,-1),'order-give':giveOrder,'order-next':()=>{ord.i++;ord.done=0;nextOrder()},errands:errandSheet,errand:b=>errandGo(+b.dataset.i),
  mic:b=>listen($('#'+b.dataset.for),b,b.dataset.e)};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled){if(hunt&&/^(plot|letter|talk-menu)$/.test(b.dataset.act)&&b.closest('#scene'))return toast('Keep looking, or press Stop.');(ACT[b.dataset.act]||EXTRA[b.dataset.act])?.(b)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled){if(e.detail>1&&b.dataset.act==='meet-next')return; // a double click would pass over a new word unseen
+ if(hunt&&/^(plot|letter|talk-menu)$/.test(b.dataset.act)&&b.closest('#scene'))return toast('Keep looking, or press Stop.');(ACT[b.dataset.act]||EXTRA[b.dataset.act])?.(b)}});
 document.addEventListener('keydown',e=>{const b=e.target.closest?.('g[data-act]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ACT[b.dataset.act]?.(b)}
  if(e.key==='Enter'&&!e.isComposing){if(e.target.id==='line')send();if(e.target.id==='try'&&!$('[data-act=reveal-say]').hidden)revealSay()}});
 document.addEventListener('input',e=>{if(e.target.id==='find')book(e.target.value);if(e.target.id==='line'&&chat)chat.draft=e.target.value});
@@ -25,7 +26,7 @@ $('#sheet').addEventListener('close',()=>{stopMic();hush();screen='';render()});
 setInterval(()=>{if(!$('#sheet').open&&!document.hidden&&!$('#scene').contains(document.activeElement))render()},60000);
 
 /* ---------- start ---------- */
-S=tidy(merge(blank(),local.get()));
+S=tidy(merge(blank(),local.get()));uid=local.who();
 const boot=d=>{render();if(TALKS.some(t=>t.id===d?.chat?.id)){chat=d.chat;chat.busy=false;if(chat.help?.busy)chat.help=null;if(chat.msgs.at(-1)?.who==='me')chat.err='The page was updated. Your chat is still here.';paintChat()}};
 const hot=self.claude?.hot;hot?.snapshot?.(()=>({chat:chat&&screen==='chat'?chat:null}));
 render();if(hot?.ready)hot.ready(boot);else boot(hot?.data);
