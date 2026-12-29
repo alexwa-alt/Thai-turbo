@@ -1,0 +1,8 @@
+/* check the Thai */
+.tt-c{border-bottom:1px solid var(--line);padding:16px 0}.tt-l{display:flex;gap:14px;align-items:flex-start}.tt-l>div{flex:1;overflow-wrap:anywhere}.tt-l small{display:block;margin-top:6px;font-size:14px;line-height:1.4;color:var(--soft)}
+.tt-th{margin:0 0 2px;font:600 27px/1.55 "Noto Sans Thai Looped",Mali,sans-serif}.tt-new{font:600 20px/1.6 "Noto Sans Thai Looped",Mali,sans-serif;color:var(--yes)}
+.tt-c button small,.opts button>small[lang=th]{display:block;font-weight:400;font-size:14.5px;line-height:1.4}.tt-c button:not(.spk,.link){line-height:1.25}
+.tt-done{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:12px 0 0;padding:6px 14px;border-radius:14px;background:var(--yesbg)}.tt-done small{display:inline;margin-left:8px;font-weight:400}.tt-done .link{margin-left:auto}
+.tt-c label{display:block;margin-top:12px;font-size:15px}.tt-c label input{display:block;width:100%;min-height:48px;margin-top:4px;border:2px solid var(--line);border-radius:14px;background:transparent;padding:8px 14px}#body .tt-c textarea{display:block;margin-top:4px;font:500 23px/1.6 "Noto Sans Thai Looped",Mali,sans-serif;border:2px solid var(--line);border-radius:14px}.tt-c .err{margin:8px 0 0}
+.tt-bar{display:block;height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:4px 0 6px}.tt-bar i{display:block;height:100%;background:#d9a336}
+.nw{margin:4px 0}
