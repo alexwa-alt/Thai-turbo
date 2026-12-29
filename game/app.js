@@ -1554,14 +1554,15 @@ function ttCard(i,edit){const l=tt.l[i],x=ttSaid(l.th),el=$('#tt-'+i);if(!el)ret
  const n=ttAnswers().length;$('#tt-far').textContent=`${ttFar(n,tt.all)} checked`;$('.tt-bar i').style.width=n/(n<TT_FIRST&&tt.all>TT_FIRST?TT_FIRST:tt.all)*100+'%'}
 // Answers a line. The same line on the player's own list of questions is settled with it, and comes back if the answer is undone.
 function ttAnswer(l,a,o={}){const q=a==='ok'||a==='fix'?Object.keys(S.tutor).find(k=>!S.tutor[k].gone&&(S.tutor[k].th===l.th||S.set.me==='f'&&ttHer(l.th,l.rom||'').some(x=>x[0]===S.tutor[k].th))):'';
- if(q)S.tutor[q]={...S.tutor[q],gone:1,t:now()};setKeep(ttKey(l.th),{a,q:q||'',th:'',why:'',was:ttPlain(l.rom),en:l.en||'',at:ttPlain(l.at),...o})}
+ if(q)S.tutor[q]={...S.tutor[q],gone:1,t:now()};if(a==='ok'){S.x[ttKey(l.th)]={a,q:q||'',t:now()};return save()} // a thousand of these must stay small, and the line is in the game
+ setKeep(ttKey(l.th),{a,q:q||'',th:'',why:'',was:ttPlain(l.rom),en:l.en||'',at:ttPlain(l.at),...o})}
 function ttUndo(th){const x=ttSaid(th);if(x.q&&S.tutor[x.q])S.tutor[x.q]={...S.tutor[x.q],gone:0,t:now()};setKeep(ttKey(th),{a:'',q:''})}
 const ttFocus=(i,s='button:not(.spk)')=>$(`#tt-${i} ${s}`)?.focus({preventScroll:true});
 function ttSave(b){const i=+b.dataset.i,l=tt.l[i],th=ttLine($('#tt-new'+i).value),why=ttLine($('#tt-why'+i).value);
  if(!th||th===l.th){if(!why)return void($('#tt-msg'+i).textContent='Type a better version, or a note saying what’s wrong.');ttAnswer(l,'ask',{why})} // the Thai stays, but something else is wrong with it
  else ttAnswer(l,'fix',{th,why});ttCard(i);ttFocus(i)}
 const ttLine=s=>String(s).replace(/\s+/g,' ').replace(/\|/g,'/').trim().slice(0,300);
-function ttAnswerList(){const l=ttAnswers();tt={l:l.map(x=>({th:x.old,rom:x.was,en:x.en,at:x.at})),all:l.length+ttQueue().length};
+function ttAnswerList(){const l=ttAnswers(),m=ttLines();tt={l:l.map(x=>({rom:x.was||'',en:x.en||'',at:x.at||'',...(x.was===undefined?m.get(x.old):{}),th:x.old})),all:l.length+ttQueue().length};
  sheet('tt-said','Your answers',l.length?`${ttBar(l.length,tt.all)}${l.map((_,i)=>`<section class="tt-c" id="tt-${i}"></section>`).join('')}<button class="go" data-act="tt-page">Back</button>`:'<p class="lead">No answers yet.</p><button class="go" data-act="tt-page">Back</button>');l.forEach((_,i)=>ttCard(i))}
 
 /* a correction of Claude's that the player doesn't believe */
@@ -1604,12 +1605,13 @@ async function ttCopy(b){const c=$('#tt-out');try{await navigator.clipboard.writ
 let ttNew=null;
 function newerThai(){const l=self.MORE?.fixes||[];if(ttNew?.l===l&&ttNew.n===l.length&&ttNew.me===S.set.me)return ttNew.m;const m=new Map(),to=new Map(l.map(f=>[f.th,f]));
  for(const f of l){let g=f,k=0;while(to.has(g.to)&&to.get(g.to)!==f&&k++<20)g=to.get(g.to);if(!g.torom||g.to===f.th)continue; // corrected twice: straight to the last one
-  const was=ttHer(f.th,f.rom||''),now=ttHer(g.to,g.torom);was.forEach(([th],i)=>m.set(th,now[i]));m.set(f.th,[g.to,g.torom])}
+  const was=ttHer(f.th,f.rom||''),now=ttHer(g.to,g.torom);was.forEach(([th,r],i)=>m.set(th,[...now[i],r]));m.set(f.th,[g.to,g.torom,f.rom])}
  ttNew={l,n:l.length,me:S.set.me,m};return m}
 function fixSaved(s){const m=newerThai();if(!m.size)return s;
- const mend=o=>{for(const [a,b] of [['th','rom'],['ex','exr']])if(m.has(o[a]))[o[a],o[b]]=m.get(o[a]);return o}, walk=o=>{if(!o||typeof o!=='object')return;if(!Array.isArray(o))mend(o);for(const k in o)walk(o[k])};
+ const bare=r=>bareRom(r).toLowerCase().replace(/[.?!…\s]+$/,''),mend=o=>{for(const [a,b] of [['th','rom'],['ex','exr']]){const n=m.get(o[a]);if(n&&(!o[b]||!n[2]||[n[1],n[2]].some(r=>bare(r)===bare(o[b]))))[o[a],o[b]]=n}return o}, walk=o=>{if(!o||typeof o!=='object')return;if(!Array.isArray(o))mend(o);for(const k in o)walk(o[k])};
  for(const k of ['mine','fixes','tutor'])for(const id in s[k])walk(s[k][id]);
  for(const k of Object.keys(s.x||{})){if(k.startsWith('tutor.a.'))continue;walk(s.x[k]);const i=k.indexOf('.'),n=i>0&&m.get(k.slice(i+1));if(n)s.x[k.slice(0,i+1)+n[0]]??={...s.x[k]}} // progress kept under a line's Thai is copied to its new spelling
+ for(const o of [s.x?.['gaps.know'],s.x?.['hard.n'],s.x?.['gaps.asked']?.by,s.x?.['gaps.fast']?.w,s.x?.['gaps.read']?.w])for(const k in o||{}){const n=m.get(k);if(n)o[n[0]]??=o[k]}
  return s}
 
 feature({id:'tutor',title:'Check the Thai',about:'A page for a Thai speaker to check the game’s lines.',sub:()=>{const n=ttAnswers().length;return n?`${n} ${n===1?'line':'lines'} checked by your tutor`:'For your tutor: is this what people really say?'},start:ttHome,
@@ -2128,8 +2130,8 @@ const FR_PICK=[3,4,5], FR_TOP=5, frWhole=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=
 //  - When the others add up to less than 3 days, it is told as if they had done 1, so 0 and 2 look the same.
 //  - One person's days count up to a limit. Without it, someone who did nearly all of it alone could tell that the rest did nothing.
 //  - With fewer than three people there is never a number, only a rough step.
-function frGroup(mine,others,each){const n=others.length+1,goal=n*each,top=Math.min(FR_TOP,goal-3),c=x=>Math.min(x,top),rest=others.reduce((a,x)=>a+c(x),0),low=rest<3,sum=c(mine)+(low?1:rest);
- if(n<2)return {n,goal};const done=!low&&sum>=goal,part=sum/goal,step=done?3:part<.35?0:part<.7?1:2;return {n,goal,step,...(n>2&&!low?{sum}:{})}}
+function frGroup(mine,others,each,codes=[]){const n=others.length+codes.length+1,goal=n*each,top=Math.min(FR_TOP,goal-3),c=x=>Math.min(x,top),add=l=>l.reduce((a,x)=>a+c(x),0),rest=add(others),low=others.length>0&&rest<3,sum=c(mine)+add(codes)+(low?1:rest); // codes: days a friend sent you, so you know them already, and they can't help to hide anyone else's
+ if(n<2)return {n,goal};const done=!low&&sum>=goal,part=sum/goal,step=done?3:part<.35?0:part<.7?1:2;return {n,goal,step,...(n>2&&others.length!==1&&!low?{sum}:{})}}
 const FR_STEP=['Just started','About halfway','Nearly there','Reached'];
 
 /* --- being online: who I am, and whether I may save --- */
@@ -2185,11 +2187,11 @@ function frDrop(){const by={...keep('friends.codes').by};for(const k in by)by[k]
 /* --- the screen --- */
 // The easier goal wins when people differ: the middle choice, or the lower of the two in the middle.
 function frNow(){const w=wgWeek()[0],in1=frIn(),l=in1?frRows:[],p=(in1?l.map(r=>r.pick):[frPick()]).sort((a,b)=>a-b),m=frMe();
- return frGroup(Math.max(frDays(),m?.w===w?m.n:0),[...l.filter(r=>!r.me).map(r=>r.w===w?r.n:0),...frCodes().map(r=>r.n)],p[(p.length-1)>>1])}
+ return frGroup(Math.max(frDays(),m?.w===w?m.n:0),l.filter(r=>!r.me).map(r=>r.w===w?r.n:0),p[(p.length-1)>>1],frCodes().map(r=>r.n))}
 const frLine=g=>g.sum!==undefined?g.step===3?`Reached: ${g.sum} days`:`${g.sum} of ${g.goal} days`:FR_STEP[g.step];
 function frCard(){const g=frNow();if(g.n<2)return frIn()?'<div class="card"><p class="ans">You’re the first one here</p><p>The group’s progress appears when a friend joins.</p></div>':'';
  return `<div class="card frcard"><p class="ans">${frLine(g)}</p>${g.sum!==undefined?`<span class="frbar" aria-hidden="true"><i style="width:${Math.min(100,g.sum/g.goal*100)}%"></i></span>`:`<span class="frsteps" aria-hidden="true">${FR_STEP.map((_,i)=>`<i class="${i<=g.step?'on':''}"></i>`).join('')}</span>`}<p>${g.n===2?'The two':`The ${g.n}`} of you, Monday to Sunday. The goal is ${g.goal} days between you.</p></div>
- <p class="hint">${g.sum===undefined?g.n<3?'With two of you this stays rough on purpose, so neither can tell if the other had a quiet week.':'It stays rough until the group has a few more days, so nobody’s quiet week shows.':'Only the total is shown, never who did what.'} Up to ${Math.min(FR_TOP,g.goal-3)} days each count.</p>`}
+ <p class="hint">${g.sum===undefined?g.n<3?'With two of you this stays rough on purpose, so neither can tell if the other had a quiet week.':'It stays rough while one friend’s week could be worked out from it.':'Only the total is shown, never who did what.'} Up to ${Math.min(FR_TOP,g.goal-3)} days each count.</p>`}
 const frPicks=()=>`<div class="row3 frpick">${FR_PICK.map(n=>`<button data-act="friends-pick" data-n="${n}" aria-pressed="${frPick()===n}" class="${frPick()===n?'yes':''}">${n} days</button>`).join('')}</div>`;
 function frOnline(){const said=`<p class="hint" role="status">${frSaid}</p>`;
  if(!frN)return `<p class="hint" role="status">${frLate?'Online sharing hasn’t answered yet. The message below works without it.':'Looking for your group…'}</p>`;
@@ -2278,7 +2280,7 @@ function fnOwn(){const said=`<p class="hint" role="status">${fnSaid}</p>`;if(!fr
  const go=!!fnRec?.mr;return `<h3>${fnRe?`Your reply to ${fnName(fnRe)}`:'Your note'}</h3>${up}<p>Say something in Thai, for up to ${FN_MAX} seconds: what you ate, where you’re going, what you can see.</p>
  <button class="wide ${go?'go rec':fnTake?'soft':'go'}" data-act="fn-rec" aria-pressed="${go}">${fnRec?go?'Recording. Press to stop':'Starting…':fnTake?'Record again':'Record'}</button>${go?`<p class="fnclock" id="fnclock">0 of ${FN_MAX} seconds</p>`:''}
  ${fnTake?`<button class="soft wide" data-act="fn-back">Listen back</button><label class="fnlabel" for="fnabout">What is it about, in a few words? Your friend sees this after listening.<input id="fnabout" maxlength="${FN_ABOUT}" autocomplete="off" value="${esc(fnDraft)}"></label>
- <p class="frplain"><b>Everyone who can open this game can hear this note,</b> not just one friend, and can see it’s from you. It disappears from the game after 14 days, or when you take it down.${m&&!m.old?' It replaces the note you have up now.':''}</p><button class="go" data-act="fn-share">Share it with everyone here</button>`:''}${said}`}
+ <p class="frplain"><b>Everyone who can open this game can hear this note,</b> not just one friend, and can see it’s from you. It disappears from the game after 14 days, or when you take it down. After 14 days the recording itself is deleted the next time you open Voice notes.${m&&!m.old?' It replaces the note you have up now.':''}</p><button class="go" data-act="fn-share">Share it with everyone here</button>`:''}${said}`}
 function fnMinePaint(){const e=$('#fnown');if(screen!=='friendnotes'||!e)return;const f=document.activeElement,k=e.contains(f)&&(f.id?'#'+f.id:f.dataset.act&&`#fnown [data-act="${f.dataset.act}"]`),at=f?.selectionStart;put(e,fnOwn());
  if(k&&!e.contains(document.activeElement)){const n=$(k)||$('#fnown button');n?.focus({preventScroll:true});if(at!=null&&n?.setSelectionRange)n.setSelectionRange(at,at)}}
 function fnPaint(all){if(screen!=='friendnotes'||!$('#fntheirs'))return;const f=document.activeElement,id=$('#fntheirs').contains(f)&&f.dataset.id;if(!f?.dataset?.sure||all)put($('#fntheirs'),fnTheirs());if(id&&!$('#fntheirs').contains(document.activeElement))($(`#fntheirs [data-id="${CSS.escape(id)}"]`)||$('#body')).focus({preventScroll:true});

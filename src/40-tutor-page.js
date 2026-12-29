@@ -100,14 +100,15 @@ function ttCard(i,edit){const l=tt.l[i],x=ttSaid(l.th),el=$('#tt-'+i);if(!el)ret
  const n=ttAnswers().length;$('#tt-far').textContent=`${ttFar(n,tt.all)} checked`;$('.tt-bar i').style.width=n/(n<TT_FIRST&&tt.all>TT_FIRST?TT_FIRST:tt.all)*100+'%'}
 // Answers a line. The same line on the player's own list of questions is settled with it, and comes back if the answer is undone.
 function ttAnswer(l,a,o={}){const q=a==='ok'||a==='fix'?Object.keys(S.tutor).find(k=>!S.tutor[k].gone&&(S.tutor[k].th===l.th||S.set.me==='f'&&ttHer(l.th,l.rom||'').some(x=>x[0]===S.tutor[k].th))):'';
- if(q)S.tutor[q]={...S.tutor[q],gone:1,t:now()};setKeep(ttKey(l.th),{a,q:q||'',th:'',why:'',was:ttPlain(l.rom),en:l.en||'',at:ttPlain(l.at),...o})}
+ if(q)S.tutor[q]={...S.tutor[q],gone:1,t:now()};if(a==='ok'){S.x[ttKey(l.th)]={a,q:q||'',t:now()};return save()} // a thousand of these must stay small, and the line is in the game
+ setKeep(ttKey(l.th),{a,q:q||'',th:'',why:'',was:ttPlain(l.rom),en:l.en||'',at:ttPlain(l.at),...o})}
 function ttUndo(th){const x=ttSaid(th);if(x.q&&S.tutor[x.q])S.tutor[x.q]={...S.tutor[x.q],gone:0,t:now()};setKeep(ttKey(th),{a:'',q:''})}
 const ttFocus=(i,s='button:not(.spk)')=>$(`#tt-${i} ${s}`)?.focus({preventScroll:true});
 function ttSave(b){const i=+b.dataset.i,l=tt.l[i],th=ttLine($('#tt-new'+i).value),why=ttLine($('#tt-why'+i).value);
  if(!th||th===l.th){if(!why)return void($('#tt-msg'+i).textContent='Type a better version, or a note saying what’s wrong.');ttAnswer(l,'ask',{why})} // the Thai stays, but something else is wrong with it
  else ttAnswer(l,'fix',{th,why});ttCard(i);ttFocus(i)}
 const ttLine=s=>String(s).replace(/\s+/g,' ').replace(/\|/g,'/').trim().slice(0,300);
-function ttAnswerList(){const l=ttAnswers();tt={l:l.map(x=>({th:x.old,rom:x.was,en:x.en,at:x.at})),all:l.length+ttQueue().length};
+function ttAnswerList(){const l=ttAnswers(),m=ttLines();tt={l:l.map(x=>({rom:x.was||'',en:x.en||'',at:x.at||'',...(x.was===undefined?m.get(x.old):{}),th:x.old})),all:l.length+ttQueue().length};
  sheet('tt-said','Your answers',l.length?`${ttBar(l.length,tt.all)}${l.map((_,i)=>`<section class="tt-c" id="tt-${i}"></section>`).join('')}<button class="go" data-act="tt-page">Back</button>`:'<p class="lead">No answers yet.</p><button class="go" data-act="tt-page">Back</button>');l.forEach((_,i)=>ttCard(i))}
 
 /* a correction of Claude's that the player doesn't believe */
@@ -150,12 +151,13 @@ async function ttCopy(b){const c=$('#tt-out');try{await navigator.clipboard.writ
 let ttNew=null;
 function newerThai(){const l=self.MORE?.fixes||[];if(ttNew?.l===l&&ttNew.n===l.length&&ttNew.me===S.set.me)return ttNew.m;const m=new Map(),to=new Map(l.map(f=>[f.th,f]));
  for(const f of l){let g=f,k=0;while(to.has(g.to)&&to.get(g.to)!==f&&k++<20)g=to.get(g.to);if(!g.torom||g.to===f.th)continue; // corrected twice: straight to the last one
-  const was=ttHer(f.th,f.rom||''),now=ttHer(g.to,g.torom);was.forEach(([th],i)=>m.set(th,now[i]));m.set(f.th,[g.to,g.torom])}
+  const was=ttHer(f.th,f.rom||''),now=ttHer(g.to,g.torom);was.forEach(([th,r],i)=>m.set(th,[...now[i],r]));m.set(f.th,[g.to,g.torom,f.rom])}
  ttNew={l,n:l.length,me:S.set.me,m};return m}
 function fixSaved(s){const m=newerThai();if(!m.size)return s;
- const mend=o=>{for(const [a,b] of [['th','rom'],['ex','exr']])if(m.has(o[a]))[o[a],o[b]]=m.get(o[a]);return o}, walk=o=>{if(!o||typeof o!=='object')return;if(!Array.isArray(o))mend(o);for(const k in o)walk(o[k])};
+ const bare=r=>bareRom(r).toLowerCase().replace(/[.?!…\s]+$/,''),mend=o=>{for(const [a,b] of [['th','rom'],['ex','exr']]){const n=m.get(o[a]);if(n&&(!o[b]||!n[2]||[n[1],n[2]].some(r=>bare(r)===bare(o[b]))))[o[a],o[b]]=n}return o}, walk=o=>{if(!o||typeof o!=='object')return;if(!Array.isArray(o))mend(o);for(const k in o)walk(o[k])};
  for(const k of ['mine','fixes','tutor'])for(const id in s[k])walk(s[k][id]);
  for(const k of Object.keys(s.x||{})){if(k.startsWith('tutor.a.'))continue;walk(s.x[k]);const i=k.indexOf('.'),n=i>0&&m.get(k.slice(i+1));if(n)s.x[k.slice(0,i+1)+n[0]]??={...s.x[k]}} // progress kept under a line's Thai is copied to its new spelling
+ for(const o of [s.x?.['gaps.know'],s.x?.['hard.n'],s.x?.['gaps.asked']?.by,s.x?.['gaps.fast']?.w,s.x?.['gaps.read']?.w])for(const k in o||{}){const n=m.get(k);if(n)o[n[0]]??=o[k]}
  return s}
 
 feature({id:'tutor',title:'Check the Thai',about:'A page for a Thai speaker to check the game’s lines.',sub:()=>{const n=ttAnswers().length;return n?`${n} ${n===1?'line':'lines'} checked by your tutor`:'For your tutor: is this what people really say?'},start:ttHome,

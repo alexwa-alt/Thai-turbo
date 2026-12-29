@@ -76,8 +76,8 @@ class Files:
                 if not THAI.search(l): continue
                 f = [re.sub('[/*]', '', c) for c in re.split('[|]', l)]
                 # a story line is one row, and its first word comes straight after the speaker
-                j = [''.join(re.findall('[\u0e00-\u0e7f]+', re.sub(r"(\['[^']*','[^']*'),'[^']*'\]", r'\1]', l)))] if n == 'data/chapters.js' else []
-                if n == 'data/chapters.js': j += [''.join(re.findall('[\u0e00-\u0e7f]+', t)) for t in re.findall(r',th:\[(\[.*?\])\]', l)]
+                j = [''.join(re.findall('[\u0e00-\u0e7f]+', re.sub(r"(\['[^']*','[^']*'),'[^']*'\]", r'\1]', l)))] if n.startswith('data/chapters') else []
+                if n.startswith('data/chapters'): j += [''.join(re.findall('[\u0e00-\u0e7f]+', t)) for t in re.findall(r',th:\[(\[.*?\])\]', l)]
                 if n == 'data/tones.js' and re.search('(?:^|[;`])' + re.escape(th) + r' \S+ [mlfhr] ', l): j.append(want)
                 if th in f and th not in l or want in j: out.append((n, i))
         return out

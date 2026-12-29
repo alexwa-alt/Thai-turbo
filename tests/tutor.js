@@ -32,6 +32,8 @@ else run(async({open,ok})=>{
   await g.act('tt-page');await g.act('tt-said');ok(T+' answers can be looked at',await p.locator('.tt-c').count()===3);await g.act('tt-page');await g.act('tt-out');const block=await p.inputValue('#tt-out');ok(T+' the block',block.includes('FINE | '+th[0]+'\n')&&block.includes(`CHANGE | ${th[2]} | แบบ / ใหม่ ครับ |  | `)&&block.includes('NOT SURE | '+th[3])&&/END \| 3 rows$/.test(block),block);await wide('block');
   // one line settles the player's own question, and gives it back when undone
   ok(T+' the tutor list follows',await g.ev(()=>{const l={th:'ทดลองหน่อย',rom:'x',en:'y'};ttAnswer(l,'ok');const a=S.tutor.t9.gone;ttUndo(l.th);return a===1&&S.tutor.t9.gone===0}));
+  ok(T+' a word spelt the same but said differently is left alone',await g.ev(()=>{const was=MORE.fixes;MORE.fixes=[{th:'เขา',rom:'káo',to:'เค้า',torom:'káo'}];const s=fixSaved({mine:{a:{th:'เขา',rom:'kǎo',en:'mountain'},b:{th:'เขา',rom:'Káo.',en:'he'}},x:{'gaps.know':{'เขา':5}}});MORE.fixes=was;return s.mine.a.th==='เขา'&&s.mine.b.th==='เค้า'&&s.x['gaps.know']['เค้า']===5}));
+  ok(T+' a line that is fine takes little room',await g.ev(()=>Object.entries(S.x).filter(([k,x])=>k.startsWith('tutor.a.')&&x.a==='ok').every(([,x])=>!x.en&&!x.at)));
   ok(T+' the answers survive a backup code',await g.ev(()=>JSON.stringify(S.x,(k,x)=>{if(/[<>"&]/.test(k)||typeof x==='string'&&/[<>"&]/.test(x)&&!SAID.test(k))throw new Error(k);return x}).length>0));
   // can you hear the difference?
   await p.evaluate(()=>{MORE.pairCheck=Array.from({length:23},(_,i)=>({th:'ดี'+i,rom:'dee'+i,en:'e'+i,wrongTh:'ดี้'+i,wrongRom:'dêe'+i}))});await g.act('tt-page');await g.act('tt-ear');
