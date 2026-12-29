@@ -42,12 +42,14 @@ const need=s=>s.n||1;
 const stepText=s=>s.t==='meet'?`Learn ${s.n} ${s.n===1?'word':'words'} for the ${placeName(s.place).replace(/^your /,'')}`:s.t==='hunt'?`Find ${s.n} things ${placeAt(s.place)}`:s.t==='talk'?`Talk to ${PEOPLE[TALKS.find(t=>t.id===s.id).who].name}: ${TALKS.find(t=>t.id===s.id).goal}`:s.t==='order'?`Fill ${s.n} orders for ${PEOPLE[s.who].name}`:s.t==='letter'?'Learn one Thai symbol':s.t==='where'?`Listen, and find lost things ${placeAt(s.place)}`:s.t==='fault'?`Say what’s broken ${placeAt(s.place)}`:s.t==='shop'?'Buy something for your flat':`Review ${s.n} words`;
 const stepVerb={meet:'Meet the words',hunt:'Start looking',talk:'Start talking',order:'Take the orders',letter:'Learn a symbol',water:'Start reviewing',where:'Start listening',fault:'Take a look',shop:'Go shopping'};
 let qNews='';
+// Done before the quest asked for it? Two people take orders on the farm, so there it has to have been the right one.
+const early=s=>{if(s.t==='talk')return chatsHad(S.talks[s.id])>0;if(s.t==='hunt')return ever('hunt',s.place);if(s.t!=='order')return false;const p=PEOPLE[s.who].place;return ever('o_'+s.who,p)||Object.keys(SELLS).filter(w=>PEOPLE[w].place===p).length===1&&ever('order',p)};
 // Some steps may already be satisfied when you reach them, such as words met earlier.
-function settle(){const s=qStep();if(!s)return;if(s.t==='meet')S.q.n=Math.max(S.q.n,metIn(s.place));if(s.t==='letter'&&nextLetter()<0)S.q.n=need(s);
+function settle(){const s=qStep();if(!s)return;if(s.t==='meet')S.q.n=Math.max(S.q.n,metIn(s.place));if(s.t==='letter'&&nextLetter()<0||early(s))S.q.n=need(s);
  if(S.q.n>=need(s)){S.q={q:S.q.q,s:S.q.s+1,n:0};qNews='Quest step done.';settle()}}
 function progress(t,id,n=1){goalTick();tellTale(t,id,n);const s=qStep();if(!s||s.t!==t)return;if(t==='talk'?s.id!==id:t==='hunt'||t==='meet'?s.place!==id:t==='order'?s.who!==id:0)return;S.q={...S.q,n:S.q.n+n};settle();save()}
 const qFoot=()=>{const q=quest(),m=taleNews||qNews,tale=taleStarted()&&(taleNews||!qNews&&(CITY.has(place)||place==='home')),c=tale?'soft wide':'go';qNews=taleNews='';return `${m?`<p class="qnews" role="status">${m}</p>`:''}${tale?`<button class="go" data-act="story">Story: ${esc(taleVerb().replace(/^./,c=>c.toLowerCase()))}</button>`:''}${CITY.has(place)||place==='home'?`<button class="${c}" data-act="${place==='home'?'home':'area'}" data-id="${place==='home'?'':areaOf(place)}">Choose where to go next</button>`:q&&!tale?`<button class="go" data-act="quest">${qStep()?`Quest: ${stepVerb[qStep().t].toLowerCase()}`:S.q.s<0?'See the next quest':`Return to ${esc(PEOPLE[q.who].name)}`}</button>`:''}<button class="soft wide" data-act="close">${place==='home'?'Close':'Stay here'}</button>`};
-const steps=(q,at)=>`<ol class="steps">${q.steps.map((s,i)=>`<li class="${i<at?'did':i===at?'at':''}">${esc(stepText(s))}${i===at&&need(s)>1?` <b>${S.q.n}/${need(s)}</b>`:''}</li>`).join('')}</ol>`;
+const steps=(q,at)=>`<ol class="steps">${q.steps.map((s,i)=>`<li class="${i<at||at<0&&(early(s)||s.t==='meet'&&metIn(s.place)>=need(s))?'did':i===at?'at':''}">${esc(stepText(s))}${i===at&&need(s)>1?` <b>${S.q.n}/${need(s)}</b>`:''}</li>`).join('')}</ol>`;
 function paintQuest(){const q=quest(),el=$('#quest');if(hunt||place==='home'||CITY.has(place)||taleStarted()&&taleEp().village){el.hidden=true;return}el.hidden=false;
  if(!q){put(el,`${FACE('saa')}<div><small>Story complete</small><strong>The temple fair was a success</strong><span>There are new challenges every day.</span></div><button data-act="errands">Daily challenges</button>`);return}
  const s=qStep(),done=S.q.s>=q.steps.length;
@@ -92,7 +94,7 @@ const gapLine=w=>w.mine&&w.exr&&(S.cards[w.id+'.say']?.reps||0)<3?`<p class="not
 const subBtn=()=>`<button class="link" data-act="subs" aria-pressed="${S.set.subs}">Romanised subtitles: ${S.set.subs?'on':'off'}</button>`;
 function travel(id){if(hunt&&hunt.p!==id)hunt=null;place=id;render()} // a search ends when something else takes you away from its picture
 function questGo(){const q=quest();if(!q)return errandSheet();settle();qNews='';const s=qStep();
- if(S.q.s<0){travel(PEOPLE[q.who].place);sheet('quest',q.title,`<p class="lead">${esc(q.story)}</p>${lineBox(q.who,q.intro)}<h3>What to do</h3>${steps(q,-1)}<p class="hint">Reward: ${q.coins} coins.</p><button class="go" data-act="quest-start">I’ll help</button>`);say(q.intro.th);return}
+ if(S.q.s<0){travel(PEOPLE[q.who].place);sheet('quest',q.title,`<p class="lead">${esc(q.story)}</p>${lineBox(q.who,q.intro)}<h3>What to do</h3>${steps(q,-1)}<p class="hint">Reward: ${q.coins} coins. Anything you’ve already done is ticked off.</p><button class="go" data-act="quest-start">I’ll help</button>`);say(q.intro.th);return}
  if(!s){travel(PEOPLE[q.who].place);sheet('quest','Quest complete',`<h3 class="big">${esc(q.title)}</h3>${lineBox(q.who,q.outro)}<ul class="tally"><li><strong>${q.coins}</strong> coins</li></ul><button class="go" data-act="quest-end">Collect reward</button>`);say(q.outro.th);return}
  if(s.t==='meet')return startMeet(s.place,Math.max(1,need(s)-S.q.n));
  if(s.t==='hunt')return startHunt(s.place,need(s)-S.q.n,'quest');

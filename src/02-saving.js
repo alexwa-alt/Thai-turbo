@@ -5,11 +5,25 @@ const KEY='naa-dee-v1';
 // Two copies of what an activity keeps for itself: the newer one wins item by item, and nothing finished on either device is dropped.
 function mergeX(x,y){if(!x||!y)return x||y;const [old,nu]=(y.t||0)>(x.t||0)?[x,y]:[y,x],o={...old,...nu};if(old.by&&nu.by)o.by={...old.by,...nu.by};
  if(Array.isArray(old.l)&&Array.isArray(nu.l)){const id=r=>r.k||flat(r),has=new Set(nu.l.map(id)),was=new Map(old.l.map(r=>[id(r),r])),at=r=>r.w||r.d||'';o.l=[...old.l.filter(r=>!has.has(id(r))),...nu.l.map(r=>({...was.get(id(r)),...r}))];if(o.l.length>nu.l.length)o.l.sort((a,b)=>at(a)<at(b)?-1:at(a)>at(b)?1:0)}return o}
+// A chat’s n counts every time you got past it, sk how many of those were skipped.
+const chatsHad=t=>(t?.n||0)-(t?.sk||0);
 // A symbol’s record only ever grows, so an older device can’t undo what you have learnt. A card you have reviewed beats a brand new one for the same word.
 // A card dated by a clock that ran ahead would beat every later review, so one with more reviews behind it wins over it.
 function mergeOne(k,x,y){const late=(p,q)=>k==='cards'&&p.t>now()+DAY&&!(q.t>now()+DAY)&&(q.reps||0)>(p.reps||0),[old,nu]=late(x,y)||!late(y,x)&&(y.t||0)>(x.t||0)?[x,y]:[y,x];
- if(k==='cards')return !old.reps===!nu.reps||nu.reps?nu:old;if(k==='talks')return {...nu,n:Math.max(x.n||0,y.n||0)};if(k!=='gr')return nu;
+ if(k==='cards')return !old.reps===!nu.reps||nu.reps?nu:old;if(k==='talks'){const n=Math.max(x.n||0,y.n||0),had=Math.max(chatsHad(x),chatsHad(y));return {...nu,n,...(n>had||nu.sk)&&{sk:n-had}}}if(k!=='gr')return nu;
  const o={...old,...nu,ok:Math.max(x.ok||0,y.ok||0)};if(old.r&&nu.r)o.r={...old.r,...nu.r};if(old.first&&nu.first&&old.first<nu.first)o.first=old.first;return o}
+// Coins. Each device counts what it has earned in a row of its own, x['coins.<device>'].n, and what was paid for each thing is in x['coins.paid'].by.
+// S.earn and S.spent stay the totals: those rows, plus whatever is from before there were any. Joining two copies takes the larger of each row, so the same copy can come back any number of times.
+let dev='';const device=()=>{if(!dev){try{dev=localStorage.getItem(KEY+'-device')||''}catch{}if(!/^\w{6,12}$/.test(dev)){dev=Math.random().toString(36).slice(2,10).padEnd(8,'0');try{localStorage.setItem(KEY+'-device',dev)}catch{}}}return dev};
+const sum=l=>l.reduce((n,v)=>n+(+v||0),0), earnRow=i=>/^coins\.(?!paid$)/.test(i);
+const rowsEarned=s=>sum(Object.keys(s.x||{}).filter(earnRow).map(i=>s.x[i].n)), rowsPaid=s=>sum(Object.values(s.x?.['coins.paid']?.by||{}));
+function mergeCoins(o,a,b){const most=f=>Math.max(f(a),f(b));
+ for(const i in o.x)if(earnRow(i))o.x[i]={...o.x[i],n:most(s=>+s.x?.[i]?.n||0)};
+ const p=a.x?.['coins.paid']?.by,q=b.x?.['coins.paid']?.by;if(p&&q)for(const i in p)if(i in q)o.x['coins.paid'].by[i]=Math.min(p[i],q[i]); // bought on both: you pay once, the lower price
+ o.earn=most(s=>(s.earn||0)-rowsEarned(s))+rowsEarned(o);o.spent=most(s=>(s.spent||0)-rowsPaid(s))+rowsPaid(o);
+ o.earn=Math.max(o.earn,o.spent)} // the same coins spent on two devices: you keep both things and owe nothing
+function earn(n){joinTabs();S.earn+=n;const i='coins.'+device();S.x[i]={n:(S.x[i]?.n||0)+n,t:now()}}
+function spend(id,n){joinTabs();S.spent+=n;const p=S.x['coins.paid'];S.x['coins.paid']={by:{...p?.by,[id]:n},t:now()}}
 function merge(a,b){const o=blank();if(!a)return b;if(!b)return a;
  for(const k of ['cards','sort','gr','fixes','tutor','mine','talks'])for(const i of new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})])){const x=a[k]?.[i],y=b[k]?.[i];if(x||y)o[k][i]=!x?y:!y?x:mergeOne(k,x,y)}
  for(const i of new Set([...Object.keys(a.x||{}),...Object.keys(b.x||{})]))o.x[i]=mergeX(a.x?.[i],b.x?.[i]);
@@ -19,7 +33,7 @@ function merge(a,b){const o=blank();if(!a)return b;if(!b)return a;
  const qv=x=>x?.q?x.q.q*1e4+(x.q.s+1)*1e2+x.q.n:-1;o.q={...o.q,...(qv(b)>qv(a)?b.q:a.q)};
  const sv=x=>x?x.e*1e4+(x.s+1)*1e2+x.n:-1;for(const s of [a,b])for(const i in s.st||{})if(!o.st[i]||sv(s.st[i])>sv(o.st[i])||sv(s.st[i])===sv(o.st[i])&&(s.st[i].t||0)>(o.st[i].t||0))o.st[i]=s.st[i]; // furthest along wins
  for(const i in o.st)for(const s of [a,b]){const p=s.st?.[i],l=STORIES.find(x=>x.id===i)?.eps;if(p&&l&&o.st[i].k?.length)o.st[i]={...o.st[i],k:o.st[i].k.filter(id=>p.k?.includes(id)||l.findIndex(e=>e.id===id)>=p.e)}} // an episode played on one device isn't skipped
- o.earn=Math.max(a.earn||0,b.earn||0);o.spent=Math.max(a.spent||0,b.spent||0);
+ mergeCoins(o,a,b);
  const [old,nu]=(b.set?.t||0)>(a.set?.t||0)?[a.set,b.set]:[b.set,a.set];o.set={...o.set,...old,...nu};return o} // a choice made on only one device is kept
 // The bedside lamp once shared its id with the temple lantern: keep it for anyone who bought it.
 // What you did in each place is only needed day by day for a couple of months. After that one shared record, "past", is enough.
@@ -32,7 +46,8 @@ function tidy(s){const old=now()-60*DAY;for(const d in s.days){if(d==='past'||!(
 const local={get(k=KEY){try{const j=localStorage.getItem(k);if(k===KEY)had=j;return JSON.parse(j)}catch{return null}},put(k=KEY){try{const j=JSON.stringify(S);localStorage.setItem(k,j);had=j;return true}catch{return false}},who(id){try{return id?localStorage.setItem(KEY+'-who',id):localStorage.getItem(KEY+'-who')}catch{return null}}};
 // The game may be open in two tabs. If the other one has saved since, the two are combined instead of one writing over the other.
 // If somebody else has signed in there meanwhile, this page keeps to its own person’s copy.
-function putLocal(){const who=local.who(),k=uid&&who&&who!==uid?KEY+'.'+uid:KEY;try{const j=localStorage.getItem(k);if(j&&j!==had)S=tidy(merge(S,JSON.parse(j)))}catch{}return local.put(k)}
+function joinTabs(){const who=local.who(),k=uid&&who&&who!==uid?KEY+'.'+uid:KEY;try{const j=localStorage.getItem(k);if(j&&j!==had)S=tidy(merge(S,JSON.parse(j)))}catch{}return k}
+function putLocal(){return local.put(joinTabs())}
 // The online copy may hold 256 KB at most, and review cards written out in full would pass that. So each one travels as a short list
 // of numbers: when it changed, then due and last review measured from that, then the schedule's own figures.
 const wire=s=>{const kc={},n=x=>Math.round((x||0)*1e4)/1e4;for(const k in s.cards){const c=s.cards[k],t=c.t||0;kc[k]=[t,c.due-t,c.last_review?t-c.last_review:null,n(c.stability),n(c.difficulty),c.elapsed_days||0,c.scheduled_days||0,c.learning_steps||0,c.reps||0,c.lapses||0,c.state||0]}return JSON.parse(JSON.stringify({...s,cards:{},kc}))};

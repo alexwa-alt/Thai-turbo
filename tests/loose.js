@@ -1,0 +1,78 @@
+// Eight small things: a chat carried on, skipped chapters and chats, quests that count what is done, coins on several devices, the word check, a round on one family, and speaker names.
+const {run,seed}=require('./lib.js');const S0=seed();
+const reply='i=>JSON.stringify(i).includes("just finished this role-play")?{outcome:"Good",fixes:[],words:[]}:{th:"เอาหวานไหมครับ",rom:"ao wǎan mái khráb?",en:"Sweet?",used:[],translated:false,done:false}';
+run(async({open,ok,errs})=>{
+ for(const phone of [true,false]){const T=phone?'phone:':'laptop:',wide=async(p,n)=>ok(`${T} ${n} fits`,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.querySelector('#body').scrollWidth<=document.querySelector('#body').clientWidth+1)),shot=(g,n)=>process.env.SHOTS&&g.shot(`lo-${n}-${phone?'p':'l'}`);
+  // 1. a chat closed by accident
+  let g=await open({phone,dark:!phone,state:seed({words:['gai']}),reply}),{p}=g;const mine=()=>g.ev(()=>chat.msgs.filter(m=>m.who==='me').map(m=>m.text).join('|')),kept=()=>p.evaluate(()=>JSON.parse(localStorage['naa-dee-v1-chats']||'{}'));
+  const talk=async t=>{await p.fill('#line',t);await g.act('send');await p.waitForFunction(()=>!document.querySelector('#line').disabled)},close=()=>g.act('close','[aria-label=Close]').catch(()=>p.keyboard.press('Escape'));
+  await g.ev(()=>startTalk('cafe',1));await p.keyboard.press('Escape');ok(T+' a chat you said nothing in isn’t kept',!Object.keys(await kept()).length);
+  await g.ev(()=>startTalk('cafe',1));await talk('kǒh gaa-fae');await p.keyboard.press('Escape');await p.waitForTimeout(80);ok(T+' says it is saved',/saved on this device for a day/.test(await p.innerText('#toast')));
+  await p.reload();await p.waitForTimeout(500);await g.ev(()=>talkMenu('beem'));ok(T+' marked in the list',/Not finished/.test(await g.text()));await g.ev(()=>startTalk('cafe'));ok(T+' offered, and says how long it lasts',/saved on this device for a day/.test(await g.text())&&/Carry on where you left off/.test(await g.text()));await wide(p,'offer');await shot(g,'carry');
+  await g.act('talk-on');ok(T+' what you said is back',await mine()==='kǒh gaa-fae'&&await p.locator('.log .them').count()===2);await talk('mâi wǎan');ok(T+' and it goes on',await mine()==='kǒh gaa-fae|mâi wǎan');await shot(g,'chat');
+  await p.keyboard.press('Escape');await g.ev(()=>startTalk('cafe',1));await p.keyboard.press('Escape');ok(T+' starting again loses nothing until you speak',(await kept()).beem?.msgs.length===5);
+  const other=await g.ev(()=>TALKS.find(t=>t.who!=='beem').id);await g.ev(id=>startTalk(id,1),other);await talk('sà-wàd-dee');await p.keyboard.press('Escape');ok(T+' one for each person',Object.keys(await kept()).length===2);
+  // closed while the answer is on its way
+  await g.ev(()=>{carryOn('cafe');const was=sample.json;sample={json:async i=>{await new Promise(r=>self.go1=r);sample.json=was;return was(i)}}});await p.fill('#line','ao nùeng gâew');await g.act('send');await p.keyboard.press('Escape');await p.evaluate(()=>go1());await p.waitForTimeout(150);ok(T+' an answer that comes late is kept, and doesn’t pop up',(await kept()).beem.msgs.at(-1).who==='v'&&!await p.evaluate(()=>document.querySelector('#sheet').open));
+  await g.ev(()=>carryOn('cafe'));await g.act('debrief');await p.waitForFunction(()=>/How it went/.test(document.querySelector('#st').textContent));ok(T+' finished chats are let go',!(await kept()).beem&&Object.keys(await kept()).length===1);await p.keyboard.press('Escape');
+  await p.evaluate(()=>{const k='naa-dee-v1-chats',l=JSON.parse(localStorage[k]);for(const w in l)l[w].t-=864e5+1;localStorage[k]=JSON.stringify(l)});ok(T+' gone after a day',await g.ev(id=>keptChat(id)===null,other));
+  ok(T+' never more than eight, nor a huge one',await g.ev(()=>{const l=Object.values(Object.fromEntries(TALKS.map(t=>[t.who,t])));let i=0;for(const t of l)keepChat({id:t.id,at:++i,msgs:[{who:'me',text:'x'}],used:[],fresh:[]});const n=Object.keys(keptChats()).length;const big=keepChat({id:l[0].id,at:1,msgs:[{who:'me',text:'x'.repeat(6e4)}],used:[]});return l.length>8&&n===8&&big===false}));
+  ok(T+' another person’s chats are apart',await g.ev(()=>{const was=uid;uid='u2';const n=Object.keys(keptChats()).length;uid=was;return n===0}));
+  // 2 and 3. skipped chapters and chats
+  g=await open({phone,dark:!phone,state:seed({words:['gai'],st:{party:{e:0,s:-1,n:0,alt:null,k:[],t:1}},set:{story:'party'}}),reply});p=g.p;
+  const at=()=>g.ev(()=>{const {e,s,k}=S.st.party;return [e,s,k.length]});await g.ev(()=>storySkip());const main=await at();ok(T+' a chapter is skipped',main[2]>0);
+  await g.ev(()=>storyLog('party'));ok(T+' the log offers it',/Skipped/.test(await g.text())&&await p.locator('[data-act=story-again]').count()===1);await p.locator('[data-act=story-again]').scrollIntoViewIfNeeded();await wide(p,'story log');await shot(g,'log');await g.act('story-again');
+  const first=await g.ev(()=>STORIES.find(x=>x.id==='party').eps[0].title);ok(T+' it opens at its first episode',(await p.innerText('#st'))===first);await g.act('story-start');ok(T+' its steps run on the side',await g.ev(()=>replay()?.s>=0)&&String(await at())===String(main));
+  await p.keyboard.press('Escape');await p.reload();await p.waitForTimeout(500);ok(T+' still there after a reload, with a way out',/chapter 1/.test(await p.innerText('#story'))&&await p.locator('#story [data-act=story-skip]').count()===1);await p.locator('#story').scrollIntoViewIfNeeded();await wide(p,'story card');await shot(g,'card');
+  ok(T+' the steps count what you do',await g.ev(()=>{const s=taleStep(),n=need(s);if(s.t==='talk')S.talks[s.id]={n:1,t:now()};tellTale(s.t,s.t==='talk'?s.id:s.t==='order'?s.who:s.place,n);if(s.t==='meet')for(const w of placeWords(s.place).slice(0,n))introduce(w,s.place);settleTale();return replay().s>0||replay().e>0}));
+  await g.act('close').catch(()=>{});await p.click('#story [data-act=story-skip]');ok(T+' leaving it changes nothing',await g.ev(()=>!replay())&&String(await at())===String(main));
+  const done=await g.ev(()=>{const c=S.earn;let pay=0;storyAgain({dataset:{id:'party',ch:'0'}});for(let i=0;i<20&&replay();i++){const e=taleEp();setReplay({...replay(),s:e.steps.length});pay+=e.coins;storyEnd({dataset:{}})}return [S.earn-c===pay,S.st.party.k.length,$('#st').textContent,guests().length>0]});
+  ok(T+' played to the end: paid, no longer skipped, guests come',done[0]&&done[1]===0&&/Chapter 1 played/.test(done[2])&&done[3],done);ok(T+' and the story is where it was',String((await at()).slice(0,2))===String(main.slice(0,2)));await shot(g,'played');
+  await g.act('story-on');ok(T+' carry on goes to it',await g.ev(()=>taleEp().ch===1));
+  ok(T+' a finished story can still go back',await g.ev(()=>{const was=S.st,x=STORIES[0];S.st=Object.fromEntries(STORIES.map(x=>[x.id,{e:x.eps.length,s:-1,n:0,k:x.id===STORIES[0].id?x.eps.filter(e=>e.ch===0).map(e=>e.id):[],t:now()}]));const a=TALE();storyAgain({dataset:{id:x.id,ch:'0'}});const b=TALE()===x&&taleEp().ch===0;storySkip();const c=TALE();S.st=was;return a===null&&b&&c===null}));
+  await g.ev(()=>{chat={id:'cafe',at:1,msgs:[]};skipTalk();talkMenu('beem')});let t=await g.text();ok(T+' a skipped chat is called skipped',/Skipped\. You can still/.test(t)&&!/Done 1 time/.test(t));await shot(g,'skipped');
+  await g.ev(()=>{chat={id:'cafe',at:1,used:[],msgs:[{who:'me',text:'a'}]};skipTalk();talkMenu('beem')});ok(T+' then done once, not twice',/Done 1 time\./.test(await g.text()));
+  ok(T+' done on one device, skipped on the other: done',await g.ev(()=>[[0,1],[1,0]].every(([i,j])=>{const l=[{...blank(),talks:{cafe:{n:1,t:1}}},{...blank(),talks:{cafe:{n:1,sk:1,t:9}}}];return chatsHad(merge(l[i],l[j]).talks.cafe)===1})));
+  // 4. quests
+  ok(T+' a quest counts what was done before it asked',await g.ev(()=>{S.q={q:1,s:-1,n:0};S.days={'2026-01-02':{'farm.order':1,'farm.o_noi':1}};S.talks={mango:{n:1,t:1}};for(const w of placeWords('farm').slice(0,4))introduce(w,'farm');questGo();const ticks=$('#body').querySelectorAll('.steps .did').length;questStart();return ticks===3&&S.q.s===3&&$('#st').textContent==='Quest complete'}));await shot(g,'quest');
+  ok(T+' but not another person’s orders, a skipped chat, or nothing at all',await g.ev(()=>{const st=QUESTS.flatMap(q=>q.steps),o=st.find(s=>s.who==='daeng'),n=st.find(s=>s.who==='nit');S.days={'2026-01-02':{'farm.order':1,'farm.o_noi':1,'kitchen.order':1}};S.talks={kwaai:{n:1,sk:1,t:1}};return !early(o)&&early(n)&&!early({t:'talk',id:'kwaai'})&&!early({t:'hunt',place:'temple'})&&!early({t:'water',n:8})}));
+  ok(T+' filling orders notes who for',await g.ev(()=>{startOrders('daeng',1,1,'visit');ord.sel=Object.fromEntries(ord.want.map(x=>[x.g.id,x.n]));giveOrder();closeSheet();return early({t:'order',who:'daeng'})}));
+  // 6. the word check
+  g=await open({phone,state:{...S0,set:{...S0.set,lvl:undefined}}});p=g.p;const left=()=>g.ev(()=>unsorted().length);const all=await left();const pickLvl=async v=>{await g.ev(()=>helloSheet());await g.act('hello-pick',`[data-v=${v}]`);await g.act('hello-go');await p.keyboard.press('Escape')};
+  await pickLvl('new');ok(T+' new to Thai: no word check',all>5&&await left()===0);await g.ev(()=>{const w=notesNew()[0];introduce(w,'farm');save()});await pickLvl('some');ok(T+' a new level brings it back, without words you have met',await left()===all-1);
+  await p.click('header [data-act=menu]');ok(T+' it is in the Menu',await p.locator('#sheet [data-act=sort]').count()===1);await g.act('sort');await g.act('sorted','[data-v=know]');ok(T+' an answer of your own stays',await left()===all-2);await g.act('unsort');ok(T+' and can be undone',await left()===all-1);
+  // 7. a round on the family in front of you
+  g=await open({phone,state:seed({words:['gai']})});p=g.p;let right=0;for(let i=0;i<6;i++){const id=await g.ev(i=>{const f=MORE.families[(i*7)%MORE.families.length];famOpen(f.id);return f.id},i);await g.act('fam-go');right+=await g.ev(id=>dr.items[0].f.id===id&&dr.items.slice(0,3).every(x=>x.f.id===id)&&new Set(dr.items.slice(0,6).map(x=>x.f.id)).size===2,id)}ok(T+' the round starts with the family you were looking at',right===6,right);
+  // 8. speaker buttons
+  const names=(s='#sheet')=>p.locator(s+' .spk').evaluateAll(l=>l.map(b=>b.getAttribute('aria-label')));
+  await g.ev(()=>{screen='';book()});let n=await names();const want=await g.ev(()=>allWords().map(w=>'Play '+w.rom));ok(T+' the word book names every one',n.length>300&&n.join()===want.join(),n.slice(0,3));
+  await g.ev(()=>startSession(['gai.hear']));ok(T+' a listening question gives nothing away',(await names()).join()==='Play the Thai audio');await g.act('peek');ok(T+' until you ask to see it',(await names())[0]==='Play gài');
+  await g.ev(()=>startSession(['gai.say']));ok(T+' nor a speaking one',(await names()).every(x=>x==='Play the Thai audio'));await g.act('reveal-say');n=await names();ok(T+' then the word and its sentence',n[0]==='Play gài'&&n.length===2&&n[1].length>12&&n[1]!==n[0],n);
+  await g.ev(()=>{S.set.me='f';render();meet={q:[WORDS.find(w=>/ผม|ครับ/.test(w.own?.[0]||''))],i:0,p:'farm'};meetCard()});n=await names();const line=await p.locator('#sheet .ex .taps').first().getAttribute('data-rom');ok(T+' a line of yours, in your way of speaking',n.includes('Play '+line)&&/khâ|khá|chǎn/.test(line),n);
+  await g.ev(()=>{for(const l of LETTERS)S.gr[l.c]={ok:5,met:1,kept:1,t:1};screen='';render();book('gài')});ok(T+' words in Thai script keep their sound as the name',(await names())[0].startsWith('Play g')&&await p.locator('#blist .hy [lang=th]').count()>0,(await names())[0]);
+  await g.ev(()=>readOpen(MORE.chapters[0].id));n=await names();ok(T+' every line of a story to read',n.length>3&&n.every(x=>x.startsWith('Play ')&&x!=='Play the Thai audio')&&new Set(n).size>n.length*.8,n.slice(0,2));
+  await g.ev(()=>{closeSheet();startHunt('bts',3,'visit');S.intro[hunt.ids[0]]=1;S.set.lvl='good';paintHunt()});ok(T+' a hunt gives nothing away',(await names('#hunt')).join()==='Play the Thai audio',await names('#hunt'));await p.click('[data-act=show-line]');ok(T+' and names the line once shown',/yùu nǎi/.test((await names('#hunt')).join()));
+ }
+ // 5. coins on several devices
+ const g=await open({state:seed()}),{ev,p}=g;const c=await ev(()=>{const R={},say=(n,v)=>R[n]=v,cp=o=>JSON.parse(JSON.stringify(o)),bal=s=>[s.earn,s.spent].join('/'),keep=[S,dev,had],put=k=>{};
+  const on=(d,s,f)=>{S=cp(s);dev=d;had=localStorage.getItem(KEY);f();return cp(S)},m=(...l)=>cp(l.reduce((a,b)=>merge(cp(a),cp(b)))),e=n=>()=>earn(n),buyIt=(id,n)=>()=>{spend(id,n);S.own[id]=now()};
+  const old={...blank(),earn:100,spent:40};say('an old save keeps its coins',bal(m(blank(),old))==='100/40'&&bal(m(old,old))==='100/40');
+  const a=on('devaaaaa',old,e(10)),b=on('devbbbbb',old,e(25)),d=on('devccccc',old,e(5));
+  say('two devices add up, either way round',bal(a)==='110/40'&&bal(m(a,b))==='135/40'&&bal(m(b,a))==='135/40');
+  const six=[[a,b,d],[a,d,b],[b,a,d],[b,d,a],[d,a,b],[d,b,a]];say('three devices, any order',six.every(l=>bal(m(...l))==='140/40'));say('grouped the other way',bal(m(a,m(b,d)))==='140/40');
+  say('the same copies again and again',bal(m(m(a,b),a,b,m(b,a),old,d,d,a))==='140/40');
+  const a2=on('devaaaaa',m(a,b),e(7));say('carrying on after joining',bal(m(a2,b,a,d))==='147/40'&&bal(m(d,a,b,a2))==='147/40');
+  say('old copies that differ lose nothing',bal(m({...blank(),earn:70,spent:0},{...blank(),earn:90,spent:20}))==='90/20');
+  const s1=on('devaaaaa',old,buyIt('cat',30)),s2=on('devbbbbb',old,buyIt('lotus',50)),two=[m(s1,s2),m(s2,s1)];say('more spent than there was: both things kept, nothing owed',two.every(s=>s.own.cat&&s.own.lotus&&s.earn-s.spent===0));
+  const on2=on('devaaaaa',two[0],e(12));say('and the next coins count, for good',on2.earn-on2.spent===12&&[m(on2,s1,s2),m(s2,s1,on2),m(on2,two[1],old)].every(s=>s.earn-s.spent===12));
+  const r1=on('devaaaaa',old,buyIt('cat',10)),r2=on('devbbbbb',old,buyIt('lotus',20));say('spending adds up',[m(r1,r2),m(r2,r1),m(r1,r2,r1,r2)].every(s=>bal(s)==='100/70'));
+  const w1=on('devaaaaa',old,buyIt('cat',30)),w2=on('devbbbbb',old,buyIt('cat',28));say('the same thing bought twice is paid for once',[m(w1,w2),m(w2,w1)].every(s=>bal(s)==='100/68'));
+  const back=on('devaaaaa',a,()=>{const n=Date.now;Date.now=()=>1e12;earn(3);Date.now=n});say('a clock put back loses nothing',bal(m(a,back))==='113/40'&&bal(m(back,a))==='113/40');
+  // a tab still running the version before this: totals by the larger, the rest of x kept
+  const stale={...m(a,b),earn:Math.max(a.earn,b.earn)};say('a copy joined by the old version mends itself',bal(m(stale,a))==='135/40'&&bal(m(b,stale))==='135/40');
+  say('survives the trip online',bal(m(unwire(cp(wire(m(a,b)))),d))==='140/40');
+  let bad=0;for(let k=0;k<300;k++){const r=n=>Math.random()*n|0,ds=['devaaaaa','devbbbbb','devccccc'],s=ds.map(()=>cp(old));let got=100;for(let j=0;j<12;j++){const i=r(3);if(r(2)){const n=1+r(9);got+=n;s[i]=on(ds[i],s[i],e(n))}else s[i]=m(s[i],s[r(3)])}const x=m(...s),y=m(s[2],s[1],s[0],s[1]);if(x.earn!==got||y.earn!==got)bad++}say('three devices earning and joining at random',bad===0||bad);
+  [S,dev,had]=keep;return R});for(const k in c)ok('coins: '+k,c[k]===true,c[k]===true?'':c[k]);
+ const tab=await p.context().newPage();await tab.goto(p.url());await tab.waitForTimeout(500);const n0=await tab.evaluate(()=>__ev('S.earn'));await ev(()=>{reward(5);save()});await tab.evaluate(()=>__ev('reward(3);save()'));await ev(()=>{reward(2);save()});ok('coins: two tabs of one browser add up',(await g.st()).earn===n0+10,(await g.st()).earn);
+ ok('coins: one row for one browser',Object.keys((await g.st()).x).filter(k=>/^coins\./.test(k)).length===1);
+});
