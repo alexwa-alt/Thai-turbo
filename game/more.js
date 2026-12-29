@@ -763,7 +763,7 @@ MORE.fast=`
 ไม่มีสตางค์|mâi mee sà-dtaang|ไม่มีตังค์|mâi mee dtang|I haven’t got any money.|sà-dtaang,dtang,dtaang|first||The light first syllable goes, and the long vowel turns short.
 มีปลาสองตัว|mee bplaa sǒng dtua|มีปาสองตัว|mee bpaa sǒng dtua|There are two fish.|bplaa,bpaa,bpâa|rl|market|The l goes, so bplaa sounds like the word for “throw”. The rest of the line tells you it’s a fish.
 ใกล้ถึงแล้ว|glâi tǔeng láew|ใก้ถึงละ|gâi tǔeng lá|Nearly there.|glâi,gâi,gài|rl|taxi|Two changes at once: the l of glâi goes, and láew becomes lá.
-เรียนมหาวิทยาลัย|rian má-hǎa-wít-tá-yaa-lai|เรียนมหาลัย|rian má-hǎa-lai|I’m at university.|má-hǎa-wít-tá-yaa-lai,má-hǎa-lai,má-hǎa-chai|middle||Six syllables become three.
+เรียนมหาวิทยาลัย|rian má-hǎa-wíd-tá-yaa-lai|เรียนมหาลัย|rian má-hǎa-lai|I’m at university.|má-hǎa-wíd-tá-yaa-lai,má-hǎa-lai,má-hǎa-chai|middle||Six syllables become three.
 ขอบคุณครับ|kòhb-khun khráb|ขอบคุณคับ|kòhb-khun kháb|Thank you.|khráb,kháb,khâ|rl||The r goes. People even spell it this way in messages.
 เปลี่ยนรถที่ไหน|bplìan ród têe-nǎi|เปี่ยนรถที่ไหน|bpìan ród têe-nǎi|Where do we change trains?|bplìan,bpìan,rian|rl|bts|The l goes, and bplìan becomes bpìan.
 เติมเงินเท่าไรดี|dtoem-ngoen tâo-rai dee|เติมเงินเท่าไหร่ดี|dtoem-ngoen tâo-rài dee|How much should we top up?|tâo-rai,tâo-rài,tâo-gan|tune|bts|tâo-rai is the more formal form, used mostly in writing. In conversation the end is said low: tâo-rài.
@@ -806,7 +806,7 @@ yàang-rai|อย่างไร|how
 tâo-rai|เท่าไร|how much
 mûea-rai|เมื่อไร|when
 sà-dtaang|สตางค์|money
-má-hǎa-wít-tá-yaa-lai|มหาวิทยาลัย|university
+má-hǎa-wíd-tá-yaa-lai|มหาวิทยาลัย|university
 má|มะ|(short for mái: makes it a question)
 bpà|ป่ะ|(short for rǔe bplào: or not?)
 bpàaw|ป่าว|(short for rǔe bplào: or not?)
