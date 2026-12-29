@@ -780,7 +780,7 @@ MORE.tutorAsk=[
 {th:'กดชักโครกไม่ลง',rom:'gòd chág-krôhg mâi long',en:'The toilet won’t flush',say:'Is this natural?'},
 {th:'เดี๋ยวก็หายแล้ว',rom:'dǐaw gôh hǎai láew',en:'You’ll be better in no time',say:'Is this natural for something that hasn’t happened yet?'},
 {th:'ขอเร็วหน่อยได้ไหม',rom:'kǒh reo nòi dâai mái',en:'Could you be a bit quicker?',say:'To a shopkeeper, is this all right or a little sharp?'},
-{th:'ขอความกรุณาส่งเอกสารให้ด้วย',rom:'kǒh khwaam-gà-rú-naa sòng àyg-gà-sǎan hâi dûay',en:'Please send the document',say:'Would an office really say this aloud, or only write it?'},
+{th:'ขอความกรุณาส่งเอกสารให้ด้วย',rom:'kǒh kwaam-gà-rú-naa sòng àyg-gà-sǎan hâi dûay',en:'Please send the document',say:'Would an office really say this aloud, or only write it?'},
 {th:'ห่มผ้า',rom:'hòm pâa',en:'put a blanket over yourself',say:'Is ผ้า alone enough, or must it be ผ้าห่ม?'},
 {th:'รบกวน',rom:'rób-guan',en:'May I trouble you',say:'Is this too common in shops now to count as formal?'},
 ];
