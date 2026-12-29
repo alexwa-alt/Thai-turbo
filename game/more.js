@@ -5466,7 +5466,7 @@ y_bplianrueang|อย่าเปลี่ยนเรื่องสิ|yàa bp
 y_bplianrueang|เขาเปลี่ยนเรื่องเร็วมาก|káo bplìan-rûeang reo mâag|He changed the subject very quickly.
 y_kwaamlab|บอกความลับให้ฟังไหม|bòhg kwaam-láb hâi fang mái|Shall I tell you a secret?
 y_kwaamlab|เรื่องนี้ไม่ใช่ความลับ|rûeang née mâi châi kwaam-láb|It isn’t a secret.
-y_dtohndeg|ตอนเด็กผมกลัวหมา|dtohn-dèg phǒm glua mǎa|I was scared of dogs as a child.
+y_dtohndeg|ตอนเด็กผมกลัวผี|dtohn-dèg phǒm glua pěe|I was scared of ghosts as a child.
 y_dtohndeg|ตอนเด็กอยู่ต่างจังหวัด|dtohn-dèg yùu dtàang-jang-wàd|I lived upcountry as a child.
 y_baipad|ใบพัดหักหนึ่งใบ|bai-pád hàg nùeng bai|One of the blades is broken.
 y_baipad|ระวังใบพัดนะ|rá-wang bai-pád ná|Mind the fan blades.
@@ -5476,7 +5476,7 @@ y_sanim|มีดเล่มนี้มีสนิม|mêed lêm née mee sà
 y_sanim|โดนน้ำแล้วจะเป็นสนิม|dohn náam láew jà bpen sà-nǐm|It’ll rust if it gets wet.
 y_puumjai|ผมภูมิใจในตัวเธอนะ|phǒm puum-jai nai dtua toe ná|I’m proud of you.
 y_puumjai|แม่ภูมิใจในลูกมาก|mâe puum-jai nai lûug mâag|Mum is very proud of you.
-y_kraaonaa|ไว้คราวหน้านะครับ|wái kraao-nâa ná khráb|Next time, then.
+y_kraaonaa|คราวหน้าผมจะทำกับข้าวเอง|kraao-nâa phǒm jà tam gàb-kâaw ayng|Next time I’ll do the cooking.
 y_kraaonaa|คราวหน้าผมเลี้ยงเอง|kraao-nâa phǒm líang ayng|It’s my treat next time.`);
 // Signs to read: Thai | romanised | English | place | lettering | wrong readings. Signs with the same meaning share the same English, so the progress check never offers both.
 // Lettering: g station sign, b road or office sign, r warning or sale, w carved wood, n lit up at night, m marker pen on card, k chalkboard, p paper notice

@@ -23,12 +23,12 @@ function partnerSave(){if(screen!=='partner')return;const name=cleanName($('#pna
  setKeep(PARTNER,{name,is:asking.is});famFill();render();asking.from==='log'?storyLog('family'):storyOn({dataset:{id:'family'}})}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.id==='pname'){e.preventDefault();partnerSave()}});
 
-/* its card on the home screen. While you're playing it, the card there leads back to the main story instead */
-function sideCard(){const x=FAMILY,p=S.st[x.id],main=STORIES.find(y=>!y.side&&toDo(y));if(replay())return '';
- const card=(face,small,title,text,a,verb,off)=>`<h3 class="sec">${small}</h3><div class="sidecard">${FACE(face)}<div class="tx"><strong>${esc(title)}</strong><span>${esc(text)}</span></div><button class="yes" data-act="${a}" data-id="${x.id}">${verb}</button>${off?`<div class="tl"><button class="link" data-act="side-off">Not now</button></div>`:''}</div>`;
- if(TALE()===x&&!S.set.storyOff)return main?card(main.face,'Main story',main.title,'It’s where you left it.','story-main','Go back to it'):'';
- if(famDone()||!p&&keep('inlaws.card').off)return '';
- return p?card(x.face,'Side quest',x.title,`${taleStatus(x)}. It’s where you left it.`,'story-on','Carry on'):card(x.face,'Side quest',x.ask,x.tease,'story-on','Start this one',1)}
+/* its card on the home screen, under Side Quests. While you're playing it the story's own card stands there, and a card under Main story leads back */
+const homeCard=(face,title,text,a,id,verb)=>`<div class="sidecard">${FACE(face)}<div class="tx"><strong>${esc(title)}</strong><span>${esc(text)}</span></div><button class="yes" data-act="${a}" data-id="${id}">${verb}</button></div>`;
+const onSide=()=>!!TALE()?.side&&!S.set.storyOff;
+function mainCard(){const m=onSide()&&!S.set.mainOff&&(STORIES.find(y=>y.id===S.set.main&&!y.side&&toDo(y))||STORIES.find(y=>!y.side&&toDo(y)));return m?homeCard(m.face,m.title,'It’s where you left it.','story-main',m.id,'Go back to it'):''}
+function sideCard(){const x=FAMILY;if(onSide())return '';
+ return famDone()?homeCard(x.face,x.title,'Finished. You can still drop in on them.','story-log',x.id,'Story so far'):S.st[x.id]?homeCard(x.face,x.title,`${taleStatus(x)}. It’s where you left it.`,'story-on',x.id,'Carry on'):homeCard(x.face,x.ask,x.tease,'story-on',x.id,'Start this one')}
 // Leaving the side story, or finishing it, puts the main story back as it was: the same one, and paused if you had paused it.
 function mainAgain(){setReplay({on:0});S.set={...S.set,story:S.set.main||'',storyOff:!!S.set.mainOff,t:now()};save()}
 function toMain(){mainAgain();if($('#sheet').open)closeSheet();else render();toast('Back to the main story. Meeting the family is where you left it.')}
@@ -36,7 +36,7 @@ function toMain(){mainAgain();if($('#sheet').open)closeSheet();else render();toa
 /* the house: who is in, and your own plate once you have one */
 PARTS.family={jaan:()=>pic('y_rack')+(famDone()?pic('y_plate',125,-4,.94):'')};
 Object.defineProperty(PLACED,'family',{enumerable:true,get:()=>({list:FAMILY_ROOM,who:FAMILY_WHO[Math.min(5,S.st.family?.e??5)].split(' ').map((w,i)=>[w,i?700:812,i?500:506])})});
-const FAMILY_ROOM=[['jaan',205,206],['y_bplaaraa',84,391],['y_namprig',196,391],['y_chohnglaang',310,391],['ruubtaai',906,290],['y_suea',400,516,400,524],['y_gabkaao',370,490,370,494],['y_turian',92,508],['padlom',612,462,612,466],['y_baipad',540,512],['y_sanim',640,514]];
+const FAMILY_ROOM=[['jaan',205,206],['y_bplaaraa',74,391],['y_namprig',186,391],['y_chohnglaang',318,391],['ruubtaai',906,290],['y_suea',400,516,400,524],['y_gabkaao',370,490,370,494],['y_turian',92,508],['padlom',612,462,612,466],['y_baipad',540,512],['y_sanim',640,514]];
 DECOR.family=()=>pic('y_dog',905,540);
 DECOR.hkitchen=()=>famDone()?pic('y_plate',208,170,1.1):'';
 
@@ -50,4 +50,4 @@ feature({id:'inlaws',can:()=>famPlayed().length>0,title:'Family scenes',group:'C
   for(const [id,note] of rows(C.notes))BY[id].note=note;LINKS.push(...C.links);
   for(const t of FAMILY_TALKS){const {you,idea,brief,open}=C.talks[t.id];Object.assign(t,{brief,open});ROLES[t.id]={you,idea}}
   for(const e of FAMILY.eps)Object.assign(e,C.eps[e.id],{fresh:1});famScan([FAMILY_TALKS.map(t=>[t,ROLES[t.id]]),FAMILY.eps,C.scenes]);famFill(1)},
- act:{'partner-is':partnerIs,'partner-save':partnerSave,'partner-edit':()=>partnerSheet('log'),'story-main':toMain,'side-off':()=>{setKeep('inlaws.card',{off:1});render();toast('Put away. It’s in the Menu under Stories when you want it.')}}});
+ act:{'partner-is':partnerIs,'partner-save':partnerSave,'partner-edit':()=>partnerSheet('log'),'story-main':toMain}});
