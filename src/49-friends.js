@@ -12,7 +12,7 @@ const FR_PICK=[3,4,5], FR_TOP=5, frWhole=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=
 //  - When the others add up to less than 3 days, it is told as if they had done 1, so 0 and 2 look the same.
 //  - One person's days count up to a limit. Without it, someone who did nearly all of it alone could tell that the rest did nothing.
 //  - With fewer than three people there is never a number, only a rough step.
-function frGroup(mine,others,each,codes=[]){const n=others.length+codes.length+1,goal=n*each,top=Math.min(FR_TOP,goal-3),c=x=>Math.min(x,top),add=l=>l.reduce((a,x)=>a+c(x),0),rest=add(others),low=others.length>0&&rest<3,sum=c(mine)+add(codes)+(low?1:rest); // codes: days a friend sent you, so you know them already, and they can't help to hide anyone else's
+function frGroup(mine,others,each,codes=[]){if(!others.length)[others,codes]=[codes,[]];const n=others.length+codes.length+1,goal=n*each,top=Math.min(FR_TOP,goal-3),c=x=>Math.min(x,top),add=l=>l.reduce((a,x)=>a+c(x),0),rest=add(others),low=others.length>0&&rest<3,sum=c(mine)+add(codes)+(low?1:rest); // codes: days a friend sent you, so you know them already, and they can't help to hide someone who joined. With nobody joined, a quiet week still isn't rubbed in
  if(n<2)return {n,goal};const done=!low&&sum>=goal,part=sum/goal,step=done?3:part<.35?0:part<.7?1:2;return {n,goal,step,...(n>2&&others.length!==1&&!low?{sum}:{})}}
 const FR_STEP=['Just started','About halfway','Nearly there','Reached'];
 
