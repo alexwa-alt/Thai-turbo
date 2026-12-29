@@ -1,0 +1,25 @@
+/* ---------- levels: what each speaking level gets. Every other file asks here instead of checking the level itself ---------- */
+// S.set.sp is the speaking level, 1 to 5. S.set.rd is the reading level, 1 to 5. They are separate: someone can speak at 5 and read at 1.
+// S.set.lvl (new, some or good) is what older copies of the game read, so it is still written. If one of those has changed it since, it no longer agrees with sp, and it wins.
+const OLDLVL=['','new','new','some','good','good'], FROMOLD={new:1,some:3,good:4};
+const spLevel=()=>S.set.sp&&OLDLVL[S.set.sp]===S.set.lvl?S.set.sp:FROMOLD[S.set.lvl]||4;
+// Nobody who played before there were reading levels was asked, so theirs comes from the symbols they know.
+const rdLevel=()=>S.set.rd||(n=>n>=LETTERS.length?4:n>=24?3:2)(LETTERS.filter(l=>knows(l.c)).length);
+const GETS={ //    1 2 3 4 5
+ en:              [1,1,0,0,0], // English under every line, without asking
+ listen:          [0,1,1,1,1], // hear a line before seeing it
+ hand:            [1,1,0,0,0], // a character may hand over the word when you're stuck
+ starters:        [0,0,1,1,1], // knows the common words kept for reading practice
+ sorts:           [0,1,1,1,1]}; // is asked which starter words are known already
+const gets=k=>GETS[k][spLevel()-1];
+// Each level: its name, what you would say about yourself, a line you could say at that level, and what Claude is told.
+const SPEAKS=[
+ {n:'Just starting',say:'I know a few words, or none',who:'The learner is a complete beginner who knows only a handful of Thai words and cannot read Thai script.',rule:'- BEGINNER: use only the very commonest words, 2 to 5 of them in a line. Prefer questions answered with one word, or a choice of two things. Accept one-word answers warmly. If they answer in English, say the Thai for it and carry on.\n'},
+ {n:'First phrases',say:'I can order food and say hello',th:'เอาอันนี้ครับ',rom:'ao an-née khráb',en:'I’ll take this one.',who:'The learner is a beginner who can say hello, order food and use a few set phrases, and cannot read Thai script.',rule:'- BEGINNER: use very common words, 2 to 6 of them in a line. Prefer simple questions with short answers. Accept short answers warmly. If they answer in English, say the Thai for it and carry on.\n'},
+ {n:'Getting by',say:'I can sort out everyday problems, slowly',th:'คีย์การ์ดใช้ไม่ได้',rom:'kee-gáad chái mâi dâai',en:'The key card doesn’t work.',who:'The learner speaks some everyday Thai, slowly and with gaps, and cannot read Thai script.',rule:'- Use common everyday words, and rephrase more simply if they seem lost.\n'},
+ {n:'Comfortable',say:'I can chat easily, but I run out of words',th:'มาช้าเพราะรถเสีย',rom:'maa cháa próh ród-sǐa',en:'I’m late because my car broke down.',who:'The learner’s spoken fluency is quite good but their vocabulary is limited, and they can barely read Thai script.'},
+ {n:'Advanced',say:'I can talk about most things and want to sound natural',th:'ถ้าหาไม่เจอ โทรมานะ',rom:'tâa hǎa-mâi-joe, toh maa ná',en:'If you can’t find it, give me a call.',who:'The learner speaks Thai fluently and wants to sound more natural.',rule:'- ADVANCED: speak as you would to another Thai person, with natural wording. Do not simplify your words.\n'}];
+const READS5=[['Not yet','I don’t want script at the moment'],['Learning symbols','I’m learning the letters'],['Sounding out','I can read words slowly'],['Reading sentences','I can read a short message'],['Reading freely','I read without thinking about it']];
+const LEVEL=()=>SPEAKS[spLevel()-1];
+// What Claude is told about the learner. Someone who has said they read Thai isn't described as unable to.
+const learnerIs=()=>S.set.rd>3?LEVEL().who.replace(/,? (and they|but they|and|but) (cannot|can barely) read Thai script/,'')+' They can read Thai script.':LEVEL().who;

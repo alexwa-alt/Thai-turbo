@@ -23,7 +23,7 @@ function plots(){const d=new Set(due().map(k=>parts(k)[0]));const mine=allWords(
  const a=mine.sort((x,y)=>d.has(y.id)-d.has(x.id)||t(y.id)-t(x.id)).slice(0,12).map(w=>({id:w.id,stage:stageOf(w.id),thirsty:d.has(w.id),label:w.rom}));
  while(a.length<12)a.push({id:'',stage:0});return a}
 // t:1 is an answer the game gave for you when you said Thai was new to you (src/10). Once that has changed, those words are asked about after all.
-const unsorted=()=>WORDS.filter(w=>!w.isNew&&(!S.sort[w.id]&&!gapKnown(w.id)||S.sort[w.id]?.t===1&&S.set.lvl!=='new'&&!known(w.id)));
+const unsorted=()=>WORDS.filter(w=>!w.isNew&&(!S.sort[w.id]&&!gapKnown(w.id)||S.sort[w.id]?.t===1&&gets('sorts')&&!known(w.id)));
 let place='home';
 const CITY=new Set(PLACES.filter(p=>p.at).map(p=>p.id)), TOWN=new Set([...CITY,'clinic'].filter(p=>!HOUSE.has(p))); // TOWN: listed under Bangkok. CITY: also has no part in the farm story
 const label=id=>`${BY[id].rom}`;
@@ -54,7 +54,7 @@ function menu(){const u=unsorted().length,nw=notesNew().length,li=nextLetter(),t
  <h3>Stories</h3><div class="rows">${STORIES.map(x=>`<button data-act="story-log" data-id="${x.id}"><strong>${x.title}</strong><small>${taleStatus(x)}</small></button>`).join('')}${r('quest-log','The farm story',quest()?`Quest ${S.q.q+1} of ${QUESTS.length}`:'Finished')}</div>
  <h3>For a Thai friend or tutor</h3><div class="rows">${on('tutor')?r('feat','Check the Thai','For a Thai speaker to go through with you','tutor'):''}${r('tutor-list','Questions for your tutor',tl?`${tl} saved`:'Nothing saved yet')}${r('voice-page','Record your voice for the game','Thirty short lines for a Thai friend to read')}</div>
  <h3>Your home</h3><div class="rows">${r('shop','Things for your home',`Spend your ${coins()} coins. You own ${bought().length} of ${HOMEWARE.length}`)}</div>
- <h3>Settings</h3><div class="rows">${r('how-speak','How you speak',`With ${me().i} and ${me().end}`)}${r('sound','Sound and voices','Choose a voice and its speed')}${r('hello','Your level',{new:'New to Thai',some:'You speak some',good:'You speak well'}[S.set.lvl]||'Sets how people talk to you')}${r('pace','How often you review',S.set.light?'Lighter':'Standard')}${FEATS.length?r('switches','Turn activities on or off',`${FEATS.filter(f=>on(f.id)).length} of ${FEATS.filter(f=>!DOWN.has(f.id)).length} on`):''}${r('backup','Back up or move your progress','Copy it to another browser or device')}</div>`)}
+ <h3>Settings</h3><div class="rows">${r('how-speak','How you speak',`With ${me().i} and ${me().end}`)}${r('sound','Sound and voices','Choose a voice and its speed')}${r('hello','Your level',S.set.lvl?`Speaking: ${LEVEL().n.toLowerCase()}. Reading: ${READS5[rdLevel()-1][0].toLowerCase()}`:'Sets how people talk to you')}${r('pace','How often you review',S.set.light?'Lighter':'Standard')}${FEATS.length?r('switches','Turn activities on or off',`${FEATS.filter(f=>on(f.id)).length} of ${FEATS.filter(f=>!DOWN.has(f.id)).length} on`):''}${r('backup','Back up or move your progress','Copy it to another browser or device')}</div>`)}
 const notesNew=()=>WORDS.filter(w=>!w.isNew&&S.sort[w.id]?.v==='new'&&!known(w.id));
 const mark=(k,p)=>{if(p)day()[p+'.'+k]=1}, did=(k,p)=>!!day()[p+'.'+k];
 const nextDue=()=>{const n=Object.keys(S.cards).filter(live).map(k=>S.cards[k].due).filter(x=>x>now());if(!n.length)return 'Meet some words first';const m=Math.min(...n)-now();return 'Next in '+(m<60*MIN?Math.ceil(m/MIN)+' min':m<DAY?Math.ceil(m/36e5)+' h':Math.ceil(m/DAY)+' days')};

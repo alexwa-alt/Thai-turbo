@@ -9,7 +9,7 @@ const gameWord=([th,rom])=>RW.find(w=>w.th===th&&wkey(w.rom)===wkey(rom));
 const chapterDone=c=>keep('read.done')[c.id]!==undefined;
 // A chapter's different words, names left out, and how many of them you've met: in the game, or in a chapter you've finished
 const distinct=c=>[...new Map(c.lines.flatMap(wordsOf).map(x=>[x[0],x])).values()].filter(x=>!isName(wordMeaning(x)));
-const metWord=(x,c)=>{const w=gameWord(x);return !!w&&(known(w.id)||w.id.startsWith('r_')&&S.set.lvl!=='new')||Object.keys(S.mine).some(k=>!S.mine[k].gone&&S.mine[k].th===x[0])||[...MORE.chapters,...(MORE.cafeChapters||[])].some(o=>o!==c&&chapterDone(o)&&o.lines.some(l=>l[1].some(y=>y[0]===x[0])))};
+const metWord=(x,c)=>{const w=gameWord(x);return !!w&&(known(w.id)||w.id.startsWith('r_')&&gets('starters'))||Object.keys(S.mine).some(k=>!S.mine[k].gone&&S.mine[k].th===x[0])||[...MORE.chapters,...(MORE.cafeChapters||[])].some(o=>o!==c&&chapterDone(o)&&o.lines.some(l=>l[1].some(y=>y[0]===x[0])))};
 
 // Two books: the mystery, and the notebook from the café story, one page for each episode you have reached. Each keeps its own place.
 const isNote=id=>/^c_/.test(id||''), notebook=()=>(MORE.cafeChapters||[]).slice(0,notePages()), bookOf=id=>isNote(id)?notebook():MORE.chapters, placeKey=c=>isNote(c.id)?'cafe.place':'read.place';
@@ -50,7 +50,7 @@ function readScript(b){setS('readrom',S.set.readrom?0:1);b.setAttribute('aria-ch
 
 // The end of a chapter: what happened, then the words that were new. Words the game teaches can go into your reviews.
 function readQuiz(){stopReading();readThrough();const c=rc.c,L=bookOf(c.id),n=L.indexOf(c),next=L[n+1];
- const key=c.key.split(' '),all=distinct(c),fresh5=[...key.map(k=>all.find(x=>x[0]===k)),...all.filter(x=>!key.includes(x[0])&&(gameWord(x)?.isNew||gameWord(x)&&S.set.lvl==='new'))].filter(x=>x&&!metWord(x,c)).slice(0,5);
+ const key=c.key.split(' '),all=distinct(c),fresh5=[...key.map(k=>all.find(x=>x[0]===k)),...all.filter(x=>!key.includes(x[0])&&(gameWord(x)?.isNew||gameWord(x)&&!gets('starters')))].filter(x=>x&&!metWord(x,c)).slice(0,5);
  drill({id:'read',title:'Questions',items:c.q,card:q=>({ask:esc(q[0]),one:1,opts:[[esc(q[1]),1],...q.slice(2).map(t=>[esc(t),0])]}),miss:()=>'<p class="hint">Not that one. Have another go.</p>',
   done:({right})=>{setKeep('read.done',{[c.id]:Math.max(right,keep('read.done')[c.id]||0)});setKeep(placeKey(c),{c:(next||c).id,l:0});progress('read',c.id);
    return `${fresh5.length?`<h3>New words in this chapter</h3><div class="wlist newin">${fresh5.map(x=>{const w=gameWord(x);return `<div>${spk(x[0])}<span><b>${esc(x[1])}</b> <span lang="th">${esc(x[0])}</span><br>${esc(w?.en||wordMeaning(x))}</span>${w?`<button data-act="read-add" data-id="${w.id}">Add to my reviews</button>`:''}</div>`}).join('')}</div>`:''}${isNote(c.id)?taleStarted()?`<button class="go" data-act="story">Story: ${esc(taleVerb().replace(/^./,c=>c.toLowerCase()))}</button>`:'':next?`<button class="go" data-act="read-open" data-id="${next.id}">Next chapter: ${esc(next.title)}</button>`:'<p class="lead">That’s the end of the story. You can read any chapter again.</p>'}<button class="soft wide" data-act="read-list">All chapters</button>`}})}

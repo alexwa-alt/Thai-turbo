@@ -14,7 +14,7 @@ function taStart(){ta=null;const n={};for(const x of taLog())n[x.id]=(n[x.id]||0
 function taAny(){const told=new Set(taLog().map(x=>x.id)),l=MORE.tell.topics,f=l.filter(t=>!told.has(t.id));taPick(shuffle(f.length?f:l)[0].id)}
 function taPick(id){ta={id,i:0,who:shuffle(TA_WHO).slice(0,3),said:['','',''],fix:null};taCard()}
 function taCard(){const t=taTopic(),i=ta.i,name=esc(PEOPLE[ta.who[i]].name),help=`<h3>Questions to answer</h3>${t.ask.map(l=>taRow(l)).join('')}<h3>A way to begin</h3>${taRow(t.open,mineLine(t.open))}<h3>Useful words</h3><div class="wlist">${t.words.map(w=>`<div>${spk(w.th)}<span><b>${esc(w.rom)}</b><br>${esc(w.en)} ${RW.some(x=>x.th===w.th&&!x.draft)?'':unsure(w)}</span></div>`).join('')}</div>`;
- sheet('tell',`Telling ${i+1} of 3`,`<p class="kick center">${esc(t.title)}</p><p class="ask">Tell it to ${name}</p>${lineBox(ta.who[i],MORE.tell.hello[i],{en:S.set.lvl==='new'})}<p class="hint">${TA_TIP[i]} It’s fine to make things up.</p>
+ sheet('tell',`Telling ${i+1} of 3`,`<p class="kick center">${esc(t.title)}</p><p class="ask">Tell it to ${name}</p>${lineBox(ta.who[i],MORE.tell.hello[i],{en:gets('en')})}<p class="hint">${TA_TIP[i]} It’s fine to make things up.</p>
  ${i?`<details class="tahelp"><summary>Show the questions and words again</summary>${help}</details>`:help}
  <div id="tasay"><button class="go" data-act="tell-begin">Start telling it</button></div>`);say(MORE.tell.hello[i].th)}
 // The line only shows roughly how long is enough. Nothing happens when it is full.

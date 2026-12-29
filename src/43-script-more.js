@@ -1,7 +1,7 @@
 /* ---------- reading practice: five short exercises behind one button, and the shrinking spaces in the stories. Content: data/script.js ---------- */
 // Saved: rp.look {by:{pair:{n,w,t}}}, rp.tone {by:{step:{n,b (best),t}}}, rp.new {l:[{k:sign,d,ok}]}, rp.same.<passage> {l:[{k:moment,s:seconds,d}]}, rp.times.<chapter> {n}
 // Words you can say, and can now spell out: met in the game, marked as known, or one of the everyday words
-const rpMine=w=>known(w.id)||S.sort[w.id]?.v==='know'||w.id.startsWith('r_')&&S.set.lvl!=='new', rpWords=()=>RW.filter(w=>readable(w)&&rpMine(w));
+const rpMine=w=>known(w.id)||S.sort[w.id]?.v==='know'||w.id.startsWith('r_')&&gets('starters'), rpWords=()=>RW.filter(w=>readable(w)&&rpMine(w));
 const bareRom=r=>r.replace(/\{([^:]+):.\}/g,'$1'), noTone=r=>r.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 // A long word is shown smaller, so it fits a phone
 const longWord=th=>{const n=th.replace(HUNGS,'').length;return n>9?'rp-long rp-xl':n>5?'rp-long':''}, rpBig=th=>`<div class="glyph word ${longWord(th)}" lang="th">${esc(th)}</div>`, HUNGS=/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/g;

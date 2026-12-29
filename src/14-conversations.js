@@ -28,7 +28,7 @@ function exposure(t){const p=talkAt(t),f=w=>`${BY[w].th} (${BY[w].rom}, ${BY[w].
 const MANNER={friend:'casual and warm, as to someone close: everyday words, hardly any ครับ or ค่ะ',everyday:'friendly and polite, as to a customer: ครับ or ค่ะ on most lines, everyday words',formal:'correct and a little distant, as an official at work: ครับ or ค่ะ on every line, polite but not bookish words, no slang'};
 const mannerOf=t=>t.level||PEOPLE[t.who].level;
 const MINDS={friend:'If the learner says something far too formal for a friend, tease them lightly, once.',formal:'If the learner is far too casual with you, make your next line shorter and more official, once: กรุณา or ขอ, no warm-up word, no small talk. Then go back to your usual manner. Never scold.'};
-function rules(t){const p=PEOPLE[t.who];return `You are playing a character in a cosy game about everyday life in Thailand that helps an adult learner of Thai widen their vocabulary. ${LEVEL().who} ${me().rule} Where your character would address or describe them differently depending on that, match it.
+function rules(t){const p=PEOPLE[t.who];return `You are playing a character in a cosy game about everyday life in Thailand that helps an adult learner of Thai widen their vocabulary. ${learnerIs()} ${me().rule} Where your character would address or describe them differently depending on that, match it.
 CHARACTER: ${p.name}, ${t.role||p.role}. ${t.brief}${taleNotes(t)}
 LEARNER'S GOAL: ${t.goal}
 TARGET WORDS the learner should end up saying: ${t.words.map(w=>`${BY[w].id}=${BY[w].th} (${BY[w].rom}, ${BY[w].en})`).join('; ')}.
@@ -39,7 +39,7 @@ ${exposure(t)}HOW TO TALK
 - YOUR LEVEL: ${MANNER[mannerOf(t)]}. Keep it from first line to last, however friendly the chat gets.${p.minds&&MINDS[mannerOf(t)]?' '+MINDS[mannerOf(t)]:''}
 - Stay in character and leave the learner something to answer. React to what they actually said and let it change the outcome.
 - The learner writes in Thai script (often from speech recognition, so expect wrong homophones) or in romanised Thai, often without tone marks. Read it generously.
-- Steer the talk so a target word they have not used yet is needed. If they talk around one, have the character ask what it is called. ${S.set.lvl==='new'?'If they seem stuck, say the word yourself.':HAND}
+- Steer the talk so a target word they have not used yet is needed. If they talk around one, have the character ask what it is called. ${gets('hand')?'If they seem stuck, say the word yourself.':HAND}
 - If their message only translates or repeats your own last line instead of answering it, set "translated" to true, stay in character and ask again in a simpler way. Never set it for a real answer, a question or a request to repeat.
 - If they use English, respond in simple Thai that helps them find the Thai.
 - If their meaning is unclear, ask a natural question. Never correct them inside the conversation.
@@ -78,7 +78,7 @@ EXTRA.puzzle=()=>{chat.draft=$('#line')?.value||'';chat.hinted.open=1;paintChat(
 // at: the line you just asked something about (-1 for the subtitles). Unless it’s the newest, stay there instead of jumping to the end.
 function paintChat(at){const stay=at<chat.msgs.length-1&&$('#body').scrollTop;const t=TALKS.find(x=>x.id===chat.id),noAudio=!canSpeak()||audioFailed;
  const bub=(m,i)=>m.who==='me'?`<div class="me"><p>${esc(m.text)}</p>${(m.hit||[]).map(h=>`<small>You used ${esc(BY[h].rom)}</small>`).join('')}</div>`:
- `<div class="them">${FACE(t.who)}<div><div class="lines">${spk(m.th)}${subs(m,m.show?.rom)}</div>${m.show?.th?`<p lang="th" class="th">${esc(m.th)}</p>`:''}${m.show?.en||S.set.lvl==='new'?`<p>${esc(m.en)||'No English came with this line. Tap a word for its meaning.'}</p>`:''}<div class="peeks">${[['rom','Sounds'],['th','Thai script'],['en','English']].filter(([k])=>!m.show?.[k]&&!(k==='en'&&S.set.lvl==='new')&&!(k==='rom'&&(noAudio||S.set.subs))).map(([k,l])=>`<button data-act="show" data-i="${i}" data-k="${k}">${l}</button>`).join('')}<button data-act="tutor" data-i="${i}">${m.flag?'On tutor list':'Check with tutor'}</button></div></div></div>`;
+ `<div class="them">${FACE(t.who)}<div><div class="lines">${spk(m.th)}${subs(m,m.show?.rom)}</div>${m.show?.th?`<p lang="th" class="th">${esc(m.th)}</p>`:''}${m.show?.en||gets('en')?`<p>${esc(m.en)||'No English came with this line. Tap a word for its meaning.'}</p>`:''}<div class="peeks">${[['rom','Sounds'],['th','Thai script'],['en','English']].filter(([k])=>!m.show?.[k]&&!(k==='en'&&gets('en'))&&!(k==='rom'&&(noAudio||S.set.subs))).map(([k,l])=>`<button data-act="show" data-i="${i}" data-k="${k}">${l}</button>`).join('')}<button data-act="tutor" data-i="${i}">${m.flag?'On tutor list':'Check with tutor'}</button></div></div></div>`;
  const said=chat.msgs.some(m=>m.who==='me');
  sheet('chat',t.title,`<details class="how"><summary>How this works</summary>${howTo(t)}</details><p class="goal">${esc(ROLES[t.id].you)} Your goal: ${esc(t.goal)}</p><p class="hint">Try to use these words in Thai as you go:</p><div class="chips">${t.words.map(w=>`<span class="${chat.used.includes(w)?'yes':''}">${esc(chat.used.includes(w)?BY[w].rom:BY[w].en)}</span>`).join('')}</div>${subBtn()}<div class="log">${chat.msgs.map(bub).join('')}${chat.busy?`<div class="them">${FACE(t.who)}<div><p class="hint">Thinking…</p></div></div>`:''}</div>
  ${chat.err?`<p class="err" role="alert">${esc(chat.err)}</p><button class="soft wide" data-act="retry">Try again</button>`:''}
@@ -90,7 +90,7 @@ function countTalk(c,t){const heard=c.msgs.filter(m=>m.who==='v'&&!m.show?.rom&&
 async function debrief(){const c=chat,t=TALKS.find(x=>x.id===c.id),here=()=>chat===c&&screen==='look'&&$('#sheet').open,away=(pay,more)=>{if(chat===c)chat=null;render();toast(`${pay} coins for your chat with ${PEOPLE[t.who].name}.${more}`)};sheet('look','Looking back at your chat','<p class="lead">Finding the one or two changes that would help most…</p>');
  try{const r=await sample.json(`A learner of Thai has just finished this role-play. Goal: ${t.goal}
 ${c.msgs.map(m=>m.who==='v'?`VILLAGER: ${m.th}`:`LEARNER: ${m.text}`).join('\n')}
-${LEVEL().who} They read romanised Thai. ${me().rule} Write every corrected line that way. Their lines may be romanised without tone marks or come from speech recognition: do not treat missing tone marks, spelling or likely mis-hearings as mistakes, and do not comment on pronunciation, which you cannot hear.
+${learnerIs()} They read romanised Thai. ${me().rule} Write every corrected line that way. Their lines may be romanised without tone marks or come from speech recognition: do not treat missing tone marks, spelling or likely mis-hearings as mistakes, and do not comment on pronunciation, which you cannot hear.
 ${SPELLING}
 Reply with only one JSON object:
 {"outcome":"one friendly sentence in English on how things turned out","fixes":[{"said":"their words","th":"a more natural version","rom":"romanised","en":"English meaning of the natural version","why":"one short plain-English reason","unsure":false}],"words":[{"th":"","rom":"","en":""}]}
