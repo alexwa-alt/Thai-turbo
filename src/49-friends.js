@@ -94,7 +94,7 @@ function frOpen(){frSaid='';sheet('friends','A week together',`<p class="lead">O
  frPaint();frWatch();frSync()}
 let frWk='';setInterval(()=>{const w=wgWeek()[0];if(frWk&&frWk!==w)frPaint();frWk=w},3e4); // a new week starts by itself
 async function frCopy(){const t=$('#frtext');try{await navigator.clipboard.writeText(t.value);toast('Copied. Paste it into any chat.')}catch{t.focus();t.select();toast('Copying was blocked here. The message is selected, so copy it yourself.')}}
-feature({id:'friends',title:'A week together',group:'Your progress',about:'If you’ve joined a group, leave it first. Switching this off doesn’t take you out',sub:()=>{if(!frIn()&&!frCodes().length)return 'One weekly goal with friends, counted in days';const g=frNow();return g.n<2?'You’re the first one here':frLine(g)},start:frOpen,
+feature({id:'friends',title:'A week together',group:'With friends',about:'If you’ve joined a group, leave it first. Switching this off doesn’t take you out',sub:()=>{if(!frIn()&&!frCodes().length)return 'One weekly goal with friends, counted in days';const g=frNow();return g.n<2?'You’re the first one here':frLine(g)},start:frOpen,
  act:{'friends-join':b=>frBusy(b,frJoin),'friends-leave':b=>frBusy(b,frLeave),'friends-pick':frChoose,'friends-copy':frCopy,'friends-add':frAdd,'friends-drop':frDrop}});
 
 /* ---------- voice notes: say something for up to 20 seconds, and a friend guesses what it was about ---------- */
@@ -179,6 +179,6 @@ document.addEventListener('input',e=>{if(e.target.id==='fnabout'){fnDraft=e.targ
 // Sound and microphone stop whenever this screen does: the sheet is closed, shows something else, or the page is hidden.
 const fnStop=()=>{fnQuiet();fnDiscard();if(!$('#sheet').open||!/^friendnote/.test(screen)){fnUn?.();fnUn=null}};
 $('#sheet').addEventListener('close',fnStop);new MutationObserver(()=>{if(fnA||fnRec||fnUn&&!/^friendnote/.test(screen))fnStop()}).observe($('#body'),{childList:true});document.addEventListener('visibilitychange',()=>{if(document.hidden){fnQuiet();fnDiscard()}});
-feature({id:'friendnotes',title:'Voice notes',group:'Listening',sub:'Hear a friend say something short, and guess what it was about',start:fnOpen,
+feature({id:'friendnotes',title:'Voice notes',group:'With friends',sub:'Hear a friend say something short, and guess what it was about',start:fnOpen,
  act:{'fn-rec':fnRecord,'fn-back':b=>fnPlay(b,fnTake.blob,x=>{if(x){fnSaid='This device couldn’t play that back. Try recording again.';fnMinePaint()}}),'fn-share':fnShare,'fn-mine':b=>{const m=fnMine();if(m&&!m.bad)fnPlay(b,fnBlob(m),x=>x&&toast('This device can’t play that note.'))},'fn-remove':fnRemove,'fn-see':fnSee,'fn-hear':fnHear,'fn-check':fnCheck,'fn-all':fnOpen,
   'fn-reply':()=>{fnRe=fnAt?.id||'';fnOpen();$('#fnown').scrollIntoView({block:'start'});$('#fnown button')?.focus({preventScroll:true})}}});

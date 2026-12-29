@@ -158,7 +158,7 @@ function fixSaved(s){const m=newerThai();if(!m.size)return s;
  for(const k of Object.keys(s.x||{})){if(k.startsWith('tutor.a.'))continue;walk(s.x[k]);const i=k.indexOf('.'),n=i>0&&m.get(k.slice(i+1));if(n)s.x[k.slice(0,i+1)+n[0]]??={...s.x[k]}} // progress kept under a line's Thai is copied to its new spelling
  return s}
 
-feature({id:'tutor',title:'Check the Thai',group:'Your progress',about:'A page for a Thai speaker to check the game’s lines.',sub:()=>{const n=ttAnswers().length;return n?`${n} ${n===1?'line':'lines'} checked by your tutor`:'For your tutor: is this what people really say?'},start:ttHome,
+feature({id:'tutor',title:'Check the Thai',about:'A page for a Thai speaker to check the game’s lines.',sub:()=>{const n=ttAnswers().length;return n?`${n} ${n===1?'line':'lines'} checked by your tutor`:'For your tutor: is this what people really say?'},start:ttHome,
  ready(){const was=JSON.stringify(S);fixSaved(S);if(JSON.stringify(S)!==was)save()},
  act:{'tt-page':()=>ttHome(),'tt-next':ttNext,'tt-ok':b=>{const i=+b.dataset.i;ttAnswer(tt.l[i],'ok');ttCard(i);ttFocus(i)},'tt-ask':b=>{const i=+b.dataset.i;ttAnswer(tt.l[i],'ask');ttCard(i);ttFocus(i)},
   'tt-fix':b=>{const i=+b.dataset.i;ttCard(i,1);$('#tt-new'+i).focus();$('#tt-'+i).scrollIntoView({block:'nearest'})},'tt-undo':b=>{const i=+b.dataset.i;ttUndo(tt.l[i].th);ttCard(i);ttFocus(i)},'tt-back':b=>{ttCard(+b.dataset.i);ttFocus(+b.dataset.i)},'tt-save':ttSave,

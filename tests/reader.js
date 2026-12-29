@@ -11,7 +11,7 @@ run(async({open,ok})=>{
  // ---- in the game
  for(const phone of [true,false])for(const dark of [false,true]){const T=(phone?'phone':'laptop')+(dark?' dark ':' light ');const g=await open({phone,dark,state:seed({symbols:24,words:['maa','bpai','padlom','sia']})}),{p}=g;
   const fits=()=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.querySelector('#body').scrollWidth<=document.querySelector('#body').clientWidth+1);
-  await p.click('[data-act=practice]');await p.click('#sheet [data-act=feat][data-id=read]');await p.waitForSelector('.chaps');
+  await p.click('[data-act=practice]');await g.act('feat','[data-id=read]');await p.waitForSelector('.chaps');
   ok(T+'eight chapters listed, with length and words met',await p.locator('.chaps button').count()===8&&/132 words\. You’ve met \d+ of the \d+/.test(await g.text()));ok(T+'list fits',await fits());await g.shot('rd-list-'+T.replace(/ /g,''));
   await p.click('.chaps button >> nth=0');
   ok(T+'English hidden at first',!/just moved to this soi/.test(await g.text()));await p.locator('[data-act=read-en]').first().click();ok(T+'English shown when asked, for that line only',/just moved to this soi/.test(await g.text())&&!/no air comes out/.test(await g.text()));
@@ -26,7 +26,7 @@ run(async({open,ok})=>{
   const n=await p.evaluate(()=>T.said.length),at=await p.evaluate(()=>+document.querySelector('.rlines [aria-current]').dataset.i);await p.waitForTimeout(900);ok(T+'stop stops it',await p.evaluate(()=>T.said.length)===n);ok(T+'place saved',(await g.st()).x['read.place'].l===at&&at>=3,at);
   await p.click('[data-act=read-from]');await p.waitForTimeout(500);ok(T+'carries on from the marked line',await p.evaluate(()=>+document.querySelector('.rlines [aria-current]').dataset.i)>=at&&await p.evaluate(()=>T.said.length)>n);
   await p.keyboard.press('Escape');const m=await p.evaluate(()=>T.said.length);await p.waitForTimeout(900);ok(T+'closing stops it',await p.evaluate(()=>T.said.length)===m);
-  await p.reload();await p.waitForFunction(()=>self.MORE?.chapters);await p.click('[data-act=practice]');await p.click('#sheet [data-act=feat][data-id=read]');await p.click('#sheet .go[data-act=read-open]');
+  await p.reload();await p.waitForFunction(()=>self.MORE?.chapters);await p.click('[data-act=practice]');await g.act('feat','[data-id=read]');await p.click('#sheet .go[data-act=read-open]');
   ok(T+'comes back to the same line after a reload',await p.evaluate(()=>+document.querySelector('.rlines [aria-current]').dataset.i)>=at&&await p.evaluate(()=>{const r=document.querySelector('.rlines [aria-current]').getBoundingClientRect(),v=document.querySelector('#body').getBoundingClientRect();return r.top>=v.top&&r.bottom<=v.bottom+1}));
   // scrolling moves your place too
   await p.evaluate(()=>{document.querySelector('#body').scrollTop=1e5});await p.waitForTimeout(700);ok(T+'scrolling on moves your place',(await g.st()).x['read.place'].l>12,(await g.st()).x['read.place'].l);
@@ -38,7 +38,7 @@ run(async({open,ok})=>{
   ok(T+'next chapter is lined up',a.x['read.place'].c==='kind');await p.click('#sheet .go[data-act=read-open]');ok(T+'next chapter opens at the top',/The kind thief/.test(await g.text())&&await p.evaluate(()=>document.querySelector('#body').scrollTop)<5);
   await p.click('[data-act=read-list]');ok(T+'first chapter marked as read',/✓ Read/.test(await p.locator('.chaps button').first().innerText()));await p.context().close()}
  // the whole chapter to the end, the last chapter, and a beginner with no symbols
- const g=await open({phone:true,state:seed({set:{lvl:'new'}})}),{p}=g;await p.click('[data-act=practice]');await p.click('#sheet [data-act=feat][data-id=read]');await p.click('.chaps button >> nth=7');ok('no symbols known: no Thai script and no switch',await p.locator('.rw [lang=th]').count()===0&&await p.locator('[data-act=read-script]').count()===0);
+ const g=await open({phone:true,state:seed({set:{lvl:'new'}})}),{p}=g;await p.click('[data-act=practice]');await g.act('feat','[data-id=read]');await p.click('.chaps button >> nth=7');ok('no symbols known: no Thai script and no switch',await p.locator('.rw [lang=th]').count()===0&&await p.locator('[data-act=read-script]').count()===0);
  await p.evaluate(()=>{const f=window.setTimeout;window.setTimeout=(a,b,...c)=>f(a,b===350?5:b,...c)});await p.click('[data-act=read-play]');await p.waitForFunction(n=>T.said.length===n&&/whole chapter/.test(document.querySelector('.play').textContent),C[7].lines.length);ok('plays every line once, in order',JSON.stringify(await p.evaluate(()=>T.said.map(x=>x.replace(/ /g,''))))===JSON.stringify(C[7].lines.map(l=>l[1].filter(Array.isArray).map(w=>w[0]).join(''))));
  await p.click('[data-act=read-quiz]');await g.drill();ok('last chapter ends the story',/end of the story/.test(await g.text()));await p.context().close();
 });

@@ -5,7 +5,7 @@ loadVoices();try{speechSynthesis.addEventListener('voiceschanged',()=>{loadVoice
 function deviceSay(t,rate){return new Promise((ok,no)=>{if(!voices.length)return no({code:'no_voice'});speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voices[0];u.lang='th-TH';u.rate=rate;u.onend=()=>ok();u.onerror=e=>/cancel|interrupt/.test(e.error)?ok():no({code:e.error});speechSynthesis.speak(u)})}
 const claudeSay=(t,rate)=>tts?tts.speak(t,{language:'th',rate:Math.max(.7,rate)}):Promise.reject({code:'no_voice'});
 const canSpeak=()=>S.set.voice==='claude'?!!tts:S.set.voice==='device'?voices.length>0:voices.length>0||!!tts;
-async function say(t){stopMic();vcStop();const r=S.set.rate, dev=S.set.voice==='device'||(S.set.voice==='auto'&&voices.length>0);
+async function say(t){stopMic();vcStop();leFile?.pause();const r=S.set.rate, dev=S.set.voice==='device'||(S.set.voice==='auto'&&voices.length>0);
  try{await (dev?deviceSay(t,r):claudeSay(t,r));audioFailed=false}catch(e){if(e?.code!=='stopped'){audioFailed=true;if(e?.code==='no_gesture')toast('Tap the speaker to hear it.');else if(!noVoiceTold){noVoiceTold=true;toast('No Thai voice is working here yet. Choose one in the Menu, under Sound and voices.')}}}}
 const hush=()=>{vcStop();try{speechSynthesis.cancel()}catch{}try{tts?.stop().catch(()=>{})}catch{}};
 

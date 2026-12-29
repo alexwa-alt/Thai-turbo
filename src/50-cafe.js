@@ -43,10 +43,10 @@ async function bringFirst(title,f){if(cafeHere)return f();wanting=[title,f];shee
 /* scenes: people talk to you, and you choose what to say. Works without Claude */
 let sc=null;
 const sceneMine=l=>({...asHer(l),mine:1}), sceneSet=()=>MORE.cafe.scenes[sc.id];
-function sceneOpen(id){travel('newcafe');sc={id,i:0,log:[],right:0,turns:0,slips:0};sceneNext()}
+function sceneOpen(id,again){if(!again)travel('newcafe');sc={id,i:0,log:[],right:0,turns:0,slips:0};sceneNext()}
 function sceneNext(){const l=sceneSet().lines[sc.i];if(!l)return sceneEnd();if(l.length===2){sc.log.push({who:l[0],l:l[1]});sc.i++;scenePaint();return say(l[1].th)}
  sc.turn=l;sc.slips=0;sc.o=shuffle([[l[1],1],l[2],l[3]].map(([x,why])=>({l:sceneMine(x),ok:why===1,why})));scenePaint();steady('[data-act=scene-pick]')}
-const sceneBub=({who,l},open)=>who==='me'?`<div class="me sc-me"><div class="lines">${spk(l.th)}${tapLine(l)}</div><small>${esc(l.en)}</small>${unsure(l)}</div>`:`<div class="them">${FACE(who)}<div><b class="rwho">${esc(PEOPLE[who].name)}</b><div class="lines">${spk(l.th)}${subs(l,open)}</div>${S.set.lvl==='new'?`<p>${esc(l.en)}</p>`:`<div class="peeks"><button data-act="flip" data-t="${esc(l.en)}">English</button></div>`}${unsure(l)}</div></div>`;
+const sceneBub=({who,l},open)=>who==='me'?`<div class="me sc-me"><div class="lines">${spk(l.th)}${tapLine(l)}</div><small>${esc(l.en)}</small>${unsure(l)}</div>`:`<div class="them">${FACE(who)}<div><b class="rwho">${esc(PEOPLE[who].name)}</b><div class="lines">${spk(l.th)}${S.set.subs||silent()?subs(l,open):`<div class="lf"><button class="link" data-act="show-line" data-th="${esc(l.th)}">Show the words</button><div hidden>${tapLine(l)}</div></div>`}</div>${S.set.lvl==='new'?`<p>${esc(l.en)}</p>`:`<div class="peeks"><button data-act="flip" data-t="${esc(l.en)}">English</button></div>`}${unsure(l)}</div></div>`;
 function scenePaint(){const t=sceneSet(),q=sc.turn;
  sheet('scene',t.title,`<div class="log">${sc.log.map(x=>sceneBub(x)).join('')}</div>${q?`<div class="sc-turn"><p class="ask">${esc(q[0])}</p><div class="opts one">${sc.o.map((o,i)=>`<button data-act="scene-pick" data-i="${i}" data-ok="${o.ok?1:0}"><b>${esc(o.l.rom)}</b><small ${S.set.lvl==='new'?'':'hidden'}>${esc(o.l.en)}</small></button>`).join('')}</div><div id="after" role="status"></div></div>`:'<button class="go" data-act="scene-next">Carry on</button>'}`);
  const b=$('#body');b.scrollTop=q?Math.max(0,b.querySelector('.sc-turn').offsetTop-b.offsetTop-190):1e6;if(!q)$('#body [data-act=scene-next]').focus({preventScroll:true})}
@@ -59,10 +59,10 @@ function sceneList(){const d=keep('cafe.scene'),l=CAFE.eps.filter(e=>d[e.id]);
  sheet('scenes','Café scenes',l.length?`<p class="lead">Moments from the café story. People talk, and you choose what to say.</p><div class="rows">${l.map(e=>`<button data-act="scene-go" data-id="${e.id}"><strong>${esc(MORE.cafe.scenes[e.id].title)}</strong><small>With ${esc(PEOPLE[e.steps.find(s=>s.t==='scene').with].name)}, from “${esc(e.title)}”</small></button>`).join('')}</div>`
   :`<p class="lead">When you’ve played a scene in the café story, you can play it again here. People talk, and you choose what to say.</p><button class="go" data-act="story-log" data-id="cafe">See the café story</button>`)}
 
-feature({id:'cafe',title:'Café scenes',group:'Conversation',sub:()=>{const n=CAFE.eps.filter(e=>keep('cafe.scene')[e.id]).length;return n?`${n} of ${CAFE.eps.length} to play again`:'Choose what to say, from the café story'},start:sceneList,
+feature({id:'cafe',can:()=>CAFE.eps.some(e=>keep('cafe.scene')[e.id]),title:'Café scenes',group:'Choosing what to say',sub:()=>{const n=CAFE.eps.filter(e=>keep('cafe.scene')[e.id]).length;return n?`${n} of ${CAFE.eps.length} to play again`:'Choose what to say, from the café story'},start:sceneList,
  ready(){const C=MORE.cafe,rows=t=>t.trim().split('\n').map(r=>r.split('|'));
   for(const [id,ex,exr,exe] of rows(C.ex)){const w=BY[id];Object.assign(w,{ex,exr,exe,draft:1});if(spoken==='f'){w.own=[ex,exr];[w.ex,w.exr]=asShe(ex,exr)}}
   for(const [id,note] of rows(C.notes))BY[id].note=note;LINKS.push(...C.links);
   for(const t of CAFE_TALKS){const {you,idea,brief,open}=C.talks[t.id];Object.assign(t,{brief,open});ROLES[t.id]={you,idea}}
   for(const e of CAFE.eps)Object.assign(e,C.eps[e.id],{fresh:1});cafeHere=true},
- act:{'scene-next':sceneNext,'scene-pick':scenePick,'scene-go':b=>sceneOpen(b.dataset.id),'cafe-again':()=>bringFirst(...wanting),'part-open':()=>{const w=taleWait();if(w)openPart(w.x,w.ch);render();storyGo()}}});
+ act:{'scene-next':sceneNext,'scene-pick':scenePick,'scene-go':b=>sceneOpen(b.dataset.id,1),'cafe-again':()=>bringFirst(...wanting),'part-open':()=>{const w=taleWait();if(w)openPart(w.x,w.ch);render();storyGo()}}});

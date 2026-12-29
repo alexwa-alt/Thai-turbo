@@ -280,6 +280,8 @@ button.w.dash{min-width:1.6em;width:calc(var(--n)*.5em);padding:4px 0;margin:0 1
 .hard-all{display:block;margin:0;font-size:15px}
 fieldset.subs3{border:0;margin:0 0 6px;padding:0}.subs3 legend{padding:0;margin:0 0 4px}.subs3 .set{margin:0 0 2px}
 .subs3 input{flex:none}
+/* Extra practice, a group at a time */
+.grp{border-top:2px solid var(--tint)}.grp summary{cursor:pointer;padding:12px 4px;font-weight:700;font-size:1.08rem}.grp summary small{display:block;font-weight:400;font-size:.86rem;color:var(--soft);margin-top:2px}.grp[open] summary small{display:none}.grp .rows{margin-bottom:12px}
 /* reading practice */
 .rows.one{grid-template-columns:1fr}.rows i{font-style:normal;font-weight:600;color:var(--yes)}.rows button:disabled{opacity:.6}
 .rp-ch{font:600 1.35em/1.3 "Noto Sans Thai Looped",Mali,sans-serif;color:var(--thai)}.rp-ch.sans{font-family:Kanit,sans-serif;font-weight:500}.rp-ch.serif{font-family:"Noto Serif Thai",serif;font-weight:500}

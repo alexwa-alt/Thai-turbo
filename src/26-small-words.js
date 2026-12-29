@@ -16,6 +16,6 @@ function smGo({w,p}={}){const first=w?nextUp('small',smOf(w)):p?nextUp('small',s
   score:(x,first)=>setKeep('small.'+x.id,{g:first?2:0}),
   after:x=>{document.querySelectorAll('#sheet .sm-o .spk').forEach(b=>b.disabled=false);const v=shown[x.id],best=v.find(l=>l.feel===x.v[0].feel);
    return `<div class="ex">${spk(best.th)}<div>${tapLine(best)}${esc(best.feel)}<br>${unsure(best)}</div></div><h3>The others</h3><ul class="sm-l">${v.filter(l=>l!==best).map(l=>`<li><strong>${esc(l.rom)}</strong> ${esc(l.feel)}</li>`).join('')}</ul>`}})}
-feature({id:'small',title:'Small words',group:'Conversation',sub:()=>{const n=self.MORE?.small?metOf('small',MORE.small):0;return n?`${n} of ${MORE.small.length} situations met`:'What ná, sì, nòi and friends do to a sentence'},start:smStart,
+feature({id:'small',title:'Small words',group:'Choosing what to say',sub:()=>{const n=self.MORE?.small?metOf('small',MORE.small):0;return n?`${n} of ${MORE.small.length} situations met`:'What ná, sì, nòi and friends do to a sentence'},start:smStart,
  here:p=>smHere(p).length?'Same sentence, different feeling':'',startHere:p=>smGo({p}),
  act:{'small-go':b=>smGo({w:b.dataset.w}),'small-word':b=>smWord(+b.dataset.i),'small-cmp':smCompare,'small-list':smStart}});
