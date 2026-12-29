@@ -18,8 +18,8 @@ const painted=(id,x,y,v)=>{const m=v.mark===id;return `<g class="hit who" role="
 function farmSVG(v){const o=v.own;
  const plots=v.plots.map((p,i)=>{const r=Math.floor(i/4),c=i%4,x=352+c*84-r*24,y=366+r*56;
   return `<g class="hit plot" role="button" tabindex="0" data-act="plot" data-id="${p.id||''}" aria-label="${p.id?(p.thirsty?'Word due for review: ':'Word you know: ')+p.label:'Empty plot'}" transform="translate(${x} ${y})">${pic('plot'+p.stage)}${p.thirsty?`<g class="bob">${pic('drop',2,-16)}</g>`:''}</g>`}).join('');
- const letters=v.letters.map((l,i)=>{const r=i/11|0,x=732+i%11*24-r*2,y=436+r*25;
-  return `<g class="hit" role="button" tabindex="0" data-act="letter" data-i="${i}" aria-label="Thai symbol ${i+1}" transform="translate(${x} ${y}) scale(.66)">${l.state==='grown'?pic('bloom',0,1,.86)+`<text y="-9" text-anchor="middle" class="bloom">${l.c.mark?'อ'+l.c.c:l.c.c}</text>`:l.state==='next'?`<g class="bob">${pic('seed',0,6)}</g>`:pic('hole',0,6)}</g>`}).join('');
+ const letters=v.letters.map((l,i)=>{const r=i/13|0,x=730+i%13*20.6-r*2,y=434+r*20;
+  return `<g class="hit" role="button" tabindex="0" data-act="letter" data-i="${i}" aria-label="Thai symbol ${i+1}" transform="translate(${x} ${y}) scale(.56)">${l.state==='grown'?pic('bloom',0,1,.86)+`<text y="-9" text-anchor="middle" class="bloom">${l.c.mark?'อ'+l.c.c:l.c.c}</text>`:l.state==='next'?`<g class="bob">${pic('seed',0,6)}</g>`:pic('hole',0,6)}</g>`}).join('');
  return `<svg viewBox="0 0 1000 560" role="group" aria-label="Your farm">
 ${tap('bpaa',v,pic('trees',20,304))}${post(96,322,64,'bpaa',v)}
 ${o.lanterns?`<g pointer-events="none">${pic('lanterns',340,258)}</g>`:''}${o.cat?pic('cat',322,297,.8):''}

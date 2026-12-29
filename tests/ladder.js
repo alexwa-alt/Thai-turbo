@@ -12,7 +12,7 @@ s+=` const c=await b.newContext({viewport:{width:420,height:860},reducedMotion:'
   return k.h};
  const run=async(met,w)=>{let r,i=0;while(/^(next|spot|write|pick)$/.test(r=await step(met,w&&i===0))&&i++<90);return r};
  const met=[],lens=[];
- for(let L=0;L<LS.length;L++){await p.click('#dock [data-act=letter-next]');met.push(LS[L].c);if(L===0)await p.screenshot({path:OUT+'/l-card.png'});await click('[data-act=trace]');await p.clock.runFor(200);await click('#enough');const q=await p.innerText('#sheet h2');lens.push(q.match(/of (\\d+)/)?.[1]);const r=await run(met);if(r!=='Lesson finished')log('lesson',L+1,r);if(L===3)await p.screenshot({path:OUT+'/l-done.png'});
+ for(let L=0;L<LS.length;L++){await p.click('#dock [data-act=letter-next]');met.push(LS[L].c);if(L===0)await p.screenshot({path:OUT+'/l-card.png'});if(await p.locator('#sheet [data-act=trace]').count()){await click('[data-act=trace]');await p.clock.runFor(200);await click('#enough')}else await click('[data-act=spot]');const q=await p.innerText('#sheet h2');lens.push(q.match(/of (\\d+)/)?.[1]);const r=await run(met);if(r!=='Lesson finished')log('lesson',L+1,r);if(L===3)await p.screenshot({path:OUT+'/l-done.png'});
   await p.evaluate(()=>document.querySelector('#sheet').close());await p.clock.runFor(200)}
  let g=await read();log('lessons done',Object.values(g.gr).filter(x=>x.ok>=3).length,'questions each',lens.join(),'kept same day',Object.values(g.gr).filter(x=>x.kept).length);
  if(bad.length||Object.values(g.gr).filter(x=>x.ok>=3).length!==LS.length)log('FAIL',bad.length,'questions with symbols never met, or lessons not finished');log('unmet symbols offered once 4 were met:',bad.length,JSON.stringify(bad.slice(0,3)));
