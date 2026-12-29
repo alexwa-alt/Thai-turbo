@@ -122,7 +122,7 @@ k_lukkaapra|ลูก/ค้า/ประ*/จำ|{l:ล}ûu{g:ก}-káa-{bp:ป
 k_chalohng|ฉ*/ลอง|chà-{l:ล}ǒh{ng:ง}|celebrate
 k_saakaa|สา/ขา|{s:ส}ǎa-{k:ข}ǎa|branch (of a shop)|sǎa-kǎa สาขา`;
 
-Object.assign(PEOPLE,{wan:{name:'Pêe Wǎan',role:'Your neighbour, with a café to open',place:'newcafe'},leng:{name:'Hia Léng',role:'Coffee wholesaler',place:'newcafe'},suda:{name:'Khun Sù-daa',role:'Officer from the district office',place:'newcafe'},nuan:{name:'Bpâa Nuan',role:'Baker',place:'newcafe'},mug:{name:'Nóhng Múg',role:'Writes about food online',place:'newcafe'}});
+Object.assign(PEOPLE,{wan:{name:'Pêe Wǎan',role:'Your neighbour, with a café to open',place:'newcafe',level:'everyday'},leng:{name:'Hia Léng',role:'Coffee wholesaler',place:'newcafe',level:'everyday'},suda:{name:'Khun Sù-daa',role:'Officer from the district office',place:'newcafe',level:'formal',minds:1},nuan:{name:'Bpâa Nuan',role:'Baker',place:'newcafe',level:'everyday'},mug:{name:'Nóhng Múg',role:'Writes about food online',place:'newcafe',level:'everyday'}});
 PLACES.push({id:'newcafe',name:'Pêe Wǎan’s shop',rom:'ráan pêe wǎan',at:'at Pêe Wǎan’s shop'});
 for(const r of `k_chaayen|ชาเย็น|chaa-yen|glasses of iced tea|แก้ว|gâew
 k_gaafaedam|กาแฟดำ|gaa-fae-dam|cups of black coffee|แก้ว|gâew
@@ -168,7 +168,7 @@ STORIES.push({id:'cafe',title:'Wǎan Nói café',face:'wan',hook:'A new story',a
     steps:[{t:'words',id:'beans',h:0,of:'the coffee tasting'},{t:'scene',id:'beans',with:'leng'},{t:'words',id:'beans',h:1,of:'buying in bulk'},{t:'order',who:'leng',lv:1,n:2,again:1},{t:'talk',id:'c_beans'},{t:'read',id:'c_beans'}]},
    {id:'permit',who:'wan',title:'Form number seven',coins:70,so:'You rang the district office about the permit. On the form, Pêe Wǎan put down two members of staff, and the second one was the dummy.',
     steps:[{t:'words',id:'permit',h:0,of:'the district office'},{t:'scene',id:'permit',with:'suda'},{t:'words',id:'permit',h:1,of:'the paperwork'},{t:'hunt',place:'newcafe',n:4,again:1},{t:'talk',id:'c_permit'},{t:'read',id:'c_permit'}]},
-   {id:'sign',who:'eg',at:'newcafe',title:'One letter too many',coins:70,so:'The sign for the café, Wǎan Nói, came back saying Wǎan Nòi, “rather sweet”. Châang Èg took one letter off and hung it on the toilet door.',
+   {id:'sign',who:'eg',at:'newcafe',title:'One letter too many',coins:70,so:'The sign for the café, Wǎan Nói, came back saying Wǎan Nòi, “rather sweet”. Châang Èg took one letter off, repainted the tone mark, and hung the letter on the toilet door.',
     steps:[{t:'words',id:'sign',h:0,of:'the new sign'},{t:'scene',id:'sign',with:'eg'},{t:'words',id:'sign',h:1,of:'putting it up'},{t:'hunt',place:'newcafe',n:5,again:1},{t:'talk',id:'c_sign'},{t:'read',id:'c_sign'}]}]},
   {title:'Getting ready',wait:'The permit takes three days. Pêe Wǎan is refreshing her messages.',eps:[
    {id:'menu',who:'dtay',at:'newcafe',title:'Salt',coins:80,so:'Dtây and Bee came to taste the first menu. One of the jars turned out to be salt, and the salted cocoa was the best thing on it.',

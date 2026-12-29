@@ -15,7 +15,7 @@ MORE.wordTones=`
 ต้ม/ยำ|dtôm-yam|hot and sour soup|ต้ม/ย่ำ|dtôm-yâm
 ข้าว/เหนียว|kâaw-nǐaw|sticky rice|ข้าว/เนียว|kâaw-niaw
 ไข่/ดาว|kài-daao|fried egg|ไข้/ดาว|kâi-daao
-ไก่/ย่าง|gài-yâang|grilled chicken|ไก่/ยาง|gài-yaang
+ไก่/ย่าง|gài-yâang|grilled chicken|ไก่/ย้าง|gài-yáang
 น้ำ/แข็ง|nám-kǎeng|ice|น้ำ/แข่ง|nám-kàeng
 น้ำ/มัน|nám-man|oil; petrol|น้ำ/มั่น|nám-mân
 กา/แฟ|gaa-fae|coffee|ก่า/แฟ|gàa-fae

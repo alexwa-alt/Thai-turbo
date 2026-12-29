@@ -16,7 +16,7 @@ run(async({open,ok})=>{
  const src=fs.readFileSync(R+'/data/voices.js','utf8'),M={};for(const f of ['fast','voices'])new Function('MORE',fs.readFileSync(R+`/data/${f}.js`,'utf8'))(M);
  ok('thirty different lines, all in Fast ears',M.voices.lines.length===30&&new Set(M.voices.lines).size===30&&M.voices.lines.every(k=>M.fast.some(x=>x.fth===k)));
  ok('no line needs a man or a woman to say it',!M.voices.lines.some(k=>/[คข]รับ|คับ|ค่ะ|คะ$|ผม|ฉัน|ชั้น/.test(M.fast.find(x=>x.fth===k).th)));
- ok('nothing recorded is in the public code',!execFileSync('git',['-C',R,'ls-files'],{encoding:'utf8'}).split('\n').some(f=>/recordings\/|game\/voices\/|\.(mp3|m4a|ogg)$/.test(f))&&['recordings/a/x.m4a','game/voices/v1.mp3','game/voices/names.json'].every(f=>spawnSync('git',['-C',R,'check-ignore','-q',f]).status===0));
+ ok('no recording of a person is in the public code (lesson 1 is a computer voice)',!execFileSync('git',['-C',R,'ls-files'],{encoding:'utf8'}).split('\n').some(f=>f!=='game/snd/lesson-1.mp3'&&/recordings\/|game\/voices\/|\.(mp3|m4a|ogg)$/.test(f))&&['recordings/a/x.m4a','game/voices/v1.mp3','game/voices/names.json'].every(f=>spawnSync('git',['-C',R,'check-ignore','-q',f]).status===0));
  /* ----- the tool ----- */
  const rec=W+'/recordings';for(const d of ['ann','ben','cat'])fs.mkdirSync(`${rec}/${d}`,{recursive:true});
  record(rec+'/ann/1.wav',all.slice(0,12));record(rec+'/ann/2.m4a',all.slice(12),{noise:.007});record(rec+'/ben/a.mp3',all.filter(i=>i!==7),{slip:4,split:9});record(rec+'/cat/a.wav',[1,2]);

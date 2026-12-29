@@ -363,7 +363,7 @@ MORE.gaps=[
 2093|ถ้วย|tûay|n|cup
 2095|กลม|glom|a|round
 2100|นักเขียน|nág-kǐan|p|writer
-2101|หอย|hǒi|f|shellfish
+2101|หอย|hǒi|f|clam, mussel or oyster
 2114|มลพิษ|mon-lá-píd|m|pollution
 2115|ช้อน|chóhn|n|spoon
 2127|ต้ม|dtôm|v|boil
@@ -658,6 +658,8 @@ MORE.gapsAlike=`ถาม ขอร้อง ปรึกษา
 แก้ม ปาก
 ขนม น้ำตาล
 ผลไม้ ส้ม
-วัว ควาย`.split('\n').map(g=>g.split(' '));
+วัว ควาย
+กุ้ง หอย
+โยน ทิ้ง`.split('\n').map(g=>g.split(' '));
 // The same words can be tapped for their meaning in any line.
 (MORE.gloss??=[]).push(MORE.gaps.flat().map(x=>[x.rom,x.th,x.en].join('|')).join('\n'));

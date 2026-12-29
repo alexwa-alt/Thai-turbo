@@ -118,7 +118,7 @@ MORE.lessons=[
 ['Ask if you can move it to tomorrow',L('เลื่อนเป็นพรุ่งนี้ได้ไหม','lûean bpen prûng-née dâai mái?','Can we move it to tomorrow?')],
 ['Ask politely if you could move it to next week',L('ขอเลื่อนเป็นอาทิตย์หน้าได้ไหมครับ','kǒh lûean bpen aa-tíd nâa dâai mái khráb?','Could I move it to next week?'),1],
 ['Say all right, you’ll go',L('ไปก็ได้','bpai gôh dâai','All right, I’ll go')],
-['Say that on second thoughts, you’ll go',L('คิดอีกที ไปก็ได้','kíd ìig tee, bpai gôh dâai','On second thoughts, I’ll go')],
+['Say that on second thoughts, you’ll go',L('คิดดูอีกที ไปก็ได้','kíd duu ìig tee, bpai gôh dâai','On second thoughts, I’ll go')],
 ['Ask her if she’s sure',L('แน่ใจนะ','nâe-jai ná?','Are you sure?')]]},
 {t:'Telling what happened',s:'A small story, from start to finish',l:[
 ['Say you’ve got something to tell her',L('มีเรื่องจะเล่าให้ฟัง','mee rûeang jà lâo hâi fang','I’ve got something to tell you')],

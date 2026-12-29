@@ -21,7 +21,7 @@ function tone(th,lead){let s=th.replace(/\*/g,'').replace(/[ก-ฮ][ิุ]?์
 const said=r=>{const d=r.normalize('NFD');return d.includes('\u0300')?'l':d.includes('\u0302')?'f':d.includes('\u0301')?'h':d.includes('\u030c')?'r':'m'};
 const START={ก:'g',ข:'k',ค:'k',ฆ:'k',ง:'ng',จ:'j',ฉ:'ch',ช:'ch',ซ:'s',ศ:'s',ษ:'s',ส:'s',ญ:'y',ย:'y',ด:'d',ต:'dt',ถ:'t',ท:'t',ธ:'t',น:'n',ณ:'n',บ:'b',ป:'bp',ผ:'p',พ:'p',ภ:'p',ฝ:'f',ฟ:'f',ม:'m',ร:'r',ล:'l',ว:'w',ห:'h',ฮ:'h',อ:''};
 // Said differently from the way they are spelled; each was looked at by hand.
-const TRUST=new Set('ญาติ=yâad เขา=káo มา=maa เอ=àyg บ=boh ริ=rí เส=sà มอ=mǒe ผ=pǒn ล=lá ไหม=mái ก็=gôh'.normalize('NFC').split(' '));
+const TRUST=new Set('ญาติ=yâad รวจ=rùad เขา=káo มา=maa บ=boh ริ=rí เส=sà มอ=mǒe ผ=pǒn ล=lá ไหม=mái ก็=gôh'.normalize('NFC').split(' '));
 const seen=[];
 for(const [title,t] of sets){const rs=rows(t);no(rs.length>=5&&rs.length<=32,`set size ${title} ${rs.length}`);
  for(const r of rs){const [id,sp,rom,en,cl,ex,exr,exe]=r,th=bare(sp);mine.push(r);no(r.length===9,`fields ${id} ${r.length}`);no(/^c_[a-z0-9_]+$/.test(id),'id '+id);no(!ids.has(id),'id twice '+id);ids.set(id,r);no(!thai.has(th),`Thai twice ${th} ${id} ${thai.get(th)}`);thai.set(th,id);

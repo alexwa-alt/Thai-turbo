@@ -46,8 +46,8 @@ c_doctor|ไปหาหมอหรือยัง|bpai hǎa mǒh rǔe yang|Hav
 c_doctor|หมอฟันอยู่ชั้นสอง|mǒh fan yùu chán sǒng|The dentist is on the second floor.
 c_repairer|เรียกช่างมาดูดีกว่า|rîag châang maa duu dee gwàa|We’d better get someone in to look at it.
 c_repairer|ช่างบอกว่าต้องเปลี่ยนใหม่|châang bòhg wâa dtông bplìan mài|The repairman says it needs replacing.
-c_police|ตำรวจอยู่หน้าซอย|dtam-rûad yùu nâa soi|There’s a policeman at the end of the street.
-c_police|ผมไปแจ้งตำรวจแล้วครับ|phǒm bpai jâeng dtam-rûad láew khráb|I’ve already reported it to the police.
+c_police|ตำรวจอยู่หน้าซอย|dtam-rùad yùu nâa soi|There’s a policeman at the end of the street.
+c_police|ผมไปแจ้งตำรวจแล้วครับ|phǒm bpai jâeng dtam-rùad láew khráb|I’ve already reported it to the police.
 c_boss|ผมต้องถามหัวหน้าก่อน|phǒm dtông tǎam hǔa-nâa gòhn|I have to ask my boss first.
 c_boss|วันนี้หัวหน้าไม่เข้าออฟฟิศ|wan-née hǔa-nâa mâi kâo óhf-fíd|The boss isn’t coming into the office today.
 c_neighbour|เพื่อนบ้านช่วยรับพัสดุให้|pûean-bâan chûay ráb pád-sà-dù hâi|A neighbour took in the parcel for me.
@@ -55,7 +55,7 @@ c_neighbour|เสียงมาจากห้องเพื่อนบ้�
 c_westerner|ฝรั่งคนนั้นพูดไทยเก่ง|fà-ràng khon nán pûud tai gèng|That Westerner speaks good Thai.
 c_westerner|เขาคิดว่าฝรั่งไม่กินเผ็ด|káo kíd-wâa fà-ràng mâi gin pèd|They think Westerners don’t eat spicy food.
 c_monk|ที่นั่งนี้สำหรับพระครับ|têe-nâng née sǎm-ràb prá khráb|This seat is for monks.
-c_monk|ห้องนี้มีพระอยู่บนชั้น|hôhng née mee prá yùu bon chán|There’s a Buddha image on the shelf in this room.
+c_monk|ห้องนี้มีหิ้งพระ|hôhng née mee hîng prá|There’s a Buddha shelf in this room.
 c_heshe|เขาบอกว่าไม่ว่าง|káo bòhg wâa mâi wâang|She said she wasn’t free.
 c_heshe|พวกเขามากันกี่คน|pûag káo maa gan gèe khon|How many of them are coming?
 c_toe|เธอยิ้มสวยมาก|toe yím sǔay mâag|She has a lovely smile.

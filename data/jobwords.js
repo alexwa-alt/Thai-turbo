@@ -69,7 +69,7 @@ c_tangtii:{why:'It joins two facts that don’t seem to fit together, like “ev
 c_peua:{why:'It goes in front of something that might happen, or someone you’re getting extra for.',
  which:[{en:'Take an umbrella in case it rains.',lines:[['เอาร่มไป เผื่อฝนตก','ao rôm bpai, pùea fǒn dtòg'],['ฝนตก เลยเอาร่มไป','fǒn dtòg, loei ao rôm bpai'],['ฝนไม่ตก ไม่ต้องเอาร่มไป','fǒn mâi dtòg, mâi dtông ao rôm bpai']]},
   {en:'I bought some for Mum as well.',lines:[['ผมซื้อเผื่อแม่ด้วย','phǒm súe pùea mâe dûay'],['ผมไปซื้อกับแม่','phǒm bpai súe gàb mâe'],['แม่ซื้อให้ผม','mâe súe hâi phǒm']]}],
- place:[{en:'Bring a jacket in case it’s cold.',th:["เอา","เสื้อ","ไป","หนาว"],rom:["ao","sûea","bpai","nǎao"],at:3},
+ place:[{en:'Take something to put on in case it’s cold.',th:["เอา","เสื้อ","ไป","หนาว"],rom:["ao","sûea","bpai","nǎao"],at:3},
   {en:'Leave a bit early in case of traffic.',th:["ออกเร็วหน่อย","รถติด"],rom:["òhg reo nòi","ród-dtìd"],at:1}]},
 c_ja:{why:'It goes right in front of an action that’s planned or about to happen.',
  which:[{en:'I’m going to buy a car.',lines:[['ผมจะซื้อรถ','phǒm jà súe ród'],['ผมซื้อรถแล้ว','phǒm súe ród láew'],['ผมเคยซื้อรถ','phǒm koei súe ród']]},

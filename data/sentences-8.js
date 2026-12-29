@@ -150,7 +150,7 @@ c_debt|จ่ายหนี้หมดแล้ว|jàai nêe mòd láew|I’v
 c_debt|ผมไม่ชอบเป็นหนี้|phǒm mâi chôhb bpen nêe|I don’t like owing money.
 c_savemoney|รถคันนี้ประหยัดน้ำมัน|ród kan née bprà-yàd nám-man|This car’s cheap to run.
 c_savemoney|ทำกินเองประหยัดกว่า|tam gin ayng bprà-yàd gwàa|It’s cheaper to cook for yourself.
-c_present|เปิดของขวัญเลย|bpòed kǒhng-kwǎn loei|Go on, open your present.
+c_present|แกะของขวัญเลย|gàe kǒhng-kwǎn loei|Go on, open your present.
 c_present|ของขวัญวันเกิดปีนี้อยากได้อะไร|kǒhng-kwǎn wan-gòed bpee née yàag dâai à-rai|What do you want for your birthday this year?
 c_clothes|เสื้อผ้าร้านนี้ถูกดี|sûea-pâa ráan née tùug dee|The clothes here are nice and cheap.
 c_clothes|เก็บเสื้อผ้าเข้าตู้ด้วย|gèb sûea-pâa kâo dtûu dûay|Put your clothes away in the wardrobe.
@@ -160,7 +160,7 @@ c_cat|แมวไม่ยอมกินข้าว|maew mâi yohm gin kâaw|
 c_cat|เลี้ยงแมวกี่ตัว|líang maew gèe dtua|How many cats have you got?
 c_bird|มีนกอยู่บนระเบียง|mee nóg yùu bon rá-biang|There’s a bird on the balcony.
 c_bird|นกตัวนี้สีสวยมาก|nóg dtua née sěe sǔay mâag|This bird’s a beautiful colour.
-c_animal|ลูกผมชอบสัตว์ทุกอย่าง|lûug phǒm chôhb sàd túg yàang|My child loves all animals.
+c_animal|ลูกผมชอบสัตว์ทุกชนิด|lûug phǒm chôhb sàd túg chá-níd|My child loves all animals.
 c_animal|พาเด็กไปดูสัตว์|paa dèg bpai duu sàd|I’m taking the kids to see the animals.
 c_ghost|เขาบอกว่าบ้านนั้นมีผี|káo bòhg wâa bâan nán mee pěe|They say that house is haunted.
 c_ghost|อย่าเล่าเรื่องผีตอนดึก|yàa lâo-rûeang pěe dtohn dùeg|Don’t tell ghost stories late at night.
@@ -176,8 +176,8 @@ c_firelight|เมื่อคืนไฟดับ|mûea-kuen fai dàb|There wa
 c_firelight|ไฟไหม้ตึกนั้น|fai mâi dtùeg nán|That building’s on fire.
 c_world|เขาไปเที่ยวมารอบโลก|káo bpai tîaw maa rôhb lôhg|He’s travelled all round the world.
 c_world|โลกร้อนขึ้นทุกปี|lôhg róhn kûen túg bpee|The world’s getting hotter every year.
-c_life|เขามีชีวิตง่ายๆ|káo mee chee-wíd ngâai-ngâai|He lives a simple life.
-c_life|ผมไม่เคยกินแบบนี้ในชีวิต|phǒm mâi koei gin bàeb-née nai chee-wíd|I’ve never eaten anything like this in my life.
+c_life|เขาใช้ชีวิตง่ายๆ|káo chái chee-wíd ngâai-ngâai|He lives a simple life.
+c_life|ในชีวิตผมไม่เคยกินแบบนี้เลย|nai chee-wíd phǒm mâi koei gin bàeb-née loei|I’ve never eaten anything like this in my life.
 c_and|เขาพูดไทยและอังกฤษได้|káo pûud tai láe ang-grìd dâai|She speaks Thai and English.
 c_and|ร้านนี้ขายผักและผลไม้|ráan née kǎai pàg láe pǒn-lá-mái|This shop sells fruit and vegetables.
 c_inorderto|ผมเรียนไทยเพื่อคุยกับเพื่อนบ้าน|phǒm rian tai pûea kui gàb pûean-bâan|I’m learning Thai so I can talk to my neighbours.
@@ -250,7 +250,7 @@ c_dtohn|โทรมาตอนไหนก็ได้|toh maa dtohn nǎi gôh
 c_dtohn|ตอนเขามา ผมไม่อยู่|dtohn káo maa, phǒm mâi yùu|I was out when she came.
 c_puag|พวกเขาเป็นใคร|pûag káo bpen krai|Who are they?
 c_puag|พวกนี้ลดครึ่งราคา|pûag née lód krûeng raa-kaa|These are half price.
-c_tangtii|ทั้งที่กินแล้ว_ก็ยังหิวอยู่|táng-têe gin láew gôh yang hǐu yùu|I’ve eaten, and I’m still hungry.
+c_tangtii|ทั้งที่กินแล้ว ก็ยังหิวอยู่|táng-têe gin láew, gôh yang hǐu yùu|I’ve eaten, and I’m still hungry.
 c_tangtii|เขาไม่ใส่หมวกทั้งที่แดดแรง|káo mâi sài mùag táng-têe dàed raeng|She isn’t wearing a hat, though the sun’s so strong.
 c_peua|ซื้อข้าวเผื่อผมด้วยนะ|súe kâaw pùea phǒm dûay ná|Get me some food too, would you?
 c_peua|เผื่อเวลารถติดด้วย|pùea way-laa ród-dtìd dûay|Allow extra time for traffic.

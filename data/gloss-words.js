@@ -58,6 +58,16 @@ sâo-sâo|เศร้าๆ|a bit sad
 lég-lég|เล็กๆ|small; little
 dang-dang|ดังๆ|loudly
 ngâai-ngâai|ง่ายๆ|simple; simply
+hîng|หิ้ง|shelf on the wall
+chá-níd|ชนิด|kind; type
+sàb-daa|สัปดาห์|week
+moh-rá-dòg|มรดก|inheritance
+hǒi|หอย|clam, mussel or oyster
+mái-toh|ไม้โท|the tone mark ้
+mái-èg|ไม้เอก|the tone mark ่
+nám|น้ำ|water; liquid (short in some words)
+dtrùad-sòhb|ตรวจสอบ|check; inspect (formal)
+nág-ban-chee|นักบัญชี|accountant
 laan|ลาน|open ground; yard
 chǒei-chǒei|เฉยๆ|nothing special; just so-so
 `);

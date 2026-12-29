@@ -26,7 +26,6 @@ mâi|ไม่|not
 mâi|ไหม้|burnt; to burn
 mài|ใหม่|new; again
 née|นี้|this
-née|นี่|this; here
 nán|นั้น|that
 nân|นั่น|that; there
 rói|ร้อย|hundred
@@ -340,7 +339,7 @@ nâe-nohn|แน่นอน|certainly
 gà|กะ|with; and
 jâ|จ้ะ|(warm, friendly ending)
 já|จ๊ะ|(warm, friendly ending to a question)
-jáa|จ้า|(warm, friendly ending)
+jâa|จ้า|(warm, friendly ending)
 nâ|น่า|(coaxing ending: “come on”)
 là|ล่ะ|(“and what about…?”)
 lâ|ล่ะ|(“and what about…?”)

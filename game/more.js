@@ -6,26 +6,26 @@ MORE.cafe={eps:{
  keys:{story:'A knock at the door. It’s Pêe Wǎan from the flat below, with a bunch of keys in her hand and dust in her hair. On Friday she left her job in accounts. This morning she took the empty shop at the end of the soi. It used to sell wedding dresses, and somebody has been left behind.',
   intro:L('พี่ลาออกแล้วนะ พี่จะเปิดร้านกาแฟ','pêe laa-òhg láew ná! pêe jà bpòed ráan gaa-fae','I’ve quit my job! I’m going to open a café.'),
   outro:L('ขอบใจนะ พรุ่งนี้มาทาสีกัน นิ่งก็จะช่วย','kòhb-jai ná. prûng-née maa taa-sěe gan. nîng gôh jà chûay','Thank you. Let’s paint tomorrow. Nîng will help too.')},
- beans:{story:'A pick-up stops outside. The man who gets out carries a small brown suitcase, as if it had money in it. It has coffee in it. This is Hia Léng, who sells to half the cafés in the city and doesn’t trust anybody who takes sugar.',
+ beans:{story:'A pick-up stops outside. The man who gets out carries a small brown suitcase, as if it had money in it. It has coffee in it. This is Hia Léng, who sells to half the cafés in the city and doesn’t trust anybody who takes sugar. Keep hia flat when you say it: with a falling tone it’s a very rude word.',
   intro:L('เฮียเล้งมาแล้ว ช่วยพี่ชิมหน่อยนะ','hia léng maa láew! chûay pêe chim nòi ná','Hia Léng is here! Help me taste, will you?'),
   outro:L('กระสอบอยู่ห้องเธอเหรอ โอ๊ย ขอโทษนะ','grà-sòhb yùu hôhng toe rǒe? óhy, kǒh-tôhd ná!','The sacks are in your flat? Oh no, I’m so sorry!')},
  permit:{story:'To sell so much as a cup of tea, the shop needs a permit. The form has nine pages. Pêe Wǎan, who has filled in forms for a living, has spelt her own name wrong. You offer to ring the district office. The music while you wait is one song, and by now you know all of it.',
   intro:L('กรอกคำขอไม่เสร็จสักที ช่วยโทรไปถามหน่อยนะ','gròhg kam-kǒh mâi sèd sàg tee. chûay toh bpai tǎam nòi ná','I’ll never finish this form. Could you ring them and ask?'),
   outro:L('เอกสารครบแล้ว พี่ใส่ชื่อนิ่งเป็นพนักงานด้วย','àyg-gà-sǎan krób láew! pêe sài chûe nîng bpen pá-nág-ngaan dûay','All the documents are here! I put Nîng down as staff, too.')},
  sign:{story:'The café is to be called Wǎan Nói. It means “less sweet”, and also “little Wǎan”, and Pêe Wǎan thought of it in the shower. She ordered the sign over the phone. It’s here now, two metres wide and very handsome. You read it once, then again, slowly.',
-  intro:L('ป้ายมาแล้วครับ ให้ติดตั้งตรงไหนดี','bpâai maa láew khráb! hâi dtìd-dtâng dtrong-nǎi dee?','The sign’s here! Where would you like it put up?'),
+  intro:L('ป้ายมาแล้วครับ ให้ติดตั้งตรงไหนดี','bpâai maa láew khráb! hâi dtìd-dtâng dtrong nǎi dee?','The sign’s here! Where would you like it put up?'),
   outro:L('เสร็จแล้วครับ ไม่เอียงแล้วนะ','sèd láew khráb. mâi iang láew ná','All done. It isn’t crooked any more.')},
  menu:{story:'The paint is dry and the shop looks like a café at last. Dtây and Bee have come to taste the menu. Pêe Wǎan has six drinks, four jars and no labels. “I know what’s in them,” she says. You notice that two of the jars are exactly the same.',
   intro:L('หิวแล้ว วันนี้กินฟรีใช่ไหม','hǐu láew! wan-née gin free châi mái?','I’m starving! It’s all free today, right?'),
   outro:L('โกโก้ใส่เกลือ อร่อยเฉยเลย ขายดีแน่','goh-gôh sài gluea, à-ròi chǒei-loei! kǎai-dee nâe','Cocoa with salt, and it’s actually good! That’ll sell.')},
  cakes:{story:'It’s five in the morning, and the soi smells of butter. Bpâa Nuan has baked in the lane behind the market for thirty years, and she’s fast, cheerful and a little deaf. She has come with a trolley. Then her nephew comes with another trolley.',
-  intro:L('ขนมมาแล้วจ้า อบใหม่ๆเลยลูก','kà-nǒm maa láew jáa! òb mài-mài loei lûug','Your cakes are here! Fresh out of the oven, dear.'),
+  intro:L('ขนมมาแล้วจ้า อบใหม่ๆเลยลูก','kà-nǒm maa láew jâa! òb mài-mài loei lûug','Your cakes are here! Fresh out of the oven, dear.'),
   outro:L('เหลือสี่ชิ้นเองเหรอ เก่งมากลูก','lǔea sèe chín ayng rǒe? gèng mâag lûug!','Only four left? Well done, dear!')},
  inspect:{story:'Khun Sù-daa from the district office is exactly on time. She has a clipboard, a very straight back and new glasses that she isn’t used to yet. Pêe Wǎan has cleaned the shop three times since midnight. Everything is ready, apart from the things she has just remembered.',
   intro:L('สวัสดีค่ะ ดิฉันมาตรวจร้านค่ะ','sà-wàd-dee khâ. dì-chǎn maa dtrùad ráan khâ','Good morning. I’ve come to inspect the shop.'),
   outro:L('ผ่านค่ะ ใบอนุญาตออกในสามวันนะคะ','pàan khâ. bai-à-nú-yâad òhg nai sǎam wan ná khá','You’ve passed. The permit will be ready in three days.')},
- opening:{story:'The permit is on the wall. A monk has chosen the lucky time, which is 9.09. There’s a ribbon, and a queue that goes round the corner. At 9.08 every light in the soi goes out.',
-  intro:L('ไฟดับ ทำยังไงดี อีกนาทีเดียวก็ฤกษ์แล้ว','fai-dàb! tam yang-ngai dee? ìig naa-tee diaw gôh rôeg láew!','The power’s off! What do we do? It’s the lucky time in one minute!'),
+ opening:{story:'The permit is on the wall. A monk has chosen the lucky time, which is 9.09. There’s a ribbon, and a queue that goes round the corner. At 9.08 every light in the shop goes out.',
+  intro:L('ไฟดับ ทำยังไงดี อีกนาทีเดียวก็ถึงฤกษ์แล้ว','fai-dàb! tam yang-ngai dee? ìig naa-tee diaw gôh tǔeng rôeg láew!','The power’s off! What do we do? It’s the lucky time in one minute!'),
   outro:L('วันแรกผ่านไปแล้ว พี่ไม่มีแรงยืนเลย','wan râeg pàan bpai láew. pêe mâi mee raeng yuen loei','That’s the first day done. I can hardly stand up.')},
  review:{story:'A message has come from a food page with two hundred thousand followers: “Visiting today. Won’t say when.” By ten o’clock Pêe Wǎan has suspected everybody. A man in dark glasses is taking photos of the ceiling. A quiet young woman asks if there’s a table, and Pêe Wǎan hands her an apron.',
   intro:L('เอ่อ ให้ล้างแก้วใบไหนก่อนคะ','òe… hâi láang gâew bai nǎi gòhn khá?','Um… which cup should I wash first?'),
@@ -85,7 +85,7 @@ scenes:{
   ['Something cold lands on your head. You look up. Tell her what’s wrong.',
    L('มีน้ำหยดจากเพดานครับ','mee náam yòd jàag pay-daan khráb','There’s water dripping from the ceiling.'),
    [L('มีน้ำหยดจากผนังครับ','mee náam yòd jàag pà-nǎng khráb','There’s water dripping from the wall.'),'The wall is beside you. This came from above: pay-daan.'],
-   [L('มีฝุ่นหยดจากเพดานครับ','mee fùn yòd jàag pay-daan khráb','There’s dust dripping from the ceiling.'),'fùn is dust. What fell on you was wet: nám.']],
+   [L('มีฝุ่นหยดจากเพดานครับ','mee fùn yòd jàag pay-daan khráb','There’s dust dripping from the ceiling.'),'fùn is dust. What fell on you was wet: náam.']],
   ['wan',L('โอ๊ย สัญญาไม่ได้บอกเรื่องนี้','óhy! sǎn-yaa mâi dâai bòhg rûeang née','Oh no! The contract didn’t say anything about that.')],
   ['She’s holding the contract, and it’s for three years. Ask what she has paid.',
    L('มัดจำไปเท่าไหร่ครับ','mád-jam bpai tâo-rài khráb?','How much deposit have you paid?'),
@@ -107,7 +107,7 @@ scenes:{
    L('ขอตัวอย่างกลับบ้านได้ไหมครับ','kǒh dtua-yàang glàb bâan dâai mái khráb?','Could I take a sample home?'),
    [L('ขอกระสอบกลับบ้านได้ไหมครับ','kǒh grà-sòhb glàb bâan dâai mái khráb?','Could I take a sack home?'),'A grà-sòhb is sixty kilos. For a little to try, ask for a dtua-yàang.'],
    [L('เอาตัวอย่างมา','ao dtua-yàang maa!','Give me a sample!'),'Clear, but rude to someone you’ve just met. kǒh and dâai mái make it a request.']],
-  ['leng',L('ได้สิ ลูกค้าเฮียชิมก่อนทุกคน','dâai sì. lûug-káa hia chim gòhn túg khon','Of course. All my customers taste first.')],
+  ['leng',L('ได้สิ ลูกค้าเฮียทุกคนต้องชิมก่อน','dâai sì. lûug-káa hia túg khon dtông chim gòhn','Of course. All my customers have to taste first.')],
   ['He names a price. Pêe Wǎan goes pale and looks at you. Say something.',
    L('ขายส่งลดอีกนิดได้ไหมครับ','kǎai-sòng lód ìig níd dâai mái khráb?','Could you take a bit more off, as it’s wholesale?'),
    [L('ขายส่งแพงอีกนิดได้ไหมครับ','kǎai-sòng paeng ìig níd dâai mái khráb?','Could you make it a bit more expensive?'),'paeng is expensive. You want lód, bring it down.'],
@@ -139,14 +139,14 @@ scenes:{
   ['The café is called Wǎan Nói. The sign says หวานหน่อย, wǎan nòi, “rather sweet”. Break it to Pêe Wǎan gently.',
    L('พี่ ป้ายสะกดผิดครับ','pêe, bpâai sà-gòd pìd khráb','Pêe, the sign’s spelt wrong.'),
    [L('พี่ ป้ายเอียงครับ','pêe, bpâai iang khráb','Pêe, the sign’s crooked.'),'iang is crooked. That comes later. The trouble now is the spelling: sà-gòd.'],
-   [L('ขออภัยในความไม่สะดวกครับ','kǒh à-pai nai kwaam mâi sà-dùag khráb','We apologise for any inconvenience.'),'That’s what notices say. Pêe Wǎan needs a person, not a notice.']],
+   [L('ขออภัยในความไม่สะดวกครับ','kǒh-à-pai nai kwaam mâi sà-dùag khráb','We apologise for any inconvenience.'),'That’s what notices say. Pêe Wǎan needs a person, not a notice.']],
   ['wan',L('หวานหน่อย พี่สั่งทำว่าหวานน้อยนะ','wǎan-nòi?! pêe sàng-tam wâa wǎan-nói ná!','“Rather sweet”?! I ordered “less sweet”!')],
-  ['eg',L('เกินมาตัวเดียวเองครับ','goen maa dtua diaw ayng khráb','It’s only one letter too many.')],
+  ['eg',L('เกินมาตัวเดียว แล้วไม้โทก็เป็นไม้เอกครับ','goen maa dtua diaw, láew mái-toh gôh bpen mái-èg khráb','There’s one letter too many, and the tone mark is the wrong one.')],
   ['A new sign takes two weeks. Châang Èg is holding a screwdriver and smiling. Ask him to take the extra letter off.',
    L('ช่างเอาตัวอักษรนี้ออกได้ไหมครับ','châang ao dtua-àg-sǒhn née òhg dâai mái khráb?','Could you take this letter off?'),
    [L('ช่างเอาโลโก้นี้ออกได้ไหมครับ','châang ao loh-gôh née òhg dâai mái khráb?','Could you take this logo off?'),'loh-gôh is the little cup in the corner. A letter is dtua-àg-sǒhn.'],
    [L('ช่างเอาตัวอักษรนี้มาอีกได้ไหมครับ','châang ao dtua-àg-sǒhn née maa ìig dâai mái khráb?','Could you bring another of this letter?'),'maa ìig brings more. To take it off: ao… òhg.']],
-  ['eg',L('ได้ครับ แล้วทาสีแบบใหม่ให้เลย','dâai khráb. láew taa-sěe bàeb mài hâi loei','I can. And I’ll paint it in a new design.')],
+  ['eg',L('ได้ครับ แล้วทาสีแบบใหม่ให้เลย','dâai khráb. láew taa-sěe bàeb mài hâi loei','I can. And I’ll repaint it properly, in a new design.')],
   ['wan',L('ขนาดไม่เท่ากันแล้ว แต่น่ารักดี','kà-nàad mâi tâo gan láew, dtàe nâa-rág dee','The sizes don’t match now, but it’s rather cute.')],
   ['He’s holding the letter ห and wants to throw it away. It’s also the first letter of hôhng-náam, toilet. Suggest something.',
    L('ติดที่ประตูห้องน้ำดีไหมครับ','dtìd têe bprà-dtuu hôhng-náam dee mái khráb?','How about putting it on the toilet door?'),
@@ -169,7 +169,7 @@ scenes:{
    [L('นี่น้ำตาล ไม่ใช่เกลือ','nêe nám-dtaan, mâi châi gluea','This is sugar, not salt.'),'The other way round. gluea is what the sea is full of.'],
    [L('นี่แป้ง ไม่ใช่น้ำตาล','nêe bpâeng, mâi châi nám-dtaan','This is flour, not sugar.'),'bpâeng is flour, and it doesn’t taste of the sea.']],
   ['dtay',L('เฮ้ย แต่โกโก้แก้วนี้อร่อยมาก','hóei! dtàe goh-gôh gâew née à-ròi mâag','Hey! But this cocoa’s really good.')],
-  ['wan',L('จริงเหรอ ใส่เกลือเหมือนกันนะ','jing rǒe? sài gluea mǔean gan ná','Really? There’s salt in that one too.')],
+  ['wan',L('จริงเหรอ ใส่เกลือเหมือนกันนะ','jing rǒe? sài gluea mǔean-gan ná','Really? There’s salt in that one too.')],
   ['Everyone tries it. It’s wonderful. Pêe Wǎan has picked up a pen. Say what she should do.',
    L('ตั้งราคาเลยครับ ขายดีแน่','dtâng-raa-kaa loei khráb, kǎai-dee nâe','Set a price now. It’s sure to sell well.'),
    [L('ต่อราคาเลยครับ ขายดีแน่','dtòh-raa-kaa loei khráb, kǎai-dee nâe','Haggle now. It’s sure to sell well.'),'dtòh-raa-kaa is what the buyer does. The seller sets the price: dtâng-raa-kaa.'],
@@ -208,10 +208,10 @@ scenes:{
    [L('หุ่นน่ะพี่','hùn nâ pêe','It’s a dummy, mate.'),'pêe and nâ are too close for an officer you’ve just met.']],
   ['suda',L('…','…','…')],
   ['suda',L('ค่ะ แล้วตัวนี้ล่ะคะ','khâ. láew dtua née lâ khá?','I see. And what about this one?')],
-  ['wan',L('กรี๊ด แมลงสาบ','gríd! má-laeng-sàab!','Eek! A cockroach!')],
+  ['wan',L('กรี๊ด แมลงสาบ','gréed! má-laeng-sàab!','Eek! A cockroach!')],
   ['It isn’t moving. You pick it up. It’s plastic. Góhf, who brings the parcels, leaves them everywhere for a joke. Tell Khun Sù-daa.',
    L('ของเล่นครับ ไม่ใช่แมลงสาบจริง','kǒhng lên khráb, mâi châi má-laeng-sàab jing','It’s a toy, not a real cockroach.'),
-   [L('ของเล่นครับ อร่อยมาก','kǒhng lên khráb, à-ròi mâag','It’s a toy. It’s delicious.'),'a-ròi is for food. Not a word she wants to hear just now.'],
+   [L('ของเล่นครับ อร่อยมาก','kǒhng lên khráb, à-ròi mâag','It’s a toy. It’s delicious.'),'à-ròi is for food. Not a word she wants to hear just now.'],
    [L('แมลงสาบจริงครับ ไม่ใช่ของเล่น','má-laeng-sàab jing khráb, mâi châi kǒhng lên','It’s a real cockroach, not a toy.'),'The wrong way round, and it would cost you a fine.']],
   ['suda',L('ปรับปรุงหนึ่งอย่างค่ะ ติดป้ายห้ามสูบบุหรี่','bpràb-bprung nùeng yàang khâ, dtìd bpâai hâam-sùub-bù-rèe','One improvement, please: put up a no-smoking sign.')],
   ['wan',L('ไม่มีค่าปรับใช่ไหมคะ','mâi mee kâa-bpràb châi mái khá?','There’s no fine, is there?')]]},
@@ -221,7 +221,7 @@ scenes:{
   ['The noodle stall next door has its fan on. So it’s only the café. Say where to look.',
    L('ลองดูที่เบรกเกอร์ก่อน','lohng duu têe bràyg-gôe gòhn','Try the circuit breaker first.'),
    [L('ลองดูที่คิวอาร์โค้ดก่อน','lohng duu têe kiw-aa-kóhd gòhn','Try the QR code first.'),'kiw-aa-kóhd is for paying. The power comes through the bràyg-gôe.'],
-   [L('กรุณาตรวจสอบเบรกเกอร์ค่ะ','gà-rú-naa dtrùad sòhb bràyg-gôe khâ','Kindly inspect the circuit breaker.'),'Khun Sù-daa might say so. Dtây needs something shorter.']],
+   [L('กรุณาตรวจสอบเบรกเกอร์ครับ','gà-rú-naa dtrùad-sòhb bràyg-gôe khráb','Kindly inspect the circuit breaker.'),'Khun Sù-daa might say so. Dtây needs something shorter.']],
   ['dtay',L('เจอแล้ว ไฟมาแล้ว','joe láew! fai maa láew!','Found it! The power’s back!')],
   ['wan',L('ตัดริบบิ้นเลย เชิญค่ะเชิญ','dtàd-ríb-bîn loei! choen khâ choen!','Cut the ribbon! Come in, everyone, come in!')],
   ['People surge forward from three sides. Speak to the customers, politely.',
@@ -268,7 +268,7 @@ scenes:{
   ['Forty baht. It’s less than a salted cocoa. She’s waiting for your face. Say something.',
    L('มีกำไรแล้ว ต้องฉลองครับ','mee gam-rai láew, dtông chà-lǒhng khráb!','It’s a profit. We have to celebrate!'),
    [L('มีกำไรแล้ว เจ๊งแน่ครับ','mee gam-rai láew, jéng nâe khráb!','It’s a profit. We’ll go bust for sure!'),'jéng is when the shop closes for good. This is good news.'],
-   [L('ขอแสดงความยินดีกับผู้ประกอบการครับ','kǒh sà-daeng kwaam yin-dee gàb pûu-bprà-gòhb-gaan khráb','Congratulations to the business owner.'),'That’s for a speech with a microphone. She’s your friend.']],
+   [L('ขอแสดงความยินดีกับผู้ประกอบการครับ','kǒh sà-daeng kwaam-yin-dee gàb pûu-bprà-gòhb-gaan khráb','Congratulations to the business owner.'),'That’s for a speech with a microphone. She’s your friend.']],
   ['wan',L('ฉลองด้วยเงินสี่สิบบาทเนี่ยนะ','chà-lǒhng dûay ngoen sèe sìb bàad nîa ná?','Celebrate with forty baht?')],
   ['leng',L('เฮียลงทุนกาแฟให้ ไม่คิดเงิน','hia long-tun gaa-fae hâi. mâi kíd ngoen','I’ll put in the coffee. No charge.')],
   ['nuan',L('ป้าไม่เข้าใจผิดแล้วนะ สิบกล่องพอดี','bpâa mâi kâo-jai-pìd láew ná. sìb glòhng poh-dee!','I haven’t got it wrong this time. Exactly ten boxes!')],
@@ -430,7 +430,7 @@ k_paaganbpuean|pâa (cloth) + gan (keep out) + bpûean (dirty).
 k_roek|People ask a monk or a fortune teller for one before a wedding, a move or an opening.
 k_ngoenyoi|What you get back after paying is ngoen-tohn.
 k_hok|It sounds exactly like hòg, six.
-k_rohngrian|One tone away from rohng-rian, school.
+k_rohngrian|Close to rohng-rian (โรงเรียน), school, but both the tone and the “oh” are different.
 k_kaojaipit|kâo-jai (understand) + pìd (wrong).
 k_kidleek|krûeang (machine) + kíd-lâyg (do sums).`;
 (MORE.gloss??=[]).push(`
@@ -452,8 +452,8 @@ ká-naen|คะแนน|marks; score
 laa-bpùay|ลาป่วย|take sick leave
 may|เมล์|bus (short for ród-may)
 nâe|แน่ะ|(shows you’re impressed or surprised)
-gríd|กรี๊ด|eek; scream
-dtrong-nǎi|ตรงไหน|where exactly
+gréed|กรี๊ด|eek; scream
+dtrong nǎi|ตรงไหน|where exactly
 saeng|แซง|push in; overtake
 mòh|เหมาะ|suitable
 tam-má-daa|ธรรมดา|ordinary
@@ -566,7 +566,7 @@ MORE.cafeChapters=[
   ['',[['แม่','mâe'],['ส่ง','sòng'],['ทะเบียนบ้าน','tá-bian-bâan'],['มา','maa'],['จาก','jàag'],['เชียงใหม่','chiang-mài'],'.',['แม่','mâe'],['ส่ง','sòng'],['น้ำพริก','nám-príg'],['มา','maa'],['ด้วย','dûay']],'Mum sent the house registration from Chiang Mai. She sent chilli dip as well.'],
   ['',[['ใบอนุญาต','bai-à-nú-yâad'],['ออก','òhg'],['ช้า','cháa'],['เพราะ','próh'],['มี','mee'],['กฎ','gòd'],['เยอะ','yóe']],'The permit is slow because there are so many rules.'],
   ['',[['กฎ','gòd'],['ข้อ','kôh'],['หนึ่ง','nùeng'],['บอก','bòhg'],['ว่า','wâa'],['ต้อง','dtông'],['กรอก','gròhg'],['ชื่อ','chûe'],['พนักงาน','pá-nág-ngaan']],'One rule says you have to fill in the names of the staff.'],
-  ['',[['ฉัน','chǎn'],['ไม่','mâi'],['มี','mee'],['พนักงาน','pá-nág-ngaan'],',',['เลย','loei'],['กรอก','gròhg'],['ว่า','wâa'],['คุณ','khun'],['นิ่ง','nîng']],'I haven’t got any staff, so I put “Khun Nîng”.'],
+  ['',[['ฉัน','chǎn'],['มี','mee'],['พนักงาน','pá-nág-ngaan'],['แค่','kâe'],['คน','khon'],['เดียว','diaw'],',',['เลย','loei'],['กรอก','gròhg'],['ชื่อ','chûe'],['คุณ','khun'],['นิ่ง','nîng'],['ด้วย','dûay']],'I’ve only got one member of staff, so I put down Khun Nîng as well.'],
   ['',[['หวัง','wǎng'],['ว่า','wâa'],['เจ้าหน้าที่','jâo-nâa-têe'],['จะ','jà'],['ไม่','mâi'],['ถาม','tǎam']],'I hope the officer won’t ask.'],
   ['',[['ถ้า','tâa'],['คุณ','khun'],['สุดา','sù-daa'],['อนุมัติ','à-nú-mád'],',',['ฉัน','chǎn'],['จะ','jà'],['ติดต่อ','dtìd-dtòh'],['เพื่อน','pûean'],['ทุก','túg'],['คน','khon'],['เลย','loei']],'If Khun Sù-daa approves it, I’ll get in touch with every friend I have.']],
   q:[['What came with the house registration?','Chilli dip','A letter from the bank','Money for the shop','A photo of her mother'],
@@ -593,7 +593,7 @@ MORE.cafeChapters=[
   ['',[['วันนี้','wan-née'],['เรา','rao'],['ชิม','chim'],['เครื่องดื่ม','krûeang-dùem'],['ทั้ง','táng'],['เมนู','may-nuu']],'Today we tasted every drink on the menu.'],
   ['',[['กาแฟดำ','gaa-fae-dam'],['ดี','dee'],'.',['ชาเย็น','chaa-yen'],['ไม่','mâi'],['ดี','dee'],['เลย','loei']],'The black coffee was good. The iced tea was not good at all.'],
   ['',[['เมล็ดกาแฟ','má-léd-gaa-fae'],['คั่ว','kûa'],['ใหม่ๆ','mài-mài'],',',['กลิ่น','glìn'],['หอม','hǒhm'],['ทั้ง','táng'],['ร้าน','ráan']],'The beans are freshly roasted, and the whole shop smells of them.'],
-  ['',[['รสชาติ','ród-châad'],['เหมือน','mǔean'],['น้ำ','náam'],['ทะเล','tá-lay'],'.',['ฉัน','chǎn'],['งง','ngong'],['มาก','mâag']],'It tasted like sea water. I was very confused.'],
+  ['',[['ชาเย็น','chaa-yen'],['รสชาติ','ród-châad'],['เหมือน','mǔean'],['น้ำ','náam'],['ทะเล','tá-lay'],'.',['ฉัน','chǎn'],['งง','ngong'],['มาก','mâag']],'The iced tea tasted like sea water. I was very confused.'],
   ['',[['ฉัน','chǎn'],['ตวง','dtuang'],['ทุก','túg'],['อย่าง','yàang'],['ตาม','dtaam'],['สูตร','sùud'],['ของ','kǒhng'],['แม่','mâe']],'I measured everything by my mum’s recipe.'],
   ['',[['ส่วนผสม','sùan-pà-sǒm'],['มี','mee'],['แค่','kâe'],['ชา','chaa'],',',['นมข้น','nom-kôn'],['แล้ว','láew'],['ก็','gôh'],['น้ำตาล','nám-dtaan']],'The only ingredients are tea, condensed milk and sugar.'],
   ['',[['แต่','dtàe'],['น้ำตาล','nám-dtaan'],['ของ','kǒhng'],['ฉัน','chǎn'],['คือ','kue'],['เกลือ','gluea']],'But my sugar was salt.'],
@@ -642,7 +642,7 @@ MORE.cafeChapters=[
   ['',[['แล้ว','láew'],['เธอ','toe'],['ก็','gôh'],['ถาม','tǎam'],['หา','hǎa'],['ใบรับรองแพทย์','bai-ráb-rohng-pâed'],['ของ','kǒhng'],['คุณ','khun'],['นิ่ง','nîng']],'Then she asked for Khun Nîng’s medical certificate.'],
   ['',[['ฉัน','chǎn'],['พูด','pûud'],['ไม่','mâi'],['ออก','òhg'],'.',['เพื่อนบ้าน','pûean-bâan'],['เลย','loei'],['พูด','pûud'],['แทน','taen']],'I couldn’t speak, so my neighbour spoke for me.'],
   ['',[['คุณ','khun'],['สุดา','sù-daa'],['มอง','mohng'],['หุ่น','hùn'],'.',['หุ่น','hùn'],['ก็','gôh'],['มอง','mohng'],['คุณ','khun'],['สุดา','sù-daa']],'Khun Sù-daa looked at the dummy. The dummy looked at Khun Sù-daa.'],
-  ['',[['ฉัน','chǎn'],['เห็น','hěn'],['แมลงสาบ','má-laeng-sàab'],['บน','bon'],['โต๊ะ','dtó'],',',['แล้ว','láew'],['ก็','gôh'],['กรี๊ด','gríd']],'I saw a cockroach on the table, and I screamed.'],
+  ['',[['ฉัน','chǎn'],['เห็น','hěn'],['แมลงสาบ','má-laeng-sàab'],['บน','bon'],['โต๊ะ','dtó'],',',['แล้ว','láew'],['ก็','gôh'],['กรี๊ด','gréed']],'I saw a cockroach on the table, and I screamed.'],
   ['',[['แมลงสาบ','má-laeng-sàab'],['เป็น','bpen'],['ของ','kǒhng'],['เล่น','lên'],['ที่','têe'],['น้อง','nóhng'],['กอล์ฟ','góhf'],['วาง','waang'],['ไว้','wái']],'The cockroach was a toy that Nóhng Góhf had left there.'],
   ['',[['คุณ','khun'],['สุดา','sù-daa'],['ยิ้ม','yím'],['นิดเดียว','níd-diaw'],'.',['ฉัน','chǎn'],['เห็น','hěn'],['นะ','ná']],'Khun Sù-daa smiled, just a little. I saw it.'],
   ['',[['เรา','rao'],['ผ่าน','pàan'],['แล้ว','láew'],'!',['ไม่','mâi'],['มี','mee'],['ค่าปรับ','kâa-bpràb']],'We passed! There’s no fine.'],
@@ -660,8 +660,8 @@ MORE.cafeChapters=[
   ['',[['เต้','dtây'],['วิ่ง','wîng'],['ไป','bpai'],['เปิด','bpòed'],['เบรกเกอร์','bràyg-gôe'],'.',['เรา','rao'],['ตัดริบบิ้น','dtàd-ríb-bîn'],['ทัน','tan'],['พอดี','poh-dee']],'Dtây ran to the circuit breaker. We cut the ribbon just in time.'],
   ['',[['คน','khon'],['ต่อคิว','dtòh-kiw'],['ยาว','yaao'],['ถึง','tǔeng'],['หน้า','nâa'],['วัด','wád']],'The queue went all the way to the temple.'],
   ['',[['ลุง','lung'],['ชัย','chai'],['จ่าย','jàai'],['แบงก์','báeng'],['พัน','pan'],'.',['ร้าน','ráan'],['ไม่','mâi'],['มี','mee'],['เงินย่อย','ngoen-yôi']],'Lung Chai paid with a thousand-baht note. We had no change.'],
-  ['',[['เขา','kǎo'],['จอด','jòhd'],['แท็กซี่','tág-sêe'],['ใต้','dtâi'],['ป้าย','bpâai'],['ห้าม','hâam'],['จอด','jòhd'],',',['เลย','loei'],['ต้อง','dtông'],['จ่าย','jàai'],['ค่าปรับ','kâa-bpràb'],['ด้วย','dûay']],'He’d parked his taxi under a no-parking sign, so he had a fine to pay as well.'],
   ['',[['เขา','kǎo'],['เลย','loei'],['เลี้ยง','líang'],['กาแฟ','gaa-fae'],['ทุก','túg'],['คน','khon'],['ใน','nai'],['คิว','kiw']],'So he bought coffee for everybody in the queue.'],
+  ['',[['เขา','kǎo'],['จอด','jòhd'],['แท็กซี่','tág-sêe'],['ใต้','dtâi'],['ป้าย','bpâai'],['ห้าม','hâam'],['จอด','jòhd'],',',['เลย','loei'],['ต้อง','dtông'],['จ่าย','jàai'],['ค่าปรับ','kâa-bpràb'],['ด้วย','dûay']],'He’d parked his taxi under a no-parking sign, so he had a fine to pay as well.'],
   ['',[['หลัง','lǎng'],['จาก','jàag'],['นั้น','nán'],['ทุก','túg'],['คน','khon'],['ใช้','chái'],['คิวอาร์โค้ด','kiw-aa-kóhd'],'.',['ฉัน','chǎn'],['ดีใจ','dee-jai'],['มาก','mâag']],'After that everyone used the QR code. I was so glad.'],
   ['',[['ออเดอร์','oh-dôe'],['เข้า','kâo'],['ไม่','mâi'],['หยุด','yùd'],'.',['เพื่อนบ้าน','pûean-bâan'],['เสิร์ฟ','sòef'],['เร็ว','reo'],['มาก','mâag']],'The orders kept coming. My neighbour served very fast.'],
   ['',[['ฉัน','chǎn'],['ตวง','dtuang'],['นมข้น','nom-kôn'],['มือ','mue'],['สั่น','sàn'],['เลย','loei']],'My hands shook as I measured out the condensed milk.'],
@@ -679,7 +679,7 @@ MORE.cafeChapters=[
   ['',[['เรื่อง','rûeang'],['แรก','râeg'],',',['ผู้ชาย','pûu-chaai'],['แว่น','wâen'],['ดำ','dam'],['คือ','kue'],['ลุง','lung'],['ชัย','chai'],',',['ไม่','mâi'],['ใช่','châi'],['คน','khon'],['เขียน','kǐan'],['รีวิว','ree-wiw']],'The first: the man in dark glasses was Lung Chai, not a reviewer.'],
   ['',[['ลุง','lung'],['แอบ','àeb'],['ถ่าย','tàai'],['เพดาน','pay-daan'],['เพราะ','próh'],['ชอบ','chôhb'],['สี','sěe']],'He was sneaking photos of the ceiling because he liked the colour.'],
   ['',[['เรื่อง','rûeang'],['ที่','têe'],['สอง','sǒng'],',',['พนักงาน','pá-nág-ngaan'],['ใหม่','mài'],['มี','mee'],['ผู้ติดตาม','pûu-dtìd-dtaam'],['สอง','sǒng'],['แสน','sǎen'],['คน','khon']],'The second: my new assistant has two hundred thousand followers.'],
-  ['',[['น้อง','nóhng'],['ติดต่อ','dtìd-dtòh'],['มา','maa'],['ก่อน','gòhn'],['แล้ว','láew'],',',['แต่','dtàe'],['ฉัน','chǎn'],['ไม่','mâi'],['ได้','dâai'],['อ่าน','àan']],'She’d got in touch beforehand, but I hadn’t read it.'],
+  ['',[['น้อง','nóhng'],['ติดต่อ','dtìd-dtòh'],['มา','maa'],['ก่อน','gòhn'],['แล้ว','láew'],',',['แต่','dtàe'],['ไม่','mâi'],['ได้','dâai'],['บอก','bòhg'],['ว่า','wâa'],['จะ','jà'],['มา','maa'],['กี่','gèe'],['โมง','mohng']],'She’d got in touch beforehand, but didn’t say what time she’d come.'],
   ['',[['น้อง','nóhng'],['มุก','múg'],['ล้าง','láang'],['แก้ว','gâew'],['สอง','sǒng'],['ชั่วโมง','chûa-mohng'],'.',['ไม่','mâi'],['บ่น','bòn'],',',['ไม่','mâi'],['ร้องเรียน','róhng-rian']],'Nóhng Múg washed cups for two hours. She didn’t grumble or complain.'],
   ['',[['ถุงมือ','tǔng-mue'],['ก็','gôh'],['ไม่','mâi'],['ขอ','kǒh']],'She didn’t even ask for gloves.'],
   ['',[['ฉัน','chǎn'],['ให้','hâi'],['ทิป','tíb'],['ห้า','hâa'],['สิบ','sìb'],['บาท','bàad'],'.',['ตอนนี้','dtohn-née'],['อาย','aai'],['มาก','mâag']],'I gave her a fifty-baht tip. I’m very embarrassed now.'],
@@ -710,7 +710,7 @@ MORE.cafeChapters=[
   ['',[['เต้','dtây'],['ทำ','tam'],['โกโก้','goh-gôh'],['หก','hòg'],['ใส่','sài'],['คิวอาร์โค้ด','kiw-aa-kóhd']],'Dtây spilt cocoa on the QR code.'],
   ['',[['ใน','nai'],['กล่อง','glòhng'],['ทิป','tíb'],['มี','mee'],['แต่','dtàe'],['คำชม','kam-chom'],'.',['น้อง','nóhng'],['มุก','múg'],['เขียน','kǐan'],['ใส่','sài'],['กระดาษ','grà-dàad'],['ไว้','wái']],'There was nothing but compliments in the tip box. Nóhng Múg had written them on bits of paper.'],
   ['',[['ผู้ติดตาม','pûu-dtìd-dtaam'],['ของ','kǒhng'],['น้อง','nóhng'],['มุก','múg'],['แนะนำ','náe-nam'],['เพื่อน','pûean'],['ให้','hâi'],['มา','maa'],['ด้วย','dûay']],'Nóhng Múg’s followers recommended us to their friends.'],
-  ['',[['เพื่อนบ้าน','pûean-bâan'],['ไม่','mâi'],['ได้','dâai'],['ลงทุน','long-tun'],['เป็น','bpen'],['เงิน','ngoen'],'.',['เขา','kǎo'],['ลงทุน','long-tun'],['เป็น','bpen'],['แรง','raeng']],'My neighbour didn’t invest money. They invested hard work.'],
+  ['',[['เพื่อนบ้าน','pûean-bâan'],['ไม่','mâi'],['ได้','dâai'],['ลงทุน','long-tun'],['ด้วย','dûay'],['เงิน','ngoen'],',',['แต่','dtàe'],['ลงทุน','long-tun'],['ด้วย','dûay'],['แรง','raeng']],'My neighbour didn’t invest money. They invested hard work.'],
   ['',[['ฉัน','chǎn'],['เลย','loei'],['ขอ','kǒh'],['ให้','hâi'],['เขา','kǎo'],['เป็น','bpen'],['หุ้นส่วน','hûn-sùan']],'So I asked them to be my partner.'],
   ['',[['เรา','rao'],['เอา','ao'],['กำไร','gam-rai'],['สี่','sèe'],['สิบ','sìb'],['บาท','bàad'],['ใส่','sài'],['กรอบ','gròhb'],',',['แขวน','kwǎen'],['ไว้','wái'],['บน','bon'],['ผนัง','pà-nǎng']],'We put the forty baht in a frame and hung it on the wall.'],
   ['',[['หน้า','nâa'],['สุดท้าย','sùd-táai'],['ของ','kǒhng'],['สมุด','sà-mùd'],['เล่ม','lêm'],['นี้','née'],['หุ้นส่วน','hûn-sùan'],['เขียน','kǐan'],['เอง','ayng']],'My partner is writing the last page of this notebook.'],
@@ -1602,13 +1602,15 @@ MORE.tutorAsk=[
 {th:'วันนี้ไปสายนะ',rom:'wan-née bpai-sǎai ná',en:'I’ll be late today',say:'Is this a natural message to a friend?'},
 {th:'น่าจะคิดเงินผิดนะครับ',rom:'nâa-jà kíd ngoen pìd ná khráb',en:'I think the bill is wrong',say:'Is this polite enough to a waiter?'},
 {th:'รบกวนด้วยนะครับ',rom:'rób-guan dûay ná khráb',en:'Sorry to trouble you, and thank you',say:'Is this right to say before someone does you a favour?'},
-{th:'บริการ งง นิดหน่อย',rom:'bòh-rí-gaan ngong níd-nòi',en:'service a bit confused',say:'On a café sign, is this funny, or does it read as a mistake?'},
-{th:'ขอชดเชยให้',rom:'kǒh chód-choey hâi',en:'let us make it up to you',say:'Would café staff say this, or is it too official?'},
+{th:'บริการ งง นิดหน่อย',rom:'boh-rí-gaan ngong níd-nòi',en:'service a bit confused',say:'On a café sign, is this funny, or does it read as a mistake?'},
+{th:'ขอชดเชยให้',rom:'kǒh chód-choei hâi',en:'let us make it up to you',say:'Would café staff say this, or is it too official?'},
 {th:'ผู้ประกอบการ',rom:'pûu-bprà-gòhb-gaan',en:'business owner',say:'Do people say this aloud, or only write it?'},
 {th:'สัปดาห์',rom:'sàb-daa',en:'week',say:'Is this how people say it, or sàb-bpà-daa?'},
 {th:'มรดก',rom:'moh-rá-dòg',en:'inheritance',say:'Is this how it is read aloud?'},
-{th:'หอย',rom:'hǒi',en:'shellfish',say:'Is “shellfish” the right everyday meaning, and is it safe to teach on its own?'},
+{th:'หอย',rom:'hǒi',en:'clam, mussel or oyster',say:'Is this the right everyday meaning, and is it safe to teach on its own?'},
 {th:'แกล้ง',rom:'glâeng',en:'tease; pick on',say:'Does it mean teasing, or something meaner?'},
+{th:'เมตร',rom:'máyd',en:'metre',say:'Do you say this high (máyd) or falling (mâyd)?'},
+{th:'เฮีย',rom:'hia',en:'older brother (Thai-Chinese)',say:'A man in the café story is called เฮียเล้ง. Is that friendly enough?'},
 ];
 // CONTENT ONLY. "Everyday or formal?": the same thing said to a friend, to someone you're polite with, and to an official.
 // MORE.formalWords: what to compare. id, title, note
@@ -1627,11 +1629,11 @@ MORE.formalWords=[
  {id:'me',title:'You and I',note:'Friends often call themselves rao. Leaving “I” out altogether is polite nearly everywhere.'},
  {id:'do',title:'Shops and offices',note:'Offices have their own words for things you do every day.'}];
 MORE.formal=[
-{id:'pen',w:'ask',en:'Can I borrow a pen?',v:[f('ยืมปากกาหน่อย','yuem bpàag-gaa nòi'),e('ขอยืมปากกาหน่อยครับ','kǒh yuem bpàag-gaa nòi khráb'),o('รบกวนขอยืมปากกาหน่อยได้ไหมครับ','rób-guan kǒh yuem bpàag-gaa nòi dâai mái khráb?')]},
-{id:'wait',w:'ask',en:'Wait a moment.',v:[f('รอแป๊บนึง','roh bpáeb nueng'),e('รอแป๊บนึงนะครับ','roh bpáeb nueng ná khráb'),o('รบกวนรอสักครู่ครับ','rób-guan roh sàg-krûu khráb')]},
+{id:'pen',w:'ask',en:'Can I borrow a pen?',v:[f('ยืมปากกาหน่อย','yuem bpàag-gaa nòi'),e('ขอยืมปากกาหน่อยครับ','kǒh yuem bpàag-gaa nòi khráb'),o('รบกวนขอยืมปากกาหน่อยได้ไหมครับ','rób-guan kǒh yuem bpàag-gaa nòi dâai mái khráb?','a senior official you’ve never met')]},
+{id:'wait',w:'ask',en:'Wait a moment.',v:[f('รอแป๊บนึง','roh bpáeb nueng'),e('รอแป๊บนึงนะครับ','roh bpáeb nueng ná khráb'),o('รบกวนรอสักครู่ครับ','rób-guan roh sàg-krûu khráb','a customer of your company, on the phone')]},
 {id:'check',w:'ask',en:'Could you check this for me?',v:[f('ดูให้หน่อย','duu hâi nòi'),e('ช่วยดูให้หน่อยครับ','chûay duu hâi nòi khráb'),o('รบกวนช่วยตรวจเอกสารให้หน่อยครับ','rób-guan chûay dtrùad àyg-gà-sǎan hâi nòi khráb')]},
-{id:'again',w:'ask',en:'Could you say that again?',v:[f('อะไรนะ','à-rai ná?'),e('พูดอีกทีได้ไหมครับ','pûud ìig tee dâai mái khráb?'),o('รบกวนพูดอีกครั้งได้ไหมครับ','rób-guan pûud ìig kráng dâai mái khráb?')]},
-{id:'slow',w:'ask',en:'Could you speak more slowly?',v:[f('พูดช้าๆ หน่อย','pûud cháa-cháa nòi'),e('พูดช้าๆ หน่อยได้ไหมครับ','pûud cháa-cháa nòi dâai mái khráb?'),o('รบกวนพูดช้าลงหน่อยได้ไหมครับ','rób-guan pûud cháa long nòi dâai mái khráb?')]},
+{id:'again',w:'ask',en:'Could you say that again?',v:[f('อะไรนะ','à-rai ná?'),e('พูดอีกทีได้ไหมครับ','pûud ìig tee dâai mái khráb?'),o('รบกวนพูดอีกครั้งได้ไหมครับ','rób-guan pûud ìig kráng dâai mái khráb?','a director on the phone')]},
+{id:'slow',w:'ask',en:'Could you speak more slowly?',v:[f('พูดช้าๆ หน่อย','pûud cháa-cháa nòi'),e('พูดช้าๆ หน่อยได้ไหมครับ','pûud cháa-cháa nòi dâai mái khráb?'),o('รบกวนพูดช้าลงหน่อยได้ไหมครับ','rób-guan pûud cháa long nòi dâai mái khráb?','a director on the phone')]},
 {id:'quick',w:'ask',en:'Could you be quick?',v:[f('เร็วๆ หน่อย','reo-reo nòi'),e('ขอเร็วหน่อยได้ไหมครับ','kǒh reo nòi dâai mái khráb?'),o('รบกวนช่วยเร่งให้หน่อยได้ไหมครับ','rób-guan chûay rêng hâi nòi dâai mái khráb?')]},
 {id:'aircon',w:'ask',en:'Turn on the air con, please.',v:[f('เปิดแอร์หน่อย','bpòed ae nòi'),e('เปิดแอร์หน่อยได้ไหมครับ','bpòed ae nòi dâai mái khráb?','a taxi driver')]},
 {id:'photo',w:'ask',en:'Could you take a photo for me?',v:[f('ถ่ายรูปให้หน่อย','tàai-rûub hâi nòi'),e('ช่วยถ่ายรูปให้หน่อยได้ไหมครับ','chûay tàai-rûub hâi nòi dâai mái khráb?','a stranger at a viewpoint')]},
@@ -1647,14 +1649,14 @@ MORE.formal=[
 {id:'toilet',w:'know',en:'Where’s the toilet?',v:[f('ห้องน้ำอยู่ไหน','hôhng-náam yùu nǎi?'),e('ห้องน้ำอยู่ไหนครับ','hôhng-náam yùu nǎi khráb?'),o('ไม่ทราบว่าห้องน้ำอยู่ที่ไหนครับ','mâi sâab wâa hôhng-náam yùu têe-nǎi khráb?')]},
 {id:'dunno',w:'know',en:'I don’t know.',v:[f('ไม่รู้เหมือนกัน','mâi rúu mǔean-gan'),o('ไม่ทราบครับ','mâi sâab khráb')]},
 {id:'where',w:'know',en:'Do you know where he is?',v:[f('รู้ไหมเขาอยู่ไหน','rúu mái kǎo yùu nǎi?'),o('ทราบไหมครับว่าเขาอยู่ที่ไหน','sâab mái khráb wâa kǎo yùu têe-nǎi?','his manager',['ทราบไหมคะว่าเขาอยู่ที่ไหน','sâab mái khá wâa kǎo yùu têe-nǎi?'])]},
-{id:'question',w:'know',en:'Can I ask you something?',v:[f('ถามหน่อย','tǎam nòi'),e('ขอถามหน่อยครับ','kǒh tǎam nòi khráb'),o('รบกวนสอบถามหน่อยครับ','rób-guan sòhb-tǎam nòi khráb')]},
+{id:'question',w:'know',en:'Can I ask you something?',v:[f('ถามหน่อย','tǎam nòi'),e('ขอถามหน่อยครับ','kǒh tǎam nòi khráb'),o('รบกวนสอบถามหน่อยครับ','rób-guan sòhb-tǎam nòi khráb','a senior official you’ve never met')]},
 {id:'yourname',w:'know',by:1,en:'What’s your name?',v:[f('ชื่ออะไร','chûe à-rai?','someone your age at a friend’s party'),e('ชื่ออะไรครับ','chûe à-rai khráb?','a man in the next seat on the train'),o('ขอทราบชื่อด้วยครับ','kǒh sâab chûe dûay khráb','a man at an office counter')]},
 {id:'number',w:'know',en:'Can I have your phone number?',v:[f('ขอเบอร์หน่อย','kǒh boe nòi'),e('ขอเบอร์หน่อยได้ไหมครับ','kǒh boe nòi dâai mái khráb?'),o('ขอทราบเบอร์ติดต่อด้วยครับ','kǒh sâab boe dtìd-dtòh dûay khráb','a visitor signing in at your office')]},
 {id:'free',w:'know',en:'Are you free tomorrow?',v:[f('พรุ่งนี้ว่างไหม','prûng-née wâang mái?'),e('พรุ่งนี้ว่างไหมครับ','prûng-née wâang mái khráb?','a colleague you don’t know well'),o('ไม่ทราบว่าพรุ่งนี้สะดวกไหมครับ','mâi sâab wâa prûng-née sà-dùag mái khráb?','a director at another company')]},
 
 {id:'thanks',w:'sorry',en:'Thank you.',v:[f('ขอบใจนะ','kòhb-jai ná'),e('ขอบคุณครับ','kòhb-khun khráb'),o('ขอบพระคุณมากครับ','kòhb-prá-khun mâag khráb','a senior official who has gone out of their way for you')]},
 {id:'late',w:'sorry',en:'Sorry I’m late.',v:[f('โทษที มาสาย','tôhd-tee, maa sǎai'),e('ขอโทษที่มาสายครับ','kǒh-tôhd têe maa sǎai khráb','your Thai teacher'),o('ต้องขออภัยที่มาช้าครับ','dtông kǒh-à-pai têe maa cháa khráb','a room full of directors')]},
-{id:'leaving',w:'sorry',en:'I’m off now.',v:[f('ไปก่อนนะ','bpai gòhn ná'),e('ไปก่อนนะครับ','bpai gòhn ná khráb','a colleague'),o('ขอตัวก่อนนะครับ','kǒh-dtua gòhn ná khráb','the hosts of a formal dinner')]},
+{id:'leaving',w:'sorry',en:'I’m off now.',v:[f('ไปก่อนนะ','bpai gòhn ná'),e('ไปก่อนนะครับ','bpai gòhn ná khráb','a colleague'),o('ขออนุญาตกลับก่อนนะครับ ขอบพระคุณมากครับ','kǒh à-nú-yâad glàb gòhn ná khráb. kòhb-prá-khun mâag khráb','the hosts of a formal dinner')]},
 {id:'congrats',w:'sorry',en:'Congratulations.',v:[f('ดีใจด้วยนะ','dee-jai dûay ná'),o('ขอแสดงความยินดีด้วยครับ','kǒh sà-daeng kwaam-yin-dee dûay khráb','your company’s new director')]},
 {id:'noneed',w:'sorry',en:'No, thanks.',v:[f('ไม่เอา','mâi ao'),e('ไม่เอาครับ ขอบคุณครับ','mâi ao khráb, kòhb-khun khráb','a man selling lottery tickets',['ไม่เอาค่ะ ขอบคุณค่ะ','mâi ao khâ, kòhb-khun khâ'])]},
 
@@ -2062,7 +2064,7 @@ MORE.gaps=[
 2093|ถ้วย|tûay|n|cup
 2095|กลม|glom|a|round
 2100|นักเขียน|nág-kǐan|p|writer
-2101|หอย|hǒi|f|shellfish
+2101|หอย|hǒi|f|clam, mussel or oyster
 2114|มลพิษ|mon-lá-píd|m|pollution
 2115|ช้อน|chóhn|n|spoon
 2127|ต้ม|dtôm|v|boil
@@ -2357,7 +2359,9 @@ MORE.gapsAlike=`ถาม ขอร้อง ปรึกษา
 แก้ม ปาก
 ขนม น้ำตาล
 ผลไม้ ส้ม
-วัว ควาย`.split('\n').map(g=>g.split(' '));
+วัว ควาย
+กุ้ง หอย
+โยน ทิ้ง`.split('\n').map(g=>g.split(' '));
 // The same words can be tapped for their meaning in any line.
 (MORE.gloss??=[]).push(MORE.gaps.flat().map(x=>[x.rom,x.th,x.en].join('|')).join('\n'));
 // CONTENT ONLY. Meanings for words in the everyday-word sentences that the game had no meaning for. Row: romanised|Thai|meaning
@@ -2420,6 +2424,16 @@ sâo-sâo|เศร้าๆ|a bit sad
 lég-lég|เล็กๆ|small; little
 dang-dang|ดังๆ|loudly
 ngâai-ngâai|ง่ายๆ|simple; simply
+hîng|หิ้ง|shelf on the wall
+chá-níd|ชนิด|kind; type
+sàb-daa|สัปดาห์|week
+moh-rá-dòg|มรดก|inheritance
+hǒi|หอย|clam, mussel or oyster
+mái-toh|ไม้โท|the tone mark ้
+mái-èg|ไม้เอก|the tone mark ่
+nám|น้ำ|water; liquid (short in some words)
+dtrùad-sòhb|ตรวจสอบ|check; inspect (formal)
+nág-ban-chee|นักบัญชี|accountant
 laan|ลาน|open ground; yard
 chǒei-chǒei|เฉยๆ|nothing special; just so-so
 `);
@@ -2494,7 +2508,7 @@ c_tangtii:{why:'It joins two facts that don’t seem to fit together, like “ev
 c_peua:{why:'It goes in front of something that might happen, or someone you’re getting extra for.',
  which:[{en:'Take an umbrella in case it rains.',lines:[['เอาร่มไป เผื่อฝนตก','ao rôm bpai, pùea fǒn dtòg'],['ฝนตก เลยเอาร่มไป','fǒn dtòg, loei ao rôm bpai'],['ฝนไม่ตก ไม่ต้องเอาร่มไป','fǒn mâi dtòg, mâi dtông ao rôm bpai']]},
   {en:'I bought some for Mum as well.',lines:[['ผมซื้อเผื่อแม่ด้วย','phǒm súe pùea mâe dûay'],['ผมไปซื้อกับแม่','phǒm bpai súe gàb mâe'],['แม่ซื้อให้ผม','mâe súe hâi phǒm']]}],
- place:[{en:'Bring a jacket in case it’s cold.',th:["เอา","เสื้อ","ไป","หนาว"],rom:["ao","sûea","bpai","nǎao"],at:3},
+ place:[{en:'Take something to put on in case it’s cold.',th:["เอา","เสื้อ","ไป","หนาว"],rom:["ao","sûea","bpai","nǎao"],at:3},
   {en:'Leave a bit early in case of traffic.',th:["ออกเร็วหน่อย","รถติด"],rom:["òhg reo nòi","ród-dtìd"],at:1}]},
 c_ja:{why:'It goes right in front of an action that’s planned or about to happen.',
  which:[{en:'I’m going to buy a car.',lines:[['ผมจะซื้อรถ','phǒm jà súe ród'],['ผมซื้อรถแล้ว','phǒm súe ród láew'],['ผมเคยซื้อรถ','phǒm koei súe ród']]},
@@ -2746,7 +2760,7 @@ MORE.lessons=[
 ['Ask if you can move it to tomorrow',L('เลื่อนเป็นพรุ่งนี้ได้ไหม','lûean bpen prûng-née dâai mái?','Can we move it to tomorrow?')],
 ['Ask politely if you could move it to next week',L('ขอเลื่อนเป็นอาทิตย์หน้าได้ไหมครับ','kǒh lûean bpen aa-tíd nâa dâai mái khráb?','Could I move it to next week?'),1],
 ['Say all right, you’ll go',L('ไปก็ได้','bpai gôh dâai','All right, I’ll go')],
-['Say that on second thoughts, you’ll go',L('คิดอีกที ไปก็ได้','kíd ìig tee, bpai gôh dâai','On second thoughts, I’ll go')],
+['Say that on second thoughts, you’ll go',L('คิดดูอีกที ไปก็ได้','kíd duu ìig tee, bpai gôh dâai','On second thoughts, I’ll go')],
 ['Ask her if she’s sure',L('แน่ใจนะ','nâe-jai ná?','Are you sure?')]]},
 {t:'Telling what happened',s:'A small story, from start to finish',l:[
 ['Say you’ve got something to tell her',L('มีเรื่องจะเล่าให้ฟัง','mee rûeang jà lâo hâi fang','I’ve got something to tell you')],
@@ -2895,7 +2909,7 @@ MORE.script={new:`
 ไปรษณีย์|bprai-sà-nee|post office|town|r|brai-sà-nee,bprai-sà-tee
 หญิง|yǐng|women|mall|g|nǐng,hǐng
 ห้องน้ำหญิง|hôhng-náam yǐng|women’s toilet|guest|p|hôhng-náam nǐng,tóhng-náam yǐng
-ขออภัย|kǒh à-pai|sorry for the trouble|bts|b|kǒh à-tai,chǒh à-pai
+ขออภัย|kǒh-à-pai|sorry for the trouble|bts|b|kǒh à-tai,chǒh à-pai
 ปิดซ่อม|bpìd sôhm|closed for repairs|gym|p|bpìd chôhm,bìd sôhm
 ร้านซักรีด|ráan ság-rêed|laundry shop|town|b|ráan chág-rêed,ráan ság-lêed
 ทางออกฉุกเฉิน|taang òhg chùg-chǒen|emergency exit|mall|g|taang òhg nùg-chǒen,haang òhg chùg-chǒen
@@ -4031,8 +4045,8 @@ c_doctor|ไปหาหมอหรือยัง|bpai hǎa mǒh rǔe yang|Hav
 c_doctor|หมอฟันอยู่ชั้นสอง|mǒh fan yùu chán sǒng|The dentist is on the second floor.
 c_repairer|เรียกช่างมาดูดีกว่า|rîag châang maa duu dee gwàa|We’d better get someone in to look at it.
 c_repairer|ช่างบอกว่าต้องเปลี่ยนใหม่|châang bòhg wâa dtông bplìan mài|The repairman says it needs replacing.
-c_police|ตำรวจอยู่หน้าซอย|dtam-rûad yùu nâa soi|There’s a policeman at the end of the street.
-c_police|ผมไปแจ้งตำรวจแล้วครับ|phǒm bpai jâeng dtam-rûad láew khráb|I’ve already reported it to the police.
+c_police|ตำรวจอยู่หน้าซอย|dtam-rùad yùu nâa soi|There’s a policeman at the end of the street.
+c_police|ผมไปแจ้งตำรวจแล้วครับ|phǒm bpai jâeng dtam-rùad láew khráb|I’ve already reported it to the police.
 c_boss|ผมต้องถามหัวหน้าก่อน|phǒm dtông tǎam hǔa-nâa gòhn|I have to ask my boss first.
 c_boss|วันนี้หัวหน้าไม่เข้าออฟฟิศ|wan-née hǔa-nâa mâi kâo óhf-fíd|The boss isn’t coming into the office today.
 c_neighbour|เพื่อนบ้านช่วยรับพัสดุให้|pûean-bâan chûay ráb pád-sà-dù hâi|A neighbour took in the parcel for me.
@@ -4040,7 +4054,7 @@ c_neighbour|เสียงมาจากห้องเพื่อนบ้�
 c_westerner|ฝรั่งคนนั้นพูดไทยเก่ง|fà-ràng khon nán pûud tai gèng|That Westerner speaks good Thai.
 c_westerner|เขาคิดว่าฝรั่งไม่กินเผ็ด|káo kíd-wâa fà-ràng mâi gin pèd|They think Westerners don’t eat spicy food.
 c_monk|ที่นั่งนี้สำหรับพระครับ|têe-nâng née sǎm-ràb prá khráb|This seat is for monks.
-c_monk|ห้องนี้มีพระอยู่บนชั้น|hôhng née mee prá yùu bon chán|There’s a Buddha image on the shelf in this room.
+c_monk|ห้องนี้มีหิ้งพระ|hôhng née mee hîng prá|There’s a Buddha shelf in this room.
 c_heshe|เขาบอกว่าไม่ว่าง|káo bòhg wâa mâi wâang|She said she wasn’t free.
 c_heshe|พวกเขามากันกี่คน|pûag káo maa gan gèe khon|How many of them are coming?
 c_toe|เธอยิ้มสวยมาก|toe yím sǔay mâag|She has a lovely smile.
@@ -4739,7 +4753,7 @@ c_debt|จ่ายหนี้หมดแล้ว|jàai nêe mòd láew|I’v
 c_debt|ผมไม่ชอบเป็นหนี้|phǒm mâi chôhb bpen nêe|I don’t like owing money.
 c_savemoney|รถคันนี้ประหยัดน้ำมัน|ród kan née bprà-yàd nám-man|This car’s cheap to run.
 c_savemoney|ทำกินเองประหยัดกว่า|tam gin ayng bprà-yàd gwàa|It’s cheaper to cook for yourself.
-c_present|เปิดของขวัญเลย|bpòed kǒhng-kwǎn loei|Go on, open your present.
+c_present|แกะของขวัญเลย|gàe kǒhng-kwǎn loei|Go on, open your present.
 c_present|ของขวัญวันเกิดปีนี้อยากได้อะไร|kǒhng-kwǎn wan-gòed bpee née yàag dâai à-rai|What do you want for your birthday this year?
 c_clothes|เสื้อผ้าร้านนี้ถูกดี|sûea-pâa ráan née tùug dee|The clothes here are nice and cheap.
 c_clothes|เก็บเสื้อผ้าเข้าตู้ด้วย|gèb sûea-pâa kâo dtûu dûay|Put your clothes away in the wardrobe.
@@ -4749,7 +4763,7 @@ c_cat|แมวไม่ยอมกินข้าว|maew mâi yohm gin kâaw|
 c_cat|เลี้ยงแมวกี่ตัว|líang maew gèe dtua|How many cats have you got?
 c_bird|มีนกอยู่บนระเบียง|mee nóg yùu bon rá-biang|There’s a bird on the balcony.
 c_bird|นกตัวนี้สีสวยมาก|nóg dtua née sěe sǔay mâag|This bird’s a beautiful colour.
-c_animal|ลูกผมชอบสัตว์ทุกอย่าง|lûug phǒm chôhb sàd túg yàang|My child loves all animals.
+c_animal|ลูกผมชอบสัตว์ทุกชนิด|lûug phǒm chôhb sàd túg chá-níd|My child loves all animals.
 c_animal|พาเด็กไปดูสัตว์|paa dèg bpai duu sàd|I’m taking the kids to see the animals.
 c_ghost|เขาบอกว่าบ้านนั้นมีผี|káo bòhg wâa bâan nán mee pěe|They say that house is haunted.
 c_ghost|อย่าเล่าเรื่องผีตอนดึก|yàa lâo-rûeang pěe dtohn dùeg|Don’t tell ghost stories late at night.
@@ -4765,8 +4779,8 @@ c_firelight|เมื่อคืนไฟดับ|mûea-kuen fai dàb|There wa
 c_firelight|ไฟไหม้ตึกนั้น|fai mâi dtùeg nán|That building’s on fire.
 c_world|เขาไปเที่ยวมารอบโลก|káo bpai tîaw maa rôhb lôhg|He’s travelled all round the world.
 c_world|โลกร้อนขึ้นทุกปี|lôhg róhn kûen túg bpee|The world’s getting hotter every year.
-c_life|เขามีชีวิตง่ายๆ|káo mee chee-wíd ngâai-ngâai|He lives a simple life.
-c_life|ผมไม่เคยกินแบบนี้ในชีวิต|phǒm mâi koei gin bàeb-née nai chee-wíd|I’ve never eaten anything like this in my life.
+c_life|เขาใช้ชีวิตง่ายๆ|káo chái chee-wíd ngâai-ngâai|He lives a simple life.
+c_life|ในชีวิตผมไม่เคยกินแบบนี้เลย|nai chee-wíd phǒm mâi koei gin bàeb-née loei|I’ve never eaten anything like this in my life.
 c_and|เขาพูดไทยและอังกฤษได้|káo pûud tai láe ang-grìd dâai|She speaks Thai and English.
 c_and|ร้านนี้ขายผักและผลไม้|ráan née kǎai pàg láe pǒn-lá-mái|This shop sells fruit and vegetables.
 c_inorderto|ผมเรียนไทยเพื่อคุยกับเพื่อนบ้าน|phǒm rian tai pûea kui gàb pûean-bâan|I’m learning Thai so I can talk to my neighbours.
@@ -4839,7 +4853,7 @@ c_dtohn|โทรมาตอนไหนก็ได้|toh maa dtohn nǎi gôh
 c_dtohn|ตอนเขามา ผมไม่อยู่|dtohn káo maa, phǒm mâi yùu|I was out when she came.
 c_puag|พวกเขาเป็นใคร|pûag káo bpen krai|Who are they?
 c_puag|พวกนี้ลดครึ่งราคา|pûag née lód krûeng raa-kaa|These are half price.
-c_tangtii|ทั้งที่กินแล้ว_ก็ยังหิวอยู่|táng-têe gin láew gôh yang hǐu yùu|I’ve eaten, and I’m still hungry.
+c_tangtii|ทั้งที่กินแล้ว ก็ยังหิวอยู่|táng-têe gin láew, gôh yang hǐu yùu|I’ve eaten, and I’m still hungry.
 c_tangtii|เขาไม่ใส่หมวกทั้งที่แดดแรง|káo mâi sài mùag táng-têe dàed raeng|She isn’t wearing a hat, though the sun’s so strong.
 c_peua|ซื้อข้าวเผื่อผมด้วยนะ|súe kâaw pùea phǒm dûay ná|Get me some food too, would you?
 c_peua|เผื่อเวลารถติดด้วย|pùea way-laa ród-dtìd dûay|Allow extra time for traffic.
@@ -4929,7 +4943,7 @@ k_kua|ถั่วคั่วใหม่ๆหอมมาก|tùa kûa mài-m
 k_kom|ยานี้ขมมาก|yaa née kǒm mâag|This medicine is really bitter.
 k_kom|ชาแช่นานเกินไปก็ขม|chaa châe naan goen-bpai gôh kǒm|Tea goes bitter if you leave it in too long.
 k_briao|ส้มลูกนี้เปรี้ยวจัง|sôm lûug née bprîaw jang|This orange is really sour.
-k_briao|อันนี้เปรี้ยวแต่ไม่ขม|an née bprîaw dtàe mâi kǒm|This one’s sour, but not bitter.
+k_briao|อันนี้เปรี้ยวแต่ไม่ขม|an-née bprîaw dtàe mâi kǒm|This one’s sour, but not bitter.
 k_glin|กลิ่นอะไรน่ะ|glìn à-rai nâ|What’s that smell?
 k_glin|ได้กลิ่นขนมปังไหม|dâai glìn kà-nǒm-bpang mái|Can you smell bread?
 k_kaisong|ซื้อขายส่งถูกกว่าเยอะ|súe kǎai-sòng tùug gwàa yóe|It’s much cheaper to buy wholesale.
@@ -5009,7 +5023,7 @@ k_googoo|โกโก้แก้วนี้ไม่หวานเลย|goh-
 k_dtuang|ตวงแป้งให้หน่อย|dtuang bpâeng hâi nòi|Measure out the flour for me, would you?
 k_dtuang|แม่ไม่เคยตวงอะไรเลย|mâe mâi koei dtuang à-rai loei|My mum never measures anything.
 k_gluea|ขอเกลือหน่อยครับ|kǒh gluea nòi khráb|Could I have the salt?
-k_gluea|เกลือกับน้ำตาลเหมือนกันมาก|gluea gàb nám-dtaan mǔean gan mâag|Salt and sugar look so alike.
+k_gluea|เกลือกับน้ำตาลเหมือนกันมาก|gluea gàb nám-dtaan mǔean-gan mâag|Salt and sugar look so alike.
 k_dtangraakaa|ตั้งราคาสูงไปคนไม่ซื้อ|dtâng-raa-kaa sǔung bpai khon mâi súe|Set the price too high and people won’t buy.
 k_dtangraakaa|ใครตั้งราคาเมนูนี้|krai dtâng-raa-kaa may-nuu née|Who set the price for this one?
 k_kaidee|หน้าร้อนน้ำแข็งขายดี|nâa róhn nám-kǎeng kǎai-dee|Ice sells well in the hot season.
@@ -5062,14 +5076,14 @@ k_tungmue|ใส่ถุงมือล้างจานไหม|sài tǔng-m
 k_tungmue|ถุงมือหายไปข้างหนึ่ง|tǔng-mue hǎai bpai kâang nùeng|One of my gloves has gone missing.
 k_paaganbpuean|ใส่ผ้ากันเปื้อนก่อนทำครัว|sài pâa-gan-bpûean gòhn tam krua|Put an apron on before you cook.
 k_paaganbpuean|ผ้ากันเปื้อนเปื้อนหมดแล้ว|pâa-gan-bpûean bpûean mòd láew|The apron’s covered in stains.
-k_malaengsaap|กรี๊ดแมลงสาบบินได้|gríd má-laeng-sàab bin dâai|Eek! The cockroach can fly.
+k_malaengsaap|กรี๊ดแมลงสาบบินได้|gréed má-laeng-sàab bin dâai|Eek! The cockroach can fly.
 k_malaengsaap|แมลงสาบอยู่ใต้ตู้เย็น|má-laeng-sàab yùu dtâi dtûu-yen|There’s a cockroach under the fridge.
-k_bprabbprung|ต้องปรับปรุงตรงไหนบ้างครับ|dtông bpràb-bprung dtrong-nǎi bâang khráb|What needs to be improved?
+k_bprabbprung|ต้องปรับปรุงตรงไหนบ้างครับ|dtông bpràb-bprung dtrong nǎi bâang khráb|What needs to be improved?
 k_bprabbprung|เขากำลังปรับปรุงห้องน้ำ|kǎo gam-lang bpràb-bprung hôhng-náam|They’re doing up the bathroom.
 k_dtohkiw|ต่อคิวนานไหมครับ|dtòh-kiw naan mái khráb|Is it a long queue?
 k_dtohkiw|อย่าแซงต่อคิวก่อนครับ|yàa saeng dtòh-kiw gòhn khráb|Don’t push in. Join the queue first.
 k_faidap|ไฟดับอีกแล้วเหรอ|fai-dàb ìig láew rǒe|Has the power gone off again?
-k_faidap|ไฟดับแอร์เลยไม่เย็น|fai-dàb ae loei mâi yen|The power’s off, so the air con isn’t working.
+k_faidap|ไฟดับแอร์เลยไม่ติด|fai-dàb ae loei mâi dtìd|The power’s off, so the air con isn’t working.
 k_breekgoe|ลองดูที่เบรกเกอร์ก่อน|lohng duu têe bràyg-gôe gòhn|Try checking the circuit breaker first.
 k_breekgoe|ปิดเบรกเกอร์ก่อนซ่อมนะ|bpìd bràyg-gôe gòhn sôhm ná|Turn the breaker off before you repair it.
 k_ngoenyoi|เตรียมเงินย่อยไว้ด้วยนะ|dtriam ngoen-yôi wái dûay ná|Have some small change ready.
@@ -5092,7 +5106,7 @@ k_panakngaan|พนักงานร้านนี้น่ารักทุ�
 k_panakngaan|รับพนักงานเพิ่มไหมครับ|ráb pá-nág-ngaan pôem mái khráb|Are you taking on more staff?
 k_riiwiw|เขียนรีวิวให้ด้วยนะคะ|kǐan ree-wiw hâi dûay ná khá|Do write us a review.
 k_riiwiw|รีวิวดีแต่ของจริงไม่อร่อย|ree-wiw dee dtàe kǒhng jing mâi à-ròi|The reviews were good, but the food wasn’t.
-k_rohngrian|ร้องเรียนที่ไหนได้ครับ|róhng-rian têe nǎi dâai khráb|Where can I make a complaint?
+k_rohngrian|ร้องเรียนได้ที่ไหนครับ|róhng-rian dâai têe-nǎi khráb|Where can I make a complaint?
 k_rohngrian|เพื่อนบ้านร้องเรียนเรื่องหมา|pûean-bâan róhng-rian rûeang mǎa|The neighbours have complained about the dog.
 k_kamchom|ได้คำชมจากลูกค้าดีใจจัง|dâai kam-chom jàag lûug-káa dee-jai jang|A customer paid us a compliment. I’m so pleased.
 k_kamchom|แม่ไม่ค่อยมีคำชมให้|mâe mâi kôi mee kam-chom hâi|My mum doesn’t hand out many compliments.
@@ -5124,7 +5138,7 @@ k_yohdkaai|ปิดร้านแล้วค่อยดูยอดขาย
 k_yohdkaai|ยอดขายดีแต่ต้นทุนสูง|yôhd-kǎai dee dtàe dtôn-tun sǔung|Sales are good, but costs are high.
 k_paasii|ยื่นภาษีหรือยัง|yûen paa-sěe rǔe yang|Have you done your tax return yet?
 k_paasii|หักภาษีแล้วเหลือนิดเดียว|hàg paa-sěe láew lǔea níd-diaw|After tax there’s hardly anything left.
-k_paasii|เรื่องภาษีถามบัญชีดีกว่า|rûeang paa-sěe tǎam ban-chee dee gwàa|It’s better to ask an accountant about tax.
+k_paasii|เรื่องภาษีถามนักบัญชีดีกว่า|rûeang paa-sěe tǎam nág-ban-chee dee gwàa|It’s better to ask an accountant about tax.
 k_kaajaang|ค่าจ้างวันละเท่าไหร่ครับ|kâa-jâang wan lá tâo-rài khráb|How much is the pay per day?
 k_kaajaang|ค่าจ้างออกแล้วไปกินกัน|kâa-jâang òhg láew bpai gin gan|I’ve been paid. Let’s go and eat.
 k_kaajaang|ค่าจ้างช่างสองพันบาท|kâa-jâang châang sǒng pan bàad|The workman’s pay is two thousand baht.
@@ -5176,7 +5190,7 @@ k_jaonaatii|เจ้าหน้าที่อยู่ช่องสาม|j
 k_yuen|ยื่นวันไหนก็ได้ครับ|yûen wan nǎi gôh dâai khráb|You can hand it in any day.
 k_baeb|ชอบแบบเก่ามากกว่า|chôhb bàeb gào mâag gwàa|I like the old design better.
 k_op|ขนมนี้อบเองครับ|kà-nǒm née òb ayng khráb|I baked this myself.
-k_panakngaan|พนักงานที่นี่ยิ้มเก่ง|pá-nág-ngaan têe nêe yím gèng|The staff here smile a lot.`);
+k_panakngaan|พนักงานที่นี่ยิ้มเก่ง|pá-nág-ngaan têe-nêe yím gèng|The staff here smile a lot.`);
 // Signs to read: Thai | romanised | English | place | lettering | wrong readings. Signs with the same meaning share the same English, so the progress check never offers both.
 // Lettering: g station sign, b road or office sign, r warning or sale, w carved wood, n lit up at night, m marker pen on card, k chalkboard, p paper notice
 // Written without spaces, as on the sign. Every symbol must be one that game/words.js teaches, or nobody will ever be shown the sign.
@@ -6516,7 +6530,7 @@ MORE.wordTones=`
 ต้ม/ยำ|dtôm-yam|hot and sour soup|ต้ม/ย่ำ|dtôm-yâm
 ข้าว/เหนียว|kâaw-nǐaw|sticky rice|ข้าว/เนียว|kâaw-niaw
 ไข่/ดาว|kài-daao|fried egg|ไข้/ดาว|kâi-daao
-ไก่/ย่าง|gài-yâang|grilled chicken|ไก่/ยาง|gài-yaang
+ไก่/ย่าง|gài-yâang|grilled chicken|ไก่/ย้าง|gài-yáang
 น้ำ/แข็ง|nám-kǎeng|ice|น้ำ/แข่ง|nám-kàeng
 น้ำ/มัน|nám-man|oil; petrol|น้ำ/มั่น|nám-mân
 กา/แฟ|gaa-fae|coffee|ก่า/แฟ|gàa-fae

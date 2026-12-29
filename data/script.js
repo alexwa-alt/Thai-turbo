@@ -44,7 +44,7 @@ MORE.script={new:`
 ไปรษณีย์|bprai-sà-nee|post office|town|r|brai-sà-nee,bprai-sà-tee
 หญิง|yǐng|women|mall|g|nǐng,hǐng
 ห้องน้ำหญิง|hôhng-náam yǐng|women’s toilet|guest|p|hôhng-náam nǐng,tóhng-náam yǐng
-ขออภัย|kǒh à-pai|sorry for the trouble|bts|b|kǒh à-tai,chǒh à-pai
+ขออภัย|kǒh-à-pai|sorry for the trouble|bts|b|kǒh à-tai,chǒh à-pai
 ปิดซ่อม|bpìd sôhm|closed for repairs|gym|p|bpìd chôhm,bìd sôhm
 ร้านซักรีด|ráan ság-rêed|laundry shop|town|b|ráan chág-rêed,ráan ság-lêed
 ทางออกฉุกเฉิน|taang òhg chùg-chǒen|emergency exit|mall|g|taang òhg nùg-chǒen,haang òhg chùg-chǒen

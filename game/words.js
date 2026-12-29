@@ -298,6 +298,7 @@ r_fang|ฟัง|{f:ฟ}a{ng:ง}|listen
 r_free|ฟรี|{f:ฟ}{r:ร}ee|free of charge
 r_gaafae|กา/แฟ|{g:ก}aa-{f:ฟ}ae|coffee
 r_faa|ฝา|{f:ฝ}ǎa|lid
+r_sideof|ฝั่ง|{f:ฝ}à{ng:ง}|side (of a road or river)
 r_fueg|ฝึก|{f:ฝ}ùe{g:ก}|practise
 r_gwaydtiaw|ก๋วย/เตี๋ยว|{g:ก}ǔay-{dt:ต}ǐaw|noodle soup
 r_godmaai|กฎ*/หมาย|{g:ก}ò{d:ฎ}-{m:ม}ǎai|law
@@ -372,7 +373,7 @@ const LETTERS = [
  {c:'ฉ', s:'ch (rising group)', name:'chǒh chìng', say:'ฉอ ฉิ่ง', of:'small cymbals', tip:'A round hood with one loop inside it and another at its bottom right. The same “ch” as ช, but often with a rising or low tone: ฉัน is chǎn, I.'},
  {c:'ฐ', s:'t (rising group)', name:'tǒh tǎan', say:'ถอ ฐาน', of:'base', tip:'A small letter with a curly foot hanging under it, like a stand. It sounds just like ถ but is much rarer: หลักฐาน is làg-tǎan, evidence.'},
  {c:'ฟ', s:'f',  name:'foh fan', say:'ฟอ ฟัน', of:'tooth', tip:'Like พ, with its right side stretched up tall: ไฟ is fai, fire or a light.'},
- {c:'ฝ', s:'f (rising group)', name:'fǒh fǎa', say:'ฝอ ฝา', of:'lid', tip:'Like ผ, with its right side stretched up tall. The same “f” as ฟ, but often with a rising or low tone: ฝุ่น is fùn, dust.'},
+ {c:'ฝ', s:'f (rising group)', name:'fǒh fǎa', say:'ฝอ ฝา', of:'lid', tip:'Like ผ, with its right side stretched up tall. The same “f” as ฟ, but often with a rising or low tone: ฝึก is fùeg, practise.'},
  // The last eleven, commonest first. see: you learn to recognise these, never to write them.
  {c:'๋', s:'fourth tone mark', name:'mái jàd-dtà-waa', say:'ไม้จัตวา', of:'', tip:'A small cross above the consonant. The tone rises: ก๋วยเตี๋ยว is gǔay-dtǐaw, noodle soup.', kind:'tone', mark:true, see:1},
  {c:'๊', s:'third tone mark', name:'mái dtree', say:'ไม้ตรี', of:'', tip:'A squiggle above the consonant with a tail on its right. The tone is high: โต๊ะ is dtó, table.', kind:'tone', mark:true, see:1},
@@ -380,7 +381,7 @@ const LETTERS = [
  {c:'ฆ', s:'k',  name:'koh rá-kang', say:'คอ ระฆัง', of:'bell', tip:'Like ม, but the loop at its top left has a dent. It sounds just like ค: เมฆ is mâyg, cloud.', see:1},
  {c:'ฮ', s:'h',  name:'hoh nóg-hûug', say:'ฮอ นกฮูก', of:'owl', tip:'Like อ, with a curl on top. The same “h” as ห, but often level or high: ฮิต is híd, popular.', see:1},
  {c:'ฎ', s:'d',  name:'doh chá-daa', say:'ดอ ชฎา', of:'dancer’s crown', tip:'Its foot curls back underneath. It sounds just like ด. You’ll see it most in กฎหมาย, gòd-mǎai, law.', see:1},
- {c:'ฤ', s:'rue or ri', name:'dtua rúe', say:'ตัวรึ', of:'', tip:'Like ถ with a tail that drops below the line. It is an “r” and its vowel in one: ฤดู is rúe-duu, season, and อังกฤษ is ang-grìd, English.', kind:'vowel', see:1},
+ {c:'ฤ', s:'rue, ri or roe', name:'dtua rúe', say:'ตัวรึ', of:'', tip:'Like ถ with a tail that drops below the line. It is an “r” and its vowel in one: ฤดู is rúe-duu, season, and อังกฤษ is ang-grìd, English. In ฤกษ์, rôeg, a lucky time, it is “roe”.', kind:'vowel', see:1},
  {c:'ฑ', s:'t',  name:'toh mon-toh', say:'ทอ มณโฑ', of:'Montho, a queen in an old story', tip:'Like ท, but its loop has a dent. Usually “t”, but in บัณฑิต it is “d”: ban-dìd, graduate.', see:1},
  {c:'ฒ', s:'t',  name:'toh pûu-tâo', say:'ทอ ผู้เฒ่า', of:'old man', tip:'A wide letter that starts like ต, with a dent in the top. It sounds just like ท: ผู้เฒ่า is pûu-tâo, old person.', see:1},
  {c:'ฏ', s:'dt', name:'dtoh bpà-dtàg', say:'ตอ ปฏัก', of:'goad', tip:'Like ฎ, but its foot has an extra kink. It sounds just like ต: ปฏิทิน is bpà-dtì-tin, calendar.', see:1},

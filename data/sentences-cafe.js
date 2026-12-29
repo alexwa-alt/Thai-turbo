@@ -31,7 +31,7 @@ k_kua|ถั่วคั่วใหม่ๆหอมมาก|tùa kûa mài-m
 k_kom|ยานี้ขมมาก|yaa née kǒm mâag|This medicine is really bitter.
 k_kom|ชาแช่นานเกินไปก็ขม|chaa châe naan goen-bpai gôh kǒm|Tea goes bitter if you leave it in too long.
 k_briao|ส้มลูกนี้เปรี้ยวจัง|sôm lûug née bprîaw jang|This orange is really sour.
-k_briao|อันนี้เปรี้ยวแต่ไม่ขม|an née bprîaw dtàe mâi kǒm|This one’s sour, but not bitter.
+k_briao|อันนี้เปรี้ยวแต่ไม่ขม|an-née bprîaw dtàe mâi kǒm|This one’s sour, but not bitter.
 k_glin|กลิ่นอะไรน่ะ|glìn à-rai nâ|What’s that smell?
 k_glin|ได้กลิ่นขนมปังไหม|dâai glìn kà-nǒm-bpang mái|Can you smell bread?
 k_kaisong|ซื้อขายส่งถูกกว่าเยอะ|súe kǎai-sòng tùug gwàa yóe|It’s much cheaper to buy wholesale.
@@ -111,7 +111,7 @@ k_googoo|โกโก้แก้วนี้ไม่หวานเลย|goh-
 k_dtuang|ตวงแป้งให้หน่อย|dtuang bpâeng hâi nòi|Measure out the flour for me, would you?
 k_dtuang|แม่ไม่เคยตวงอะไรเลย|mâe mâi koei dtuang à-rai loei|My mum never measures anything.
 k_gluea|ขอเกลือหน่อยครับ|kǒh gluea nòi khráb|Could I have the salt?
-k_gluea|เกลือกับน้ำตาลเหมือนกันมาก|gluea gàb nám-dtaan mǔean gan mâag|Salt and sugar look so alike.
+k_gluea|เกลือกับน้ำตาลเหมือนกันมาก|gluea gàb nám-dtaan mǔean-gan mâag|Salt and sugar look so alike.
 k_dtangraakaa|ตั้งราคาสูงไปคนไม่ซื้อ|dtâng-raa-kaa sǔung bpai khon mâi súe|Set the price too high and people won’t buy.
 k_dtangraakaa|ใครตั้งราคาเมนูนี้|krai dtâng-raa-kaa may-nuu née|Who set the price for this one?
 k_kaidee|หน้าร้อนน้ำแข็งขายดี|nâa róhn nám-kǎeng kǎai-dee|Ice sells well in the hot season.
@@ -164,14 +164,14 @@ k_tungmue|ใส่ถุงมือล้างจานไหม|sài tǔng-m
 k_tungmue|ถุงมือหายไปข้างหนึ่ง|tǔng-mue hǎai bpai kâang nùeng|One of my gloves has gone missing.
 k_paaganbpuean|ใส่ผ้ากันเปื้อนก่อนทำครัว|sài pâa-gan-bpûean gòhn tam krua|Put an apron on before you cook.
 k_paaganbpuean|ผ้ากันเปื้อนเปื้อนหมดแล้ว|pâa-gan-bpûean bpûean mòd láew|The apron’s covered in stains.
-k_malaengsaap|กรี๊ดแมลงสาบบินได้|gríd má-laeng-sàab bin dâai|Eek! The cockroach can fly.
+k_malaengsaap|กรี๊ดแมลงสาบบินได้|gréed má-laeng-sàab bin dâai|Eek! The cockroach can fly.
 k_malaengsaap|แมลงสาบอยู่ใต้ตู้เย็น|má-laeng-sàab yùu dtâi dtûu-yen|There’s a cockroach under the fridge.
-k_bprabbprung|ต้องปรับปรุงตรงไหนบ้างครับ|dtông bpràb-bprung dtrong-nǎi bâang khráb|What needs to be improved?
+k_bprabbprung|ต้องปรับปรุงตรงไหนบ้างครับ|dtông bpràb-bprung dtrong nǎi bâang khráb|What needs to be improved?
 k_bprabbprung|เขากำลังปรับปรุงห้องน้ำ|kǎo gam-lang bpràb-bprung hôhng-náam|They’re doing up the bathroom.
 k_dtohkiw|ต่อคิวนานไหมครับ|dtòh-kiw naan mái khráb|Is it a long queue?
 k_dtohkiw|อย่าแซงต่อคิวก่อนครับ|yàa saeng dtòh-kiw gòhn khráb|Don’t push in. Join the queue first.
 k_faidap|ไฟดับอีกแล้วเหรอ|fai-dàb ìig láew rǒe|Has the power gone off again?
-k_faidap|ไฟดับแอร์เลยไม่เย็น|fai-dàb ae loei mâi yen|The power’s off, so the air con isn’t working.
+k_faidap|ไฟดับแอร์เลยไม่ติด|fai-dàb ae loei mâi dtìd|The power’s off, so the air con isn’t working.
 k_breekgoe|ลองดูที่เบรกเกอร์ก่อน|lohng duu têe bràyg-gôe gòhn|Try checking the circuit breaker first.
 k_breekgoe|ปิดเบรกเกอร์ก่อนซ่อมนะ|bpìd bràyg-gôe gòhn sôhm ná|Turn the breaker off before you repair it.
 k_ngoenyoi|เตรียมเงินย่อยไว้ด้วยนะ|dtriam ngoen-yôi wái dûay ná|Have some small change ready.
@@ -194,7 +194,7 @@ k_panakngaan|พนักงานร้านนี้น่ารักทุ�
 k_panakngaan|รับพนักงานเพิ่มไหมครับ|ráb pá-nág-ngaan pôem mái khráb|Are you taking on more staff?
 k_riiwiw|เขียนรีวิวให้ด้วยนะคะ|kǐan ree-wiw hâi dûay ná khá|Do write us a review.
 k_riiwiw|รีวิวดีแต่ของจริงไม่อร่อย|ree-wiw dee dtàe kǒhng jing mâi à-ròi|The reviews were good, but the food wasn’t.
-k_rohngrian|ร้องเรียนที่ไหนได้ครับ|róhng-rian têe nǎi dâai khráb|Where can I make a complaint?
+k_rohngrian|ร้องเรียนได้ที่ไหนครับ|róhng-rian dâai têe-nǎi khráb|Where can I make a complaint?
 k_rohngrian|เพื่อนบ้านร้องเรียนเรื่องหมา|pûean-bâan róhng-rian rûeang mǎa|The neighbours have complained about the dog.
 k_kamchom|ได้คำชมจากลูกค้าดีใจจัง|dâai kam-chom jàag lûug-káa dee-jai jang|A customer paid us a compliment. I’m so pleased.
 k_kamchom|แม่ไม่ค่อยมีคำชมให้|mâe mâi kôi mee kam-chom hâi|My mum doesn’t hand out many compliments.
@@ -226,7 +226,7 @@ k_yohdkaai|ปิดร้านแล้วค่อยดูยอดขาย
 k_yohdkaai|ยอดขายดีแต่ต้นทุนสูง|yôhd-kǎai dee dtàe dtôn-tun sǔung|Sales are good, but costs are high.
 k_paasii|ยื่นภาษีหรือยัง|yûen paa-sěe rǔe yang|Have you done your tax return yet?
 k_paasii|หักภาษีแล้วเหลือนิดเดียว|hàg paa-sěe láew lǔea níd-diaw|After tax there’s hardly anything left.
-k_paasii|เรื่องภาษีถามบัญชีดีกว่า|rûeang paa-sěe tǎam ban-chee dee gwàa|It’s better to ask an accountant about tax.
+k_paasii|เรื่องภาษีถามนักบัญชีดีกว่า|rûeang paa-sěe tǎam nág-ban-chee dee gwàa|It’s better to ask an accountant about tax.
 k_kaajaang|ค่าจ้างวันละเท่าไหร่ครับ|kâa-jâang wan lá tâo-rài khráb|How much is the pay per day?
 k_kaajaang|ค่าจ้างออกแล้วไปกินกัน|kâa-jâang òhg láew bpai gin gan|I’ve been paid. Let’s go and eat.
 k_kaajaang|ค่าจ้างช่างสองพันบาท|kâa-jâang châang sǒng pan bàad|The workman’s pay is two thousand baht.
@@ -278,4 +278,4 @@ k_jaonaatii|เจ้าหน้าที่อยู่ช่องสาม|j
 k_yuen|ยื่นวันไหนก็ได้ครับ|yûen wan nǎi gôh dâai khráb|You can hand it in any day.
 k_baeb|ชอบแบบเก่ามากกว่า|chôhb bàeb gào mâag gwàa|I like the old design better.
 k_op|ขนมนี้อบเองครับ|kà-nǒm née òb ayng khráb|I baked this myself.
-k_panakngaan|พนักงานที่นี่ยิ้มเก่ง|pá-nág-ngaan têe nêe yím gèng|The staff here smile a lot.`);
+k_panakngaan|พนักงานที่นี่ยิ้มเก่ง|pá-nág-ngaan têe-nêe yím gèng|The staff here smile a lot.`);
