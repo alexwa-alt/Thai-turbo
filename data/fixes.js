@@ -34,11 +34,11 @@ MORE.tutorAsk=[
 {th:'รบกวน',rom:'rób-guan',en:'May I trouble you',say:'Is this too common in shops now to count as formal?'},
 {th:'กาแฟ',rom:'gaa-fae',en:'coffee',say:'In “Tones inside words” the wrong version is written ก่าแฟ. Does the voice read it with a clearly wrong tone?'},
 {th:'ระหวัง',rom:'rá-wǎng',en:'be careful (wrong version of ระวัง)',say:'The game uses this as a word that doesn’t exist. Is it an old word?'},
-{th:'ร้านอร่อย',rom:'ráan à-ròhy',en:'a good place to eat',say:'Would a real shop sign say this?'},
+{th:'ร้านอร่อย',rom:'ráan à-ròi',en:'a good place to eat',say:'Would a real shop sign say this?'},
 {th:'ห้องเย็น',rom:'hôhng yen',en:'cold room',say:'Is this what a sign on a cold store says?'},
 {th:'ระวังฝุ่น',rom:'rá-wang fùn',en:'watch out for dust',say:'Is this a real sign?'},
 {th:'โอนเงิน',rom:'ohn ngoen',en:'money transfers',say:'Is this on signs, or only said?'},
-{th:'ลานกรีฑา',rom:'laan gree-taa',en:'athletics ground',say:'Is this a real sign?'},
+{th:'ลานกรีฑา',rom:'laan gree-taa',en:'running track',say:'Is this a real sign?'},
 {th:'เฉยๆ',rom:'chǒey-chǒey',en:'nothing special; just so-so',say:'Is this the everyday meaning?'},
 {th:'ฌาปนสถาน',rom:'chaa-bpà-ná-sà-tǎan',en:'crematorium',say:'Is this how it is read aloud?'},
 ];
