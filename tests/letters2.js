@@ -2,7 +2,7 @@
 // SHOTS=folder saves a picture of every card, tracing pad and review card.
 const fs=require('fs');const {run,seed}=require('./lib.js');
 const W=new Function(fs.readFileSync(__dirname+'/../game/words.js','utf8')+fs.readFileSync(__dirname+'/../game/quests.js','utf8')+fs.readFileSync(__dirname+'/../game/city.js','utf8')+';return {LETTERS,READ_WORDS,NOTES_WORDS,NEW_WORDS,PLACE_WORDS}')(),L=W.LETTERS,NEW='ัท็คะจใิืพชำุผโึถ์ณธ'+'ศษญภซๆฉฐฟฝ'+'๋๊ฬฆฮฎฤฑฒฏฌ',ALL=L.length,PART=process.env.PART;
-const row=t=>t.trim().split('\n').map(r=>r.split('|')),reads=row(W.READ_WORDS),every=[W.READ_WORDS,W.NOTES_WORDS,W.NEW_WORDS,...Object.values(W.PLACE_WORDS)].flatMap(row),bare=r=>r[1].replace(/[/*]/g,''),rom=r=>r[2].replace(/\{([^:]+):.\}/g,'$1');
+const row=t=>t.trim().split('\n').map(r=>r.split('|')),reads=row(W.READ_WORDS),every=[W.READ_WORDS,W.NOTES_WORDS,W.NEW_WORDS,...Object.values(W.PLACE_WORDS)].flatMap(row).concat([['','ฤกษ์','rôeg']]) /* taught in the café story, game/cafe.js */,bare=r=>r[1].replace(/[/*]/g,''),rom=r=>r[2].replace(/\{([^:]+):.\}/g,'$1');
 run(async({open,ok})=>{
  ok('teaching order',L.slice(24).map(l=>l.c).join('')===NEW,L.length);ok('no symbol or name twice',new Set(L.map(l=>l.c)).size===L.length&&new Set(L.map(l=>l.name+l.s)).size===L.length);ok('the last eleven, and only those, are never written',L.every((l,i)=>!!l.see===(i>=54))&&ALL===65);
  L.forEach((l,i)=>{if(i<24)return;const know=new Set(L.slice(0,i+1).map(x=>x.c)),n=(l.see?every:reads).filter(r=>(l.see||!r[1].includes('*'))&&r[1].includes(l.c)&&[...bare(r)].every(c=>know.has(c)));
