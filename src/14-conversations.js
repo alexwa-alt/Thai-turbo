@@ -16,7 +16,7 @@ function exposure(t){const p=talkAt(t),f=w=>`${BY[w].th} (${BY[w].rom}, ${BY[w].
 // How each person speaks (level in PEOPLE; a talk can set its own). It's in the instructions, and again beside the newest message once a chat is long, because replies drift towards too familiar.
 const MANNER={friend:'casual and warm, as to someone close: everyday words, hardly any ครับ or ค่ะ',everyday:'friendly and polite, as to a customer: ครับ or ค่ะ on most lines, everyday words',formal:'correct and a little distant, as an official at work: ครับ or ค่ะ on every line, polite but not bookish words, no slang'};
 const mannerOf=t=>t.level||PEOPLE[t.who].level;
-const MINDS={friend:'If the learner says something far too formal for a friend, tease them lightly, once.',formal:'If the learner is far too casual with you, be a little cooler in your next line, once. Never scold.'};
+const MINDS={friend:'If the learner says something far too formal for a friend, tease them lightly, once.',formal:'If the learner is far too casual with you, make your next line shorter and more official, once: กรุณา or ขอ, no warm-up word, no small talk. Then go back to your usual manner. Never scold.'};
 function rules(t){const p=PEOPLE[t.who];return `You are playing a character in a cosy game about everyday life in Thailand that helps an adult learner of Thai widen their vocabulary. ${LEVEL().who} ${me().rule} Where your character would address or describe them differently depending on that, match it.
 CHARACTER: ${p.name}, ${t.role||p.role}. ${t.brief}${taleNotes(t)}
 LEARNER'S GOAL: ${t.goal}

@@ -394,4 +394,5 @@ const SPELLING = `Romanisation rules (follow exactly):
 - syllable-final stops are b, d, g: gàb, dtòhg, sùg, bàad, mâag.
 - long vowels: aa, ee, uu, oh (both โ and long ออ), ae. ue for อึ/อือ, oe for เออ, ai, ao, aaw (kâaw), aai.
 - ALWAYS mark tones on the vowel: à low, â falling, á high, ǎ rising, nothing for mid. Hyphens join syllables of one word; spaces separate words.
-- examples: ข้าว kâaw, ที่ têe, ได้ dâai, ไหม mái, ผมไม่มี phǒm mâi mee, เท่าไหร่ tâo-rài, ใกล้ glâi.`;
+- examples: ข้าว kâaw, ที่ têe, ได้ dâai, ไหม mái, ผมไม่มี phǒm mâi mee, เท่าไหร่ tâo-rài, ใกล้ glâi, ขอ kǒh, ขอบคุณ kòhb-khun, เปิด bpòed, สี sěe.
+- NEVER write ph, th or kh (except the words listed above), ɔ, ɛ, ə, ʉ, ii or oo, and never end a syllable in p, t or k.`;

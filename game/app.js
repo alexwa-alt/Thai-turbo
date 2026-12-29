@@ -736,6 +736,16 @@ function letterDone(){const l=ses.les,c=l.c,was=knows(c),i=LETTERS.indexOf(l);if
  const chg=[...allWords(),...READS].filter(w=>w.syl.some(s=>s.rom.includes(':'+c+'}'))||(readable(w)&&w.th.includes(c))).slice(0,6);
  sheet('done',was?'Practice finished':'Lesson finished',`<div class="card"><div class="glyph sm">${glyph(l)}</div></div><p class="lead">${learnt(c)?'You’ve learnt this one. Reviews will keep it fresh.':'It will come back in your reviews. Get it right on another day and it counts as learnt.'}</p>${ladder(l)}${chg.length?`<h3>You’ll now see it in</h3><div class="chips">${chg.map(w=>`<button data-act="speak" data-t="${esc(w.th)}">${hy(w)}</button>`).join('')}</div>`:''}<div class="row2"><button data-act="${nextLetter()<0?'close':'letter-next'}">${nextLetter()<0?'Done':'Next symbol'}</button><button data-act="letters">All symbols</button></div>${qFoot()}`)}
 
+/* Claude's romanisation, put into the game's own spelling: kʰɔ̌ɔ or khǒo becomes kǒh. The rules are in SPELLING (game/words.js), which Claude is sent too, but it slips */
+// Works a syllable at a time and leaves alone anything already spelt our way. "oo" is ดู in some spellings and ขอ in others, so the few common duu words are listed.
+const TR_KEEP=/^(phom|khun|khon|kha)$/, TR_ONE={khrab:'khrab',khrap:'khrab',khrob:'khrab',khrop:'khrab',krap:'khrab',krub:'khrab',khrub:'khrab',yoo:'yuu',doo:'duu',roo:'ruu',khroo:'kruu',raw:'rao',kaw:'kao',khaw:'kao',aw:'ao',gaw:'goh',kor:'koh',khor:'koh',looei:'loei',looy:'loei',loey:'loei',leo:'laew',laeo:'laew',laaw:'laew',jer:'joe',ter:'toe',ther:'toe',iig:'iig',iik:'iig',eek:'iig',eeg:'iig',kun:'khun'};
+function tidySyl(s){const d=s.normalize('NFD'),tone=(d.match(/[\u0300\u0301\u0302\u030c]/)||[''])[0],b0=d.replace(/[\u0300-\u036f]/g,'').toLowerCase();let b=b0;if(TR_KEEP.test(b))return s;
+ if(TR_ONE[b])b=TR_ONE[b];else b=b.replace(/[ʉɯɨ]+/g,'ue').replace(/uea?a/,'uea').replace(/ɔ+(?=[iy]$)/,'o').replace(/ɔ+/g,'oh').replace(/ɛ+/g,'ae').replace(/[əɤ]+/g,'oe').replace(/ŋ/g,'ng').replace(/ʰ/g,'h')
+  .replace(/^(p|t|k)h(?=[a-z])/,'$1').replace(/^b?phr/,'pr').replace(/ii/g,'ee').replace(/oo(?=[iy]$)/,'o').replace(/oo/g,'oh').replace(/a?aw(?=[bdgptkmn])/,'oh').replace(/or(?=[bdgptkmn])/,'oh').replace(/aaae|aae/,'ae').replace(/aeo$/,'aew')
+  .replace(/p$/,'b').replace(/t$/,'d').replace(/k$/,'g');
+ if(b===b0)return s;const i=b.search(/[aeiou]/);if(i<0)return s;const out=(b.slice(0,i+1)+tone+b.slice(i+1)).normalize('NFC');return /^\p{Lu}/u.test(s)?out[0].toUpperCase()+out.slice(1):out}
+const tidyRom=t=>String(t).normalize('NFC').replace(/[\p{L}\p{M}ʰ]+/gu,s=>/[^\p{Script=Latin}\p{M}ʰ]/u.test(s)||/[fvxqz].*[a-z]{4}|^[a-z]{7,}$/i.test(s)?s:tidySyl(s));
+const tidyReply=x=>{if(Array.isArray(x))x.forEach(tidyReply);else if(x&&typeof x==='object')for(const k in x)if(k==='rom'&&typeof x[k]==='string')x[k]=tidyRom(x[k]);else tidyReply(x[k]);return x};
 /* ---------- 5. conversations ---------- */
 let chat=null, menuFor=[];
 const chatOpen=c=>chat===c&&screen==='chat'&&$('#sheet').open; // a reply that comes after you left the chat must not bring it back
@@ -754,7 +764,7 @@ function exposure(t){const p=talkAt(t),f=w=>`${BY[w].th} (${BY[w].rom}, ${BY[w].
 // How each person speaks (level in PEOPLE; a talk can set its own). It's in the instructions, and again beside the newest message once a chat is long, because replies drift towards too familiar.
 const MANNER={friend:'casual and warm, as to someone close: everyday words, hardly any ครับ or ค่ะ',everyday:'friendly and polite, as to a customer: ครับ or ค่ะ on most lines, everyday words',formal:'correct and a little distant, as an official at work: ครับ or ค่ะ on every line, polite but not bookish words, no slang'};
 const mannerOf=t=>t.level||PEOPLE[t.who].level;
-const MINDS={friend:'If the learner says something far too formal for a friend, tease them lightly, once.',formal:'If the learner is far too casual with you, be a little cooler in your next line, once. Never scold.'};
+const MINDS={friend:'If the learner says something far too formal for a friend, tease them lightly, once.',formal:'If the learner is far too casual with you, make your next line shorter and more official, once: กรุณา or ขอ, no warm-up word, no small talk. Then go back to your usual manner. Never scold.'};
 function rules(t){const p=PEOPLE[t.who];return `You are playing a character in a cosy game about everyday life in Thailand that helps an adult learner of Thai widen their vocabulary. ${LEVEL().who} ${me().rule} Where your character would address or describe them differently depending on that, match it.
 CHARACTER: ${p.name}, ${t.role||p.role}. ${t.brief}${taleNotes(t)}
 LEARNER'S GOAL: ${t.goal}
@@ -2113,5 +2123,5 @@ if(FEATS.length)setTimeout(()=>more().catch(()=>{}),2500);
 setTimeout(settle1,hosted()?6000:0);
 if(hosted()){connect();
  const got=(n,f)=>service(n).then(x=>{if(x){f(x);if(screen==='sound')soundCheck();if(n==='sample'&&screen==='talks')talkMenu(...menuFor);if(n==='sample'&&screen==='chat')paintChat()}}).catch(()=>{});
- got('sample',x=>sample=x);got('tts',x=>tts=x);got('dictation',x=>dict=x)}
+ got('sample',x=>sample={json:async(...a)=>tidyReply(structuredClone(await x.json(...a)))});got('tts',x=>tts=x);got('dictation',x=>dict=x)}
 }
