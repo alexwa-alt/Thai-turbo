@@ -20,6 +20,7 @@ const GETS={ //    1 2 3 4 5
  upTo:            [5,5,9,9,9], // how many of each, at most
  numbers:         [1,1,0,0,0], // the numbers written out under an order
  choices:         [2,3,3,3,3], // replies to choose from in a scene
+ easy:            [1,2,0,0,0], // which easy chat stands in for a free conversation (src/52), where there is one
  rate:            [.75,.75,0,0,0]}; // how fast the voice starts out, unless you've chosen
 const gets=k=>GETS[k][spLevel()-1];
 const COUNT=['','one','two','three','four','five'];

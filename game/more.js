@@ -1305,6 +1305,63 @@ necklace|สร้อยคอ|sôi-koh|necklace|necklaces|`),
 (MORE.gloss??=[]).push(`kûu|คู่|pair; (counts things that come in twos)
 láang|ล้าง|wash
 chiang-mài|เชียงใหม่|Chiang Mai (a city)`);
+// CONTENT ONLY. Easy chats: what a beginner does in place of a free conversation. The first line is the conversation's own opening line.
+// a: your first reply. v: what they say back. b: your second reply. Your lines are written with phǒm and khráb.
+// ga, gb: the word left out of each reply at level 2. na, nb: a reply borrowed from another chat ('chat.a' or 'chat.b') that clearly doesn't fit. p: the sentence pattern it uses (data/patterns.js).
+// end: what happens, in English. It must agree with the story. Every id here is also in EASY in src/52-easy-chats.js.
+MORE.easy={
+p_key:{a:L('กุญแจใช้ไม่ได้ครับ','gun-jae chái mâi dâai khráb','The key doesn’t work.'),ga:'gun-jae',na:'mango.b',v:L('เลขห้องอะไรคะ','lâyg-hôhng à-rai khá?','What’s your room number?'),b:L('แปดหนึ่งแปดครับ','bpàed nùeng bpàed khráb','Eight one eight.'),gb:'nùeng',nb:'p_rash.a',p:'maidai',
+ end:'Khun Naen reads the number on the key. It’s for room 808. She is very embarrassed, and gives you the right one.'},
+p_parcel:{a:L('พัสดุนี้ไม่ใช่ของผมครับ','pád-sà-dù née mâi châi kǒhng phǒm khráb','This parcel isn’t mine.'),ga:'pád-sà-dù',na:'soup.b',v:L('พี่อยู่ชั้นไหนครับ','pêe yùu chán nǎi khráb?','Which floor are you on?'),b:L('ผมอยู่ชั้นแปดครับ','phǒm yùu chán bpàed khráb','I’m on the eighth floor.'),gb:'chán',nb:'shop.a',p:'mai',
+ end:'Góhf had two boxes the same size, and he’s mixed them up. He can’t come back this week, so you’ll look after this one until you find Khun Mǔu.'},
+p_train:{a:L('จะไปสถานีสยามครับ','jà bpai sà-tǎa-nee sà-yǎam khráb','I’m going to Siam station.'),ga:'sà-tǎa-nee',na:'p_med.a',v:L('ต้องเติมเงินก่อนนะครับ','dtông dtoem-ngoen gòhn ná khráb','You need to top up your card first.'),b:L('เติมเงินสองร้อยครับ','dtoem-ngoen sǒng rói khráb','Top it up by two hundred, please.'),gb:'sǒng',nb:'p_chair.a',p:'ja',
+ end:'The gate opens. Khun Maa-ná shows you on the map where to change, and points you to the right train.'},
+p_leak:{a:L('จากฝักบัวครับ','jàag fàg-bua khráb','From the shower.'),ga:'fàg-bua',na:'p_train.b',v:L('ปิดน้ำตรงไหนครับ','bpìd náam dtrong nǎi khráb?','Where do I turn the water off?'),b:L('อยู่ใต้อ่างครับ','yùu dtâi àang khráb','It’s under the basin.'),gb:'dtâi',nb:'p_hair.a',p:'yuunai',
+ end:'The water stops. Then the plumber snaps the shower head off by accident, gets soaked, laughs, and takes some money off the bill.'},
+p_pink:{a:L('เสียดายจังเลยครับ','sǐa-daai jang loei khráb','What a shame.'),ga:'sǐa-daai',na:'p_leak.b',v:L('ขอโทษค่ะ ซักใหม่ไหมคะ','kǒh-tôhd khâ. ság mài mái khá?','I’m sorry. Shall I wash it again?'),b:L('ไม่เป็นไรครับ ผมชอบสีนี้','mâi bpen-rai khráb. phǒm chôhb sěe née','Never mind. I like this colour.'),gb:'chôhb',nb:'truck.a',p:'maiq',
+ end:'It was a red sock, from your own pile. Auntie Dtǐm is touched that you aren’t cross, and says pink suits you.'},
+p_card:{a:L('เมื่อกี้ครับ ตู้เอทีเอ็มกินบัตรผม','mûea-gêe khráb. dtûu-ay-tee-em gin bàd phǒm','Just now. The cash machine has swallowed my card.'),ga:'bàd',na:'back.a',v:L('จะถอนเงินเท่าไหร่คะ','jà tǒhn-ngoen tâo-rài khá?','How much would you like to withdraw?'),b:L('ถอนเงินห้าพันครับ','tǒhn-ngoen hâa pan khráb','I’d like to withdraw five thousand.'),gb:'hâa',nb:'p_hair.b',p:'ja',
+ end:'You show your passport and get your cash at the counter. Somebody will open the machine this afternoon and rescue your card.'},
+p_chair:{a:L('ไม่เป็นไร เจ็บไหม','mâi bpen-rai. jèb mái?','Never mind. Are you hurt?'),ga:'jèb',na:'p_train.b',v:L('ไม่เจ็บ แต่ต้องซื้อใหม่นะ','mâi jèb, dtàe dtông súe mài ná','I’m fine, but you’ll have to buy a new one.'),b:L('ไปซื้อด้วยกันไหม','bpai súe dûay-gan mái?','Shall we go and buy one together?'),gb:'súe',nb:'p_med.a',p:'maiq',
+ end:'Dtây laughs and says yes. You’ll look for some chairs together, and everyone else can sit on the floor.'},
+hbed:{a:L('ผมเป็นไข้ครับ','phǒm bpen-kâi khráb','I’ve got a fever.'),ga:'bpen-kâi',na:'mall.a',v:L('กินข้าวหรือยังลูก','gin kâaw rǔe yang lûug?','Have you eaten yet, dear?'),b:L('ยังไม่ได้กินครับ','yang mâi dâai gin khráb','No, not yet.'),gb:'gin',nb:'p_train.a',p:'mai',
+ end:'Auntie Jíab won’t hear of it. She’s bringing you some rice porridge, and you’re to stay in bed.'},
+p_med:{a:L('ไม่ใช่ครับ ผมไอ','mâi châi khráb. phǒm ai','No, I’ve got a cough.'),ga:'ai',na:'p_chair.b',v:L('อ๋อ เอายาแก้ไอนะคะ','ǒh, ao yaa-gâe-ai ná khá','Oh, you’ll want cough medicine.'),b:L('กินตอนไหนครับ','gin dtohn nǎi khráb?','When do I take it?'),gb:'gin',nb:'p_visa.b',p:'mai',
+ end:'After meals, she says. She changes the medicine, and you both laugh about the mix-up.'},
+p_rash:{a:L('คันมากครับ','kan mâag khráb','Yes, very itchy.'),ga:'kan',na:'p_card.b',v:L('กินอะไรมาคะ','gin à-rai maa khá?','What have you eaten?'),b:L('กินกุ้งแห้งครับ','gin gûng-hâeng khráb','I ate some dried shrimp.'),gb:'gûng-hâeng',nb:'p_parcel.b',p:'maiq',
+ end:'You’re allergic to it. With some tablets and rest you’ll be well in time for the party. Somebody has to tell Auntie Jíab, though.'},
+kwaai:{a:L('ไม่เป็นไรครับลุง แต่รั้วพัง','mâi bpen-rai khráb lung, dtàe rúa pang','Never mind, Uncle, but the fence is broken.'),ga:'rúa',na:'p_card.b',v:L('เดี๋ยวลุงซ่อมให้','dǐaw lung sôhm hâi','I’ll repair it for you.'),b:L('ลุงมีน้ำใจมากครับ','lung mee náam-jai mâag khráb','That’s very kind of you, Uncle.'),gb:'náam-jai',nb:'p_leak.b',p:'mai',
+ end:'Uncle Daeng fetches his tools. The fence will be mended, and you’re still good neighbours.'},
+mango:{a:L('มีครับ ลูกนี้สุกแล้ว','mee khráb. lûug née sùg láew','Yes. This one is ripe.'),ga:'sùg',na:'p_visa.a',v:L('เอาสามลูก ใส่อะไรดี','ao sǎam lûug. sài à-rai dee?','I’ll take three. What can I put them in?'),b:L('ใส่ตะกร้าครับ','sài dtà-grâa khráb','Put them in a basket.'),gb:'dtà-grâa',nb:'hbed.a',p:'count',
+ end:'Auntie Nói gives each mango a gentle squeeze, and goes off happy with all three.'},
+shop:{a:L('เอาพริกกับมะนาวครับ','ao príg gàb má-naao khráb','Chillies and limes, please.'),ga:'má-naao',na:'p_rash.a',v:L('เอาผักชีด้วยไหม','ao pàg-chee dûay mái?','Would you like some coriander too?'),b:L('เอาครับ แถมได้ไหม','ao khráb. tǎem dâai mái?','Yes. Could you throw it in for free?'),gb:'tǎem',nb:'p_leak.b',p:'daimai',
+ end:'Jéh Mài laughs, calls you a good bargainer, and drops a bunch of coriander into your bag for nothing.'},
+soup:{a:L('เติมน้ำปลาอีกหน่อย','dtoem nám-bplaa ìig nòi','Add a bit more fish sauce.'),ga:'nám-bplaa',na:'p_parcel.b',v:L('ตอนนี้เป็นยังไงบ้าง','dtohn-née bpen yang-ngai bâang?','How is it now?'),b:L('กลมกล่อมมากครับ','glom-glòhm mâag khráb','It’s beautifully balanced.'),gb:'glom-glòhm',nb:'p_card.a',p:'koh',
+ end:'Pêe Níd tastes it again and closes her eyes. The soup is saved.'},
+truck:{a:L('ตั้งแต่เมื่อวานครับ','dtâng-dtàe mûea-waan khráb','Since yesterday.'),ga:'mûea-waan',na:'shop.a',v:L('แบตหมดแล้ว ต้องเปลี่ยน','bàed mòd láew, dtông bplìan','The battery’s dead. It needs changing.'),b:L('เปลี่ยนแบตเท่าไหร่ครับ','bplìan bàed tâo-rài khráb?','How much is it to change the battery?'),gb:'tâo-rài',nb:'p_rash.b',p:'maidai',
+ end:'About fifteen hundred baht. He’ll check the tyre and the oil as well, and ring you when it’s ready.'},
+back:{a:L('ลุงหลังเคล็ดครับ','lung lǎng kléd khráb','Uncle has strained his back.'),ga:'lǎng',na:'p_visa.b',v:L('ต้องพักผ่อนสามวันค่ะ','dtông pág-pòhn sǎam wan khâ','He needs to rest for three days.'),b:L('ต้องกินยาไหมครับ','dtông gin yaa mái khráb?','Does he need to take any medicine?'),gb:'yaa',nb:'p_train.a',p:'maiq',
+ end:'One pill after each meal, she says, and no lifting. Uncle Daeng nods, very carefully.'},
+plan:{a:L('แขวนหน้าเวทีครับ','kwǎen nâa way-tee khráb','Hang them in front of the stage.'),ga:'way-tee',na:'p_med.a',v:L('กลองกับขบวน อะไรก่อนดี','glohng gàb kà-buan, à-rai gòhn dee?','The drums or the procession: which should be first?'),b:L('กลองก่อนครับ','glohng gòhn khráb','The drums first.'),gb:'glohng',nb:'mall.b',p:'yuunai',
+ end:'Grandma thinks about it, then nods. Lanterns in front of the stage, drums first, and the procession after them.'},
+storm:{a:L('เก็บเกี่ยวข้าวก่อนครับ','gèb-gìaw kâaw gòhn khráb','Let’s harvest the rice first.'),ga:'kâaw',na:'p_hair.b',v:L('ถ้าน้ำท่วมล่ะ','tâa náam tûam lâ?','And if it floods?'),b:L('ผมจะมาช่วยลุงครับ','phǒm jà maa chûay lung khráb','I’ll come and help you, Uncle.'),gb:'chûay',nb:'shop.a',p:'ja',
+ end:'You bring the rice in together and stack the sandbags. The first drops fall as you finish.'},
+fair:{a:L('ควายกินผักผมหมดเลยครับ','kwaai gin pàg phǒm mòd loei khráb','The buffalo ate all my vegetables.'),ga:'kwaai',na:'p_train.b',v:L('แล้วใครช่วยบ้าง','láew krai chûay bâang?','And who helped?'),b:L('ทุกคนมีน้ำใจมากครับ','túg khon mee náam-jai mâag khráb','Everyone was very kind.'),gb:'náam-jai',nb:'p_leak.a',p:'mai',
+ end:'Grandma wants to hear all of it: the soup, the truck, Uncle’s back and the storm. She says she’s proud of you.'},
+p_visa:{a:L('ขอถ่ายรูปใหม่ได้ไหมครับ','kǒh tàai rûub mài dâai mái khráb?','Could I have a new photo taken?'),ga:'rûub',na:'p_rash.b',v:L('ได้ครับ เขียนที่อยู่ตรงนี้ด้วย','dâai khráb. kǐan têe-yùu dtrong-née dûay','You can. Write your address here too.'),b:L('ขอปากกาหน่อยครับ','kǒh bpàag-gaa nòi khráb?','Could I have a pen, please?'),gb:'bpàag-gaa',nb:'p_chair.b',p:'koh',
+ end:'New photo, photocopy, address, stamp. It’s done with a minute to spare. He says your address sounds familiar, but not why.'},
+p_hair:{a:L('สั้นไปหน่อยครับ','sân bpai nòi khráb','It’s a bit short.'),ga:'sân',na:'p_card.b',v:L('ใส่หมวกไหมคะ','sài mùag mái khá?','How about wearing a hat?'),b:L('ขอดูกระจกหน่อยครับ','kǒh duu grà-jòg nòi khráb?','Could I have a look in the mirror?'),gb:'grà-jòg',nb:'back.a',p:'koh',
+ end:'The hat helps. Pêe Nóg admits the soap opera got the better of her, and won’t let you pay.'},
+mall:{a:L('ขอลองตัวนี้ครับ','kǒh lohng dtua née khráb','I’d like to try this one on.'),ga:'lohng',na:'truck.a',v:L('ใส่ไซซ์อะไรคะ','sài sái à-rai khá?','What size do you take?'),b:L('ไซซ์ใหญ่ครับ','sái yài khráb','Large.'),gb:'yài',nb:'p_med.b',p:'daimai',
+ end:'The large one fits. Mín says you can bring it back within seven days, as long as you keep the receipt.'},
+p_short:{a:L('ต้มยำครับ มีมะนาวไหม','dtôm-yam khráb. mee má-naao mái?','Tom yam. Have you got any limes?'),ga:'má-naao',na:'back.a',v:L('หมดแล้วค่ะ ไปตลาดไหมคะ','mòd láew khâ. bpai dtà-làad mái khá?','They’ve sold out. How about the market?'),b:L('ได้ครับ ตลาดอยู่ไหน','dâai khráb. dtà-làad yùu nǎi?','All right. Where is the market?'),gb:'nǎi',nb:'mall.b',p:'yuunai',
+ end:'Fǒn draws you a map on the back of a receipt. Jéh Mài at the market will have limes, and garlic too.'},
+p_burnt:{a:L('สั่งอาหารดีกว่า','sàng aa-hǎan dee gwàa','Let’s order some food instead.'),ga:'aa-hǎan',na:'p_leak.a',v:L('แขกจะมาแล้วนะ','kàeg jà maa láew ná','The guests are nearly here, you know.'),b:L('งั้นทอดไข่ด้วย','ngán tôhd kài dûay','Then let’s fry some eggs too.'),gb:'kài',nb:'p_parcel.a',p:'ja',
+ end:'Bee orders the food while you fry the eggs. The rice cooker goes outside to cool down.'},
+p_noise:{a:L('ขอโทษครับ เสียงดังไหม','kǒh-tôhd khráb. sǐang-dang mái?','I’m sorry. Is it too loud?'),ga:'sǐang-dang',na:'mango.b',v:L('นี่พัสดุของคุณใช่ไหมครับ','nêe pád-sà-dù kǒhng khun châi mái khráb?','This is your parcel, isn’t it?'),b:L('ใช่ครับ เชิญเข้ามาครับ','châi khráb. choen kâo maa khráb','Yes, it is. Please come in.'),gb:'choen',nb:'truck.b',p:'maiq',
+ end:'It’s your lantern. And Khun Wí-chai, he admits very quietly, is Khun Mǔu. You give him his own parcel, and he comes in for the party.'},
+p_toast:{a:L('ห้องน้ำท่วม แล้วข้าวก็ไหม้','hôhng-náam tûam, láew kâaw gôh mâi','The bathroom flooded, and then the rice burnt.'),ga:'kâaw',na:'p_parcel.b',v:L('แล้วใครช่วยบ้าง','láew krai chûay bâang?','And who helped?'),b:L('ทุกคนช่วยผม ขอบคุณครับ','túg khon chûay phǒm. kòhb-khun khráb','Everyone helped me. Thank you.'),gb:'chûay',nb:'p_visa.b',p:'mai',
+ end:'Everyone laughs, then everyone claps. Dtây asks them all to raise a glass to you.'}};
 // CONTENT ONLY. Word families: words that share a part, so a new one can be guessed.
 // Family: id | parts: the shared part or parts | about: one sentence on how it works
 // Words: id|Thai|romanised|English|its parts, romanised=meaning, joined by +|example|romanised|English|note (optional)
@@ -3076,6 +3133,82 @@ bplae|แปล|translate; (bplae wâa = it means)
 kâe-née|แค่นี้|just this; that’s all
 bâan-gòed|บ้านเกิด|home town
 têe-nân|ที่นั่น|there`);
+// CONTENT ONLY. How sentences work: one short sentence with a gap, that you can say a lot with. They are listed in this order: move a block to change it.
+// lv: the speaking level it suits. The game offers the ones for your level first, after a chat that used one. th, rom: the pattern, with … for the gap. what: what it does. rule: how to use it, in one line. ex: three lines that use it. key: the part that is the same in each.
+// swap: words that sound natural in it. Row: Thai|romanised|the whole sentence in English. id also names its review card, so never change one.
+MORE.patterns=[
+{id:'maiq',lv:1,th:'…ไหม',rom:'… mái',key:'mái',what:'It asks a yes or no question',rule:'Say the thing, then add mái at the end to ask about it.',ex:[L('เจ็บไหม','jèb mái','Does it hurt?'),L('หนาวไหม','nǎao mái','Are you cold?'),L('คันมากไหม','kan mâag mái','Is it very itchy?')],swap:`
+ร้อน|róhn|Are you hot?
+หิว|hǐu|Are you hungry?
+เหนื่อย|nùeay|Are you tired?
+อร่อย|à-ròi|Is it tasty?
+แพง|paeng|Is it expensive?
+เผ็ด|pèd|Is it spicy?
+ว่าง|wâang|Are you free?
+ไกล|glai|Is it far?`},
+{id:'mai',lv:1,th:'ไม่…',rom:'mâi …',key:'mâi',what:'It says something isn’t so',rule:'Put mâi in front of the word to say “not”.',ex:[L('ไม่เจ็บ','mâi jèb','It doesn’t hurt.'),L('ไม่ใช่ครับ','mâi châi khráb','No, it isn’t.'),L('ไม่ใส่น้ำแข็ง','mâi sài nám-kǎeng','No ice.')],swap:`
+ร้อน|róhn|I’m not hot.
+หิว|hǐu|I’m not hungry.
+เหนื่อย|nùeay|I’m not tired.
+แพง|paeng|It isn’t expensive.
+เผ็ด|pèd|It isn’t spicy.
+ชอบ|chôhb|I don’t like it.
+ว่าง|wâang|I’m not free.
+ไกล|glai|It isn’t far.`},
+{id:'koh',lv:1,th:'ขอ…หน่อยครับ',rom:'kǒh … nòi khráb',key:'kǒh … nòi',what:'It asks for something politely',rule:'Say kǒh, then what you’d like, then nòi to make it gentle.',ex:[L('ขอปากกาหน่อยครับ','kǒh bpàag-gaa nòi khráb','Could I have a pen, please?'),L('ขอดูกระจกหน่อยครับ','kǒh duu grà-jòg nòi khráb','Could I have a look in the mirror?'),L('ขอเบอร์หน่อยครับ','kǒh boe nòi khráb','Could I have your number, please?')],swap:`
+น้ำ|náam|Could I have some water, please?
+น้ำแข็ง|nám-kǎeng|Could I have some ice, please?
+เมนู|may-nuu|Could I have the menu, please?
+ช้อน|chóhn|Could I have a spoon, please?
+จาน|jaan|Could I have a plate, please?
+ถุง|tǔng|Could I have a bag, please?
+ทิชชู่|tíd-chûu|Could I have a tissue, please?
+ใบเสร็จ|bai-sèd|Could I have the receipt, please?`},
+{id:'yuunai',lv:1,th:'…อยู่ไหน',rom:'… yùu nǎi',key:'yùu nǎi',what:'It asks where something is',rule:'Name the thing, then say yùu nǎi to ask where it is.',ex:[L('ตลาดอยู่ไหน','dtà-làad yùu nǎi','Where is the market?'),L('รีโมทอยู่ไหน','ree-môhd yùu nǎi','Where’s the remote?'),L('ห้องน้ำผู้ชายอยู่ไหน','hôhng-náam pûu-chaai yùu nǎi','Where’s the gents’?')],swap:`
+ห้องน้ำ|hôhng-náam|Where’s the toilet?
+ลิฟต์|líb|Where’s the lift?
+ทางออก|taang-òhg|Where’s the exit?
+กุญแจ|gun-jae|Where’s the key?
+ห้องลอง|hôhng-lohng|Where’s the fitting room?
+สถานี|sà-tǎa-nee|Where’s the station?
+รถเข็น|ród-kěn|Where’s the trolley?
+แมว|maew|Where’s the cat?`},
+{id:'daimai',lv:2,th:'…ได้ไหม',rom:'… dâai mái',key:'dâai mái',what:'It asks if something is possible or allowed',rule:'Say what you want to do, then dâai mái to ask if you can.',ex:[L('แถมได้ไหม','tǎem dâai mái','Could you throw it in for free?'),L('ขอถ่ายรูปใหม่ได้ไหม','kǒh tàai rûub mài dâai mái','Could I have a new photo taken?'),L('ไปวันเสาร์ได้ไหม','bpai wan-sǎo dâai mái','Can you go on Saturday?')],swap:`
+ลอง|lohng|Can I try it on?
+จ่ายด้วยบัตร|jàai dûay bàd|Can I pay by card?
+จอดตรงนี้|jòhd dtrong-née|Can I park here?
+นั่งตรงนี้|nâng dtrong-née|Can I sit here?
+เปิดแอร์|bpòed ae|Can I turn the air con on?
+ลด|lód|Could you bring the price down?
+คืนของ|kuen-kǒhng|Can I return something?
+ถอนเงิน|tǒhn-ngoen|Can I withdraw money?`},
+{id:'maidai',lv:2,th:'…ไม่ได้',rom:'… mâi dâai',key:'mâi dâai',what:'It says something can’t be done, or won’t work',rule:'Say the action first, then mâi dâai at the end.',ex:[L('กุญแจใช้ไม่ได้','gun-jae chái mâi dâai','The key doesn’t work.'),L('ผมกินเผ็ดไม่ได้','phǒm gin pèd mâi dâai','I can’t eat spicy food.'),L('จุดนี้จอดไม่ได้','jùd née jòhd mâi dâai','You can’t stop at this spot.')],swap:`
+คีย์การ์ดใช้|kee-gáad chái|The key card doesn’t work.
+ลิฟต์ใช้|líb chái|The lift doesn’t work.
+ตั๋วใบนี้ใช้|dtǔa bai née chái|This ticket doesn’t work.
+เปิดประตู|bpòed bprà-dtuu|I can’t open the door.
+ถอนเงิน|tǒhn-ngoen|I can’t withdraw money.
+ผมไปวันเสาร์|phǒm bpai wan-sǎo|I can’t go on Saturday.
+จ่ายด้วยบัตร|jàai dûay bàd|You can’t pay by card.
+ผมกินกุ้ง|phǒm gin gûng|I can’t eat prawns.`},
+{id:'ja',lv:2,th:'ผมจะ…',rom:'phǒm jà …',key:'jà',what:'It says what is going to happen',rule:'Put jà in front of the action to say you’re going to do it.',ex:[L('ผมจะมาช่วยลุง','phǒm jà maa chûay lung','I’ll come and help you, Uncle.'),L('จะไปสถานีสยาม','jà bpai sà-tǎa-nee sà-yǎam','I’m going to Siam station.'),L('คืนนี้พายุจะเข้า','kuen née paa-yú jà kâo','A storm is coming in tonight.')],swap:`
+ไปตลาด|bpai dtà-làad|I’m going to go to the market.
+กลับบ้าน|glàb bâan|I’m going to go home.
+กินข้าว|gin kâaw|I’m going to eat.
+พักผ่อน|pág-pòhn|I’m going to rest.
+รอตรงนี้|roh dtrong-née|I’ll wait here.
+สั่งอาหาร|sàng aa-hǎan|I’m going to order some food.
+ถอนเงิน|tǒhn-ngoen|I’m going to withdraw money.
+ทอดไข่|tôhd kài|I’m going to fry an egg.`},
+{id:'count',lv:2,th:'เอาสอง…ครับ',rom:'ao sǒng … khráb',key:'ao sǒng',what:'It says how many you’ll take',rule:'Say ao, then the number, then the counting word for that kind of thing.',ex:[L('เอาสองอันครับ','ao sǒng an khráb','I’ll take two.'),L('เอาสองขวดครับ','ao sǒng kùad khráb','Two bottles, please.'),L('เอาสองกำครับ','ao sǒng gam khráb','Two bunches, please.')],swap:`
+แก้ว|gâew|Two glasses, please.
+จาน|jaan|Two plates, please.
+ถุง|tǔng|Two bags, please.
+ชิ้น|chín|Two pieces, please.
+คู่|kûu|Two pairs, please.
+กล่อง|glòhng|Two boxes, please.
+ห่อ|hòh|Two packets, please.
+แผ่น|pàen|Two sheets, please.`}];
 // CONTENT ONLY for "Reading practice" (src/43-script-more.js).
 // new: signs nobody has met anywhere else in the game. Thai | romanised | English | place | lettering | wrong readings. Rows as in signs.js.
 //   A sign is shown once and never again, so don't reuse one from signs.js, a word list or a story. tests/script2.js checks that.

@@ -343,3 +343,6 @@ fieldset.subs3{border:0;margin:0 0 6px;padding:0}.subs3 legend{padding:0;margin:
 /* the side story's card on the home screen */
 .sidecard{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:12px 16px 10px;margin:8px 0 18px}.sidecard .face{width:56px;height:56px;border-radius:50%;flex:none}.sidecard .tx{flex:1 1 260px}.sidecard strong,.sidecard span{display:block}
 @media(max-width:560px){.sidecard .tx{flex:1 1 60%}.sidecard>.yes{flex:1 1 100%}}
+.ez-turn{margin-top:8px}.ez-turn .card{padding:12px 14px}.ez-w{font:600 19px/1.35 inherit!important;font-family:inherit!important;font-size:19px!important;line-height:1.35!important;font-weight:600!important;display:inline!important}
+.ez-gap{font-size:22px;font-weight:600;margin:0 0 6px}.ez-gap i{font-style:normal;display:inline-block;min-width:3em;border-bottom:2px dashed currentColor;margin:0 .3em;text-align:center}
+.pat{font-size:21px;color:var(--thai)}.pat-offer{text-align:center;margin:10px 0}.pat-offer p{margin:0 0 6px}.ez-more{margin:10px 8px 0}

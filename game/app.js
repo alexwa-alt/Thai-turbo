@@ -215,6 +215,7 @@ const GETS={ //    1 2 3 4 5
  upTo:            [5,5,9,9,9], // how many of each, at most
  numbers:         [1,1,0,0,0], // the numbers written out under an order
  choices:         [2,3,3,3,3], // replies to choose from in a scene
+ easy:            [1,2,0,0,0], // which easy chat stands in for a free conversation (src/52), where there is one
  rate:            [.75,.75,0,0,0]}; // how fast the voice starts out, unless you've chosen
 const gets=k=>GETS[k][spLevel()-1];
 const COUNT=['','one','two','three','four','five'];
@@ -644,7 +645,7 @@ function rota(list,salt){const len=list.length,n=Math.round(Date.parse(today()+'
  const order=t=>{let x=(t*7919+salt*104729+1)>>>0;const rnd=()=>{x=(x+0x6D2B79F5)>>>0;let r=Math.imul(x^x>>>15,1|x);r^=r+Math.imul(r^r>>>7,61|r);return ((r^r>>>14)>>>0)/4294967296},o=list.map((_,i)=>i);for(let i=len-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o};
  const o=order(turn);if(len>2&&o[0]===order(turn-1)[len-1])[o[0],o[1]]=[o[1],o[0]];return list[o[n%len]]} // the first of a new round is never yesterday's
 function errands(){const pick=rota,c=day();
- const who=pick(Object.keys(PEOPLE).filter(p=>SELLS[p]&&p!=='daeng'&&PEOPLE[p].place!=='newcafe'),2),p=pick(PLACES.filter(p=>p.id!=='farm'&&!p.story),5).id,free=TALKS.filter(openTalk),t0=pick(free,8),t=t0.id===qStep()?.id?free[(free.indexOf(t0)+1)%free.length]:t0;
+ const who=pick(Object.keys(PEOPLE).filter(p=>SELLS[p]&&p!=='daeng'&&PEOPLE[p].place!=='newcafe'),2),p=pick(PLACES.filter(p=>p.id!=='farm'&&!p.story),5).id,open=TALKS.filter(openTalk),free=gets('easy')&&open.some(t=>EASY.has(t.id))?open.filter(t=>EASY.has(t.id)):open,t0=pick(free,8),t=t0.id===qStep()?.id?free[(free.indexOf(t0)+1)%free.length]:t0;
  return [{k:'order',who,text:`Fill three orders for ${PEOPLE[who].name}`,done:c.e_order},{k:'hunt',who:Object.keys(PEOPLE).find(x=>PEOPLE[x].place===p),p,text:`Find ${COUNT[gets('hunt')]} things ${placeAt(p)}`,done:c.e_hunt},{k:'talk',who:t.who,t:t.id,text:`Have a chat: ${t.title}`,done:c.talk}]}
 function errandSheet(){sheet('errands','Daily challenges',`<p class="lead">Each one earns coins. New ones arrive tomorrow.</p><div class="talks">${errands().map((e,i)=>`<button data-act="errand" data-i="${i}" class="${e.done?'yes':''}">${FACE(e.who)}<span><strong>${esc(e.text)}</strong><small>${e.done?'Done today. You can repeat it.':e.k==='talk'?'20 coins or more':'15 coins, plus tips'}</small></span></button>`).join('')}</div>`)}
 function errandGo(i){const e=errands()[i],lv=level(),src=e.done?'extra':'errand';if(e.k==='order')return startOrders(e.who,lv,3,src);if(e.k==='hunt')return startHunt(e.p,gets('hunt'),src);travel(PEOPLE[e.who].place);startTalk(e.t)}
@@ -842,7 +843,7 @@ function keepChat(c){if(!c?.msgs.some(m=>m.who==='me'))return false;const {id,at
 function dropChat(c){const l=keptChats(),w=talkOf(c.id).who;if(l[w]?.at===c.at){delete l[w];putChats(l)}}
 function carryOn(id){const k=keptChat(id),t=talkOf(id);if(!k)return startTalk(id);if(!t.open)return bringFirst(t.title,()=>carryOn(id));if(chat?.at!==k.at||chat.id!==id)chat={...k,busy:false};const m=chat.msgs.at(-1);if(m.who==='me'&&!chat.busy)chat.err||='Your last line is saved, but the answer didn’t arrive.';paintChat();if(m.who==='v')say(m.th)}
 EXTRA['talk-on']=b=>carryOn(b.dataset.id);
-function startTalk(id,go){const t=TALKS.find(x=>x.id===id),un=t.words.filter(w=>!known(w));if(!t.open)return bringFirst(t.title,()=>startTalk(id,go));
+function startTalk(id,go,free){if(!go&&!free&&easyFor(id)&&!keptChat(id))return easyStart(id);const t=TALKS.find(x=>x.id===id),un=t.words.filter(w=>!known(w));if(!t.open)return bringFirst(t.title,()=>startTalk(id,go));
  const k=!go&&keptChat(id),h=k&&Math.floor((now()-k.t)/36e5);if(k)return sheet('before',t.title,`<p class="lead">You’re part-way through this chat with ${esc(PEOPLE[t.who].name)}. You left it ${h?`${h} hour${h>1?'s':''} ago`:'a short while ago'}, and it’s saved on this device for a day.</p><p class="goal">Your goal: ${esc(t.goal)}</p><button class="go" data-act="talk-on" data-id="${id}">Carry on where you left off</button><button class="soft wide" data-act="talk-now" data-id="${id}">Start again from the beginning</button>`);
  if(!go)return sheet('before',t.title,`<p class="lead">${esc(ROLES[id].you)}</p><p class="goal">Your goal: ${esc(t.goal)}</p>${S.set.me?'':`<div class="ways"><h3>How do you speak?</h3>${wayPick()}</div>`}${howTo(t)}
  ${un.length?`<h3>${un.length===1?'A word':'Words'} you’ll need and haven’t met yet</h3><div class="wlist">${un.map(w=>`<div>${spk(BY[w].th)}<span><span class="rom sm">${hy(BY[w])}</span><br>${esc(BY[w].en)}</span></div>`).join('')}</div><button class="go" data-act="meet-for" data-id="${id}">Learn ${un.length===1?'it':'them'} first</button><button class="soft wide" data-act="talk-now" data-id="${id}">Go straight in</button>`:`<button class="go" data-act="talk-now" data-id="${id}">Start the conversation</button>`}`);
@@ -1593,8 +1594,8 @@ function ttWalk(v,c,note){
  for(const k in v)if(k!=='th'&&k!=='rom'&&k!=='gone'&&!(set&&k==='lines')&&(typeof v[k]==='object'||String(v[k]).includes('|')))ttWalk(v[k],{top:c.top,at,en:v.want||'',id:BY[k]?k:c.id},note)}
 const ttWords=v=>Array.isArray(v)&&v.length>0&&v.some(Array.isArray)&&v.every(x=>Array.isArray(x)?isThai(x[0])&&isRom(x[1]):typeof x==='string'&&!/[\p{L}\p{M}]/u.test(x));
 const ttJoin=(l,k)=>l.map(x=>Array.isArray(x)?(k?' ':'')+x[k]:k?x:' ').join('').trim();
-const ttTop=k=>k==='chapters'?'Stories to read':k==='ex'?'An example sentence':(FEATS.find(f=>f.id===k)||FEATS.find(f=>k.startsWith(f.id)||f.id.slice(0,5)===k.slice(0,5)))?.title||'Extra practice';
-const TT_SKIP=new Set(['checked','fixes','alike','pairCheck','tutorAsk']);
+const ttTop=k=>k==='easy'?'Easy conversations':k==='patternLines'?'How sentences work':k==='chapters'?'Stories to read':k==='ex'?'An example sentence':(FEATS.find(f=>f.id===k)||FEATS.find(f=>k.startsWith(f.id)||f.id.slice(0,5)===k.slice(0,5)))?.title||'Extra practice';
+const TT_SKIP=new Set(['checked','fixes','alike','pairCheck','tutorAsk','patterns']);
 const wordAt=w=>w.mine?'A word you saved':w.set?`Everyday words: ${w.set}`:w.isNew?`Words to meet ${placeAt(w.place)}`:'Starter words';
 // Map of Thai -> {th,rom,en,at,say,w,n}. n: 0 marked “Not checked yet” in the game, 1 said by people in the stories, 2 word lists, 3 meanings of tapped words
 function ttLines(){const m=new Map(),add=(l,n)=>{const th=String(l.th).trim();if(!th||checked(th))return;const o=m.get(th);if(!o)m.set(th,{...l,th,n});else if(n<o.n)m.set(th,{...l,th,n,w:o.w??l.w,say:l.say??o.say});else{o.w??=l.w;o.say??=l.say}};
@@ -1610,6 +1611,7 @@ function ttLines(){const m=new Map(),add=(l,n)=>{const th=String(l.th).trim();if
 function ttSoon(m){const out=new Set(),put=th=>{if(m.has(th))out.add(th)},of={};for(const l of m.values())if(l.w)(of[l.w]??=[]).push(l.th);
  const wordUp=(w,all)=>{if(!w)return;put(w.own?.[0]||w.ex||w.th);if(all)(of[w.id]||[]).forEach(th=>th!==w.th&&put(th))}, left=(p,n)=>placeWords(p).filter(w=>!known(w.id)).slice(0,n);
  const ep=e=>{if(!e)return;put(e.intro?.th);for(const s of e.steps){if(s.t==='meet')left(s.place,s.n).forEach(w=>wordUp(w));if(s.t==='talk'){const t=talkOf(s.id);put(t.open.th);t.words.forEach(w=>wordUp(BY[w]))}}put(e.outro?.th)};
+ for(const r of Object.values(MORE.easy))[r.a,r.v,r.b].forEach(l=>put(l.th));for(const p of MORE.patternLines||[])p.lines.forEach(l=>put(l.th)); // beginners can't spot a mistake, so what they are taught comes first
  const x=TALE(),e=S.st[x?.id]?.e||0;for(const y of x?.eps.slice(e,e+2)||[])y.village?QUESTS.slice(S.q.q,S.q.q+2).forEach(ep):ep(y);
  const seen={};for(const id in S.seen)for(const p in S.seen[id])seen[p]=1;const spots=[...new Set([S.set.last,...Object.keys(seen)])].filter(p=>PLACES.some(x=>x.id===p)||p==='common');
  for(const p of spots)left(p,5).forEach(w=>wordUp(w));
@@ -2526,6 +2528,71 @@ feature({id:'inlaws',can:()=>famPlayed().length>0,title:'Family scenes',group:'C
   for(const t of FAMILY_TALKS){const {you,idea,brief,open}=C.talks[t.id];Object.assign(t,{brief,open});ROLES[t.id]={you,idea}}
   for(const e of FAMILY.eps)Object.assign(e,C.eps[e.id],{fresh:1});famScan([FAMILY_TALKS.map(t=>[t,ROLES[t.id]]),FAMILY.eps,C.scenes]);famFill(1)},
  act:{'partner-is':partnerIs,'partner-save':partnerSave,'partner-edit':()=>partnerSheet('log'),'story-main':toMain}});
+/* ---------- easy chats: what the two beginner levels do in place of a free conversation. Two exchanges, no Claude ---------- */
+// The lines are in data/easy.js. This list is here as well, because the daily challenges are chosen before that file has arrived.
+// Level 1 picks a reply, then says it from the English. Level 2 fills in the missing word, then says the whole reply.
+const EASY=new Set('p_key p_parcel p_train p_leak p_pink p_card p_chair hbed p_med p_rash kwaai mango shop soup truck back plan storm fair p_visa p_hair mall p_short p_burnt p_noise p_toast'.split(' '));
+let ez=null; // ez: the chat being played. k: which of your two replies. at: pick, say or shown
+const easyFor=id=>EASY.has(id)&&gets('easy');
+const ezMine=l=>({...asHer(l),mine:1}), ezRow=()=>MORE.easy[ez.id], ezWant=()=>ezMine(ezRow()[ez.k?'b':'a']);
+function easyStart(id,again){const t=talkOf(id);if(!self.MORE?.easy)return easyFetch(t);if(!again)travel(talkAt(t));chat=null;ez={id,k:0,at:'pick',how:gets('easy'),log:[{who:t.who,l:t.open}],right:0,slips:0};easyDeal();easyPaint();say(t.open.th)}
+async function easyFetch(t){sheet('wait',t.title,'<p class="lead">Fetching it…</p>');try{await more();if(screen==='wait')easyStart(t.id)}catch{if(screen==='wait')sheet('wait',t.title,`<p class="err" role="alert">That didn’t load. Check your connection and try again.</p><button class="go" data-act="easy-go" data-id="${t.id}">Try again</button>`)}}
+const gapParts=(l,g)=>{const r=l.rom.normalize('NFC'),w=g.normalize('NFC'),i=(' '+r+' ').search(new RegExp(`[ ]${w}(?=[ .,?!])`));return [r.slice(0,i),r.slice(i+w.length)]};
+// The choices for this turn. Wrong replies were picked by hand. Wrong words come from other chats: the English of the whole reply is on screen, so only one word can be right.
+function easyDeal(){const r=ezRow(),b=ez.k?'b':'a';ez.slips=0;
+ if(ez.how===1){const [id,k]=r['n'+b].split('.');ez.o=shuffle([[ezWant(),1],[ezMine(MORE.easy[id][k]),0]])}
+ else{const g=r['g'+b],all=[...new Set(Object.values(MORE.easy).flatMap(x=>[x.ga,x.gb]))].filter(x=>x!==g&&!` ${r[b].rom} `.includes(` ${x} `));ez.o=shuffle([[g,1],...shuffle(all).slice(0,2).map(x=>[x,0])])}}
+function easyPaint(){const t=talkOf(ez.id),l=ezWant(),name=esc(PEOPLE[t.who].name),[a,z]=ez.how===2?gapParts(l,ezRow()[ez.k?'gb':'ga']):[];
+ const turn=ez.at==='pick'?ez.how===1?`<p class="ask">What do you say back?</p><div class="opts one">${ez.o.map(([x,ok],i)=>`<button data-act="easy-pick" data-i="${i}" data-ok="${ok}"><b>${esc(x.rom)}</b><small>${esc(x.en)}</small></button>`).join('')}</div>`
+   :`<p class="ask">Finish your reply</p><div class="card"><p class="ez-gap">${esc(a)}<i>…</i>${esc(z)}</p><p class="ans">${esc(l.en)}</p></div><div class="opts trio">${ez.o.map(([x,ok],i)=>`<button data-act="easy-pick" data-i="${i}" data-ok="${ok}"><b class="ez-w">${esc(x)}</b></button>`).join('')}</div>`
+  :ez.at==='hear'?`<p class="ask">That’s it. Listen, and say it with the voice.</p><div class="card"><div class="lines mid">${spk(l.th)}${tapLine(l)}</div><p>${esc(l.en)}</p>${unsure(ezRow()[ez.k?'b':'a'])}</div><button class="go" data-act="easy-hide">Now say it from memory</button>`
+  :ez.at==='say'?`<p class="ask">Say this to ${name}, out loud</p><div class="card"><p class="ans">${esc(l.en)}</p></div><button class="go" data-act="easy-show">I’ve said it</button><button class="soft wide" data-act="easy-back">Let me see it again</button>`
+  :`<p class="ask">Was it like this?</p><div class="card"><div class="lines mid">${spk(l.th)}${tapLine(l)}</div><p>${esc(l.en)}</p></div><button class="go" data-act="easy-next">Yes, carry on</button><button class="soft wide" data-act="easy-hide">Say it again</button>`;
+ sheet('easy',t.title,`<p class="goal">${esc(ROLES[t.id].you)}</p><div class="log">${ez.log.map(x=>x.who==='me'?`<div class="me sc-me"><div class="lines">${spk(x.l.th)}${tapLine(x.l)}</div><small>${esc(x.l.en)}</small></div>`:`<div class="them">${FACE(x.who)}<div><b class="rwho">${name}</b><div class="lines">${spk(x.l.th)}${tapLine(x.l)}</div><p>${esc(x.l.en)}</p>${x.new?unsure(x.l):''}</div></div>`).join('')}</div><div class="ez-turn">${turn}<div id="after" role="status"></div></div>`);
+ const b=$('#body');b.scrollTop=1e6;if(ez.at==='pick')steady('[data-act=easy-pick]');else b.querySelector('.go').focus({preventScroll:true})}
+function easyPick(b){const [x,ok]=ez.o[+b.dataset.i];if(ez.at!=='pick')return;
+ if(!ok){ez.slips++;b.disabled=true;b.classList.add('no');if(x.th)say(x.th);$('#after').innerHTML=`<p class="note">${ez.how===1?`That means “${esc(x.en)}” It doesn’t fit here.`:`Not that one. Look at the English again.`}</p>`;return showAfter()}
+ if(!ez.slips)ez.right++;ez.at='hear';easyPaint();say(ezWant().th)}
+function easyNext(){ez.log.push({who:'me',l:ezWant()});if(ez.k)return easyEnd();const r=ezRow();ez.log.push({who:talkOf(ez.id).who,l:r.v,new:1});ez.k=1;ez.at='pick';easyDeal();easyPaint();say(r.v.th)}
+// Counts as the conversation, for the story, the challenges and your coins. The chat's own words that were in your replies count as met.
+function easyEnd(){const t=talkOf(ez.id),r=ezRow(),used=t.words.filter(w=>(r.a.th+r.b.th).includes(BY[w].th));for(const w of used)if(!known(w))introduce(BY[w],talkAt(t));else expose(w,talkAt(t));
+ const pay=countTalk({id:t.id,at:-1,msgs:[],used,heard:0},t),e=ez;ez=null;render();
+ sheet('done','How it turned out',`<div class="them">${FACE(t.who)}<div><p>${esc(r.end)}</p></div></div><ul class="tally"><li><strong>${e.right} of 2</strong> right first time</li><li><strong>${pay}</strong> coins earned</li></ul>${patOffer(r.p)}${qFoot()}<button class="link ez-more" data-act="easy-go" data-id="${t.id}">Do this one again</button>${sample?` <button class="link ez-more" data-act="easy-free" data-id="${t.id}">Try it as a free chat</button>`:''}`)}
+Object.assign(EXTRA,{'easy-go':b=>easyStart(b.dataset.id),'easy-pick':easyPick,'easy-hide':()=>{ez.at='say';easyPaint();hush()},'easy-back':()=>{ez.at='hear';easyPaint();say(ezWant().th)},'easy-show':()=>{ez.at='shown';easyPaint();say(ezWant().th)},'easy-next':easyNext,
+ 'easy-free':b=>startTalk(b.dataset.id,0,1)});
+/* ---------- how sentences work: one sentence pattern at a time. Meet it, spot it, see the rule, then swap other words in ---------- */
+// The patterns are in data/patterns.js. Saved: keep('pat.done') {by:{id:when}}, and one review card each, S.cards[id+'.pat']. keep('pat.wait') {n}: easy chats since the last new one.
+const patOf=id=>MORE.patterns.find(p=>p.id===id), patDone=id=>!!keep('pat.done').by?.[id];
+const patFill=(p,x)=>({th:p.th.replace('…',x.th),rom:p.rom.replace('…',x.rom),en:x.en}), patSwaps=p=>glossRows(p.swap).map(([th,rom,en])=>({th,rom,en}));
+const patShow=p=>`<b class="pat">${esc(p.rom)}</b>`, patLine=(l,by=l)=>`<div class="ex">${spk(l.th)}<div>${tapLine(l)}${esc(l.en)}<br>${unsure(by)}</div></div>`;
+let pt=null;
+function patOpen(id){const p=patOf(id),l=asHer(p.ex[0]);pt=id;sheet('pat','How sentences work',`<p class="lead">You can say a lot with one short pattern. Here’s a line that uses it.</p>${patLine(l,p.ex[0])}<button class="go" data-act="pat-run">See how it works</button><button class="soft wide" data-act="close">Later</button>`);say(l.th)}
+// The questions: which part is always there, what it does, then four words to swap in
+function patRun(){const p=patOf(pt),oth=MORE.patterns.filter(x=>x.id!==pt),ex=p.ex.map(asHer),sw=shuffle(patSwaps(p)),plain=s=>s.replace(/[.?!,]/g,''),keys=new Set(p.key.split(/[ …]+/));
+ // a word from each of the first two lines that isn't part of the pattern
+ const odd=[...new Set(ex.map(l=>plain(l.rom).split(' ').find(w=>!keys.has(w)&&!/^(khráb|khâ|khá|phǒm|chǎn)$/.test(w))))].filter(Boolean).slice(0,2);
+ drill({id:'pat',title:'How sentences work',items:[{k:'spot'},{k:'what'},...sw.slice(0,4).map(x=>({k:'swap',x}))],
+  card:q=>q.k==='spot'?{ask:'Which part is in all three?',body:ex.map((l,i)=>patLine(l,p.ex[i])).join(''),opts:[[`<b class="ez-w">${esc(p.key)}</b>`,1],...odd.map(w=>[`<b class="ez-w">${esc(w)}</b>`,0])]}
+   :q.k==='what'?{ask:'What does it do?',body:`<div class="card">${patShow(p)}</div>`,opts:[[esc(p.what),1],...shuffle(oth).slice(0,2).map(x=>[esc(x.what),0])],one:1}
+   :{ask:'Finish the sentence',body:`<div class="card">${patShow({rom:asHer({th:p.th,rom:p.rom}).rom})}<p class="ans">${esc(q.x.en)}</p></div>`,opts:[[`<b class="ez-w">${esc(q.x.rom)}</b>`,1],...sw.filter(y=>y!==q.x).slice(-2).map(y=>[`<b class="ez-w">${esc(y.rom)}</b>`,0])],one:sw.some(y=>y.rom.length>14)},
+  miss:q=>`<p class="note">${q.k==='spot'?'That’s in one of them. Look for the part that never changes.':q.k==='what'?'Look at the three meanings again: what do they share?':'That one means something else. Tap another.'}</p>`,
+  after:q=>q.k==='spot'?'':q.k==='what'?`<p class="note"><b>${esc(p.rule)}</b></p>`:(l=>`${patLine(asHer(l),l)}<p class="hint">Say the whole line aloud before you go on.</p>`)(patFill(p,q.x)),
+  say:q=>q.k==='spot'?ex[1].th:'',
+  done:()=>{const first=!patDone(p.id);setKeep('pat.done',{by:{...keep('pat.done').by,[p.id]:keep('pat.done').by?.[p.id]||now()}});S.cards[p.id+'.pat']??=fresh(now()+DAY);setKeep('pat.wait',{n:0});save();
+   return `<div class="card">${patShow(p)}<p class="note">${esc(p.rule)}</p></div>${first?'<p class="hint">It will come back in your reviews, mixed in with the others.</p>':''}${firstOn()||taleStarted()?qFoot():''}`},
+  again:patRun})}
+// Offered after an easy chat that used it. Not twice in a row, and the harder ones wait until the ones for your level are done.
+function patOffer(id){const p=patOf(id),w=keep('pat.wait').n??1,mine=MORE.patterns.filter(x=>x.lv<=spLevel()),yes=on('pat')&&w>=1&&!patDone(id)&&(mine.includes(p)||mine.every(x=>patDone(x.id)));setKeep('pat.wait',{n:yes?0:w+1});
+ return yes?`<div class="pat-offer"><p>You just used ${patShow(p)}</p><button class="soft wide" data-act="pat-open" data-id="${id}">See how that works, in two minutes</button></div>`:''}
+function patList(){const l=MORE.patterns;sheet('pats','How sentences work',`<p class="lead">Short patterns with a gap. Learn one, and you can swap in any word you know.</p><div class="rows">${l.map(p=>`<button data-act="pat-open" data-id="${p.id}">${patShow(p)}<small>${esc(p.what)}. ${patDone(p.id)?'Done':`From level ${p.lv}`}</small></button>`).join('')}</div>`)}
+// A review: the whole sentence, against another word in the same pattern and a line from another pattern
+const patNow=id=>{const p=patOf(id),sw=patSwaps(p);return patFill(p,sw[(S.cards[id+'.pat']?.reps||0)%sw.length])};
+function patCard(id,T,opts){const p=patOf(id),sw=patSwaps(p),n=S.cards[id+'.pat']?.reps||0,x=sw[n%sw.length],o=shuffle(MORE.patterns.filter(q=>q.id!==id&&(patDone(q.id)||q.lv<=p.lv)))[0];
+ sheet('ses',T,`<p class="ask">Which one means this?</p><div class="card"><p class="ans">${esc(x.en)}</p></div>${opts([patFill(p,sw[(n+3)%sw.length]),patFill(o,patSwaps(o)[n%8])].map(asHer),y=>`<b class="ez-w">${esc(y.rom)}</b>`,asHer(patNow(id))).replace('class="opts"','class="opts one"')}`)}
+feature({id:'pat',title:'How sentences work',group:'Words',about:'Short sentence patterns you can use with any word.',sub:()=>self.MORE?`${MORE.patterns.filter(p=>patDone(p.id)).length} of ${MORE.patterns.length} patterns done`:'Short patterns you can use with any word',start:patList,
+ ready:()=>{MORE.patternLines=MORE.patterns.map(p=>({title:p.what,lines:[...p.ex,...patSwaps(p).map(x=>patFill(p,x))]}))}, // whole sentences, for the tutor page
+ act:{'pat-open':b=>patOpen(b.dataset.id),'pat-run':patRun},
+ skills:{pat:{live:id=>!!patOf(id)&&patDone(id),card:patCard,item:id=>patOf(id)&&asHer(patNow(id)),after:id=>patLine(asHer(patNow(id)),patNow(id)),miss:id=>`<p class="note">${esc(patOf(id).rule)}</p>`}}});
 /* ---------- events ---------- */
 const setS=(k,v)=>{S.set={...S.set,[k]:v,t:now()};save()};
 const ACT={close:closeSheet,speak:b=>say(b.dataset.t),say:b=>item(b.dataset.id),reveal:b=>{b.hidden=true;$('.ans').hidden=false},
