@@ -19,9 +19,9 @@ const STEPS={
  read:{text:()=>'Read the next page of Pêe Wǎan’s notebook',done:s=>keep('read.done')[s.id]!==undefined,go:s=>{travel('newcafe');readOpen(s.id)}}};
 const notePages=()=>{const p=S.st.cafe;if(!p)return 0;return p.e+(p.s>=0&&CAFE.eps[p.e]?.steps.findIndex(s=>s.t==='read')<=p.s?1:0)};
 
-/* parts: each opens a few days after the one before was finished, or straight away if you ask */
+/* parts: each opens a few days after the one before was finished, or straight away if you ask. Going back to a skipped chapter neither waits nor opens anything */
 const PART=['one','two','three','four'], partKey=x=>x.id+'.part';
-function taleWait(){const x=TALE(),p=x&&S.st[x.id],e=p&&x.eps[p.e];if(!e||p.s>=0||x.eps[p.e-1]?.ch===e.ch)return null;const c=x.chapters[e.ch-1],at=(p.t||0)+CAFE_WAIT;return !c?.wait||keep(partKey(x))['o'+e.ch]||now()>=at?null:{x,ch:e.ch,at,why:c.wait}}
+function taleWait(){if(replay())return null;const x=TALE(),p=x&&S.st[x.id],e=p&&x.eps[p.e];if(!e||p.s>=0||x.eps[p.e-1]?.ch===e.ch)return null;const c=x.chapters[e.ch-1],at=(p.t||0)+CAFE_WAIT;return !c?.wait||keep(partKey(x))['o'+e.ch]||now()>=at?null:{x,ch:e.ch,at,why:c.wait}}
 const openPart=(x,ch)=>{if(x.chapters[ch-1]?.wait)setKeep(partKey(x),{['o'+ch]:1})};
 const waitDay=at=>{const d=new Date(at),t=new Date(now()+DAY);return d.toDateString()===t.toDateString()?'tomorrow':at-now()<DAY?'later today':'on '+d.toLocaleDateString('en-GB',{weekday:'long'})};
 const waitTitle=w=>`Part ${PART[w.ch]} opens ${waitDay(w.at)}`;
@@ -32,7 +32,7 @@ function waitSheet(){const w=taleWait();sheet('story',waitTitle(w),`<p class="le
 const AWAY=7*DAY;
 function whereWeGot(){const x=TALE(),p=taleP(),e=taleEp();if(!p||p.s<0&&!p.e||now()-(p.t||0)<AWAY)return '';
  if(e.village&&Object.keys(S.days).some(d=>now()-Date.parse(d)<AWAY&&Object.keys(S.days[d]).length))return ''; // the village doesn't note when you were last there, so go by any day you played
- const was=doneEps(x).at(-1)?.so||e.story||'';return `<div class="gotto"><p><b>Where we got to.</b> ${esc(was||x.tease)}</p><p><b>What’s next.</b> ${esc(taleLine().replace(/[.?!]?$/,m=>m||'.'))}</p></div>`}
+ const was=doneEps(x).filter(y=>!replay()||x.eps.indexOf(y)<p.e).at(-1)?.so||e.story||'';return `<div class="gotto"><p><b>Where we got to.</b> ${esc(was||x.tease)}</p><p><b>What’s next.</b> ${esc(taleLine().replace(/[.?!]?$/,m=>m||'.'))}</p></div>`}
 
 /* for things that need more.js: fetch it first, say so meanwhile, and offer another go if it fails */
 const lacks=x=>x.id==='cafe'&&!cafeHere;

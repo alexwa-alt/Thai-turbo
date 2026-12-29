@@ -22,7 +22,7 @@ function jwNext(id){const j=MORE.jobs[id],n=S.cards[id+'.job']?.reps||0,place=j.
 function jwCard(id,T){const q=jq=jwNext(id),w=BY[id];
  if(!q.place)return sheet('ses',T,`<p class="ask">Which line means this?</p><div class="card"><p class="ans">${esc(q.x.en)}</p></div><div class="opts one job-lines">${shuffle(q.ls).map(l=>`<button data-act="pick" data-ok="${l===q.ls[0]?1:0}"><b>${esc(l.rom)}</b></button>`).join('')}</div><div id="after"></div>`);
  const gap=i=>`<button data-act="pick" data-ok="${i===q.x.at?1:0}" aria-label="${i<q.rom.length?`Put it before ${esc(q.rom[i])}`:'Put it at the end'}">+</button>`;
- sheet('ses',T,`<p class="ask">Where does <b>${esc(w.rom)}</b> go?</p><div class="card">${spk(w.th)}<p class="ans">${esc(q.x.en)}</p></div><div class="opts job-line">${q.rom.map((r,i)=>`${gap(i)}<span>${esc(r)}</span>`).join('')}${gap(q.rom.length)}</div><div id="after"></div>`)}
+ sheet('ses',T,`<p class="ask">Where does <b>${esc(w.rom)}</b> go?</p><div class="card">${spk(w.th,0,w.rom)}<p class="ans">${esc(q.x.en)}</p></div><div class="opts job-line">${q.rom.map((r,i)=>`${gap(i)}<span>${esc(r)}</span>`).join('')}${gap(q.rom.length)}</div><div id="after"></div>`)}
 const jwLine=l=>`<div class="ex">${spk(l.th)}<div>${tapLine(l)}${esc(l.en)}<br>${unsure(l)}</div></div>`;
 SKILLS.job={feat:'common',live:id=>isJob(id)&&!!MORE.jobs[id]&&!!BY[id],card:jwCard,item:id=>BY[id],miss:id=>`<p class="note">${esc(MORE.jobs[id].why)}</p>`,
  after:id=>{if(jq.place){const b=$('.job-line .yes');b.textContent=BY[id].rom}say(jq.line.th);return `<p class="note">${esc(MORE.jobs[id].why)}</p>${jwLine(jq.line)}`}};

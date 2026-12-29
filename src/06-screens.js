@@ -1,13 +1,20 @@
 /* ---------- small UI helpers ---------- */
 let toastT=0;const toast=m=>{if(!m)return;const t=$('#toast');t.textContent=m;try{t.hidePopover();}catch{}try{t.showPopover()}catch{}t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),4200)};
-const spk=(t,big)=>`<button class="spk ${big?'big':''}" data-act="speak" data-t="${esc(t)}" aria-label="Play the Thai audio"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5q3 3.5 0 7M18.5 6q5 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
+const spk=(t,big,name)=>`<button class="spk ${big?'big':''}" data-act="speak" data-t="${esc(t)}" aria-label="${name?`Play ${esc(name)}`:SPK}"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5q3 3.5 0 7M18.5 6q5 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
+const SPK='Play the Thai audio';
+// A speaker button is named after the word or line written beside it. While that is hidden, or a big one is asking you something, its name gives nothing away.
+function spkName(b){const row=b.parentElement,seen=l=>[...l].find(e=>!e.closest('[hidden]')),line=seen([...row.querySelectorAll('.taps')].filter(e=>e.dataset.th===b.dataset.t));if(line)return line.querySelector('.dash')?'':line.dataset.rom;
+ const w=seen(row.querySelectorAll('.hy'));if(w)return w.getAttribute('aria-label');if(b.classList.contains('big'))return '';
+ const n=b.nextElementSibling;return ((n?.matches('button[data-ok]')?n:seen(row.querySelectorAll('.pickword,.ans,b:not([lang],.sub),strong')))?.textContent||'').trim()}
+function nameSpks(){for(const b of document.querySelectorAll('.spk'))if(b.named||b.getAttribute('aria-label')===SPK){b.named=1;const n=spkName(b),l=/\p{L}/u.test(n)?`Play ${n}`:SPK;if(b.getAttribute('aria-label')!==l)b.setAttribute('aria-label',l)}}
+new MutationObserver(l=>{if(l.some(m=>m.type==='attributes'||[...m.addedNodes].some(n=>n.nodeType===1)))nameSpks()}).observe(document.body,{childList:true,subtree:true,attributeFilter:['hidden']});
 const micBtn=id=>canListen()?`<button class="mic" data-act="mic" data-for="${id}" aria-pressed="false" aria-label="Speak in Thai"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`:'';
 let screen='';
 function sheet(name,title,html){stopMic();screen=name;$('#sheet h2').textContent=title;$('#sheet h2').classList.toggle('plainer',/[ǎěǐǒǔ\u0e00-\u0e7f]/i.test(title));$('#body').innerHTML=html;if(!$('#sheet').open)$('#sheet').showModal();else if(document.activeElement===document.body)$('#body').focus({preventScroll:true});$('#body').scrollTop=0} // the button you pressed is gone: a screen reader is told the new title, and Tab starts at the top of the new screen
 // What came back after an answer. On a small phone it can land below the fold.
 const showAfter=()=>{const a=$('#after');if(a?.textContent.trim())a.scrollIntoView({block:'nearest'})}
 const closeSheet=()=>$('#sheet').close();
-function reward(n){S.earn+=n}
+function reward(n){earn(n)}
 
 /* ---------- the farm ---------- */
 const stageOf=id=>{const s=Math.max(...['hear','say','job'].map(k=>S.cards[id+'.'+k]?.stability||0));return s>14?3:s>3?2:1};
@@ -15,7 +22,8 @@ function plots(){const d=new Set(due().map(k=>parts(k)[0]));const mine=allWords(
  const t=id=>Math.max(S.cards[id+'.hear']?.t||0,S.cards[id+'.say']?.t||0);
  const a=mine.sort((x,y)=>d.has(y.id)-d.has(x.id)||t(y.id)-t(x.id)).slice(0,12).map(w=>({id:w.id,stage:stageOf(w.id),thirsty:d.has(w.id),label:w.rom}));
  while(a.length<12)a.push({id:'',stage:0});return a}
-const unsorted=()=>WORDS.filter(w=>!w.isNew&&!S.sort[w.id]);
+// t:1 is an answer the game gave for you when you said Thai was new to you (src/10). Once that has changed, those words are asked about after all.
+const unsorted=()=>WORDS.filter(w=>!w.isNew&&(!S.sort[w.id]&&!gapKnown(w.id)||S.sort[w.id]?.t===1&&S.set.lvl!=='new'&&!known(w.id)));
 let place='home';
 const CITY=new Set(PLACES.filter(p=>p.at).map(p=>p.id)), TOWN=new Set([...CITY,'clinic'].filter(p=>!HOUSE.has(p))); // TOWN: listed under Bangkok. CITY: also has no part in the farm story
 const label=id=>`${BY[id].rom}`;
