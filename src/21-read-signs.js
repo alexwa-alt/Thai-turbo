@@ -8,7 +8,7 @@ const signCount=(n,w)=>`${n} ${w}${n===1?'':'s'}`, signGlyph=l=>`<b class="signs
 const signsMore=n=>n.syms.length===1?`Learn ${signGlyph(n.syms[0])} to read ${n.more.length} more.`:`The next ${n.syms.length} symbols open ${n.more.length} more.`;
 function signsSub(){if(!self.MORE)return 'Work out signs you could see in Bangkok';const n=signs().filter(signOk).length,x=signsNext();return `${n?`You can read ${signCount(n,'sign')} now.`:'No whole signs yet.'} ${x?signsMore(x):n<signs().length?'More will open as new symbols are added.':'That’s every sign here.'}`}
 // Unseen signs and ones you haven't met for a while come first, then those with your newest symbols; signs you keep getting right wait longer.
-function signRound(pool){const nu=newestSyms(),rank=s=>{const g=signLog(s),days=g.t?Math.min(30,(now()-g.t)/DAY):30;return days+([...s.th].some(c=>nu.has(c))?18:0)-3*Math.min(5,g.ok||0)+Math.random()*8};
+function signRound(pool){const nu=newestSyms(),rank=s=>{const g=signLog(s),days=g.t?Math.min(30,(now()-g.t)/DAY):30;return days+(keep('gaps.read').w?.[s.th]===0&&!g.n?30:0)+([...s.th].some(c=>nu.has(c))?18:0)-3*Math.min(5,g.ok||0)+Math.random()*8};
  return pool.map(s=>[rank(s),s]).sort((a,b)=>b[0]-a[0]).slice(0,SIGNS_EACH).map(x=>x[1])}
 const signSize=s=>{const n=[...s.th].filter(c=>!/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/.test(c)).length;return n>12?'xs':n>8?'sm':n>5?'md':''};
 const signBoard=s=>`<div class="signview" style="background-image:url(${thumbOf(s.at)})"><div class="signboard ${s.look} ${signSize(s)}" lang="th">${esc(s.th)}</div></div>`;

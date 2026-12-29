@@ -10,7 +10,7 @@ const closeSheet=()=>$('#sheet').close();
 function reward(n){S.earn+=n}
 
 /* ---------- the farm ---------- */
-const stageOf=id=>{const s=Math.max(...['hear','say'].map(k=>S.cards[id+'.'+k]?.stability||0));return s>14?3:s>3?2:1};
+const stageOf=id=>{const s=Math.max(...['hear','say','job'].map(k=>S.cards[id+'.'+k]?.stability||0));return s>14?3:s>3?2:1};
 function plots(){const d=new Set(due().map(k=>parts(k)[0]));const mine=allWords().filter(w=>S.cards[w.id+'.hear']||S.cards[w.id+'.say']);
  const t=id=>Math.max(S.cards[id+'.hear']?.t||0,S.cards[id+'.say']?.t||0);
  const a=mine.sort((x,y)=>d.has(y.id)-d.has(x.id)||t(y.id)-t(x.id)).slice(0,12).map(w=>({id:w.id,stage:stageOf(w.id),thirsty:d.has(w.id),label:w.rom}));
@@ -24,7 +24,7 @@ const sceneView=()=>{const q=quest(),st=q&&qStep();return {plots:plots(),letters
  tag:id=>{const w=BY[id];if(hunt||!(S.intro[id]||S.cards[id+'.hear']))return null;return {html:sign(id),w:Math.max(44,tokens(w).reduce((n,x)=>n+[...x.t.normalize('NFC')].reduce((k,c)=>k+(/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/.test(c)?0:/[\u0e00-\u0e7f]/.test(c)?13.8:10.5),0),0)+16)}}}};
 // Redraws a part of the page only if it has changed, so what you were pointing at, and its animation, carries on.
 const put=(el,h)=>{if(el.was!==h){el.was=h;el.innerHTML=h}};
-function render(){stillSet=S.set.still;speakAs();unlockReads();const home=place==='home';document.body.classList.remove('booting');if(!home)sprites(2).catch(()=>{});$('#home').hidden=!home;$('#places').hidden=$('.pan').hidden=$('.trim').hidden=home;paintHome();
+function render(){stillSet=S.set.still;speakAs();unlockReads();jwMove();const home=place==='home';document.body.classList.remove('booting');if(!home)sprites(2).catch(()=>{});$('#home').hidden=!home;$('#places').hidden=$('.pan').hidden=$('.trim').hidden=home;paintHome();
  if(!home){const sv=sceneView();put($('#scene .fg'),place==='farm'?farmSVG(sv):placeSVG(place,sv,bought(place).map(h=>[h.id,...h.at])));paintLive($('#scene .live'),LIVE[place]||PANES[place]?place:'',isNight()||sv.mood==='fair'&&place==='temple');arrive(place);$('#scene').className=(place==='farm'?isNight()?'farm night':'farm':'')+(hunt?' hunting':'');$('#scene').style.backgroundImage=backdropOf(place,sv.mood)}else{lastPlace='home';paintLive($('#scene .live'),'')}
  put($('#places'),home?'':`<button data-act="area" data-id="${areaOf(place)}" class="back"><b>${AREAS[areaOf(place)].name}</b><small>${AREAS[areaOf(place)].rom}</small></button>`+placesIn(areaOf(place)).map(p=>`<button data-act="go" data-id="${p.id}" ${p.id===place?'aria-current="page"':''}><b>${p.name}</b><small>${p.rom}</small></button>`).join(''));
  paintHunt();paintVisit();paintQuest();paintTale();

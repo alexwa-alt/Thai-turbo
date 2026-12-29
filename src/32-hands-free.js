@@ -4,7 +4,7 @@ const waitFor=s=>new Promise(r=>setTimeout(r,s*1000));
 const sayEn=t=>new Promise(ok=>{try{const v=speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(!v)return ok(false);const u=new SpeechSynthesisUtterance(t.replace(/^\([^)]*\)\s*/,'').replace(/[;(].*/,''));u.voice=v;u.lang=v.lang;u.onend=()=>ok(true);u.onerror=()=>ok(false);speechSynthesis.speak(u);setTimeout(()=>ok(true),6000)}catch{ok(false)}});
 // Moves on by itself if the voice never says it has finished, as happens when a phone hides the page.
 const sayOn=t=>Promise.race([say(t),waitFor(15)]);
-const walkWords=()=>{const l=allWords().filter(w=>known(w.id)&&w.en).sort((a,b)=>(S.cards[a.id+'.say']?.due||0)-(S.cards[b.id+'.say']?.due||0));return shuffle(l.slice(0,24)).slice(0,12)};
+const walkWords=()=>{const l=allWords().filter(w=>known(w.id)&&w.en&&!isJob(w.id)).sort((a,b)=>(S.cards[a.id+'.say']?.due||0)-(S.cards[b.id+'.say']?.due||0));return shuffle(l.slice(0,24)).slice(0,12)};
 function walkStart(){walk=null;const n=walkWords().length;sheet('walk','Hands-free round',n<4?'<p class="lead">Meet at least four words first, then come back.</p>':`<p class="lead">For walking, cooking or sitting on the train. You hear the English, then have ${GAP} seconds to say it in Thai before you hear the answer twice. Nothing to tap.</p>${canSpeak()?'':'<p class="hint">There’s no Thai voice here yet. Choose one in the Menu, under Sound and voices.</p>'}<p class="hint">Keep the screen on. Some phones stop the sound when the screen locks.</p><button class="go" data-act="walk-go">Start ${n} words</button>`)}
 const GAP=5;
 async function walkGo(){const me=walk={q:walkWords(),i:0,on:true},here=()=>walk===me&&me.on&&screen==='walk'&&$('#sheet').open;
