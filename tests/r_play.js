@@ -25,7 +25,8 @@ const helpers=()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),q=s=>document.qu
  const walk=async(x,how)=>{const log=[],bad=[];if(x==='family'){setKeep('inlaws.who',{name:'Bpaam',is:'f'});storyOn({dataset:{id:x}});await shut()}setS('story',x);if(S.set.storyOff)setS('storyOff',false);render();const X=STORIES.find(s=>s.id===x);let swaps=0;
   for(let n=0;n<220&&toDo(X);n++){const was=JSON.stringify([S.st[x],S.q]);if(TALEBOX.hidden){bad.push('no card at '+was);break}
    if(how==='skip'&&taleP()){hit('#story [data-act=story-log]');if(B('story-skip')){log.push('skip');await w(20);continue}await shut()}
-   const e0=taleP()?.e,s0=taleP()?.s;if(how==='else'&&taleStep()&&!taleP().alt){const k=1+swaps++%3;for(let i=0;i<k;i++)hit('#story [data-act=story-else]');if(!taleP().alt){bad.push('no other choice for '+taleLine());break}if(/undefined|the your| 1 words/.test(taleLine()))bad.push(taleLine())}
+   const e0=taleP()?.e,s0=taleP()?.s;if(how==='else'&&taleStep()&&!taleP().alt){const k=1+swaps++%3;for(let i=0;i<k;i++)hit('#story [data-act=story-else]');if(!taleP().alt)hit('#story [data-act=story-else]'); // few choices here, so that went right round
+    if(!taleP().alt){bad.push('no other choice for '+taleLine());break}if(/undefined|the your| 1 words/.test(taleLine()))bad.push(taleLine())}
    hit('#story [data-act=part-open]')||hit('#story [data-act=story]');await w(0);let r='';
    if(screen==='story'&&B('story-start'))r='start';
    else if(screen==='quest'&&B('quest-start'))r='start';
