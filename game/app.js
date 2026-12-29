@@ -154,9 +154,9 @@ loadVoices();try{speechSynthesis.addEventListener('voiceschanged',()=>{loadVoice
 function deviceSay(t,rate){return new Promise((ok,no)=>{if(!voices.length)return no({code:'no_voice'});speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voices[0];u.lang='th-TH';u.rate=rate;u.onend=()=>ok();u.onerror=e=>/cancel|interrupt/.test(e.error)?ok():no({code:e.error});speechSynthesis.speak(u)})}
 const claudeSay=(t,rate)=>tts?tts.speak(t,{language:'th',rate:Math.max(.7,rate)}):Promise.reject({code:'no_voice'});
 const canSpeak=()=>S.set.voice==='claude'?!!tts:S.set.voice==='device'?voices.length>0:voices.length>0||!!tts;
-async function say(t){stopMic();const r=S.set.rate, dev=S.set.voice==='device'||(S.set.voice==='auto'&&voices.length>0);
+async function say(t){stopMic();vcStop();const r=S.set.rate, dev=S.set.voice==='device'||(S.set.voice==='auto'&&voices.length>0);
  try{await (dev?deviceSay(t,r):claudeSay(t,r));audioFailed=false}catch(e){if(e?.code!=='stopped'){audioFailed=true;if(e?.code==='no_gesture')toast('Tap the speaker to hear it.');else if(!noVoiceTold){noVoiceTold=true;toast('No Thai voice is working here yet. Choose one in the Menu, under Sound and voices.')}}}}
-const hush=()=>{try{speechSynthesis.cancel()}catch{}try{tts?.stop().catch(()=>{})}catch{}};
+const hush=()=>{vcStop();try{speechSynthesis.cancel()}catch{}try{tts?.stop().catch(()=>{})}catch{}};
 
 /* ---------- voice in ---------- */
 const SR=self.SpeechRecognition||self.webkitSpeechRecognition;let mic={on:false};
@@ -221,7 +221,7 @@ function menu(){const u=unsorted().length,nw=notesNew().length,li=nextLetter(),t
  sheet('menu','Menu',`<h3>Look something up</h3><div class="rows">${r('book','Word book',`Every word in the game. You’ve met ${met}`)}${r('similar','Similar words',sm?`${sm} ${sm===1?'set':'sets'} to compare`:'Fills up as you meet words')}${r('letters','Thai symbols',`${LETTERS.filter(l=>learnt(l.c)).length} of ${LETTERS.length} learnt`)}${r('tutor-list','Questions for your tutor',tl?`${tl} saved`:'Nothing saved yet')}${on('tutor')?r('feat','Check the Thai','For a Thai speaker to go through with you','tutor'):''}</div>
  <h3>Practise</h3><div class="rows">${r('talk-menu','All conversations','Pick any person, anywhere')}${u?r('sort','Check what you already know',`Tell the game which words are new. ${u} left`):nw?r('meet-notes','New starter words',`${nw} to meet`):''}</div>
  <h3>Stories</h3><div class="rows">${STORIES.map(x=>`<button data-act="story-log" data-id="${x.id}"><strong>${x.title}</strong><small>${taleStatus(x)}</small></button>`).join('')}${r('quest-log','The farm story',quest()?`Quest ${S.q.q+1} of ${QUESTS.length}`:'Finished')}</div>
- <h3>Extras</h3><div class="rows">${r('shop','Things for your home',`Spend your ${coins()} coins. You own ${bought().length} of ${HOMEWARE.length}`)}${r('how-speak','How you speak',`With ${me().i} and ${me().end}`)}${r('sound','Sound and voices','Choose a voice and its speed')}${r('hello','Your level',{new:'New to Thai',some:'You speak some',good:'You speak well'}[S.set.lvl]||'Sets how people talk to you')}${r('pace','How often you review',S.set.light?'Lighter':'Standard')}${FEATS.length?r('switches','Turn activities on or off',`${FEATS.filter(f=>on(f.id)).length} of ${FEATS.filter(f=>!DOWN.has(f.id)).length} on`):''}${r('backup','Back up or move your progress','Copy it to another browser or device')}</div>`)}
+ <h3>Extras</h3><div class="rows">${r('shop','Things for your home',`Spend your ${coins()} coins. You own ${bought().length} of ${HOMEWARE.length}`)}${r('how-speak','How you speak',`With ${me().i} and ${me().end}`)}${r('sound','Sound and voices','Choose a voice and its speed')}${r('voice-page','Record your voice for the game','Thirty short lines for a Thai friend to read')}${r('hello','Your level',{new:'New to Thai',some:'You speak some',good:'You speak well'}[S.set.lvl]||'Sets how people talk to you')}${r('pace','How often you review',S.set.light?'Lighter':'Standard')}${FEATS.length?r('switches','Turn activities on or off',`${FEATS.filter(f=>on(f.id)).length} of ${FEATS.filter(f=>!DOWN.has(f.id)).length} on`):''}${r('backup','Back up or move your progress','Copy it to another browser or device')}</div>`)}
 const notesNew=()=>WORDS.filter(w=>!w.isNew&&S.sort[w.id]?.v==='new'&&!known(w.id));
 const mark=(k,p)=>{if(p)day()[p+'.'+k]=1}, did=(k,p)=>!!day()[p+'.'+k];
 const nextDue=()=>{const n=Object.keys(S.cards).filter(live).map(k=>S.cards[k].due).filter(x=>x>now());if(!n.length)return 'Meet some words first';const m=Math.min(...n)-now();return 'Next in '+(m<60*MIN?Math.ceil(m/MIN)+' min':m<DAY?Math.ceil(m/36e5)+' h':Math.ceil(m/DAY)+' days')};
@@ -258,7 +258,7 @@ Object.assign(EXTRA,{flag:b=>{addTutor(b.dataset);b.outerHTML='<span class="unch
  switches:()=>switches(),'switch':b=>{setS('off_'+b.dataset.id,on(b.dataset.id)?1:0);switches()}});
 const txt=x=>typeof x==='function'?x():x||'';
 const hereFor=p=>self.MORE?FEATS.filter(f=>on(f.id)&&f.here?.(p)):[];
-const GROUPS=['Words','Listening','Reading','Conversation','Speaking','Your progress'], TRY=['common','read','who','fast','signs','count','small','tones','family','tell','walk','together','formal'];
+const GROUPS=['Words','Listening','Reading','Conversation','Speaking','Your progress'], TRY=['common','read','who','fast','signs','count','small','tones','family','tell','walk','together','formal','wt'];
 // One suggestion, so nobody has to choose from the whole list: the activity left alone the longest.
 const nextTry=l=>{const o=keep('try');return TRY.map(id=>l.find(f=>f.id===id)).filter(Boolean).sort((a,b)=>(o[a.id]||0)-(o[b.id]||0))[0]};
 function practice(p){const row=(f,s)=>`<button data-act="feat" data-id="${f.id}"${p?` data-p="${p}"`:''}><strong>${f.title}</strong><small>${s}</small></button>`;
@@ -946,32 +946,32 @@ feature({id:'signs',title:'Read the sign',group:'Reading',sub:signsSub,start:sig
  act:{'sign-sym':b=>{const l=LETTERS.find(l=>l.c===b.dataset.c);b.querySelector('small').textContent=l.s;b.classList.add('on');say(l.say)}}});
 /* ---------- fast ears: what everyday-speed Thai leaves out. Lines and kinds of change in data/fast.js ---------- */
 // What happened last time is kept for each line: {n: times heard, ear: understood first time, gap: shortened part found first time}
-const FE_ROUND=7,feKey=x=>'fast.'+x.fth,feOf=x=>keep(feKey(x)),feBad=x=>{const k=feOf(x);return !!k.n&&!(k.ear&&k.gap)};
-const FE_VOICE='<p class="hint">You’ll hear a computer voice reading a casual spelling, not a real person. It’s closer to real speech than the careful version, but people run their words together even more.</p>';
+const FE_ROUND=7,feKey=x=>'fast.'+(x.k||x.fth),feOf=x=>keep(feKey(x)),feBad=x=>{const k=feOf(x);return !!k.n&&!(k.ear&&k.gap)};
+const feVoice=()=>vcAny()?'<p class="hint">Some of these lines are said by real people, and it says so when they are. The rest are a computer voice reading a casual spelling.</p>':'<p class="hint">You’ll hear a computer voice reading a casual spelling, not a real person. It’s closer to real speech than the careful version, but people run their words together even more.</p>';
 // up to three that went wrong, then ones never heard, then whatever was heard longest ago
 function fePick(l){const old=(a,b)=>(feOf(a).t||0)-(feOf(b).t||0),bad=l.filter(feBad).sort(old),fresh=shuffle(l.filter(x=>!feOf(x).n)),rest=l.filter(x=>feOf(x).n&&!feBad(x)).sort(old);
  return shuffle([...bad.slice(0,3),...fresh,...bad.slice(3),...rest].slice(0,FE_ROUND))}
 const feLine=(rom,g,h)=>{const i=` ${rom} `.indexOf(` ${g} `);return i<0?esc(rom):esc(rom.slice(0,i))+h(g)+esc(rom.slice(i+g.length))};
 // a tappable line with the changed part marked
 const feTap=(l,g)=>{const w=g.split(' '),s=tapLine({...l,plain:1});let i=0;return s.replace(/<button class="w"([^>]*)>([^<]*)<\/button>/g,(m,a,t)=>i<w.length&&t===w[i]&&(i||` ${l.rom} `.includes(` ${g} `))?(i++,`<button class="w fe-mark"${a}>${t}</button>`):m)};
-const fePair=x=>`<div class="fe-pair"><div>${spk(x.th)}<div><small>Careful</small>${feTap({th:x.th,rom:x.rom,en:x.en},x.gap[0])}</div></div><div>${spk(x.fth)}<div><small>Everyday</small>${feTap({th:x.fth,rom:x.from,en:x.en},x.gap[1])}</div></div><p class="note">${esc(x.note)}</p>${unsure({th:x.fth,rom:x.from,en:x.en})}</div>`;
+const fePair=x=>`<div class="fe-pair">${vcLabel(x)}<div>${vcSpk(x,'c')}<div><small>Careful</small>${feTap({th:x.th,rom:x.rom,en:x.en},x.gap[0])}</div></div><div>${vcSpk(x,'e')}<div><small>Everyday</small>${feTap({th:x.fth,rom:x.from,en:x.en},x.gap[1])}</div></div>${x.note?`<p class="note">${esc(x.note)}</p>`:''}${unsure({th:x.fth,rom:x.from,en:x.en})}</div>`;
 const feShow=x=>{const e=$('#fe-line');if(e)e.innerHTML=`<div class="rom sm">${esc(x.from)}</div>`};
-function feGo(p){const l=MORE.fast.filter(x=>!p||x.at===p);let ear=0,gap=0;const xs=fePick(l);
+function feGo(p){const l=MORE.fast.filter(x=>!p||x.at===p);let ear=0,gap=0;vcStart();const xs=fePick(l).map(vcPick);
  drill({id:'fast',title:'Fast ears',items:xs.flatMap(x=>[{x,q:'ear'},{x,q:'gap'}]),
-  card:({x,q})=>q==='ear'?{ask:'What does it mean?',one:1,body:`<div class="card">${spk(x.fth,1)}<div id="fe-line">${silent()?`<div class="rom sm">${esc(x.from)}</div>`:'<button class="link" data-act="fe-show">I can’t hear it. Show the line</button>'}</div></div>`,
+  card:({x,q})=>q==='ear'?{ask:'What does it mean?',one:1,body:`<div class="card">${vcSpk(x,'e',1)}${vcLabel(x,1)}<div id="fe-line">${silent()&&!vcOf(x)?`<div class="rom sm">${esc(x.from)}</div>`:'<button class="link" data-act="fe-show">I can’t hear it. Show the line</button>'}</div></div>`,
     opts:[[esc(x.en),1],...unlike(MORE.fast,x).map(y=>[esc(y.en),0])]}
-   :{ask:'What did they say in the gap?',one:1,body:`<div class="card">${spk(x.fth,1)}<div class="rom sm">${feLine(x.from,x.gap[1],()=>'<span class="fe-gap" role="img" aria-label="gap"></span>')}</div><p>${esc(x.en)}</p></div>`,
+   :{ask:'What did they say in the gap?',one:1,body:`<div class="card">${vcSpk(x,'e',1)}${vcLabel(x,1)}<div class="rom sm">${feLine(x.from,x.gap[1],()=>'<span class="fe-gap" role="img" aria-label="gap"></span>')}</div><p>${esc(x.en)}</p></div>`,
     opts:x.gap.map((g,i)=>[`<b>${esc(g)}</b>`,i===1])},
   // if the voice turns out not to work, the line appears instead
-  say:({x,q})=>{say(x.fth).then(()=>{if(q==='ear'&&dr?.items[dr.i]?.x===x&&audioFailed)feShow(x)})},
-  miss:({x,q},b)=>{say(x.fth);return `<p class="hint">${q==='gap'&&b.textContent===x.gap[0]?'That’s the careful form. Listen again for what they really said.':'Not that one. Listen again.'}</p>`},
+  say:({x,q})=>{vcSay(x).then(()=>{if(q==='ear'&&dr?.items[dr.i]?.x===x&&audioFailed&&!vcOf(x))feShow(x)})},
+  miss:({x,q},b)=>{vcSay(x);return `<p class="hint">${q==='gap'&&b.textContent===x.gap[0]?'That’s the careful form. Listen again for what they really said.':'Not that one. Listen again.'}</p>`},
   score:({x,q},first)=>{if(q==='ear'){ear+=first;setKeep(feKey(x),{n:(feOf(x).n||0)+1,ear:+first,gap:0})}else{gap+=first;setKeep(feKey(x),{gap:+first})}},
   after:({x,q})=>q==='gap'?fePair(x):'',
   done:()=>`<p class="lead">You understood ${ear} of ${xs.length} lines and found the shortened part in ${gap} of ${xs.length}, first time. Any you missed will come back soon.</p><button class="soft wide" data-act="fe-list">See what gets swallowed</button>`,
   again:()=>feGo(p)})}
 function feStart(){const l=MORE.fast,n=l.filter(x=>feOf(x).n).length;
- sheet('fast','Fast ears',`<p class="lead">In everyday Thai, small words shrink, light first syllables drop off, and r and l go missing. Listen to a line with nothing on screen and work out what it means. Then find the part that was shortened.</p><em class="fe-bar"><i style="width:${n/l.length*100}%"></i></em><p class="kick">${n} of ${l.length} lines heard</p><button class="go" data-act="fe-go">Start with seven lines</button><button class="soft wide" data-act="fe-list">What gets swallowed</button>${FE_VOICE}`)}
-function feList(){const K=MORE.fastKinds;sheet('fast-list','What gets swallowed',`<p class="lead">Play the careful version, then the everyday one. The part that changes is marked.</p>${FE_VOICE}${Object.keys(K).map(k=>{const l=MORE.fast.filter(x=>x.kind===k);return `<details class="fe-kind"><summary>${esc(K[k][0])} <small>${l.length} lines</small></summary><p>${esc(K[k][1])}</p>${l.map(x=>`<h3>${esc(x.en)}</h3>${fePair(x)}`).join('')}</details>`}).join('')}<button class="go" data-act="fe-go">Practise seven lines</button>`)}
+ sheet('fast','Fast ears',`<p class="lead">In everyday Thai, small words shrink, light first syllables drop off, and r and l go missing. Listen to a line with nothing on screen and work out what it means. Then find the part that was shortened.</p><em class="fe-bar"><i style="width:${n/l.length*100}%"></i></em><p class="kick">${n} of ${l.length} lines heard</p><button class="go" data-act="fe-go">Start with seven lines</button><button class="soft wide" data-act="fe-list">What gets swallowed</button>${feVoice()}`)}
+function feList(){const K=MORE.fastKinds;vcStart();sheet('fast-list','What gets swallowed',`<p class="lead">Play the careful version, then the everyday one. The part that changes is marked.</p>${feVoice()}${Object.keys(K).map(k=>{const l=MORE.fast.filter(x=>x.kind===k);return `<details class="fe-kind"><summary>${esc(K[k][0])} <small>${l.length} lines</small></summary><p>${esc(K[k][1])}</p>${l.map(x=>`<h3>${esc(x.en)}</h3>${fePair(vcPick(x))}`).join('')}</details>`}).join('')}<button class="go" data-act="fe-go">Practise seven lines</button>`)}
 feature({id:'fast',title:'Fast ears',group:'Listening',sub:()=>{const l=self.MORE?.fast,n=l?.filter(x=>feOf(x).n).length;return n?`${n} of ${l.length} lines heard`:'Understand Thai at everyday speed'},start:feStart,
  here:p=>MORE.fast.filter(x=>x.at===p).length>2?'Lines you might hear here, at everyday speed':'',startHere:feGo,
  // these sound the same as other words the dictionary already has, so this meaning has to come first
@@ -1032,7 +1032,7 @@ function tnHome(){const v=tnVoice(),m=tnMark(v),ok=tnPass(v),rest=tnVoices().fil
  const top=!v?`<p class="lead">You need a Thai voice to listen to, and none is working here. ${rest.length?'Another one is available.':'Try another browser or device, or add a Thai voice in your device’s settings.'}</p>${other}<button class="soft wide" data-act="sound">Sound and voices</button>`
   :!m?`<p class="lead">The same sound can be several different words, depending on whether your voice rises, falls or stays level. Before you practise hearing that, check that the voice gets it right.</p><button class="go" data-act="tones-check">Check the voice</button><p class="hint">Ten words you already know. It takes about two minutes.</p>`
   :!ok?`<p class="lead">You marked ${10-m.right} of the ten words as wrong: <b>${m.wrong.map(th=>esc(tnWord(th)?.rom||'')).join(', ')}</b>. That’s useful to know. ${name} isn’t reliable enough for tones, so practising with it could teach you the wrong ones. It’s still fine for the rest of the game.</p>${other||'<p class="hint">No other Thai voice was found here. A different browser or device may have a better one.</p>'}<button class="soft wide" data-act="tones-check">Check this voice again</button>`
-  :`<p class="lead">You checked ${v.name} and it gets tones right. Ten questions a round.</p><div class="rows">${tnAct('tones-which','Which word was it?','The same sound with two or three tones')}${tnAct('tones-spot','Right or wrong tone?','A whole line, with one word to listen for')}</div>${tnEnd()}`;
+  :`<p class="lead">You checked ${v.name} and it gets tones right. Ten questions a round.</p><div class="rows">${tnAct('tones-which','Which word was it?','The same sound with two or three tones')}${tnAct('tones-spot','Right or wrong tone?','A whole line, with one word to listen for')}${on('wt')?tnAct('wt','Tones inside words','And sounds that are easy to mix up'):''}</div>${tnEnd()}`;
  sheet('tones','Hearing tones',`${top}<h3>The five tones</h3><div class="tn-five">${Object.keys(MORE.tones.shapes).map(t=>`<div>${tnCurve(t)}<b>${tnName(t)}</b><small>${tnDoes(t)}</small></div>`).join('')}</div><h3>Look and compare</h3><div class="rows">${tnAct('tones-list','Words that differ only in tone',`${MORE.tones.sets.length} sets, with their shapes`)}${pmCan()?tnAct('pitch','See your own voice','Say a word and see its shape. No marks'):''}</div>${pmCan()?'':'<p class="hint">You could also see the shape of your own voice, but this browser or app doesn’t offer a microphone.</p>'}${ok?'<button class="soft wide" data-act="tones-check">Check the voice again</button>':''}`)}
 function tnList(){const ok=tnPass(tnVoice());sheet('tones-list','Compare the tones',`<p class="lead">In each set, only the tone changes. Every word is a real one.${ok?'':' Check the voice before you trust how these sound.'}</p>${MORE.tones.sets.map(s=>`<div class="tn-set">${s.map(w=>`<div>${tnCurve(w.t)}<span><b>${esc(w.rom)}</b> ${esc(w.en)}<small>${tnName(w.t)}</small></span>${ok?spk(w.th):''}</div>`).join('')}</div>`).join('')}<button class="soft wide" data-act="tones">Back</button>`)}
 feature({id:'tones',title:'Hearing tones',group:'Listening',sub:()=>tnPass(tnVoice())?'Same sound, different word':'Starts with a check of the voice',start:tnHome,act:{tones:tnHome,'tones-check':tnCheck,'tones-result':tnResult,'tones-which':tnWhich,'tones-spot':tnSpot,'tones-list':tnList,
@@ -1488,7 +1488,7 @@ function ttHome(){const n=ttAnswers().length,q=ttQueue(),asks=ttAsks().filter(x=
  sheet('tt-page','Check the Thai',`<p class="lead" lang="th">ช่วยดูหน่อยว่าคนไทยพูดแบบนี้จริงไหม</p><p class="lead">For a Thai speaker, on this phone or together in a lesson. Claude wrote the Thai in this game and can get it wrong. Say which lines sound right, and change the ones that don’t.</p>
  ${ttBar(n,n+q.length)}${q.length||asks?`<button class="go" data-act="tt-next">${n?'Carry on':'Start'}: ${Math.min(TT_PAGE,q.length+asks)} lines</button>`:'<p>Every line has been checked. Thank you.</p>'}<p class="hint">The lines you’ll meet soonest come first. Stop whenever you like: every answer is saved.</p>
  ${ear?`<button class="soft wide" data-act="tt-ear">Can you hear the difference?${e.of?` Last time ${e.n} of ${e.of}`:''}</button>`:''}
- ${n?`<button class="soft wide" data-act="tt-said">Look back at your answers</button>`:''}${out?`<button class="soft wide" data-act="tt-out">Finish: copy the answers for Claude</button>`:''}${ttFixed()}`)}
+ ${n?`<button class="soft wide" data-act="tt-said">Look back at your answers</button>`:''}${out?`<button class="soft wide" data-act="tt-out">Finish: copy the answers for Claude</button>`:''}<button class="soft wide" data-act="voice-page">Record your voice for the game</button>${ttFixed()}`)}
 function ttFixed(){const done=[...(MORE.fixes||[])].reverse(),was=new Set(done.map(f=>f.th)),mine=ttAnswers().filter(x=>x.a==='fix'&&!was.has(x.old));if(!done.length&&!mine.length)return '';
  const row=(old,th,rom,en,wait)=>`<div>${spk(th)}<span><s lang="th">${esc(old)}</s><br><b lang="th" class="tt-new">${esc(th)}</b>${rom?`<br><b>${esc(rom)}</b>`:''}<br>${esc(en)}${wait?'<br><span class="hint">Not in the game yet</span>':''}</span></div>`;
  return `<h3>What your tutor has fixed</h3><div class="wlist">${mine.map(x=>row(x.old,x.th,'',x.en,1)).join('')}${done.map(f=>row(f.th,f.to,f.torom,f.en||'')).join('')}</div>`}
@@ -1649,6 +1649,89 @@ function fmCompare(b){const box=b.closest('.sm-c'),x=MORE.formal.find(x=>x.id===
  f.innerHTML=`<b>${FM_IS[l.l]}.</b> ${x.by?'From':'For'} ${esc(l.who)}. ${unsure(l)}`;f.hidden=false;say(l.th)}
 feature({id:'formal',title:'Everyday or formal?',group:'Conversation',sub:()=>{const n=self.MORE?.formal?metOf('formal',MORE.formal):0;return n?`${n} of ${MORE.formal.length} met`:'The same request to a friend, a shopkeeper and an official'},start:fmStart,
  act:{'formal-go':b=>fmGo(b.dataset.w),'formal-word':b=>fmWord(b.dataset.id),'formal-cmp':fmCompare,'formal-list':fmStart}});
+/* ---------- tones inside words, and close sounds. Content: data/wordtones.js and data/closesounds.js. The voice check, the drawn shapes and the way a word is drawn with no sound come from 23-tones.js ---------- */
+// Saved for each word and each set: {n: times heard, ok: right first time last time}
+const wtOf=k=>keep('wt.'+k), wtSee=(k,ok)=>{if(!silent())setKeep('wt.'+k,{n:(wtOf(k).n||0)+1,ok:+ok})};
+const wtKey=s=>s.map(w=>w.th).join('-'), wtSets=id=>MORE.closeSounds.filter(g=>!id||g.id===id).flatMap(g=>g.sets.map(s=>({g,s,k:wtKey(s)})));
+// Up to four that went wrong last time, then new ones, then whatever was heard longest ago
+function wtPick(l,key,n=10){const o=x=>wtOf(key(x)),old=(a,b)=>(o(a).t||0)-(o(b).t||0),bad=l.filter(x=>o(x).n&&!o(x).ok).sort(old),fresh=shuffle(l.filter(x=>!o(x).n)),rest=l.filter(x=>o(x).ok).sort(old);
+ return shuffle([...bad.slice(0,4),...fresh,...bad.slice(4),...rest].slice(0,n))}
+const wtTones=rom=>rom.normalize('NFD').split('-').map(s=>({'\u0300':'l','\u0302':'f','\u0301':'h','\u030c':'r'}[s.match(/[\u0300\u0301\u0302\u030c]/)?.[0]]||'m'));
+// One drawn shape for each syllable. The one that changes is picked out
+const wtShapes=(rom,at)=>`<div class="wt-shapes">${wtTones(rom).map((t,i)=>`<span class="${i===at?'at':''}">${tnCurve(t)}</span>`).join('')}</div>`;
+const wtRom=(rom,at)=>rom.split('-').map((s,i)=>i===at?`<u>${esc(s)}</u>`:esc(s)).join('-');
+const wtSide=(w,bad)=>{const rom=bad?w.wrongRom:w.rom,t=wtTones(rom)[w.at];return `<div>${wtShapes(rom,w.at)}<b class="pickword">${wtRom(rom,w.at)}</b><span>${bad?'Wrong tone':esc(w.en)}</span><small>${tnName(t)}: ${tnDoes(t)}</small>${spk(bad?w.wrongTh:w.th)}${bad?'':unsure(w)}</div>`};
+const wtReady=()=>tnPass(tnVoice())||(wtHome(),false);
+// Goes once a Thai listener has heard the difference in 19 of the 20 pairs in MORE.pairCheck, on the tutor page
+const wtNote=()=>{const n=keep('tutor.pairs').n;return n>=19?'':`<p class="wt-note"><b>Not checked yet.</b> ${n===undefined?'The wrong versions are spelt so that a voice reads them wrongly. A Thai listener still has to confirm that it works.':`A Thai listener heard only ${+n} of 20 of the wrong versions as they were meant, so some may mislead you here.`} If a pair sounds the same to you, it may be the voice and not your ear.</p>`};
+
+function wtWords(){if(!wtReady())return;const items=wtPick(MORE.wordTones,w=>w.th).map(w=>({w,ok:Math.random()<.5})),heard=x=>x.ok?x.w.th:x.w.wrongTh;
+ drill({id:'wt',title:'Right or wrong',items,say:heard,again:wtWords,
+  card:({w,ok})=>({keep:1,ask:'Was it said right?',body:`<div class="card">${spk(ok?w.th:w.wrongTh,1)}<p class="wt-word"><b>${esc(w.rom)}</b> ${esc(w.en)}</p>${silent()?`<div class="tn-mute"><p class="note">No sound is playing, so here is the shape of what was said.</p>${wtShapes(ok?w.rom:w.wrongRom)}</div>`:''}</div>`,opts:[['Yes, said right',ok],['No, wrong tone',!ok]]}),
+  miss:x=>{say(heard(x));return '<p class="note">Listen once more, then tap the other answer.</p>'},
+  after:({w,ok})=>`<p class="note">${ok?'That was the right way.':`That was the wrong one: <b>${wtRom(w.wrongRom,w.at)}</b>. It should be <b>${wtRom(w.rom,w.at)}</b>.`} Play them both and listen to the ${w.at?'second':'first'} part.</p><div class="tn-vs">${wtSide(w)}${wtSide(w,1)}</div>`,
+  score:({w},first)=>wtSee(w.th,first)})}
+function wtClose(id){if(!wtReady())return;const l=wtSets(id);
+ drill({id:'wt',title:'Which word',items:wtPick(l,x=>x.k).map(x=>({...x,w:x.s[Math.random()*x.s.length|0]})),say:x=>x.w.th,again:()=>wtClose(id),
+  card:x=>({one:1,ask:'Which word did you hear?',body:`<div class="card">${spk(x.w.th,1)}<p class="note">Play it as often as you like</p>${silent()?`<p class="note">No sound is playing, so here is the word.</p><div class="rom">${esc(x.w.rom)}</div>`:''}</div>`,opts:x.s.map(w=>[silent()?esc(w.en):`<b data-th="${esc(w.th)}">${esc(w.rom)}</b><small>${esc(w.en)}</small>`,w===x.w])}),
+  miss:x=>{say(x.w.th);return '<p class="note">Not that one. Listen again.</p>'},
+  after:x=>`<p class="note">${esc(x.g.how)}</p>${wtSet(x.s)}`,score:(x,first)=>wtSee(x.k,first)})}
+const wtSet=(s,quiet)=>`<div class="tn-vs">${s.map(w=>`<div><b class="pickword">${esc(w.rom)}</b><span>${esc(w.en)}</span>${quiet?'':spk(w.th)}${unsure(w)}</div>`).join('')}</div>`;
+
+/* screens */
+function wtHome(){const v=tnVoice(),ok=tnPass(v),r=(id,l)=>{const s=l.filter(k=>wtOf(k).n).length,w=l.filter(k=>wtOf(k).n&&!wtOf(k).ok).length;return s?`${s} of ${l.length} heard${w?`, ${w} to try again`:''}`:id};
+ sheet('wt','Tones inside words',ok?`${wtNote()}<div class="rows">${tnAct('wt-words','Was it said right?',r('An everyday word, with the right tone or a wrong one',MORE.wordTones.map(w=>w.th)))}${tnAct('wt-close','Close sounds',r('Words that English ears run together',wtSets().map(x=>x.k)))}</div><h3>Look and compare</h3><div class="rows">${tnAct('wt-list','See the close sounds','What to listen for in each one')}${tnAct('tones','Hearing tones','One-syllable words, and the five shapes')}</div>`
+  :`<p class="lead">${v?`This only helps if ${v.name} says every tone the way it’s written. Check that first, with ten words you already know.`:'You need a Thai voice to listen to, and none is working here.'}</p><button class="go" data-act="${tnMark(v)||!v?'tones':'tones-check'}">${tnMark(v)?'See how the check went':v?'Check the voice':'See what you can do'}</button><button class="soft wide" data-act="wt-list">Look at the close sounds</button>`)}
+function wtList(){const ok=tnPass(tnVoice());sheet('wt-list','Close sounds',`<p class="lead">Each set differs in one sound. Every word is a real one.${ok?'':' You can play them once the voice has been checked.'}</p>${MORE.closeSounds.map(g=>`<details class="fe-kind"><summary>${g.title} <small>${g.sets.length} sets</small></summary><p>${esc(g.how)}</p>${ok?`<button class="soft wide" data-act="wt-close" data-id="${g.id}">Practise these</button>`:''}${g.sets.map(s=>wtSet(s,!ok)).join('')}</details>`).join('')}<button class="soft wide" data-act="wt">Back</button>`)}
+feature({id:'wt',title:'Tones inside words',group:'Listening',sub:()=>tnPass(tnVoice())?'Was it said right? And b, bp or p?':'Starts with a check of the voice',start:wtHome,act:{wt:wtHome,'wt-words':wtWords,'wt-close':b=>wtClose(b.dataset.id),'wt-list':wtList}});
+/* ---------- real voices: people reading fast-ears lines, and the page they read from. data/voices.js says what there is; tools/voices.py makes it and game/voices/ ---------- */
+// The sound is in game/voices/v1.mp3 for person 1, and v1n.mp3 for the same with street noise. Neither is in the public code, so the computer voice takes over whenever they can't be fetched.
+var vcOn=null; // what is playing now
+const vcBuf={},vcBad=new Set(),vcAt={};let vcCtx=null,vcNames={},vcAsked=0;
+const vcFile=(p,noise)=>`voices/v${p}${noise?'n':''}.mp3`, vcOk=c=>!!c&&!vcBad.has(vcFile(c.p)), vcAny=()=>(self.MORE?.voices?.clips||[]).some(vcOk);
+const vcOf=x=>vcOk(x.v)?x.v:null, vcNoise=()=>!!keep('voices.noise').on;
+const vcWho=p=>typeof vcNames[p]==='string'&&vcNames[p]?`${esc(vcNames[p])}’s voice`:'A friend’s voice';
+// The line as one of the people said it, if anybody has. k is its usual everyday form, under which progress is kept
+function vcPick(x){const v=shuffle(MORE.voices.clips.filter(c=>c.k===x.fth&&vcOk(c)))[0];if(!v)return x;const y={...x,k:x.fth,v};if(v.fth)Object.assign(y,{fth:v.fth,from:v.from,note:v.note||'',gap:[x.gap[0],v.gap,[x.gap[2],x.gap[1]].find(g=>g!==v.gap&&g!==x.gap[0])]});vcAt[y.k+' '+v.p]=y;return y}
+// First names come with the recordings, not with the code
+function vcStart(){if(vcAsked||!vcAny())return;vcAsked=1;fetch('voices/names.json').then(r=>r.ok?r.json():{}).then(n=>{vcNames=n||{};for(const e of document.querySelectorAll('.vc-who [data-p]'))e.innerHTML=vcWho(e.dataset.p)}).catch(()=>{})}
+const vcGet=u=>vcBuf[u]??=(async()=>{for(let n=0;;n++)try{const r=await fetch(u,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw 0;return await vcCtx.decodeAudioData(await r.arrayBuffer())}catch{if(n||!navigator.onLine){delete vcBuf[u];vcBad.add(u);throw new Error('no recording')}await again(0)}})();
+function vcStop(){vcOn?.stop();vcOn=null}
+// part: c careful, e everyday. Resolves when it has finished, or fails if the recording can't be had
+async function vcPlay(c,part){hush();stopMic();let end;const me=vcOn={stop(){try{this.src?.stop()}catch{}end()}},over=new Promise(r=>end=r);
+ if(!vcCtx){vcCtx=new (self.AudioContext||self.webkitAudioContext)();try{navigator.audioSession.type='playback'}catch{}} // or an iPhone on silent plays nothing
+ const awake=vcCtx.resume().catch(()=>{});let b;if(part==='e'&&vcNoise()&&!vcBad.has(vcFile(c.p,1)))b=await vcGet(vcFile(c.p,1)).catch(()=>null);
+ b??=await vcGet(vcFile(c.p));if(vcOn!==me)return;await Promise.race([awake,pause(600)]);if(vcOn!==me)return;if(vcCtx.state!=='running'){vcOn=null;return toast('Tap the speaker to hear it.')}
+ const [s,e]=c[part],g=vcCtx.createGain(),t=vcCtx.currentTime;me.src=vcCtx.createBufferSource();me.src.buffer=b;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.03);g.gain.setValueAtTime(1,t+e-s-.03);g.gain.linearRampToValueAtTime(0,t+e-s);
+ me.src.connect(g).connect(vcCtx.destination);me.src.onended=()=>{if(vcOn===me)vcOn=null;end()};me.src.start(t,s,e-s);return over}
+// Says a fast-ears line with a person's voice if there is one, or the computer's
+async function vcSay(x,part='e'){const c=vcOf(x);if(c)try{return await vcPlay(c,part)}catch{const l=document.querySelectorAll(`.vc-who[data-p="${c.p}"]`);for(const e of l)e.remove()}return say(part==='c'?x.th:x.fth)}
+const vcSpk=(x,part,big)=>{const s=spk(part==='c'?x.th:x.fth,big);return vcOf(x)?s.replace('data-act="speak"',`data-act="vc-hear" data-k="${esc(x.k+' '+x.v.p)}" data-part="${part}"`):s};
+const vcLabel=(x,tool)=>{const c=vcOf(x);return c?`<p class="vc-who" data-p="${c.p}"><span data-p="${c.p}">${vcWho(c.p)}</span>${tool&&!vcBad.has(vcFile(c.p,1))?`<button data-act="vc-noise" data-k="${esc(x.k+' '+c.p)}" aria-pressed="${vcNoise()}">With street noise</button>`:''}</p>`:''};
+
+/* the page for the person reading */
+const VC_HOW=[['อัดในห้องที่เงียบ ใช้แอปอัดเสียงในมือถือ ถือมือถือให้ห่างจากปากประมาณหนึ่งคืบ','Record in a quiet room with your phone’s voice recorder, held about a hand’s span from your mouth.'],
+ ['อ่านทีละข้อตามลำดับ ข้อละสองรอบ ไม่ต้องอ่านเลขข้อ','Go down the list in order and read each line twice. Don’t read the numbers.'],
+ ['รอบแรก อ่านช้า ๆ ชัด ๆ ตามตัวหนังสือ','First time: slowly and clearly, exactly as written.'],
+ ['รอบที่สอง พูดเหมือนคุยกับเพื่อน เร็วเท่าที่พูดจริง จะใช้คำต่างจากที่เขียนนิดหน่อยก็ได้ ตัวอย่างในบรรทัดเล็กเป็นแค่แนวทาง','Second time: the way you’d say it to a friend, at your real speed. The words can change a little. The small line is only an example.'],
+ ['เว้นประมาณสองวินาทีหลังพูดจบทุกรอบ','Leave about two seconds of silence after every reading.'],
+ ['ถ้าพูดผิด หยุดแป๊บหนึ่ง แล้วอ่านข้อนั้นใหม่ทั้งสองรอบ','If you slip, pause, then read that line again, both times.'],
+ ['เสร็จแล้วส่งไฟล์เสียงมา พร้อมข้อความยินยอมด้านล่าง','Send the recording back, with the message of agreement below.']];
+const VC_YES=['ยินยอมให้นำเสียงที่อัดนี้ไปใช้ในเกมฝึกภาษาไทยเกมนี้ คนที่เล่นเกมจะได้ยินเสียงนี้ และจะขอให้ลบออกเมื่อไรก็ได้','I agree to this recording being used in this Thai-learning game. The people who play it will hear my voice. I can ask for it to be removed at any time.'];
+const VC_NAME=['ชื่อเล่นที่ให้แสดงในเกม (ถ้าไม่อยากให้แสดงชื่อ เขียนว่า “ไม่แสดง”): ','First name or nickname to show in the game (or write “don’t show”): '];
+const vcLines=()=>MORE.voices.lines.map(k=>MORE.fast.find(x=>x.fth===k)).map(x=>({th:x.th,eg:x.kind==='rl'?'':x.fth})); // with an r or l left out, the everyday spelling only looks like a mistake
+function vcPage(){const l=vcLines(),two=([a,b])=>`<span lang="th">${a}</span><br><span class="hint">${b}</span>`;
+ sheet('voice-page','Record your voice for the game',`<div class="vc-page"><p class="lead">For a Thai friend to read aloud. Copy it and send it to them, or hand them this screen.</p><button class="go" data-act="voice-copy">Copy it to send</button>
+ <h3>${two(['วิธีอัดเสียง','How to record'])}</h3><ol>${VC_HOW.map(s=>`<li>${two(s)}</li>`).join('')}</ol>
+ <h3>${two([`${l.length} ประโยค`,`The ${l.length} lines`])}</h3><ol class="vc-lines">${l.map((x,i)=>`<li><i>${i+1}</i><b lang="th">${esc(x.th)}</b>${x.eg?`<span lang="th">กับเพื่อน เช่น ${esc(x.eg)}</span>`:''}</li>`).join('')}</ol>
+ <h3>${two(['ข้อความยินยอม','Message of agreement'])}</h3><div class="vc-yes"><p>${two(VC_YES)}</p><p>${two(VC_NAME)}</p></div><p class="hint">Copy this part into the message that comes with the recording, with the name filled in.</p><button class="soft wide" data-act="voice-yes">Copy the agreement only</button></div>`)}
+const vcAgree=()=>`${VC_YES.join('\n')}\n\n${VC_NAME.join('\n')}`;
+const vcText=()=>`วิธีอัดเสียง / How to record\n\n${VC_HOW.map((s,i)=>`${i+1}. ${s[0]}\n${s[1]}`).join('\n\n')}\n\n----------\n\n${vcLines().map((x,i)=>`${i+1}. ${x.th}${x.eg?`\n    (กับเพื่อน เช่น ${x.eg})`:''}`).join('\n\n')}\n\n----------\n\nข้อความยินยอม / Message of agreement\n\n${vcAgree()}`;
+const vcCopy=async(b,t)=>{try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{toast('Copying was blocked here. Select the text instead.')}};
+Object.assign(EXTRA,{'voice-copy':b=>vcCopy(b,vcText()),'voice-yes':b=>vcCopy(b,vcAgree()),
+ 'voice-page':async()=>{try{if(!self.MORE?.voices)sheet('wait','Record your voice for the game','<p class="lead">Fetching it…</p>');await more();vcPage()}catch{sheet('wait','Record your voice for the game','<p class="err" role="alert">That didn’t load. Check your connection and try again.</p><button class="go" data-act="voice-page">Try again</button>')}},
+ 'vc-hear':b=>vcSay(vcAt[b.dataset.k],b.dataset.part),
+ 'vc-noise':b=>{const v=!vcNoise();setKeep('voices.noise',{on:v});for(const e of document.querySelectorAll('[data-act=vc-noise]'))e.setAttribute('aria-pressed',v);vcSay(vcAt[b.dataset.k])}});
 /* ---------- things to do with friends: one weekly goal between you, counted in days, and short voice notes ---------- */
 // Shared with everyone who can open the game. Each person writes one document of their own in each place, named by their id, never by a name (rules: see README.md).
 //   goal/<id>   {v:1, w: Monday of the week, n: days practised in it (5 at most), pick: 3, 4 or 5 days each}. It exists only while they are in the group

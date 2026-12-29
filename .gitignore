@@ -6,3 +6,6 @@ tests/**/*.log
 art/work/**/*.png
 __pycache__/
 tests/new*.txt
+# recordings of real people, and what tools/voices.py makes from them: never in the public code
+recordings/
+game/voices/

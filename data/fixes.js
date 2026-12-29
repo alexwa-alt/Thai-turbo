@@ -32,4 +32,6 @@ MORE.tutorAsk=[
 {th:'ขอความกรุณาส่งเอกสารให้ด้วย',rom:'kǒh kwaam-gà-rú-naa sòng àyg-gà-sǎan hâi dûay',en:'Please send the document',say:'Would an office really say this aloud, or only write it?'},
 {th:'ห่มผ้า',rom:'hòm pâa',en:'put a blanket over yourself',say:'Is ผ้า alone enough, or must it be ผ้าห่ม?'},
 {th:'รบกวน',rom:'rób-guan',en:'May I trouble you',say:'Is this too common in shops now to count as formal?'},
+{th:'กาแฟ',rom:'gaa-fae',en:'coffee',say:'In “Tones inside words” the wrong version is written ก่าแฟ. Does the voice read it with a clearly wrong tone?'},
+{th:'ระหวัง',rom:'rá-wǎng',en:'be careful (wrong version of ระวัง)',say:'The game uses this as a word that doesn’t exist. Is it an old word?'},
 ];
