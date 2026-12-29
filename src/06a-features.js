@@ -16,15 +16,16 @@ function more(){return moreJob??=(async()=>{for(let n=0;;n++){try{await new Prom
 // Small facts each activity keeps for itself, saved with everything else. Keys start with the activity's id.
 const keep=k=>S.x[k]||{}, setKeep=(k,o)=>{S.x[k]={...S.x[k],...o,t:now()};save()};
 // New Thai carries this mark until it is listed in data/checked.js. One tap puts it on the tutor list.
-const checked=th=>!!self.MORE?.checked?.includes(th);
-const unsure=l=>!l||checked(l.th)?'':Object.values(S.tutor).some(x=>!x.gone&&x.th===l.th)?'<span class="unchk">On your tutor list</span>':`<button class="unchk" data-act="flag" data-th="${esc(l.th)}" data-rom="${esc(l.rom)}" data-en="${esc(l.en)}">Not checked yet</button>`;
+// A line counts as checked in both ways of speaking, and at once if the tutor has just said so on this device (src/40).
+let okd=null;const checked=th=>{const l=self.MORE?.checked;if(!l)return false;if(okd?.n!==l.length||okd.l!==l)okd={l,n:l.length,s:new Set(l.flatMap(t=>[t,asShe(t,'')[0],asShe(t,'phǒm')[0]]))};return okd.s.has(th)};
+const unsure=l=>!l||checked(l.th)||tutorSays(l.th)==='ok'?'':tutorSays(l.th)==='fix'?'<span class="unchk">Your tutor has a better version</span>':Object.values(S.tutor).some(x=>!x.gone&&x.th===l.th)?'<span class="unchk">On your tutor list</span>':`<button class="unchk" data-act="flag" data-th="${esc(l.th)}" data-rom="${esc(l.rom)}" data-en="${esc(l.en)}">Not checked yet</button>`;
 Object.assign(EXTRA,{flag:b=>{addTutor(b.dataset);b.outerHTML='<span class="unchk">On your tutor list</span>'},
  practice:()=>practice(),'visit-more':()=>practice(place),feat:async b=>{const f=FEATS.find(f=>f.id===b.dataset.id),p=b.dataset.p,wait=!self.MORE;try{if(wait)sheet('wait',f.title,'<p class="lead">Fetching it…</p>');await more();if(wait&&screen!=='wait')return;if(f.start)setKeep('try',{[f.id]:now()});p?f.startHere(p):f.start()}catch(e){if(wait&&screen!=='wait')return;sheet('wait',f.title,`<p class="err" role="alert">That didn’t load. Check your connection and try again.</p><button class="go" data-act="feat" data-id="${f.id}"${p?` data-p="${p}"`:''}>Try again</button>`)}},
  try:b=>EXTRA.feat({dataset:{id:b.dataset.f}}),
  switches:()=>switches(),'switch':b=>{setS('off_'+b.dataset.id,on(b.dataset.id)?1:0);switches()}});
 const txt=x=>typeof x==='function'?x():x||'';
 const hereFor=p=>self.MORE?FEATS.filter(f=>on(f.id)&&f.here?.(p)):[];
-const GROUPS=['Words','Listening','Reading','Conversation','Speaking','Your progress'], TRY=['common','read','who','fast','signs','count','small','tones','family','tell','walk'];
+const GROUPS=['Words','Listening','Reading','Conversation','Speaking','Your progress'], TRY=['common','read','who','fast','signs','count','small','tones','family','tell','walk','together','formal'];
 // One suggestion, so nobody has to choose from the whole list: the activity left alone the longest.
 const nextTry=l=>{const o=keep('try');return TRY.map(id=>l.find(f=>f.id===id)).filter(Boolean).sort((a,b)=>(o[a.id]||0)-(o[b.id]||0))[0]};
 function practice(p){const row=(f,s)=>`<button data-act="feat" data-id="${f.id}"${p?` data-p="${p}"`:''}><strong>${f.title}</strong><small>${s}</small></button>`;

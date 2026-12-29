@@ -20,9 +20,36 @@ The game runs as a Claude artifact. Conversations and online saving need Claude,
 - **Two storylines:** a housewarming that keeps going wrong, then a road trip upcountry.
 - **29 places** to visit, with words to meet, people to talk to and small jobs to do.
 - **Thai script, one symbol at a time:** 44 symbols. Words turn into Thai in the subtitles once you know their symbols.
+- **With friends, if you want:** one weekly goal between you, counted in days, and voice notes to listen to and guess.
 - **Extra practice:** everyday words, counting words, word families, fast speech, tones, a hands-free round, signs, an eight-chapter mystery, what to call people, small words such as ná, telling a story three times, and a weekly real-life mission.
 
 Each extra activity can be switched off in the Menu.
+
+## What friends share
+
+Two activities share something between people (`src/49-friends.js`). Everything else is private to each player. When you publish, the artifact has to declare this:
+
+```json
+{"db": {"rules": [
+  {"path": "goal", "read": "view", "write": "admin"},
+  {"path": "goal/{self}", "read": "view", "write": "interact"},
+  {"path": "notes", "read": "view", "write": "admin"},
+  {"path": "notes/{self}", "read": "view", "write": "interact"}]},
+ "user": {"scopes": ["profile"]}, "microphone": {}}
+```
+
+| Saved at | What it holds | Who can change it |
+|---|---|---|
+| `goal/<id>` | The week, the number of days practised in it (5 at most), and the goal that person would choose. It exists only while they are in the group | That person; the owner and editors |
+| `notes/<id>` | One voice note of up to 20 seconds, its one-line description, and when it was made | That person; the owner and editors |
+
+- **Anyone who can open the game can read both.** The screen shows only the group's progress, but someone technical could look up the number of days behind it. The game says so before anyone joins.
+- **Contributors and above can join and share.** Viewers, commenters and people invited from outside the organisation can't save anything. They can listen, and share their week with a message and a code instead.
+- **Names are never saved,** only the account's id. Names are looked up each time.
+- **A quiet week stays private on screen.** With fewer than three people there is only a rough step, never a number. If the others have practised on fewer than 3 days between them, the screen looks the same whether that was 0, 1 or 2. `tests/friends.js` checks every combination for groups of two to five.
+- **Voice notes disappear from view after 14 days.** The recording itself is deleted the next time its owner opens the voice notes. Any editor can remove a note.
+
+Changing `frGroup` or these rules changes what people were promised, so change the words on screen with them.
 
 ## Checking a change
 
@@ -39,7 +66,7 @@ You need Node.js and Playwright. This joins the pieces, then runs every test, fo
 - One change per commit, so each can be undone alone.
 - Never rename or delete anything in saved progress.
 - `city.js`, `skin.css`, `scene.js`, `sprites.js`, `sprites2.js`, `small.js` and `live-data.js` are generated. Change their sources in `art/`.
-- New Thai carries a “Not checked yet” mark until a Thai speaker has checked it. Then add it to `data/checked.js`.
+- New Thai carries a “Not checked yet” mark until a Thai speaker has checked it. The tutor’s answers come from the “Check the Thai” page in the Menu as a block of text: `python3 tools/checked.py answers.txt --apply` puts them in.
 
 ## Credits
 

@@ -1,8 +1,8 @@
 // CONTENT ONLY. Bangkok places: people, conversations and orders. Words are generated from naa-dee-art/city_words.txt.
 Object.assign(PEOPLE,{
- mana:{name:'Khun Maa-ná', role:'Station staff at the BTS kiosk', place:'bts'}, fon:{name:'Nóhng Fǒn', role:'Cashier at the supermarket', place:'super'},
- nog:{name:'Pêe Nóg', role:'Hairdresser', place:'salon'}, beem:{name:'Nóhng Beem', role:'Barista', place:'cafe'}, ohi:{name:'Pêe Ôi', role:'Waitress at the restaurant', place:'food'},
- naen:{name:'Khun Naen', role:'Manager at the condo office', place:'condo'}, chai:{name:'Lung Chai', role:'Taxi driver', place:'taxi'}, mint:{name:'Nóhng Mín', role:'Assistant at the clothes shop', place:'mall'}});
+ mana:{name:'Khun Maa-ná', role:'Station staff at the BTS kiosk', place:'bts',level:'formal'}, fon:{name:'Nóhng Fǒn', role:'Cashier at the supermarket', place:'super',level:'everyday'},
+ nog:{name:'Pêe Nóg', role:'Hairdresser', place:'salon',level:'everyday'}, beem:{name:'Nóhng Beem', role:'Barista', place:'cafe',level:'everyday'}, ohi:{name:'Pêe Ôi', role:'Waitress at the restaurant', place:'food',level:'everyday'},
+ naen:{name:'Khun Naen', role:'Manager at the condo office', place:'condo',level:'formal'}, chai:{name:'Lung Chai', role:'Taxi driver', place:'taxi',level:'everyday'}, mint:{name:'Nóhng Mín', role:'Assistant at the clothes shop', place:'mall',level:'everyday'}});
 PLACES.unshift(
  {id:'bts', name:'BTS station', rom:'sà-tǎa-nee ród-fai-fáa', at:'at the BTS station'}, {id:'super', name:'Supermarket', rom:'suu-bpôe-maa-gèd', at:'at the supermarket'},
  {id:'salon', name:'Hair salon', rom:'ráan tam-phǒm', at:'at the hair salon'}, {id:'cafe', name:'Coffee shop', rom:'ráan gaa-fae', at:'at the coffee shop'},
@@ -51,7 +51,7 @@ soap|สบู่|sà-bùu|bars of soap|ก้อน|gôhn
 tooth|ยาสีฟัน|yaa-sěe-fan|tubes of toothpaste|หลอด|lòhd`.split('\n')){const [id,th,rom,en,cth,crom]=r.split('|');GOODS[id]={id,th,rom,en,cth,crom}}
 Object.assign(SELLS,{beem:['icecoffee','icetea','cake','juice','sandwich'],ohi:['friedrice','papaya','tomyam','sticky','beer'],fon:['bread','milk','tissue','soap','tooth']});
 // Second set of Bangkok places
-Object.assign(PEOPLE,{aem:{name:'Khun Aem',role:'Pharmacist',place:'pharm'},pim:{name:'Khun Pim',role:'Bank clerk',place:'bank'},gong:{name:'Pêe Gôhng',role:'Trainer at the gym',place:'gym'},lek:{name:'Pêe Lég',role:'Massage therapist',place:'massage'},wichai:{name:'Khun Wí-chai',role:'Immigration officer',place:'immig'}});
+Object.assign(PEOPLE,{aem:{name:'Khun Aem',role:'Pharmacist',place:'pharm',level:'everyday'},pim:{name:'Khun Pim',role:'Bank clerk',place:'bank',level:'formal',minds:1},gong:{name:'Pêe Gôhng',role:'Trainer at the gym',place:'gym',level:'everyday'},lek:{name:'Pêe Lég',role:'Massage therapist',place:'massage',level:'everyday'},wichai:{name:'Khun Wí-chai',role:'Immigration officer',place:'immig',level:'formal',minds:1}});
 PLACES.splice(8,0,{id:'pharm',name:'Pharmacy',rom:'ráan kǎai-yaa',at:'at the pharmacy'},{id:'bank',name:'Bank',rom:'tá-naa-kaan',at:'at the bank'},{id:'gym',name:'Gym',rom:'fíd-nêd',at:'at the gym'},{id:'massage',name:'Massage shop',rom:'ráan nûad',at:'at the massage shop'},{id:'immig',name:'Immigration office',rom:'dtoh-moh',at:'at the immigration office'});
 TALKS.splice(8,0,
  {id:'pharm',who:'aem',title:'Something for my stomach',words:['tohngsia','aicough','gluearae','langaahaan','pueen'],goal:'Explain what is wrong and find out how to take the medicine.',
@@ -75,7 +75,7 @@ plaster|พลาสเตอร์|pláad-dtôe|packs of plasters|กล่อ�
 salts|เกลือแร่|gluea-râe|sachets of rehydration salts|ซอง|sohng
 suncream|ครีมกันแดด|kreem-gan-dàed|tubes of sunscreen|หลอด|lòhd`.split('\n')){const [id,th,rom,en,cth,crom]=r.split('|');GOODS[id]={id,th,rom,en,cth,crom}}
 SELLS.aem=['cough','pain','plaster','salts','suncream'];
-PEOPLE.joi={name:'Pêe Joi',role:'Nurse at the hospital',place:'hospital'};
+PEOPLE.joi={name:'Pêe Joi',role:'Nurse at the hospital',place:'hospital',level:'everyday'};
 PLACES.splice(9,0,{id:'hospital',name:'Hospital',rom:'rohng-pá-yaa-baan',at:'at the hospital'});
 TALKS.splice(9,0,{id:'hospital',who:'joi',title:'A fall on the stairs',words:['nadmoh','bpragan','egsaray','baisangyaa','rohngpayaabaan'],goal:'Explain what happened, sort out your insurance and find out what comes next.',
  brief:'You are a calm, efficient nurse at the front desk of a big Bangkok hospital. The learner fell on the BTS stairs and their arm hurts. Ask what happened, whether they have an appointment, whether they have insurance, and about allergies. They will need an X-ray before seeing the doctor, and will leave with a prescription. Reassure them. This is language practice, so never give real medical advice.',
@@ -83,7 +83,7 @@ TALKS.splice(9,0,{id:'hospital',who:'joi',title:'A fall on the stairs',words:['n
 // The clinic is listed with the Bangkok places, between the pharmacy and the hospital. The farm story still visits it.
 PLACES.splice(PLACES.findIndex(p=>p.id==='hospital'),0,...PLACES.splice(PLACES.findIndex(p=>p.id==='clinic'),1));PEOPLE.ploi.role='Doctor at the clinic';
 // Your own home. Nobody is here without a reason: each room says who has come round and why.
-Object.assign(PEOPLE,{eg:{name:'Châang Èg',role:'Plumber, here to fix your bathroom',place:'hbath'},bee:{name:'Bee',role:'Friend, cooking with you',place:'hkitchen'},dtay:{name:'Dtây',role:'Friend, visiting your new flat',place:'hliving'},jiab:{name:'Bpâa Jíab',role:'Neighbour, on the phone',place:'hbed'},dtim:{name:'Bpâa Dtǐm',role:'Cleaner, here for the laundry',place:'hlaundry'},gohf:{name:'Nóhng Góhf',role:'Delivery rider, on the phone',place:'hdoor'}});
+Object.assign(PEOPLE,{eg:{name:'Châang Èg',role:'Plumber, here to fix your bathroom',place:'hbath',level:'everyday'},bee:{name:'Bee',role:'Friend, cooking with you',place:'hkitchen',level:'friend',minds:1},dtay:{name:'Dtây',role:'Friend, visiting your new flat',place:'hliving',level:'friend',minds:1},jiab:{name:'Bpâa Jíab',role:'Neighbour, on the phone',place:'hbed',level:'friend'},dtim:{name:'Bpâa Dtǐm',role:'Cleaner, here for the laundry',place:'hlaundry',level:'everyday'},gohf:{name:'Nóhng Góhf',role:'Delivery rider, on the phone',place:'hdoor',level:'everyday'}});
 PLACES.splice(PLACES.findIndex(p=>p.id==='farm'),0,{id:'hbath',name:'Bathroom',rom:'hôhng-náam',at:'in your bathroom',here:'Châang Èg, the plumber, is at the door'},{id:'hkitchen',name:'Your kitchen',rom:'hôhng-krua',at:'in your kitchen',here:'Bee is here to cook with you'},{id:'hliving',name:'Living room',rom:'hôhng-nâng-lên',at:'in your living room',here:'Dtây has come to see your flat'},{id:'hbed',name:'Bedroom',rom:'hôhng-nohn',at:'in your bedroom',here:'Bpâa Jíab, your neighbour, is on the phone'},{id:'hlaundry',name:'Laundry balcony',rom:'rá-biang',at:'on your laundry balcony',here:'Bpâa Dtǐm, the cleaner, is sorting your clothes'},{id:'hdoor',name:'Front door',rom:'nâa bprà-dtuu',at:'at your front door',here:'Nóhng Góhf, a delivery rider, is on the phone'});
 const HOUSE=new Set(['hbath','hkitchen','hliving','hbed','hlaundry','hdoor']); // listed under "In the home"
 TALKS.push(

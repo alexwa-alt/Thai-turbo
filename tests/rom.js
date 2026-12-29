@@ -1,5 +1,5 @@
 // Same Thai, different romanisation? Same syllable count between Thai lines and glossary?
-const fs=require('fs'),D=__dirname+'/../game/';const src=['words','quests','city','roles','story','trip','links','gloss','shop','house','common'].map(f=>fs.readFileSync(D+f+'.js','utf8')).join('\n')+'\n'+fs.readdirSync(D+'../data').filter(f=>f.endsWith('.js')).map(f=>fs.readFileSync(D+'../data/'+f,'utf8')).join('\n');
+const fs=require('fs'),D=__dirname+'/../game/';const src=['words','quests','city','roles','story','trip','links','gloss','shop','house','common','common2'].map(f=>fs.readFileSync(D+f+'.js','utf8')).join('\n')+'\n'+fs.readdirSync(D+'../data').filter(f=>f.endsWith('.js')).map(f=>fs.readFileSync(D+'../data/'+f,'utf8')).join('\n');
 const pairs=[];for(const l of src.split('\n')){const c=l.split('|');if(c.length>7&&/[\u0e00-\u0e7f]/.test(c[5]||''))pairs.push([c[5],c[6]]);
  if(c.length===4&&/^[a-z_]\w*$/i.test(c[0])&&/[\u0e00-\u0e7f]/.test(c[1])&&c[2].includes(' ')){pairs.push([c[1],c[2]]);continue} // review sentences
  for(const m of l.matchAll(/'([^']*[\u0e00-\u0e7f][^']*)','([^']*)'/g))pairs.push([m[1],m[2]]);for(const m of l.matchAll(/th:'([^']*[\u0e00-\u0e7f][^']*)',\s*rom:'([^']*)'/g))pairs.push([m[1],m[2]])}

@@ -27,7 +27,7 @@ function tidy(s){const old=now()-60*DAY;for(const d in s.days){if(d==='past'||!(
  for(const m of Object.values(s.mine))if(/[฀-๿]/.test(m.rom||''))m.rom=m.rom.replace(/[฀-๿]+/g,'');
  // Anyone who said they read Thai already can read the symbols added since.
  const at=LETTERS.slice(0,24);if(at.every(l=>s.gr[l.c]?.kept&&!s.gr[l.c].first))for(const l of LETTERS)s.gr[l.c]??={ok:3,met:1,kept:1,t:now()};
- if(s.own.kohmfai){s.own.kohmhua??=s.own.kohmfai;delete s.own.kohmfai}if(s.set.goal==='kohmfai')s.set={...s.set,goal:'kohmhua'};return s}
+ if(s.own.kohmfai){s.own.kohmhua??=s.own.kohmfai;delete s.own.kohmfai}if(s.set.goal==='kohmfai')s.set={...s.set,goal:'kohmhua'};return fixSaved(s)} // fixSaved: lines the tutor has corrected since (src/40)
 // uid: whose progress this page holds. had: what this page last read or wrote in the browser.
 const local={get(k=KEY){try{const j=localStorage.getItem(k);if(k===KEY)had=j;return JSON.parse(j)}catch{return null}},put(k=KEY){try{const j=JSON.stringify(S);localStorage.setItem(k,j);had=j;return true}catch{return false}},who(id){try{return id?localStorage.setItem(KEY+'-who',id):localStorage.getItem(KEY+'-who')}catch{return null}}};
 // The game may be open in two tabs. If the other one has saved since, the two are combined instead of one writing over the other.
