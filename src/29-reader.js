@@ -16,14 +16,14 @@ function readList(){stopReading();rc=null;const L=MORE.chapters,at=keep('read.pl
 
 const inThai=th=>!S.set.readrom&&[...th].every(knows);
 const wordFace=x=>inThai(x[0])?`<span lang="th">${esc(x[0])}</span>`:esc(romOf(x));
-const lineWords=(l,i)=>{let j=-1;return l[1].map((x,k,a)=>{j++;if(!Array.isArray(x))return '';const p=typeof a[k+1]==='string'?a[k+1]:'';return `<span class="nb"><button class="rw" data-act="read-word" data-i="${i}" data-j="${j}" aria-expanded="false">${wordFace(x)}</button>${p}</span>`}).filter(Boolean).join(' ')};
-function readOpen(id,l){stopReading();const L=MORE.chapters,c=L.find(c=>c.id===id)||L[0],at=keep('read.place');l??=at.c===c.id?at.l||0:0;rc={c,l,to:0};
+const lineWords=(l,i)=>{let j=-1;return l[1].map((x,k,a)=>{j++;if(!Array.isArray(x))return '';const p=typeof a[k+1]==='string'?a[k+1]:'';return `<span class="nb"><button class="rw" data-act="read-word" data-i="${i}" data-j="${j}" aria-expanded="false">${wordFace(x)}</button>${p}</span>${p||!a.slice(k+1).some(Array.isArray)?' ':RGAP}`}).join('').trim()};
+function readOpen(id,l){stopReading();const L=MORE.chapters,c=L.find(c=>c.id===id)||L[0],at=keep('read.place');l??=at.c===c.id?at.l||0:0;rc={c,l,to:0,t:now(),n:readTimes(c)};
  const some=c.lines.some(l=>wordsOf(l).some(x=>[...x[0]].every(knows)));
  sheet('reader',`${L.indexOf(c)+1}. ${c.title}`,`<div class="rbar"><button class="go play" data-act="read-play">Play the whole chapter</button><button class="soft from" data-act="read-from" hidden>Play from here</button></div>
- <p class="rtitle">${c.th.map(x=>esc(romOf(x))).join(' ')}</p><p class="hint">Tap any word for its meaning and sound.${some?' Words you can read are in Thai script.':' Words will turn into Thai script here as you learn its symbols.'}</p>${some?`<button class="link" data-act="read-script" role="switch" aria-checked="${!S.set.readrom}">Thai script: ${S.set.readrom?'off':'on'}</button>`:''}${c.lines.every(l=>checked(lineOf(l).th))?'':'<p class="hint">The Thai in this story hasn’t been checked by a Thai speaker yet.</p>'}
+ <p class="rtitle">${c.th.map(x=>esc(romOf(x))).join(' ')}</p><p class="hint">Tap any word for its meaning and sound.${some?' Words you can read are in Thai script.':' Words will turn into Thai script here as you learn its symbols.'}</p>${some?`<button class="link" data-act="read-script" role="switch" aria-checked="${!S.set.readrom}">Thai script: ${S.set.readrom?'off':'on'}</button>`:''}${some?gapNote():''}${c.lines.every(l=>checked(lineOf(l).th))?'':'<p class="hint">The Thai in this story hasn’t been checked by a Thai speaker yet.</p>'}
  <ol class="rlines">${c.lines.map((l,i)=>{const x=lineOf(l);return `<li class="${l[0]?'said':''}" data-i="${i}">${spk(x.th).replace('data-act="speak"',`data-act="read-say" data-i="${i}"`)}<div class="taps" data-th="${esc(x.th)}" data-rom="${esc(x.rom)}" data-en="${esc(x.en)}">${l[0]?`<small class="rwho">${esc(l[0])}</small>`:''}<p class="rwords">${lineWords(l,i)}</p><p class="gl" role="status" hidden></p><div class="ren"><button class="link" data-act="read-en" data-i="${i}">English</button></div></div></li>`}).join('')}</ol>
  <button class="go" data-act="read-quiz">Answer ${c.q.length} questions about it</button><button class="soft wide" data-act="read-list">All chapters</button>`);
- if(l)goLine(l,1);setKeep('read.place',{c:c.id,l})}
+ gapPaint();if(l)goLine(l,1);setKeep('read.place',{c:c.id,l})}
 // The two buttons at the top. from: is there a marked line to carry on from?
 function paintBar(from){const b=$('#sheet .play');if(!b)return;b.textContent=rc.on?'Stop':from?'Play from the start':'Play the whole chapter';$('#sheet .from').hidden=!from||!!rc.on}
 const lineEl=i=>$(`#sheet .rlines li[data-i="${i}"]`);
@@ -35,17 +35,17 @@ const keepPlace=()=>{const at=keep('read.place');if(rc&&(at.c!==rc.c.id||at.l!==
 function stopReading(){playing++;if(!rc?.on)return;rc.on=0;hush();paintBar(rc.l>0);keepPlace()}
 async function playFrom(i){stopReading();const me=playing,c=rc.c,here=()=>me===playing&&screen==='reader'&&$('#sheet').open;rc.on=1;paintBar();
  for(;i<c.lines.length;i++){goLine(i);await say(lineOf(c.lines[i]).th);if(!here())return;if(audioFailed)break;await pause(350);if(!here())return}
- const all=!audioFailed;stopReading();if(all){paintBar();$('#sheet [data-act=read-quiz]').scrollIntoView({block:'end'})}}
+ const all=!audioFailed;stopReading();if(all){readThrough();paintBar();$('#sheet [data-act=read-quiz]').scrollIntoView({block:'end'})}}
 function readWord(b){stopReading();const i=+b.dataset.i,x=rc.c.lines[i][1][+b.dataset.j],box=b.closest('.taps'),out=box.querySelector('.gl'),was=b.getAttribute('aria-expanded')==='true';
  box.querySelectorAll('.rw').forEach(w=>w.setAttribute('aria-expanded',w===b&&!was));box.querySelector('.gx')?.remove();out.hidden=was;if(was)return;
  const k=wkey(x[1]);out.innerHTML=`<b class="w" aria-expanded="true">${esc(romOf(x))}</b> ${esc(wordMeaning(x))}`; // marked like a tapped word anywhere else, so "Practise this word" works on it
  if(!x[2]&&tapped(k,x[0]))out.insertAdjacentHTML('afterend','<p class="gx"><button class="link" data-act="keep">Practise this word</button></p>');
  goLine(i);keepPlace();say(x[0])}
 function readEnglish(b){const l=lineOf(rc.c.lines[+b.dataset.i]);b.parentNode.innerHTML=`<p>${esc(l.en)}</p>${unsure(l)}`;}
-function readScript(b){setS('readrom',S.set.readrom?0:1);b.setAttribute('aria-checked',!S.set.readrom);b.textContent=`Thai script: ${S.set.readrom?'off':'on'}`;document.querySelectorAll('#sheet .rw').forEach(w=>w.innerHTML=wordFace(rc.c.lines[+w.dataset.i][1][+w.dataset.j]))}
+function readScript(b){setS('readrom',S.set.readrom?0:1);b.setAttribute('aria-checked',!S.set.readrom);b.textContent=`Thai script: ${S.set.readrom?'off':'on'}`;document.querySelectorAll('#sheet .rw').forEach(w=>w.innerHTML=wordFace(rc.c.lines[+w.dataset.i][1][+w.dataset.j]));gapPaint()}
 
 // The end of a chapter: what happened, then the words that were new. Words the game teaches can go into your reviews.
-function readQuiz(){stopReading();const L=MORE.chapters,c=rc.c,n=L.indexOf(c),next=L[n+1];
+function readQuiz(){stopReading();readThrough();const L=MORE.chapters,c=rc.c,n=L.indexOf(c),next=L[n+1];
  const key=c.key.split(' '),all=distinct(c),fresh5=[...key.map(k=>all.find(x=>x[0]===k)),...all.filter(x=>!key.includes(x[0])&&(gameWord(x)?.isNew||gameWord(x)&&S.set.lvl==='new'))].filter(x=>x&&!metWord(x,c)).slice(0,5);
  drill({id:'read',title:'Questions',items:c.q,card:q=>({ask:esc(q[0]),one:1,opts:[[esc(q[1]),1],...q.slice(2).map(t=>[esc(t),0])]}),miss:()=>'<p class="hint">Not that one. Have another go.</p>',
   done:({right})=>{setKeep('read.done',{[c.id]:Math.max(right,keep('read.done')[c.id]||0)});setKeep('read.place',{c:(next||c).id,l:0});

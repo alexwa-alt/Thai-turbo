@@ -19,7 +19,7 @@ The game runs as a Claude artifact. Conversations and online saving need Claude,
 
 - **Two storylines:** a housewarming that keeps going wrong, then a road trip upcountry.
 - **29 places** to visit, with words to meet, people to talk to and small jobs to do.
-- **Thai script, one symbol at a time:** 44 symbols. Words turn into Thai in the subtitles once you know their symbols.
+- **Thai script, one symbol at a time:** 65 symbols, the last eleven only to recognise. Words turn into Thai in the subtitles once you know their symbols.
 - **With friends, if you want:** one weekly goal between you, counted in days, and voice notes to listen to and guess.
 - **Extra practice:** everyday words, counting words, word families, fast speech, tones, a hands-free round, signs, an eight-chapter mystery, what to call people, small words such as ná, telling a story three times, and a weekly real-life mission.
 
