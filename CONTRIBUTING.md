@@ -45,3 +45,7 @@ Write `tests/<name>.js` with `tests/lib.js`, covering phone and laptop: opening,
 ## Finishing
 
 Commit on your branch with a clear message ending with the two attribution lines in `.gitmessage`. Don't push, don't touch other branches, don't publish anything. Report briefly: files changed, how it works, test results, doubts about the Thai.
+
+## Side stories
+
+A story in `STORIES` with `side:1` never becomes the main story by itself: it starts from its own card or the Menu, and leaving it puts the main story back as it was. `src/51-family.js` fills in the holes in its text: `{N}` (the partner’s name), `{he}`, `{him}`, `{his}` and `{gender}`. Keep names out of the Thai lines, so a Thai speaker can check every one of them.

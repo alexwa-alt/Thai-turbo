@@ -61,7 +61,7 @@ function giveOrder(){const o=ord,w=Object.fromEntries(o.want.map(x=>[x.g.id,x.n]
 
 /* ---------- daily errands: the same three all day, different tomorrow ---------- */
 function errands(){const seed=[...today()].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),pick=(a,k)=>a[(seed>>>k)%a.length],c=day();
- const who=pick(Object.keys(PEOPLE).filter(p=>SELLS[p]&&p!=='daeng'&&PEOPLE[p].place!=='newcafe'),2),p=pick(PLACES.filter(p=>p.id!=='farm'),5).id,free=TALKS.filter(t=>!t.story),t0=pick(free,8),t=t0.id===qStep()?.id?free[(free.indexOf(t0)+1)%free.length]:t0;
+ const who=pick(Object.keys(PEOPLE).filter(p=>SELLS[p]&&p!=='daeng'&&PEOPLE[p].place!=='newcafe'),2),p=pick(PLACES.filter(p=>p.id!=='farm'&&!p.story),5).id,free=TALKS.filter(t=>!t.story),t0=pick(free,8),t=t0.id===qStep()?.id?free[(free.indexOf(t0)+1)%free.length]:t0;
  return [{k:'order',who,text:`Fill three orders for ${PEOPLE[who].name}`,done:c.e_order},{k:'hunt',who:Object.keys(PEOPLE).find(x=>PEOPLE[x].place===p),p,text:`Find five things ${placeAt(p)}`,done:c.e_hunt},{k:'talk',who:t.who,t:t.id,text:`Have a chat: ${t.title}`,done:c.talk}]}
 function errandSheet(){sheet('errands','Daily challenges',`<p class="lead">Each one earns coins. New ones arrive tomorrow.</p><div class="talks">${errands().map((e,i)=>`<button data-act="errand" data-i="${i}" class="${e.done?'yes':''}">${FACE(e.who)}<span><strong>${esc(e.text)}</strong><small>${e.done?'Done today. You can repeat it.':e.k==='talk'?'20 coins or more':'15 coins, plus tips'}</small></span></button>`).join('')}</div>`)}
 function errandGo(i){const e=errands()[i],lv=level(),src=e.done?'extra':'errand';if(e.k==='order')return startOrders(e.who,lv,3,src);if(e.k==='hunt')return startHunt(e.p,5,src);travel(PEOPLE[e.who].place);startTalk(e.t)}

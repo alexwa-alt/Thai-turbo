@@ -338,3 +338,6 @@ fieldset.subs3{border:0;margin:0 0 6px;padding:0}.subs3 legend{padding:0;margin:
 /* the café story */
 .gotto{flex:1 1 100%;order:0;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent);padding-top:8px}.gotto p{margin:0 0 4px;font-size:15.5px;line-height:1.45}
 .sc-me{max-width:min(88%,460px)}.sc-me .lines{align-items:center}.sc-me small{display:block;margin-top:4px}.sc-turn{margin-top:18px}.sc-turn .opts button{text-align:left;min-height:52px;padding:10px 16px}
+/* the side story's card on the home screen */
+.sidecard{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:12px 16px 10px;margin:8px 0 18px}.sidecard .face{width:56px;height:56px;border-radius:50%;flex:none}.sidecard .tx{flex:1 1 260px}.sidecard strong,.sidecard span{display:block}.sidecard .tl{flex:1 1 100%}
+@media(max-width:560px){.sidecard .tx{flex:1 1 60%}.sidecard>.yes{flex:1 1 100%}}

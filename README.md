@@ -18,7 +18,8 @@ The game runs as a Claude artifact. Conversations and online saving need Claude,
 ## What you can do in it
 
 - **Three storylines:** a housewarming that keeps going wrong, a road trip upcountry, then a neighbour’s new café, which opens in three parts a few days apart (or straight away, if you like).
-- **30 places** to visit, with words to meet, people to talk to and small jobs to do.
+- **A side quest, whenever you like:** meeting your partner’s family over Saturday lunch. You type your partner’s name and choose a man, a woman or neither, and the story follows.
+- **31 places** to visit, with words to meet, people to talk to and small jobs to do.
 - **Thai script, one symbol at a time:** 65 symbols, the last eleven only to recognise. Words turn into Thai in the subtitles once you know their symbols.
 - **With friends, if you want:** one weekly goal between you, counted in days, and voice notes to listen to and guess.
 - **Where are my gaps?** A five-minute check that finds which common words you’re missing, and decides which ones come next. Subtitles can then show only the hard ones.

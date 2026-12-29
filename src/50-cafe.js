@@ -6,7 +6,7 @@ let cafeHere=false;
 // The last episode you have opened: 0 before the story starts. The shop, its words and its pictures follow it.
 const cafeAt=()=>{const p=S.st.cafe;return !p?0:Math.min(CAFE.eps.length-1,p.s<0?Math.max(0,p.e-1):p.e)}, cafeOpen=()=>cafeAt()>=4;
 const later=w=>w.place==='newcafe'&&!known(w.id)&&CAFE_IDS.indexOf(w.id)>=12*(cafeAt()+1); // a word that belongs to an episode still to come
-const cafeWords=s=>{const i=CAFE.eps.findIndex(e=>e.id===s.id)*12+s.h*6;return CAFE_IDS.slice(i,i+6)};
+const cafeWords=s=>{if(s.in)return WORDS.filter(w=>w.place===s.in).slice(s.from,s.from+s.n).map(w=>w.id);const i=CAFE.eps.findIndex(e=>e.id===s.id)*12+s.h*6;return CAFE_IDS.slice(i,i+6)};
 const serving=who=>SELLS[who]&&(PEOPLE[who].place!=='newcafe'||cafeAt()>={leng:1,wan:4,nuan:5}[who])&&SELLS[who]; // nobody at the café sells anything before their part in it
 const CAFE_ROWS=CAFE_ROOM.trim().split('\n').map(r=>r.split(',').map(x=>{const [id,a,b]=x.split(' ');return ['k_'+id,+a,+b]}));
 Object.defineProperty(PLACED,'newcafe',{enumerable:true,get:()=>({list:CAFE_ROWS[cafeAt()],who:CAFE_WHO[cafeAt()].split(' ').map((w,i)=>[w,i?688:800,i?508:504])})});
@@ -14,7 +14,7 @@ LOOKS.newcafe=()=>cafeOpen()?'cafeopen':'newcafe';
 
 // Each step: what it says, whether it is done, and what its button does. The story card, the list of steps and storyGo ask here.
 const STEPS={
- words:{text:s=>`Learn six words for ${s.of}`,done:s=>cafeWords(s).every(known),go:s=>{travel('newcafe');meet={q:cafeWords(s).filter(id=>!known(id)).map(word),i:0,p:'newcafe'};meetCard()}},
+ words:{text:s=>`Learn ${['four','five','six'][(s.n||6)-4]} words for ${s.of}`,done:s=>cafeWords(s).every(known),go:s=>{travel(stepAt(s));meet={q:cafeWords(s).filter(id=>!known(id)).map(word),i:0,p:s.in||'newcafe'};meetCard()}},
  scene:{text:s=>s.with==='chai'?'Get through the first morning':`Decide what to say to ${PEOPLE[s.with].name}`,done:s=>!!keep('cafe.scene')[s.id],go:s=>sceneOpen(s.id)},
  read:{text:()=>'Read the next page of Pêe Wǎan’s notebook',done:s=>keep('read.done')[s.id]!==undefined,go:s=>{travel('newcafe');readOpen(s.id)}}};
 const notePages=()=>{const p=S.st.cafe;if(!p)return 0;return p.e+(p.s>=0&&CAFE.eps[p.e]?.steps.findIndex(s=>s.t==='read')<=p.s?1:0)};
@@ -35,15 +35,15 @@ function whereWeGot(){const x=TALE(),p=taleP(),e=taleEp();if(!p||p.s<0&&!p.e||no
  const was=doneEps(x).filter(y=>!replay()||x.eps.indexOf(y)<p.e).at(-1)?.so||e.story||'';return `<div class="gotto"><p><b>Where we got to.</b> ${esc(was||x.tease)}</p><p><b>What’s next.</b> ${esc(taleLine().replace(/[.?!]?$/,m=>m||'.'))}</p></div>`}
 
 /* for things that need more.js: fetch it first, say so meanwhile, and offer another go if it fails */
-const lacks=x=>x.id==='cafe'&&!cafeHere;
+const lacks=x=>/^(cafe|family)$/.test(x.id)&&!cafeHere;
 let wanting=null;
 async function bringFirst(title,f){if(cafeHere)return f();wanting=[title,f];sheet('wait',title,'<p class="lead">Fetching it…</p>');
  try{await more();if(screen==='wait'&&wanting?.[1]===f)f()}catch{if(screen==='wait')sheet('wait',title,'<p class="err" role="alert">That didn’t load. Check your connection and try again.</p><button class="go" data-act="cafe-again">Try again</button>')}}
 
 /* scenes: people talk to you, and you choose what to say. Works without Claude */
 let sc=null;
-const sceneMine=l=>({...asHer(l),mine:1}), sceneSet=()=>MORE.cafe.scenes[sc.id];
-function sceneOpen(id,again){if(!again)travel('newcafe');sc={id,i:0,log:[],right:0,turns:0,slips:0};sceneNext()}
+const sceneMine=l=>({...asHer(l),mine:1}), sceneSet=()=>MORE.cafe.scenes[sc.id]||MORE.family.scenes[sc.id], sceneAt=id=>STORIES.flatMap(x=>x.eps).flatMap(e=>e.steps).find(s=>s.t==='scene'&&s.id===id)?.place||'newcafe';
+function sceneOpen(id,again){if(!again)travel(sceneAt(id));sc={id,i:0,log:[],right:0,turns:0,slips:0};sceneNext()}
 function sceneNext(){const l=sceneSet().lines[sc.i];if(!l)return sceneEnd();if(l.length===2){sc.log.push({who:l[0],l:l[1]});sc.i++;scenePaint();return say(l[1].th)}
  sc.turn=l;sc.slips=0;sc.o=shuffle([[l[1],1],l[2],l[3]].map(([x,why])=>({l:sceneMine(x),ok:why===1,why})));scenePaint();steady('[data-act=scene-pick]')}
 const sceneBub=({who,l},open)=>who==='me'?`<div class="me sc-me"><div class="lines">${spk(l.th)}${tapLine(l)}</div><small>${esc(l.en)}</small>${unsure(l)}</div>`:`<div class="them">${FACE(who)}<div><b class="rwho">${esc(PEOPLE[who].name)}</b><div class="lines">${spk(l.th)}${S.set.subs||silent()?subs(l,open):`<div class="lf"><button class="link" data-act="show-line" data-th="${esc(l.th)}">Show the words</button><div hidden>${tapLine(l)}</div></div>`}</div>${S.set.lvl==='new'?`<p>${esc(l.en)}</p>`:`<div class="peeks"><button data-act="flip" data-t="${esc(l.en)}">English</button></div>`}${unsure(l)}</div></div>`;
