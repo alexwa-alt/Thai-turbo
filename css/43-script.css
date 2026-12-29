@@ -1,0 +1,16 @@
+/* reading practice */
+.rows.one{grid-template-columns:1fr}.rows i{font-style:normal;font-weight:600;color:var(--yes)}.rows button:disabled{opacity:.6}
+.rp-ch{font:600 1.35em/1.3 "Noto Sans Thai Looped",Mali,sans-serif;color:var(--thai)}.rp-ch.sans{font-family:Kanit,sans-serif;font-weight:500}.rp-ch.serif{font-family:"Noto Serif Thai",serif;font-weight:500}
+.opts .rp-ch{font-size:72px}.rp-big .rp-ch{font-size:110px}.rp-word{font:600 34px/1.5 "Noto Sans Thai Looped",Mali,sans-serif}.rp-mid{display:flex;justify-content:center;margin:0 0 12px}
+.rp-pair{display:grid;gap:10px;margin:12px 0}.rp-pair>div{display:grid;grid-template-columns:repeat(3,48px) 1fr auto;gap:4px 8px;align-items:center;background:var(--tint);padding:8px 12px}.rp-pair .rp-ch{font-size:36px;text-align:center}.rp-pair span{line-height:1.35;padding-left:6px}.rp-pair small{display:block;font-size:14px;color:var(--soft)}
+.rp-group{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;background:var(--tint);padding:8px 14px;margin:0 0 12px}.rp-group .rp-ch{font-size:32px}
+.rp-rules{margin:0 0 16px;padding-left:22px;line-height:1.55}.rp-rules li{margin:6px 0}
+.rp-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}.rp-three button{display:flex;align-items:center;justify-content:center;gap:8px}.rp-three svg{width:20px;height:20px;fill:currentColor}.rp-three .on{outline:2px solid var(--pink)}
+.rp-three~.opts{grid-template-columns:repeat(3,minmax(0,1fr))}.opts .rp-rom{display:block}.opts .rp-rom[hidden]{display:none}
+.rp-why{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;margin:12px 0}.rp-why p{margin:0 0 6px}
+.rp-pass .rwords{margin:0 0 10px;font-size:21px}.rp-gl{margin:0 0 12px;padding:6px 12px;border-left:4px solid var(--pink);background:var(--tint)}.rp-gl b{color:var(--thai);margin-right:6px}
+/* shrinking spaces in the stories */
+.rgnote .hint{margin-bottom:0}.rlines.tight .rwords button.rw:has([lang=th]):not([aria-expanded=true]){text-decoration:none}.rlines.tight .rg.none+.nb .rw{padding-left:0;margin-left:0}.rlines.tight .nb:has(+.rg.none) .rw{padding-right:0;margin-right:0}
+@media(max-width:560px){.rp-pair>div{grid-template-columns:repeat(3,44px) 1fr}.rp-pair span{grid-column:1/-1;padding:0}.rp-pair .spk{grid-row:1;grid-column:4;justify-self:end}.rp-why{grid-template-columns:80px 1fr}}
+.glyph.word.rp-long{font-size:clamp(44px,13vw,76px)}.rp-said{display:flex;align-items:center;gap:10px}
+.glyph.word.rp-xl{font-size:clamp(28px,8vw,64px)}

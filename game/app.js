@@ -107,7 +107,7 @@ const fresh=(due=now())=>({...pack(FSRS.createEmptyCard(new Date(due)))});
 // A device whose clock ran ahead leaves reviews dated later than now. Those count as just done. A card without usable figures starts again.
 function grade(k,r){let c=S.cards[k]&&unpack(S.cards[k]);const t=new Date();if(c?.state&&!(c.stability>0&&c.difficulty>0))c=null;if(c?.last_review>t)c.last_review=t;S.cards[k]=pack((S.set.light?LIGHT:F).next(c||FSRS.createEmptyCard(),t,r).card)}
 const parts=k=>{const i=k.lastIndexOf('.');return [k.slice(0,i),k.slice(i+1)]};
-const live=k=>{const [id,s]=parts(k),x=SKILLS[s];return x?on(x.feat)&&!!self.MORE&&x.live(id):SYM.has(s)?LETTERS.some(l=>l.c===id):s==='lword'?!!BY[id]:s==='fix'?S.fixes[id]&&!S.fixes[id].gone:!!word(id)&&!S.mine[id]?.gone};
+const live=k=>{const [id,s]=parts(k),x=SKILLS[s];return x?on(x.feat)&&!!self.MORE&&x.live(id):SYM.has(s)?LETTERS.some(l=>l.c===id&&rungs(l).includes(s)):s==='lword'?!!BY[id]:s==='fix'?S.fixes[id]&&!S.fixes[id].gone:!!word(id)&&!S.mine[id]?.gone};
 const due=()=>Object.keys(S.cards).filter(k=>(S.cards[k].due<=now()||S.cards[k].t>now()+DAY)&&live(k)).sort((a,b)=>S.cards[a].due-S.cards[b].due);
 
 /* ---------- script ---------- */
@@ -115,15 +115,17 @@ const okOf=c=>S.gr[c]?.ok||0, met=c=>!!S.gr[c]?.met, knows=c=>okOf(c)>=3;
 const addOk=c=>{S.gr[c]={...S.gr[c],ok:okOf(c)+1,t:now()}};
 // The ladder for one symbol, easiest first. Each rung is a card of its own, so each is spaced out over days by itself.
 // The lesson covers the first rungs and opens the next symbol ("knows"). A right answer on a later day makes it "learnt".
+// The rarest symbols (see:1 in game/words.js) have no writing rung.
 const SYM=new Set(['letter','lname','lspot','lfind','lwrite']), RUNG={letter:'Know its sound',lname:'Know its name',lspot:'Spot it in any lettering',lfind:'Pick it from its sound',lwrite:'Write it from memory'};
-const rungs=l=>[...SYM].filter(s=>s!=='lname'||!l.kind), run=(c,s)=>S.gr[c]?.r?.[s]||0;
+const rungs=l=>[...SYM].filter(s=>(s!=='lname'||!l.kind)&&(s!=='lwrite'||!l.see)), run=(c,s)=>S.gr[c]?.r?.[s]||0;
 const learnt=c=>knows(c)&&(!S.gr[c].first||!!S.gr[c].kept);
 function openRung(l){if(!knows(l.c))return;const rs=rungs(l),i=rs.findIndex(s=>!S.cards[l.c+'.'+s]);if(i<0||rs[i]==='lwrite'&&S.gr[l.c].first&&run(l.c,'lfind')<2)return;S.cards[l.c+'.'+rs[i]]=fresh(now()+8*60*MIN)}
 function climb(c,s,ok){S.gr[c]={...S.gr[c],r:{...S.gr[c]?.r,[s]:ok?run(c,s)+1:0},t:now()};if(ok){if(S.gr[c].first&&S.gr[c].first!==today())S.gr[c].kept=1;openRung(LETTERS.find(l=>l.c===c))}}
 // Symbols that are easy to mix up. Some are not taught yet, but they make good decoys when you search for one.
 const LOOK=['บปษ','ดคตศ','ถภก','ผฝพฟ','ขชซบ','ทหมน','วรธ','อฮ','ลส','งวจ','ยญผ','เแ','\u0e35\u0e34\u0e37\u0e36','ไใโ','\u0e39\u0e38','\u0e48\u0e49\u0e4a\u0e4b','าว','ณถฌ','\u0e31\u0e49\u0e4c','\u0e47\u0e49\u0e4a'];
 // One way only: ำ is easy to take for า, but a grid that asks for every า shouldn’t hold one that is part of ำ.
-const LOOK1={'\u0e33':'าะ','ณ':'น'}, twins=c=>new Set((LOOK.filter(g=>g.includes(c)).join('')+(LOOK1[c]||'')).replaceAll(c,''));
+// The rare ones are listed the same way, so they don’t crowd out the common look-alikes of an everyday letter.
+const LOOK1={'\u0e33':'าะ','ณ':'น','ภ':'ฎฤ','ญ':'ณฌ','ฉ':'นณค','ฐ':'ธร','ๆ':'กฤ','ฎ':'ฏภถ','ฏ':'ฎภฐ','ฆ':'มซ','ฑ':'ทฆ','ฒ':'ตณฌ','ฌ':'ญ','ฬ':'พฟ','ฤ':'ถภ'}, twins=c=>new Set((LOOK.filter(g=>g.includes(c)).join('')+(LOOK1[c]||'')).replaceAll(c,''));
 // Symbols that can’t stand alone: they are shown on a silent อ
 const HUNG=/[\u0e31\u0e33-\u0e3a\u0e47-\u0e4e]/;
 const char=c=>HUNG.test(c)?`<span class="car">อ${c}</span>`:c;
@@ -131,15 +133,16 @@ const char=c=>HUNG.test(c)?`<span class="car">อ${c}</span>`:c;
 function decoys(l,f,ok=()=>true){const sort=x=>x.kind?sounded(x)?1:2:0,t=twins(l.c),m=shuffle(LETTERS.filter(x=>x!==l&&met(x.c)&&ok(x))),a=[...m.filter(x=>t.has(x.c)),...m.filter(x=>!t.has(x.c)&&sort(x)===sort(l)),...m.filter(x=>!t.has(x.c)&&sort(x)!==sort(l))],own=others([],f,l,3,a);
  return own.length>1?own:[...own,...others(LETTERS.filter(x=>x!==l&&!met(x.c)&&ok(x)).slice(0,4),f,l,2-own.length)]}
 const FACES=['','sans','serif'], lettering=(c,s)=>S.set.signs?'sans':run(c,s)>1?FACES[Math.random()*3|0]:'';
-const KIND={vowel:'a vowel',tone:'a tone mark',short:'a mark that shortens',silent:'a mark that silences'}, sounded=l=>!l.kind||l.kind==='vowel'; // the other kinds change a sound but have none of their own
+const KIND={vowel:'a vowel',tone:'a tone mark',short:'a mark that shortens',silent:'a mark that silences',repeat:'a mark that repeats a word'}, sounded=l=>!l.kind||l.kind==='vowel'; // the other kinds change a sound but have none of their own
 const meansOf=l=>l.of?`${esc(l.name.split(' ')[1])} means ${esc(l.of)}`:'';
+const REPEAT='ๆ'; // means “say that again”: it says something only next to the word it follows
 const readableBy=(w,f)=>w.syl.length>0&&w.syl.every(s=>!s.hidden&&[...s.th].every(f));
 const readable=w=>readableBy(w,knows);
 const nextLetter=()=>LETTERS.findIndex(l=>!knows(l.c));
 const letterOpen=i=>i<=nextLetter()||nextLetter()<0;
 // The gradual word: known consonants replace their romanised letters; a syllable turns fully Thai once all of it is known.
 function tokens(w){if(!w.syl.length)return [{t:w.rom}];const out=[];let prev=null;
- for(const s of w.syl){const full=!s.hidden&&[...s.th].every(knows);if(prev!==null&&!(prev&&full))out.push({t:'-'});
+ for(const s of w.syl){const full=!s.hidden&&[...s.th].every(knows)&&(s.th!==REPEAT||!!prev);if(prev!==null&&!(prev&&full))out.push({t:'-'});
   if(full)out.push({t:s.th,th:1});else for(const m of s.rom.matchAll(/\{([^:]+):(.)\}|[^{]+/g))out.push(m[2]?(knows(m[2])?{t:m[2],th:1}:{t:m[1]}):{t:m[0]});prev=full}
  return out}
 const hy=w=>`<span class="hy" aria-label="${esc(w.rom)}">${tokens(w).map(x=>x.th?`<b lang="th">${esc(x.t)}</b>`:esc(x.t)).join('')}</span>`;
@@ -154,9 +157,9 @@ loadVoices();try{speechSynthesis.addEventListener('voiceschanged',()=>{loadVoice
 function deviceSay(t,rate){return new Promise((ok,no)=>{if(!voices.length)return no({code:'no_voice'});speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voices[0];u.lang='th-TH';u.rate=rate;u.onend=()=>ok();u.onerror=e=>/cancel|interrupt/.test(e.error)?ok():no({code:e.error});speechSynthesis.speak(u)})}
 const claudeSay=(t,rate)=>tts?tts.speak(t,{language:'th',rate:Math.max(.7,rate)}):Promise.reject({code:'no_voice'});
 const canSpeak=()=>S.set.voice==='claude'?!!tts:S.set.voice==='device'?voices.length>0:voices.length>0||!!tts;
-async function say(t){stopMic();const r=S.set.rate, dev=S.set.voice==='device'||(S.set.voice==='auto'&&voices.length>0);
+async function say(t){stopMic();vcStop();const r=S.set.rate, dev=S.set.voice==='device'||(S.set.voice==='auto'&&voices.length>0);
  try{await (dev?deviceSay(t,r):claudeSay(t,r));audioFailed=false}catch(e){if(e?.code!=='stopped'){audioFailed=true;if(e?.code==='no_gesture')toast('Tap the speaker to hear it.');else if(!noVoiceTold){noVoiceTold=true;toast('No Thai voice is working here yet. Choose one in the Menu, under Sound and voices.')}}}}
-const hush=()=>{try{speechSynthesis.cancel()}catch{}try{tts?.stop().catch(()=>{})}catch{}};
+const hush=()=>{vcStop();try{speechSynthesis.cancel()}catch{}try{tts?.stop().catch(()=>{})}catch{}};
 
 /* ---------- voice in ---------- */
 const SR=self.SpeechRecognition||self.webkitSpeechRecognition;let mic={on:false};
@@ -221,7 +224,7 @@ function menu(){const u=unsorted().length,nw=notesNew().length,li=nextLetter(),t
  sheet('menu','Menu',`<h3>Look something up</h3><div class="rows">${r('book','Word book',`Every word in the game. You’ve met ${met}`)}${r('similar','Similar words',sm?`${sm} ${sm===1?'set':'sets'} to compare`:'Fills up as you meet words')}${r('letters','Thai symbols',`${LETTERS.filter(l=>learnt(l.c)).length} of ${LETTERS.length} learnt`)}${r('tutor-list','Questions for your tutor',tl?`${tl} saved`:'Nothing saved yet')}${on('tutor')?r('feat','Check the Thai','For a Thai speaker to go through with you','tutor'):''}</div>
  <h3>Practise</h3><div class="rows">${r('talk-menu','All conversations','Pick any person, anywhere')}${u?r('sort','Check what you already know',`Tell the game which words are new. ${u} left`):nw?r('meet-notes','New starter words',`${nw} to meet`):''}</div>
  <h3>Stories</h3><div class="rows">${STORIES.map(x=>`<button data-act="story-log" data-id="${x.id}"><strong>${x.title}</strong><small>${taleStatus(x)}</small></button>`).join('')}${r('quest-log','The farm story',quest()?`Quest ${S.q.q+1} of ${QUESTS.length}`:'Finished')}</div>
- <h3>Extras</h3><div class="rows">${r('shop','Things for your home',`Spend your ${coins()} coins. You own ${bought().length} of ${HOMEWARE.length}`)}${r('how-speak','How you speak',`With ${me().i} and ${me().end}`)}${r('sound','Sound and voices','Choose a voice and its speed')}${r('hello','Your level',{new:'New to Thai',some:'You speak some',good:'You speak well'}[S.set.lvl]||'Sets how people talk to you')}${r('pace','How often you review',S.set.light?'Lighter':'Standard')}${FEATS.length?r('switches','Turn activities on or off',`${FEATS.filter(f=>on(f.id)).length} of ${FEATS.filter(f=>!DOWN.has(f.id)).length} on`):''}${r('backup','Back up or move your progress','Copy it to another browser or device')}</div>`)}
+ <h3>Extras</h3><div class="rows">${r('shop','Things for your home',`Spend your ${coins()} coins. You own ${bought().length} of ${HOMEWARE.length}`)}${r('how-speak','How you speak',`With ${me().i} and ${me().end}`)}${r('sound','Sound and voices','Choose a voice and its speed')}${r('voice-page','Record your voice for the game','Thirty short lines for a Thai friend to read')}${r('hello','Your level',{new:'New to Thai',some:'You speak some',good:'You speak well'}[S.set.lvl]||'Sets how people talk to you')}${r('pace','How often you review',S.set.light?'Lighter':'Standard')}${FEATS.length?r('switches','Turn activities on or off',`${FEATS.filter(f=>on(f.id)).length} of ${FEATS.filter(f=>!DOWN.has(f.id)).length} on`):''}${r('backup','Back up or move your progress','Copy it to another browser or device')}</div>`)}
 const notesNew=()=>WORDS.filter(w=>!w.isNew&&S.sort[w.id]?.v==='new'&&!known(w.id));
 const mark=(k,p)=>{if(p)day()[p+'.'+k]=1}, did=(k,p)=>!!day()[p+'.'+k];
 const nextDue=()=>{const n=Object.keys(S.cards).filter(live).map(k=>S.cards[k].due).filter(x=>x>now());if(!n.length)return 'Meet some words first';const m=Math.min(...n)-now();return 'Next in '+(m<60*MIN?Math.ceil(m/MIN)+' min':m<DAY?Math.ceil(m/36e5)+' h':Math.ceil(m/DAY)+' days')};
@@ -258,7 +261,7 @@ Object.assign(EXTRA,{flag:b=>{addTutor(b.dataset);b.outerHTML='<span class="unch
  switches:()=>switches(),'switch':b=>{setS('off_'+b.dataset.id,on(b.dataset.id)?1:0);switches()}});
 const txt=x=>typeof x==='function'?x():x||'';
 const hereFor=p=>self.MORE?FEATS.filter(f=>on(f.id)&&f.here?.(p)):[];
-const GROUPS=['Words','Listening','Reading','Conversation','Speaking','Your progress'], TRY=['common','read','who','fast','signs','count','small','tones','family','tell','walk','together','formal'];
+const GROUPS=['Words','Listening','Reading','Conversation','Speaking','Your progress'], TRY=['common','read','who','fast','signs','count','small','tones','family','tell','walk','together','formal','wt','rp','lessons'];
 // One suggestion, so nobody has to choose from the whole list: the activity left alone the longest.
 const nextTry=l=>{const o=keep('try');return TRY.map(id=>l.find(f=>f.id===id)).filter(Boolean).sort((a,b)=>(o[a.id]||0)-(o[b.id]||0))[0]};
 function practice(p){const row=(f,s)=>`<button data-act="feat" data-id="${f.id}"${p?` data-p="${p}"`:''}><strong>${f.title}</strong><small>${s}</small></button>`;
@@ -645,7 +648,7 @@ function card(){const k=ses.q[ses.i];if(!k)return sesDone();if(!live(k)){ses.i++
  if(skill==='hear'){const silent=!canSpeak()||audioFailed;sheet('ses',T,`<p class="ask">What does this mean?</p><div class="card">${spk(w.th,1)}<div class="rom" ${silent?'':'hidden'} id="peek">${hy(w)}</div>${silent?'':'<button class="soft" data-act="peek">Show the word</button>'}</div>${opts(others(allWords(),x=>x.en,w,3,rivals(w)),x=>esc(x.en),w)}`);if(!silent)say(w.th);return}
  if(skill==='back')return sheet('ses',T,`<p class="ask">Which one means this?</p><div class="card"><p class="ans">${esc(w.en)}</p></div>${opts(others(allWords(),x=>x.rom,w,3,rivals(w)),x=>`<span class="pickword">${hy(x)}</span>`,w)}`);
  if(skill==='fit'){const g=linksOf(id).filter(g=>knownIn(g).length>1)[0];if(!g){ses.i++;return card()}return sheet('ses',T,`<p class="ask">Which word fits?</p><div class="card"><p class="ans">${esc(g.m.find(x=>x.id===id).cue)}</p></div>${opts(knownIn(g).filter(x=>x.id!==id).map(x=>BY[x.id]),x=>`<span class="pickword">${hy(x)}</span>`,w)}`)}
- if(skill==='read'||skill==='lword'){return sheet('ses',T,`<p class="ask">${skill==='lword'?'You can read this whole word now. What does it say?':'How do you say this?'}</p><div class="card"><div class="glyph word ${S.set.signs?'sans':''}" lang="th">${esc(w.th)}</div></div>${opts(others(RW.filter(x=>x.syl.length===w.syl.length),x=>x.rom,w),x=>`<b>${esc(x.rom)}</b>`,w)}`)}
+ if(skill==='read'||skill==='lword'){return sheet('ses',T,`<p class="ask">${skill==='lword'?'You can read this whole word now. What does it say?':'How do you say this?'}</p><div class="card"><div class="glyph word ${longWord(w.th)} ${S.set.signs?'sans':''}" lang="th">${esc(w.th)}</div></div>${opts(others(RW.filter(x=>x.syl.length===w.syl.length),x=>x.rom,w),x=>`<b>${esc(x.rom)}</b>`,w)}`)}
  sheet('ses',T,`<p class="ask">Say this in Thai, out loud.</p><div class="card"><p class="ans">${esc(w.en)}</p>${gapLine(w)}</div>${sayBox()}<button class="go" data-act="reveal-say">Show the answer</button><div id="after" hidden><p id="match" role="status"></p><div class="ex">${spk(w.th)}<div><span class="rom sm">${hy(w)}</span>${w.cl?`<br>Count with ${esc(w.cl)}`:''}</div></div>${exBox(w)}${grades()}</div>`)}
 const sayBox=()=>`<div class="say"><input id="try" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Speak, or type it if you like" aria-label="Your answer">${micBtn('try')}</div>`;
 const grades=()=>`<p class="hint">How did that go?</p><div class="row3"><button data-act="grade" data-r="1">Missed it</button><button data-act="grade" data-r="2">Nearly</button><button data-act="grade" data-r="3">Got it</button></div>`;
@@ -677,7 +680,7 @@ const ladder=l=>`<ul class="ladder">${rungs(l).map(x=>`<li class="${run(l.c,x)>1
 function letterMenu(){const more=LETTERS.filter((l,i)=>!letterOpen(i)).length;sheet('letters','Thai symbols',`<p class="lead">A short lesson opens each symbol and unlocks the next. Get it right again on another day and it counts as learnt. The dots show the skills you’re steady at.</p><div class="lets">${LETTERS.filter((l,i)=>letterOpen(i)).map((l,i)=>`<button data-act="letter" data-i="${i}" class="${learnt(l.c)?'yes':''}" aria-label="${esc(l.name)}${learnt(l.c)?', learnt':''}"><b lang="th">${glyph(l)}</b><small>${esc(l.s)}</small>${pips(l)}</button>`).join('')}</div>${more?`<p class="hint">${more===1?'One more opens':more+' more open, one at a time,'} as you learn these.</p>`:''}`)}
 function letter(i){if(!letterOpen(i)){return toast('Learn the earlier symbols first.')}
  les={i,l:LETTERS[i]};const l=les.l,mine=w=>w.id.startsWith('r_')||!!S.intro[w.id],ex=RW.filter(w=>readableBy(w,c=>c===l.c||knows(c))&&w.th.includes(l.c)).sort((a,b)=>mine(b)-mine(a)).slice(0,8);les.words=ex;
- sheet('letter',`Symbol ${i+1}: ${KIND[l.kind]||'a consonant'}`,`<div class="card"><div class="glyph">${glyph(l)}</div>${spk(l.say,1)}<p class="ans">${esc(l.s)}</p><p class="note">Its name is <b>${esc(l.name)}</b>${l.of&&run(l.c,'lname')<2?`<br><small>${meansOf(l)}</small>`:''}</p></div><p class="lead">${esc(l.tip)}</p>${l.mark?`<p class="hint">The round letter just holds ${l.c==='\u0e33'?'the ring':l.below?'it':'it up'}.</p>`:''}<button class="go" data-act="trace">Trace it</button>${met(l.c)?`<button class="soft wide" data-act="spot">Skip to practice</button><h3>Your skills with it</h3>${ladder(l)}`:''}`);say(l.say)}
+ sheet('letter',`Symbol ${i+1}: ${KIND[l.kind]||'a consonant'}`,`<div class="card"><div class="glyph">${glyph(l)}</div>${spk(l.say,1)}<p class="ans">${esc(l.s)}</p><p class="note">Its name is <b>${esc(l.name)}</b>${l.of&&run(l.c,'lname')<2?`<br><small>${meansOf(l)}</small>`:''}</p></div><p class="lead">${esc(l.tip)}</p>${l.mark?`<p class="hint">The round letter just holds ${l.c==='\u0e33'?'the ring':l.below?'it':'it up'}.</p>`:''}${l.see?`<button class="go" data-act="spot">Practise it</button><p class="hint">This one is rare, so you only need to know it when you see it. There’s no writing.</p>`:'<button class="go" data-act="trace">Trace it</button>'}${met(l.c)?`${l.see?'':'<button class="soft wide" data-act="spot">Skip to practice</button>'}<h3>Your skills with it</h3>${ladder(l)}`:''}`);say(l.say)}
 // A drawing pad for one symbol. guide: show the pale shape to follow. drawn: told when there is something on the pad.
 async function padFor(l,o){const pad=$('#pad');
  try{await document.fonts.load('300px "Noto Sans Thai Looped"','กี')}catch{}
@@ -696,7 +699,7 @@ async function padFor(l,o){const pad=$('#pad');
  pad.onpointermove=e=>{if(!last)return;const p=at(e);ix.beginPath();ix.moveTo(...last);ix.lineTo(...p);ix.stroke();last=p;draw()};
  pad.onpointerup=pad.onpointercancel=()=>{last=null};draw();
  return {ink,guide,m2,N,l,trim:3.8*N/size,clear(){if(o.shown)return;ix.clearRect(0,0,N,N);o.drawn?.(false);draw()},reveal(){o.shown=true;draw()},data:()=>ix.getImageData(0,0,N,N).data}}
-async function trace(){const l=les.l;sheet('trace','Trace it',`<p class="ask">Follow the pale shape with your finger or mouse.${/[มนดปลตไรยอบวเงแขสหทคจใพชผโถณ\u0e31\u0e38\u0e39\u0e4c\u0e49]/.test(l.c)?' Start at the small loop.':/[ะ\u0e33]/.test(l.c)?' Start at the top.':''}</p><canvas id="pad" width="560" height="560" aria-label="Tracing pad"></canvas><p id="tmsg" class="hint" role="status">Lift off and carry on as often as you need.</p><div class="row3"><button data-act="trace-clear">Clear</button><button data-act="spot" id="enough">Skip</button><button data-act="trace-check" class="yes">Check</button></div>`);
+async function trace(){const l=les.l;if(l.see)return spot();sheet('trace','Trace it',`<p class="ask">Follow the pale shape with your finger or mouse.${/[มนดปลตไรยอบวเงแขสหทคจใพชผโถณศษญภซฉฟฝๆ\u0e31\u0e38\u0e39\u0e4c\u0e49]/.test(l.c)?' Start at the small loop.':/[ะ\u0e33]/.test(l.c)?' Start at the top.':''}</p><canvas id="pad" width="560" height="560" aria-label="Tracing pad"></canvas><p id="tmsg" class="hint" role="status">Lift off and carry on as often as you need.</p><div class="row3"><button data-act="trace-clear">Clear</button><button data-act="spot" id="enough">Skip</button><button data-act="trace-check" class="yes">Check</button></div>`);
  const p=await padFor(l,{guide:true,drawn:y=>{const b=$('#enough');b.textContent=y?'Close enough':'Skip';b.dataset.act=y?'trace-ok':'spot'}});if(!p)return; // once you have drawn something, you can pass it yourself
  const {guide,ink,m2,N}=p;les.clear=()=>{p.clear();$('#tmsg').textContent='Cleared.'};
  les.pass=t=>{$('#tmsg').textContent=t;$('#sheet').querySelectorAll('.row3 button').forEach(b=>b.disabled=true);say(l.say);setTimeout(()=>screen==='trace'&&les.l===l&&spot(),900)};
@@ -733,6 +736,16 @@ function letterDone(){const l=ses.les,c=l.c,was=knows(c),i=LETTERS.indexOf(l);if
  const chg=[...allWords(),...READS].filter(w=>w.syl.some(s=>s.rom.includes(':'+c+'}'))||(readable(w)&&w.th.includes(c))).slice(0,6);
  sheet('done',was?'Practice finished':'Lesson finished',`<div class="card"><div class="glyph sm">${glyph(l)}</div></div><p class="lead">${learnt(c)?'You’ve learnt this one. Reviews will keep it fresh.':'It will come back in your reviews. Get it right on another day and it counts as learnt.'}</p>${ladder(l)}${chg.length?`<h3>You’ll now see it in</h3><div class="chips">${chg.map(w=>`<button data-act="speak" data-t="${esc(w.th)}">${hy(w)}</button>`).join('')}</div>`:''}<div class="row2"><button data-act="${nextLetter()<0?'close':'letter-next'}">${nextLetter()<0?'Done':'Next symbol'}</button><button data-act="letters">All symbols</button></div>${qFoot()}`)}
 
+/* Claude's romanisation, put into the game's own spelling: kʰɔ̌ɔ or khǒo becomes kǒh. The rules are in SPELLING (game/words.js), which Claude is sent too, but it slips */
+// Works a syllable at a time and leaves alone anything already spelt our way. "oo" is ดู in some spellings and ขอ in others, so the few common duu words are listed.
+const TR_KEEP=/^(phom|khun|khon|kha)$/, TR_ONE={khrab:'khrab',khrap:'khrab',khrob:'khrab',khrop:'khrab',krap:'khrab',krub:'khrab',khrub:'khrab',yoo:'yuu',doo:'duu',roo:'ruu',khroo:'kruu',raw:'rao',kaw:'kao',khaw:'kao',aw:'ao',gaw:'goh',kor:'koh',khor:'koh',looei:'loei',looy:'loei',loey:'loei',leo:'laew',laeo:'laew',laaw:'laew',jer:'joe',ter:'toe',ther:'toe',iig:'iig',iik:'iig',eek:'iig',eeg:'iig',kun:'khun'};
+function tidySyl(s){const d=s.normalize('NFD'),tone=(d.match(/[\u0300\u0301\u0302\u030c]/)||[''])[0],b0=d.replace(/[\u0300-\u036f]/g,'').toLowerCase();let b=b0;if(TR_KEEP.test(b))return s;
+ if(TR_ONE[b])b=TR_ONE[b];else b=b.replace(/[ʉɯɨ]+/g,'ue').replace(/uea?a/,'uea').replace(/ɔ+(?=[iy]$)/,'o').replace(/ɔ+/g,'oh').replace(/ɛ+/g,'ae').replace(/[əɤ]+/g,'oe').replace(/ŋ/g,'ng').replace(/ʰ/g,'h')
+  .replace(/^(p|t|k)h(?=[a-z])/,'$1').replace(/^b?phr/,'pr').replace(/ii/g,'ee').replace(/oo(?=[iy]$)/,'o').replace(/oo/g,'oh').replace(/a?aw(?=[bdgptkmn])/,'oh').replace(/or(?=[bdgptkmn])/,'oh').replace(/aaae|aae/,'ae').replace(/aeo$/,'aew')
+  .replace(/p$/,'b').replace(/t$/,'d').replace(/k$/,'g');
+ if(b===b0)return s;const i=b.search(/[aeiou]/);if(i<0)return s;const out=(b.slice(0,i+1)+tone+b.slice(i+1)).normalize('NFC');return /^\p{Lu}/u.test(s)?out[0].toUpperCase()+out.slice(1):out}
+const tidyRom=t=>String(t).normalize('NFC').replace(/[\p{L}\p{M}ʰ]+/gu,s=>/[^\p{Script=Latin}\p{M}ʰ]/u.test(s)||/[fvxqz].*[a-z]{4}|^[a-z]{7,}$/i.test(s)?s:tidySyl(s));
+const tidyReply=x=>{if(Array.isArray(x))x.forEach(tidyReply);else if(x&&typeof x==='object')for(const k in x)if(k==='rom'&&typeof x[k]==='string')x[k]=tidyRom(x[k]);else tidyReply(x[k]);return x};
 /* ---------- 5. conversations ---------- */
 let chat=null, menuFor=[];
 const chatOpen=c=>chat===c&&screen==='chat'&&$('#sheet').open; // a reply that comes after you left the chat must not bring it back
@@ -751,7 +764,7 @@ function exposure(t){const p=talkAt(t),f=w=>`${BY[w].th} (${BY[w].rom}, ${BY[w].
 // How each person speaks (level in PEOPLE; a talk can set its own). It's in the instructions, and again beside the newest message once a chat is long, because replies drift towards too familiar.
 const MANNER={friend:'casual and warm, as to someone close: everyday words, hardly any ครับ or ค่ะ',everyday:'friendly and polite, as to a customer: ครับ or ค่ะ on most lines, everyday words',formal:'correct and a little distant, as an official at work: ครับ or ค่ะ on every line, polite but not bookish words, no slang'};
 const mannerOf=t=>t.level||PEOPLE[t.who].level;
-const MINDS={friend:'If the learner says something far too formal for a friend, tease them lightly, once.',formal:'If the learner is far too casual with you, be a little cooler in your next line, once. Never scold.'};
+const MINDS={friend:'If the learner says something far too formal for a friend, tease them lightly, once.',formal:'If the learner is far too casual with you, make your next line shorter and more official, once: กรุณา or ขอ, no warm-up word, no small talk. Then go back to your usual manner. Never scold.'};
 function rules(t){const p=PEOPLE[t.who];return `You are playing a character in a cosy game about everyday life in Thailand that helps an adult learner of Thai widen their vocabulary. ${LEVEL().who} ${me().rule} Where your character would address or describe them differently depending on that, match it.
 CHARACTER: ${p.name}, ${t.role||p.role}. ${t.brief}${taleNotes(t)}
 LEARNER'S GOAL: ${t.goal}
@@ -946,32 +959,32 @@ feature({id:'signs',title:'Read the sign',group:'Reading',sub:signsSub,start:sig
  act:{'sign-sym':b=>{const l=LETTERS.find(l=>l.c===b.dataset.c);b.querySelector('small').textContent=l.s;b.classList.add('on');say(l.say)}}});
 /* ---------- fast ears: what everyday-speed Thai leaves out. Lines and kinds of change in data/fast.js ---------- */
 // What happened last time is kept for each line: {n: times heard, ear: understood first time, gap: shortened part found first time}
-const FE_ROUND=7,feKey=x=>'fast.'+x.fth,feOf=x=>keep(feKey(x)),feBad=x=>{const k=feOf(x);return !!k.n&&!(k.ear&&k.gap)};
-const FE_VOICE='<p class="hint">You’ll hear a computer voice reading a casual spelling, not a real person. It’s closer to real speech than the careful version, but people run their words together even more.</p>';
+const FE_ROUND=7,feKey=x=>'fast.'+(x.k||x.fth),feOf=x=>keep(feKey(x)),feBad=x=>{const k=feOf(x);return !!k.n&&!(k.ear&&k.gap)};
+const feVoice=()=>vcAny()?'<p class="hint">Some of these lines are said by real people, and it says so when they are. The rest are a computer voice reading a casual spelling.</p>':'<p class="hint">You’ll hear a computer voice reading a casual spelling, not a real person. It’s closer to real speech than the careful version, but people run their words together even more.</p>';
 // up to three that went wrong, then ones never heard, then whatever was heard longest ago
 function fePick(l){const old=(a,b)=>(feOf(a).t||0)-(feOf(b).t||0),bad=l.filter(feBad).sort(old),fresh=shuffle(l.filter(x=>!feOf(x).n)),rest=l.filter(x=>feOf(x).n&&!feBad(x)).sort(old);
  return shuffle([...bad.slice(0,3),...fresh,...bad.slice(3),...rest].slice(0,FE_ROUND))}
 const feLine=(rom,g,h)=>{const i=` ${rom} `.indexOf(` ${g} `);return i<0?esc(rom):esc(rom.slice(0,i))+h(g)+esc(rom.slice(i+g.length))};
 // a tappable line with the changed part marked
 const feTap=(l,g)=>{const w=g.split(' '),s=tapLine({...l,plain:1});let i=0;return s.replace(/<button class="w"([^>]*)>([^<]*)<\/button>/g,(m,a,t)=>i<w.length&&t===w[i]&&(i||` ${l.rom} `.includes(` ${g} `))?(i++,`<button class="w fe-mark"${a}>${t}</button>`):m)};
-const fePair=x=>`<div class="fe-pair"><div>${spk(x.th)}<div><small>Careful</small>${feTap({th:x.th,rom:x.rom,en:x.en},x.gap[0])}</div></div><div>${spk(x.fth)}<div><small>Everyday</small>${feTap({th:x.fth,rom:x.from,en:x.en},x.gap[1])}</div></div><p class="note">${esc(x.note)}</p>${unsure({th:x.fth,rom:x.from,en:x.en})}</div>`;
+const fePair=x=>`<div class="fe-pair">${vcLabel(x)}<div>${vcSpk(x,'c')}<div><small>Careful</small>${feTap({th:x.th,rom:x.rom,en:x.en},x.gap[0])}</div></div><div>${vcSpk(x,'e')}<div><small>Everyday</small>${feTap({th:x.fth,rom:x.from,en:x.en},x.gap[1])}</div></div>${x.note?`<p class="note">${esc(x.note)}</p>`:''}${unsure({th:x.fth,rom:x.from,en:x.en})}</div>`;
 const feShow=x=>{const e=$('#fe-line');if(e)e.innerHTML=`<div class="rom sm">${esc(x.from)}</div>`};
-function feGo(p){const l=MORE.fast.filter(x=>!p||x.at===p);let ear=0,gap=0;const xs=fePick(l);
+function feGo(p){const l=MORE.fast.filter(x=>!p||x.at===p);let ear=0,gap=0;vcStart();const xs=fePick(l).map(vcPick);
  drill({id:'fast',title:'Fast ears',items:xs.flatMap(x=>[{x,q:'ear'},{x,q:'gap'}]),
-  card:({x,q})=>q==='ear'?{ask:'What does it mean?',one:1,body:`<div class="card">${spk(x.fth,1)}<div id="fe-line">${silent()?`<div class="rom sm">${esc(x.from)}</div>`:'<button class="link" data-act="fe-show">I can’t hear it. Show the line</button>'}</div></div>`,
+  card:({x,q})=>q==='ear'?{ask:'What does it mean?',one:1,body:`<div class="card">${vcSpk(x,'e',1)}${vcLabel(x,1)}<div id="fe-line">${silent()&&!vcOf(x)?`<div class="rom sm">${esc(x.from)}</div>`:'<button class="link" data-act="fe-show">I can’t hear it. Show the line</button>'}</div></div>`,
     opts:[[esc(x.en),1],...unlike(MORE.fast,x).map(y=>[esc(y.en),0])]}
-   :{ask:'What did they say in the gap?',one:1,body:`<div class="card">${spk(x.fth,1)}<div class="rom sm">${feLine(x.from,x.gap[1],()=>'<span class="fe-gap" role="img" aria-label="gap"></span>')}</div><p>${esc(x.en)}</p></div>`,
+   :{ask:'What did they say in the gap?',one:1,body:`<div class="card">${vcSpk(x,'e',1)}${vcLabel(x,1)}<div class="rom sm">${feLine(x.from,x.gap[1],()=>'<span class="fe-gap" role="img" aria-label="gap"></span>')}</div><p>${esc(x.en)}</p></div>`,
     opts:x.gap.map((g,i)=>[`<b>${esc(g)}</b>`,i===1])},
   // if the voice turns out not to work, the line appears instead
-  say:({x,q})=>{say(x.fth).then(()=>{if(q==='ear'&&dr?.items[dr.i]?.x===x&&audioFailed)feShow(x)})},
-  miss:({x,q},b)=>{say(x.fth);return `<p class="hint">${q==='gap'&&b.textContent===x.gap[0]?'That’s the careful form. Listen again for what they really said.':'Not that one. Listen again.'}</p>`},
+  say:({x,q})=>{vcSay(x).then(()=>{if(q==='ear'&&dr?.items[dr.i]?.x===x&&audioFailed&&!vcOf(x))feShow(x)})},
+  miss:({x,q},b)=>{vcSay(x);return `<p class="hint">${q==='gap'&&b.textContent===x.gap[0]?'That’s the careful form. Listen again for what they really said.':'Not that one. Listen again.'}</p>`},
   score:({x,q},first)=>{if(q==='ear'){ear+=first;setKeep(feKey(x),{n:(feOf(x).n||0)+1,ear:+first,gap:0})}else{gap+=first;setKeep(feKey(x),{gap:+first})}},
   after:({x,q})=>q==='gap'?fePair(x):'',
   done:()=>`<p class="lead">You understood ${ear} of ${xs.length} lines and found the shortened part in ${gap} of ${xs.length}, first time. Any you missed will come back soon.</p><button class="soft wide" data-act="fe-list">See what gets swallowed</button>`,
   again:()=>feGo(p)})}
 function feStart(){const l=MORE.fast,n=l.filter(x=>feOf(x).n).length;
- sheet('fast','Fast ears',`<p class="lead">In everyday Thai, small words shrink, light first syllables drop off, and r and l go missing. Listen to a line with nothing on screen and work out what it means. Then find the part that was shortened.</p><em class="fe-bar"><i style="width:${n/l.length*100}%"></i></em><p class="kick">${n} of ${l.length} lines heard</p><button class="go" data-act="fe-go">Start with seven lines</button><button class="soft wide" data-act="fe-list">What gets swallowed</button>${FE_VOICE}`)}
-function feList(){const K=MORE.fastKinds;sheet('fast-list','What gets swallowed',`<p class="lead">Play the careful version, then the everyday one. The part that changes is marked.</p>${FE_VOICE}${Object.keys(K).map(k=>{const l=MORE.fast.filter(x=>x.kind===k);return `<details class="fe-kind"><summary>${esc(K[k][0])} <small>${l.length} lines</small></summary><p>${esc(K[k][1])}</p>${l.map(x=>`<h3>${esc(x.en)}</h3>${fePair(x)}`).join('')}</details>`}).join('')}<button class="go" data-act="fe-go">Practise seven lines</button>`)}
+ sheet('fast','Fast ears',`<p class="lead">In everyday Thai, small words shrink, light first syllables drop off, and r and l go missing. Listen to a line with nothing on screen and work out what it means. Then find the part that was shortened.</p><em class="fe-bar"><i style="width:${n/l.length*100}%"></i></em><p class="kick">${n} of ${l.length} lines heard</p><button class="go" data-act="fe-go">Start with seven lines</button><button class="soft wide" data-act="fe-list">What gets swallowed</button>${feVoice()}`)}
+function feList(){const K=MORE.fastKinds;vcStart();sheet('fast-list','What gets swallowed',`<p class="lead">Play the careful version, then the everyday one. The part that changes is marked.</p>${feVoice()}${Object.keys(K).map(k=>{const l=MORE.fast.filter(x=>x.kind===k);return `<details class="fe-kind"><summary>${esc(K[k][0])} <small>${l.length} lines</small></summary><p>${esc(K[k][1])}</p>${l.map(x=>`<h3>${esc(x.en)}</h3>${fePair(vcPick(x))}`).join('')}</details>`}).join('')}<button class="go" data-act="fe-go">Practise seven lines</button>`)}
 feature({id:'fast',title:'Fast ears',group:'Listening',sub:()=>{const l=self.MORE?.fast,n=l?.filter(x=>feOf(x).n).length;return n?`${n} of ${l.length} lines heard`:'Understand Thai at everyday speed'},start:feStart,
  here:p=>MORE.fast.filter(x=>x.at===p).length>2?'Lines you might hear here, at everyday speed':'',startHere:feGo,
  // these sound the same as other words the dictionary already has, so this meaning has to come first
@@ -1032,7 +1045,7 @@ function tnHome(){const v=tnVoice(),m=tnMark(v),ok=tnPass(v),rest=tnVoices().fil
  const top=!v?`<p class="lead">You need a Thai voice to listen to, and none is working here. ${rest.length?'Another one is available.':'Try another browser or device, or add a Thai voice in your device’s settings.'}</p>${other}<button class="soft wide" data-act="sound">Sound and voices</button>`
   :!m?`<p class="lead">The same sound can be several different words, depending on whether your voice rises, falls or stays level. Before you practise hearing that, check that the voice gets it right.</p><button class="go" data-act="tones-check">Check the voice</button><p class="hint">Ten words you already know. It takes about two minutes.</p>`
   :!ok?`<p class="lead">You marked ${10-m.right} of the ten words as wrong: <b>${m.wrong.map(th=>esc(tnWord(th)?.rom||'')).join(', ')}</b>. That’s useful to know. ${name} isn’t reliable enough for tones, so practising with it could teach you the wrong ones. It’s still fine for the rest of the game.</p>${other||'<p class="hint">No other Thai voice was found here. A different browser or device may have a better one.</p>'}<button class="soft wide" data-act="tones-check">Check this voice again</button>`
-  :`<p class="lead">You checked ${v.name} and it gets tones right. Ten questions a round.</p><div class="rows">${tnAct('tones-which','Which word was it?','The same sound with two or three tones')}${tnAct('tones-spot','Right or wrong tone?','A whole line, with one word to listen for')}</div>${tnEnd()}`;
+  :`<p class="lead">You checked ${v.name} and it gets tones right. Ten questions a round.</p><div class="rows">${tnAct('tones-which','Which word was it?','The same sound with two or three tones')}${tnAct('tones-spot','Right or wrong tone?','A whole line, with one word to listen for')}${on('wt')?tnAct('wt','Tones inside words','And sounds that are easy to mix up'):''}</div>${tnEnd()}`;
  sheet('tones','Hearing tones',`${top}<h3>The five tones</h3><div class="tn-five">${Object.keys(MORE.tones.shapes).map(t=>`<div>${tnCurve(t)}<b>${tnName(t)}</b><small>${tnDoes(t)}</small></div>`).join('')}</div><h3>Look and compare</h3><div class="rows">${tnAct('tones-list','Words that differ only in tone',`${MORE.tones.sets.length} sets, with their shapes`)}${pmCan()?tnAct('pitch','See your own voice','Say a word and see its shape. No marks'):''}</div>${pmCan()?'':'<p class="hint">You could also see the shape of your own voice, but this browser or app doesn’t offer a microphone.</p>'}${ok?'<button class="soft wide" data-act="tones-check">Check the voice again</button>':''}`)}
 function tnList(){const ok=tnPass(tnVoice());sheet('tones-list','Compare the tones',`<p class="lead">In each set, only the tone changes. Every word is a real one.${ok?'':' Check the voice before you trust how these sound.'}</p>${MORE.tones.sets.map(s=>`<div class="tn-set">${s.map(w=>`<div>${tnCurve(w.t)}<span><b>${esc(w.rom)}</b> ${esc(w.en)}<small>${tnName(w.t)}</small></span>${ok?spk(w.th):''}</div>`).join('')}</div>`).join('')}<button class="soft wide" data-act="tones">Back</button>`)}
 feature({id:'tones',title:'Hearing tones',group:'Listening',sub:()=>tnPass(tnVoice())?'Same sound, different word':'Starts with a check of the voice',start:tnHome,act:{tones:tnHome,'tones-check':tnCheck,'tones-result':tnResult,'tones-which':tnWhich,'tones-spot':tnSpot,'tones-list':tnList,
@@ -1259,14 +1272,14 @@ function readList(){stopReading();rc=null;const L=MORE.chapters,at=keep('read.pl
 
 const inThai=th=>!S.set.readrom&&[...th].every(knows);
 const wordFace=x=>inThai(x[0])?`<span lang="th">${esc(x[0])}</span>`:esc(romOf(x));
-const lineWords=(l,i)=>{let j=-1;return l[1].map((x,k,a)=>{j++;if(!Array.isArray(x))return '';const p=typeof a[k+1]==='string'?a[k+1]:'';return `<span class="nb"><button class="rw" data-act="read-word" data-i="${i}" data-j="${j}" aria-expanded="false">${wordFace(x)}</button>${p}</span>`}).filter(Boolean).join(' ')};
-function readOpen(id,l){stopReading();const L=MORE.chapters,c=L.find(c=>c.id===id)||L[0],at=keep('read.place');l??=at.c===c.id?at.l||0:0;rc={c,l,to:0};
+const lineWords=(l,i)=>{let j=-1;return l[1].map((x,k,a)=>{j++;if(!Array.isArray(x))return '';const p=typeof a[k+1]==='string'?a[k+1]:'';return `<span class="nb"><button class="rw" data-act="read-word" data-i="${i}" data-j="${j}" aria-expanded="false">${wordFace(x)}</button>${p}</span>${p||!a.slice(k+1).some(Array.isArray)?' ':RGAP}`}).join('').trim()};
+function readOpen(id,l){stopReading();const L=MORE.chapters,c=L.find(c=>c.id===id)||L[0],at=keep('read.place');l??=at.c===c.id?at.l||0:0;rc={c,l,to:0,t:now(),n:readTimes(c)};
  const some=c.lines.some(l=>wordsOf(l).some(x=>[...x[0]].every(knows)));
  sheet('reader',`${L.indexOf(c)+1}. ${c.title}`,`<div class="rbar"><button class="go play" data-act="read-play">Play the whole chapter</button><button class="soft from" data-act="read-from" hidden>Play from here</button></div>
- <p class="rtitle">${c.th.map(x=>esc(romOf(x))).join(' ')}</p><p class="hint">Tap any word for its meaning and sound.${some?' Words you can read are in Thai script.':' Words will turn into Thai script here as you learn its symbols.'}</p>${some?`<button class="link" data-act="read-script" role="switch" aria-checked="${!S.set.readrom}">Thai script: ${S.set.readrom?'off':'on'}</button>`:''}${c.lines.every(l=>checked(lineOf(l).th))?'':'<p class="hint">The Thai in this story hasn’t been checked by a Thai speaker yet.</p>'}
+ <p class="rtitle">${c.th.map(x=>esc(romOf(x))).join(' ')}</p><p class="hint">Tap any word for its meaning and sound.${some?' Words you can read are in Thai script.':' Words will turn into Thai script here as you learn its symbols.'}</p>${some?`<button class="link" data-act="read-script" role="switch" aria-checked="${!S.set.readrom}">Thai script: ${S.set.readrom?'off':'on'}</button>`:''}${some?gapNote():''}${c.lines.every(l=>checked(lineOf(l).th))?'':'<p class="hint">The Thai in this story hasn’t been checked by a Thai speaker yet.</p>'}
  <ol class="rlines">${c.lines.map((l,i)=>{const x=lineOf(l);return `<li class="${l[0]?'said':''}" data-i="${i}">${spk(x.th).replace('data-act="speak"',`data-act="read-say" data-i="${i}"`)}<div class="taps" data-th="${esc(x.th)}" data-rom="${esc(x.rom)}" data-en="${esc(x.en)}">${l[0]?`<small class="rwho">${esc(l[0])}</small>`:''}<p class="rwords">${lineWords(l,i)}</p><p class="gl" role="status" hidden></p><div class="ren"><button class="link" data-act="read-en" data-i="${i}">English</button></div></div></li>`}).join('')}</ol>
  <button class="go" data-act="read-quiz">Answer ${c.q.length} questions about it</button><button class="soft wide" data-act="read-list">All chapters</button>`);
- if(l)goLine(l,1);setKeep('read.place',{c:c.id,l})}
+ gapPaint();if(l)goLine(l,1);setKeep('read.place',{c:c.id,l})}
 // The two buttons at the top. from: is there a marked line to carry on from?
 function paintBar(from){const b=$('#sheet .play');if(!b)return;b.textContent=rc.on?'Stop':from?'Play from the start':'Play the whole chapter';$('#sheet .from').hidden=!from||!!rc.on}
 const lineEl=i=>$(`#sheet .rlines li[data-i="${i}"]`);
@@ -1278,17 +1291,17 @@ const keepPlace=()=>{const at=keep('read.place');if(rc&&(at.c!==rc.c.id||at.l!==
 function stopReading(){playing++;if(!rc?.on)return;rc.on=0;hush();paintBar(rc.l>0);keepPlace()}
 async function playFrom(i){stopReading();const me=playing,c=rc.c,here=()=>me===playing&&screen==='reader'&&$('#sheet').open;rc.on=1;paintBar();
  for(;i<c.lines.length;i++){goLine(i);await say(lineOf(c.lines[i]).th);if(!here())return;if(audioFailed)break;await pause(350);if(!here())return}
- const all=!audioFailed;stopReading();if(all){paintBar();$('#sheet [data-act=read-quiz]').scrollIntoView({block:'end'})}}
+ const all=!audioFailed;stopReading();if(all){readThrough();paintBar();$('#sheet [data-act=read-quiz]').scrollIntoView({block:'end'})}}
 function readWord(b){stopReading();const i=+b.dataset.i,x=rc.c.lines[i][1][+b.dataset.j],box=b.closest('.taps'),out=box.querySelector('.gl'),was=b.getAttribute('aria-expanded')==='true';
  box.querySelectorAll('.rw').forEach(w=>w.setAttribute('aria-expanded',w===b&&!was));box.querySelector('.gx')?.remove();out.hidden=was;if(was)return;
  const k=wkey(x[1]);out.innerHTML=`<b class="w" aria-expanded="true">${esc(romOf(x))}</b> ${esc(wordMeaning(x))}`; // marked like a tapped word anywhere else, so "Practise this word" works on it
  if(!x[2]&&tapped(k,x[0]))out.insertAdjacentHTML('afterend','<p class="gx"><button class="link" data-act="keep">Practise this word</button></p>');
  goLine(i);keepPlace();say(x[0])}
 function readEnglish(b){const l=lineOf(rc.c.lines[+b.dataset.i]);b.parentNode.innerHTML=`<p>${esc(l.en)}</p>${unsure(l)}`;}
-function readScript(b){setS('readrom',S.set.readrom?0:1);b.setAttribute('aria-checked',!S.set.readrom);b.textContent=`Thai script: ${S.set.readrom?'off':'on'}`;document.querySelectorAll('#sheet .rw').forEach(w=>w.innerHTML=wordFace(rc.c.lines[+w.dataset.i][1][+w.dataset.j]))}
+function readScript(b){setS('readrom',S.set.readrom?0:1);b.setAttribute('aria-checked',!S.set.readrom);b.textContent=`Thai script: ${S.set.readrom?'off':'on'}`;document.querySelectorAll('#sheet .rw').forEach(w=>w.innerHTML=wordFace(rc.c.lines[+w.dataset.i][1][+w.dataset.j]));gapPaint()}
 
 // The end of a chapter: what happened, then the words that were new. Words the game teaches can go into your reviews.
-function readQuiz(){stopReading();const L=MORE.chapters,c=rc.c,n=L.indexOf(c),next=L[n+1];
+function readQuiz(){stopReading();readThrough();const L=MORE.chapters,c=rc.c,n=L.indexOf(c),next=L[n+1];
  const key=c.key.split(' '),all=distinct(c),fresh5=[...key.map(k=>all.find(x=>x[0]===k)),...all.filter(x=>!key.includes(x[0])&&(gameWord(x)?.isNew||gameWord(x)&&S.set.lvl==='new'))].filter(x=>x&&!metWord(x,c)).slice(0,5);
  drill({id:'read',title:'Questions',items:c.q,card:q=>({ask:esc(q[0]),one:1,opts:[[esc(q[1]),1],...q.slice(2).map(t=>[esc(t),0])]}),miss:()=>'<p class="hint">Not that one. Have another go.</p>',
   done:({right})=>{setKeep('read.done',{[c.id]:Math.max(right,keep('read.done')[c.id]||0)});setKeep('read.place',{c:(next||c).id,l:0});
@@ -1488,7 +1501,7 @@ function ttHome(){const n=ttAnswers().length,q=ttQueue(),asks=ttAsks().filter(x=
  sheet('tt-page','Check the Thai',`<p class="lead" lang="th">ช่วยดูหน่อยว่าคนไทยพูดแบบนี้จริงไหม</p><p class="lead">For a Thai speaker, on this phone or together in a lesson. Claude wrote the Thai in this game and can get it wrong. Say which lines sound right, and change the ones that don’t.</p>
  ${ttBar(n,n+q.length)}${q.length||asks?`<button class="go" data-act="tt-next">${n?'Carry on':'Start'}: ${Math.min(TT_PAGE,q.length+asks)} lines</button>`:'<p>Every line has been checked. Thank you.</p>'}<p class="hint">The lines you’ll meet soonest come first. Stop whenever you like: every answer is saved.</p>
  ${ear?`<button class="soft wide" data-act="tt-ear">Can you hear the difference?${e.of?` Last time ${e.n} of ${e.of}`:''}</button>`:''}
- ${n?`<button class="soft wide" data-act="tt-said">Look back at your answers</button>`:''}${out?`<button class="soft wide" data-act="tt-out">Finish: copy the answers for Claude</button>`:''}${ttFixed()}`)}
+ ${n?`<button class="soft wide" data-act="tt-said">Look back at your answers</button>`:''}${out?`<button class="soft wide" data-act="tt-out">Finish: copy the answers for Claude</button>`:''}<button class="soft wide" data-act="voice-page">Record your voice for the game</button>${ttFixed()}`)}
 function ttFixed(){const done=[...(MORE.fixes||[])].reverse(),was=new Set(done.map(f=>f.th)),mine=ttAnswers().filter(x=>x.a==='fix'&&!was.has(x.old));if(!done.length&&!mine.length)return '';
  const row=(old,th,rom,en,wait)=>`<div>${spk(th)}<span><s lang="th">${esc(old)}</s><br><b lang="th" class="tt-new">${esc(th)}</b>${rom?`<br><b>${esc(rom)}</b>`:''}<br>${esc(en)}${wait?'<br><span class="hint">Not in the game yet</span>':''}</span></div>`;
  return `<h3>What your tutor has fixed</h3><div class="wlist">${mine.map(x=>row(x.old,x.th,'',x.en,1)).join('')}${done.map(f=>row(f.th,f.to,f.torom,f.en||'')).join('')}</div>`}
@@ -1567,6 +1580,163 @@ feature({id:'tutor',title:'Check the Thai',group:'Your progress',about:'A page f
  act:{'tt-page':()=>ttHome(),'tt-next':ttNext,'tt-ok':b=>{const i=+b.dataset.i;ttAnswer(tt.l[i],'ok');ttCard(i);ttFocus(i)},'tt-ask':b=>{const i=+b.dataset.i;ttAnswer(tt.l[i],'ask');ttCard(i);ttFocus(i)},
   'tt-fix':b=>{const i=+b.dataset.i;ttCard(i,1);$('#tt-new'+i).focus();$('#tt-'+i).scrollIntoView({block:'nearest'})},'tt-undo':b=>{const i=+b.dataset.i;ttUndo(tt.l[i].th);ttCard(i);ttFocus(i)},'tt-back':b=>{ttCard(+b.dataset.i);ttFocus(+b.dataset.i)},'tt-save':ttSave,
   'tt-said':ttAnswerList,'tt-out':ttOut,'tt-copy-out':ttCopy,'tt-was':ttWas,'tt-which':ttWhich,'tt-ear':ttEar,'tt-heard':ttHeard}});
+/* ---------- reading practice: five short exercises behind one button, and the shrinking spaces in the stories. Content: data/script.js ---------- */
+// Saved: rp.look {by:{pair:{n,w,t}}}, rp.tone {by:{step:{n,b (best),t}}}, rp.new {l:[{k:sign,d,ok}]}, rp.same.<passage> {l:[{k:moment,s:seconds,d}]}, rp.times.<chapter> {n}
+// Words you can say, and can now spell out: met in the game, marked as known, or one of the everyday words
+const rpMine=w=>known(w.id)||S.sort[w.id]?.v==='know'||w.id.startsWith('r_')&&S.set.lvl!=='new', rpWords=()=>RW.filter(w=>readable(w)&&rpMine(w));
+const bareRom=r=>r.replace(/\{([^:]+):.\}/g,'$1'), noTone=r=>r.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+// A long word is shown smaller, so it fits a phone
+const longWord=th=>{const n=th.replace(HUNGS,'').length;return n>9?'rp-long rp-xl':n>5?'rp-long':''}, rpBig=th=>`<div class="glyph word ${longWord(th)}" lang="th">${esc(th)}</div>`, HUNGS=/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/g;
+const rpGlyph=(c,f='')=>`<b class="rp-ch ${f}" lang="th">${char(c)}</b>`;
+
+/* 1. vowels written before their consonant */
+const FRONT=/^[เแโใไ]/;
+// The sounds of a word's first syllable, in the order you say them
+function soundsOf(w){const m=/^(bp|dt|ng|kh|ch|[bdfghjklmnprstwy])?([bdfghjklmnprstwy])?([aeiou]+)([a-z]*)$/.exec(noTone(bareRom(w.syl[0].rom)));return m&&{first:m[1]||'',next:m[2]||'',vowel:m[3],end:m[4]}}
+const frontWords=()=>rpWords().filter(w=>FRONT.test(w.th)&&soundsOf(w));
+function rpFront(){const f=shuffle(frontWords()),rest=shuffle(rpWords().filter(w=>!FRONT.test(w.th)&&soundsOf(w)?.first&&w.th!==REPEAT));if(f.length<4)return rpHome();
+ // Some begin with a silent อ, where the vowel really is first. One or two of those keep you reading.
+ const mute=f.filter(w=>!soundsOf(w).first).slice(0,2),lead=f.filter(w=>soundsOf(w).first),ask=[...lead.slice(0,4),...mute,...rest.slice(0,2)].map(w=>({w,k:'first'})),find=lead.slice(4,7).map(w=>({w,k:'find'}));
+ drill({id:'rp',title:'First sounds',items:[...shuffle(ask),...find],again:rpFront,done:rpBack,
+  card:({w,k})=>{if(k==='find'){const near=x=>[...new Set(x.th)].filter(c=>w.th.includes(c)).length,no=others(lead.filter(x=>x!==w).sort((a,b)=>near(b)-near(a)).slice(0,6),x=>x.th,w,2);
+    return {ask:'Which one is this word?',body:`<div class="card"><p class="ans">${esc(w.rom)}</p>${spk(w.th)}<p class="note">${esc(w.en)}</p></div>`,opts:[w,...no].map(x=>[`<b class="rp-word" lang="th">${esc(x.th)}</b>`,x===w]),one:0}}
+   const s=soundsOf(w),right=s.first||s.vowel,no=[...new Set([s.first?s.vowel:'oh',s.next,s.end])].filter(x=>x&&x!==right).slice(0,2);
+   return {ask:'Which sound do you say first?',body:`<div class="card">${rpBig(w.th)}</div>`,opts:[[`<b>${right}</b>`,1],...no.map(x=>[`<b>${x}</b>`,0])]}},
+  miss:({k,w})=>k==='find'?'<p class="note">Not that one. Find the vowel sound first, then the consonant written after it.</p>':`<p class="note">${FRONT.test(w.th)?`${rpGlyph(w.th[0])} stands in front on paper, but the letter after it is said first.`:'Here the letters are said in the order they’re written.'}</p>`,
+  after:({w})=>{const s=soundsOf(w);return `<div class="ex">${spk(w.th)}<div><b>${esc(w.rom)}</b> ${esc(w.en)}<br><small>${!FRONT.test(w.th)?'Written and said in the same order.':s.first?`${rpGlyph(w.th[0])} is written first. You say <b>${s.first}</b>, then <b>${s.vowel}</b>.`:`${rpGlyph('อ')} is silent here, so the vowel <b>${s.vowel}</b> really does come first.`}</small></div></div>`},
+  score:({w})=>say(w.th)})}
+
+/* 2. look-alikes side by side */
+const symOf=c=>LETTERS.find(l=>l.c===c), lookPairs=()=>MORE.script.look.filter(p=>[...p].every(knows)), LOOKFACES=['','sans','serif'];
+const lookRow=l=>`<div>${LOOKFACES.map(f=>rpGlyph(l.c,f)).join('')}<span><b>${esc(l.name)}</b>, ${esc(l.s)}<small>${esc(l.tip)}</small></span>${spk(l.say)}</div>`;
+function rpLook(){const log=keep('rp.look').by||{},heat=p=>{const o=log[p]||{n:0,w:0};return Math.random()*2+(o.n?0:2)+3*o.w/(o.n||1)-Math.min(o.n,6)/4},ps=lookPairs().map(p=>[heat(p),p]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);if(!ps.length)return rpHome();
+ let f=Math.random()*3|0;const items=Array.from({length:8},(_,i)=>{const p=ps[i%Math.min(8,ps.length)],two=shuffle([...p]);return {p,l:symOf(two[0]),no:symOf(two[1]),f:LOOKFACES[f++%3],k:i%2}}); // the lettering changes from one card to the next
+ const label=l=>`<b>${esc(l.name)}</b><small>${esc(l.s)}</small>`;
+ drill({id:'rp',title:'Look-alikes',items,again:rpLook,done:rpBack,
+  card:x=>x.k?{ask:'Which one is this?',body:`<div class="card"><div class="rp-big">${rpGlyph(x.l.c,x.f)}</div></div>`,opts:[[label(x.l),1],[label(x.no),0]]}
+   :{ask:`Which one is <b>${esc(x.l.name)}</b>, “${esc(x.l.s)}”?`,body:`<div class="rp-mid">${spk(x.l.say)}</div>`,opts:[[rpGlyph(x.l.c,x.f),1],[rpGlyph(x.no.c,x.f),0]]},
+  miss:x=>`<p class="note">That’s <b>${esc(x.no.name)}</b>. ${esc(x.l.tip)}</p>`,
+  after:x=>`<div class="rp-pair">${[...x.p].map(symOf).map(lookRow).join('')}</div>`,
+  score:(x,first)=>{const by=keep('rp.look').by||{},o=by[x.p]||{n:0,w:0};setKeep('rp.look',{by:{...by,[x.p]:{n:o.n+1,w:o.w+(first?0:1)}}});say(x.l.say)}})}
+
+/* 3. the tone, worked out from the spelling */
+// Three groups of consonants: m, the middle ones; h, the ones that make a word rise; l, all the others.
+const GROUP={};for(const [g,t] of [['m','กจดฎตฏบปอ'],['h','ขฉฐถผฝศษสห'],['l','คฆชซฌฑฒทธพภฟฮงญณนมยรลฬว']])for(const c of t)GROUP[c]=g;
+const TMARK={'':0,'\u0e48':1,'\u0e49':2,'\u0e4a':3,'\u0e4b':4}, TNAME={m:'level',l:'low',f:'falling',h:'high',r:'rising'}, TACC={l:'\u0300',f:'\u0302',h:'\u0301',r:'\u030c',m:''}, STOPS='กขคฆจชซฎฏฐฑฒดตถทธบปพฟภศษส';
+// Takes one written syllable apart. Anything unusual gives null, and the word is simply not used: a silent letter, ฤ, a double ร, an อ that only carries ย.
+function spelt(th){const m=/^([เแโใไ]?)([ก-ฮ])(.*)$/.exec(th);if(!m||/[์ฤๆ]|รร/.test(th)||/^[เแโใไ]?อ[ย]/.test(th.replace(/[่-๋]/g,'')))return null;const marks=th.match(/[่-๋]/g)||[];if(marks.length>1)return null;
+ const lead=m[1],s=(m[2]+m[3]).replace(/[่-๋]/g,'');let on=s[0],r=s.slice(1);const c=r[0],more=r.slice(1);
+ if(/[ไใ]/.test(lead)&&c&&'งญนมรลว'.includes(c)){on+=c;r=more} // nothing but the letters said together can follow these two
+ else if(on==='ห'&&'งญนมยรลว'.includes(c)&&(more||lead)){on+=c;r=more}
+ else if(c&&'รลว'.includes(c)&&'กขคตปผพสทจศซ'.includes(on)&&more&&(c!=='ว'||/^[\u0e30-\u0e3a\u0e47]/.test(more)||lead)&&!(c==='ร'&&more==='์')){on+=c;r=more}
+ const v=/^(ือ|ัว|ีย|ว(?=[ก-ฮ])|[ะัาำิีึืุู็]*)(.*)$/.exec(r);let vow=v[1],end=v[2];
+ if(end[0]==='อ'){vow+='อ';end=end.slice(1)}if(end==='ะ'||end==='าะ'){vow+=end;end=''}
+ if(end.length>1||/[^ก-ฮ]/.test(end)||!lead&&!vow)return null; // two letters at the end, or a vowel that isn't written
+ if(vow==='็'&&!end)return null;
+ const oe=lead==='เ'&&vow==='ิ',shortV=/ะ$/.test(vow)||/[ัิึุ็]/.test(vow)&&!oe&&!/^ัว$/.test(vow),live=end?!STOPS.includes(end):/ำ/.test(vow)||lead==='ไ'||lead==='ใ'||!shortV;
+ return {lead,on,vow,end,mark:marks[0]||'',g:GROUP[on[0]],live,short:shortV}}
+function toneOf(p){const {g,mark}=p,k=TMARK[mark];if(k>2)return g==='m'?k===3?'h':'r':null;if(k===1)return g==='l'?'f':'l';if(k===2)return g==='l'?'h':'f';if(p.live)return g==='h'?'r':'m';return g!=='l'?'l':p.short?'h':'f'}
+// quick: เ is short here, as in เก่ง. Without a mark above it that takes a ็.
+// The same syllable spelt so that it has another tone, for the voice to read. A silent ห or the other letter with the same sound does what a mark can't.
+const TWO={};for(const [h,l] of ['ขคฆ','ฉชฌ','ถทธฑฒ','ผพภ','ฝฟ','สซ','หฮ','ฐท','ศซ','ษซ'].map(x=>[x[0],x.slice(1)])){TWO[h]=[h,l[0]];for(const c of l)TWO[c]??=[h,c]}
+function respell(p,t){let on=p.on,k;const quiet=on.length>1&&'งญนมยรลว'.includes(on[1])&&on[0]==='ห';if(on==='ทร')on='ซ';else if(on==='สร'||on==='ศร')on='ส';else if(on==='จร')on='จ';
+ const a=quiet?on[1]:on[0],tail=quiet?'':on.slice(1),hl=GROUP[a]==='m'?null:TWO[a]||['ห'+a,a],dead=!p.live;
+ if(!hl)k=dead?{l:['',a],f:['้',a],h:['๊',a]}[t]:{m:['',a],l:['่',a],f:['้',a],h:['๊',a],r:['๋',a]}[t];
+ else k=dead?{l:['',hl[0]],f:p.short?['่',hl[1]]:['',hl[1]],h:p.short?['',hl[1]]:['้',hl[1]]}[t]:{m:['',hl[1]],l:['่',hl[0]],f:['่',hl[1]],h:['้',hl[1]],r:['',hl[0]]}[t];
+ if(!k)return null;const [mark,l]=k,v=mark?p.vow.replace('็',''):p.vow,m=/^[ัิีึืุู]/.exec(v);const w=p.lead+l+tail+(m?m[0]+mark+v.slice(1):mark+v)+p.end;return !mark&&p.quick&&!v?p.lead+l+tail+'็'+p.end:w}
+const accent=r=>Object.keys(TACC).find(t=>TACC[t]&&r.normalize('NFD').includes(TACC[t]))||'m';
+const withTone=(r,t)=>noTone(r).replace(/[aeiou]/,v=>v+TACC[t]).normalize('NFC');
+// Words of one syllable whose spelling and romanised form agree. That check also leaves out the exceptions, such as ไหม and เขา as people say them.
+let toneList=null;const toneWords=()=>toneList??=RW.filter(w=>w.syl.length===1&&!w.syl[0].hidden&&!MORE.script.skip.includes(w.th)).map(w=>({w,p:spelt(w.th)})).filter(x=>x.p&&toneOf(x.p)===accent(x.w.rom)&&withTone(x.w.rom,accent(x.w.rom))===x.w.rom.normalize('NFC')).map(x=>({...x,t:accent(x.w.rom)}));
+const toneStep=({p})=>p.g==='h'?3:p.g==='l'?4:p.mark?2:1, toneCase=({p})=>p.g+p.mark+(p.mark?'':p.live?'o':p.short?'s':'d');
+const STEPS=[null,
+ {t:'The middle letters',s:'With no mark above them',say:()=>`<p class="lead">These letters are the middle group:</p>${groupRow('กจดตบปอ')}<ul class="rp-rules"><li>With no mark, the word stays <b>level</b>.</li><li>If it stops short at the end, on b, d or g or on a clipped vowel, it goes <b>low</b>.</li></ul>`},
+ {t:'What the marks do',s:'Still the middle letters',say:()=>`<p class="lead">On the same middle letters, each mark always does the same thing.</p>${groupRow('กจดตบปอ')}<ul class="rp-rules">${[['\u0e48','low'],['\u0e49','falling'],['\u0e4a','high'],['\u0e4b','rising']].filter(x=>knows(x[0])).map(([c,t])=>`<li>${rpGlyph(c)} makes the word <b>${t}</b>.</li>`).join('')}</ul>`},
+ {t:'The rising group',s:'Letters that lift a word',say:()=>`<p class="lead">These letters are the rising group:</p>${groupRow('ขฉฐถผฝศษสห')}<ul class="rp-rules"><li>With no mark, the word is <b>rising</b>.</li>${knows('\u0e48')?`<li>${rpGlyph('\u0e48')} makes it <b>low</b>.</li>`:''}${knows('\u0e49')?`<li>${rpGlyph('\u0e49')} makes it <b>falling</b>.</li>`:''}<li>If it stops short at the end, it’s <b>low</b>.</li>${knows('ห')?`<li>A silent ${rpGlyph('ห')} in front of another letter brings that letter into this group.</li>`:''}</ul>`},
+ {t:'All the other letters',s:'The marks change their effect',say:()=>`<p class="lead">Every other consonant is in the third group:</p>${groupRow('คงชซญณทธนพฟภมยรลวฆฌฑฒฬฮ')}<ul class="rp-rules"><li>With no mark, the word stays <b>level</b>.</li>${knows('\u0e48')?`<li>${rpGlyph('\u0e48')} makes it <b>falling</b>, not low.</li>`:''}${knows('\u0e49')?`<li>${rpGlyph('\u0e49')} makes it <b>high</b>, not falling.</li>`:''}<li>If it stops on b, d or g after a long vowel, it’s <b>falling</b>. After a short vowel, or on a clipped vowel, it’s <b>high</b>.</li></ul>`}];
+const groupRow=t=>`<div class="rp-group">${[...t].filter(knows).map(c=>rpGlyph(c)).join('')}</div>`;
+const tonePool=n=>toneWords().filter(x=>toneStep(x)===n&&readable(x.w)&&rpMine(x.w)), toneOpen=n=>{const l=tonePool(n);return l.length>=5&&new Set(l.map(x=>x.t)).size>1};
+function why({w,p,t}){const g=p.g==='m'?'is a middle letter':p.g==='h'?(p.on.length>1&&p.on[0]==='ห'?'is silent here, and puts the word in the rising group':'is in the rising group'):'is in the third group',stop=p.end?`it stops on “${{ก:'g',ข:'g',ค:'g',ฆ:'g',บ:'b',ป:'b',พ:'b',ฟ:'b',ภ:'b'}[p.end]||'d'}”`:'its vowel is clipped short';
+ return `${rpGlyph(p.on[0])} ${g}. ${p.mark?`With ${rpGlyph(p.mark)} on it, the word is`:p.live?'There’s no mark and no sudden stop, so the word is':`There’s no mark, and ${stop}${p.g==='l'&&p.end?` after a ${p.short?'short':'long'} vowel`:''}, so the word is`} <b>${TNAME[t]}</b>.`}
+// Written instead of spoken when there is no sound, or when you have marked this voice as getting tones wrong
+const rpMute=()=>silent()||!!tnMark(tnVoice())&&!tnPass(tnVoice());
+const shape=t=>self.MORE?.tones?tnCurve(t):'';
+// Turns round the different cases, so one kind of word can't fill a round
+function mixed(l,n){const by={};for(const x of shuffle(l))(by[toneCase(x)]??=[]).push(x);const q=shuffle(Object.values(by)),o=[];while(o.length<n&&q.some(x=>x.length))for(const a of q)if(a.length&&o.length<n)o.push(a.pop());return o}
+function toneIntro(n){const s=STEPS[n];sheet('rp-tone',`Step ${n}: ${s.t}`,`${s.say()}<button class="go" data-act="rp-tone-go" data-n="${n}">Try some words</button><button class="soft wide" data-act="rp-tones">All four steps</button>`)}
+function rpTone(n){const old=[1,2,3].filter(k=>k<n).flatMap(tonePool),items=shuffle([...mixed(tonePool(n),n>1?6:8),...(n>1?mixed(old,2):[])]).map(x=>{const all=(x.p.live?['m','l','f','h','r']:['l','f','h']).filter(t=>t!==x.t);return {...x,l:shuffle([x.t,...shuffle(all).slice(0,2)]).map(t=>({t,th:t===x.t?x.w.th:respell({...x.p,quick:x.p.lead==='เ'&&!x.p.vow&&/[^aeiou]e[^aeiou]/.test(noTone(x.w.rom))},t),rom:withTone(x.w.rom,t)}))}});
+ drill({id:'rp',title:STEPS[n].t,items,again:()=>rpTone(n),
+  card:x=>{const mute=rpMute();return {keep:1,ask:'Which of these is it?',body:`<div class="card">${rpBig(x.w.th)}</div><p class="hint">${mute?'Work it out from the spelling, then tap the right one.':'Work it out from the spelling, then play all three.'}</p>${mute?'':`<div class="rp-three">${x.l.map((o,i)=>`<button data-act="rp-hear" data-th="${esc(o.th)}" aria-label="Play number ${i+1}">${ICON_PLAY}<span>${i+1}</span></button>`).join('')}</div>`}`,
+    opts:x.l.map((o,i)=>[mute?`<b>${esc(o.rom)}</b>`:`<b>${i+1}</b><small class="rp-rom" hidden>${esc(o.rom)}</small>`,o.t===x.t])}},
+  miss:x=>`<p class="note">Not that one. ${x.p.mark?`Look at the mark ${rpGlyph(x.p.mark)} and at which group ${rpGlyph(x.p.on[0])} is in.`:`There’s no mark. Look at which group ${rpGlyph(x.p.on[0])} is in, and how the word ends.`}</p>`,
+  after:x=>`<div class="rp-why">${shape(x.t)}<div><p>${why(x)}</p><div class="rp-said">${spk(x.w.th)}<span><b>${esc(x.w.rom)}</b> ${esc(x.w.en)}</span></div></div></div>`,
+  score:x=>{document.querySelectorAll('#sheet .rp-rom').forEach(r=>r.hidden=false);say(x.w.th)},
+  done:({right,of})=>{const by=keep('rp.tone').by||{},o=by[n]||{n:0,b:0};setKeep('rp.tone',{by:{...by,[n]:{n:o.n+1,b:Math.max(o.b,right/of)}}});return `${n<4&&toneOpen(n+1)?`<button class="go" data-act="rp-tone" data-n="${n+1}">Step ${n+1}: ${STEPS[n+1].t}</button>`:''}<button class="soft wide" data-act="rp-tones">All four steps</button>`}})}
+const ICON_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
+function rpTones(){const by=keep('rp.tone').by||{};sheet('rp-tones','The tone from the spelling',`<p class="lead">Thai spelling tells you the tone. Four small steps, each with words you can already say.</p><div class="rows one">${[1,2,3,4].map(n=>`<button data-act="rp-tone" data-n="${n}" ${toneOpen(n)?'':'disabled'}><strong>${n}. ${STEPS[n].t}</strong><small>${!toneOpen(n)?'Opens as you learn more symbols and words':by[n]?`${STEPS[n].s}. <i>✓ Done</i>`:STEPS[n].s}</small></button>`).join('')}</div><button class="soft wide" data-act="rp">Back</button>`)}
+
+/* 4. the same passage again, up to five times. Only your own times are kept and shown */
+const SAME=5;let same=null, passages=null; // same: the passage on screen {p, t (started)}
+const passList=()=>passages??=MORE.chapters.flatMap(c=>{const o=[];let l=[],n=0;c.lines.forEach((x,i)=>{l.push(i);n+=wordsOf(x).length;if(n>=28){o.push({id:`${c.id}.${l[0]}`,c,l});l=[];n=0}});return o});
+const passThai=p=>{const w=p.l.flatMap(i=>wordsOf(p.c.lines[i]));return w.filter(x=>[...x[0]].every(knows)).length/w.length};
+const passLog=p=>(keep('rp.same.'+p.id).l||[]).slice(0,SAME);
+const passNext=()=>{const l=passList().filter(p=>passThai(p)>=.8&&passLog(p).length<SAME);return l.find(p=>passLog(p).length)||l[0]};
+const howLong=s=>s<90?`${s} seconds`:`${Math.floor(s/60)} min ${s%60} s`;
+const passTimes=l=>`<div class="log"><table>${l.map((r,i)=>`<tr><td>Reading ${i+1}</td><td>${new Date(r.k).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</td><td><b>${howLong(r.s)}</b></td></tr>`).join('')}</table></div>`;
+const passTitle=p=>`From “${esc(p.c.title)}”`;
+function rpSame(id){const p=passList().find(x=>x.id===id)||passNext();same=null;if(!p)return rpHome();const l=passLog(p),old=passList().filter(x=>x!==p&&passLog(x).length);
+ sheet('rp-same','The same passage again',`<p class="lead">Read a short passage in Thai, aloud or in your head. Then read the same one again, up to five times. Each time it takes less effort.</p><h3>${passTitle(p)}</h3>${l.length?passTimes(l):'<p class="hint">The clock runs quietly. You only see your time at the end, and nobody else does.</p>'}${l.length<SAME?`<button class="go" data-act="rp-same-go" data-id="${p.id}">${l.length?'Read it again':'Start reading'}</button>`:''}${old.length?`<h3>Your other passages</h3><div class="rows">${old.map(x=>`<button data-act="rp-same" data-id="${x.id}"><strong>${passTitle(x)}</strong><small>Read ${passLog(x).length} of ${SAME} times</small></button>`).join('')}</div>`:''}<button class="soft wide" data-act="rp">Back</button>`)}
+const passFace=x=>[...x[0]].every(knows)?`<span lang="th">${esc(x[0])}</span>`:esc(romOf(x));
+function passGo(id){const p=passList().find(x=>x.id===id);if(!p||passLog(p).length>=SAME)return rpSame(id);
+ sheet('rp-read',passTitle(p),`<div class="rp-pass taps">${p.l.map(i=>{const l=p.c.lines[i];let j=-1;return `<p class="rwords">${l[0]?`<small class="rwho">${esc(l[0])}</small>`:''}${l[1].map((x,k,a)=>{j++;return Array.isArray(x)?`<span class="nb"><button class="rw" data-act="rp-word" data-i="${i}" data-j="${j}">${passFace(x)}</button>${typeof a[k+1]==='string'?a[k+1]:''}</span>`:''}).filter(Boolean).join(' ')}</p>`}).join('')}</div><p class="gl rp-gl" role="status" hidden></p><button class="go" data-act="rp-same-done">I’ve read it</button>`);same={p,t:now()}}
+function passDone(){if(!same)return;const {p,t}=same,s=Math.round((now()-t)/1000),words=p.l.flatMap(i=>wordsOf(p.c.lines[i])).length;
+ if(s*6<words){return toast('That was very quick. Read to the end, then tap.')}const away=same.away||s>1200;same=null;
+ if(!away){setKeep('rp.same.'+p.id,{l:[...(keep('rp.same.'+p.id).l||[]),{k:now(),s,d:today()}]});reward(5);bump('drill');goalTick('drill');save();render()}
+ const l=passLog(p);sheet('rp-same','The same passage again',`${away?'<p class="lead">You were away for part of that, so the time wasn’t kept.</p>':`<div class="card"><p class="ans">${howLong(s)}</p><p class="note">Reading ${l.length} of up to ${SAME}</p></div>`}${l.length>1||away&&l.length?`<h3>Your times</h3>${passTimes(l)}`:''}
+ <button class="link" data-act="rp-same-en" data-id="${p.id}">Show it in English</button><div id="rpen"></div>${l.length<SAME?`<button class="go" data-act="rp-same-go" data-id="${p.id}">Read it again</button>`:`<p class="lead">That’s all five. ${passNext()?'There’s a new passage when you want one.':'More open as you learn more symbols.'}</p>${passNext()?`<button class="go" data-act="rp-same" data-id="${passNext().id}">A new passage</button>`:''}`}<button class="soft wide" data-act="rp">Back to reading practice</button>`)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&same)same.away=1});
+$('#sheet').addEventListener('close',()=>{same=null});
+function passWord(b){const x=same?.p.c.lines[+b.dataset.i][1][+b.dataset.j],g=$('#sheet .rp-gl');if(!x)return;b.closest('p').after(g);g.hidden=false;g.innerHTML=`<b>${esc(romOf(x))}</b> ${esc(wordMeaning(x))}`;say(x[0])}
+
+/* 5. signs you have never met */
+const newLog=()=>keep('rp.new').l||[];
+const metThai=th=>!!keep('signs.'+th).n||newLog().some(r=>r.k===th)||RW.some(w=>w.th===th)||Object.values(S.mine).some(m=>m.th===th)||MORE.chapters.some(c=>(chapterDone(c)||readTimes(c)||keep('read.place').c===c.id)&&c.lines.some(l=>l[1].some(x=>x[0]===th)));
+const newSigns=()=>self.MORE?.script?[...MORE.script.new,...signs()].filter(s=>signOk(s)&&!metThai(s.th)):[];
+const newTally=()=>{const l=newLog().filter(r=>r.ok!==undefined),n=l.filter(r=>r.ok).length;return l.length?`So far you’ve read ${n} of ${l.length} new signs right first time.`:''};
+const newMark=(th,o)=>setKeep('rp.new',{l:[...newLog().filter(r=>r.k!==th),{...newLog().find(r=>r.k===th),k:th,d:today(),...o}]});
+function rpNew(){const pool=newSigns(),nu=newestSyms(),items=shuffle(pool).sort((a,b)=>[...b.th].some(c=>nu.has(c))-[...a.th].some(c=>nu.has(c))).slice(0,5);if(!items.length)return rpHome();
+ drill({id:'rp',title:'New signs',items,again:rpNew,
+  card:s=>{newMark(s.th,{});return {ask:'You haven’t met this one here. What does it say?',body:`${signBoard(s)}<p class="hint">You know every symbol on it.</p>`,opts:[[`<b>${esc(s.rom)}</b>`,1],...s.no.map(x=>[`<b>${esc(x)}</b>`,0])],one:s.rom.length>16}},
+  miss:s=>`<p class="note">Not that one. Tap the symbols to hear them, then put the sounds together.</p>${signBits(s)}`,
+  after:s=>`<div class="ex">${spk(s.th)}<div>${tapLine({...s,plain:1})}${esc(s.en.replace(/^./,c=>c.toUpperCase()))}<br>${unsure(s)}</div></div>`,
+  score:(s,first)=>{newMark(s.th,{ok:first?1:0});say(s.th)},
+  done:()=>`<p class="lead">${newTally()}</p>${newSigns().length?'':'<p class="hint">That was the last one for now. More open as you learn symbols.</p>'}${rpBack()}`})}
+
+/* the sheet that holds them */
+const rpBack=()=>'<button class="soft wide" data-act="rp">Back to reading practice</button>';
+function rpHome(){const n=newSigns().length,p=passNext(),t=[1,2,3,4].filter(toneOpen),by=keep('rp.tone').by||{},l=lookPairs().length,row=(a,t,s,ok)=>`<button data-act="${a}" ${ok?'':'disabled'}><strong>${t}</strong><small>${s}</small></button>`,later='Opens as you learn more symbols';
+ sheet('rp','Reading practice',`<p class="lead">Short exercises that turn symbols you know into words you can read.</p><div class="rows one">${[
+  row('rp-front','Which sound comes first?',frontWords().length>=4?'Some vowels are written before the letter they follow':later,frontWords().length>=4),
+  row('rp-look','Look-alikes',l?`${l} ${l===1?'pair':'pairs'} side by side, in three kinds of lettering`:later,l),
+  row('rp-tones','The tone from the spelling',t.length?`Four small steps. ${Object.keys(by).length?`You’ve done ${Object.keys(by).length}`:'See a word, pick how it sounds'}`:later,t.length),
+  row('rp-same','The same passage again',p?passLog(p).length?`You’ve read this one ${passLog(p).length} ${passLog(p).length===1?'time':'times'}`:'A few lines, up to five times':passList().some(x=>passLog(x).length)?'See your times':later,p||passList().some(x=>passLog(x).length)),
+  row('rp-new','Signs you’ve never seen',n?`${n} waiting. Each is shown only once`:newLog().length?'No new ones just now. More open with new symbols':later,n)].join('')}</div>${newTally()?`<p class="hint">${newTally()}</p>`:''}<button class="soft wide" data-act="practice">Back</button>`)}
+feature({id:'rp',title:'Reading practice',group:'Reading',about:'Vowels, look-alikes, tones, a passage and new signs.',sub:()=>self.MORE&&newSigns().length?`Look-alikes, tones, and ${newSigns().length} signs you’ve never seen`:'Vowels, look-alikes and tones from the spelling',start:rpHome,
+ act:{rp:rpHome,'rp-front':rpFront,'rp-look':rpLook,'rp-tones':rpTones,'rp-tone':b=>toneIntro(+b.dataset.n),'rp-tone-go':b=>rpTone(+b.dataset.n),'rp-new':rpNew,'rp-same':b=>rpSame(b.dataset.id),'rp-same-go':b=>passGo(b.dataset.id),'rp-same-done':passDone,'rp-word':passWord,
+  'rp-hear':async b=>{b.classList.add('on');await say(b.dataset.th);if(audioFailed)document.querySelectorAll('#sheet .rp-rom').forEach(r=>r.hidden=false)},
+  'rp-same-en':b=>{const p=passList().find(x=>x.id===b.dataset.id);$('#rpen').innerHTML=p.l.map(i=>{const x=lineOf(p.c.lines[i]);return `<p>${esc(x.en)}<br>${unsure(x)}</p>`}).join('');b.remove()},
+  'read-gaps':b=>{setS('readgap',S.set.readgap?0:1);const y=$('#body').scrollTop,h=b.closest('.rgnote');h.outerHTML=gapNote();gapPaint();$('#body').scrollTop=y;$('#sheet [data-act=read-gaps]')?.focus({preventScroll:true})}}});
+
+/* ---------- in the stories: spaces between Thai words shrink each time you read a chapter again ---------- */
+const GAPS=[1,.6,.35,.15,0], RGAP='<span class="rg"> </span>';
+const readTimes=c=>keep('rp.times.'+c.id).n||(chapterDone(c)?1:0);
+const gapNow=()=>S.set.readgap?1:GAPS[Math.min(rc?.n||0,GAPS.length-1)];
+const gapNote=()=>!rc.n?'':`<div class="rgnote"><p class="hint">You’ve read this chapter ${rc.n===1?'once':rc.n===2?'twice':rc.n+' times'}. ${S.set.readgap?'The spaces between words are back.':rc.n<GAPS.length-1?'Real Thai has no spaces between words, so they shrink a little each time you come back.':'The spaces between words are gone, as in real Thai.'}</p><button class="link" data-act="read-gaps" role="switch" aria-checked="${!S.set.readgap}">${S.set.readgap?'Shrink the spaces':'Bring the spaces back'}</button></div>`;
+// Only between two words in Thai script: romanised words always need their space.
+function gapPaint(){const g=gapNow(),l=$('#sheet .rlines');if(!l)return;l.classList.toggle('tight',g===0);for(const x of l.querySelectorAll('.rg')){const both=[x.previousElementSibling,x.nextElementSibling].every(e=>e?.querySelector('[lang=th]'));x.style.fontSize=both&&g<1?g+'em':'';x.classList.toggle('none',both&&g===0)}}
+// Counted once each time a chapter is opened: when it has been played to the end, when you start its questions, or when you scroll to the end after long enough to have read it
+function readThrough(){if(!rc||rc.counted)return;rc.counted=1;setKeep('rp.times.'+rc.c.id,{n:readTimes(rc.c)+1})}
+$('#body').addEventListener('scroll',()=>{if(screen!=='reader'||!rc||rc.counted)return;const b=$('#body');if(b.scrollTop+b.clientHeight>=b.scrollHeight-160&&now()-rc.t>rc.c.lines.flatMap(wordsOf).length*200)readThrough()},{passive:true});
 /* ---------- words that go together: which verb goes with which thing, strings of verbs, and láew about now or later (MORE.together, chainOdd, chainOrder, laew) ---------- */
 // Verbs run like Counting things: a round takes two English verbs, three questions each, and a look back at one from before. The other two sets are plain runs of seven.
 // Saved: together.<verb> = {n: times finished, miss: 1 if it needs another go, p: the pair that was missed}, together.chain.<id> and together.laew.<id> = {g: 0 missed, 2 right}
@@ -1649,6 +1819,155 @@ function fmCompare(b){const box=b.closest('.sm-c'),x=MORE.formal.find(x=>x.id===
  f.innerHTML=`<b>${FM_IS[l.l]}.</b> ${x.by?'From':'For'} ${esc(l.who)}. ${unsure(l)}`;f.hidden=false;say(l.th)}
 feature({id:'formal',title:'Everyday or formal?',group:'Conversation',sub:()=>{const n=self.MORE?.formal?metOf('formal',MORE.formal):0;return n?`${n} of ${MORE.formal.length} met`:'The same request to a friend, a shopkeeper and an official'},start:fmStart,
  act:{'formal-go':b=>fmGo(b.dataset.w),'formal-word':b=>fmWord(b.dataset.id),'formal-cmp':fmCompare,'formal-list':fmStart}});
+/* ---------- tones inside words, and close sounds. Content: data/wordtones.js and data/closesounds.js. The voice check, the drawn shapes and the way a word is drawn with no sound come from 23-tones.js ---------- */
+// Saved for each word and each set: {n: times heard, ok: right first time last time}
+const wtOf=k=>keep('wt.'+k), wtSee=(k,ok)=>{if(!silent())setKeep('wt.'+k,{n:(wtOf(k).n||0)+1,ok:+ok})};
+const wtKey=s=>s.map(w=>w.th).join('-'), wtSets=id=>MORE.closeSounds.filter(g=>!id||g.id===id).flatMap(g=>g.sets.map(s=>({g,s,k:wtKey(s)})));
+// Up to four that went wrong last time, then new ones, then whatever was heard longest ago
+function wtPick(l,key,n=10){const o=x=>wtOf(key(x)),old=(a,b)=>(o(a).t||0)-(o(b).t||0),bad=l.filter(x=>o(x).n&&!o(x).ok).sort(old),fresh=shuffle(l.filter(x=>!o(x).n)),rest=l.filter(x=>o(x).ok).sort(old);
+ return shuffle([...bad.slice(0,4),...fresh,...bad.slice(4),...rest].slice(0,n))}
+const wtTones=rom=>rom.normalize('NFD').split('-').map(s=>({'\u0300':'l','\u0302':'f','\u0301':'h','\u030c':'r'}[s.match(/[\u0300\u0301\u0302\u030c]/)?.[0]]||'m'));
+// One drawn shape for each syllable. The one that changes is picked out
+const wtShapes=(rom,at)=>`<div class="wt-shapes">${wtTones(rom).map((t,i)=>`<span class="${i===at?'at':''}">${tnCurve(t)}</span>`).join('')}</div>`;
+const wtRom=(rom,at)=>rom.split('-').map((s,i)=>i===at?`<u>${esc(s)}</u>`:esc(s)).join('-');
+const wtSide=(w,bad)=>{const rom=bad?w.wrongRom:w.rom,t=wtTones(rom)[w.at];return `<div>${wtShapes(rom,w.at)}<b class="pickword">${wtRom(rom,w.at)}</b><span>${bad?'Wrong tone':esc(w.en)}</span><small>${tnName(t)}: ${tnDoes(t)}</small>${spk(bad?w.wrongTh:w.th)}${bad?'':unsure(w)}</div>`};
+const wtReady=()=>tnPass(tnVoice())||(wtHome(),false);
+// Goes once a Thai listener has heard the difference in 19 of the 20 pairs in MORE.pairCheck, on the tutor page
+const wtNote=()=>{const n=keep('tutor.pairs').n;return n>=19?'':`<p class="wt-note"><b>Not checked yet.</b> ${n===undefined?'The wrong versions are spelt so that a voice reads them wrongly. A Thai listener still has to confirm that it works.':`A Thai listener heard only ${+n} of 20 of the wrong versions as they were meant, so some may mislead you here.`} If a pair sounds the same to you, it may be the voice and not your ear.</p>`};
+
+function wtWords(){if(!wtReady())return;const items=wtPick(MORE.wordTones,w=>w.th).map(w=>({w,ok:Math.random()<.5})),heard=x=>x.ok?x.w.th:x.w.wrongTh;
+ drill({id:'wt',title:'Right or wrong',items,say:heard,again:wtWords,
+  card:({w,ok})=>({keep:1,ask:'Was it said right?',body:`<div class="card">${spk(ok?w.th:w.wrongTh,1)}<p class="wt-word"><b>${esc(w.rom)}</b> ${esc(w.en)}</p>${silent()?`<div class="tn-mute"><p class="note">No sound is playing, so here is the shape of what was said.</p>${wtShapes(ok?w.rom:w.wrongRom)}</div>`:''}</div>`,opts:[['Yes, said right',ok],['No, wrong tone',!ok]]}),
+  miss:x=>{say(heard(x));return '<p class="note">Listen once more, then tap the other answer.</p>'},
+  after:({w,ok})=>`<p class="note">${ok?'That was the right way.':`That was the wrong one: <b>${wtRom(w.wrongRom,w.at)}</b>. It should be <b>${wtRom(w.rom,w.at)}</b>.`} Play them both and listen to the ${w.at?'second':'first'} part.</p><div class="tn-vs">${wtSide(w)}${wtSide(w,1)}</div>`,
+  score:({w},first)=>wtSee(w.th,first)})}
+function wtClose(id){if(!wtReady())return;const l=wtSets(id);
+ drill({id:'wt',title:'Which word',items:wtPick(l,x=>x.k).map(x=>({...x,w:x.s[Math.random()*x.s.length|0]})),say:x=>x.w.th,again:()=>wtClose(id),
+  card:x=>({one:1,ask:'Which word did you hear?',body:`<div class="card">${spk(x.w.th,1)}<p class="note">Play it as often as you like</p>${silent()?`<p class="note">No sound is playing, so here is the word.</p><div class="rom">${esc(x.w.rom)}</div>`:''}</div>`,opts:x.s.map(w=>[silent()?esc(w.en):`<b data-th="${esc(w.th)}">${esc(w.rom)}</b><small>${esc(w.en)}</small>`,w===x.w])}),
+  miss:x=>{say(x.w.th);return '<p class="note">Not that one. Listen again.</p>'},
+  after:x=>`<p class="note">${esc(x.g.how)}</p>${wtSet(x.s)}`,score:(x,first)=>wtSee(x.k,first)})}
+const wtSet=(s,quiet)=>`<div class="tn-vs">${s.map(w=>`<div><b class="pickword">${esc(w.rom)}</b><span>${esc(w.en)}</span>${quiet?'':spk(w.th)}${unsure(w)}</div>`).join('')}</div>`;
+
+/* screens */
+function wtHome(){const v=tnVoice(),ok=tnPass(v),r=(id,l)=>{const s=l.filter(k=>wtOf(k).n).length,w=l.filter(k=>wtOf(k).n&&!wtOf(k).ok).length;return s?`${s} of ${l.length} heard${w?`, ${w} to try again`:''}`:id};
+ sheet('wt','Tones inside words',ok?`${wtNote()}<div class="rows">${tnAct('wt-words','Was it said right?',r('An everyday word, with the right tone or a wrong one',MORE.wordTones.map(w=>w.th)))}${tnAct('wt-close','Close sounds',r('Words that English ears run together',wtSets().map(x=>x.k)))}</div><h3>Look and compare</h3><div class="rows">${tnAct('wt-list','See the close sounds','What to listen for in each one')}${tnAct('tones','Hearing tones','One-syllable words, and the five shapes')}</div>`
+  :`<p class="lead">${v?`This only helps if ${v.name} says every tone the way it’s written. Check that first, with ten words you already know.`:'You need a Thai voice to listen to, and none is working here.'}</p><button class="go" data-act="${tnMark(v)||!v?'tones':'tones-check'}">${tnMark(v)?'See how the check went':v?'Check the voice':'See what you can do'}</button><button class="soft wide" data-act="wt-list">Look at the close sounds</button>`)}
+function wtList(){const ok=tnPass(tnVoice());sheet('wt-list','Close sounds',`<p class="lead">Each set differs in one sound. Every word is a real one.${ok?'':' You can play them once the voice has been checked.'}</p>${MORE.closeSounds.map(g=>`<details class="fe-kind"><summary>${g.title} <small>${g.sets.length} sets</small></summary><p>${esc(g.how)}</p>${ok?`<button class="soft wide" data-act="wt-close" data-id="${g.id}">Practise these</button>`:''}${g.sets.map(s=>wtSet(s,!ok)).join('')}</details>`).join('')}<button class="soft wide" data-act="wt">Back</button>`)}
+feature({id:'wt',title:'Tones inside words',group:'Listening',sub:()=>tnPass(tnVoice())?'Was it said right? And b, bp or p?':'Starts with a check of the voice',start:wtHome,act:{wt:wtHome,'wt-words':wtWords,'wt-close':b=>wtClose(b.dataset.id),'wt-list':wtList}});
+/* ---------- real voices: people reading fast-ears lines, and the page they read from. data/voices.js says what there is; tools/voices.py makes it and game/voices/ ---------- */
+// The sound is in game/voices/v1.mp3 for person 1, and v1n.mp3 for the same with street noise. Neither is in the public code, so the computer voice takes over whenever they can't be fetched.
+var vcOn=null; // what is playing now
+const vcBuf={},vcBad=new Set(),vcAt={};let vcCtx=null,vcNames={},vcAsked=0;
+const vcFile=(p,noise)=>`voices/v${p}${noise?'n':''}.mp3`, vcOk=c=>!!c&&!vcBad.has(vcFile(c.p)), vcAny=()=>(self.MORE?.voices?.clips||[]).some(vcOk);
+const vcOf=x=>vcOk(x.v)?x.v:null, vcNoise=()=>!!keep('voices.noise').on;
+const vcWho=p=>typeof vcNames[p]==='string'&&vcNames[p]?`${esc(vcNames[p])}’s voice`:'A friend’s voice';
+// The line as one of the people said it, if anybody has. k is its usual everyday form, under which progress is kept
+function vcPick(x){const v=shuffle(MORE.voices.clips.filter(c=>c.k===x.fth&&vcOk(c)))[0];if(!v)return x;const y={...x,k:x.fth,v};if(v.fth)Object.assign(y,{fth:v.fth,from:v.from,note:v.note||'',gap:[x.gap[0],v.gap,[x.gap[2],x.gap[1]].find(g=>g!==v.gap&&g!==x.gap[0])]});vcAt[y.k+' '+v.p]=y;return y}
+// First names come with the recordings, not with the code
+function vcStart(){if(vcAsked||!vcAny())return;vcAsked=1;fetch('voices/names.json').then(r=>r.ok?r.json():{}).then(n=>{vcNames=n||{};for(const e of document.querySelectorAll('.vc-who [data-p]'))e.innerHTML=vcWho(e.dataset.p)}).catch(()=>{})}
+const vcGet=u=>vcBuf[u]??=(async()=>{for(let n=0;;n++)try{const r=await fetch(u,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw 0;return await vcCtx.decodeAudioData(await r.arrayBuffer())}catch{if(n||!navigator.onLine){delete vcBuf[u];vcBad.add(u);throw new Error('no recording')}await again(0)}})();
+function vcStop(){vcOn?.stop();vcOn=null}
+// part: c careful, e everyday. Resolves when it has finished, or fails if the recording can't be had
+async function vcPlay(c,part){hush();stopMic();let end;const me=vcOn={stop(){try{this.src?.stop()}catch{}end()}},over=new Promise(r=>end=r);
+ if(!vcCtx){vcCtx=new (self.AudioContext||self.webkitAudioContext)();try{navigator.audioSession.type='playback'}catch{}} // or an iPhone on silent plays nothing
+ const awake=vcCtx.resume().catch(()=>{});let b;if(part==='e'&&vcNoise()&&!vcBad.has(vcFile(c.p,1)))b=await vcGet(vcFile(c.p,1)).catch(()=>null);
+ b??=await vcGet(vcFile(c.p));if(vcOn!==me)return;await Promise.race([awake,pause(600)]);if(vcOn!==me)return;if(vcCtx.state!=='running'){vcOn=null;return toast('Tap the speaker to hear it.')}
+ const [s,e]=c[part],g=vcCtx.createGain(),t=vcCtx.currentTime;me.src=vcCtx.createBufferSource();me.src.buffer=b;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.03);g.gain.setValueAtTime(1,t+e-s-.03);g.gain.linearRampToValueAtTime(0,t+e-s);
+ me.src.connect(g).connect(vcCtx.destination);me.src.onended=()=>{if(vcOn===me)vcOn=null;end()};me.src.start(t,s,e-s);return over}
+// Says a fast-ears line with a person's voice if there is one, or the computer's
+async function vcSay(x,part='e'){const c=vcOf(x);if(c)try{return await vcPlay(c,part)}catch{const l=document.querySelectorAll(`.vc-who[data-p="${c.p}"]`);for(const e of l)e.remove()}return say(part==='c'?x.th:x.fth)}
+const vcSpk=(x,part,big)=>{const s=spk(part==='c'?x.th:x.fth,big);return vcOf(x)?s.replace('data-act="speak"',`data-act="vc-hear" data-k="${esc(x.k+' '+x.v.p)}" data-part="${part}"`):s};
+const vcLabel=(x,tool)=>{const c=vcOf(x);return c?`<p class="vc-who" data-p="${c.p}"><span data-p="${c.p}">${vcWho(c.p)}</span>${tool&&!vcBad.has(vcFile(c.p,1))?`<button data-act="vc-noise" data-k="${esc(x.k+' '+c.p)}" aria-pressed="${vcNoise()}">With street noise</button>`:''}</p>`:''};
+
+/* the page for the person reading */
+const VC_HOW=[['อัดในห้องที่เงียบ ใช้แอปอัดเสียงในมือถือ ถือมือถือให้ห่างจากปากประมาณหนึ่งคืบ','Record in a quiet room with your phone’s voice recorder, held about a hand’s span from your mouth.'],
+ ['อ่านทีละข้อตามลำดับ ข้อละสองรอบ ไม่ต้องอ่านเลขข้อ','Go down the list in order and read each line twice. Don’t read the numbers.'],
+ ['รอบแรก อ่านช้า ๆ ชัด ๆ ตามตัวหนังสือ','First time: slowly and clearly, exactly as written.'],
+ ['รอบที่สอง พูดเหมือนคุยกับเพื่อน เร็วเท่าที่พูดจริง จะใช้คำต่างจากที่เขียนนิดหน่อยก็ได้ ตัวอย่างในบรรทัดเล็กเป็นแค่แนวทาง','Second time: the way you’d say it to a friend, at your real speed. The words can change a little. The small line is only an example.'],
+ ['เว้นประมาณสองวินาทีหลังพูดจบทุกรอบ','Leave about two seconds of silence after every reading.'],
+ ['ถ้าพูดผิด หยุดแป๊บหนึ่ง แล้วอ่านข้อนั้นใหม่ทั้งสองรอบ','If you slip, pause, then read that line again, both times.'],
+ ['เสร็จแล้วส่งไฟล์เสียงมา พร้อมข้อความยินยอมด้านล่าง','Send the recording back, with the message of agreement below.']];
+const VC_YES=['ยินยอมให้นำเสียงที่อัดนี้ไปใช้ในเกมฝึกภาษาไทยเกมนี้ คนที่เล่นเกมจะได้ยินเสียงนี้ และจะขอให้ลบออกเมื่อไรก็ได้','I agree to this recording being used in this Thai-learning game. The people who play it will hear my voice. I can ask for it to be removed at any time.'];
+const VC_NAME=['ชื่อเล่นที่ให้แสดงในเกม (ถ้าไม่อยากให้แสดงชื่อ เขียนว่า “ไม่แสดง”): ','First name or nickname to show in the game (or write “don’t show”): '];
+const vcLines=()=>MORE.voices.lines.map(k=>MORE.fast.find(x=>x.fth===k)).map(x=>({th:x.th,eg:x.kind==='rl'?'':x.fth})); // with an r or l left out, the everyday spelling only looks like a mistake
+function vcPage(){const l=vcLines(),two=([a,b])=>`<span lang="th">${a}</span><br><span class="hint">${b}</span>`;
+ sheet('voice-page','Record your voice for the game',`<div class="vc-page"><p class="lead">For a Thai friend to read aloud. Copy it and send it to them, or hand them this screen.</p><button class="go" data-act="voice-copy">Copy it to send</button>
+ <h3>${two(['วิธีอัดเสียง','How to record'])}</h3><ol>${VC_HOW.map(s=>`<li>${two(s)}</li>`).join('')}</ol>
+ <h3>${two([`${l.length} ประโยค`,`The ${l.length} lines`])}</h3><ol class="vc-lines">${l.map((x,i)=>`<li><i>${i+1}</i><b lang="th">${esc(x.th)}</b>${x.eg?`<span lang="th">กับเพื่อน เช่น ${esc(x.eg)}</span>`:''}</li>`).join('')}</ol>
+ <h3>${two(['ข้อความยินยอม','Message of agreement'])}</h3><div class="vc-yes"><p>${two(VC_YES)}</p><p>${two(VC_NAME)}</p></div><p class="hint">Copy this part into the message that comes with the recording, with the name filled in.</p><button class="soft wide" data-act="voice-yes">Copy the agreement only</button></div>`)}
+const vcAgree=()=>`${VC_YES.join('\n')}\n\n${VC_NAME.join('\n')}`;
+const vcText=()=>`วิธีอัดเสียง / How to record\n\n${VC_HOW.map((s,i)=>`${i+1}. ${s[0]}\n${s[1]}`).join('\n\n')}\n\n----------\n\n${vcLines().map((x,i)=>`${i+1}. ${x.th}${x.eg?`\n    (กับเพื่อน เช่น ${x.eg})`:''}`).join('\n\n')}\n\n----------\n\nข้อความยินยอม / Message of agreement\n\n${vcAgree()}`;
+const vcCopy=async(b,t)=>{try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{toast('Copying was blocked here. Select the text instead.')}};
+Object.assign(EXTRA,{'voice-copy':b=>vcCopy(b,vcText()),'voice-yes':b=>vcCopy(b,vcAgree()),
+ 'voice-page':async()=>{try{if(!self.MORE?.voices)sheet('wait','Record your voice for the game','<p class="lead">Fetching it…</p>');await more();vcPage()}catch{sheet('wait','Record your voice for the game','<p class="err" role="alert">That didn’t load. Check your connection and try again.</p><button class="go" data-act="voice-page">Try again</button>')}},
+ 'vc-hear':b=>vcSay(vcAt[b.dataset.k],b.dataset.part),
+ 'vc-noise':b=>{const v=!vcNoise();setKeep('voices.noise',{on:v});for(const e of document.querySelectorAll('[data-act=vc-noise]'))e.setAttribute('aria-pressed',v);vcSay(vcAt[b.dataset.k])}});
+/* ---------- say-it-first lessons: you're asked for a line, have time to say it, then hear it twice ---------- */
+// Content and the order of turns come from data/lessons.js, which tools/lesson-audio.py helps to make.
+// Saved: keep('lessons.at') {by:{lesson:turn}}, where to carry on. keep('lessons.done') {by:{lesson:times}}. keep('lessons.lock') {a:'yes'|'no',d}, whether the sound file went on with the phone locked.
+let le=null, leFile=null; // le: the lesson being spoken. leFile: the <audio> of a finished sound file
+const lePay=15, leAt=n=>keep('lessons.at').by?.[n]||0, leDone=n=>keep('lessons.done').by?.[n]||0;
+const lePut=(k,n,v)=>setKeep(k,{by:{...keep(k).by,[n]:v}}), leName=n=>`Lesson ${n}: ${MORE.lessons[n-1].t}`;
+// The turns of a lesson. A line's first turn is heard before it's asked for. "2.9" is the ninth line of lesson 2, back again.
+function leTurns(n){const seen=new Set();return MORE.lessonPlan[n-1].split(' ').map(x=>{const [l,i]=x.includes('.')?x.split('.'):[n,x],[ask,line]=MORE.lessons[l-1].l[i-1],fresh=!x.includes('.')&&!seen.has(x);seen.add(x);return {ask,line,fresh}})}
+const leNext=()=>{const l=MORE.lessons.map((x,i)=>i+1);return l.find(n=>leAt(n))||l.find(n=>!leDone(n))||l.sort((a,b)=>leDone(a)-leDone(b))[0]};
+const leScreen=()=>keep('lessons.lock').a==='no'?'Lessons need the screen on. On your phone, the sound stopped when the screen locked.':'Keep the screen on. Phones usually stop the voice when the screen locks.';
+function leStart(){const nx=leNext();
+ sheet('lessons','Say-it-first lessons',`<p class="lead">For walking, about twelve minutes each. You’re asked for something in English and have time to say it in Thai. Then you hear it twice. Each line comes back later, after longer and longer gaps.</p><button class="go" data-act="lessons-open" data-n="${nx}">${leAt(nx)?'Carry on with':'Open'} lesson ${nx}</button><p class="hint">${leScreen()}</p><h3>All lessons</h3><div class="rows">${MORE.lessons.map((x,i)=>{const n=i+1,d=leDone(n);return `<button data-act="lessons-open" data-n="${n}"><strong>${n}. ${esc(x.t)}</strong><small>${leAt(n)?`Stopped at ${leAt(n)+1} of ${leTurns(n).length}`:d?`Done ${d===1?'once':d===2?'twice':d+' times'}`:esc(x.s)}</small></button>`}).join('')}</div>`)}
+function leOpen(n){const x=MORE.lessons[n-1],at=leAt(n),f=MORE.lessonFile?.[n];
+ sheet('lesson-in',leName(n),`<p class="lead">${esc(x.s)}.</p>${canSpeak()?'':'<p class="hint">There’s no Thai voice here yet, so you’ll read the answers. You can choose a voice in the Menu, under Sound and voices.</p>'}
+ <button class="go" data-act="lessons-go" data-n="${n}">${at?`Carry on from ${at+1} of ${leTurns(n).length}`:'Start'}</button>${at?`<button class="soft wide" data-act="lessons-go" data-n="${n}" data-from="0">Start from the beginning</button>`:''}
+ <p class="hint">${leScreen()} Your answer is fine with or without ${me().end} at the end.</p>
+ ${f?`<section class="lefile"><h3>Try it with the phone locked</h3><p>This is the same lesson as one sound file. Start it, lock your phone and see if it keeps playing.</p>${f.trial?'<p class="note">This lesson uses a computer voice as a trial. Don’t copy its tones.</p>':''}${f.trial&&S.set.me==='f'?'<p class="hint">It speaks the way a man would, with khráb.</p>':''}<div id="lesound"><button class="soft wide" data-act="lessons-file" data-n="${n}">Get the sound file and play it (${f.mb} MB)</button></div><div id="leask">${leSaid()}</div></section>`:''}
+ <details class="lelines"><summary>See the lines first</summary><div class="wlist">${x.l.map(([,l])=>{const m=mineLine(l);return `<div>${spk(m.th)}<span><b>${esc(m.rom)}</b><br>${esc(m.en)} ${mineUnsure(l)}</span></div>`}).join('')}</div></details><button class="soft wide" data-act="lessons-list">All lessons</button>`)}
+
+/* the lesson, spoken line by line */
+const leGap=l=>1+.32*l.rom.split(/[\s-]+/).length; // time to think and say it: longer for a longer line
+function leGo(n,from){const q=leTurns(n);le={n,q,i:Math.min(from??leAt(n),q.length-1),run:0,on:false};
+ sheet('lesson',leName(n),`<div id="lecard"></div><div class="row3 lebtns"><button data-act="lessons-back">Back one</button><button data-act="lessons-pause" id="lepause">Pause</button><button data-act="lessons-again">Repeat</button></div><button class="soft wide" data-act="lessons-stop">Stop for now</button><p class="hint">${leScreen()} Your place is kept.</p>`);leRun()}
+function leCard(t,open){const c=$('#lecard'),l=mineLine(t.line);if(!c)return;
+ c.innerHTML=`<p class="kick center">${le.i+1} of ${le.q.length}${t.fresh?' · New':''}</p><div class="card"><p class="ans">${esc(t.fresh?l.en:t.ask)}</p><p class="note" id="lesay">${t.fresh?open?'Now you say it.':'Listen.':open?esc(l.en):'Say it in Thai.'}</p>${open?`<div class="lines">${spk(l.th)}${tapLine(l)}</div>${mineUnsure(t.line)}`:''}</div>`}
+const leBtn=()=>{const b=$('#lepause');if(b)b.textContent=le.on?'Pause':'Carry on'};
+async function leLock(m){try{const l=await navigator.wakeLock?.request('screen');le===m&&m.on?m.lock=l:l?.release()}catch{}}
+function leHalt(){const m=le;if(!m)return;m.on=false;m.run++;m.lock?.release?.().catch?.(()=>{});m.lock=null;hush()}
+async function leRun(){const m=le,run=++m.run;m.on=true;leBtn();leLock(m); // the first words must follow the tap at once, so nothing is waited for here
+ const here=()=>le===m&&m.on&&m.run===run&&screen==='lesson'&&$('#sheet').open, rest=async s=>{await waitFor(s);return here()}, voice=async t=>{await sayOn(t);if(silent())await waitFor(2);return here()};
+ for(;m.i<m.q.length;m.i++){const t=m.q[m.i],l=mineLine(t.line);lePut('lessons.at',m.n,m.i);leCard(t,0);
+  if(await sayEn(t.fresh?l.en:t.ask)===false&&here())await waitFor(1.5);if(!here())return;
+  if(!await rest(t.fresh?.5:leGap(l)))return;leCard(t,1);if(!await voice(l.th)||!await rest(t.fresh?leGap(l):.7)||!await voice(l.th)||!await rest(.9))return}
+ const n=m.n;leHalt();le=null;leFinish(n);
+ sheet('done','Lesson finished',`<p class="lead">${leName(n)} is done. Some of its lines will come back in later lessons.</p><ul class="tally"><li><strong>${MORE.lessons[n-1].l.length}</strong> lines</li><li><strong>${lePay}</strong> coins earned</li></ul>${n<MORE.lessons.length?`<button class="go" data-act="lessons-open" data-n="${n+1}">Next: ${esc(MORE.lessons[n].t.toLowerCase())}</button>`:''}<button class="soft wide" data-act="lessons-list">All lessons</button><button class="soft wide" data-act="close">Finish</button>`)}
+function leFinish(n){lePut('lessons.at',n,0);lePut('lessons.done',n,leDone(n)+1);reward(lePay);bump('drill');goalTick('lessons');save();render()}
+function lePause(){leHalt();leBtn();const s=$('#lesay');if(s)s.textContent='Paused.'}
+const leMove=d=>{leHalt();le.i=Math.max(0,le.i+d);leRun()};
+// Listening to one word of the answer stops the lesson until you carry on, so two voices never speak at once.
+$('#sheet').addEventListener('click',e=>{if(le?.on&&e.target.closest('#lecard button'))lePause()},true);
+$('#sheet').addEventListener('close',()=>{if(le){leHalt();le=null}leQuiet()});
+// Leaving the page stops the voice on most phones. The lesson waits, so nothing goes by unheard.
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(le?.on)lePause();if(leFile&&!leFile.paused)leFile.was=1}else if(leFile?.was)leAsk()});
+
+/* one finished sound file, which a locked phone may go on playing */
+function leQuiet(){if(!leFile)return;leFile.pause();leFile=null;try{navigator.mediaSession.metadata=null;for(const k of ['play','pause','seekbackward','seekforward'])navigator.mediaSession.setActionHandler(k,null)}catch{}}
+new MutationObserver(()=>{if(leFile&&!leFile.isConnected)leQuiet()}).observe($('#body'),{childList:true});
+function leFetch(n){leQuiet();hush();const a=leFile=document.createElement('audio'),box=$('#lesound'),url=`snd/lesson-${n}.mp3`,tell=t=>{const s=$('#lestate');if(s&&leFile===a)s.textContent=t};
+ a.controls=true;a.preload='auto';a.setAttribute('aria-label',leName(n));box.innerHTML='<p class="hint" id="lestate" role="status">Fetching it…</p>';box.prepend(a);
+ const go=()=>a.play().catch(e=>{if(e.name==='NotAllowedError')tell('It’s ready. Press play.')});
+ a.onplaying=()=>{tell('Playing. You can lock your phone now.');leMedia(a,n)};
+ a.onpause=()=>{if(!a.ended)tell('Stopped. Press play to go on.')};
+ // Some phones won't play a file the server can't send in parts. Then the whole file is fetched first.
+ a.onerror=async()=>{if(leFile!==a)return;try{if(a.whole)throw 0;a.whole=1;tell('Fetching it…');const r=await fetch(url);if(!r.ok)throw 0;const b=await r.blob();if(leFile!==a)return;a.src=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}));go()}
+  catch{if(leFile!==a)return;leQuiet();box.innerHTML=`<p class="err" role="alert">The sound file didn’t load. Check your connection and try again.</p><button class="soft wide" data-act="lessons-file" data-n="${n}">Try again</button>`}};
+ a.onended=()=>{tell('That’s the end of the lesson.');let s=0;for(let i=0;i<a.played.length;i++)s+=a.played.end(i)-a.played.start(i);if(s>a.duration*.8)leFinish(n);leAsk()};
+ a.src=url;go();a.focus({preventScroll:true})}
+function leMedia(a,n){const m=navigator.mediaSession;if(!m)return;try{m.metadata=new MediaMetadata({title:leName(n),artist:'Naa Dee',album:'Say-it-first lessons'});const by=d=>{if(a.seekable.length&&a.seekable.end(0)>1)a.currentTime=Math.max(0,Math.min(a.seekable.end(0),a.currentTime+d))}; // if the server can't send the file in parts, moving would start it again
+ 
+ for(const [k,f] of [['play',()=>a.play()],['pause',()=>a.pause()],['seekbackward',e=>by(-(e?.seekOffset||10))],['seekforward',e=>by(e?.seekOffset||10)]])m.setActionHandler(k,f)}catch{}}
+const leSaid=()=>({yes:'<p class="hint" role="status">You said this lesson kept playing with the screen locked. The other lessons have no sound file yet, so they need the screen on.</p>',no:'<p class="hint" role="status">Lessons need the screen on. On your phone, the sound stopped when the screen locked.</p>'}[keep('lessons.lock').a]||'');
+function leAsk(){const b=$('#leask');if(b&&!b.querySelector('button')){b.innerHTML='<p class="ask" role="status">Did it keep playing with the screen locked?</p><div class="row2"><button data-act="lessons-lock" data-v="yes">Yes</button><button data-act="lessons-lock" data-v="no">No</button></div>';b.scrollIntoView({block:'nearest'})}}
+function leLocked(b){setKeep('lessons.lock',{a:b.dataset.v,d:today()});if(leFile)leFile.was=0;$('#leask').innerHTML=leSaid();$('#body').focus({preventScroll:true})}
+
+feature({id:'lessons',title:'Say-it-first lessons',group:'Speaking',sub:()=>{const n=Object.values(keep('lessons.done').by||{}).filter(Boolean).length;return n?`${n} of 10 lessons done`:'Lessons for a walk: say it in Thai, then hear it'},start:leStart,
+ act:{'lessons-list':leStart,'lessons-open':b=>leOpen(+b.dataset.n),'lessons-go':b=>{leQuiet();leGo(+b.dataset.n,b.dataset.from===undefined?undefined:+b.dataset.from)},'lessons-pause':()=>le.on?lePause():leRun(),'lessons-back':()=>leMove(-1),'lessons-again':()=>leMove(0),'lessons-stop':()=>{const n=le.n;leHalt();le=null;leOpen(n)},'lessons-file':b=>leFetch(+b.dataset.n),'lessons-lock':leLocked}});
 /* ---------- things to do with friends: one weekly goal between you, counted in days, and short voice notes ---------- */
 // Shared with everyone who can open the game. Each person writes one document of their own in each place, named by their id, never by a name (rules: see README.md).
 //   goal/<id>   {v:1, w: Monday of the week, n: days practised in it (5 at most), pick: 3, 4 or 5 days each}. It exists only while they are in the group
@@ -1870,5 +2189,5 @@ if(FEATS.length)setTimeout(()=>more().catch(()=>{}),2500);
 setTimeout(settle1,hosted()?6000:0);
 if(hosted()){connect();
  const got=(n,f)=>service(n).then(x=>{if(x){f(x);if(screen==='sound')soundCheck();if(n==='sample'&&screen==='talks')talkMenu(...menuFor);if(n==='sample'&&screen==='chat')paintChat()}}).catch(()=>{});
- got('sample',x=>sample=x);got('tts',x=>tts=x);got('dictation',x=>dict=x)}
+ got('sample',x=>sample={json:async(...a)=>tidyReply(structuredClone(await x.json(...a)))});got('tts',x=>tts=x);got('dictation',x=>dict=x)}
 }

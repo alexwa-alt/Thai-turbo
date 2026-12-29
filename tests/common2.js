@@ -1,6 +1,6 @@
 // Everyday words, part two: what is offered next, words that do a job, and old progress. Uses a copy of the game with a few stand-in words added, so it works whatever game/common2.js holds.
 const fs=require('fs'),os=require('os'),path=require('path');const G=path.join(__dirname,'../game'),D=fs.mkdtempSync(path.join(os.tmpdir(),'nd-common2-'));process.on('exit',()=>fs.rmSync(D,{recursive:true,force:true}));
-for(const f of fs.readdirSync(G))f==='art'?fs.symlinkSync(path.join(G,f),path.join(D,f)):fs.copyFileSync(path.join(G,f),path.join(D,f));
+for(const f of fs.readdirSync(G))fs.statSync(path.join(G,f)).isDirectory()?fs.symlinkSync(path.join(G,f),path.join(D,f)):fs.copyFileSync(path.join(G,f),path.join(D,f));
 const real=fs.existsSync(D+'/common2.js');if(!real)fs.writeFileSync(D+'/common2.js','const COMMON_RANK={},COMMON_JOB=new Set();\n');
 // zz_1 is in the list at 1,100 (a word the check also asks about), zz_2 at 20, zz_3 at 2,900. zz_j and the old word c_goh do a job.
 fs.appendFileSync(D+'/common2.js',`\n{const zz=[...COMMON_JOB];COMMON_JOB.clear();COMMON_JOB.add('zz_j').add('c_goh');for(const k in COMMON_RANK)delete COMMON_RANK[k];Object.assign(COMMON_RANK,{zz_1:1069,zz_2:20,zz_3:2900,zz_j:1020,zz_4:1140,c_goh:15});

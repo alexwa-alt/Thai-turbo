@@ -35,5 +35,5 @@ if(FEATS.length)setTimeout(()=>more().catch(()=>{}),2500);
 setTimeout(settle1,hosted()?6000:0);
 if(hosted()){connect();
  const got=(n,f)=>service(n).then(x=>{if(x){f(x);if(screen==='sound')soundCheck();if(n==='sample'&&screen==='talks')talkMenu(...menuFor);if(n==='sample'&&screen==='chat')paintChat()}}).catch(()=>{});
- got('sample',x=>sample=x);got('tts',x=>tts=x);got('dictation',x=>dict=x)}
+ got('sample',x=>sample={json:async(...a)=>tidyReply(structuredClone(await x.json(...a)))});got('tts',x=>tts=x);got('dictation',x=>dict=x)}
 }

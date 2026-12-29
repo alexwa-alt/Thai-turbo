@@ -263,9 +263,62 @@ r_bpramaan|ประ/มาณ|{bp:ป}{r:ร}à-{m:ม}aa{n:ณ}|about; roughly
 r_bohraan|โบ/ราณ|{b:บ}oh-{r:ร}aa{n:ณ}|ancient
 r_witee|วิ/ธี|{w:ว}í-{t:ธ}ee|way; method
 r_tura|ธุ/ระ|{t:ธ}ú-{r:ร}á|errand; business
-r_wanpud|วัน/พุธ|{w:ว}a{n:น}-{p:พ}ú{d:ธ}|Wednesday`;
+r_wanpud|วัน/พุธ|{w:ว}a{n:น}-{p:พ}ú{d:ธ}|Wednesday
+r_wansug|วัน/ศุกร์|{w:ว}a{n:น}-{s:ศ}ù{g:ก}|Friday
+r_aagaad|อา/กาศ|aa-{g:ก}àa{d:ศ}|weather; air
+r_bpratayd|ประ/เทศ|{bp:ป}{r:ร}à-{t:ท}ây{d:ศ}|country
+r_suun|ศูนย์|{s:ศ}ǔu{n:น}|centre; zero
+r_kohtohd|ขอ/โทษ|{k:ข}ǒh-{t:ท}ôh{d:ษ}|sorry; excuse me
+r_gradaad|กระ/ดาษ|{g:ก}{r:ร}à-{d:ด}àa{d:ษ}|paper
+r_pisayd|พิ/เศษ|{p:พ}í-{s:ศ}ày{d:ษ}|special
+r_ragsaa|รัก/ษา|{r:ร}á{g:ก}-{s:ษ}ǎa|look after; treat (an illness)
+r_puuying|ผู้/หญิง|{p:ผ}ûu-{y:ญ}ǐ{ng:ง}|woman
+r_yai|ใหญ่|{y:ญ}ài|big
+r_sanyaa|สัญ/ญา|{s:ส}ǎ{n:ญ}-{y:ญ}aa|promise; contract
+r_yeebpun|ญี่/ปุ่น|{y:ญ}êe-{bp:ป}ù{n:น}|Japan
+r_paasaa|ภา/ษา|{p:ภ}aa-{s:ษ}ǎa|language
+r_paab|ภาพ|{p:ภ}âa{b:พ}|picture
+r_supaab|สุ/ภาพ|{s:ส}ù-{p:ภ}âa{b:พ}|polite
+r_puuged|ภู/เก็ต|{p:ภ}uu-{g:ก}è{d:ต}|Phuket
+r_saai|ซ้าย|{s:ซ}áai|left
+r_sam|ซ้ำ|{s:ซ}ám|again; repeated
+r_sohn|ซ่อน|{s:ซ}ôh{n:น}|hide
+r_chaachaa|ช้า/ๆ|{ch:ช}áa-cháa|slowly
+r_boiboi|บ่อย/ๆ|{b:บ}òi-bòi|often
+r_reoreo|เร็ว/ๆ|{r:ร}eo-reo|quickly
+r_baobao|เบา/ๆ|{b:บ}ao-bao|gently; quietly
+r_chan|ฉัน|{ch:ฉ}ǎ{n:น}|I (women, and in songs)
+r_cheed|ฉีด|{ch:ฉ}èe{d:ด}|spray; inject
+r_choeichoei|เฉย/ๆ|{ch:ฉ}ǒei-chǒei|just so; nothing special
+r_chugchoen|ฉุก/เฉิน|{ch:ฉ}ù{g:ก}-{ch:ฉ}ǒe{n:น}|emergency
+r_lagtaan|หลัก/ฐาน|{l:ล}à{g:ก}-{t:ฐ}ǎa{n:น}|evidence; proof
+r_puentaan|พื้น/ฐาน|{p:พ}úe{n:น}-{t:ฐ}ǎa{n:น}|basics
+r_saydtee|เศรษ/ฐี|{s:ศ}ày{d:ษ}-{t:ฐ}ěe|millionaire
+r_fai|ไฟ|{f:ฟ}ai|fire; light
+r_fang|ฟัง|{f:ฟ}a{ng:ง}|listen
+r_free|ฟรี|{f:ฟ}{r:ร}ee|free of charge
+r_gaafae|กา/แฟ|{g:ก}aa-{f:ฟ}ae|coffee
+r_fun|ฝุ่น|{f:ฝ}ù{n:น}|dust
+r_faa|ฝา|{f:ฝ}ǎa|lid
+r_fueg|ฝึก|{f:ฝ}ùe{g:ก}|practise
+r_gwaydtiaw|ก๋วย/เตี๋ยว|{g:ก}ǔay-{dt:ต}ǐaw|noodle soup
+r_godmaai|กฎ*/หมาย|{g:ก}ò{d:ฎ}-{m:ม}ǎai|law
+r_geelaa|กี/ฬา|{g:ก}ee-{l:ฬ}aa|sport
+r_mayg|เมฆ|{m:ม}ây{g:ฆ}|cloud
+r_kohng|ฆ้อง|{k:ฆ}óh{ng:ง}|gong
+r_hanloh|ฮัล/โหล|{h:ฮ}a{n:ล}-{l:ล}ǒh|hello (on the phone)
+r_hid|ฮิต|{h:ฮ}í{d:ต}|popular
+r_monggud|มง*/กุฎ|{m:ม}o{ng:ง}-{g:ก}ù{d:ฎ}|crown
+r_anggrid|อัง/กฤษ|a{ng:ง}-{g:ก}rì{d:ษ}|England; English
+r_rueduu|ฤ/ดู|rúe-{d:ด}uu|season
+r_bandid|บัณ/ฑิต|{b:บ}a{n:ณ}-{d:ฑ}ì{d:ต}|graduate
+r_greetaa|กรี/ฑา|{g:ก}{r:ร}ee-{t:ฑ}aa|athletics
+r_puutao|ผู้/เฒ่า|{p:ผ}ûu-{t:ฒ}âo|old person
+r_bpadtitin|ป*/ฏิ/ทิน|{bp:ป}à-{dt:ฏ}ì-{t:ท}i{n:น}|calendar
+r_bpadtisayd|ป*/ฏิ/เสธ|{bp:ป}à-{dt:ฏ}ì-{s:ส}ày{d:ธ}|refuse
+r_chaabpana|ฌา/ป*/น*/ส*/ถาน|{ch:ฌ}aa-{bp:ป}à-{n:น}á-{s:ส}à-{t:ถ}ǎa{n:น}|crematorium (on temple signs)`;
 
-// Symbols, in teaching order. say = what the voice reads out.
+// Symbols, in teaching order. say = what the voice reads out. Add new ones at the end: players are part-way through this order.
 const LETTERS = [
  {c:'ม', s:'m',  name:'moh máa',  say:'มอ ม้า', of:'horse', tip:'Two small loops, both on the left: one at the top, one at the bottom.'},
  {c:'า', s:'aa', name:'sà-rà aa', say:'อา', of:'', tip:'Like a walking stick. It goes after the consonant, just as you say it.', kind:'vowel'},
@@ -311,6 +364,29 @@ const LETTERS = [
  {c:'์', s:'silencing mark', name:'gaa-ran', say:'การันต์', of:'', tip:'The letter under it is not said. เบอร์ is just boe, number: the ร is silent.', kind:'silent', mark:true},
  {c:'ณ', s:'n',  name:'noh nayn', say:'ณอ เณร', of:'novice monk', tip:'Like ถ joined to the end of น. It sounds just like น but is much rarer. You’ll see it most in คุณ, khun (you).'},
  {c:'ธ', s:'t',  name:'toh tong', say:'ธอ ธง', of:'flag', tip:'A wavy top like ร, but closed into a box with no loop. It sounds just like ท but is rarer: วิธี is wí-tee, way.'},
+ // The next ten. After ๆ the words that repeat something can be read too.
+ {c:'ศ', s:'s',  name:'sǒh sǎa-laa', say:'สอ ศาลา', of:'pavilion', tip:'Like ค, with a small tail at the top right. It sounds just like ส. At the end of a word it is “d”: ประเทศ is bprà-tâyd, country.'},
+ {c:'ษ', s:'s',  name:'sǒh rue-sěe', say:'สอ ฤๅษี', of:'hermit', tip:'Like บ, with a line cut across its right side. It sounds just like ส. At the end of a word it is “d”: กระดาษ is grà-dàad, paper.'},
+ {c:'ญ', s:'y',  name:'yoh yǐng', say:'ยอ หญิง', of:'woman', tip:'A wide letter with a curl hanging underneath. It sounds just like ย: ใหญ่ is yài, big. At the end of a syllable it is “n”.'},
+ {c:'ภ', s:'p',  name:'poh sǎm-pao', say:'พอ สำเภา', of:'sailing ship', tip:'Like ถ, but the loop at its left foot faces out, not in. It sounds just like พ: ภาพ is pâab, picture.'},
+ {c:'ซ', s:'s',  name:'soh sôh', say:'ซอ โซ่', of:'chain', tip:'Like ช, but the loop at its top left has a dent. It is the “s” that often stays level or goes high: ซ้าย is sáai, left.'},
+ {c:'ๆ', s:'say it again', name:'mái yá-móg', say:'ไม้ยมก', of:'', tip:'Say the word before it once more. ช้าๆ is cháa-cháa, slowly. It has no sound of its own, so what you say depends on the word it follows.', kind:'repeat'},
+ {c:'ฉ', s:'ch (rising group)', name:'chǒh chìng', say:'ฉอ ฉิ่ง', of:'small cymbals', tip:'A round hood with one loop inside it and another at its bottom right. The same “ch” as ช, but often with a rising or low tone: ฉัน is chǎn, I.'},
+ {c:'ฐ', s:'t (rising group)', name:'tǒh tǎan', say:'ถอ ฐาน', of:'base', tip:'A small letter with a curly foot hanging under it, like a stand. It sounds just like ถ but is much rarer: หลักฐาน is làg-tǎan, evidence.'},
+ {c:'ฟ', s:'f',  name:'foh fan', say:'ฟอ ฟัน', of:'tooth', tip:'Like พ, with its right side stretched up tall: ไฟ is fai, fire or a light.'},
+ {c:'ฝ', s:'f (rising group)', name:'fǒh fǎa', say:'ฝอ ฝา', of:'lid', tip:'Like ผ, with its right side stretched up tall. The same “f” as ฟ, but often with a rising or low tone: ฝุ่น is fùn, dust.'},
+ // The last eleven, commonest first. see: you learn to recognise these, never to write them.
+ {c:'๋', s:'fourth tone mark', name:'mái jàd-dtà-waa', say:'ไม้จัตวา', of:'', tip:'A small cross above the consonant. The tone rises: ก๋วยเตี๋ยว is gǔay-dtǐaw, noodle soup.', kind:'tone', mark:true, see:1},
+ {c:'๊', s:'third tone mark', name:'mái dtree', say:'ไม้ตรี', of:'', tip:'A squiggle above the consonant with a tail on its right. The tone is high: โต๊ะ is dtó, table.', kind:'tone', mark:true, see:1},
+ {c:'ฬ', s:'l',  name:'loh jù-laa', say:'ลอ จุฬา', of:'kite', tip:'Like พ, with a curl at the top right. It sounds just like ล: กีฬา is gee-laa, sport.', see:1},
+ {c:'ฆ', s:'k',  name:'koh rá-kang', say:'คอ ระฆัง', of:'bell', tip:'Like ม, but the loop at its top left has a dent. It sounds just like ค: เมฆ is mâyg, cloud.', see:1},
+ {c:'ฮ', s:'h',  name:'hoh nóg-hûug', say:'ฮอ นกฮูก', of:'owl', tip:'Like อ, with a curl on top. The same “h” as ห, but often level or high: ฮิต is híd, popular.', see:1},
+ {c:'ฎ', s:'d',  name:'doh chá-daa', say:'ดอ ชฎา', of:'dancer’s crown', tip:'Its foot curls back underneath. It sounds just like ด. You’ll see it most in กฎหมาย, gòd-mǎai, law.', see:1},
+ {c:'ฤ', s:'rue or ri', name:'dtua rúe', say:'ตัวรึ', of:'', tip:'Like ถ with a tail that drops below the line. It is an “r” and its vowel in one: ฤดู is rúe-duu, season, and อังกฤษ is ang-grìd, English.', kind:'vowel', see:1},
+ {c:'ฑ', s:'t',  name:'toh mon-toh', say:'ทอ มณโฑ', of:'Montho, a queen in an old story', tip:'Like ท, but its loop has a dent. Usually “t”, but in บัณฑิต it is “d”: ban-dìd, graduate.', see:1},
+ {c:'ฒ', s:'t',  name:'toh pûu-tâo', say:'ทอ ผู้เฒ่า', of:'old man', tip:'A wide letter that starts like ต, with a dent in the top. It sounds just like ท: ผู้เฒ่า is pûu-tâo, old person.', see:1},
+ {c:'ฏ', s:'dt', name:'dtoh bpà-dtàg', say:'ตอ ปฏัก', of:'goad', tip:'Like ฎ, but its foot has an extra kink. It sounds just like ต: ปฏิทิน is bpà-dtì-tin, calendar.', see:1},
+ {c:'ฌ', s:'ch', name:'choh choe', say:'ชอ เฌอ', of:'tree', tip:'Easy to take for ณ. It sounds just like ช. You may see it at a temple: ฌาปนสถาน is chaa-bpà-ná-sà-tǎan, crematorium.', see:1},
 ];
 
 const SPELLING = `Romanisation rules (follow exactly):
@@ -318,4 +394,5 @@ const SPELLING = `Romanisation rules (follow exactly):
 - syllable-final stops are b, d, g: gàb, dtòhg, sùg, bàad, mâag.
 - long vowels: aa, ee, uu, oh (both โ and long ออ), ae. ue for อึ/อือ, oe for เออ, ai, ao, aaw (kâaw), aai.
 - ALWAYS mark tones on the vowel: à low, â falling, á high, ǎ rising, nothing for mid. Hyphens join syllables of one word; spaces separate words.
-- examples: ข้าว kâaw, ที่ têe, ได้ dâai, ไหม mái, ผมไม่มี phǒm mâi mee, เท่าไหร่ tâo-rài, ใกล้ glâi.`;
+- examples: ข้าว kâaw, ที่ têe, ได้ dâai, ไหม mái, ผมไม่มี phǒm mâi mee, เท่าไหร่ tâo-rài, ใกล้ glâi, ขอ kǒh, ขอบคุณ kòhb-khun, เปิด bpòed, สี sěe.
+- NEVER write ph, th or kh (except the words listed above), ɔ, ɛ, ə, ʉ, ii or oo, and never end a syllable in p, t or k.`;
