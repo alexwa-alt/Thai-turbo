@@ -1,0 +1,10 @@
+/* Claude's romanisation, put into the game's own spelling: kʰɔ̌ɔ or khǒo becomes kǒh. The rules are in SPELLING (game/words.js), which Claude is sent too, but it slips */
+// Works a syllable at a time and leaves alone anything already spelt our way. "oo" is ดู in some spellings and ขอ in others, so the few common duu words are listed.
+const TR_KEEP=/^(phom|khun|khon|kha)$/, TR_ONE={khrab:'khrab',khrap:'khrab',khrob:'khrab',khrop:'khrab',krap:'khrab',krub:'khrab',khrub:'khrab',yoo:'yuu',doo:'duu',roo:'ruu',khroo:'kruu',raw:'rao',kaw:'kao',khaw:'kao',aw:'ao',gaw:'goh',kor:'koh',khor:'koh',looei:'loei',looy:'loei',loey:'loei',leo:'laew',laeo:'laew',laaw:'laew',jer:'joe',ter:'toe',ther:'toe',iig:'iig',iik:'iig',eek:'iig',eeg:'iig',kun:'khun'};
+function tidySyl(s){const d=s.normalize('NFD'),tone=(d.match(/[\u0300\u0301\u0302\u030c]/)||[''])[0],b0=d.replace(/[\u0300-\u036f]/g,'').toLowerCase();let b=b0;if(TR_KEEP.test(b))return s;
+ if(TR_ONE[b])b=TR_ONE[b];else b=b.replace(/[ʉɯɨ]+/g,'ue').replace(/uea?a/,'uea').replace(/ɔ+(?=[iy]$)/,'o').replace(/ɔ+/g,'oh').replace(/ɛ+/g,'ae').replace(/[əɤ]+/g,'oe').replace(/ŋ/g,'ng').replace(/ʰ/g,'h')
+  .replace(/^(p|t|k)h(?=[a-z])/,'$1').replace(/^b?phr/,'pr').replace(/ii/g,'ee').replace(/oo(?=[iy]$)/,'o').replace(/oo/g,'oh').replace(/a?aw(?=[bdgptkmn])/,'oh').replace(/or(?=[bdgptkmn])/,'oh').replace(/aaae|aae/,'ae').replace(/aeo$/,'aew')
+  .replace(/p$/,'b').replace(/t$/,'d').replace(/k$/,'g');
+ if(b===b0)return s;const i=b.search(/[aeiou]/);if(i<0)return s;const out=(b.slice(0,i+1)+tone+b.slice(i+1)).normalize('NFC');return /^\p{Lu}/u.test(s)?out[0].toUpperCase()+out.slice(1):out}
+const tidyRom=t=>String(t).normalize('NFC').replace(/[\p{L}\p{M}ʰ]+/gu,s=>/[^\p{Script=Latin}\p{M}ʰ]/u.test(s)||/[fvxqz].*[a-z]{4}|^[a-z]{7,}$/i.test(s)?s:tidySyl(s));
+const tidyReply=x=>{if(Array.isArray(x))x.forEach(tidyReply);else if(x&&typeof x==='object')for(const k in x)if(k==='rom'&&typeof x[k]==='string')x[k]=tidyRom(x[k]);else tidyReply(x[k]);return x};

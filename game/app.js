@@ -107,7 +107,7 @@ const fresh=(due=now())=>({...pack(FSRS.createEmptyCard(new Date(due)))});
 // A device whose clock ran ahead leaves reviews dated later than now. Those count as just done. A card without usable figures starts again.
 function grade(k,r){let c=S.cards[k]&&unpack(S.cards[k]);const t=new Date();if(c?.state&&!(c.stability>0&&c.difficulty>0))c=null;if(c?.last_review>t)c.last_review=t;S.cards[k]=pack((S.set.light?LIGHT:F).next(c||FSRS.createEmptyCard(),t,r).card)}
 const parts=k=>{const i=k.lastIndexOf('.');return [k.slice(0,i),k.slice(i+1)]};
-const live=k=>{const [id,s]=parts(k),x=SKILLS[s];return x?on(x.feat)&&!!self.MORE&&x.live(id):SYM.has(s)?LETTERS.some(l=>l.c===id&&rungs(l).includes(s)):s==='lword'?!!BY[id]:s==='fix'?S.fixes[id]&&!S.fixes[id].gone:!!word(id)&&!S.mine[id]?.gone};
+const live=k=>{const [id,s]=parts(k),x=SKILLS[s];return x?on(x.feat)&&!!self.MORE&&x.live(id):SYM.has(s)?LETTERS.some(l=>l.c===id&&rungs(l).includes(s)):s==='lword'?!!BY[id]:s==='fix'?S.fixes[id]&&!S.fixes[id].gone:!!word(id)&&!S.mine[id]?.gone&&!(isJob(id)&&(s==='hear'||s==='say'))};
 const due=()=>Object.keys(S.cards).filter(k=>(S.cards[k].due<=now()||S.cards[k].t>now()+DAY)&&live(k)).sort((a,b)=>S.cards[a].due-S.cards[b].due);
 
 /* ---------- script ---------- */
@@ -190,7 +190,7 @@ const closeSheet=()=>$('#sheet').close();
 function reward(n){S.earn+=n}
 
 /* ---------- the farm ---------- */
-const stageOf=id=>{const s=Math.max(...['hear','say'].map(k=>S.cards[id+'.'+k]?.stability||0));return s>14?3:s>3?2:1};
+const stageOf=id=>{const s=Math.max(...['hear','say','job'].map(k=>S.cards[id+'.'+k]?.stability||0));return s>14?3:s>3?2:1};
 function plots(){const d=new Set(due().map(k=>parts(k)[0]));const mine=allWords().filter(w=>S.cards[w.id+'.hear']||S.cards[w.id+'.say']);
  const t=id=>Math.max(S.cards[id+'.hear']?.t||0,S.cards[id+'.say']?.t||0);
  const a=mine.sort((x,y)=>d.has(y.id)-d.has(x.id)||t(y.id)-t(x.id)).slice(0,12).map(w=>({id:w.id,stage:stageOf(w.id),thirsty:d.has(w.id),label:w.rom}));
@@ -204,7 +204,7 @@ const sceneView=()=>{const q=quest(),st=q&&qStep();return {plots:plots(),letters
  tag:id=>{const w=BY[id];if(hunt||!(S.intro[id]||S.cards[id+'.hear']))return null;return {html:sign(id),w:Math.max(44,tokens(w).reduce((n,x)=>n+[...x.t.normalize('NFC')].reduce((k,c)=>k+(/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/.test(c)?0:/[\u0e00-\u0e7f]/.test(c)?13.8:10.5),0),0)+16)}}}};
 // Redraws a part of the page only if it has changed, so what you were pointing at, and its animation, carries on.
 const put=(el,h)=>{if(el.was!==h){el.was=h;el.innerHTML=h}};
-function render(){stillSet=S.set.still;speakAs();unlockReads();const home=place==='home';document.body.classList.remove('booting');if(!home)sprites(2).catch(()=>{});$('#home').hidden=!home;$('#places').hidden=$('.pan').hidden=$('.trim').hidden=home;paintHome();
+function render(){stillSet=S.set.still;speakAs();unlockReads();jwMove();const home=place==='home';document.body.classList.remove('booting');if(!home)sprites(2).catch(()=>{});$('#home').hidden=!home;$('#places').hidden=$('.pan').hidden=$('.trim').hidden=home;paintHome();
  if(!home){const sv=sceneView();put($('#scene .fg'),place==='farm'?farmSVG(sv):placeSVG(place,sv,bought(place).map(h=>[h.id,...h.at])));paintLive($('#scene .live'),LIVE[place]||PANES[place]?place:'',isNight()||sv.mood==='fair'&&place==='temple');arrive(place);$('#scene').className=(place==='farm'?isNight()?'farm night':'farm':'')+(hunt?' hunting':'');$('#scene').style.backgroundImage=backdropOf(place,sv.mood)}else{lastPlace='home';paintLive($('#scene .live'),'')}
  put($('#places'),home?'':`<button data-act="area" data-id="${areaOf(place)}" class="back"><b>${AREAS[areaOf(place)].name}</b><small>${AREAS[areaOf(place)].rom}</small></button>`+placesIn(areaOf(place)).map(p=>`<button data-act="go" data-id="${p.id}" ${p.id===place?'aria-current="page"':''}><b>${p.name}</b><small>${p.rom}</small></button>`).join(''));
  paintHunt();paintVisit();paintQuest();paintTale();
@@ -261,7 +261,7 @@ Object.assign(EXTRA,{flag:b=>{addTutor(b.dataset);b.outerHTML='<span class="unch
  switches:()=>switches(),'switch':b=>{setS('off_'+b.dataset.id,on(b.dataset.id)?1:0);switches()}});
 const txt=x=>typeof x==='function'?x():x||'';
 const hereFor=p=>self.MORE?FEATS.filter(f=>on(f.id)&&f.here?.(p)):[];
-const GROUPS=['Words','Listening','Reading','Conversation','Speaking','Your progress'], TRY=['common','read','who','fast','signs','count','small','tones','family','tell','walk','together','formal','wt','rp'];
+const GROUPS=['Words','Listening','Reading','Conversation','Speaking','Your progress'], TRY=['common','read','who','fast','signs','count','small','tones','family','tell','walk','together','formal','wt','rp','lessons','cafe','gaps'];
 // One suggestion, so nobody has to choose from the whole list: the activity left alone the longest.
 const nextTry=l=>{const o=keep('try');return TRY.map(id=>l.find(f=>f.id===id)).filter(Boolean).sort((a,b)=>(o[a.id]||0)-(o[b.id]||0))[0]};
 function practice(p){const row=(f,s)=>`<button data-act="feat" data-id="${f.id}"${p?` data-p="${p}"`:''}><strong>${f.title}</strong><small>${s}</small></button>`;
@@ -305,7 +305,7 @@ const bringBack=b=>{const th=b.querySelector('[lang=th]')?.textContent;if(!th||b
 
 // Listen first. The line stays hidden until asked for. shownLine remembers it while the screen is redrawn.
 let shownLine='';
-const listenFirst=(l,open)=>on('listen')&&S.set.lvl!=='new'&&!open&&!silent()&&shownLine!==l.th?`<div class="lf"><button class="link" data-act="show-line" data-th="${esc(l.th)}">Show the words</button><div hidden>${subs(l,1)}</div></div>`:subs(l,open||shownLine===l.th);
+const listenFirst=(l,open)=>on('listen')&&S.set.lvl!=='new'&&!open&&!silent()&&shownLine!==l.th?`<div class="lf"><button class="link" data-act="show-line" data-th="${esc(l.th)}">Show the words</button><div hidden>${subs(l,S.set.subs!=='hard')}</div></div>`:subs(l,open||shownLine===l.th&&S.set.subs!=='hard');
 EXTRA['show-line']=b=>{shownLine=b.dataset.th;b.nextElementSibling.hidden=false;b.remove()};
 
 // Another sentence each time a word comes round. MORE.ex rows: word id|Thai|romanised|English
@@ -321,12 +321,13 @@ function nudge(p,k){if(!on('nudge')||day().nudged||due().length<PLENTY)return fa
 EXTRA['meet-anyway']=()=>startMeet(...wanted);
 /* ---------- home screen and visits: every place is open from the start ---------- */
 // A word can be useful in several places. It is introduced in whichever one you reach first and counts as met in all of them.
-const known=id=>!!(S.intro[id]||S.cards[id+'.hear']||S.cards[id+'.say']);
-const inPlace=(w,p)=>w.isNew&&(w.place===p||!!ALSO[p]?.includes(w.id));
+// Words shown to be known in "Where are my gaps?" count too, so nobody is asked to learn them.
+const known=id=>!!(S.intro[id]||S.cards[id+'.hear']||S.cards[id+'.say']||gapKnown(id));
+const inPlace=(w,p)=>w.isNew&&(w.place===p&&!later(w)||!!ALSO[p]?.includes(w.id));
 const expose=(id,p)=>{const s=S.seen[id]??={};s[p]=(s[p]||0)+1};
 const homeOf=id=>{const p=Object.keys(S.seen[id]||{})[0];return p||(BY[id]?.isNew?BY[id].place:'')}; // where you met it first
-const fromWhere=id=>{const p=homeOf(id);return p?`met ${placeAt(p)}`:'one of your starter words'};
-function introduce(w,p){const met=known(w.id);if(!S.intro[w.id]){S.intro[w.id]=now();bump('new')}for(const s of ['hear','say'])S.cards[`${w.id}.${s}`]??=fresh(s==='say'?now()+10*MIN:now());expose(w.id,p||w.place);if(w.isNew&&!met)progress('meet',p||w.place)} // a word you had already met never counts as a new one
+const fromWhere=id=>{const p=homeOf(id);return !S.seen[id]&&gapKnown(id)?'you knew it already':p?`met ${placeAt(p)}`:'one of your starter words'};
+function introduce(w,p){const met=known(w.id);if(!S.intro[w.id]){S.intro[w.id]=now();bump('new')}for(const s of skillsOf(w.id))S.cards[`${w.id}.${s}`]??=fresh(s==='say'?now()+10*MIN:now());expose(w.id,p||w.place);if(w.isNew&&!met)progress('meet',p||w.place)} // a word you had already met never counts as a new one
 const linksOf=id=>LINKS.filter(g=>g.m.some(x=>x.id===id)), knownIn=g=>g.m.filter(x=>known(x.id));
 const linked=w=>linksOf(w.id).some(g=>g.m.some(x=>x.id!==w.id&&known(x.id)));
 const similarAt=p=>LINKS.filter(g=>knownIn(g).length>1&&(!p||g.m.some(x=>known(x.id)&&inPlace(BY[x.id],p))));
@@ -352,7 +353,7 @@ function goPlace(id){hunt=null;if(S.set.last!==id){S.set={...S.set,last:id};save
 // What you can do in this place. The first thing not yet done today is marked as next.
 function paintVisit(){const el=$('#visit');el.hidden=place==='home'||!!hunt;if(el.hidden)return put(el,'');
  const who=hostOf(place),all=placeWords(place).length,n=metIn(place),left=all-n,sim=similarAt(place).length,old=placeWords(place).filter(w=>known(w.id)&&homeOf(w.id)!==place),hosts=[...new Set(TALKS.filter(t=>!t.story).map(t=>t.who))].filter(x=>PEOPLE[x].place===place);
- const acts=[left&&['meet','Meet new words',`${left} left here, ${Math.min(5,left)} at a time`],['hunt','Find things','Hear a word, then tap it'],HOUSE.has(place)&&['where','Where is it?','Listen, then look in the right spot'],HOUSE.has(place)&&['fault','What’s broken?','Look, then say what’s wrong'],['talk',hosts.length>1?'Talk to someone':`Talk to ${esc(PEOPLE[hosts[0]].name)}`,'Role-play in Thai'],SELLS[who]&&['order','Fill orders','Hear an order, count it out'],sim&&['similar','Compare similar words',`${sim} ${sim>1?'sets':'set'} you know`],hereFor(place).length&&['more','More practice here',hereFor(place).map(f=>f.title).slice(0,3).join(', ')],SELLER[place]&&['shop','Shop for your home',toBuy(place).length?`Spend your ${coins()} coins, in Thai`:'You’ve bought everything here']].filter(Boolean),next=taleStarted()?taleHere()&&acts.find(a=>a[0]===taleStep()?.t):acts.find(a=>!/^(shop|more)$/.test(a[0])&&!did(a[0],place)); // while a story is running, only the story says what is next
+ const acts=[left&&['meet','Meet new words',`${left} left here, ${Math.min(5,left)} at a time`],['hunt','Find things','Hear a word, then tap it'],HOUSE.has(place)&&['where','Where is it?','Listen, then look in the right spot'],HOUSE.has(place)&&['fault','What’s broken?','Look, then say what’s wrong'],['talk',hosts.length>1?'Talk to someone':`Talk to ${esc(PEOPLE[hosts[0]].name)}`,'Role-play in Thai'],serving(who)&&['order','Fill orders','Hear an order, count it out'],sim&&['similar','Compare similar words',`${sim} ${sim>1?'sets':'set'} you know`],hereFor(place).length&&['more','More practice here',hereFor(place).map(f=>f.title).slice(0,3).join(', ')],SELLER[place]&&['shop','Shop for your home',toBuy(place).length?`Spend your ${coins()} coins, in Thai`:'You’ve bought everything here']].filter(Boolean),next=taleStarted()?taleHere()&&acts.find(a=>a[0]===taleStep()?.t):acts.find(a=>!/^(shop|more)$/.test(a[0])&&!did(a[0],place)); // while a story is running, only the story says what is next
  put(el,`<div class="who">${FACE(who)}<div><h3>${esc(placeAt(place).replace(/^./,c=>c.toUpperCase()))}</h3><small>${esc(PLACES.find(p=>p.id===place).here||'with '+hosts.map(h=>PEOPLE[h].name).join(' and '))} · ${n} of ${all} words met</small></div></div>
  <div class="todo">${acts.map(a=>`<button data-act="${a[0]==='similar'?'similar-here':'visit-'+a[0]}" class="${a===next?'next':''}"><strong>${a[1]}</strong><small>${a[0]!=='shop'&&did(a[0],place)?'✓ Done today'+(a[0]==='meet'?`, ${left} left`:''):a[2]}</small>${a===next?'<i>Next</i>':''}</button>`).join('')}</div>
  ${old.length?`<details class="old"><summary>You already know ${old.length} of these words from elsewhere</summary><p>${old.map(w=>`${esc(w.rom)} <small>(${fromWhere(w.id)})</small>`).join(', ')}</p></details>`:''}`)}
@@ -360,8 +361,8 @@ const level=()=>{const n=WORDS.filter(w=>known(w.id)).length;return S.q.q>6||n>1
 const placeName=id=>id==='farm'?'farm':id==='common'?'everyday words':PLACES.find(p=>p.id===id).name.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase());
 const placeAt=id=>id==='common'?'among the everyday words':PLACES.find(p=>p.id===id).at||(id==='farm'?'on the farm':`at the ${placeName(id)}`);
 const need=s=>s.n||1;
-const stepText=s=>s.t==='meet'?`Learn ${s.n} ${s.n===1?'word':'words'} for the ${placeName(s.place).replace(/^your /,'')}`:s.t==='hunt'?`Find ${s.n} things ${placeAt(s.place)}`:s.t==='talk'?`Talk to ${PEOPLE[TALKS.find(t=>t.id===s.id).who].name}: ${TALKS.find(t=>t.id===s.id).goal}`:s.t==='order'?`Fill ${s.n} orders for ${PEOPLE[s.who].name}`:s.t==='letter'?'Learn one Thai symbol':s.t==='where'?`Listen, and find lost things ${placeAt(s.place)}`:s.t==='fault'?`Say what’s broken ${placeAt(s.place)}`:s.t==='shop'?'Buy something for your flat':`Review ${s.n} words`;
-const stepVerb={meet:'Meet the words',hunt:'Start looking',talk:'Start talking',order:'Take the orders',letter:'Learn a symbol',water:'Start reviewing',where:'Start listening',fault:'Take a look',shop:'Go shopping'};
+const stepText=s=>STEPS[s.t]?STEPS[s.t].text(s):s.t==='meet'?`Learn ${s.n} ${s.n===1?'word':'words'} for the ${placeName(s.place).replace(/^your /,'')}`:s.t==='hunt'?`Find ${s.n} things ${placeAt(s.place)}`:s.t==='talk'?`Talk to ${PEOPLE[TALKS.find(t=>t.id===s.id).who].name}: ${TALKS.find(t=>t.id===s.id).goal}`:s.t==='order'?`Fill ${s.n} orders for ${PEOPLE[s.who].name}`:s.t==='letter'?'Learn one Thai symbol':s.t==='where'?`Listen, and find lost things ${placeAt(s.place)}`:s.t==='fault'?`Say what’s broken ${placeAt(s.place)}`:s.t==='shop'?'Buy something for your flat':`Review ${s.n} words`;
+const stepVerb={meet:'Meet the words',hunt:'Start looking',talk:'Start talking',order:'Take the orders',letter:'Learn a symbol',water:'Start reviewing',where:'Start listening',fault:'Take a look',shop:'Go shopping',words:'Meet the words',scene:'Choose what to say',read:'Open the notebook'};
 let qNews='';
 // Some steps may already be satisfied when you reach them, such as words met earlier.
 function settle(){const s=qStep();if(!s)return;if(s.t==='meet')S.q.n=Math.max(S.q.n,metIn(s.place));if(s.t==='letter'&&nextLetter()<0)S.q.n=need(s);
@@ -375,13 +376,14 @@ function paintQuest(){const q=quest(),el=$('#quest');if(hunt||place==='home'||CI
  put(el,`${FACE(q.who)}<div><small>Quest ${S.q.q+1} of ${QUESTS.length}: ${esc(q.title)}</small><strong>${S.q.s<0?`${esc(PEOPLE[q.who].name)} needs you`:done?`Go back to ${esc(PEOPLE[q.who].name)}`:esc(stepText(s))}</strong><span class="pips" aria-label="${Math.max(0,S.q.s)} of ${q.steps.length} steps done">${q.steps.map((_,i)=>`<i class="${i<S.q.s?'did':''}"></i>`).join('')}${s&&need(s)>1?`<em>${S.q.n}/${need(s)}</em>`:''}</span></div><button data-act="quest">${S.q.s<0?'Hear them out':done?'Finish quest':stepVerb[s.t]}</button><button class="qlog" data-act="quest-log">Quest log</button>`)}
 const lineBox=(who,l,o={})=>`<div class="them">${FACE(who)}<div><div class="lines">${spk(l.th)}${o.first?listenFirst(l):subs(l,o.open)}</div>${o.en?`<p>${esc(l.en)}</p>`:`<div class="peeks"><button data-act="flip" data-t="${esc(l.en)}">English</button></div>`}</div></div>`;
 const silent=()=>!canSpeak()||audioFailed;
-const subs=(l,open)=>S.set.subs||open||silent()?tapLine(l,S.set.tapped?'':'<span class="hint tip">Tap any word for its meaning</span>'):'<span class="hint">Listen first</span>';
+const subs=(l,open)=>S.set.subs==='hard'&&!open&&!silent()?hardLine(l):S.set.subs||open||silent()?tapLine(l,S.set.tapped?'':'<span class="hint tip">Tap any word for its meaning</span>'):'<span class="hint">Listen first</span>';
 // Romanised lines you can tap word by word. The meaning appears under the line; the rest stays in Thai.
 const wkey=t=>t.normalize('NFC').toLowerCase();
 const DICT={}, addGloss=l=>{for(const [r,th,en] of l){const a=DICT[wkey(r)]??=[];if(!a.some(x=>x.th===th))a.push({th,en})}}, glossRows=t=>t.trim().split('\n').filter(Boolean).map(x=>x.split('|'));
 addGloss([...glossRows(GLOSS),...RW.map(w=>[w.rom,w.th,w.en]),...glossRows(COMMON_GLOSS),...glossRows(TRIP_GLOSS)]);
 const asked={}; // meanings Claude has looked up, by Thai line: a map of word to meaning
-const tapLine=(l,tip='')=>`<div class="taps" data-th="${esc(l.th)}" data-rom="${esc(l.rom)}" data-en="${esc(l.en||'')}"><b class="sub">${String(l.rom).split(/(\s+)/).map(t=>{const m=t.match(/^([^\p{L}]*)(\p{L}[\p{L}\p{M}'’-]*?)([^\p{L}\p{M}]*)$/u);if(!m)return esc(t);const s=l.plain?'':inScript(wkey(m[2]),l.th);return `<span class="nb">${esc(m[1])}<button class="w${s?' th':''}" data-act="gloss" aria-expanded="false"${s?` data-k="${esc(m[2])}" aria-label="${esc(m[2])}"`:''}>${s?`<span lang="th">${esc(s)}</span>${scriptWord(s,l.th)?`<small>${esc(m[2])}</small>`:''}`:esc(m[2])}</button>${esc(m[3])}</span>`}).join('')}</b><p class="gl" role="status" hidden></p>${tip}</div>`;
+const wordBtn=(t,l)=>{const s=l.plain?'':inScript(wkey(t),l.th);return `<button class="w${s?' th':''}" data-act="gloss" aria-expanded="false"${s?` data-k="${esc(t)}" aria-label="${esc(t)}"`:''}>${s?`<span lang="th">${esc(s)}</span>${scriptWord(s,l.th)?`<small>${esc(t)}</small>`:''}`:esc(t)}</button>`};
+const tapLine=(l,tip='')=>`<div class="taps" data-th="${esc(l.th)}" data-rom="${esc(l.rom)}" data-en="${esc(l.en||'')}"><b class="sub">${String(l.rom).split(/(\s+)/).map(t=>{const m=t.match(/^([^\p{L}]*)(\p{L}[\p{L}\p{M}'’-]*?)([^\p{L}\p{M}]*)$/u);if(!m)return esc(t);return `<span class="nb">${esc(m[1])}${l.dash?.(m[2])||wordBtn(m[2],l)}${esc(m[3])}</span>`}).join('')}</b><p class="gl" role="status" hidden></p>${tip}</div>`;
 function meaning(k,th){let left=th;const hit=[];for(const x of DICT[k]||[])if(left.includes(x.th)){hit.push(x.en);left=left.split(x.th).join(' ')}return [...new Set(hit)].join(' / ')||asked[th]?.[k]||Object.values(S.mine).find(m=>!m.gone&&wkey(m.rom)===k&&th.includes(m.th))?.en||''}
 async function lookUp(d){const {th,rom,en}=d;if(asked[th]?.then)return asked[th];
  const need=[...new Set([...rom.matchAll(/\p{L}[\p{L}\p{M}'’-]*/gu)].map(m=>wkey(m[0])))].filter(k=>!meaning(k,th));
@@ -403,14 +405,14 @@ async function gloss(b){const box=b.closest('.taps'),out=box.querySelector('.gl'
 // A tapped word can go straight into your reviews, with the line you met it in. Names and little words like ná have no English to practise from.
 const tapped=(k,th)=>RW.find(w=>wkey(w.rom)===k&&th.includes(w.th))||(DICT[k]||[]).find(x=>th.includes(x.th)&&!/^\(|name\)$|surprise|emphasis/.test(x.en));
 function keepWord(b){const d={...b.closest('.taps').dataset},el=b.closest('.taps').querySelector('.w[aria-expanded=true]'),x=el&&tapped(wkey(wordOf(el)),d.th);if(!x)return;
- const w=x.id?x:allWords().find(m=>m.th===x.th),soon=id=>{for(const s of ['hear','say']){const k=id+'.'+s,c=S.cards[k];S.cards[k]=c?{...c,due:Math.min(c.due,now()),t:now()}:fresh()}};let t='It will come up in your next review.';
+ const w=x.id?x:allWords().find(m=>m.th===x.th),soon=id=>{for(const s of skillsOf(id)){const k=id+'.'+s,c=S.cards[k];S.cards[k]=c?{...c,due:Math.min(c.due,now()),t:now()}:fresh()}};let t='It will come up in your next review.';
  if(w&&known(w.id)){soon(w.id);t='You’ve met this one, so it will come round again soon.'}else if(w)introduce(w,place==='home'?w.place:place);
  else{const id='m'+now();S.mine[id]={th:x.th,rom:wordOf(el),en:x.en,ex:d.th,exr:d.rom,exe:d.en,t:now()};S.intro[id]=now();S.cards[id+'.hear']=fresh();S.cards[id+'.say']=fresh(now()+10*MIN)}
  save();b.outerHTML=`<span class="hint">${t}</span>`}
 function askLine(b){const d=b.closest('.taps').dataset;if(!Object.values(S.tutor).some(x=>!x.gone&&x.th===d.th))addTutor(d);b.outerHTML='<span class="hint">On your tutor list, in the menu.</span>'}
 // The line a word came from, with the word left out. It helps for the first few goes, then you're on your own.
 const gapLine=w=>w.mine&&w.exr&&(S.cards[w.id+'.say']?.reps||0)<3?`<p class="note"><b>${w.exr.split(/(\s+)/).map(t=>wkey(t.replace(/[^\p{L}\p{M}'’-]/gu,''))===wkey(w.rom)?'____':esc(t)).join('')}</b><br>${esc(w.exe)}</p>`:'';
-const subBtn=()=>`<button class="link" data-act="subs" aria-pressed="${S.set.subs}">Romanised subtitles: ${S.set.subs?'on':'off'}</button>`;
+const subBtn=()=>`<button class="link" data-act="subs" >Romanised subtitles: ${S.set.subs==='hard'?'new and hard words only':S.set.subs?'on':'off'}</button>`;
 function travel(id){if(hunt&&hunt.p!==id)hunt=null;place=id;render()} // a search ends when something else takes you away from its picture
 function questGo(){const q=quest();if(!q)return errandSheet();settle();qNews='';const s=qStep();
  if(S.q.s<0){travel(PEOPLE[q.who].place);sheet('quest',q.title,`<p class="lead">${esc(q.story)}</p>${lineBox(q.who,q.intro)}<h3>What to do</h3>${steps(q,-1)}<p class="hint">Reward: ${q.coins} coins.</p><button class="go" data-act="quest-start">I’ll help</button>`);say(q.intro.th);return}
@@ -437,19 +439,19 @@ for(const p in TRIP_ALSO)ALSO[p]=[...new Set([...(ALSO[p]||[]),...TRIP_ALSO[p]])
 for(const x of STORIES)x.eps=x.chapters.flatMap((c,ch)=>c.village?[{id:'village',village:true,ch,steps:[]}]:c.eps.map(e=>({...e,ch})));
 const toDo=x=>(S.st[x.id]?.e||0)<x.eps.length, TALE=()=>STORIES.find(x=>x.id===S.set.story&&toDo(x))||STORIES.find(toDo)||null; // the story you picked in the Menu, or else the first one not finished
 const epAt=e=>e.at||PEOPLE[e.who].place;
-const taleP=()=>S.st[TALE()?.id]||null, taleStarted=()=>!!taleP()&&!S.set.storyOff, taleEp=()=>TALE()?.eps[taleP()?.e||0]||null;
+const taleP=()=>S.st[TALE()?.id]||null, taleStarted=()=>!!taleP()&&!S.set.storyOff&&!taleWait(), taleEp=()=>TALE()?.eps[taleP()?.e||0]||null;
 const taleStep=()=>{const p=taleP();return p?p.alt||taleEp().steps[p.s]||null:null};
-const stepAt=s=>s.t==='talk'?talkAt(talkOf(s.id)):s.t==='order'?PEOPLE[s.who].place:s.t==='shop'?'hliving':s.place||'';
-const taleWho=()=>{const e=taleEp(),s=taleStep();return e.village?quest()?.who||'saa':s?.t==='talk'?talkOf(s.id).who:s?.t==='order'?s.who:e.who};
+const stepAt=s=>STEPS[s.t]?'newcafe':s.t==='talk'?talkAt(talkOf(s.id)):s.t==='order'?PEOPLE[s.who].place:s.t==='shop'?'hliving':s.place||'';
+const taleWho=()=>{const e=taleEp(),s=taleStep();return e.village?quest()?.who||'saa':s?.t==='talk'?talkOf(s.id).who:s?.t==='order'?s.who:s?.with||e.who};
 const talePlace=()=>{const s=taleStep(),e=taleEp();return e.village?'':s?stepAt(s):epAt(e)};
 const taleHere=()=>taleStarted()&&!taleEp().village&&talePlace()===place;
 const setTale=o=>{const x=TALE();S.st={...S.st,[x.id]:{...S.st[x.id],...o,t:now()}}};
 const ever=(k,p)=>Object.values(S.days).some(d=>d[p+'.'+k]);
 // Is this step already done, perhaps before the story asked for it?
-const stepDone=s=>s.again?false:s.t==='meet'?metIn(s.place)>=Math.min(need(s),placeWords(s.place).length):s.t==='talk'?!!S.talks[s.id]?.n:s.t==='shop'?bought().length>0:s.t==='order'?ever('order',PEOPLE[s.who].place):ever(s.t,s.place);
+const stepDone=s=>s.again?false:STEPS[s.t]?STEPS[s.t].done(s):s.t==='meet'?metIn(s.place)>=Math.min(need(s),placeWords(s.place).length):s.t==='talk'?!!S.talks[s.id]?.n:s.t==='shop'?bought().length>0:s.t==='order'?ever('order',PEOPLE[s.who].place):ever(s.t,s.place);
 function settleTale(){for(let p=taleP();p;p=taleP()){const e=taleEp(),s=taleStep();
  if(e.village?!quest():false)setTale({e:p.e+1,s:-1,n:0,alt:null});else if(e.village||!s||!(p.alt?p.n>=need(s)||stepDone(e.steps[p.s])||s.t==='meet'&&metIn(s.place)>=placeWords(s.place).length:p.n>=need(s)&&s.t!=='meet'||stepDone(s)))return;else setTale({s:p.s+1,n:0,alt:null,ai:0})}}
-function tellTale(t,id,n){if(!taleP())return;const p=taleP(),was=p.e+'.'+p.s,s=taleStep();if(s&&s.t===t&&(t==='talk'?s.id===id:t==='order'?s.who===id:s.place?s.place===id:true))setTale({n:p.n+n});
+function tellTale(t,id,n){if(!taleP())return;const p=taleP(),was=p.e+'.'+p.s,s=taleStep();if(s&&s.t===t&&(t==='talk'||STEPS[t]?s.id===id:t==='order'?s.who===id:s.place?s.place===id:true))setTale({n:p.n+n});
  settleTale();const q=taleP();if(taleStarted()&&q&&was!==q.e+'.'+q.s)taleNews='Story step done.';save()}
 // A talk that belongs to a story joins the lists once you have got that far.
 const openTalk=t=>!t.story||!!S.talks[t.id]?.n||STORIES.some(x=>{const i=x.eps.findIndex(e=>e.steps.some(s=>s.id===t.id)),p=S.st[x.id];return i>=0&&p&&(p.e>i||p.e===i&&p.s>=0)});
@@ -466,17 +468,17 @@ const TALEBOX=document.createElement('section');TALEBOX.id='story';TALEBOX.setAt
 function paintTale(){settleTale();const x=TALE(),slot=place==='home'?$('#home .tale'):$('main');if(TALEBOX.parentNode!==slot)slot.prepend(TALEBOX);
  TALEBOX.hidden=!x||!!hunt||!!S.set.storyOff;const H=$('#talehead');if(H)H.hidden=H.nextElementSibling.hidden=TALEBOX.hidden;if(TALEBOX.hidden)return put(TALEBOX,'');
  const p=taleP(),e=taleEp();if(!p){put(TALEBOX,`${FACE(x.face)}<div class="tx"><small>${esc(x.hook||'Not sure where to start?')}</small><strong>${esc(x.ask)}</strong><span>${esc(x.tease)}</span></div><button class="yes" data-act="story">Start the story</button><div class="tl"><button class="link" data-act="story-off">Not now</button></div>`);return}
- const s=taleStep(),n=e.village?QUESTS.length:e.steps.length,d=e.village?S.q.q:Math.max(0,p.s),cnt=s&&need(s)>1&&(p.alt||s.t==='meet'||s.t==='order'||s.t==='hunt')?p.alt?p.n:s.t==='meet'?Math.min(need(s),metIn(s.place)):p.n:0;
- put(TALEBOX,`${FACE(taleWho())}<div class="tx"><small>${esc(x.title)}, chapter ${e.ch+1}: ${esc(x.chapters[e.ch].title)}</small><strong>${esc(s?.t==='talk'?`Talk to ${PEOPLE[talkOf(s.id).who].name}`:taleLine())}</strong>${s?.t==='talk'?`<span>${esc(talkOf(s.id).goal)}</span>`:''}<span class="pips" aria-label="${d} of ${n} ${e.village?'quests':'steps'} done">${Array.from({length:n},(_,i)=>`<i class="${i<d?'did':''}"></i>`).join('')}${cnt?`<em>${cnt}/${need(s)}</em>`:''}</span></div><button class="yes" data-act="story">${taleVerb()}</button><div class="tl">${e.village?'<button class="link" data-act="story-skip">Leave this chapter for later</button>':s?'<button class="link" data-act="story-else">Something else instead</button>':''}<button class="link" data-act="story-log">Story so far</button><button class="link" data-act="story-off">Pause</button></div>`)}
+ if(taleWait())return put(TALEBOX,waitCard());const s=taleStep(),n=e.village?QUESTS.length:e.steps.length,d=e.village?S.q.q:Math.max(0,p.s),cnt=s&&need(s)>1&&(p.alt||s.t==='meet'||s.t==='order'||s.t==='hunt')?p.alt?p.n:s.t==='meet'?Math.min(need(s),metIn(s.place)):p.n:0;
+ put(TALEBOX,`${FACE(taleWho())}<div class="tx"><small>${esc(x.title)}, chapter ${e.ch+1}: ${esc(x.chapters[e.ch].title)}</small><strong>${esc(s?.t==='talk'?`Talk to ${PEOPLE[talkOf(s.id).who].name}`:taleLine())}</strong>${s?.t==='talk'?`<span>${esc(talkOf(s.id).goal)}</span>`:''}<span class="pips" aria-label="${d} of ${n} ${e.village?'quests':'steps'} done">${Array.from({length:n},(_,i)=>`<i class="${i<d?'did':''}"></i>`).join('')}${cnt?`<em>${cnt}/${need(s)}</em>`:''}</span></div>${whereWeGot()}<button class="yes" data-act="story">${taleVerb()}</button><div class="tl">${e.village?'<button class="link" data-act="story-skip">Leave this chapter for later</button>':s?'<button class="link" data-act="story-else">Something else instead</button>':''}<button class="link" data-act="story-log">Story so far</button><button class="link" data-act="story-off">Pause</button></div>`)}
 const taleSteps=(e,at,p)=>`<ol class="steps">${e.steps.map((s,i)=>`<li class="${i<at||at<0&&stepDone(s)?'did':i===at?'at':''}">${esc(stepText(i===at&&p?.alt||s))}</li>`).join('')}</ol>`;
 const cast=l=>`<div class="cast">${l.map(w=>`<span>${FACE(w)}<small>${esc(PEOPLE[w].name)}</small></span>`).join('')}</div>`;
-function storyGo(){const x=TALE();if(!x)return storyLog();if(S.set.storyOff)setS('storyOff',false);if(!taleP()){S.st={...S.st,[x.id]:{e:0,s:-1,n:0,alt:null,k:[],t:now()}};save()}
- settleTale();taleNews='';if(!TALE()||TALE()!==x)return storyParty(x.id);const e=taleEp(),p=taleP(),s=taleStep(),c=x.chapters[e.ch];if(e.village)return questGo();
- if(p.s<0){travel(epAt(e));sheet('story',e.title,`<p class="kick">Chapter ${e.ch+1}: ${esc(c.title)}</p><p class="lead">${esc(e.story)}</p>${lineBox(e.who,e.intro)}<h3>What to do</h3>${taleSteps(e,-1)}<p class="hint">Reward: ${e.coins} coins. Anything you’ve already done is ticked off.</p><button class="go" data-act="story-start">Carry on</button>`);return say(e.intro.th)}
- if(!s){travel(epAt(e));const g=x.finale?[]:[...(e.quiet?[]:[e.who]),...(e.also||[])].filter(w=>!guests().includes(w)),last=p.e===x.eps.length-1;sheet('story',last?'What a night':'It worked out in the end',`<h3 class="big">${esc(e.title)}</h3>${lineBox(e.who,e.outro)}${last?`<p class="lead">${esc(x.end)}</p>`:''}<ul class="tally"><li><strong>${e.coins}</strong> coins</li></ul>${g.length&&!last?`<div class="invite">${cast(g)}<p><b>${g.map(w=>esc(PEOPLE[w].name)).join(' and ')}</b> will come to your party.</p></div>`:''}<button class="go" data-act="story-end">${last?x.finale?.go||'See who came':'What happens next?'}</button>${last?'':'<button class="soft wide" data-act="story-end" data-stop="1">That’s enough for now</button>'}`);return say(e.outro.th)}
+function storyGo(){const x=TALE();if(!x)return storyLog();if(lacks(x))return bringFirst(x.title,storyGo);if(S.set.storyOff)setS('storyOff',false);if(!taleP()){S.st={...S.st,[x.id]:{e:0,s:-1,n:0,alt:null,k:[],t:now()}};save()}
+ settleTale();taleNews='';if(!TALE()||TALE()!==x)return storyParty(x.id);const e=taleEp(),p=taleP(),s=taleStep(),c=x.chapters[e.ch];if(e.village)return questGo();if(taleWait())return waitSheet();
+ if(p.s<0){travel(epAt(e));sheet('story',e.title,`<p class="kick">Chapter ${e.ch+1}: ${esc(c.title)}</p><p class="lead">${esc(e.story)}</p>${lineBox(e.who,e.intro)}${e.fresh?unsure(e.intro):''}<h3>What to do</h3>${taleSteps(e,-1)}<p class="hint">Reward: ${e.coins} coins. Anything you’ve already done is ticked off.</p><button class="go" data-act="story-start">Carry on</button>`);return say(e.intro.th)}
+ if(!s){travel(epAt(e));const g=x.finale?[]:[...(e.quiet?[]:[e.who]),...(e.also||[])].filter(w=>!guests().includes(w)),last=p.e===x.eps.length-1;sheet('story',last?'What a night':'It worked out in the end',`<h3 class="big">${esc(e.title)}</h3>${lineBox(e.who,e.outro)}${e.fresh?unsure(e.outro):''}${last?`<p class="lead">${esc(x.end)}</p>`:''}<ul class="tally"><li><strong>${e.coins}</strong> coins</li></ul>${g.length&&!last?`<div class="invite">${cast(g)}<p><b>${g.map(w=>esc(PEOPLE[w].name)).join(' and ')}</b> will come to your party.</p></div>`:''}<button class="go" data-act="story-end">${last?x.finale?.go||'See who came':'What happens next?'}</button>${last?'':'<button class="soft wide" data-act="story-end" data-stop="1">That’s enough for now</button>'}`);return say(e.outro.th)}
  const left=Math.max(1,need(s)-(s.t==='meet'&&!p.alt?metIn(s.place):p.n));
  if(s.t==='meet')return startMeet(s.place,left);if(s.t==='hunt')return startHunt(s.place,left,'story');if(s.t==='order')return startOrders(s.who,s.lv,left,'story');
- if(s.t==='where')return startWhere(s.place);if(s.t==='fault')return startFaults(s.place);if(s.t==='shop')return shop();
+ if(s.t==='where')return startWhere(s.place);if(s.t==='fault')return startFaults(s.place);if(s.t==='shop')return shop();if(STEPS[s.t])return STEPS[s.t].go(s);
  if(s.t==='talk'){travel(talkAt(talkOf(s.id)));return startTalk(s.id)}
  const k=[...due(),...Object.keys(S.cards).filter(k=>live(k)&&S.cards[k].due>now()).sort((a,b)=>S.cards[a].due-S.cards[b].due)].slice(0,left);startSession(k)}
 function storyStart(){if(!taleP()||taleP().s>=0)return storyGo();setTale({s:0,n:0,alt:null,ai:0});settleTale();save();render();storyGo()}
@@ -485,18 +487,18 @@ function storyEnd(b){const e=taleEp(),p=taleP();if(!p||e.village||p.s<e.steps.le
  if(TALE()!==x)return storyParty(x.id);storyGo()}
 // Swap the step for a different kind of activity in the same place. Pressing it again goes round the choices and back to the start.
 function storyElse(){const e=taleEp(),p=taleP(),b=e?.steps[p?.s];if(!b)return;const at=stepAt(b),left=placeWords(at).length-metIn(at),h=hostOf(at),t=TALKS.find(t=>!t.story&&talkAt(t)===at),used=new Set(e.steps.map(s=>s.t));
- const l=[HOUSE.has(at)&&{t:'where',place:at},HOUSE.has(at)&&{t:'fault',place:at},{t:'hunt',place:at,n:4},SELLS[h]&&{t:'order',who:h,lv:1,n:2},left>0&&{t:'meet',place:at,n:Math.min(4,left)},Object.keys(S.cards).filter(live).length>7&&{t:'water',n:8},t&&{t:'talk',id:t.id}].filter(s=>s&&s.t!==b.t).sort((a,b)=>used.has(a.t)-used.has(b.t)).slice(0,3);
+ const l=[HOUSE.has(at)&&{t:'where',place:at},HOUSE.has(at)&&{t:'fault',place:at},{t:'hunt',place:at,n:4},serving(h)&&{t:'order',who:h,lv:1,n:2},left>0&&{t:'meet',place:at,n:Math.min(4,left)},Object.keys(S.cards).filter(live).length>7&&{t:'water',n:8},t&&{t:'talk',id:t.id}].filter(s=>s&&s.t!==b.t).sort((a,b)=>used.has(a.t)-used.has(b.t)).slice(0,3);
  const i=((p.ai||0)+1)%(l.length+1);setTale({alt:i?l[i-1]:null,ai:i,n:0});save();render();TALEBOX.querySelector('[data-act=story-else]')?.focus();toast(i?`Instead: ${stepText(l[i-1])}`:'Back to the first suggestion')}
-function storySkip(){const x=TALE(),p=taleP();if(!p)return;const ch=taleEp().ch,to=x.eps.findIndex(e=>e.ch>ch);if(to<0)return;setTale({e:to,s:-1,n:0,alt:null,ai:0,k:[...(p.k||[]),...x.eps.slice(p.e,to).map(e=>e.id)]});settleTale();save();if($('#sheet').open)closeSheet();else render();toast(`On to chapter ${taleEp().ch+1}: ${x.chapters[taleEp().ch].title}`)}
+function storySkip(){const x=TALE(),p=taleP();if(!p)return;const ch=taleEp().ch,to=x.eps.findIndex(e=>e.ch>ch);if(to<0)return;openPart(x,ch+1);setTale({e:to,s:-1,n:0,alt:null,ai:0,k:[...(p.k||[]),...x.eps.slice(p.e,to).map(e=>e.id)]});settleTale();save();if($('#sheet').open)closeSheet();else render();toast(`On to chapter ${taleEp().ch+1}: ${x.chapters[taleEp().ch].title}`)}
 function storyOff(){setS('storyOff',true);if($('#sheet').open)closeSheet();else render();toast('Story paused. It’s in the Menu when you want it.')}
 function storyOn(b){if(b?.dataset?.id)setS('story',b.dataset.id);setS('storyOff',false);render();storyGo()}
-function storyLog(id){const x=STORIES.find(x=>x.id===id)||TALE()||STORIES.at(-1),p=S.st[x.id],at=p?.e??-1,fin=at>=x.eps.length,here=fin?99:at<0?-1:x.eps[at].ch,on=x===TALE(),g=x.finale?[]:guests();
+function storyLog(id){const x=STORIES.find(x=>x.id===id)||TALE()||STORIES.at(-1);if(lacks(x))return bringFirst(x.title,()=>storyLog(x.id));const p=S.st[x.id],at=p?.e??-1,fin=at>=x.eps.length,here=fin?99:at<0?-1:x.eps[at].ch,on=x===TALE(),g=x.finale?[]:guests();
  sheet('log',x.title,`<p class="lead">${esc(x.tease)}</p>${x.chapters.map((c,i)=>{const l=x.eps.map((e,j)=>({e,j})).filter(({e})=>e.ch===i);return `<h3 class="${i>here?'later':''}">Chapter ${i+1}: ${esc(c.title)}</h3>${i>here?'':c.village?`<p class="note">${quest()?`${S.q.q} of ${QUESTS.length} quests done. ${i<here?'You can still do the rest in the village.':''}`:'You got the temple fair ready in time.'}</p>`:`<ol class="qlist">${l.filter(({j})=>j<=at).map(({e,j})=>{const sk=p.k?.includes(e.id);return `<li class="${sk?'later':j<at?'did':'at'}">${FACE(e.who)}<div><strong>${esc(e.title)}</strong><small>${sk?'Skipped':esc(j<at?e.so:e.story)}</small>${j===at&&p.s>=0?taleSteps(e,p.s,p):''}</div></li>`}).join('')}</ol>${i===here&&l.at(-1).j>at?`<p class="hint">${l.at(-1).j-at} more in this chapter</p>`:''}`}`}).join('')}
  ${g.length?`<h3>Guest list</h3>${cast(g)}`:''}<div class="stack">${fin?`<button class="go" data-act="story-party" data-id="${x.id}">${x.finale?.again||'See the party again'}</button>`:`<button class="go" data-act="story-on" data-id="${x.id}">${!p?'Start the story':S.set.storyOff||!on?'Carry on with the story':'Go to the next step'}</button>${p&&on&&!S.set.storyOff?'<button class="soft wide" data-act="story-off">Pause the story</button>':''}${p&&on&&here<x.chapters.length-1?`<button class="soft wide" data-act="story-skip">Skip to chapter ${here+2}</button>`:''}`}</div>`)}
 // The last picture: everyone you helped, in your own living room.
 const nextTale=()=>{const n=TALE();return n&&!S.st[n.id]?`<button class="soft wide" data-act="story-log" data-id="${n.id}">Next story: ${esc(n.title)}</button>`:''};
 // A story with its own finale: the people from it, at night, where it ended.
-function storyFinale(x){const f=x.finale,n=f.cast.length;taleNews='';travel(f.place);sheet('party',f.title,`<svg class="room" viewBox="0 0 1000 560" role="group" aria-label="${esc(f.title)}"><image href="art/${LIVE[f.place]?'t-':''}${f.place}-night.webp" width="1000" height="560"/>${f.cast.map((w,i)=>pic(w,110+780*i/(n-1),i%2?500:540,1.35)).join('')}</svg><p class="lead">${esc(f.text)}</p>${cast(f.cast)}<p class="hint">${esc(f.hint)}</p><button class="go" data-act="close">${esc(f.close)}</button>${nextTale()}`)}
+function storyFinale(x){const f=x.finale,n=f.cast.length;taleNews='';travel(f.place);sheet('party',f.title,`<svg class="room" viewBox="0 0 1000 560" role="group" aria-label="${esc(f.title)}"><image href="art/${LIVE[f.place]?'t-':''}${artAs(f.place)}-night.webp" width="1000" height="560"/>${f.cast.map((w,i)=>pic(w,110+780*i/(n-1),i%2?500:540,1.35)).join('')}</svg><p class="lead">${esc(f.text)}</p>${cast(f.cast)}<p class="hint">${esc(f.hint)}</p><button class="go" data-act="close">${esc(f.close)}</button>${nextTale()}`)}
 function storyParty(b){const x=STORIES.find(x=>x.id===(b?.dataset?.id||b));if(x?.finale)return storyFinale(x);taleNews='';const g=guests(),up={jiab:'jiabup',gohf:'gohfup'},n=g.length,back=g.slice(0,Math.ceil(n*.52)),front=g.slice(back.length),row=(l,y,k,x0,x1)=>l.map((w,i)=>pic(up[w]||w,l.length>1?x0+(x1-x0)*i/(l.length-1):500,y,k)).join('');
  travel('hliving');sheet('party','The housewarming',`${roomArt('hliving',{label:'Your living room, full of guests',over:row(back,476,1.25,90,915)+row(front,548,1.4,120,880)})}<p class="lead">${n} guests, one lantern, one karaoke microphone. Everyone you helped along the way came.</p>${cast(g)}<p class="hint">The conversations from the story are in the Menu, under All conversations.${quest()?' The farm story still has quests for you, and anyone you help there joins the picture.':''}</p><button class="go" data-act="close">Enjoy the party</button>${nextTale()}`)}
 
@@ -563,7 +565,7 @@ function giveOrder(){const o=ord,w=Object.fromEntries(o.want.map(x=>[x.g.id,x.n]
 
 /* ---------- daily errands: the same three all day, different tomorrow ---------- */
 function errands(){const seed=[...today()].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),pick=(a,k)=>a[(seed>>>k)%a.length],c=day();
- const who=pick(Object.keys(PEOPLE).filter(p=>SELLS[p]&&p!=='daeng'),2),p=pick(PLACES.filter(p=>p.id!=='farm'),5).id,free=TALKS.filter(t=>!t.story),t0=pick(free,8),t=t0.id===qStep()?.id?free[(free.indexOf(t0)+1)%free.length]:t0;
+ const who=pick(Object.keys(PEOPLE).filter(p=>SELLS[p]&&p!=='daeng'&&PEOPLE[p].place!=='newcafe'),2),p=pick(PLACES.filter(p=>p.id!=='farm'),5).id,free=TALKS.filter(t=>!t.story),t0=pick(free,8),t=t0.id===qStep()?.id?free[(free.indexOf(t0)+1)%free.length]:t0;
  return [{k:'order',who,text:`Fill three orders for ${PEOPLE[who].name}`,done:c.e_order},{k:'hunt',who:Object.keys(PEOPLE).find(x=>PEOPLE[x].place===p),p,text:`Find five things ${placeAt(p)}`,done:c.e_hunt},{k:'talk',who:t.who,t:t.id,text:`Have a chat: ${t.title}`,done:c.talk}]}
 function errandSheet(){sheet('errands','Daily challenges',`<p class="lead">Each one earns coins. New ones arrive tomorrow.</p><div class="talks">${errands().map((e,i)=>`<button data-act="errand" data-i="${i}" class="${e.done?'yes':''}">${FACE(e.who)}<span><strong>${esc(e.text)}</strong><small>${e.done?'Done today. You can repeat it.':e.k==='talk'?'20 coins or more':'15 coins, plus tips'}</small></span></button>`).join('')}</div>`)}
 function errandGo(i){const e=errands()[i],lv=level(),src=e.done?'extra':'errand';if(e.k==='order')return startOrders(e.who,lv,3,src);if(e.k==='hunt')return startHunt(e.p,5,src);travel(PEOPLE[e.who].place);startTalk(e.t)}
@@ -583,7 +585,7 @@ function helloGo(){const first=isNewHere();setS('lvl',hi.lvl);if(hi.lvl==='new')
  save();render();if(!first){closeSheet();return toast('Saved. New conversations will follow it.')}
  const go=(a,t)=>`<button class="go" data-act="${a}">${t}</button>`,or=(a,t)=>`<button class="soft wide" data-act="${a}">${t}</button>`;
  sheet('start','A good place to start',hi.lvl==='new'?`<p class="lead">Learn five words, then try them out. After that, pick any place on the home screen, or follow the main story.</p>${go('meet-notes','Learn my first five words')}${or('close','Look around first')}`
-  :`<p class="lead">${hi.lvl==='good'?'The main story takes you around Bangkok and gives you a reason to talk to people. You can leave it at any time.':'Go through some common words and say which are new to you. It takes a few minutes, and you can stop at any time.'}</p>${hi.lvl==='good'?go('story','Begin the main story')+or('sort','Check which words I know'):go('sort','Check which words I know')+or('story','Begin the main story')}${or('close','Look around first')}`)}
+  :`<p class="lead">${hi.lvl==='good'?'The main story takes you around Bangkok and gives you a reason to talk to people. You can leave it at any time.':'Go through some common words and say which are new to you. It takes a few minutes, and you can stop at any time.'}</p>${hi.lvl==='good'?go('story','Begin the main story')+or('sort','Check which words I know'):go('sort','Check which words I know')+or('story','Begin the main story')}${on('gaps')?'<button class="soft wide" data-act="feat" data-id="gaps">Find out where my gaps are</button>':''}${or('close','Look around first')}`)}
 
 function paceSheet(){sheet('pace','How often you review',`<div class="opts one">${[[0,'Standard','You should remember about 9 words in 10 when they come round'],[1,'Lighter','Fewer reviews. You should remember about 17 in 20']].map(([v,t,n])=>`<button data-act="pace-pick" data-v="${v}" aria-pressed="${!!S.set.light===!!v}" class="${!!S.set.light===!!v?'yes':''}"><b>${t}</b><small>${n}</small></button>`).join('')}</div><p class="hint">You can change this at any time. It applies to each word from its next review.</p><button class="go" data-act="close">Done</button>`)}
 // A week or more without a review: say welcome back instead of counting what has piled up.
@@ -614,11 +616,12 @@ function unsort(){const [id,was]=sortHist.pop()||[];if(!id)return;delete S.sort[
 /* ---------- 2. meet new words ---------- */
 let meet=null;
 // Words close to ones you know come first, so the two can be compared while the old one is in mind.
-function startMeet(p,k){if(nudge(p,k))return;const l=placeWords(p).filter(w=>!known(w.id)),q=[...l.filter(linked),...l.filter(w=>!linked(w))].slice(0,k);if(p!=='common')travel(p);if(!q.length)return;meet={q,i:0,p};meetCard()}
+function startMeet(p,k){if(nudge(p,k))return;const l=(p==='common'?commonNext():placeWords(p)).filter(w=>!known(w.id)),q=(p==='common'?l:[...l.filter(linked),...l.filter(w=>!linked(w))]).slice(0,k);if(p!=='common')travel(p);if(!q.length)return;meet={q,i:0,p};meetCard()}
 function meetFor(id){const t=TALKS.find(x=>x.id===id);meet={q:t.words.filter(w=>!known(w)).map(word),i:0,p:talkAt(t),then:id};meetCard()}
-function meetCard(){const w=meet.q[meet.i];if(!w){const q=[...shuffle(meet.q).map(x=>x.id+'.hear'),...shuffle(meet.q).map(x=>x.id+'.back')]; // Thai to English, then English to Thai
+function meetCard(){const w=meet.q[meet.i];if(!w){const q=[...shuffle(meet.q).map(x=>x.id+(isJob(x.id)?'.job':'.hear')),...shuffle(meet.q.filter(x=>!isJob(x.id))).map(x=>x.id+'.back')]; // Thai to English, then English to Thai
   const fit=meet.q.filter(linked).flatMap(w=>{const g=linksOf(w.id).find(g=>knownIn(g).length>1),o=shuffle(knownIn(g).filter(x=>x.id!==w.id))[0];return [w.id+'.fit',o.id+'.fit']});
   const then=meet.then;mark('meet',meet.p);save();startSession([...q,...shuffle([...new Set(fit)]).slice(0,6)],'New words: quick check',1);ses.then=then;return}
+ if(isJob(w.id))return jwMeet(w);
  const near=linksOf(w.id).filter(g=>g.m.some(x=>x.id!==w.id&&known(x.id)));
  sheet('meet',`New word ${meet.i+1} of ${meet.q.length}`,`<div class="card"><div class="rom">${hy(w)}</div>${spk(w.th,1)}<p class="ans">${esc(w.en)}</p>${w.cl?`<p class="note">Count them with <b>${esc(w.cl)}</b></p>`:''}${w.note?`<p class="note">${esc(w.note)}</p>`:''}</div>
  ${exBox(w)}${near.map(g=>`<div class="near"><h3>Close to words you know</h3><p class="note">${esc(g.note)}</p>${cmpRows(g.m.filter(x=>x.id===w.id||known(x.id)),w.id)}</div>`).join('')}<button class="go" data-act="meet-next">${meet.i+1<meet.q.length?'Next word':'Try them out'}</button>`);say(w.th)}
@@ -636,7 +639,7 @@ const twin=(a,b)=>!!a.th&&(a.th===b.th||!!a.rom&&a.rom===b.rom||meanings(a).some
 // Wrong answers. "first" is used up before the rest of the pool, so the right answer is never the only familiar one.
 const others=(pool,f,right,n=3,first=[])=>{const out=[],seen=new Set([f(right)]);for(const x of [...first,...shuffle(pool)]){if(!seen.has(f(x))&&!twin(x,right)){seen.add(f(x));out.push(x)}if(out.length===n)break}return out};
 // New words are tested against each other. Reviews use any words you have met. If there are too few, the newest words come next, then words from the same place.
-function rivals(w){const mates=shuffle([...new Set(ses.q.map(k=>parts(k)[0]))].map(word).filter(Boolean)),met=allWords().filter(x=>S.cards[x.id+'.hear']),recent=shuffle([...met].sort((a,b)=>(S.intro[b.id]||0)-(S.intro[a.id]||0)).slice(0,12)),near=shuffle(allWords().filter(x=>x.isNew&&x.place===w.place));
+function rivals(w){const mates=shuffle([...new Set(ses.q.map(k=>parts(k)[0]))].map(word).filter(x=>x&&!isJob(x.id))),met=allWords().filter(x=>S.cards[x.id+'.hear']&&!isJob(x.id)),recent=shuffle([...met].sort((a,b)=>(S.intro[b.id]||0)-(S.intro[a.id]||0)).slice(0,12)),near=shuffle(allWords().filter(x=>x.isNew&&x.place===w.place&&x.set===w.set&&!isJob(x.id)));
  return ses.fresh?[...mates,...recent,...near]:[...shuffle(met),...near]}
 function card(){const k=ses.q[ses.i];if(!k)return sesDone();if(!live(k)){ses.i++;return card()}
  const [id,skill]=parts(k),T=`${ses.title}: ${ses.i+1} of ${ses.q.length}`;ses.tries=0;
@@ -736,11 +739,21 @@ function letterDone(){const l=ses.les,c=l.c,was=knows(c),i=LETTERS.indexOf(l);if
  const chg=[...allWords(),...READS].filter(w=>w.syl.some(s=>s.rom.includes(':'+c+'}'))||(readable(w)&&w.th.includes(c))).slice(0,6);
  sheet('done',was?'Practice finished':'Lesson finished',`<div class="card"><div class="glyph sm">${glyph(l)}</div></div><p class="lead">${learnt(c)?'You’ve learnt this one. Reviews will keep it fresh.':'It will come back in your reviews. Get it right on another day and it counts as learnt.'}</p>${ladder(l)}${chg.length?`<h3>You’ll now see it in</h3><div class="chips">${chg.map(w=>`<button data-act="speak" data-t="${esc(w.th)}">${hy(w)}</button>`).join('')}</div>`:''}<div class="row2"><button data-act="${nextLetter()<0?'close':'letter-next'}">${nextLetter()<0?'Done':'Next symbol'}</button><button data-act="letters">All symbols</button></div>${qFoot()}`)}
 
+/* Claude's romanisation, put into the game's own spelling: kʰɔ̌ɔ or khǒo becomes kǒh. The rules are in SPELLING (game/words.js), which Claude is sent too, but it slips */
+// Works a syllable at a time and leaves alone anything already spelt our way. "oo" is ดู in some spellings and ขอ in others, so the few common duu words are listed.
+const TR_KEEP=/^(phom|khun|khon|kha)$/, TR_ONE={khrab:'khrab',khrap:'khrab',khrob:'khrab',khrop:'khrab',krap:'khrab',krub:'khrab',khrub:'khrab',yoo:'yuu',doo:'duu',roo:'ruu',khroo:'kruu',raw:'rao',kaw:'kao',khaw:'kao',aw:'ao',gaw:'goh',kor:'koh',khor:'koh',looei:'loei',looy:'loei',loey:'loei',leo:'laew',laeo:'laew',laaw:'laew',jer:'joe',ter:'toe',ther:'toe',iig:'iig',iik:'iig',eek:'iig',eeg:'iig',kun:'khun'};
+function tidySyl(s){const d=s.normalize('NFD'),tone=(d.match(/[\u0300\u0301\u0302\u030c]/)||[''])[0],b0=d.replace(/[\u0300-\u036f]/g,'').toLowerCase();let b=b0;if(TR_KEEP.test(b))return s;
+ if(TR_ONE[b])b=TR_ONE[b];else b=b.replace(/[ʉɯɨ]+/g,'ue').replace(/uea?a/,'uea').replace(/ɔ+(?=[iy]$)/,'o').replace(/ɔ+/g,'oh').replace(/ɛ+/g,'ae').replace(/[əɤ]+/g,'oe').replace(/ŋ/g,'ng').replace(/ʰ/g,'h')
+  .replace(/^(p|t|k)h(?=[a-z])/,'$1').replace(/^b?phr/,'pr').replace(/ii/g,'ee').replace(/oo(?=[iy]$)/,'o').replace(/oo/g,'oh').replace(/a?aw(?=[bdgptkmn])/,'oh').replace(/or(?=[bdgptkmn])/,'oh').replace(/aaae|aae/,'ae').replace(/aeo$/,'aew')
+  .replace(/p$/,'b').replace(/t$/,'d').replace(/k$/,'g');
+ if(b===b0)return s;const i=b.search(/[aeiou]/);if(i<0)return s;const out=(b.slice(0,i+1)+tone+b.slice(i+1)).normalize('NFC');return /^\p{Lu}/u.test(s)?out[0].toUpperCase()+out.slice(1):out}
+const tidyRom=t=>String(t).normalize('NFC').replace(/[\p{L}\p{M}ʰ]+/gu,s=>/[^\p{Script=Latin}\p{M}ʰ]/u.test(s)||/[fvxqz].*[a-z]{4}|^[a-z]{7,}$/i.test(s)?s:tidySyl(s));
+const tidyReply=x=>{if(Array.isArray(x))x.forEach(tidyReply);else if(x&&typeof x==='object')for(const k in x)if(k==='rom'&&typeof x[k]==='string')x[k]=tidyRom(x[k]);else tidyReply(x[k]);return x};
 /* ---------- 5. conversations ---------- */
 let chat=null, menuFor=[];
 const chatOpen=c=>chat===c&&screen==='chat'&&$('#sheet').open; // a reply that comes after you left the chat must not bring it back
 function talkMenu(who,at){menuFor=[who,at];const q=quest(),mine=who&&q&&(q.who===who||qStep()?.who===who),tale=taleStarted()&&!taleEp().village&&(who?taleWho()===who:at&&talePlace()===at&&/^talk$/.test(taleStep()?.t)),now=tale&&taleStep()?.t==='talk'?taleStep().id:'';sheet('talks',who?PEOPLE[who].name:'Who do you want to talk to?',`${who?`<p class="lead">${esc(PEOPLE[who].role)}</p>`:''}<div class="talks">${tale?`<button data-act="story" class="qrow">${FACE(taleWho())}<span><strong>${esc(TALE().title)}: ${esc(taleEp().title)}</strong><small>${esc(taleLine())}</small></span></button>`:''}${mine?`<button data-act="quest" class="qrow">${FACE(who)}<span><strong>Quest: ${esc(q.title)}</strong><small>${S.q.s<0?'They have something to ask you':qStep()?esc(stepText(qStep())):'Tell them it’s done'}</small></span></button>`:''}${TALKS.filter(t=>t.id!==now&&openTalk(t)&&(!who||t.who===who)&&(!at||talkAt(t)===at)).map(t=>`<button data-act="talk" data-id="${t.id}">${FACE(t.who)}<span><strong>${esc(t.title)}</strong><small>${esc(PEOPLE[t.who].name)}. ${esc(t.goal)}</small><small>${t.words.map(w=>esc(BY[w].rom)).join(' · ')}</small>${S.talks[t.id]?.n?`<small>Done ${S.talks[t.id].n} time${S.talks[t.id].n>1?'s':''}. It will go differently.</small>`:''}</span></button>`).join('')}</div>${sample?'':'<p class="hint">Conversations need Claude, which isn’t connected in this view. You can still hear the opening lines.</p>'}`)}
-function startTalk(id,go){const t=TALKS.find(x=>x.id===id),un=t.words.filter(w=>!known(w));
+function startTalk(id,go){const t=TALKS.find(x=>x.id===id),un=t.words.filter(w=>!known(w));if(!t.open)return bringFirst(t.title,()=>startTalk(id,go));
  if(!go)return sheet('before',t.title,`<p class="lead">${esc(ROLES[id].you)}</p><p class="goal">Your goal: ${esc(t.goal)}</p>${S.set.me?'':`<div class="ways"><h3>How do you speak?</h3>${wayPick()}</div>`}${howTo(t)}
  ${un.length?`<h3>${un.length===1?'A word':'Words'} you’ll need and haven’t met yet</h3><div class="wlist">${un.map(w=>`<div>${spk(BY[w].th)}<span><span class="rom sm">${hy(BY[w])}</span><br>${esc(BY[w].en)}</span></div>`).join('')}</div><button class="go" data-act="meet-for" data-id="${id}">Learn ${un.length===1?'it':'them'} first</button><button class="soft wide" data-act="talk-now" data-id="${id}">Go straight in</button>`:`<button class="go" data-act="talk-now" data-id="${id}">Start the conversation</button>`}`);
  chat={id,fresh:un,msgs:[{who:'v',...t.open}],busy:false,done:false,used:[],heard:!S.set.subs,draft:''};paintChat();say(t.open.th)}
@@ -754,7 +767,7 @@ function exposure(t){const p=talkAt(t),f=w=>`${BY[w].th} (${BY[w].rom}, ${BY[w].
 // How each person speaks (level in PEOPLE; a talk can set its own). It's in the instructions, and again beside the newest message once a chat is long, because replies drift towards too familiar.
 const MANNER={friend:'casual and warm, as to someone close: everyday words, hardly any ครับ or ค่ะ',everyday:'friendly and polite, as to a customer: ครับ or ค่ะ on most lines, everyday words',formal:'correct and a little distant, as an official at work: ครับ or ค่ะ on every line, polite but not bookish words, no slang'};
 const mannerOf=t=>t.level||PEOPLE[t.who].level;
-const MINDS={friend:'If the learner says something far too formal for a friend, tease them lightly, once.',formal:'If the learner is far too casual with you, be a little cooler in your next line, once. Never scold.'};
+const MINDS={friend:'If the learner says something far too formal for a friend, tease them lightly, once.',formal:'If the learner is far too casual with you, make your next line shorter and more official, once: กรุณา or ขอ, no warm-up word, no small talk. Then go back to your usual manner. Never scold.'};
 function rules(t){const p=PEOPLE[t.who];return `You are playing a character in a cosy game about everyday life in Thailand that helps an adult learner of Thai widen their vocabulary. ${LEVEL().who} ${me().rule} Where your character would address or describe them differently depending on that, match it.
 CHARACTER: ${p.name}, ${t.role||p.role}. ${t.brief}${taleNotes(t)}
 LEARNER'S GOAL: ${t.goal}
@@ -838,7 +851,7 @@ function plantWord(i,b){const w=lastTalk?.words[i];if(!w)return;const id='m'+now
 
 /* ---------- book, tutor list, shop, sound ---------- */
 function book(q=''){q=q.trim().replace(/'/g,'’');const s=strip(q),rows=allWords().filter(w=>!q||strip(w.rom).includes(s)&&s||w.th.includes(q)||w.en.toLowerCase().includes(q.toLowerCase()));
- const st=w=>S.cards[w.id+'.hear']||S.cards[w.id+'.say']?['','Learning','Getting there','Strong'][stageOf(w.id)]:'Not met yet';
+ const st=w=>skillsOf(w.id).some(s=>S.cards[w.id+'.'+s])?['','Learning','Getting there','Strong'][stageOf(w.id)]:gapKnown(w.id)?'You know it':'Not met yet';
  const list=`${rows.map(w=>`<div>${spk(w.th)}<span><span class="rom sm">${hy(w)}</span><br>${esc(w.en)}</span><small>${st(w)}${known(w.id)&&w.isNew?`<br>${Object.keys(S.seen[w.id]||{[w.place]:1}).map(p=>placeName(p)).join(', ')}`:''}${w.mine?`<br><button class="link" data-act="drop-word" data-id="${w.id}">Remove</button>`:''}</small></div>`).join('')||'<p class="hint">No words match.</p>'}`;
  if(screen==='book'&&$('#blist')){$('#blist').innerHTML=list;return}
  sheet('book','Word book',`<input id="find" class="find" placeholder="Search Thai, sounds or English" aria-label="Search words"><div id="blist" class="wlist">${list}</div>`)}
@@ -894,16 +907,43 @@ function soundCheck(){const v=S.set;sheet('sound','Sound and voices',`<p class="
  <label class="set">Speaking speed <input type="range" id="rate" min=".7" max="1.1" step=".05" value="${v.rate}"></label>
  <h3>Can it hear your Thai?</h3><p>Press a microphone, say <b>gài dee mâag</b>, then press again to stop. It should write ไก่ดีมาก.</p>
  <div class="say"><input id="heard" readonly aria-label="What was heard" placeholder="What was heard">${dict?'<button data-act="mic" data-for="heard" data-e="claude" aria-pressed="false">Claude</button>':''}${SR?'<button data-act="mic" data-for="heard" data-e="device" aria-pressed="false">Browser</button>':''}</div>${canListen()?'<p class="hint">It guesses the word you meant, so it can’t judge your tones.</p>':'<p class="hint">Speech input isn’t offered here. Try Chrome on a computer, or type.</p>'}
- <h3>Settings</h3><label class="set"><input type="checkbox" id="subs" ${v.subs?'checked':''}> Show romanised subtitles when people speak</label><label class="set"><input type="checkbox" id="signs" ${v.signs?'checked':''}> Review in the plainer lettering used on city signs</label><label class="set"><input type="checkbox" id="still" ${still()?'checked':''}> Keep the pictures still</label>`)}
+ <h3>Settings</h3>${subsPick()}<label class="set"><input type="checkbox" id="signs" ${v.signs?'checked':''}> Review in the plainer lettering used on city signs</label><label class="set"><input type="checkbox" id="still" ${still()?'checked':''}> Keep the pictures still</label>`)}
 
-/* ---------- the commonest words, which belong to no single place (COMMON_SETS in common.js) ---------- */
+/* ---------- the commonest words, which belong to no single place (COMMON_SETS in common.js and common2.js) ---------- */
+const COMMON_DAY=5, commonAll=()=>WORDS.filter(w=>w.set), rankOf=id=>typeof COMMON_RANK==='undefined'?undefined:COMMON_RANK[id];
 const commonSets=()=>Object.keys(COMMON_SETS).map(t=>{const l=WORDS.filter(w=>w.set===t);return {t,l,n:l.filter(w=>known(w.id)).length}});
-function commonStart(){const s=commonSets(),all=s.reduce((a,x)=>a+x.l.length,0),n=s.reduce((a,x)=>a+x.n,0);
- sheet('common','Everyday words',`<p class="lead">Small words that turn up in almost every conversation. Each one comes inside a phrase you can use as it is.</p>${progressBar(n,all)}${n<all?`<button class="go" data-act="common-go">Learn the next ${Math.min(5,all-n)}</button>`:''}${s.map(x=>`<h3>${esc(x.t)}</h3><p class="wordrun">${x.l.map(w=>`<button class="link ${known(w.id)?'':'dim'}" data-act="say" data-id="${w.id}">${esc(w.rom)}</button> <small>${esc(w.en)}</small>`).join('<br>')}</p>`).join('')}`)}
-feature({id:'common',title:'Everyday words',group:'Words',sub:()=>{const s=commonSets(),n=s.reduce((a,x)=>a+x.n,0),all=s.reduce((a,x)=>a+x.l.length,0);return n<all?`${n} of ${all} met`:`All ${all} met`},start:commonStart,act:{'common-go':()=>startMeet('common',5)}});
+// What to offer next. After "Where are my gaps?": by how common the words are, from the band where the gaps begin, then the commoner ones before it. Until then, set by set.
+function commonNext(){const g=gapLast(),l=commonAll().filter(w=>!known(w.id));if(!g||typeof COMMON_RANK==='undefined')return l;const from=g.from*500,r=w=>rankOf(w.id)??9999;return l.sort((a,b)=>(r(a)<=from)-(r(b)<=from)||r(a)-r(b))}
+function commonStart(){const s=commonSets(),all=commonAll().length,n=s.reduce((a,x)=>a+x.n,0),g=gapLast(),next=commonNext(),d=new Date().setHours(0,0,0,0),got=commonAll().filter(w=>S.intro[w.id]>=d).length,full=got>=COMMON_DAY,k=Math.min(COMMON_DAY,next.length),at=next[0]?.set;
+ sheet('common','Everyday words',`<p class="lead">The words that turn up again and again in everyday Thai. Each one comes inside a phrase you can use as it is.</p>${progressBar(n,all)}${full&&k?`<p>You’ve met ${got} of these today. About five a day is plenty, because each one comes back as a review.</p>`:''}${k?`<button class="${full?'soft wide':'go'}" data-act="common-go">Learn the next ${k}${full?' anyway':''}</button>`:''}${k?`<p class="hint">${g?`Next: ${next.slice(0,k).map(w=>esc(w.rom)).join(', ')}. They come from where your gaps are. Words you’ve shown you know are left out.`:'About five a day is plenty.'}</p>`:''}${!g&&k&&on('gaps')?'<button class="soft wide" data-act="feat" data-id="gaps">Find my gaps first, and skip what I know</button>':''}<details class="how"><summary>All the words, in ${s.length} sets</summary>${s.map(x=>`<details class="how common-set" ${x.t===at?'open':''}><summary>${esc(x.t)} <small>${x.n} of ${x.l.length}</small></summary><p class="wordrun">${x.l.map(w=>`<button class="link ${known(w.id)?'':'dim'}" data-act="say" data-id="${w.id}">${esc(w.rom)}</button> <small>${esc(w.en)}</small>`).join('<br>')}</p></details>`).join('')}</details>`)}
+
+/* ---------- words that do a job, such as têe and dâai: no meaning card, but two kinds of question (data/jobwords.js) ---------- */
+const JOBS=typeof COMMON_JOB==='undefined'?new Set():COMMON_JOB, isJob=id=>JOBS.has(id)&&(!self.MORE||!!MORE.jobs?.[id]), skillsOf=id=>isJob(id)?['job']:['hear','say'];
+// Anyone who had already met one keeps its old cards, unseen, and the new card carries on from where the old one had got to.
+const jwMove=()=>{let n=0;for(const id of JOBS)if(isJob(id)&&!S.cards[id+'.job']){const c=S.cards[id+'.hear']||S.cards[id+'.say'];if(c)S.cards[id+'.job']={...c};else if(S.intro[id])S.cards[id+'.job']=fresh();else continue;n++}if(n)putLocal()}; // kept on this device at once; it goes online with the next save
+const jwHer=(th,rom)=>{const {th:t,rom:r}=asHer({th,rom});return {th:t,rom:r}};
+// The same for a line in pieces: the ending is decided by the whole line, then shared out again.
+function jwPieces(p){if(S.set.me!=='f')return {th:p.th,rom:p.rom};const was=p.rom.map(r=>r.split(' ')),all=asHer({th:p.th.join(''),rom:p.rom.join(' ')}).rom.split(' ');let i=0;const rom=was.map(l=>all.slice(i,i+=l.length));
+ return {rom:rom.map(l=>l.join(' ')),th:p.th.map((t,j)=>{const end=was[j].flatMap((w,n)=>/^khráb/.test(w)?[/^khá/.test(rom[j][n])?'คะ':'ค่ะ']:[]);let k=0;t=t.replace(/ครับ/g,()=>end[k++]||'ค่ะ');return was[j].some(w=>/^phǒm/.test(w))?t.replaceAll('ผม','ฉัน'):t})}}
+let jq=null;
+// The two kinds take turns, and each time round uses the next question of its kind.
+function jwNext(id){const j=MORE.jobs[id],n=S.cards[id+'.job']?.reps||0,place=j.place?.length&&(n%2||!j.which?.length),l=place?j.place:j.which,x=l[(n>>1)%l.length],w=BY[id];
+ if(place){const p=jwPieces(x);return {id,place:1,x,...p,line:{th:p.th.toSpliced(x.at,0,w.th).join(''),rom:p.rom.toSpliced(x.at,0,w.rom).join(' '),en:x.en}}}
+ const ls=x.lines.map(l=>jwHer(...l));return {id,x,ls,line:{...ls[0],en:x.en}}}
+function jwCard(id,T){const q=jq=jwNext(id),w=BY[id];
+ if(!q.place)return sheet('ses',T,`<p class="ask">Which line means this?</p><div class="card"><p class="ans">${esc(q.x.en)}</p></div><div class="opts one job-lines">${shuffle(q.ls).map(l=>`<button data-act="pick" data-ok="${l===q.ls[0]?1:0}"><b>${esc(l.rom)}</b></button>`).join('')}</div><div id="after"></div>`);
+ const gap=i=>`<button data-act="pick" data-ok="${i===q.x.at?1:0}" aria-label="${i<q.rom.length?`Put it before ${esc(q.rom[i])}`:'Put it at the end'}">+</button>`;
+ sheet('ses',T,`<p class="ask">Where does <b>${esc(w.rom)}</b> go?</p><div class="card">${spk(w.th)}<p class="ans">${esc(q.x.en)}</p></div><div class="opts job-line">${q.rom.map((r,i)=>`${gap(i)}<span>${esc(r)}</span>`).join('')}${gap(q.rom.length)}</div><div id="after"></div>`)}
+const jwLine=l=>`<div class="ex">${spk(l.th)}<div>${tapLine(l)}${esc(l.en)}<br>${unsure(l)}</div></div>`;
+SKILLS.job={feat:'common',live:id=>isJob(id)&&!!MORE.jobs[id]&&!!BY[id],card:jwCard,item:id=>BY[id],miss:id=>`<p class="note">${esc(MORE.jobs[id].why)}</p>`,
+ after:id=>{if(jq.place){const b=$('.job-line .yes');b.textContent=BY[id].rom}say(jq.line.th);return `<p class="note">${esc(MORE.jobs[id].why)}</p>${jwLine(jq.line)}`}};
+// Meeting one: what it does, then lines that use it.
+function jwMeet(w){const j=MORE.jobs[w.id],l=(j.which||[]).slice(0,2).map(x=>({...jwHer(...x.lines[0]),en:x.en}));
+ sheet('meet',`New word ${meet.i+1} of ${meet.q.length}`,`<div class="card"><div class="rom">${hy(w)}</div>${spk(w.th,1)}<p class="note">${esc(j.why)}</p></div>${exBox(w)}${l.filter(x=>x.th!==w.ex).map(jwLine).join('')}<button class="go" data-act="meet-next">${meet.i+1<meet.q.length?'Next word':'Try them out'}</button>`);say(w.th)}
+feature({id:'common',title:'Everyday words',group:'Words',sub:()=>{const all=commonAll().length,n=commonAll().filter(w=>known(w.id)).length;return n<all?`${n} of ${all} met`:`All ${all} met`},start:commonStart,act:{'common-go':()=>startMeet('common',COMMON_DAY)}});
 /* ---------- how am I doing? 30 words you haven't practised lately, 10 fast lines and 10 signs. Kept, so you can compare months ---------- */
 const CHK_WORDS=30;let pc=null;
-const restful=n=>shuffle(allWords().filter(w=>w.en&&known(w.id))).sort((a,b)=>(S.cards[a.id+'.hear']?.t||0)-(S.cards[b.id+'.hear']?.t||0)).slice(0,n*2);
+const restful=n=>shuffle(allWords().filter(w=>w.en&&known(w.id)&&!isJob(w.id))).sort((a,b)=>(S.cards[a.id+'.hear']?.t||0)-(S.cards[b.id+'.hear']?.t||0)).slice(0,n*2);
 // Oldest first, each once: combining two devices can leave them out of order, or repeat one whose parts were stored in another order.
 const checkLog=()=>{const has=new Set(),id=r=>JSON.stringify([r.d,r.w,r.f,r.s]);return [...(keep('check.log').l||[])].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0).filter(r=>!has.has(id(r))&&has.add(id(r)))};
 function checkStart(){const l=checkLog(),last=l.at(-1),w=allWords().filter(w=>known(w.id)).length;
@@ -930,7 +970,7 @@ const signCount=(n,w)=>`${n} ${w}${n===1?'':'s'}`, signGlyph=l=>`<b class="signs
 const signsMore=n=>n.syms.length===1?`Learn ${signGlyph(n.syms[0])} to read ${n.more.length} more.`:`The next ${n.syms.length} symbols open ${n.more.length} more.`;
 function signsSub(){if(!self.MORE)return 'Work out signs you could see in Bangkok';const n=signs().filter(signOk).length,x=signsNext();return `${n?`You can read ${signCount(n,'sign')} now.`:'No whole signs yet.'} ${x?signsMore(x):n<signs().length?'More will open as new symbols are added.':'That’s every sign here.'}`}
 // Unseen signs and ones you haven't met for a while come first, then those with your newest symbols; signs you keep getting right wait longer.
-function signRound(pool){const nu=newestSyms(),rank=s=>{const g=signLog(s),days=g.t?Math.min(30,(now()-g.t)/DAY):30;return days+([...s.th].some(c=>nu.has(c))?18:0)-3*Math.min(5,g.ok||0)+Math.random()*8};
+function signRound(pool){const nu=newestSyms(),rank=s=>{const g=signLog(s),days=g.t?Math.min(30,(now()-g.t)/DAY):30;return days+(keep('gaps.read').w?.[s.th]===0&&!g.n?30:0)+([...s.th].some(c=>nu.has(c))?18:0)-3*Math.min(5,g.ok||0)+Math.random()*8};
  return pool.map(s=>[rank(s),s]).sort((a,b)=>b[0]-a[0]).slice(0,SIGNS_EACH).map(x=>x[1])}
 const signSize=s=>{const n=[...s.th].filter(c=>!/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/.test(c)).length;return n>12?'xs':n>8?'sm':n>5?'md':''};
 const signBoard=s=>`<div class="signview" style="background-image:url(${thumbOf(s.at)})"><div class="signboard ${s.look} ${signSize(s)}" lang="th">${esc(s.th)}</div></div>`;
@@ -952,7 +992,7 @@ feature({id:'signs',title:'Read the sign',group:'Reading',sub:signsSub,start:sig
 const FE_ROUND=7,feKey=x=>'fast.'+(x.k||x.fth),feOf=x=>keep(feKey(x)),feBad=x=>{const k=feOf(x);return !!k.n&&!(k.ear&&k.gap)};
 const feVoice=()=>vcAny()?'<p class="hint">Some of these lines are said by real people, and it says so when they are. The rest are a computer voice reading a casual spelling.</p>':'<p class="hint">You’ll hear a computer voice reading a casual spelling, not a real person. It’s closer to real speech than the careful version, but people run their words together even more.</p>';
 // up to three that went wrong, then ones never heard, then whatever was heard longest ago
-function fePick(l){const old=(a,b)=>(feOf(a).t||0)-(feOf(b).t||0),bad=l.filter(feBad).sort(old),fresh=shuffle(l.filter(x=>!feOf(x).n)),rest=l.filter(x=>feOf(x).n&&!feBad(x)).sort(old);
+function fePick(l){const old=(a,b)=>(feOf(a).t||0)-(feOf(b).t||0),bad=l.filter(feBad).sort(old),chk=keep('gaps.fast').w||{},fresh=shuffle(l.filter(x=>!feOf(x).n)).sort((a,b)=>(chk[a.fth]??.5)-(chk[b.fth]??.5)),rest=l.filter(x=>feOf(x).n&&!feBad(x)).sort(old);
  return shuffle([...bad.slice(0,3),...fresh,...bad.slice(3),...rest].slice(0,FE_ROUND))}
 const feLine=(rom,g,h)=>{const i=` ${rom} `.indexOf(` ${g} `);return i<0?esc(rom):esc(rom.slice(0,i))+h(g)+esc(rom.slice(i+g.length))};
 // a tappable line with the changed part marked
@@ -1255,28 +1295,32 @@ const gameWord=([th,rom])=>RW.find(w=>w.th===th&&wkey(w.rom)===wkey(rom));
 const chapterDone=c=>keep('read.done')[c.id]!==undefined;
 // A chapter's different words, names left out, and how many of them you've met: in the game, or in a chapter you've finished
 const distinct=c=>[...new Map(c.lines.flatMap(wordsOf).map(x=>[x[0],x])).values()].filter(x=>!isName(wordMeaning(x)));
-const metWord=(x,c)=>{const w=gameWord(x);return !!w&&(known(w.id)||w.id.startsWith('r_')&&S.set.lvl!=='new')||Object.keys(S.mine).some(k=>!S.mine[k].gone&&S.mine[k].th===x[0])||MORE.chapters.some(o=>o!==c&&chapterDone(o)&&o.lines.some(l=>l[1].some(y=>y[0]===x[0])))};
+const metWord=(x,c)=>{const w=gameWord(x);return !!w&&(known(w.id)||w.id.startsWith('r_')&&S.set.lvl!=='new')||Object.keys(S.mine).some(k=>!S.mine[k].gone&&S.mine[k].th===x[0])||[...MORE.chapters,...(MORE.cafeChapters||[])].some(o=>o!==c&&chapterDone(o)&&o.lines.some(l=>l[1].some(y=>y[0]===x[0])))};
+
+// Two books: the mystery, and the notebook from the café story, one page for each episode you have reached. Each keeps its own place.
+const isNote=id=>/^c_/.test(id||''), notebook=()=>(MORE.cafeChapters||[]).slice(0,notePages()), bookOf=id=>isNote(id)?notebook():MORE.chapters, placeKey=c=>isNote(c.id)?'cafe.place':'read.place';
 
 function readList(){stopReading();rc=null;const L=MORE.chapters,at=keep('read.place'),now=L.find(c=>c.id===at.c);
- sheet('reader','Stories to read',`<p class="lead">One story in eight short chapters, easiest first. Things are going missing in a small Bangkok soi, and then coming back.</p>${now?`<button class="go" data-act="read-open" data-id="${now.id}">${at.l?'Carry on with':'Start'} chapter ${L.indexOf(now)+1}</button>`:''}<div class="rows chaps">${L.map((c,i)=>{const d=distinct(c);return `<button data-act="read-open" data-id="${c.id}"><b aria-hidden="true">${i+1}</b><span><strong>${esc(c.title)}</strong><small>${esc(c.tease)}</small><small>${c.lines.flatMap(wordsOf).length} words. You’ve met ${d.filter(x=>metWord(x,c)).length} of the ${d.length} different ones${chapterDone(c)?'. <i>✓ Read</i>':''}</small></span></button>`}).join('')}</div><button class="soft wide" data-act="practice">Back</button>`)}
+ sheet('reader','Stories to read',`<p class="lead">One story in eight short chapters, easiest first. Things are going missing in a small Bangkok soi, and then coming back.</p>${now?`<button class="go" data-act="read-open" data-id="${now.id}">${at.l?'Carry on with':'Start'} chapter ${L.indexOf(now)+1}</button>`:''}<div class="rows chaps">${L.map(chapterRow).join('')}</div>${notebook().length?`<h3>Pêe Wǎan’s notebook</h3><p class="note">One page for each episode of the café story you’ve reached.</p><div class="rows chaps">${notebook().map(chapterRow).join('')}</div>`:''}<button class="soft wide" data-act="practice">Back</button>`)}
+const chapterRow=(c,i)=>{const d=distinct(c);return `<button data-act="read-open" data-id="${c.id}"><b aria-hidden="true">${i+1}</b><span><strong>${esc(c.title)}</strong><small>${esc(c.tease)}</small><small>${c.lines.flatMap(wordsOf).length} words. You’ve met ${d.filter(x=>metWord(x,c)).length} of the ${d.length} different ones${chapterDone(c)?'. <i>✓ Read</i>':''}</small></span></button>`};
 
 const inThai=th=>!S.set.readrom&&[...th].every(knows);
 const wordFace=x=>inThai(x[0])?`<span lang="th">${esc(x[0])}</span>`:esc(romOf(x));
 const lineWords=(l,i)=>{let j=-1;return l[1].map((x,k,a)=>{j++;if(!Array.isArray(x))return '';const p=typeof a[k+1]==='string'?a[k+1]:'';return `<span class="nb"><button class="rw" data-act="read-word" data-i="${i}" data-j="${j}" aria-expanded="false">${wordFace(x)}</button>${p}</span>${p||!a.slice(k+1).some(Array.isArray)?' ':RGAP}`}).join('').trim()};
-function readOpen(id,l){stopReading();const L=MORE.chapters,c=L.find(c=>c.id===id)||L[0],at=keep('read.place');l??=at.c===c.id?at.l||0:0;rc={c,l,to:0,t:now(),n:readTimes(c)};
+function readOpen(id,l){stopReading();const L=bookOf(id),c=L.find(c=>c.id===id)||L[0],at=keep(placeKey(c));l??=at.c===c.id?at.l||0:0;rc={c,l,to:0,t:now(),n:readTimes(c)};
  const some=c.lines.some(l=>wordsOf(l).some(x=>[...x[0]].every(knows)));
  sheet('reader',`${L.indexOf(c)+1}. ${c.title}`,`<div class="rbar"><button class="go play" data-act="read-play">Play the whole chapter</button><button class="soft from" data-act="read-from" hidden>Play from here</button></div>
  <p class="rtitle">${c.th.map(x=>esc(romOf(x))).join(' ')}</p><p class="hint">Tap any word for its meaning and sound.${some?' Words you can read are in Thai script.':' Words will turn into Thai script here as you learn its symbols.'}</p>${some?`<button class="link" data-act="read-script" role="switch" aria-checked="${!S.set.readrom}">Thai script: ${S.set.readrom?'off':'on'}</button>`:''}${some?gapNote():''}${c.lines.every(l=>checked(lineOf(l).th))?'':'<p class="hint">The Thai in this story hasn’t been checked by a Thai speaker yet.</p>'}
  <ol class="rlines">${c.lines.map((l,i)=>{const x=lineOf(l);return `<li class="${l[0]?'said':''}" data-i="${i}">${spk(x.th).replace('data-act="speak"',`data-act="read-say" data-i="${i}"`)}<div class="taps" data-th="${esc(x.th)}" data-rom="${esc(x.rom)}" data-en="${esc(x.en)}">${l[0]?`<small class="rwho">${esc(l[0])}</small>`:''}<p class="rwords">${lineWords(l,i)}</p><p class="gl" role="status" hidden></p><div class="ren"><button class="link" data-act="read-en" data-i="${i}">English</button></div></div></li>`}).join('')}</ol>
  <button class="go" data-act="read-quiz">Answer ${c.q.length} questions about it</button><button class="soft wide" data-act="read-list">All chapters</button>`);
- gapPaint();if(l)goLine(l,1);setKeep('read.place',{c:c.id,l})}
+ gapPaint();if(l)goLine(l,1);setKeep(placeKey(c),{c:c.id,l})}
 // The two buttons at the top. from: is there a marked line to carry on from?
 function paintBar(from){const b=$('#sheet .play');if(!b)return;b.textContent=rc.on?'Stop':from?'Play from the start':'Play the whole chapter';$('#sheet .from').hidden=!from||!!rc.on}
 const lineEl=i=>$(`#sheet .rlines li[data-i="${i}"]`);
 // Marks a line as the current one and brings it into view
 function goLine(i,quiet){rc.l=i;document.querySelectorAll('#sheet .rlines [aria-current]').forEach(x=>x.removeAttribute('aria-current'));const el=lineEl(i);if(!el)return;el.setAttribute('aria-current','true');paintBar(i>0);
  const b=$('#body'),r=el.getBoundingClientRect(),v=b.getBoundingClientRect(),bar=$('#sheet .rbar').offsetHeight;if(quiet||r.top<v.top+bar+8||r.bottom>v.bottom-8)b.scrollTop+=r.top-v.top-bar-(v.height-bar)*.25}
-const keepPlace=()=>{const at=keep('read.place');if(rc&&(at.c!==rc.c.id||at.l!==rc.l))setKeep('read.place',{c:rc.c.id,l:rc.l})};
+const keepPlace=()=>{if(!rc)return;const k=placeKey(rc.c),at=keep(k);if(at.c!==rc.c.id||at.l!==rc.l)setKeep(k,{c:rc.c.id,l:rc.l})};
 
 function stopReading(){playing++;if(!rc?.on)return;rc.on=0;hush();paintBar(rc.l>0);keepPlace()}
 async function playFrom(i){stopReading();const me=playing,c=rc.c,here=()=>me===playing&&screen==='reader'&&$('#sheet').open;rc.on=1;paintBar();
@@ -1291,11 +1335,11 @@ function readEnglish(b){const l=lineOf(rc.c.lines[+b.dataset.i]);b.parentNode.in
 function readScript(b){setS('readrom',S.set.readrom?0:1);b.setAttribute('aria-checked',!S.set.readrom);b.textContent=`Thai script: ${S.set.readrom?'off':'on'}`;document.querySelectorAll('#sheet .rw').forEach(w=>w.innerHTML=wordFace(rc.c.lines[+w.dataset.i][1][+w.dataset.j]));gapPaint()}
 
 // The end of a chapter: what happened, then the words that were new. Words the game teaches can go into your reviews.
-function readQuiz(){stopReading();readThrough();const L=MORE.chapters,c=rc.c,n=L.indexOf(c),next=L[n+1];
+function readQuiz(){stopReading();readThrough();const c=rc.c,L=bookOf(c.id),n=L.indexOf(c),next=L[n+1];
  const key=c.key.split(' '),all=distinct(c),fresh5=[...key.map(k=>all.find(x=>x[0]===k)),...all.filter(x=>!key.includes(x[0])&&(gameWord(x)?.isNew||gameWord(x)&&S.set.lvl==='new'))].filter(x=>x&&!metWord(x,c)).slice(0,5);
  drill({id:'read',title:'Questions',items:c.q,card:q=>({ask:esc(q[0]),one:1,opts:[[esc(q[1]),1],...q.slice(2).map(t=>[esc(t),0])]}),miss:()=>'<p class="hint">Not that one. Have another go.</p>',
-  done:({right})=>{setKeep('read.done',{[c.id]:Math.max(right,keep('read.done')[c.id]||0)});setKeep('read.place',{c:(next||c).id,l:0});
-   return `${fresh5.length?`<h3>New words in this chapter</h3><div class="wlist newin">${fresh5.map(x=>{const w=gameWord(x);return `<div>${spk(x[0])}<span><b>${esc(x[1])}</b> <span lang="th">${esc(x[0])}</span><br>${esc(w?.en||wordMeaning(x))}</span>${w?`<button data-act="read-add" data-id="${w.id}">Add to my reviews</button>`:''}</div>`}).join('')}</div>`:''}${next?`<button class="go" data-act="read-open" data-id="${next.id}">Next chapter: ${esc(next.title)}</button>`:'<p class="lead">That’s the end of the story. You can read any chapter again.</p>'}<button class="soft wide" data-act="read-list">All chapters</button>`}})}
+  done:({right})=>{setKeep('read.done',{[c.id]:Math.max(right,keep('read.done')[c.id]||0)});setKeep(placeKey(c),{c:(next||c).id,l:0});progress('read',c.id);
+   return `${fresh5.length?`<h3>New words in this chapter</h3><div class="wlist newin">${fresh5.map(x=>{const w=gameWord(x);return `<div>${spk(x[0])}<span><b>${esc(x[1])}</b> <span lang="th">${esc(x[0])}</span><br>${esc(w?.en||wordMeaning(x))}</span>${w?`<button data-act="read-add" data-id="${w.id}">Add to my reviews</button>`:''}</div>`}).join('')}</div>`:''}${isNote(c.id)?taleStarted()?`<button class="go" data-act="story">Story: ${esc(taleVerb().replace(/^./,c=>c.toLowerCase()))}</button>`:'':next?`<button class="go" data-act="read-open" data-id="${next.id}">Next chapter: ${esc(next.title)}</button>`:'<p class="lead">That’s the end of the story. You can read any chapter again.</p>'}<button class="soft wide" data-act="read-list">All chapters</button>`}})}
 function readAdd(b){const w=BY[b.dataset.id];if(!w)return;introduce(w,w.place);save();b.outerHTML='<small role="status">Added to your reviews</small>'}
 
 // Your place follows you as you scroll, once you pause for a moment
@@ -1394,7 +1438,7 @@ const waitFor=s=>new Promise(r=>setTimeout(r,s*1000));
 const sayEn=t=>new Promise(ok=>{try{const v=speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(!v)return ok(false);const u=new SpeechSynthesisUtterance(t.replace(/^\([^)]*\)\s*/,'').replace(/[;(].*/,''));u.voice=v;u.lang=v.lang;u.onend=()=>ok(true);u.onerror=()=>ok(false);speechSynthesis.speak(u);setTimeout(()=>ok(true),6000)}catch{ok(false)}});
 // Moves on by itself if the voice never says it has finished, as happens when a phone hides the page.
 const sayOn=t=>Promise.race([say(t),waitFor(15)]);
-const walkWords=()=>{const l=allWords().filter(w=>known(w.id)&&w.en).sort((a,b)=>(S.cards[a.id+'.say']?.due||0)-(S.cards[b.id+'.say']?.due||0));return shuffle(l.slice(0,24)).slice(0,12)};
+const walkWords=()=>{const l=allWords().filter(w=>known(w.id)&&w.en&&!isJob(w.id)).sort((a,b)=>(S.cards[a.id+'.say']?.due||0)-(S.cards[b.id+'.say']?.due||0));return shuffle(l.slice(0,24)).slice(0,12)};
 function walkStart(){walk=null;const n=walkWords().length;sheet('walk','Hands-free round',n<4?'<p class="lead">Meet at least four words first, then come back.</p>':`<p class="lead">For walking, cooking or sitting on the train. You hear the English, then have ${GAP} seconds to say it in Thai before you hear the answer twice. Nothing to tap.</p>${canSpeak()?'':'<p class="hint">There’s no Thai voice here yet. Choose one in the Menu, under Sound and voices.</p>'}<p class="hint">Keep the screen on. Some phones stop the sound when the screen locks.</p><button class="go" data-act="walk-go">Start ${n} words</button>`)}
 const GAP=5;
 async function walkGo(){const me=walk={q:walkWords(),i:0,on:true},here=()=>walk===me&&me.on&&screen==='walk'&&$('#sheet').open;
@@ -1570,6 +1614,114 @@ feature({id:'tutor',title:'Check the Thai',group:'Your progress',about:'A page f
  act:{'tt-page':()=>ttHome(),'tt-next':ttNext,'tt-ok':b=>{const i=+b.dataset.i;ttAnswer(tt.l[i],'ok');ttCard(i);ttFocus(i)},'tt-ask':b=>{const i=+b.dataset.i;ttAnswer(tt.l[i],'ask');ttCard(i);ttFocus(i)},
   'tt-fix':b=>{const i=+b.dataset.i;ttCard(i,1);$('#tt-new'+i).focus();$('#tt-'+i).scrollIntoView({block:'nearest'})},'tt-undo':b=>{const i=+b.dataset.i;ttUndo(tt.l[i].th);ttCard(i);ttFocus(i)},'tt-back':b=>{ttCard(+b.dataset.i);ttFocus(+b.dataset.i)},'tt-save':ttSave,
   'tt-said':ttAnswerList,'tt-out':ttOut,'tt-copy-out':ttCopy,'tt-was':ttWas,'tt-which':ttWhich,'tt-ear':ttEar,'tt-heard':ttHeard}});
+/* ---------- where are my gaps? How many of the 3,000 commonest words you know, and where they start to run out ---------- */
+// Content: data/gaps.js. Saved: gaps.r {l:[{k, d, w: right per band, of: asked per band, n: estimate, lo, hi, from: band where gaps begin, a: every answer}]},
+// gaps.know {Thai word: 1 shown to be known, 0 missed since}, gaps.asked {by:{Thai word: when}}, gaps.fast and gaps.read {l:[{k, d, ok, of}], w:{line: 1 or 0}}.
+// The sums. An answer is [rank, 'R' right | 'W' wrong | 'I' "I don't know", weight]. They are pure functions, so tests/gaps.js can try them on thousands of made-up players.
+const GAP_FIRST=6, GAP_MAX=70, GAP_SURE=90, GAP_BANDS=6;
+// A person's knowledge falls away as words get rarer. Every likely shape of that slope is weighed against the answers, along with how often they guess
+// when they don't know. A wrong answer is a sign of guessing, so it makes the right ones count for a little less.
+const GAP_FITS=(()=>{const o=[];for(let i=0;i<40;i++)for(const s of [.8,1.2,1.8,2.7,4,6]){const m=30*300**(i/39),band=[];
+ for(let b=0;b<GAP_BANDS;b++){let p=0;for(let r=b*500+25;r<b*500+500;r+=50)p+=1/(1+(r/m)**s)/10;band.push(p)}o.push({m,s,band,n:500*band.reduce((a,x)=>a+x,0)})}return o})();
+function gapSum(ans){const G=[0,.2,.4,.6,.8,1],ls=[];let top=-1e9;
+ for(const f of GAP_FITS){const ps=ans.map(x=>.98/(1+(x[0]/f.m)**f.s));for(const g of G){let l=0;ans.forEach(([,a,w=1],i)=>{const p=ps[i];l+=w*Math.log(a==='R'?p+(1-p)*(g/4+.002):a==='W'?(1-p)*(g*.75+.004)+.005:(1-p)*(1-g+.004)+.002)});ls.push(l);if(l>top)top=l}}
+ let z=0;const w=GAP_FITS.map((f,i)=>{let s=0;for(let j=0;j<G.length;j++)s+=Math.exp(ls[i*G.length+j]-top);z+=s;return s});
+ const mean=v=>GAP_FITS.reduce((a,f,i)=>a+w[i]*v(f),0)/z,n=mean(f=>f.n),order=GAP_FITS.map((f,i)=>[f.n,w[i]/z]).sort((a,b)=>a[0]-b[0]),at=q=>{let c=0;for(const [v,p] of order)if((c+=p)>=q)return v;return order.at(-1)[0]};
+ return {n,sd:Math.sqrt(Math.max(0,mean(f=>f.n*f.n)-n*n)),lo:at(.1),hi:at(.9),band:[...Array(GAP_BANDS)].map((_,b)=>mean(f=>f.band[b]))}}
+// Which band to ask from next, or -1 to stop. First a few from each band, commonest first, until two bands running go badly.
+// Then the bands where the answer is least settled get more, until the estimate is steady or there have been enough questions.
+function gapNext(bands,left){let low=0,b=0;for(;b<GAP_BANDS&&low<2;b++){const l=bands[b];if(l.length<GAP_FIRST&&left[b])return b;low=l.slice(0,GAP_FIRST).filter(x=>x[1]==='R').length<GAP_FIRST/2?low+1:0}
+ const all=bands.flat();if(all.length>=GAP_MAX||all.length%4===0&&gapSum(all).sd<GAP_SURE)return -1;
+ let best=-1,most=-1;for(let i=0;i<b;i++){const n=bands[i].length;if(!left[i]||!n)continue;const c=x=>bands[i].filter(y=>y[1]===x).length,p=Math.max(0,c('R')-c('W')/3+.7)/(n+1.4),v=Math.sqrt(p*(1-p))/n;if(v>most){most=v;best=i}}return best}
+// Words known don't change much in a few weeks, so recent checks still count, for less and less.
+const gapAge=days=>days>120?0:2**(-days/45);
+const gapFrom=band=>{const i=band.findIndex(p=>p<.75);return i<0?band.indexOf(Math.min(...band)):i};
+/* end of the sums */
+const gapKnown=id=>!!S.x['gaps.know']?.[BY[id]?.th];
+// Checks in order, each once: two devices combined can leave them out of order.
+const gapLog=k=>[...(keep(k).l||[])].sort((a,b)=>a.k-b.k);
+const gapLast=()=>gapLog('gaps.r').at(-1);
+const gapAns=r=>[...r.a.matchAll(/(\d+)([RWI])/g)].map(m=>[+m[1],m[2]]);
+const gapSpan=b=>`${(b*500+1).toLocaleString('en-GB')} to ${(b*500+500).toLocaleString('en-GB')}`, near50=n=>(Math.round(n/50)*50).toLocaleString('en-GB');
+const gapDay=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+const gapWhere=r=>r.from===0?'The gaps start among the very commonest ones.':r.band?.[r.from]>=.75||r.n>=2700?'There are few gaps in this list.':`The gaps start around words ${gapSpan(r.from)}.`;
+const GAP_RUN={words:'Where are my gaps?',fast:'Everyday speed: quick check',read:'Reading: quick check'};
+let gq=null; // the check in progress: kept if you close it, until the page goes
+function gapsStart(){const last=gapLast(),rows=[...gapLog('gaps.r').map(r=>[r.k,r.d,`About ${near50(r.n)} of 3,000 words`]),...gapLog('gaps.fast').map(r=>[r.k,r.d,`${r.ok} of ${r.of} everyday-speed lines`]),...gapLog('gaps.read').map(r=>[r.k,r.d,`${r.ok} of ${r.of} signs and words read`])].sort((a,b)=>b[0]-a[0]).slice(0,12),f=gapLog('gaps.fast').at(-1),r=gapLog('gaps.read').at(-1),mid=gq?.kind==='words'&&!gq.over;
+ sheet('gaps','Where are my gaps?',`${last?`<p class="lead">You know roughly <b>${near50(last.n)}</b> of the 3,000 commonest words. ${gapWhere(last)}</p>`:'<p class="lead">You speak Thai already, so which words are you missing? You hear a word and pick its meaning. It takes about five minutes, and the answer decides which everyday words come next.</p>'}
+ <p class="hint">If you don’t know a word, say so. Guessing makes the answer worse. You won’t be told which ones were right until the end.</p>
+ <button class="go" data-act="gaps-go">${mid?'Carry on with the check':last?'Check again':'Start the check'}</button>${last?'<button class="soft wide" data-act="feat" data-id="common">Everyday words</button>':''}
+ <h3>Two shorter checks</h3><div class="rows"><button data-act="gaps-fast"><strong>Everyday speed</strong><small>${f?`Last time ${f.ok} of ${f.of}`:'Ten lines, said the way people say them'}</small></button><button data-act="gaps-read"><strong>Reading</strong><small>${r?`Last time ${r.ok} of ${r.of}`:'Signs and words made of symbols you’ve learnt'}</small></button></div>
+ ${rows.length?`<h3>Your checks so far</h3><ul class="gap-log">${rows.map(x=>`<li><span>${esc(gapDay(x[1]))}</span> ${esc(x[2])}</li>`).join('')}</ul>`:''}<button class="soft wide" data-act="practice">Back</button>`)}
+function gapsGo(){if(gq?.kind!=='words'||gq.over){const seen=keep('gaps.asked').by||{}; // words you haven't been asked come first, then the ones asked longest ago
+  gq={kind:'words',bands:[[],[],[],[],[],[]],miss:[],left:MORE.gaps.map(l=>shuffle(l).sort((a,b)=>(seen[a.th]||0)-(seen[b.th]||0)))};gapTurn()}gapCard()}
+function gapTurn(){const b=gapNext(gq.bands,gq.left.map(l=>l.length));gq.b=b;if(b<0)return gq.x=null;const x=gq.x=gq.left[b].shift(),near=new Set(MORE.gapsAlike.filter(g=>g.includes(x.th)).flat());
+ gq.o=shuffle([x,...others(MORE.gaps.flat().filter(y=>y.kind===x.kind&&!near.has(y.th)),y=>y.en,x)]);gq.show=0}
+const gapN=()=>gq.kind==='words'?gq.bands.flat().length:gq.i;
+function gapSheet(ask,body,opts,of){const n=gapN();sheet('gaps-q',`${GAP_RUN[gq.kind]} ${n+1}`,`<em class="gap-bar" role="img" aria-label="Question ${n+1} of ${gq.kind==='words'?`up to ${of}`:of}"><i style="width:${n/of*100}%"></i></em><p class="ask">${ask}</p>${body}<div class="opts ${gq.kind==='fast'?'one':''}">${opts.map(([t,ok])=>`<button data-act="gaps-pick" data-ok="${ok?1:0}">${t}</button>`).join('')}</div><button class="soft wide" data-act="gaps-pick" data-ok="">I don’t know</button>${gq.kind==='words'&&n>=24?'<p class="center"><button class="link" data-act="gaps-stop">Stop here and see the answer so far</button></p>':''}`);steady()}
+function gapCard(){if(gq.kind!=='words')return gapSmall();const x=gq.x;if(!x)return gapsEnd();const quiet=silent()||gq.show;
+ gapSheet('What does this mean?',`<div class="card">${spk(x.th,1)}${quiet?`<div class="rom">${esc(x.rom)}</div>`:'<button class="soft" data-act="gaps-show">Show the word</button>'}</div>`,gq.o.map(y=>[esc(y.en),y===x]),GAP_MAX);
+ if(!silent())say(x.th).then(()=>{if(audioFailed&&screen==='gaps-q'&&gq.x===x)gapCard()})}
+function gapPick(b){const v=b.dataset.ok;if(gq.kind!=='words'){const x=gq.items[gq.i++];gq.w[x.key]=v==='1'?1:0;if(v==='1')gq.ok++;return gapSmall()}
+ const x=gq.x,a=v==='1'?'R':v?'W':'I',was=S.x['gaps.know']?.[x.th];gq.bands[gq.b].push([x.rank,a]);if(a!=='R')gq.miss.push(x);
+ S.x['gaps.asked']={by:{...keep('gaps.asked').by,[x.th]:now()},t:now()};if(a==='R')setKeep('gaps.know',{[x.th]:1});else if(was)setKeep('gaps.know',{[x.th]:0});else save(); // kept at once: what you've shown you know counts even if you stop halfway
+ gapTurn();gapCard()}
+function gapsEnd(){const all=gq.bands.flat(),t=now(),past=gapLog('gaps.r').filter(r=>r.a).flatMap(r=>{const w=gapAge((t-r.k)/DAY);return w>.05?gapAns(r).map(x=>[...x,w]):[]}),s=gapSum([...all,...past]),old=gapLast(),part=gq.x&&all.length<GAP_MAX;
+ const r={k:t,d:today(),w:gq.bands.map(l=>l.filter(x=>x[1]==='R').length),of:gq.bands.map(l=>l.length),n:Math.round(s.n),lo:Math.round(s.lo),hi:Math.round(s.hi),band:s.band.map(p=>Math.round(p*100)/100),from:gapFrom(s.band),a:all.map(x=>x[0]+x[1]).join('')};
+ gq.over=1;gq.x=null;setKeep('gaps.r',{l:[...gapLog('gaps.r'),r].slice(-24)});reward(20);goalTick();save();
+ const lo=Math.min(r.lo,r.n-50),hi=Math.max(r.hi,r.n+50),next=commonNext().filter(w=>!known(w.id)).length;
+ sheet('gaps-end','Where your gaps are',`<p class="lead">You know roughly <b>${near50(r.n)}</b> of the 3,000 commonest words. ${gapWhere(r)}</p>
+ <ul class="gap-bands">${r.band.map((p,b)=>`<li class="${b===r.from?'at':''}"><span>${gapSpan(b)}</span><em class="gap-bar" aria-hidden="true"><i style="width:${p*100}%"></i></em><b>${p>=.97?"nearly all":p<.03?"hardly any":`about ${Math.round(p*20)*5}%`}</b></li>`).join('')}</ul>
+ <p class="hint">This is a rough figure. The true one is probably between ${near50(Math.max(0,lo))} and ${near50(Math.min(3000,hi))}${part?', and stopping early makes it rougher still':''}. ${past.length?'Your last few checks count towards it too. ':''}It comes from ${all.length} everyday words. Names, legal words and newspaper words were left out, and the order comes from written Thai.</p>
+ ${old?`<p>Last time, on ${esc(gapDay(old.d))}: about ${near50(old.n)}.</p>`:''}
+ ${next?`<button class="go" data-act="common-go">Learn the next ${Math.min(5,next)} from here</button>`:''}${gq.miss.length?`<details class="how"><summary>The ${gq.miss.length} you didn’t get</summary><div class="wlist">${gq.miss.map(x=>`<div>${spk(x.th)}<span><b>${esc(x.rom)}</b><br>${esc(x.en)}<br>${unsure(x)}</span></div>`).join('')}</div></details>`:''}
+ <h3>Two shorter checks</h3><div class="rows"><button data-act="gaps-fast"><strong>Everyday speed</strong><small>Ten lines, about a minute</small></button><button data-act="gaps-read"><strong>Reading</strong><small>Ten signs and words</small></button></div><button class="soft wide" data-act="close">Finish</button>`)}
+
+/* ---------- two shorter checks. They only choose where Fast ears and Read the sign begin ---------- */
+const gapBack='<button class="soft wide" data-act="gaps-home">Back</button>';
+function gapsFast(){if(silent())return sheet('gaps-fast',GAP_RUN.fast,`<p class="lead">This one is all listening, and there’s no Thai voice working here yet.</p><button class="go" data-act="sound">Choose a voice</button>${gapBack}`);
+ const w=keep('gaps.fast').w||{},l=shuffle(MORE.fast).sort((a,b)=>(a.fth in w)-(b.fth in w)).slice(0,10);gq={kind:'fast',i:0,ok:0,w:{},items:l.map(x=>({key:x.fth,x}))};gapSmall()}
+function gapsRead(){const w=keep('gaps.read').w||{},len=x=>x.syl?.length||1,s=shuffle(signs().filter(signOk)).map(x=>({key:x.th,x,o:x.no.map(r=>[`<b>${esc(r)}</b>`,0])})),pool=RW.filter(readable),
+  r=shuffle(pool).map(x=>({key:x.th,x,o:others(pool.filter(y=>len(y)===len(x)),y=>y.rom,x).map(y=>[`<b>${esc(y.rom)}</b>`,0])})).filter(i=>i.o.length>1),l=[...s,...r].filter((i,n,a)=>a.findIndex(j=>j.key===i.key)===n).sort((a,b)=>(a.key in w)-(b.key in w)).slice(0,10);
+ if(l.length<5)return sheet('gaps-read',GAP_RUN.read,`<p class="lead">There isn’t enough to read yet. ${S.set.lvl==='good'?'If you can read Thai already, say so under Menu, Your level.':'Learn a few symbols first, and this check will use only those.'}</p>${nextLetter()<0?'':'<button class="go" data-act="letter-next">Learn the next symbol</button>'}<button class="soft wide" data-act="hello">Your level</button>${gapBack}`);
+ gq={kind:'read',i:0,ok:0,w:{},items:shuffle(l).sort((a,b)=>a.key.length-b.key.length)};gapSmall()}
+function gapSmall(){const it=gq.items[gq.i],of=gq.items.length;if(!it)return gapSmallEnd();const x=it.x;it.p??=shuffle(gq.kind==='fast'?[[esc(x.en),1],...unlike(MORE.fast,x).map(y=>[esc(y.en),0])]:[[`<b>${esc(x.rom)}</b>`,1],...it.o]);
+ if(gq.kind==='read')return gapSheet('How do you say this?',`<div class="card"><div class="glyph word sans" lang="th">${esc(x.th)}</div></div>`,it.p,of);
+ gapSheet('What did they say?',`<div class="card">${spk(x.fth,1)}</div>`,it.p,of);say(x.fth).then(()=>{if(audioFailed&&screen==='gaps-q'&&gq.kind==='fast')gapsFast()})}
+function gapSmallEnd(){const {kind,ok,w,items}=gq,of=items.length,k='gaps.'+kind,fast=kind==='fast';gq.over=1;setKeep(k,{l:[...gapLog(k),{k:now(),d:today(),ok,of}].slice(-24),w:{...keep(k).w,...w}});reward(5);goalTick();save();
+ const bad=items.filter(i=>!w[i.key]),best=ok>=of*.8;let next='';
+ if(fast){const n={};for(const i of bad)n[i.x.kind]=(n[i.x.kind]||0)+1;const top=Object.keys(n).sort((a,b)=>n[b]-n[a])[0];next=best?'You follow everyday speech well. Fast ears will begin with the lines you haven’t heard.':`Fast ears will begin with the ones you missed.${top&&n[top]>1?` Most of them were the same kind: ${esc(MORE.fastKinds[top][0].toLowerCase())}.`:''}`}
+ else{const fine=new Set(items.filter(i=>w[i.key]).flatMap(i=>[...i.key])),odd=[...new Set(bad.flatMap(i=>[...i.key]))].map(c=>LETTERS.findIndex(l=>l.c===c)).filter(i=>i>=0&&!fine.has(LETTERS[i].c)).slice(0,6);
+  next=best?`You read the symbols you know well.${nextLetter()<0?'':' You’re ready for the next one.'}`:'Read the sign will begin with the ones you missed.'+(odd.length?' These symbols were only in words you missed. Tap one to go over it.':'');if(!best&&odd.length)next+=`</p><p class="gap-syms">${odd.map(i=>`<button data-act="letter" data-i="${i}" aria-label="${esc(LETTERS[i].name)}"><b lang="th">${glyph(LETTERS[i])}</b></button>`).join('')}`}
+ const row=i=>{const l=fast?{th:i.x.fth,rom:i.x.from,en:i.x.en}:i.x;return `<div>${spk(l.th)}<span>${fast?'':`<span lang="th">${esc(l.th)}</span><br>`}<b>${esc(l.rom)}</b><br>${esc(l.en)}<br>${unsure(l)}</span></div>`};
+ sheet('gaps-end',GAP_RUN[kind],`<ul class="tally"><li><strong>${ok} of ${of}</strong> ${fast?'lines understood':'read correctly'}</li></ul><p class="lead">${next}</p>${bad.length?`<details class="how"><summary>The ${bad.length} you didn’t get</summary><div class="wlist">${bad.map(row).join('')}</div></details>`:''}<button class="go" data-act="feat" data-id="${fast?'fast':'signs'}">${fast?'Fast ears':'Read the sign'}</button>${gapBack}`)}
+feature({id:'gaps',title:'Where are my gaps?',group:'Your progress',sub:()=>{const r=gapLast();return r?`About ${near50(r.n)} of 3,000 words`:'Find out which everyday words you’re missing'},start:gapsStart,
+ act:{'gaps-home':gapsStart,'gaps-go':gapsGo,'gaps-pick':gapPick,'gaps-stop':gapsEnd,'gaps-show':()=>{gq.show=1;gapCard()},'gaps-fast':gapsFast,'gaps-read':gapsRead}});
+/* ---------- subtitles that show only new and hard words: S.set.subs is true (all), 'hard' or false (off) ---------- */
+// A word counts as learnt when it is being held in memory for a week or more, not when it has only been met. The polite endings and "I" have no card,
+// so they are hidden once ten other words are learnt. A dash tapped three times is written out again until the word has been reviewed twice more.
+// Saved: hard.n {Thai word: [taps, reviews done at the last tap]}
+const HARD_DAYS=7, HARD_TAPS=3, HARD_FREE=new Set(['phǒm','chǎn','khráb','khâ','khá']);
+const heldFor=id=>{const c=S.cards[id+(isJob(id)?'.job':'.hear')];return c?.state===2?c.stability||0:0};
+let byRom=null;
+const cardFor=(k,th)=>{if(!byRom){byRom=new Map;for(const w of RW){const r=wkey(w.rom);byRom.has(r)?byRom.get(r).push(w):byRom.set(r,[w])}}
+ const l=(byRom.get(k)||[]).filter(w=>th.includes(w.th)).map(w=>w.id);for(const id in S.mine){const m=S.mine[id];if(!m.gone&&wkey(m.rom||'')===k&&th.includes(m.th))l.push(id)}return l.sort((a,b)=>heldFor(b)-heldFor(a))[0]};
+const repsOf=id=>id?S.cards[id+(isJob(id)?'.job':'.hear')]?.reps||0:0, thOf=(id,k)=>id?word(id).th:k;
+function hides(k,th){const id=cardFor(k,th);if(HARD_FREE.has(k)?Object.keys(S.cards).filter(c=>/\.(hear|job)$/.test(c)&&heldFor(parts(c)[0])>=HARD_DAYS).length<10:!id||heldFor(id)<HARD_DAYS)return false;const [n,r]=keep('hard.n')[thOf(id,k)]||[0,0];return n<HARD_TAPS||!!id&&repsOf(id)>=r+2}
+// What has been opened on this screen, so a conversation that is drawn again leaves it open: {place, line: Set of word numbers, or 'all'}
+let opened={at:'',l:{}};const openAt=()=>`${screen}|${place}|${hunt?.i??''}`;
+const openFor=th=>opened.at===openAt()&&opened.l[th], openMark=(th,v)=>{if(opened.at!==openAt())opened={at:openAt(),l:{}};v==='all'||opened.l[th]==='all'?opened.l[th]='all':(opened.l[th]??=new Set).add(v)};
+const lenOf=t=>Math.max(3,Math.min(14,[...t.normalize('NFC')].length));
+function hardLine(l){const o=openFor(l.th);let i=-1,n=0;if(o==='all')return tapLine(l,hardTip());
+ const h=tapLine({...l,dash:t=>{i++;if(o&&o.has(i)||!hides(wkey(t),l.th))return '';n++;return `<button class="w dash" data-act="undash" data-i="${i}" data-k="${esc(t)}" aria-label="Show word ${i+1}" style="--n:${lenOf(t)}"></button>`}},hardTip());
+ return n?h.replace(/<\/div>$/,'<button class="link hard-all" data-act="undash-all">Show the whole line</button></div>'):h}
+const hardTip=()=>S.set.tapped?'':'<span class="hint tip">Tap any word for its meaning</span>';
+const lineOfBox=b=>{const {th,rom,en}=b.closest('.taps').dataset;return {th,rom,en}};
+Object.assign(EXTRA,{undash:b=>{const l=lineOfBox(b),t=b.dataset.k,k=wkey(t),id=cardFor(k,l.th),key=thOf(id,k),[n,r]=keep('hard.n')[key]||[0,0],box=b.closest('.taps'),nb=b.parentNode;
+  openMark(l.th,+b.dataset.i);const again=n>=HARD_TAPS;setKeep('hard.n',{[key]:[again?1:n+1,repsOf(id)]});b.outerHTML=wordBtn(t,l);const w=nb.querySelector('.w');w.focus({preventScroll:true});if(!box.querySelector('.dash'))box.querySelector('.hard-all')?.remove()},
+ 'undash-all':b=>{const l=lineOfBox(b),box=b.closest('.taps');openMark(l.th,'all');box.outerHTML=tapLine(l,hardTip()).replace('<b class="sub">','<b class="sub" data-now>');const s=$('[data-now]');s.removeAttribute('data-now');s.querySelector('.w')?.focus({preventScroll:true})}});
+const subsPick=()=>{const v=S.set.subs==='hard'?'hard':S.set.subs?'on':'off';return `<fieldset class="subs3"><legend>Romanised subtitles when people speak</legend>${[['on','Every word'],['hard','Only new and hard words. The ones you’ve learnt are dashes'],['off','Off, until you ask']].map(([k,t])=>`<label class="set"><input type="radio" name="subs" value="${k}" ${k===v?'checked':''}> ${t}</label>`).join('')}</fieldset>`};
+$('#sheet').addEventListener('close',()=>{opened={at:'',l:{}}});
 /* ---------- reading practice: five short exercises behind one button, and the shrinking spaces in the stories. Content: data/script.js ---------- */
 // Saved: rp.look {by:{pair:{n,w,t}}}, rp.tone {by:{step:{n,b (best),t}}}, rp.new {l:[{k:sign,d,ok}]}, rp.same.<passage> {l:[{k:moment,s:seconds,d}]}, rp.times.<chapter> {n}
 // Words you can say, and can now spell out: met in the game, marked as known, or one of the everyday words
@@ -1639,7 +1791,7 @@ const withTone=(r,t)=>noTone(r).replace(/[aeiou]/,v=>v+TACC[t]).normalize('NFC')
 // Words of one syllable whose spelling and romanised form agree. That check also leaves out the exceptions, such as ไหม and เขา as people say them.
 let toneList=null;const toneWords=()=>toneList??=RW.filter(w=>w.syl.length===1&&!w.syl[0].hidden&&!MORE.script.skip.includes(w.th)).map(w=>({w,p:spelt(w.th)})).filter(x=>x.p&&toneOf(x.p)===accent(x.w.rom)&&withTone(x.w.rom,accent(x.w.rom))===x.w.rom.normalize('NFC')).map(x=>({...x,t:accent(x.w.rom)}));
 const toneStep=({p})=>p.g==='h'?3:p.g==='l'?4:p.mark?2:1, toneCase=({p})=>p.g+p.mark+(p.mark?'':p.live?'o':p.short?'s':'d');
-const STEPS=[null,
+const TSTEPS=[null,
  {t:'The middle letters',s:'With no mark above them',say:()=>`<p class="lead">These letters are the middle group:</p>${groupRow('กจดตบปอ')}<ul class="rp-rules"><li>With no mark, the word stays <b>level</b>.</li><li>If it stops short at the end, on b, d or g or on a clipped vowel, it goes <b>low</b>.</li></ul>`},
  {t:'What the marks do',s:'Still the middle letters',say:()=>`<p class="lead">On the same middle letters, each mark always does the same thing.</p>${groupRow('กจดตบปอ')}<ul class="rp-rules">${[['\u0e48','low'],['\u0e49','falling'],['\u0e4a','high'],['\u0e4b','rising']].filter(x=>knows(x[0])).map(([c,t])=>`<li>${rpGlyph(c)} makes the word <b>${t}</b>.</li>`).join('')}</ul>`},
  {t:'The rising group',s:'Letters that lift a word',say:()=>`<p class="lead">These letters are the rising group:</p>${groupRow('ขฉฐถผฝศษสห')}<ul class="rp-rules"><li>With no mark, the word is <b>rising</b>.</li>${knows('\u0e48')?`<li>${rpGlyph('\u0e48')} makes it <b>low</b>.</li>`:''}${knows('\u0e49')?`<li>${rpGlyph('\u0e49')} makes it <b>falling</b>.</li>`:''}<li>If it stops short at the end, it’s <b>low</b>.</li>${knows('ห')?`<li>A silent ${rpGlyph('ห')} in front of another letter brings that letter into this group.</li>`:''}</ul>`},
@@ -1653,17 +1805,17 @@ const rpMute=()=>silent()||!!tnMark(tnVoice())&&!tnPass(tnVoice());
 const shape=t=>self.MORE?.tones?tnCurve(t):'';
 // Turns round the different cases, so one kind of word can't fill a round
 function mixed(l,n){const by={};for(const x of shuffle(l))(by[toneCase(x)]??=[]).push(x);const q=shuffle(Object.values(by)),o=[];while(o.length<n&&q.some(x=>x.length))for(const a of q)if(a.length&&o.length<n)o.push(a.pop());return o}
-function toneIntro(n){const s=STEPS[n];sheet('rp-tone',`Step ${n}: ${s.t}`,`${s.say()}<button class="go" data-act="rp-tone-go" data-n="${n}">Try some words</button><button class="soft wide" data-act="rp-tones">All four steps</button>`)}
+function toneIntro(n){const s=TSTEPS[n];sheet('rp-tone',`Step ${n}: ${s.t}`,`${s.say()}<button class="go" data-act="rp-tone-go" data-n="${n}">Try some words</button><button class="soft wide" data-act="rp-tones">All four steps</button>`)}
 function rpTone(n){const old=[1,2,3].filter(k=>k<n).flatMap(tonePool),items=shuffle([...mixed(tonePool(n),n>1?6:8),...(n>1?mixed(old,2):[])]).map(x=>{const all=(x.p.live?['m','l','f','h','r']:['l','f','h']).filter(t=>t!==x.t);return {...x,l:shuffle([x.t,...shuffle(all).slice(0,2)]).map(t=>({t,th:t===x.t?x.w.th:respell({...x.p,quick:x.p.lead==='เ'&&!x.p.vow&&/[^aeiou]e[^aeiou]/.test(noTone(x.w.rom))},t),rom:withTone(x.w.rom,t)}))}});
- drill({id:'rp',title:STEPS[n].t,items,again:()=>rpTone(n),
+ drill({id:'rp',title:TSTEPS[n].t,items,again:()=>rpTone(n),
   card:x=>{const mute=rpMute();return {keep:1,ask:'Which of these is it?',body:`<div class="card">${rpBig(x.w.th)}</div><p class="hint">${mute?'Work it out from the spelling, then tap the right one.':'Work it out from the spelling, then play all three.'}</p>${mute?'':`<div class="rp-three">${x.l.map((o,i)=>`<button data-act="rp-hear" data-th="${esc(o.th)}" aria-label="Play number ${i+1}">${ICON_PLAY}<span>${i+1}</span></button>`).join('')}</div>`}`,
     opts:x.l.map((o,i)=>[mute?`<b>${esc(o.rom)}</b>`:`<b>${i+1}</b><small class="rp-rom" hidden>${esc(o.rom)}</small>`,o.t===x.t])}},
   miss:x=>`<p class="note">Not that one. ${x.p.mark?`Look at the mark ${rpGlyph(x.p.mark)} and at which group ${rpGlyph(x.p.on[0])} is in.`:`There’s no mark. Look at which group ${rpGlyph(x.p.on[0])} is in, and how the word ends.`}</p>`,
   after:x=>`<div class="rp-why">${shape(x.t)}<div><p>${why(x)}</p><div class="rp-said">${spk(x.w.th)}<span><b>${esc(x.w.rom)}</b> ${esc(x.w.en)}</span></div></div></div>`,
   score:x=>{document.querySelectorAll('#sheet .rp-rom').forEach(r=>r.hidden=false);say(x.w.th)},
-  done:({right,of})=>{const by=keep('rp.tone').by||{},o=by[n]||{n:0,b:0};setKeep('rp.tone',{by:{...by,[n]:{n:o.n+1,b:Math.max(o.b,right/of)}}});return `${n<4&&toneOpen(n+1)?`<button class="go" data-act="rp-tone" data-n="${n+1}">Step ${n+1}: ${STEPS[n+1].t}</button>`:''}<button class="soft wide" data-act="rp-tones">All four steps</button>`}})}
+  done:({right,of})=>{const by=keep('rp.tone').by||{},o=by[n]||{n:0,b:0};setKeep('rp.tone',{by:{...by,[n]:{n:o.n+1,b:Math.max(o.b,right/of)}}});return `${n<4&&toneOpen(n+1)?`<button class="go" data-act="rp-tone" data-n="${n+1}">Step ${n+1}: ${TSTEPS[n+1].t}</button>`:''}<button class="soft wide" data-act="rp-tones">All four steps</button>`}})}
 const ICON_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
-function rpTones(){const by=keep('rp.tone').by||{};sheet('rp-tones','The tone from the spelling',`<p class="lead">Thai spelling tells you the tone. Four small steps, each with words you can already say.</p><div class="rows one">${[1,2,3,4].map(n=>`<button data-act="rp-tone" data-n="${n}" ${toneOpen(n)?'':'disabled'}><strong>${n}. ${STEPS[n].t}</strong><small>${!toneOpen(n)?'Opens as you learn more symbols and words':by[n]?`${STEPS[n].s}. <i>✓ Done</i>`:STEPS[n].s}</small></button>`).join('')}</div><button class="soft wide" data-act="rp">Back</button>`)}
+function rpTones(){const by=keep('rp.tone').by||{};sheet('rp-tones','The tone from the spelling',`<p class="lead">Thai spelling tells you the tone. Four small steps, each with words you can already say.</p><div class="rows one">${[1,2,3,4].map(n=>`<button data-act="rp-tone" data-n="${n}" ${toneOpen(n)?'':'disabled'}><strong>${n}. ${TSTEPS[n].t}</strong><small>${!toneOpen(n)?'Opens as you learn more symbols and words':by[n]?`${TSTEPS[n].s}. <i>✓ Done</i>`:TSTEPS[n].s}</small></button>`).join('')}</div><button class="soft wide" data-act="rp">Back</button>`)}
 
 /* 4. the same passage again, up to five times. Only your own times are kept and shown */
 const SAME=5;let same=null, passages=null; // same: the passage on screen {p, t (started)}
@@ -1892,6 +2044,72 @@ Object.assign(EXTRA,{'voice-copy':b=>vcCopy(b,vcText()),'voice-yes':b=>vcCopy(b,
  'voice-page':async()=>{try{if(!self.MORE?.voices)sheet('wait','Record your voice for the game','<p class="lead">Fetching it…</p>');await more();vcPage()}catch{sheet('wait','Record your voice for the game','<p class="err" role="alert">That didn’t load. Check your connection and try again.</p><button class="go" data-act="voice-page">Try again</button>')}},
  'vc-hear':b=>vcSay(vcAt[b.dataset.k],b.dataset.part),
  'vc-noise':b=>{const v=!vcNoise();setKeep('voices.noise',{on:v});for(const e of document.querySelectorAll('[data-act=vc-noise]'))e.setAttribute('aria-pressed',v);vcSay(vcAt[b.dataset.k])}});
+/* ---------- say-it-first lessons: you're asked for a line, have time to say it, then hear it twice ---------- */
+// Content and the order of turns come from data/lessons.js, which tools/lesson-audio.py helps to make.
+// Saved: keep('lessons.at') {by:{lesson:turn}}, where to carry on. keep('lessons.done') {by:{lesson:times}}. keep('lessons.lock') {a:'yes'|'no',d}, whether the sound file went on with the phone locked.
+let le=null, leFile=null; // le: the lesson being spoken. leFile: the <audio> of a finished sound file
+const lePay=15, leAt=n=>keep('lessons.at').by?.[n]||0, leDone=n=>keep('lessons.done').by?.[n]||0;
+const lePut=(k,n,v)=>setKeep(k,{by:{...keep(k).by,[n]:v}}), leName=n=>`Lesson ${n}: ${MORE.lessons[n-1].t}`;
+// The turns of a lesson. A line's first turn is heard before it's asked for. "2.9" is the ninth line of lesson 2, back again.
+function leTurns(n){const seen=new Set();return MORE.lessonPlan[n-1].split(' ').map(x=>{const [l,i]=x.includes('.')?x.split('.'):[n,x],[ask,line]=MORE.lessons[l-1].l[i-1],fresh=!x.includes('.')&&!seen.has(x);seen.add(x);return {ask,line,fresh}})}
+const leNext=()=>{const l=MORE.lessons.map((x,i)=>i+1);return l.find(n=>leAt(n))||l.find(n=>!leDone(n))||l.sort((a,b)=>leDone(a)-leDone(b))[0]};
+const leScreen=()=>keep('lessons.lock').a==='no'?'Lessons need the screen on. On your phone, the sound stopped when the screen locked.':'Keep the screen on. Phones usually stop the voice when the screen locks.';
+function leStart(){const nx=leNext();
+ sheet('lessons','Say-it-first lessons',`<p class="lead">For walking, about twelve minutes each. You’re asked for something in English and have time to say it in Thai. Then you hear it twice. Each line comes back later, after longer and longer gaps.</p><button class="go" data-act="lessons-open" data-n="${nx}">${leAt(nx)?'Carry on with':'Open'} lesson ${nx}</button><p class="hint">${leScreen()}</p><h3>All lessons</h3><div class="rows">${MORE.lessons.map((x,i)=>{const n=i+1,d=leDone(n);return `<button data-act="lessons-open" data-n="${n}"><strong>${n}. ${esc(x.t)}</strong><small>${leAt(n)?`Stopped at ${leAt(n)+1} of ${leTurns(n).length}`:d?`Done ${d===1?'once':d===2?'twice':d+' times'}`:esc(x.s)}</small></button>`}).join('')}</div>`)}
+function leOpen(n){const x=MORE.lessons[n-1],at=leAt(n),f=MORE.lessonFile?.[n];
+ sheet('lesson-in',leName(n),`<p class="lead">${esc(x.s)}.</p>${canSpeak()?'':'<p class="hint">There’s no Thai voice here yet, so you’ll read the answers. You can choose a voice in the Menu, under Sound and voices.</p>'}
+ <button class="go" data-act="lessons-go" data-n="${n}">${at?`Carry on from ${at+1} of ${leTurns(n).length}`:'Start'}</button>${at?`<button class="soft wide" data-act="lessons-go" data-n="${n}" data-from="0">Start from the beginning</button>`:''}
+ <p class="hint">${leScreen()} Your answer is fine with or without ${me().end} at the end.</p>
+ ${f?`<section class="lefile"><h3>Try it with the phone locked</h3><p>This is the same lesson as one sound file. Start it, lock your phone and see if it keeps playing.</p>${f.trial?'<p class="note">This lesson uses a computer voice as a trial. Don’t copy its tones.</p>':''}${f.trial&&S.set.me==='f'?'<p class="hint">It speaks the way a man would, with khráb.</p>':''}<div id="lesound"><button class="soft wide" data-act="lessons-file" data-n="${n}">Get the sound file and play it (${f.mb} MB)</button></div><div id="leask">${leSaid()}</div></section>`:''}
+ <details class="lelines"><summary>See the lines first</summary><div class="wlist">${x.l.map(([,l])=>{const m=mineLine(l);return `<div>${spk(m.th)}<span><b>${esc(m.rom)}</b><br>${esc(m.en)} ${mineUnsure(l)}</span></div>`}).join('')}</div></details><button class="soft wide" data-act="lessons-list">All lessons</button>`)}
+
+/* the lesson, spoken line by line */
+const leGap=l=>1+.32*l.rom.split(/[\s-]+/).length; // time to think and say it: longer for a longer line
+function leGo(n,from){const q=leTurns(n);le={n,q,i:Math.min(from??leAt(n),q.length-1),run:0,on:false};
+ sheet('lesson',leName(n),`<div id="lecard"></div><div class="row3 lebtns"><button data-act="lessons-back">Back one</button><button data-act="lessons-pause" id="lepause">Pause</button><button data-act="lessons-again">Repeat</button></div><button class="soft wide" data-act="lessons-stop">Stop for now</button><p class="hint">${leScreen()} Your place is kept.</p>`);leRun()}
+function leCard(t,open){const c=$('#lecard'),l=mineLine(t.line);if(!c)return;
+ c.innerHTML=`<p class="kick center">${le.i+1} of ${le.q.length}${t.fresh?' · New':''}</p><div class="card"><p class="ans">${esc(t.fresh?l.en:t.ask)}</p><p class="note" id="lesay">${t.fresh?open?'Now you say it.':'Listen.':open?esc(l.en):'Say it in Thai.'}</p>${open?`<div class="lines">${spk(l.th)}${tapLine(l)}</div>${mineUnsure(t.line)}`:''}</div>`}
+const leBtn=()=>{const b=$('#lepause');if(b)b.textContent=le.on?'Pause':'Carry on'};
+async function leLock(m){try{const l=await navigator.wakeLock?.request('screen');le===m&&m.on?m.lock=l:l?.release()}catch{}}
+function leHalt(){const m=le;if(!m)return;m.on=false;m.run++;m.lock?.release?.().catch?.(()=>{});m.lock=null;hush()}
+async function leRun(){const m=le,run=++m.run;m.on=true;leBtn();leLock(m); // the first words must follow the tap at once, so nothing is waited for here
+ const here=()=>le===m&&m.on&&m.run===run&&screen==='lesson'&&$('#sheet').open, rest=async s=>{await waitFor(s);return here()}, voice=async t=>{await sayOn(t);if(silent())await waitFor(2);return here()};
+ for(;m.i<m.q.length;m.i++){const t=m.q[m.i],l=mineLine(t.line);lePut('lessons.at',m.n,m.i);leCard(t,0);
+  if(await sayEn(t.fresh?l.en:t.ask)===false&&here())await waitFor(1.5);if(!here())return;
+  if(!await rest(t.fresh?.5:leGap(l)))return;leCard(t,1);if(!await voice(l.th)||!await rest(t.fresh?leGap(l):.7)||!await voice(l.th)||!await rest(.9))return}
+ const n=m.n;leHalt();le=null;leFinish(n);
+ sheet('done','Lesson finished',`<p class="lead">${leName(n)} is done. Some of its lines will come back in later lessons.</p><ul class="tally"><li><strong>${MORE.lessons[n-1].l.length}</strong> lines</li><li><strong>${lePay}</strong> coins earned</li></ul>${n<MORE.lessons.length?`<button class="go" data-act="lessons-open" data-n="${n+1}">Next: ${esc(MORE.lessons[n].t.toLowerCase())}</button>`:''}<button class="soft wide" data-act="lessons-list">All lessons</button><button class="soft wide" data-act="close">Finish</button>`)}
+function leFinish(n){lePut('lessons.at',n,0);lePut('lessons.done',n,leDone(n)+1);reward(lePay);bump('drill');goalTick('lessons');save();render()}
+function lePause(){leHalt();leBtn();const s=$('#lesay');if(s)s.textContent='Paused.'}
+const leMove=d=>{leHalt();le.i=Math.max(0,le.i+d);leRun()};
+// Listening to one word of the answer stops the lesson until you carry on, so two voices never speak at once.
+$('#sheet').addEventListener('click',e=>{if(le?.on&&e.target.closest('#lecard button'))lePause()},true);
+$('#sheet').addEventListener('close',()=>{if(le){leHalt();le=null}leQuiet()});
+// Leaving the page stops the voice on most phones. The lesson waits, so nothing goes by unheard.
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(le?.on)lePause();if(leFile&&!leFile.paused)leFile.was=1}else if(leFile?.was)leAsk()});
+
+/* one finished sound file, which a locked phone may go on playing */
+function leQuiet(){if(!leFile)return;leFile.pause();leFile=null;try{navigator.mediaSession.metadata=null;for(const k of ['play','pause','seekbackward','seekforward'])navigator.mediaSession.setActionHandler(k,null)}catch{}}
+new MutationObserver(()=>{if(leFile&&!leFile.isConnected)leQuiet()}).observe($('#body'),{childList:true});
+function leFetch(n){leQuiet();hush();const a=leFile=document.createElement('audio'),box=$('#lesound'),url=`snd/lesson-${n}.mp3`,tell=t=>{const s=$('#lestate');if(s&&leFile===a)s.textContent=t};
+ a.controls=true;a.preload='auto';a.setAttribute('aria-label',leName(n));box.innerHTML='<p class="hint" id="lestate" role="status">Fetching it…</p>';box.prepend(a);
+ const go=()=>a.play().catch(e=>{if(e.name==='NotAllowedError')tell('It’s ready. Press play.')});
+ a.onplaying=()=>{tell('Playing. You can lock your phone now.');leMedia(a,n)};
+ a.onpause=()=>{if(!a.ended)tell('Stopped. Press play to go on.')};
+ // Some phones won't play a file the server can't send in parts. Then the whole file is fetched first.
+ a.onerror=async()=>{if(leFile!==a)return;try{if(a.whole)throw 0;a.whole=1;tell('Fetching it…');const r=await fetch(url);if(!r.ok)throw 0;const b=await r.blob();if(leFile!==a)return;a.src=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}));go()}
+  catch{if(leFile!==a)return;leQuiet();box.innerHTML=`<p class="err" role="alert">The sound file didn’t load. Check your connection and try again.</p><button class="soft wide" data-act="lessons-file" data-n="${n}">Try again</button>`}};
+ a.onended=()=>{tell('That’s the end of the lesson.');let s=0;for(let i=0;i<a.played.length;i++)s+=a.played.end(i)-a.played.start(i);if(s>a.duration*.8)leFinish(n);leAsk()};
+ a.src=url;go();a.focus({preventScroll:true})}
+function leMedia(a,n){const m=navigator.mediaSession;if(!m)return;try{m.metadata=new MediaMetadata({title:leName(n),artist:'Naa Dee',album:'Say-it-first lessons'});const by=d=>{if(a.seekable.length&&a.seekable.end(0)>1)a.currentTime=Math.max(0,Math.min(a.seekable.end(0),a.currentTime+d))}; // if the server can't send the file in parts, moving would start it again
+ 
+ for(const [k,f] of [['play',()=>a.play()],['pause',()=>a.pause()],['seekbackward',e=>by(-(e?.seekOffset||10))],['seekforward',e=>by(e?.seekOffset||10)]])m.setActionHandler(k,f)}catch{}}
+const leSaid=()=>({yes:'<p class="hint" role="status">You said this lesson kept playing with the screen locked. The other lessons have no sound file yet, so they need the screen on.</p>',no:'<p class="hint" role="status">Lessons need the screen on. On your phone, the sound stopped when the screen locked.</p>'}[keep('lessons.lock').a]||'');
+function leAsk(){const b=$('#leask');if(b&&!b.querySelector('button')){b.innerHTML='<p class="ask" role="status">Did it keep playing with the screen locked?</p><div class="row2"><button data-act="lessons-lock" data-v="yes">Yes</button><button data-act="lessons-lock" data-v="no">No</button></div>';b.scrollIntoView({block:'nearest'})}}
+function leLocked(b){setKeep('lessons.lock',{a:b.dataset.v,d:today()});if(leFile)leFile.was=0;$('#leask').innerHTML=leSaid();$('#body').focus({preventScroll:true})}
+
+feature({id:'lessons',title:'Say-it-first lessons',group:'Speaking',sub:()=>{const n=Object.values(keep('lessons.done').by||{}).filter(Boolean).length;return n?`${n} of 10 lessons done`:'Lessons for a walk: say it in Thai, then hear it'},start:leStart,
+ act:{'lessons-list':leStart,'lessons-open':b=>leOpen(+b.dataset.n),'lessons-go':b=>{leQuiet();leGo(+b.dataset.n,b.dataset.from===undefined?undefined:+b.dataset.from)},'lessons-pause':()=>le.on?lePause():leRun(),'lessons-back':()=>leMove(-1),'lessons-again':()=>leMove(0),'lessons-stop':()=>{const n=le.n;leHalt();le=null;leOpen(n)},'lessons-file':b=>leFetch(+b.dataset.n),'lessons-lock':leLocked}});
 /* ---------- things to do with friends: one weekly goal between you, counted in days, and short voice notes ---------- */
 // Shared with everyone who can open the game. Each person writes one document of their own in each place, named by their id, never by a name (rules: see README.md).
 //   goal/<id>   {v:1, w: Monday of the week, n: days practised in it (5 at most), pick: 3, 4 or 5 days each}. It exists only while they are in the group
@@ -2076,6 +2294,74 @@ $('#sheet').addEventListener('close',fnStop);new MutationObserver(()=>{if(fnA||f
 feature({id:'friendnotes',title:'Voice notes',group:'Listening',sub:'Hear a friend say something short, and guess what it was about',start:fnOpen,
  act:{'fn-rec':fnRecord,'fn-back':b=>fnPlay(b,fnTake.blob,x=>{if(x){fnSaid='This device couldn’t play that back. Try recording again.';fnMinePaint()}}),'fn-share':fnShare,'fn-mine':b=>{const m=fnMine();if(m&&!m.bad)fnPlay(b,fnBlob(m),x=>x&&toast('This device can’t play that note.'))},'fn-remove':fnRemove,'fn-see':fnSee,'fn-hear':fnHear,'fn-check':fnCheck,'fn-all':fnOpen,
   'fn-reply':()=>{fnRe=fnAt?.id||'';fnOpen();$('#fnown').scrollIntoView({block:'start'});$('#fnown button')?.focus({preventScroll:true})}}});
+/* ---------- the café story: what the third storyline needs that the others don't ---------- */
+// game/cafe.js holds what the first screen needs. The rest (scenes, examples, what each character knows) comes with more.js and is joined on in ready().
+// It adds three kinds of step, a wait between its parts that you can always skip, and a shop that changes as the story goes on.
+const CAFE=STORIES.find(x=>x.id==='cafe'), CAFE_IDS=WORDS.filter(w=>w.place==='newcafe').map(w=>w.id), CAFE_WAIT=3*DAY;
+let cafeHere=false;
+// The last episode you have opened: 0 before the story starts. The shop, its words and its pictures follow it.
+const cafeAt=()=>{const p=S.st.cafe;return !p?0:Math.min(CAFE.eps.length-1,p.s<0?Math.max(0,p.e-1):p.e)}, cafeOpen=()=>cafeAt()>=4;
+const later=w=>w.place==='newcafe'&&!known(w.id)&&CAFE_IDS.indexOf(w.id)>=12*(cafeAt()+1); // a word that belongs to an episode still to come
+const cafeWords=s=>{const i=CAFE.eps.findIndex(e=>e.id===s.id)*12+s.h*6;return CAFE_IDS.slice(i,i+6)};
+const serving=who=>SELLS[who]&&(PEOPLE[who].place!=='newcafe'||cafeAt()>={leng:1,wan:4,nuan:5}[who])&&SELLS[who]; // nobody at the café sells anything before their part in it
+const CAFE_ROWS=CAFE_ROOM.trim().split('\n').map(r=>r.split(',').map(x=>{const [id,a,b]=x.split(' ');return ['k_'+id,+a,+b]}));
+Object.defineProperty(PLACED,'newcafe',{enumerable:true,get:()=>({list:CAFE_ROWS[cafeAt()],who:CAFE_WHO[cafeAt()].split(' ').map((w,i)=>[w,i?688:800,i?508:504])})});
+LOOKS.newcafe=()=>cafeOpen()?'cafeopen':'newcafe';
+
+// Each step: what it says, whether it is done, and what its button does. The story card, the list of steps and storyGo ask here.
+const STEPS={
+ words:{text:s=>`Learn six words for ${s.of}`,done:s=>cafeWords(s).every(known),go:s=>{travel('newcafe');meet={q:cafeWords(s).filter(id=>!known(id)).map(word),i:0,p:'newcafe'};meetCard()}},
+ scene:{text:s=>s.with==='chai'?'Get through the first morning':`Decide what to say to ${PEOPLE[s.with].name}`,done:s=>!!keep('cafe.scene')[s.id],go:s=>sceneOpen(s.id)},
+ read:{text:()=>'Read the next page of Pêe Wǎan’s notebook',done:s=>keep('read.done')[s.id]!==undefined,go:s=>{travel('newcafe');readOpen(s.id)}}};
+const notePages=()=>{const p=S.st.cafe;if(!p)return 0;return p.e+(p.s>=0&&CAFE.eps[p.e]?.steps.findIndex(s=>s.t==='read')<=p.s?1:0)};
+
+/* parts: each opens a few days after the one before was finished, or straight away if you ask */
+const PART=['one','two','three','four'], partKey=x=>x.id+'.part';
+function taleWait(){const x=TALE(),p=x&&S.st[x.id],e=p&&x.eps[p.e];if(!e||p.s>=0||x.eps[p.e-1]?.ch===e.ch)return null;const c=x.chapters[e.ch-1],at=(p.t||0)+CAFE_WAIT;return !c?.wait||keep(partKey(x))['o'+e.ch]||now()>=at?null:{x,ch:e.ch,at,why:c.wait}}
+const openPart=(x,ch)=>{if(x.chapters[ch-1]?.wait)setKeep(partKey(x),{['o'+ch]:1})};
+const waitDay=at=>{const d=new Date(at),t=new Date(now()+DAY);return d.toDateString()===t.toDateString()?'tomorrow':at-now()<DAY?'later today':'on '+d.toLocaleDateString('en-GB',{weekday:'long'})};
+const waitTitle=w=>`Part ${PART[w.ch]} opens ${waitDay(w.at)}`;
+const waitCard=()=>{const w=taleWait();return `${FACE(w.x.face)}<div class="tx"><small>${esc(w.x.title)}, part ${PART[w.ch]}: ${esc(w.x.chapters[w.ch].title)}</small><strong>${waitTitle(w)}</strong><span>${esc(w.why)}</span></div><button class="yes" data-act="part-open">Open it now</button><div class="tl"><button class="link" data-act="story-log">Story so far</button><button class="link" data-act="story-off">Pause</button></div>`};
+function waitSheet(){const w=taleWait();sheet('story',waitTitle(w),`<p class="lead">${esc(w.why)}</p><p class="note">There’s plenty to do until then. Your new words will come back in your reviews, and the shop is there to visit. You can also carry straight on.</p><button class="go" data-act="part-open">Open it now</button><button class="soft wide" data-act="close">I’ll wait</button>`)}
+
+/* back after a week or more: two lines on where the story was. Any story */
+const AWAY=7*DAY;
+function whereWeGot(){const x=TALE(),p=taleP(),e=taleEp();if(!p||p.s<0&&!p.e||now()-(p.t||0)<AWAY)return '';
+ if(e.village&&Object.keys(S.days).some(d=>now()-Date.parse(d)<AWAY&&Object.keys(S.days[d]).length))return ''; // the village doesn't note when you were last there, so go by any day you played
+ const was=doneEps(x).at(-1)?.so||e.story||'';return `<div class="gotto"><p><b>Where we got to.</b> ${esc(was||x.tease)}</p><p><b>What’s next.</b> ${esc(taleLine().replace(/[.?!]?$/,m=>m||'.'))}</p></div>`}
+
+/* for things that need more.js: fetch it first, say so meanwhile, and offer another go if it fails */
+const lacks=x=>x.id==='cafe'&&!cafeHere;
+let wanting=null;
+async function bringFirst(title,f){if(cafeHere)return f();wanting=[title,f];sheet('wait',title,'<p class="lead">Fetching it…</p>');
+ try{await more();if(screen==='wait'&&wanting?.[1]===f)f()}catch{if(screen==='wait')sheet('wait',title,'<p class="err" role="alert">That didn’t load. Check your connection and try again.</p><button class="go" data-act="cafe-again">Try again</button>')}}
+
+/* scenes: people talk to you, and you choose what to say. Works without Claude */
+let sc=null;
+const sceneMine=l=>({...asHer(l),mine:1}), sceneSet=()=>MORE.cafe.scenes[sc.id];
+function sceneOpen(id){travel('newcafe');sc={id,i:0,log:[],right:0,turns:0,slips:0};sceneNext()}
+function sceneNext(){const l=sceneSet().lines[sc.i];if(!l)return sceneEnd();if(l.length===2){sc.log.push({who:l[0],l:l[1]});sc.i++;scenePaint();return say(l[1].th)}
+ sc.turn=l;sc.slips=0;sc.o=shuffle([[l[1],1],l[2],l[3]].map(([x,why])=>({l:sceneMine(x),ok:why===1,why})));scenePaint();steady('[data-act=scene-pick]')}
+const sceneBub=({who,l},open)=>who==='me'?`<div class="me sc-me"><div class="lines">${spk(l.th)}${tapLine(l)}</div><small>${esc(l.en)}</small>${unsure(l)}</div>`:`<div class="them">${FACE(who)}<div><b class="rwho">${esc(PEOPLE[who].name)}</b><div class="lines">${spk(l.th)}${subs(l,open)}</div>${S.set.lvl==='new'?`<p>${esc(l.en)}</p>`:`<div class="peeks"><button data-act="flip" data-t="${esc(l.en)}">English</button></div>`}${unsure(l)}</div></div>`;
+function scenePaint(){const t=sceneSet(),q=sc.turn;
+ sheet('scene',t.title,`<div class="log">${sc.log.map(x=>sceneBub(x)).join('')}</div>${q?`<div class="sc-turn"><p class="ask">${esc(q[0])}</p><div class="opts one">${sc.o.map((o,i)=>`<button data-act="scene-pick" data-i="${i}" data-ok="${o.ok?1:0}"><b>${esc(o.l.rom)}</b><small ${S.set.lvl==='new'?'':'hidden'}>${esc(o.l.en)}</small></button>`).join('')}</div><div id="after" role="status"></div></div>`:'<button class="go" data-act="scene-next">Carry on</button>'}`);
+ const b=$('#body');b.scrollTop=q?Math.max(0,b.querySelector('.sc-turn').offsetTop-b.offsetTop-190):1e6;if(!q)$('#body [data-act=scene-next]').focus({preventScroll:true})}
+function scenePick(b){const o=sc.o[b.dataset.i];if(!sc.turn)return;say(o.l.th);
+ if(!o.ok){sc.slips++;b.disabled=true;b.classList.add('no');b.querySelector('small').hidden=false;$('#after').innerHTML=`<p class="note">${esc(o.why)}</p>`;return showAfter()}
+ sc.turns++;if(!sc.slips)sc.right++;sc.log.push({who:'me',l:o.l});sc.turn=null;sc.i++;scenePaint()}
+function sceneEnd(){const first=!keep('cafe.scene')[sc.id],pay=5+sc.right*2;reward(pay);bump('drill');setKeep('cafe.scene',{[sc.id]:now()});if(first)progress('scene',sc.id);else goalTick('drill');save();render();
+ sheet('done','That went well',`<ul class="tally"><li><strong>${sc.right} of ${sc.turns}</strong> right first time</li><li><strong>${pay}</strong> coins earned</li></ul><button class="soft wide" data-act="scene-go" data-id="${sc.id}">Play it again</button>${qFoot()}`)}
+function sceneList(){const d=keep('cafe.scene'),l=CAFE.eps.filter(e=>d[e.id]);
+ sheet('scenes','Café scenes',l.length?`<p class="lead">Moments from the café story. People talk, and you choose what to say.</p><div class="rows">${l.map(e=>`<button data-act="scene-go" data-id="${e.id}"><strong>${esc(MORE.cafe.scenes[e.id].title)}</strong><small>With ${esc(PEOPLE[e.steps.find(s=>s.t==='scene').with].name)}, from “${esc(e.title)}”</small></button>`).join('')}</div>`
+  :`<p class="lead">When you’ve played a scene in the café story, you can play it again here. People talk, and you choose what to say.</p><button class="go" data-act="story-log" data-id="cafe">See the café story</button>`)}
+
+feature({id:'cafe',title:'Café scenes',group:'Conversation',sub:()=>{const n=CAFE.eps.filter(e=>keep('cafe.scene')[e.id]).length;return n?`${n} of ${CAFE.eps.length} to play again`:'Choose what to say, from the café story'},start:sceneList,
+ ready(){const C=MORE.cafe,rows=t=>t.trim().split('\n').map(r=>r.split('|'));
+  for(const [id,ex,exr,exe] of rows(C.ex)){const w=BY[id];Object.assign(w,{ex,exr,exe,draft:1});if(spoken==='f'){w.own=[ex,exr];[w.ex,w.exr]=asShe(ex,exr)}}
+  for(const [id,note] of rows(C.notes))BY[id].note=note;LINKS.push(...C.links);
+  for(const t of CAFE_TALKS){const {you,idea,brief,open}=C.talks[t.id];Object.assign(t,{brief,open});ROLES[t.id]={you,idea}}
+  for(const e of CAFE.eps)Object.assign(e,C.eps[e.id],{fresh:1});cafeHere=true},
+ act:{'scene-next':sceneNext,'scene-pick':scenePick,'scene-go':b=>sceneOpen(b.dataset.id),'cafe-again':()=>bringFirst(...wanting),'part-open':()=>{const w=taleWait();if(w)openPart(w.x,w.ch);render();storyGo()}}});
 /* ---------- events ---------- */
 const setS=(k,v)=>{S.set={...S.set,[k]:v,t:now()};save()};
 const ACT={close:closeSheet,speak:b=>say(b.dataset.t),say:b=>item(b.dataset.id),reveal:b=>{b.hidden=true;$('.ans').hidden=false},
@@ -2090,7 +2376,7 @@ const ACT={close:closeSheet,speak:b=>say(b.dataset.t),say:b=>item(b.dataset.id),
  shop,buy:b=>{const i=SHOP.find(x=>x[0]===b.dataset.id);if(S.own[i[0]]||coins()<i[2])return;S.spent+=i[2];S.own[i[0]]=now();save();render();shop();toast(`${i[1]}: added to your farm.`)},
  'how-speak':howYouSpeak,'speak-as':pickWay,sound:soundCheck,test:async b=>{try{await (b.dataset.v==='device'?deviceSay:claudeSay)(TEST(),S.set.rate)}catch(e){if(e?.code!=='stopped')toast('That voice didn’t play. Try the other one.')}},use:b=>{setS('voice',b.dataset.v);audioFailed=false;soundCheck()},
  quest:questGo,'quest-start':questStart,'quest-end':questEnd,'quest-log':questLog,story:storyGo,'story-start':storyStart,'story-end':storyEnd,'story-else':storyElse,'story-log':b=>storyLog(b.dataset.id),'story-skip':storySkip,'story-off':storyOff,'story-on':storyOn,'story-party':storyParty,home:()=>goHome(),area:b=>goHome(b.dataset.id),menu,'meet-notes':()=>{meet={q:notesNew().slice(0,5),i:0};meetCard()},similar:()=>similar(),'similar-here':()=>similar(place),'similar-quiz':similarQuiz,'meet-for':b=>meetFor(b.dataset.id),'talk-now':b=>startTalk(b.dataset.id,1),'visit-meet':()=>startMeet(place,5),'visit-shop':()=>shopList(place),'shop-at':b=>{travel(b.dataset.id);shopList(b.dataset.id)},ask:b=>askPrice(b.dataset.id),'buy-no':buyNo,'buy-yes':buyYes,'save-for':b=>{setS('goal',b.dataset.id);shop();render()},haggle:haggle,'haggle-pick':hagglePick,'unit-pick':unitPick,cash:b=>{buy.cash.push(+b.dataset.n);paintCash()},'cash-clear':()=>{buy.cash=[];paintCash()},'cash-pay':payUp,'see-it':b=>goSee(b.dataset.id),'visit-where':()=>startWhere(place),'visit-fault':()=>startFaults(place),look:lookThere,'fault-pick':faultPick,'job-next':()=>{job.i++;job.tries=0;job.show()},'visit-hunt':()=>startHunt(place,5,'visit'),'visit-talk':()=>{const t=TALKS.filter(t=>openTalk(t)&&talkAt(t)===place);t.length===1?startTalk(t[0].id):talkMenu('',place)},'visit-order':()=>startOrders(hostOf(place),level(),3,'visit'),go:b=>goPlace(b.dataset.id),item:b=>item(b.dataset.id),'hunt-help':()=>{hunt.help=1;paintHunt()},'hunt-stop':()=>{hunt=null;render()},
- gloss,flip:b=>{b.parentNode.outerHTML=`<p>${esc(b.dataset.t)}</p>`},subs:()=>{setS('subs',!S.set.subs);chat.draft=$('#line')?.value||'';paintChat(-1)},'talk-skip':skipTalk,
+ gloss,flip:b=>{b.parentNode.outerHTML=`<p>${esc(b.dataset.t)}</p>`},subs:()=>{setS('subs',S.set.subs==='hard'?true:S.set.subs?false:'hard');chat.draft=$('#line')?.value||'';paintChat(-1)},'talk-skip':skipTalk,
  more:b=>qty(b.dataset.id,1),less:b=>qty(b.dataset.id,-1),'order-give':giveOrder,'order-next':()=>{ord.i++;ord.done=0;nextOrder()},errands:errandSheet,errand:b=>errandGo(+b.dataset.i),
  mic:b=>listen($('#'+b.dataset.for),b,b.dataset.e)};
 const busyLooking=b=>{if(!hunt||!/^(plot|letter|talk-menu)$/.test(b.dataset.act)||!b.closest('#scene'))return false;toast('Keep looking, or press Stop.');return true};
@@ -2099,7 +2385,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 document.addEventListener('keydown',e=>{const b=e.target.closest?.('g[data-act]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(!busyLooking(b))ACT[b.dataset.act]?.(b)}
  if(e.key==='Enter'&&!e.isComposing){if(e.target.id==='line')send();if(e.target.id==='try'&&!$('[data-act=reveal-say]').hidden)revealSay()}});
 document.addEventListener('input',e=>{if(e.target.id==='find')book(e.target.value);if(e.target.id==='line'&&chat)chat.draft=e.target.value});
-document.addEventListener('change',e=>{if(e.target.id==='rate')setS('rate',+e.target.value);if(e.target.id==='signs')setS('signs',e.target.checked);if(e.target.id==='still'){setS('still',e.target.checked);render()}if(e.target.id==='subs')setS('subs',e.target.checked)});
+document.addEventListener('change',e=>{if(e.target.id==='rate')setS('rate',+e.target.value);if(e.target.id==='signs')setS('signs',e.target.checked);if(e.target.id==='still'){setS('still',e.target.checked);render()}if(e.target.name==='subs')setS('subs',{on:true,hard:'hard'}[e.target.value]||false)});
 const repaint=()=>render();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',repaint);new MutationObserver(repaint).observe(document.documentElement,{attributeFilter:['data-theme']});
 $('#sheet').addEventListener('close',()=>{if($('#sheet').open)return render();stopMic();hush();screen='';render()}); // the news comes a moment late: another sheet may be open by then
 setInterval(()=>{if(!$('#sheet').open&&!document.hidden&&!$('#scene').contains(document.activeElement))render()},60000);
@@ -2113,5 +2399,5 @@ if(FEATS.length)setTimeout(()=>more().catch(()=>{}),2500);
 setTimeout(settle1,hosted()?6000:0);
 if(hosted()){connect();
  const got=(n,f)=>service(n).then(x=>{if(x){f(x);if(screen==='sound')soundCheck();if(n==='sample'&&screen==='talks')talkMenu(...menuFor);if(n==='sample'&&screen==='chat')paintChat()}}).catch(()=>{});
- got('sample',x=>sample=x);got('tts',x=>tts=x);got('dictation',x=>dict=x)}
+ got('sample',x=>sample={json:async(...a)=>tidyReply(structuredClone(await x.json(...a)))});got('tts',x=>tts=x);got('dictation',x=>dict=x)}
 }

@@ -4,12 +4,8 @@ c_company|เขาทำบริษัทญี่ปุ่น|káo tam boh-r�
 c_company|บริษัทนี้ใหญ่มาก|boh-rí-sàd née yài mâag|This is a very big company.
 c_salary|เงินเดือนไม่ค่อยพอใช้|ngoen-duean mâi kôi poh chái|My salary hardly lasts the month.
 c_salary|งานดี แต่เงินเดือนน้อย|ngaan dee, dtàe ngoen-duean nói|It’s a good job, but the pay is low.
-c_resign|ผมคิดจะลาออกครับ|phǒm kíd jà laa-òhg khráb|I’m thinking of quitting.
-c_resign|ทำไมถึงลาออก|tam-mai tǔeng laa-òhg|Why did you leave the job?
 c_dayoff|เขาลาป่วยวันนี้|káo laa bpùay wan-née|She’s off sick today.
 c_dayoff|ปีนี้ลาไปกี่วันแล้ว|bpee née laa bpai gèe wan láew|How many days’ leave have you taken this year?
-c_cancel|ประชุมยกเลิกแล้ว|bprà-chum yóg-lôeg láew|The meeting’s been cancelled.
-c_cancel|ยกเลิกได้ถึงวันไหน|yóg-lôeg dâai tǔeng wan nǎi|What’s the last day I can cancel?
 c_reserve|ผมจองไว้แล้วครับ|phǒm johng wái láew khráb|I’ve got a booking.
 c_reserve|จองห้องออนไลน์ถูกกว่า|johng hôhng ohn-lai tùug gwàa|It’s cheaper to book a room online.
 c_machine|เปิดเครื่องยังไง|bpòed krûeang yang-ngai|How do you turn it on?
@@ -54,8 +50,6 @@ c_notice|ผมไม่ทันสังเกตเลย|phǒm mâi tan sǎn
 c_notice|สังเกตดีๆ มันไม่เหมือนกัน|sǎng-gàyd dee-dee, man mâi mǔean-gan|Look closely. They’re not the same.
 c_knowledge|ผมไม่มีความรู้เรื่องนี้เลย|phǒm mâi mee kwaam-rúu rûeang née loei|I know nothing about this.
 c_knowledge|ได้ความรู้เยอะเลย ขอบคุณครับ|dâai kwaam-rúu yóe loei, kòhb-khun khráb|I learned a lot. Thank you.
-c_example|มีตัวอย่างให้ดูไหม|mee dtua-yàang hâi duu mái|Do you have a sample I could see?
-c_example|ดูตัวอย่างหนังแล้วน่าสนุก|duu dtua-yàang nǎng láew nâa sà-nùg|The trailer makes the film look fun.
 c_easy|ง่ายกว่าที่คิด|ngâai gwàa têe kíd|It’s easier than I thought.
 c_easy|ร้านนี้หาง่ายไหมครับ|ráan née hǎa ngâai mái khráb|Is the shop easy to find?
 c_difficult|แถวนี้หาที่จอดรถยาก|tǎew-née hǎa têe-jòhd-ród yâag|It’s hard to find parking round here.
@@ -152,14 +146,10 @@ c_warm|น้ำยังอุ่นอยู่|náam yang ùn yùu|The water�
 c_warm|ในผ้าห่มอุ่นดี|nai pâa-hòm ùn dee|It’s nice and warm under the blanket.
 c_fragrant|ดอกไม้นี้หอมมาก|dòhg-mái née hǒhm mâag|This flower smells wonderful.
 c_fragrant|ซักผ้าแล้วหอมดี|ság-pâa láew hǒhm dee|The clothes smell nice now they’re washed.
-c_smell|ห้องมีกลิ่นบุหรี่|hôhng mee glìn bù-rèe|The room smells of cigarettes.
-c_smell|ผมไม่ชอบกลิ่นทุเรียน|phǒm mâi chôhb glìn tú-rian|I don’t like the smell of durian.
 c_hard|ข้าวแข็ง หุงใหม่เถอะ|kâaw kǎeng, hǔng mài tòe|The rice is hard. Let’s cook it again.
 c_hard|ขนมปังแข็งหมดแล้ว|kà-nǒm-bpang kǎeng mòd láew|The bread’s gone hard.
 c_salty|ผมไม่ค่อยกินเค็ม|phǒm mâi kôi gin kem|I don’t eat much salty food.
 c_salty|เค็มไหม เติมน้ำได้นะ|kem mái, dtoem náam dâai ná|Is it salty? You can add water.
-c_sour|ขอเปรี้ยวๆ หน่อยครับ|kǒh bprîaw-bprîaw nòi khráb|Make it nice and sour, please.
-c_sour|ผมชอบเปรี้ยวมากกว่าหวาน|phǒm chôhb bprîaw mâag gwàa wǎan|I like sour things more than sweet.
 c_head|ระวังหัวนะ|rá-wang hǔa ná|Mind your head.
 c_head|อย่าจับหัวเขา|yàa jàb hǔa káo|Don’t touch his head.
 c_hand|มือเย็นจัง|mue yen jang|Your hands are cold.
@@ -304,8 +294,6 @@ c_dirty|มือสกปรก ไปล้างก่อน|mue sòg-gà-bpr
 c_dirty|อย่าใช้ผ้าผืนนี้ มันสกปรก|yàa chái pâa pǔen née, man sòg-gà-bpròg|Don’t use this cloth. It’s filthy.
 c_dry|พื้นยังไม่แห้ง ระวังลื่น|púen yang mâi hâeng, rá-wang lûen|The floor’s not dry yet. Mind you don’t slip.
 c_dry|ปากแห้งมาก|bpàag hâeng mâag|My lips are very dry.
-c_wide|ถนนไม่กว้าง ขับช้าๆ|tà-nǒn mâi gwâang, kàb cháa-cháa|The road isn’t wide. Drive slowly.
-c_wide|เตียงกว้างเท่าไหร่ครับ|dtiang gwâang tâo-rài khráb|How wide is the bed?
 c_narrow|ห้องแคบ วางโต๊ะไม่ได้|hôhng kâeb, waang dtó mâi dâai|The room’s too small for a table.
 c_narrow|ที่จอดรถแคบไป|têe-jòhd-ród kâeb bpai|The parking space is too tight.
 c_loud|พูดดังๆ หน่อยได้ไหมครับ|pûud dang-dang nòi dâai mái khráb|Could you speak up a bit?

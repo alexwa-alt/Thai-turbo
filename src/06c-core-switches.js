@@ -16,7 +16,7 @@ const bringBack=b=>{const th=b.querySelector('[lang=th]')?.textContent;if(!th||b
 
 // Listen first. The line stays hidden until asked for. shownLine remembers it while the screen is redrawn.
 let shownLine='';
-const listenFirst=(l,open)=>on('listen')&&S.set.lvl!=='new'&&!open&&!silent()&&shownLine!==l.th?`<div class="lf"><button class="link" data-act="show-line" data-th="${esc(l.th)}">Show the words</button><div hidden>${subs(l,1)}</div></div>`:subs(l,open||shownLine===l.th);
+const listenFirst=(l,open)=>on('listen')&&S.set.lvl!=='new'&&!open&&!silent()&&shownLine!==l.th?`<div class="lf"><button class="link" data-act="show-line" data-th="${esc(l.th)}">Show the words</button><div hidden>${subs(l,S.set.subs!=='hard')}</div></div>`:subs(l,open||shownLine===l.th&&S.set.subs!=='hard');
 EXTRA['show-line']=b=>{shownLine=b.dataset.th;b.nextElementSibling.hidden=false;b.remove()};
 
 // Another sentence each time a word comes round. MORE.ex rows: word id|Thai|romanised|English

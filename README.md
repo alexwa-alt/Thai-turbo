@@ -11,17 +11,17 @@ A game for learning everyday Thai: visit places around Bangkok, a village, a hom
 | `trials/` | Trial versions of bigger ideas, separate from the game |
 | `art/` | The scripts and word list that generate the pictures and the generated files listed below |
 | `tests/` | Automatic play-throughs on phone and laptop sizes |
-| `tools/` | Short scripts for combining and checking changes |
+| `tools/` | Short scripts for combining and checking changes, and `lesson-audio.py`, which plans the say-it-first lessons and turns recorded lines into sound files |
 
 The game runs as a Claude artifact. Conversations and online saving need Claude, so they don't work if you open `game/index.html` elsewhere. Reviews, lessons and stories keep progress in the browser.
 
 ## What you can do in it
 
-- **Two storylines:** a housewarming that keeps going wrong, then a road trip upcountry.
-- **29 places** to visit, with words to meet, people to talk to and small jobs to do.
+- **Three storylines:** a housewarming that keeps going wrong, a road trip upcountry, then a neighbour’s new café, which opens in three parts a few days apart (or straight away, if you like).
+- **30 places** to visit, with words to meet, people to talk to and small jobs to do.
 - **Thai script, one symbol at a time:** 65 symbols, the last eleven only to recognise. Words turn into Thai in the subtitles once you know their symbols.
 - **With friends, if you want:** one weekly goal between you, counted in days, and voice notes to listen to and guess.
-- **Extra practice:** everyday words, counting words, word families, fast speech, tones, a hands-free round, signs, an eight-chapter mystery, what to call people, small words such as ná, telling a story three times, and a weekly real-life mission.
+- **Extra practice:** everyday words, counting words, word families, fast speech, tones, a hands-free round, ten say-it-first lessons for a walk, signs, an eight-chapter mystery, what to call people, small words such as ná, telling a story three times, and a weekly real-life mission.
 
 Each extra activity can be switched off in the Menu.
 
@@ -75,3 +75,12 @@ Review timing uses [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) 
 The fonts come from Google Fonts when the page opens: Mali, Charm and Kanit by Cadson Demak, and Noto Sans Thai Looped and Noto Serif Thai by the Noto Project, all under the SIL Open Font License 1.1.
 
 The pictures are drawn by the scripts in `art/`. The reading figures in `trials/` were counted from the Thai National Corpus word list.
+
+### The trial lesson recording
+
+`game/snd/lesson-1.mp3` was made with computer voices. It is there only to find out whether a locked phone keeps playing a lesson. Its Thai tones are often wrong, so it isn’t a model to copy.
+
+- **Thai:** the Thai voice of [Massively Multilingual Speech](https://github.com/facebookresearch/fairseq/tree/main/examples/mms) by Meta AI, under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The lines were cut to length, brought to one loudness and joined together. **That licence doesn’t allow commercial use, so this file must be replaced before the game is sold or earns money in any way.**
+- **English:** the Piper voice [“cori”](https://brycebeattie.com/files/tts/) by Bryce Beattie, made from public domain LibriVox recordings.
+
+Both were run with [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (Apache License 2.0). Neither voice is part of the game. To replace the file, record the lines that `python3 tools/lesson-audio.py list 1` names, then see `python3 tools/lesson-audio.py --help`. Once it’s a real voice, take `trial:1` out of `MORE.lessonFile` in `data/lessons.js`.

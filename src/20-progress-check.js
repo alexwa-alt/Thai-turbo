@@ -1,6 +1,6 @@
 /* ---------- how am I doing? 30 words you haven't practised lately, 10 fast lines and 10 signs. Kept, so you can compare months ---------- */
 const CHK_WORDS=30;let pc=null;
-const restful=n=>shuffle(allWords().filter(w=>w.en&&known(w.id))).sort((a,b)=>(S.cards[a.id+'.hear']?.t||0)-(S.cards[b.id+'.hear']?.t||0)).slice(0,n*2);
+const restful=n=>shuffle(allWords().filter(w=>w.en&&known(w.id)&&!isJob(w.id))).sort((a,b)=>(S.cards[a.id+'.hear']?.t||0)-(S.cards[b.id+'.hear']?.t||0)).slice(0,n*2);
 // Oldest first, each once: combining two devices can leave them out of order, or repeat one whose parts were stored in another order.
 const checkLog=()=>{const has=new Set(),id=r=>JSON.stringify([r.d,r.w,r.f,r.s]);return [...(keep('check.log').l||[])].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0).filter(r=>!has.has(id(r))&&has.add(id(r)))};
 function checkStart(){const l=checkLog(),last=l.at(-1),w=allWords().filter(w=>known(w.id)).length;

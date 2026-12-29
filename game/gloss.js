@@ -80,7 +80,7 @@ khráb|ครับ|(polite ending, used by men)
 jèb|เจ็บ|hurt; sore
 bpùad|ปวด|ache
 hâa-sìb|ห้าสิบ|fifty
-yîi-sìb|ยี่สิบ|twenty
+yêe-sìb|ยี่สิบ|twenty
 sìb|สิบ|ten
 nùeng|หนึ่ง|one
 sèe|สี่|four

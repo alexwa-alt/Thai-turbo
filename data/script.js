@@ -9,13 +9,11 @@ MORE.script={new:`
 ร้านนวด|ráan nûad|massage shop|massage|w|ráan mûad,naan nûad
 แกงไก่|gaeng gài|chicken curry|food|k|gayng gài,gaeng glai
 ไข่ดาว|kài daao|fried egg|food|m|kài dtaao,gài daao
-ขายส่ง|kǎai sòng|sold wholesale|market|r|kàai sòng,kǎai long
 แกงส้ม|gaeng sôm|sour curry|food|k|gaeng lom,gayng sôm
 หมูกรอบ|mǔu gròhb|crispy pork|food|m|nǔu gròhb,mǔu glòhb
 หมูย่าง|mǔu yâang|grilled pork|food|m|mǔu yaang,nǔu yâang
 สวนหลวง|sǔan lǔang|Suan Luang, a district of Bangkok|taxi|b|sǎan lǔang,sǔan lohng
 ห้องเย็น|hôhng yen|cold room|super|b|tóhng yen,hôhng bpen
-บันได|ban-dai|stairs|mall|g|bâan dai,bpan-dai
 ข้าวมันไก่|kâaw man gài|rice with poached chicken|food|n|kâaw nan gài,kàaw man gài
 ทางเท้า|taang-táao|pavement|town|b|haang-táao,taang-hâao
 ข้าวผัดปู|kâaw pàd bpuu|crab fried rice|food|m|kâaw pád buu,kàaw pàd bpaa
@@ -75,7 +73,6 @@ sà-nǎam|สนาม|field; ground
 sà-nǎam-bin|สนามบิน|airport
 púen|พื้น|floor
 lǔang|หลวง|royal; great
-ban-dai|บันได|stairs
 taang-táao|ทางเท้า|pavement
 taang-doen|ทางเดิน|walkway
 sǒhng|สอง|second; two

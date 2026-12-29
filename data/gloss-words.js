@@ -58,4 +58,6 @@ sâo-sâo|เศร้าๆ|a bit sad
 lég-lég|เล็กๆ|small; little
 dang-dang|ดังๆ|loudly
 ngâai-ngâai|ง่ายๆ|simple; simply
+laan|ลาน|open ground; yard
+chǒei-chǒei|เฉยๆ|nothing special; just so-so
 `);

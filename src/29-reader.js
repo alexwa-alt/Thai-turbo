@@ -9,28 +9,32 @@ const gameWord=([th,rom])=>RW.find(w=>w.th===th&&wkey(w.rom)===wkey(rom));
 const chapterDone=c=>keep('read.done')[c.id]!==undefined;
 // A chapter's different words, names left out, and how many of them you've met: in the game, or in a chapter you've finished
 const distinct=c=>[...new Map(c.lines.flatMap(wordsOf).map(x=>[x[0],x])).values()].filter(x=>!isName(wordMeaning(x)));
-const metWord=(x,c)=>{const w=gameWord(x);return !!w&&(known(w.id)||w.id.startsWith('r_')&&S.set.lvl!=='new')||Object.keys(S.mine).some(k=>!S.mine[k].gone&&S.mine[k].th===x[0])||MORE.chapters.some(o=>o!==c&&chapterDone(o)&&o.lines.some(l=>l[1].some(y=>y[0]===x[0])))};
+const metWord=(x,c)=>{const w=gameWord(x);return !!w&&(known(w.id)||w.id.startsWith('r_')&&S.set.lvl!=='new')||Object.keys(S.mine).some(k=>!S.mine[k].gone&&S.mine[k].th===x[0])||[...MORE.chapters,...(MORE.cafeChapters||[])].some(o=>o!==c&&chapterDone(o)&&o.lines.some(l=>l[1].some(y=>y[0]===x[0])))};
+
+// Two books: the mystery, and the notebook from the café story, one page for each episode you have reached. Each keeps its own place.
+const isNote=id=>/^c_/.test(id||''), notebook=()=>(MORE.cafeChapters||[]).slice(0,notePages()), bookOf=id=>isNote(id)?notebook():MORE.chapters, placeKey=c=>isNote(c.id)?'cafe.place':'read.place';
 
 function readList(){stopReading();rc=null;const L=MORE.chapters,at=keep('read.place'),now=L.find(c=>c.id===at.c);
- sheet('reader','Stories to read',`<p class="lead">One story in eight short chapters, easiest first. Things are going missing in a small Bangkok soi, and then coming back.</p>${now?`<button class="go" data-act="read-open" data-id="${now.id}">${at.l?'Carry on with':'Start'} chapter ${L.indexOf(now)+1}</button>`:''}<div class="rows chaps">${L.map((c,i)=>{const d=distinct(c);return `<button data-act="read-open" data-id="${c.id}"><b aria-hidden="true">${i+1}</b><span><strong>${esc(c.title)}</strong><small>${esc(c.tease)}</small><small>${c.lines.flatMap(wordsOf).length} words. You’ve met ${d.filter(x=>metWord(x,c)).length} of the ${d.length} different ones${chapterDone(c)?'. <i>✓ Read</i>':''}</small></span></button>`}).join('')}</div><button class="soft wide" data-act="practice">Back</button>`)}
+ sheet('reader','Stories to read',`<p class="lead">One story in eight short chapters, easiest first. Things are going missing in a small Bangkok soi, and then coming back.</p>${now?`<button class="go" data-act="read-open" data-id="${now.id}">${at.l?'Carry on with':'Start'} chapter ${L.indexOf(now)+1}</button>`:''}<div class="rows chaps">${L.map(chapterRow).join('')}</div>${notebook().length?`<h3>Pêe Wǎan’s notebook</h3><p class="note">One page for each episode of the café story you’ve reached.</p><div class="rows chaps">${notebook().map(chapterRow).join('')}</div>`:''}<button class="soft wide" data-act="practice">Back</button>`)}
+const chapterRow=(c,i)=>{const d=distinct(c);return `<button data-act="read-open" data-id="${c.id}"><b aria-hidden="true">${i+1}</b><span><strong>${esc(c.title)}</strong><small>${esc(c.tease)}</small><small>${c.lines.flatMap(wordsOf).length} words. You’ve met ${d.filter(x=>metWord(x,c)).length} of the ${d.length} different ones${chapterDone(c)?'. <i>✓ Read</i>':''}</small></span></button>`};
 
 const inThai=th=>!S.set.readrom&&[...th].every(knows);
 const wordFace=x=>inThai(x[0])?`<span lang="th">${esc(x[0])}</span>`:esc(romOf(x));
 const lineWords=(l,i)=>{let j=-1;return l[1].map((x,k,a)=>{j++;if(!Array.isArray(x))return '';const p=typeof a[k+1]==='string'?a[k+1]:'';return `<span class="nb"><button class="rw" data-act="read-word" data-i="${i}" data-j="${j}" aria-expanded="false">${wordFace(x)}</button>${p}</span>${p||!a.slice(k+1).some(Array.isArray)?' ':RGAP}`}).join('').trim()};
-function readOpen(id,l){stopReading();const L=MORE.chapters,c=L.find(c=>c.id===id)||L[0],at=keep('read.place');l??=at.c===c.id?at.l||0:0;rc={c,l,to:0,t:now(),n:readTimes(c)};
+function readOpen(id,l){stopReading();const L=bookOf(id),c=L.find(c=>c.id===id)||L[0],at=keep(placeKey(c));l??=at.c===c.id?at.l||0:0;rc={c,l,to:0,t:now(),n:readTimes(c)};
  const some=c.lines.some(l=>wordsOf(l).some(x=>[...x[0]].every(knows)));
  sheet('reader',`${L.indexOf(c)+1}. ${c.title}`,`<div class="rbar"><button class="go play" data-act="read-play">Play the whole chapter</button><button class="soft from" data-act="read-from" hidden>Play from here</button></div>
  <p class="rtitle">${c.th.map(x=>esc(romOf(x))).join(' ')}</p><p class="hint">Tap any word for its meaning and sound.${some?' Words you can read are in Thai script.':' Words will turn into Thai script here as you learn its symbols.'}</p>${some?`<button class="link" data-act="read-script" role="switch" aria-checked="${!S.set.readrom}">Thai script: ${S.set.readrom?'off':'on'}</button>`:''}${some?gapNote():''}${c.lines.every(l=>checked(lineOf(l).th))?'':'<p class="hint">The Thai in this story hasn’t been checked by a Thai speaker yet.</p>'}
  <ol class="rlines">${c.lines.map((l,i)=>{const x=lineOf(l);return `<li class="${l[0]?'said':''}" data-i="${i}">${spk(x.th).replace('data-act="speak"',`data-act="read-say" data-i="${i}"`)}<div class="taps" data-th="${esc(x.th)}" data-rom="${esc(x.rom)}" data-en="${esc(x.en)}">${l[0]?`<small class="rwho">${esc(l[0])}</small>`:''}<p class="rwords">${lineWords(l,i)}</p><p class="gl" role="status" hidden></p><div class="ren"><button class="link" data-act="read-en" data-i="${i}">English</button></div></div></li>`}).join('')}</ol>
  <button class="go" data-act="read-quiz">Answer ${c.q.length} questions about it</button><button class="soft wide" data-act="read-list">All chapters</button>`);
- gapPaint();if(l)goLine(l,1);setKeep('read.place',{c:c.id,l})}
+ gapPaint();if(l)goLine(l,1);setKeep(placeKey(c),{c:c.id,l})}
 // The two buttons at the top. from: is there a marked line to carry on from?
 function paintBar(from){const b=$('#sheet .play');if(!b)return;b.textContent=rc.on?'Stop':from?'Play from the start':'Play the whole chapter';$('#sheet .from').hidden=!from||!!rc.on}
 const lineEl=i=>$(`#sheet .rlines li[data-i="${i}"]`);
 // Marks a line as the current one and brings it into view
 function goLine(i,quiet){rc.l=i;document.querySelectorAll('#sheet .rlines [aria-current]').forEach(x=>x.removeAttribute('aria-current'));const el=lineEl(i);if(!el)return;el.setAttribute('aria-current','true');paintBar(i>0);
  const b=$('#body'),r=el.getBoundingClientRect(),v=b.getBoundingClientRect(),bar=$('#sheet .rbar').offsetHeight;if(quiet||r.top<v.top+bar+8||r.bottom>v.bottom-8)b.scrollTop+=r.top-v.top-bar-(v.height-bar)*.25}
-const keepPlace=()=>{const at=keep('read.place');if(rc&&(at.c!==rc.c.id||at.l!==rc.l))setKeep('read.place',{c:rc.c.id,l:rc.l})};
+const keepPlace=()=>{if(!rc)return;const k=placeKey(rc.c),at=keep(k);if(at.c!==rc.c.id||at.l!==rc.l)setKeep(k,{c:rc.c.id,l:rc.l})};
 
 function stopReading(){playing++;if(!rc?.on)return;rc.on=0;hush();paintBar(rc.l>0);keepPlace()}
 async function playFrom(i){stopReading();const me=playing,c=rc.c,here=()=>me===playing&&screen==='reader'&&$('#sheet').open;rc.on=1;paintBar();
@@ -45,11 +49,11 @@ function readEnglish(b){const l=lineOf(rc.c.lines[+b.dataset.i]);b.parentNode.in
 function readScript(b){setS('readrom',S.set.readrom?0:1);b.setAttribute('aria-checked',!S.set.readrom);b.textContent=`Thai script: ${S.set.readrom?'off':'on'}`;document.querySelectorAll('#sheet .rw').forEach(w=>w.innerHTML=wordFace(rc.c.lines[+w.dataset.i][1][+w.dataset.j]));gapPaint()}
 
 // The end of a chapter: what happened, then the words that were new. Words the game teaches can go into your reviews.
-function readQuiz(){stopReading();readThrough();const L=MORE.chapters,c=rc.c,n=L.indexOf(c),next=L[n+1];
+function readQuiz(){stopReading();readThrough();const c=rc.c,L=bookOf(c.id),n=L.indexOf(c),next=L[n+1];
  const key=c.key.split(' '),all=distinct(c),fresh5=[...key.map(k=>all.find(x=>x[0]===k)),...all.filter(x=>!key.includes(x[0])&&(gameWord(x)?.isNew||gameWord(x)&&S.set.lvl==='new'))].filter(x=>x&&!metWord(x,c)).slice(0,5);
  drill({id:'read',title:'Questions',items:c.q,card:q=>({ask:esc(q[0]),one:1,opts:[[esc(q[1]),1],...q.slice(2).map(t=>[esc(t),0])]}),miss:()=>'<p class="hint">Not that one. Have another go.</p>',
-  done:({right})=>{setKeep('read.done',{[c.id]:Math.max(right,keep('read.done')[c.id]||0)});setKeep('read.place',{c:(next||c).id,l:0});
-   return `${fresh5.length?`<h3>New words in this chapter</h3><div class="wlist newin">${fresh5.map(x=>{const w=gameWord(x);return `<div>${spk(x[0])}<span><b>${esc(x[1])}</b> <span lang="th">${esc(x[0])}</span><br>${esc(w?.en||wordMeaning(x))}</span>${w?`<button data-act="read-add" data-id="${w.id}">Add to my reviews</button>`:''}</div>`}).join('')}</div>`:''}${next?`<button class="go" data-act="read-open" data-id="${next.id}">Next chapter: ${esc(next.title)}</button>`:'<p class="lead">That’s the end of the story. You can read any chapter again.</p>'}<button class="soft wide" data-act="read-list">All chapters</button>`}})}
+  done:({right})=>{setKeep('read.done',{[c.id]:Math.max(right,keep('read.done')[c.id]||0)});setKeep(placeKey(c),{c:(next||c).id,l:0});progress('read',c.id);
+   return `${fresh5.length?`<h3>New words in this chapter</h3><div class="wlist newin">${fresh5.map(x=>{const w=gameWord(x);return `<div>${spk(x[0])}<span><b>${esc(x[1])}</b> <span lang="th">${esc(x[0])}</span><br>${esc(w?.en||wordMeaning(x))}</span>${w?`<button data-act="read-add" data-id="${w.id}">Add to my reviews</button>`:''}</div>`}).join('')}</div>`:''}${isNote(c.id)?taleStarted()?`<button class="go" data-act="story">Story: ${esc(taleVerb().replace(/^./,c=>c.toLowerCase()))}</button>`:'':next?`<button class="go" data-act="read-open" data-id="${next.id}">Next chapter: ${esc(next.title)}</button>`:'<p class="lead">That’s the end of the story. You can read any chapter again.</p>'}<button class="soft wide" data-act="read-list">All chapters</button>`}})}
 function readAdd(b){const w=BY[b.dataset.id];if(!w)return;introduce(w,w.place);save();b.outerHTML='<small role="status">Added to your reviews</small>'}
 
 // Your place follows you as you scroll, once you pause for a moment
