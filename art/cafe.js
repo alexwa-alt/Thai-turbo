@@ -1,0 +1,8 @@
+// Takes the small pictures of the café, before and after it opens, from the real scenes. Run by cafe.sh thumbs. thumbs.js does every other place.
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');const D=__dirname+'/../game',O=__dirname+'/work/out/';
+const srv=http.createServer((q,r)=>fs.readFile(path.join(D,q.url==='/'?'index.html':q.url.split('?')[0]),(e,b)=>{r.writeHead(e?404:200,{'content-type':{html:'text/html',js:'text/javascript',css:'text/css',webp:'image/webp'}[q.url.split('.').pop()]||'text/html; charset=utf-8'});r.end(b||'')})).listen(0);
+(async()=>{const b=await chromium.launch();for(const m of ['light','dark'])for(const [name,e] of [['newcafe',0],['cafeopen',10]]){const p=await b.newPage({viewport:{width:1000,height:900},colorScheme:m,reducedMotion:'reduce'});
+ await p.addInitScript(e=>{localStorage['naa-dee-v1']=JSON.stringify({v:1,cards:{},sort:{},intro:{},gr:{},own:{},days:{},fixes:{},tutor:{},mine:{},talks:{},x:{},seen:{},q:{q:0,s:-1,n:0},st:e?{cafe:{e,s:-1,n:0,alt:null,k:[],t:1}}:{},earn:0,spent:0,set:{subs:true,t:1}})},e);
+ await p.goto('http://localhost:'+srv.address().port);await p.addStyleTag({content:'.tag,.bob,.board text{visibility:hidden}.trim{display:none!important}'});
+ await p.evaluate(()=>goPlace('newcafe')).catch(()=>p.click('#home [data-id=town]').then(()=>p.click('#home [data-id=newcafe]')));await p.waitForLoadState('networkidle');await p.waitForTimeout(700);await p.locator('#scene').screenshot({path:O+`t-${name}-${m==='dark'?'night':'day'}.png`});await p.close()}
+await b.close();srv.close()})().catch(e=>{console.log('FAIL',e.message);process.exit(1)});
