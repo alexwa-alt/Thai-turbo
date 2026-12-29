@@ -1,4 +1,4 @@
-const fs=require("fs");eval(["words","quests","city","roles","story","trip","links","common"].map(f=>fs.readFileSync(__dirname+"/../game/"+f+".js","utf8")).join("\n").replace(/^const /gm,"var "));
+const fs=require("fs");eval(["words","quests","city","roles","story","trip","links","common","common2"].map(f=>fs.readFileSync(__dirname+"/../game/"+f+".js","utf8")).join("\n").replace(/^const /gm,"var "));
 const rows=t=>t.trim().split('\n').map(r=>r.split('|')),ids={};let bad=[];const LS=new Set(LETTERS.map(l=>l.c));
 const all={notes:rows(NOTES_WORDS),new:rows(NEW_WORDS),read:rows(READ_WORDS)};for(const k in PLACE_WORDS)all[k]=rows(PLACE_WORDS[k]);for(const k in COMMON_SETS)all['common: '+k]=rows(COMMON_SETS[k]);
 for(const k in all)for(const r of all[k]){if(ids[r[0]])bad.push('dup id '+r[0]);ids[r[0]]=r;if(r[1].split('/').length!==r[2].split('-').length)bad.push('syl '+r[0]);
