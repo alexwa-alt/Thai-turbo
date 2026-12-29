@@ -33,7 +33,7 @@ MORE.tutorAsk=[
 {th:'ห่มผ้า',rom:'hòm pâa',en:'put a blanket over yourself',say:'Is ผ้า alone enough, or must it be ผ้าห่ม?'},
 {th:'รบกวน',rom:'rób-guan',en:'May I trouble you',say:'Is this too common in shops now to count as formal?'},
 {th:'กาแฟ',rom:'gaa-fae',en:'coffee',say:'In “Tones inside words” the wrong version is written ก่าแฟ. Does the voice read it with a clearly wrong tone?'},
-{th:'ระหวัง',rom:'rá-wǎng',en:'be careful (wrong version of ระวัง)',say:'The game uses this as a word that doesn’t exist. Is it an old word?'},
+{th:'ระวัง',rom:'rá-wang',en:'be careful',say:'The game uses ระหวัง (rá-wǎng) as a wrong version that isn’t a word. Is it an old word?'},
 {th:'ร้านอร่อย',rom:'ráan à-ròi',en:'a good place to eat',say:'Would a real shop sign say this?'},
 {th:'ห้องเย็น',rom:'hôhng yen',en:'cold room',say:'Is this what a sign on a cold store says?'},
 {th:'ระวังฝุ่น',rom:'rá-wang fùn',en:'watch out for dust',say:'Is this a real sign?'},
