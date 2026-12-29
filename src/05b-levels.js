@@ -10,8 +10,22 @@ const GETS={ //    1 2 3 4 5
  listen:          [0,1,1,1,1], // hear a line before seeing it
  hand:            [1,1,0,0,0], // a character may hand over the word when you're stuck
  starters:        [0,0,1,1,1], // knows the common words kept for reading practice
- sorts:           [0,1,1,1,1]}; // is asked which starter words are known already
+ sorts:           [0,1,1,1,1], // is asked which starter words are known already
+ meet:            [3,4,9,9,9], // new words at a time, at most
+ picture:         [1,1,0,0,0], // a picture beside a new word, where there is one
+ hearFirst:       [1,0,0,0,0], // may hear a word before saying it from memory
+ hunt:            [3,4,5,5,5], // things to find in a daily challenge or on a visit
+ meaning:         [1,0,0,0,0], // the English beside what you are looking for
+ kinds:           [1,2,3,3,3], // different things in one order, at most
+ upTo:            [5,5,9,9,9], // how many of each, at most
+ numbers:         [1,1,0,0,0], // the numbers written out under an order
+ choices:         [2,3,3,3,3], // replies to choose from in a scene
+ rate:            [.75,.75,0,0,0]}; // how fast the voice starts out, unless you've chosen
 const gets=k=>GETS[k][spLevel()-1];
+const COUNT=['','one','two','three','four','five'];
+// Extras that are hard going for somebody with no Thai yet. They stay open to everyone, with a word of warning, and aren't suggested.
+const FROM2=new Set(['fast','small','formal','tell','mission','walk','lessons','who','cafe','inlaws','together','gaps','read','friends']);
+const tooSoon=id=>spLevel()<2&&FROM2.has(id);
 // Each level: its name, what you would say about yourself, a line you could say at that level, and what Claude is told.
 const SPEAKS=[
  {n:'Just starting',say:'I know a few words, or none',who:'The learner is a complete beginner who knows only a handful of Thai words and cannot read Thai script.',rule:'- BEGINNER: use only the very commonest words, 2 to 5 of them in a line. Prefer questions answered with one word, or a choice of two things. Accept one-word answers warmly. If they answer in English, say the Thai for it and carry on.\n'},
