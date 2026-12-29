@@ -1,0 +1,9 @@
+/* words that go together, and everyday or formal */
+.tgcard{padding:16px 18px;text-align:center;margin-bottom:10px}.tgcard p{margin:0}.tgcard .note{margin-bottom:6px}
+.tgline{line-height:1.5}.tgline b{border-bottom:2px dotted var(--thai)}
+.tgs{font-size:17px;margin:0 0 12px;background:var(--tint);border-radius:18px;padding:14px 18px}
+.tgsaid,.fmcard{display:flex;align-items:center;gap:14px;text-align:left}.fmcard{padding:16px 18px;margin-bottom:10px}.fmcard p{margin:0}
+.tgshare{background:var(--tint);border-radius:16px;padding:12px 16px;margin-top:16px}.tgshare h3{margin:0 0 4px;font-size:16px}.tgshare p{margin:0}
+.tgmet h4{margin:14px 0 4px}
+#sheet .opts [data-v]+small{font-weight:400;color:var(--soft)}
+.sm-l li:has(>.spk){display:flex;gap:10px;align-items:center}

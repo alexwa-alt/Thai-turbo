@@ -46,7 +46,7 @@ duudaao|ดู/ดาว|{d:ด}uu-{d:ด}aao|look at the stars||คืนนี
 laorueang|เล่า/เรื่อง|{l:ล}âo-{r:ร}ûea{ng:ง}|tell a story; say what happened||เล่าเรื่องให้ฟังหน่อย|lâo-rûeang hâi fang nòi|Tell me what happened.|
 malaengtohd|แม*/ลง/ทอด|{m:ม}á-{l:ล}ae{ng:ง}-tôh{d:ด}|fried insects||ผมกินแมลงทอดหมดถุงเลย|phǒm gin má-laeng-tôhd mòd tǔng loei|I ate the whole bag of fried insects.|má-laeng (insect) + tôhd (fried). Crisp and salty, like crisps.`});
 
-Object.assign(PEOPLE,{som:{name:'Pêe Sôm',role:'Ticket seller at the van station',place:'vans'},dam:{name:'Lung Dam',role:'Mechanic at the roadside',place:'roadside'},kaeo:{name:'Bpâa Gâew',role:'Owner of the guesthouse, and Dtây’s aunt',place:'guest'}});
+Object.assign(PEOPLE,{som:{name:'Pêe Sôm',role:'Ticket seller at the van station',place:'vans',level:'everyday'},dam:{name:'Lung Dam',role:'Mechanic at the roadside',place:'roadside',level:'friend'},kaeo:{name:'Bpâa Gâew',role:'Owner of the guesthouse, and Dtây’s aunt',place:'guest',level:'friend'}});
 // area: which picture on the home screen they belong to
 PLACES.push({id:'vans',name:'Van station',rom:'tâa-ród-dtûu',at:'at the van station',area:'upcountry'},{id:'roadside',name:'Roadside repair shop',rom:'ùu kâang-taang',at:'at the roadside repair shop',area:'upcountry'},{id:'guest',name:'Guesthouse',rom:'têe-pág bon doi',at:'at the guesthouse',area:'upcountry'});
 

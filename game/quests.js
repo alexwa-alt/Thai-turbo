@@ -1,9 +1,9 @@
 // STORY CONTENT: people, places, conversations, orders and quests. No game code.
 const PEOPLE = {
- noi:{name:'Bpâa Nói', role:'Auntie at the farm stall', place:'farm'}, daeng:{name:'Lung Daeng', role:'Uncle next door', place:'farm'},
- mai:{name:'Jéh Mài', role:'Shopkeeper at the market', place:'market'}, nit:{name:'Pêe Níd', role:'Cook at the noodle shop', place:'kitchen'},
- dtom:{name:'Châang Dtôhm', role:'Mechanic', place:'garage'}, ploi:{name:'Mǒh Ploi', role:'Village doctor', place:'clinic'},
- saa:{name:'Yaai Sǎa', role:'Grandma who runs the temple fair', place:'temple'}};
+ noi:{name:'Bpâa Nói', role:'Auntie at the farm stall', place:'farm',level:'friend'}, daeng:{name:'Lung Daeng', role:'Uncle next door', place:'farm',level:'friend'},
+ mai:{name:'Jéh Mài', role:'Shopkeeper at the market', place:'market',level:'friend',minds:1}, nit:{name:'Pêe Níd', role:'Cook at the noodle shop', place:'kitchen',level:'friend'},
+ dtom:{name:'Châang Dtôhm', role:'Mechanic', place:'garage',level:'friend'}, ploi:{name:'Mǒh Ploi', role:'Village doctor', place:'clinic',level:'everyday'},
+ saa:{name:'Yaai Sǎa', role:'Grandma who runs the temple fair', place:'temple',level:'friend'}};
 const PLACES = [
  {id:'farm', name:'Farm', rom:'râi-naa'}, {id:'market', name:'Market', rom:'dtà-làad'}, {id:'kitchen', name:'Noodle shop', rom:'ráan gǔay-dtǐaw'},
  {id:'garage', name:'Garage', rom:'ùu sôhm-ród'}, {id:'clinic', name:'Clinic', rom:'klí-nìg'}, {id:'temple', name:'Temple', rom:'wád'}];
