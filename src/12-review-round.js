@@ -10,7 +10,7 @@ const twin=(a,b)=>!!a.th&&(a.th===b.th||!!a.rom&&a.rom===b.rom||meanings(a).some
 // Wrong answers. "first" is used up before the rest of the pool, so the right answer is never the only familiar one.
 const others=(pool,f,right,n=3,first=[])=>{const out=[],seen=new Set([f(right)]);for(const x of [...first,...shuffle(pool)]){if(!seen.has(f(x))&&!twin(x,right)){seen.add(f(x));out.push(x)}if(out.length===n)break}return out};
 // New words are tested against each other. Reviews use any words you have met. If there are too few, the newest words come next, then words from the same place.
-function rivals(w){const mates=shuffle([...new Set(ses.q.map(k=>parts(k)[0]))].map(word).filter(Boolean)),met=allWords().filter(x=>S.cards[x.id+'.hear']),recent=shuffle([...met].sort((a,b)=>(S.intro[b.id]||0)-(S.intro[a.id]||0)).slice(0,12)),near=shuffle(allWords().filter(x=>x.isNew&&x.place===w.place));
+function rivals(w){const mates=shuffle([...new Set(ses.q.map(k=>parts(k)[0]))].map(word).filter(x=>x&&!isJob(x.id))),met=allWords().filter(x=>S.cards[x.id+'.hear']&&!isJob(x.id)),recent=shuffle([...met].sort((a,b)=>(S.intro[b.id]||0)-(S.intro[a.id]||0)).slice(0,12)),near=shuffle(allWords().filter(x=>x.isNew&&x.place===w.place&&x.set===w.set&&!isJob(x.id)));
  return ses.fresh?[...mates,...recent,...near]:[...shuffle(met),...near]}
 function card(){const k=ses.q[ses.i];if(!k)return sesDone();if(!live(k)){ses.i++;return card()}
  const [id,skill]=parts(k),T=`${ses.title}: ${ses.i+1} of ${ses.q.length}`;ses.tries=0;
