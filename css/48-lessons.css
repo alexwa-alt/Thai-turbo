@@ -1,0 +1,5 @@
+/* say-it-first lessons */
+#lecard .card{min-height:250px;align-content:center}#lecard .kick{margin-top:0}#lecard .lines{text-align:left}
+.lebtns button{min-height:60px}
+.lefile{margin-top:20px;padding:4px 16px 16px;border:2px solid var(--line);border-radius:18px}.lefile h3{margin-top:10px}.lefile p{margin:8px 0}.lefile audio{display:block;width:100%;margin-top:12px}.lefile .ask{margin-top:18px}
+.lelines{margin-top:18px}.lelines summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--thai);text-decoration:underline}

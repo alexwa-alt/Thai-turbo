@@ -41,4 +41,8 @@ MORE.tutorAsk=[
 {th:'ลานกรีฑา',rom:'laan gree-taa',en:'running track',say:'Is this a real sign?'},
 {th:'เฉยๆ',rom:'chǒey-chǒey',en:'nothing special; just so-so',say:'Is this the everyday meaning?'},
 {th:'ฌาปนสถาน',rom:'chaa-bpà-ná-sà-tǎan',en:'crematorium',say:'Is this how it is read aloud?'},
+{th:'แอร์เปิดได้',rom:'ae bpòed dâai',en:'The air conditioner comes on',say:'Would you say เปิดได้ or เปิดติด?'},
+{th:'วันนี้ไปสายนะ',rom:'wan-née bpai-sǎai ná',en:'I’ll be late today',say:'Is this a natural message to a friend?'},
+{th:'น่าจะคิดเงินผิดนะครับ',rom:'nâa-jà kíd ngoen pìd ná khráb',en:'I think the bill is wrong',say:'Is this polite enough to a waiter?'},
+{th:'รบกวนด้วยนะครับ',rom:'rób-guan dûay ná khráb',en:'Sorry to trouble you, and thank you',say:'Is this right to say before someone does you a favour?'},
 ];
