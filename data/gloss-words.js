@@ -65,7 +65,7 @@ moh-rá-dòg|มรดก|inheritance
 hǒi|หอย|clam, mussel or oyster
 mái-toh|ไม้โท|the tone mark ้
 mái-èg|ไม้เอก|the tone mark ่
-nám|น้ำ|water; liquid (short in some words)
+nám-gaeng|น้ำแกง|soup
 dtrùad-sòhb|ตรวจสอบ|check; inspect (formal)
 nág-ban-chee|นักบัญชี|accountant
 laan|ลาน|open ground; yard

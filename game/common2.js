@@ -230,7 +230,7 @@ c_snack|ข*/นม*|{k:ข}à-{n:น}ǒ{m:ม}|snack; sweets|chín ชิ้น
 c_fruit|ผ*/ล*/ไม้|pǒn-{l:ล}á-{m:ม}ái|fruit|lûug ลูก|ผลไม้หน้านี้มีอะไรบ้าง|pǒn-lá-mái nâa née mee à-rai bâang|What fruit’s in season?|
 c_meat|เนื้อ|{n:น}úea|beef; meat|chín ชิ้น|คุณกินเนื้อไหมครับ|khun gin núea mái khráb|Do you eat beef?|
 c_meal|มื้อ|{m:ม}úe|meal|múe มื้อ|มื้อนี้ผมเลี้ยงเอง|múe née phǒm líang ayng|This meal’s on me.|
-c_hot|ร้อน|{r:ร}óh{n:น}|hot||ระวัง น้ำแกงร้อน|rá-wang, nám gaeng róhn|Careful, the soup’s hot.|
+c_hot|ร้อน|{r:ร}óh{n:น}|hot||ระวัง น้ำแกงร้อน|rá-wang, nám-gaeng róhn|Careful, the soup’s hot.|
 c_warm|อุ่น|ù{n:น}|warm; to warm up||อุ่นให้หน่อยได้ไหมครับ|ùn hâi nòi dâai mái khráb|Could you warm this up for me?|
 c_fragrant|หอม|{h:ห}ǒh{m:ม}|smell nice||กาแฟหอมจัง|gaa-fae hǒhm jang|That coffee smells lovely.|
 c_hard|แข็ง|{k:ข}ǎe{ng:ง}|hard (not soft)||เตียงนี้แข็งไปหน่อย|dtiang née kǎeng bpai nòi|This bed’s a bit hard.|
