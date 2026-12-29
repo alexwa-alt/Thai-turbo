@@ -56,9 +56,9 @@ MORE.patterns=[
 ผมไปวันเสาร์|phǒm bpai wan-sǎo|I can’t go on Saturday.
 จ่ายด้วยบัตร|jàai dûay bàd|You can’t pay by card.
 ผมกินกุ้ง|phǒm gin gûng|I can’t eat prawns.`},
-{id:'ja',lv:2,th:'ผมจะ…',rom:'phǒm jà …',key:'jà',what:'It says what is going to happen',rule:'Put jà in front of the action to say you’re going to do it.',ex:[L('ผมจะมาช่วยลุง','phǒm jà maa chûay lung','I’ll come and help you, Uncle.'),L('จะไปสถานีสยาม','jà bpai sà-tǎa-nee sà-yǎam','I’m going to Siam station.'),L('คืนนี้พายุจะเข้า','kuen née paa-yú jà kâo','A storm is coming in tonight.')],swap:`
-ไปตลาด|bpai dtà-làad|I’m going to go to the market.
-กลับบ้าน|glàb bâan|I’m going to go home.
+{id:'ja',lv:2,th:'ผมจะ…',rom:'phǒm jà …',key:'jà',what:'It says what is going to happen',rule:'Put jà in front of the action to say you’re going to do it.',ex:[L('ผมจะมาช่วยลุง','phǒm jà maa chûay lung','I’ll come and help you, Uncle.'),L('จะไปสถานีสยาม','jà bpai sà-tǎa-nee sà-yǎam','I’m going to Siam station.'),L('คืนนี้พายุจะเข้า','kuen-née paa-yú jà kâo','A storm is coming in tonight.')],swap:`
+ไปตลาด|bpai dtà-làad|I’m going to the market.
+กลับบ้าน|glàb bâan|I’m going home.
 กินข้าว|gin kâaw|I’m going to eat.
 พักผ่อน|pág-pòhn|I’m going to rest.
 รอตรงนี้|roh dtrong-née|I’ll wait here.

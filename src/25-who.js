@@ -2,7 +2,7 @@
 // asHer: a line of the player's own, for players who say chǎn and khâ. asShe looks at the whole line; here one line can hold both a call and a statement
 // (pêe khá, … khâ), so each ending is decided by what stands next to it: khá before a comma or question mark and after ná, sì, lâ, máng and rǒe, otherwise khâ.
 function asHer(l){if(S.set.me!=='f')return l;const end=[];
- const rom=l.rom.replace(/(?:(\S+) )?khráb([,?]?)/g,(m,w,p)=>{const q=p||/^(ná|sì|lâ|máng|rǒe)$/.test(w);end.push(q?'คะ':'ค่ะ');return `${w?w+' ':''}${q?'khá':'khâ'}${p}`}).replace(/(^|\s)phǒm(?=\s|$)/g,'$1chǎn');
+ const rom=l.rom.replace(/(?:(\S+) )?khráb([,?]?)/g,(m,w,p)=>{const q=p||/^(ná|sì|lâ|máng|rǒe)$/.test(w);end.push(q?'คะ':'ค่ะ');return `${w?w+' ':''}${q?'khá':'khâ'}${p}`}).replace(/(^|\s)phǒm(?=[\s.,?!]|$)/g,'$1chǎn');
  let i=0;const th=(rom!==l.rom&&/phǒm/.test(l.rom)?l.th.replaceAll('ผม','ฉัน'):l.th).replace(/ครับ/g,()=>end[i++]);return {...l,th,rom}}
 // Bold for the words that aren't in every version, so the difference is easy to see.
 const oddOnes=(l,all)=>{const k=r=>r.normalize('NFC').toLowerCase().match(/\p{L}[\p{L}\p{M}'’-]*/gu)||[],sets=all.map(x=>new Set(k(x.rom)));return esc(l.rom).split(' ').map(t=>{const w=k(t)[0];return w&&!sets.every(s=>s.has(w))&&!/^kh(ráb|á|â)$/.test(w)?`<b>${t}</b>`:t}).join(' ')};
