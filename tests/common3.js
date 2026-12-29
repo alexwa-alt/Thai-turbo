@@ -1,0 +1,21 @@
+// Everyday words as they really are (game/common2.js, data/jobwords.js): every job question can be asked and answered, the screen stays short, and nothing elsewhere is disturbed.
+const {run,seed}=require('./lib.js');
+run(async({open,ok})=>{for(const me of ['m','f']){const g=await open({phone:me==='m',dark:me==='f',state:seed({words:['maa','bpai','dee','gai','kai'],set:{me}})}),{p}=g,T=me==='m'?'phǒm ':'chǎn ';
+ const r=await g.ev(()=>{const bad=[],kinds={which:0,place:0};for(const id of COMMON_JOB){const j=MORE.jobs[id];if(!j||!isJob(id)){bad.push('no questions '+id);continue}
+   meet={q:[word(id)],i:0,p:'common'};meetCard();if(!$('#body').textContent.includes(j.why))bad.push('card '+id);
+   for(let n=0;n<2*Math.max(j.which.length,j.place.length);n++){S.cards[id+'.job']={...fresh(),reps:n};startSession([id+'.job'],'Review');const right=[...document.querySelectorAll('#sheet .opts [data-ok="1"]')];if(right.length!==1)bad.push('right answers '+id+n);
+    kinds[jq.place?'place':'which']++;if(/undefined|null/.test($('#body').textContent))bad.push('gap in text '+id);right[0]?.click();const a=$('#after').textContent;if(!a.includes(jq.line.en))bad.push('line '+id+n);
+    if(jq.place&&jq.line.th.length!==jq.line.th.replace(/ครับครับ/,'').length)bad.push('doubled '+id);
+    if(S.set.me==='f'&&jq.ls?.some(l=>/khráb|phǒm(?![a-z])/.test(l.rom)||/ครับ/.test(l.th))||S.set.me==='f'&&(/khráb|phǒm/.test(jq.line.rom)||/ครับ/.test(jq.line.th)))bad.push('voice '+id+' '+jq.line.rom);
+    const n1=(jq.line.th.match(/ค่ะ|คะ/g)||[]).length,n2=(jq.line.rom.match(/kh[âá](?![a-z])/g)||[]).length;if(S.set.me==='f'&&n1!==n2)bad.push('endings '+jq.line.th+' '+jq.line.rom)}
+   for(const k of ['hear','back','say'])if(S.cards[id+'.'+k])bad.push('plain card '+id)}return {bad,kinds,n:COMMON_JOB.size}});
+ ok(T+'every job word can be met and reviewed both ways',!r.bad.length&&r.n>10&&r.kinds.place>r.n&&r.kinds.which>r.n,JSON.stringify(r).slice(0,700));
+ await g.ev(()=>{closeSheet();commonStart()});ok(T+'the list is folded away: one screen, not a scroll without end',await g.ev(()=>$('#body').scrollHeight<900),await g.ev(()=>$('#body').scrollHeight));await g.shot('c3-'+me);
+ await p.locator('#sheet details summary').first().click();ok(T+'and opens to every set',await p.locator('#sheet .common-set').count()===await g.ev(()=>Object.keys(COMMON_SETS).length));await g.shot('c3-open-'+me);
+ const el=await g.ev(()=>{const cs=commonAll(),bad=[];for(const pl of PLACES)if(placeWords(pl.id).some(w=>w.set))bad.push(pl.id);const u=unsorted().length;
+   // review of a place word: wrong answers come from its place, not from words never met
+   const o=[];ses={q:['gai.hear'],i:0,fresh:0};for(const w of rivals(BY.gai))if(w.set&&!known(w.id))bad.push('rival '+w.id);ses={q:[cs[200].id+'.hear'],i:0,fresh:1};for(const w of rivals(cs[200]))if(!known(w.id)&&w.set!==cs[200].set)bad.push('far rival '+w.id);
+   return {bad,u,sorted:unsorted().some(w=>w.set),ranked:cs.every(w=>COMMON_RANK[w.id]>0)}});ok(T+'places, the “do you know this?” cards and wrong answers are left as they were',!el.bad.length&&!el.sorted,el.bad.slice(0,5).join());ok(T+'every word has its place in the list',el.ranked);
+ const next=await g.ev(()=>{setKeep('gaps.r',{l:[{k:1,d:'2026-01-01',n:900,from:1}]});const known2=commonAll().filter(w=>MORE.gaps.flat().some(x=>x.th===w.th)&&COMMON_RANK[w.id]>500).slice(0,20);setKeep('gaps.know',Object.fromEntries(known2.map(w=>[w.th,1])));const l=commonNext();return {first:l.slice(0,5).map(w=>COMMON_RANK[w.id]),asked:l.filter(w=>known2.includes(w)).length,n:known2.length}});ok(T+'after a check: from the 501st word on, by rank, skipping what was shown to be known',next.first.every((x,i,a)=>x>500&&(!i||x>=a[i-1]))&&next.first[4]<700&&next.asked===0&&next.n===20,JSON.stringify(next));
+ const kept=await g.ev(()=>{const id=[...COMMON_JOB].find(i=>!S.cards[i+'.job']&&!S.intro[i])||'c_ja';delete S.cards[id+'.job'];S.intro[id]=1;S.cards[id+'.hear']={...fresh(),reps:4};localStorage['naa-dee-v1']=JSON.stringify(S);render();return JSON.parse(localStorage['naa-dee-v1']).cards[id+'.job']?.reps});ok(T+'the copy of an old card is kept on the device at once',kept===4,kept);
+ await p.context().close()}});

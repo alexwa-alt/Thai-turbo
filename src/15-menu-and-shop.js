@@ -1,6 +1,6 @@
 /* ---------- book, tutor list, shop, sound ---------- */
 function book(q=''){q=q.trim().replace(/'/g,'’');const s=strip(q),rows=allWords().filter(w=>!q||strip(w.rom).includes(s)&&s||w.th.includes(q)||w.en.toLowerCase().includes(q.toLowerCase()));
- const st=w=>S.cards[w.id+'.hear']||S.cards[w.id+'.say']?['','Learning','Getting there','Strong'][stageOf(w.id)]:'Not met yet';
+ const st=w=>skillsOf(w.id).some(s=>S.cards[w.id+'.'+s])?['','Learning','Getting there','Strong'][stageOf(w.id)]:gapKnown(w.id)?'You know it':'Not met yet';
  const list=`${rows.map(w=>`<div>${spk(w.th)}<span><span class="rom sm">${hy(w)}</span><br>${esc(w.en)}</span><small>${st(w)}${known(w.id)&&w.isNew?`<br>${Object.keys(S.seen[w.id]||{[w.place]:1}).map(p=>placeName(p)).join(', ')}`:''}${w.mine?`<br><button class="link" data-act="drop-word" data-id="${w.id}">Remove</button>`:''}</small></div>`).join('')||'<p class="hint">No words match.</p>'}`;
  if(screen==='book'&&$('#blist')){$('#blist').innerHTML=list;return}
  sheet('book','Word book',`<input id="find" class="find" placeholder="Search Thai, sounds or English" aria-label="Search words"><div id="blist" class="wlist">${list}</div>`)}
@@ -56,5 +56,5 @@ function soundCheck(){const v=S.set;sheet('sound','Sound and voices',`<p class="
  <label class="set">Speaking speed <input type="range" id="rate" min=".7" max="1.1" step=".05" value="${v.rate}"></label>
  <h3>Can it hear your Thai?</h3><p>Press a microphone, say <b>gài dee mâag</b>, then press again to stop. It should write ไก่ดีมาก.</p>
  <div class="say"><input id="heard" readonly aria-label="What was heard" placeholder="What was heard">${dict?'<button data-act="mic" data-for="heard" data-e="claude" aria-pressed="false">Claude</button>':''}${SR?'<button data-act="mic" data-for="heard" data-e="device" aria-pressed="false">Browser</button>':''}</div>${canListen()?'<p class="hint">It guesses the word you meant, so it can’t judge your tones.</p>':'<p class="hint">Speech input isn’t offered here. Try Chrome on a computer, or type.</p>'}
- <h3>Settings</h3><label class="set"><input type="checkbox" id="subs" ${v.subs?'checked':''}> Show romanised subtitles when people speak</label><label class="set"><input type="checkbox" id="signs" ${v.signs?'checked':''}> Review in the plainer lettering used on city signs</label><label class="set"><input type="checkbox" id="still" ${still()?'checked':''}> Keep the pictures still</label>`)}
+ <h3>Settings</h3>${subsPick()}<label class="set"><input type="checkbox" id="signs" ${v.signs?'checked':''}> Review in the plainer lettering used on city signs</label><label class="set"><input type="checkbox" id="still" ${still()?'checked':''}> Keep the pictures still</label>`)}
 

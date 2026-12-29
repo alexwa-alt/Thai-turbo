@@ -48,4 +48,8 @@ MORE.tutorAsk=[
 {th:'บริการ งง นิดหน่อย',rom:'bòh-rí-gaan ngong níd-nòi',en:'service a bit confused',say:'On a café sign, is this funny, or does it read as a mistake?'},
 {th:'ขอชดเชยให้',rom:'kǒh chód-choey hâi',en:'let us make it up to you',say:'Would café staff say this, or is it too official?'},
 {th:'ผู้ประกอบการ',rom:'pûu-bprà-gòhb-gaan',en:'business owner',say:'Do people say this aloud, or only write it?'},
+{th:'สัปดาห์',rom:'sàb-daa',en:'week',say:'Is this how people say it, or sàb-bpà-daa?'},
+{th:'มรดก',rom:'moh-rá-dòg',en:'inheritance',say:'Is this how it is read aloud?'},
+{th:'หอย',rom:'hǒi',en:'shellfish',say:'Is “shellfish” the right everyday meaning, and is it safe to teach on its own?'},
+{th:'แกล้ง',rom:'glâeng',en:'tease; pick on',say:'Does it mean teasing, or something meaner?'},
 ];

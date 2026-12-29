@@ -269,6 +269,17 @@ button.w.fe-mark{color:var(--thai);box-shadow:inset 0 -3px var(--pink);border-ra
 .tt-c label{display:block;margin-top:12px;font-size:15px}.tt-c label input{display:block;width:100%;min-height:48px;margin-top:4px;border:2px solid var(--line);border-radius:14px;background:transparent;padding:8px 14px}#body .tt-c textarea{display:block;margin-top:4px;font:500 23px/1.6 "Noto Sans Thai Looped",Mali,sans-serif;border:2px solid var(--line);border-radius:14px}.tt-c .err{margin:8px 0 0}
 .tt-bar{display:block;height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:4px 0 6px}.tt-bar i{display:block;height:100%;background:#d9a336}
 .nw{margin:4px 0}
+/* Where are my gaps?, everyday words and subtitles that show only hard words */
+.gap-bar{display:block;height:10px;margin:0 0 14px;border-radius:5px;overflow:hidden;background:color-mix(in srgb,currentColor 18%,transparent)}.gap-bar i{display:block;height:100%;background:var(--thai)}
+.gap-bands{list-style:none;margin:0 0 12px;padding:0}.gap-bands li{display:grid;grid-template-columns:7.6em 1fr 5.6em;gap:10px;align-items:center;padding:5px 8px;border-radius:6px}.gap-bands .gap-bar{margin:0}.gap-bands b{text-align:right;font-size:15px}.gap-bands .at{background:var(--tint)}.gap-bands .at span{font-weight:700}
+.gap-log{list-style:none;margin:0 0 14px;padding:0}.gap-log li{padding:7px 0;border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent)}.gap-log span{display:inline-block;min-width:10.5em;opacity:.8}
+.gap-syms{display:flex;flex-wrap:wrap;gap:8px}.gap-syms button{min-width:54px;font-size:26px}
+.job-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 6px;font-size:20px;font-weight:700}.job-line button{min-width:46px;min-height:44px;padding:4px 10px;font-weight:700;border-style:dashed}.job-lines button{text-align:left}
+.common-set summary small{opacity:.8;font-weight:400}
+button.w.dash{min-width:1.6em;width:calc(var(--n)*.5em);padding:4px 0;margin:0 1px;text-decoration:none;color:inherit;position:relative;vertical-align:baseline}button.w.dash::before{content:"\00a0"}button.w.dash::after{content:"";position:absolute;left:2px;right:2px;top:58%;height:4px;border-radius:2px;background:currentColor;opacity:.32}button.w.dash:hover::after,button.w.dash:focus-visible::after{opacity:.7}
+.hard-all{display:block;margin:0;font-size:15px}
+fieldset.subs3{border:0;margin:0 0 6px;padding:0}.subs3 legend{padding:0;margin:0 0 4px}.subs3 .set{margin:0 0 2px}
+.subs3 input{flex:none}
 /* reading practice */
 .rows.one{grid-template-columns:1fr}.rows i{font-style:normal;font-weight:600;color:var(--yes)}.rows button:disabled{opacity:.6}
 .rp-ch{font:600 1.35em/1.3 "Noto Sans Thai Looped",Mali,sans-serif;color:var(--thai)}.rp-ch.sans{font-family:Kanit,sans-serif;font-weight:500}.rp-ch.serif{font-family:"Noto Serif Thai",serif;font-weight:500}
