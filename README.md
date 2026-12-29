@@ -21,7 +21,8 @@ The game runs as a Claude artifact. Conversations and online saving need Claude,
 - **30 places** to visit, with words to meet, people to talk to and small jobs to do.
 - **Thai script, one symbol at a time:** 65 symbols, the last eleven only to recognise. Words turn into Thai in the subtitles once you know their symbols.
 - **With friends, if you want:** one weekly goal between you, counted in days, and voice notes to listen to and guess.
-- **Extra practice:** everyday words, counting words, word families, fast speech, tones, a hands-free round, ten say-it-first lessons for a walk, signs, an eight-chapter mystery, what to call people, small words such as ná, telling a story three times, and a weekly real-life mission.
+- **Where are my gaps?** A five-minute check that finds which common words you’re missing, and decides which ones come next. Subtitles can then show only the hard ones.
+- **Extra practice:** 565 everyday words, words that go together, everyday against formal speech, reading drills, counting words, word families, fast speech, tones, a hands-free round, ten say-it-first lessons for a walk, signs, an eight-chapter mystery, what to call people, small words such as ná, telling a story three times, and a weekly real-life mission.
 
 Each extra activity can be switched off in the Menu.
 
@@ -46,7 +47,7 @@ Two activities share something between people (`src/49-friends.js`). Everything 
 - **Anyone who can open the game can read both.** The screen shows only the group's progress, but someone technical could look up the number of days behind it. The game says so before anyone joins.
 - **Contributors and above can join and share.** Viewers, commenters and people invited from outside the organisation can't save anything. They can listen, and share their week with a message and a code instead.
 - **Names are never saved,** only the account's id. Names are looked up each time.
-- **A quiet week stays private on screen.** With fewer than three people there is only a rough step, never a number. If the others have practised on fewer than 3 days between them, the screen looks the same whether that was 0, 1 or 2. `tests/friends.js` checks every combination for groups of two to five.
+- **A quiet week stays private on screen.** With fewer than three people there is only a rough step, never a number. If the others have practised on fewer than 3 days between them, the screen looks the same whether that was 0, 1 or 2. A code a friend sent you is a number you already know, so it is never used to work out anyone else’s. `tests/friends.js` checks every combination for groups of two to five.
 - **Voice notes disappear from view after 14 days.** The recording itself is deleted the next time its owner opens the voice notes. Any editor can remove a note.
 
 Changing `frGroup` or these rules changes what people were promised, so change the words on screen with them.
@@ -65,7 +66,7 @@ You need Node.js and Playwright. This joins the pieces, then runs every test, fo
 
 - One change per commit, so each can be undone alone.
 - Never rename or delete anything in saved progress.
-- `city.js`, `skin.css`, `scene.js`, `sprites.js`, `sprites2.js`, `small.js` and `live-data.js` are generated. Change their sources in `art/`.
+- `city.js`, `skin.css`, `scene.js`, `sprites.js`, `sprites2.js`, `sprites3.js`, `small.js` and `live-data.js` are generated. Change their sources in `art/`.
 - New Thai carries a “Not checked yet” mark until a Thai speaker has checked it. The tutor’s answers come from the “Check the Thai” page in the Menu as a block of text: `python3 tools/checked.py answers.txt --apply` puts them in.
 
 ## Credits
