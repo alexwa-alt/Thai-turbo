@@ -779,6 +779,270 @@ MORE.tutorAsk=[
 {th:'ช่วยเบาแอร์หน่อยได้ไหมครับ',rom:'chûay bao ae nòi dâai mái khráb',en:'Could you turn the air con down?',say:'Does this mean less cold, or a slower fan?'},
 {th:'กดชักโครกไม่ลง',rom:'gòd chág-krôhg mâi long',en:'The toilet won’t flush',say:'Is this natural?'},
 ];
+// CONTENT ONLY. Meanings for words in the everyday-word sentences that the game had no meaning for. Row: romanised|Thai|meaning
+(MORE.gloss??=[]).push(`
+sà-nǎam-bin|สนามบิน|airport
+puu-gèd|ภูเก็ต|Phuket (an island)
+jâeng|แจ้ง|report; let someone know
+óhf-fíd|ออฟฟิศ|office
+bpoe-sen|เปอร์เซ็นต์|per cent
+jan|จันทร์|Monday
+tǎng|ถัง|bin; tank; bucket
+hǔa-hǐn|หัวหิน|Hua Hin (a seaside town)
+nóhn|โน้น|over there
+ban-dai|บันได|stairs
+tà-nàd|ถนัด|good at; handy with
+néd|เน็ต|the internet
+raao|ราว|rail
+kom|คอม|computer
+bùud|บูด|gone off
+bpùm|ปุ่ม|button (to press)
+grà-dum|กระดุม|button (on clothes)
+pá-nág-ngaan|พนักงาน|member of staff
+lai|ไลน์|LINE (the chat app)
+yêe-bpùn|ญี่ปุ่น|Japan; Japanese
+káo-dtôe|เคาน์เตอร์|counter
+sùg-kà-pâab|สุขภาพ|health
+ohn-lai|ออนไลน์|online
+bpáeb|แป๊บ|a moment
+sîn|สิ้น|end
+póg|พก|carry with you
+tú-rian|ทุเรียน|durian
+tâa|ท่า|position; way of holding yourself
+má-laeng-sàab|แมลงสาบ|cockroach
+kà-nàad-née|ขนาดนี้|this much; as much as this
+kà-nàad-nán|ขนาดนั้น|that much; as much as that
+chúd|ชุด|outfit; set
+fúd-bon|ฟุตบอล|football
+léb|เล็บ|nail (finger or toe)
+doi|โดย|by; through
+lòhg|หลอก|trick; fool
+sǎo|เสาร์|Saturday
+má-kǎam|มะขาม|tamarind
+tee-rai|ทีไร|every time; whenever
+sǎa-kǎa|สาขา|branch (of a shop)
+mûea-yen|เมื่อเย็น|this evening (earlier)
+laao|ลาว|Laos; Lao
+lâang|ล่าง|lower; bottom
+kwaam-ráb-pìd-chôhb|ความรับผิดชอบ|sense of responsibility
+dèg-dèg|เด็กๆ|children; when I was little
+raeng-raeng|แรงๆ|hard; with force
+cháo-cháo|เช้าๆ|early in the morning
+yâad-yâad|ญาติๆ|relatives
+nǎa-nǎa|หนาๆ|nice and thick
+bòi-bòi|บ่อยๆ|often; again and again
+dùeg-dùeg|ดึกๆ|late at night
+róhn-róhn|ร้อนๆ|while it’s hot; piping hot
+bprîaw-bprîaw|เปรี้ยวๆ|nice and sour
+naan-naan|นานๆ|for ages; now and then
+sâo-sâo|เศร้าๆ|a bit sad
+lég-lég|เล็กๆ|small; little
+dang-dang|ดังๆ|loudly
+ngâai-ngâai|ง่ายๆ|simple; simply
+`);
+// CONTENT ONLY. Questions for the words in COMMON_JOB (game/common2.js), which do a job more than they name a thing.
+// why: what the word does. which: "Which line means this?", and the first line is right. place: "Where does the word go?", before piece number `at` (counting from 0).
+MORE.jobs={
+c_tii:{why:'It links a thing to its place, or to what you say about it. Before a number it means first, second, third.',
+ which:[{en:'The person I met yesterday is a doctor.',lines:[['คนที่ผมเจอเมื่อวานเป็นหมอ','khon têe phǒm joe mûea-waan bpen mǒh'],['เมื่อวานผมเจอหมอคนนี้','mûea-waan phǒm joe mǒh khon née'],['คนที่ผมเจอเมื่อวานไปหาหมอ','khon têe phǒm joe mûea-waan bpai hǎa mǒh']]},
+  {en:'He lives in the second house.',lines:[['เขาอยู่บ้านหลังที่สอง','káo yùu bâan lǎng têe sǒng'],['เขามีบ้านสองหลัง','káo mee bâan sǒng lǎng'],['เขาอยู่บ้านหลังนั้น','káo yùu bâan lǎng nán']]}],
+ place:[{en:'The shop you recommended is closed.',th:["ร้าน","คุณแนะนำ","ปิดแล้ว"],rom:["ráan","khun náe-nam","bpìd láew"],at:1},
+  {en:'This is my third time.',th:["นี่","ครั้ง","สามแล้ว"],rom:["nêe","kráng","sǎam láew"],at:2}]},
+c_kohngof:{why:'It goes between a thing and its owner: the thing first, then the owner.',
+ which:[{en:'This is my friend’s car.',lines:[['นี่รถของเพื่อน','nêe ród kǒhng pûean'],['นี่รถของผม','nêe ród kǒhng phǒm'],['รถคันนี้เหมือนของเพื่อน','ród kan née mǔean kǒhng pûean']]},
+  {en:'Whose bag is this?',lines:[['กระเป๋าใบนี้ของใคร','grà-bpǎo bai née kǒhng krai'],['กระเป๋าใบนี้ให้ใคร','grà-bpǎo bai née hâi krai'],['ใครเอากระเป๋าใบนี้มา','krai ao grà-bpǎo bai née maa']]}],
+ place:[{en:'That’s Mum’s phone.',th:["นั่น","โทรศัพท์","แม่"],rom:["nân","toh-rá-sàb","mâe"],at:2},
+  {en:'The food at this place is good.',th:["อาหาร","ร้านนี้","อร่อย"],rom:["aa-hǎan","ráan née","à-ròi"],at:1}]},
+c_nii:{why:'It picks out the one near you, and comes after the thing or its counting word.',
+ which:[{en:'This shirt is expensive.',lines:[['เสื้อตัวนี้แพง','sûea dtua née paeng'],['เสื้อตัวนั้นแพง','sûea dtua nán paeng'],['เสื้อตัวไหนแพง','sûea dtua nǎi paeng']]},
+  {en:'I’m free this week.',lines:[['อาทิตย์นี้ผมว่าง','aa-tíd née phǒm wâang'],['อาทิตย์หน้าผมว่าง','aa-tíd nâa phǒm wâang'],['อาทิตย์ที่แล้วผมว่าง','aa-tíd têe-láew phǒm wâang']]}],
+ place:[{en:'This dog is very cute.',th:["หมา","ตัว","น่ารักมาก"],rom:["mǎa","dtua","nâa-rág mâag"],at:2},
+  {en:'I like this song a lot.',th:["ผม","ชอบ","เพลง","มาก"],rom:["phǒm","chôhb","playng","mâag"],at:3}]},
+c_nan:{why:'It picks out one further away, or one you’ve already talked about, and comes after the thing or its counting word.',
+ which:[{en:'That shop is closed.',lines:[['ร้านนั้นปิดแล้ว','ráan nán bpìd láew'],['ร้านนี้ปิดแล้ว','ráan née bpìd láew'],['ร้านไหนปิดแล้ว','ráan nǎi bpìd láew']]},
+  {en:'I wasn’t here that day.',lines:[['วันนั้นผมไม่อยู่','wan nán phǒm mâi yùu'],['วันนี้ผมไม่อยู่','wan-née phǒm mâi yùu'],['บางวันผมไม่อยู่','baang wan phǒm mâi yùu']]}],
+ place:[{en:'That bag isn’t mine.',th:["กระเป๋า","ใบ","ไม่ใช่ของผม"],rom:["grà-bpǎo","bai","mâi châi kǒhng phǒm"],at:2},
+  {en:'That film’s really good.',th:["หนัง","เรื่อง","สนุกมาก"],rom:["nǎng","rûeang","sà-nùg mâag"],at:2}]},
+c_nanthat:{why:'It stands on its own at the start, to say who or what that is. It has a falling tone.',
+ which:[{en:'That’s my car.',lines:[['นั่นรถผม','nân ród phǒm'],['นี่รถผม','nêe ród phǒm'],['รถผมอยู่บ้าน','ród phǒm yùu bâan']]},
+  {en:'What’s that?',lines:[['นั่นอะไร','nân à-rai'],['นี่อะไร','nêe à-rai'],['อันไหน','an nǎi']]}],
+ place:[{en:'That isn’t my phone.',th:["ไม่ใช่","โทรศัพท์","ของผม"],rom:["mâi châi","toh-rá-sàb","kǒhng phǒm"],at:0},
+  {en:'That’s Mum’s friend.',th:["เป็น","เพื่อน","ของแม่"],rom:["bpen","pûean","kǒhng mâe"],at:0}]},
+c_niihere:{why:'It stands on its own at the start, to say who or what this is. It has a falling tone.',
+ which:[{en:'This is my room.',lines:[['นี่ห้องผม','nêe hôhng phǒm'],['นั่นห้องผม','nân hôhng phǒm'],['ผมมีห้อง','phǒm mee hôhng']]},
+  {en:'Here’s your coffee.',lines:[['นี่กาแฟคุณ','nêe gaa-fae khun'],['กาแฟคุณอยู่ไหน','gaa-fae khun yùu nǎi'],['คุณเอากาแฟไหม','khun ao gaa-fae mái']]}],
+ place:[{en:'This isn’t my bag.',th:["ไม่ใช่","กระเป๋า","ของผม"],rom:["mâi châi","grà-bpǎo","kǒhng phǒm"],at:0},
+  {en:'This is my friend from work.',th:["เพื่อน","ที่ทำงาน","ผม"],rom:["pûean","têe-tam-ngaan","phǒm"],at:0}]},
+c_wasay:{why:'After words like say, think and know, it leads into what was said or thought.',
+ which:[{en:'He said he wasn’t coming.',lines:[['เขาบอกว่าไม่มา','káo bòhg wâa mâi maa'],['เขาไม่มาบอก','káo mâi maa bòhg'],['เขาไม่ได้บอกว่าจะมา','káo mâi dâai bòhg wâa jà maa']]},
+  {en:'I think it’s expensive.',lines:[['ผมว่าแพง','phǒm wâa paeng'],['ผมว่าไม่แพง','phǒm wâa mâi paeng'],['เขาว่าแพง','káo wâa paeng']]}],
+ place:[{en:'I don’t know what time the shop opens.',th:["ผมไม่รู้","ร้าน","เปิดกี่โมง"],rom:["phǒm mâi rúu","ráan","bpòed gèe mohng"],at:1},
+  {en:'Mum said not to come home late.',th:["แม่","บอก","อย่ากลับดึก"],rom:["mâe","bòhg","yàa glàb dùeg"],at:2}]},
+c_kue:{why:'It explains: what comes after it says who or what the first part is.',
+ which:[{en:'The problem is, I haven’t got time.',lines:[['ปัญหาคือผมไม่มีเวลา','bpan-hǎa kue phǒm mâi mee way-laa'],['ผมมีเวลา ไม่มีปัญหา','phǒm mee way-laa, mâi mee bpan-hǎa'],['ผมไม่มีเวลาแก้ปัญหา','phǒm mâi mee way-laa gâe bpan-hǎa']]},
+  {en:'Who is Níd?',lines:[['พี่นิดคือใคร','pêe níd kue krai'],['ใครรู้จักพี่นิด','krai rúu-jàg pêe níd'],['พี่นิดชอบใคร','pêe níd chôhb krai']]}],
+ place:[{en:'What is papaya salad?',th:["ส้มตำ","อะไร"],rom:["sôm-dtam","à-rai"],at:1},
+  {en:'What I like best is the sea.',th:["ที่ผม","ชอบที่สุด","ทะเล"],rom:["têe phǒm","chôhb têe-sùd","tá-lay"],at:2}]},
+c_suanasfor:{why:'It turns to the next person or thing, to say how they differ from the first.',
+ which:[{en:'I’ll have coffee. She’ll have tea.',lines:[['ผมเอากาแฟ ส่วนเขาเอาชา','phǒm ao gaa-fae, sùan káo ao chaa'],['ผมเอากาแฟให้เขา','phǒm ao gaa-fae hâi káo'],['ผมกับเขาเอาชา','phǒm gàb káo ao chaa']]},
+  {en:'Most people like it.',lines:[['คนส่วนใหญ่ชอบ','khon sùan yài chôhb'],['บางคนชอบ','baang khon chôhb'],['ไม่มีใครชอบ','mâi mee krai chôhb']]}],
+ place:[{en:'I like cats. My partner likes dogs.',th:["ผมชอบแมว","แฟน","ชอบหมา"],rom:["phǒm chôhb maew","faen","chôhb mǎa"],at:1},
+  {en:'This one’s fifty. As for that one, it’s a hundred.',th:["อันนี้ห้าสิบ","อันนั้น","ร้อยหนึ่ง"],rom:["an-née hâa-sìb","an nán","rói nùeng"],at:1}]},
+c_tangwhole:{why:'Before a thing it means the whole of it. Before a number it means every one of them.',
+ which:[{en:'It rained all day.',lines:[['ฝนตกทั้งวัน','fǒn dtòg táng wan'],['ฝนตกทุกวัน','fǒn dtòg túg-wan'],['ฝนตกบางวัน','fǒn dtòg baang wan']]},
+  {en:'All three of us are going.',lines:[['เราไปกันทั้งสามคน','rao bpai gan táng sǎam khon'],['เราไปกันแค่สามคน','rao bpai gan kâe sǎam khon'],['อีกสามคนไม่ไป','ìig sǎam khon mâi bpai']]}],
+ place:[{en:'The whole family’s coming.',th:["มา","กัน","ครอบครัว"],rom:["maa","gan","krôhb-krua"],at:2},
+  {en:'The baby cried all night.',th:["เด็ก","ร้องไห้","คืน"],rom:["dèg","róhng-hâi","kuen"],at:2}]},
+c_dtohn:{why:'It goes in front of a time of day, or of something that happened, to say when.',
+ which:[{en:'I lived in Japan as a child.',lines:[['ตอนเด็กผมอยู่ญี่ปุ่น','dtohn-dèg phǒm yùu yêe-bpùn'],['ตอนนี้ผมอยู่ญี่ปุ่น','dtohn-née phǒm yùu yêe-bpùn'],['ลูกผมอยู่ญี่ปุ่น','lûug phǒm yùu yêe-bpùn']]},
+  {en:'She’ll ring in the evening.',lines:[['เขาจะโทรมาตอนเย็น','káo jà toh maa dtohn-yen'],['เขาโทรมาเมื่อเย็น','káo toh maa mûea-yen'],['เขาโทรมาทุกเย็น','káo toh maa túg yen']]}],
+ place:[{en:'I don’t like going out at noon.',th:["ผมไม่ชอบ","ออกไป","เที่ยง"],rom:["phǒm mâi chôhb","òhg bpai","tîang"],at:2},
+  {en:'Where did you live as a child?',th:["เด็กๆ","คุณอยู่ที่ไหน"],rom:["dèg-dèg","khun yùu têe-nǎi"],at:0}]},
+c_puag:{why:'It goes in front of a word for people or things, to make them a group.',
+ which:[{en:'They’ve gone home.',lines:[['พวกเขากลับบ้านแล้ว','pûag káo glàb bâan láew'],['พวกเรากลับบ้านแล้ว','pûag rao glàb bâan láew'],['เพื่อนเขากลับบ้านแล้ว','pûean káo glàb bâan láew']]},
+  {en:'I don’t like films like these.',lines:[['ผมไม่ชอบหนังพวกนี้','phǒm mâi chôhb nǎng pûag née'],['ผมไม่ชอบหนังเรื่องนี้','phǒm mâi chôhb nǎng rûeang née'],['ผมชอบหนังพวกนี้','phǒm chôhb nǎng pûag née']]}],
+ place:[{en:'Where are you all going?',th:["คุณ","จะไป","ไหนกัน"],rom:["khun","jà bpai","nǎi gan"],at:0},
+  {en:'Put those things over there.',th:["วาง","ของ","นั้น","ไว้ตรงโน้น"],rom:["waang","kǒhng","nán","wái dtrong nóhn"],at:2}]},
+c_tangtii:{why:'It joins two facts that don’t seem to fit together, like “even though”.',
+ which:[{en:'He went out even though he was ill.',lines:[['เขาออกไปทั้งที่ป่วย','káo òhg bpai táng-têe bpùay'],['เขาออกไปเพราะป่วย','káo òhg bpai próh bpùay'],['เขาป่วยเลยไม่ออกไป','káo bpùay loei mâi òhg bpai']]},
+  {en:'I’m still hungry even though I’ve eaten.',lines:[['ยังหิวทั้งที่กินแล้ว','yang hǐu táng-têe gin láew'],['ไม่หิวเพราะกินแล้ว','mâi hǐu próh gin láew'],['หิวแต่ยังไม่ได้กิน','hǐu dtàe yang mâi dâai gin']]}],
+ place:[{en:'It’s still hot even though it’s raining.',th:["ยังร้อน","ฝนตก"],rom:["yang róhn","fǒn dtòg"],at:1},
+  {en:'She bought it even though it was expensive.',th:["เขา","ซื้อ","แพง"],rom:["káo","súe","paeng"],at:2}]},
+c_peua:{why:'It goes in front of something that might happen, or someone you’re getting extra for.',
+ which:[{en:'Take an umbrella in case it rains.',lines:[['เอาร่มไป เผื่อฝนตก','ao rôm bpai, pùea fǒn dtòg'],['ฝนตก เลยเอาร่มไป','fǒn dtòg, loei ao rôm bpai'],['ฝนไม่ตก ไม่ต้องเอาร่มไป','fǒn mâi dtòg, mâi dtông ao rôm bpai']]},
+  {en:'I bought some for Mum as well.',lines:[['ผมซื้อเผื่อแม่ด้วย','phǒm súe pùea mâe dûay'],['ผมไปซื้อกับแม่','phǒm bpai súe gàb mâe'],['แม่ซื้อให้ผม','mâe súe hâi phǒm']]}],
+ place:[{en:'Bring a jacket in case it’s cold.',th:["เอา","เสื้อ","ไป","หนาว"],rom:["ao","sûea","bpai","nǎao"],at:3},
+  {en:'Leave a bit early in case of traffic.',th:["ออกเร็วหน่อย","รถติด"],rom:["òhg reo nòi","ród-dtìd"],at:1}]},
+c_ja:{why:'It goes right in front of an action that’s planned or about to happen.',
+ which:[{en:'I’m going to buy a car.',lines:[['ผมจะซื้อรถ','phǒm jà súe ród'],['ผมซื้อรถแล้ว','phǒm súe ród láew'],['ผมเคยซื้อรถ','phǒm koei súe ród']]},
+  {en:'It’s about to rain.',lines:[['ฝนจะตกแล้ว','fǒn jà dtòg láew'],['ฝนตกแล้ว','fǒn dtòg láew'],['ฝนหยุดตกแล้ว','fǒn yùd dtòg láew']]}],
+ place:[{en:'I’ll come back tomorrow.',th:["ผม","กลับมา","พรุ่งนี้"],rom:["phǒm","glàb maa","prûng-née"],at:1},
+  {en:'What are you going to eat?',th:["คุณ","กิน","อะไร"],rom:["khun","gin","à-rai"],at:1}]},
+c_dai:{why:'After an action it means can. In front of one it means got to, and with mâi it means didn’t.',
+ which:[{en:'I can’t go.',lines:[['ผมไปไม่ได้','phǒm bpai mâi dâai'],['ผมไม่ได้ไป','phǒm mâi dâai bpai'],['ผมได้ไปแล้ว','phǒm dâai bpai láew']]},
+  {en:'I didn’t buy it.',lines:[['ผมไม่ได้ซื้อ','phǒm mâi dâai súe'],['ผมซื้อไม่ได้','phǒm súe mâi dâai'],['ผมไม่ต้องซื้อ','phǒm mâi dtông súe']]}],
+ place:[{en:'I can’t read it.',th:["ผม","อ่าน","ไม่"],rom:["phǒm","àan","mâi"],at:3},
+  {en:'Are pets allowed here?',th:["ที่นี่","เลี้ยงสัตว์","ไหม"],rom:["têe-nêe","líang sàd","mái"],at:2}]},
+c_gan:{why:'It follows an action that people do together, or to each other.',
+ which:[{en:'They know each other.',lines:[['เขารู้จักกัน','káo rúu-jàg gan'],['เขารู้จักผม','káo rúu-jàg phǒm'],['เขาไม่รู้จักใคร','káo mâi rúu-jàg krai']]},
+  {en:'Let’s go and eat.',lines:[['ไปกินข้าวกัน','bpai gin kâaw gan'],['ไปกินข้าวแล้ว','bpai gin kâaw láew'],['ไปกินข้าวมา','bpai gin kâaw maa']]}],
+ place:[{en:'We haven’t met for ages.',th:["เรา","ไม่ได้เจอ","นานแล้ว"],rom:["rao","mâi dâai joe","naan láew"],at:2},
+  {en:'These two aren’t alike at all.',th:["สองอันนี้","ไม่","เหมือน","เลย"],rom:["sǒng an née","mâi","mǔean","loei"],at:3}]},
+c_donehappen:{why:'It goes in front of an action that was done to someone, usually something unwelcome.',
+ which:[{en:'He was bitten by a dog.',lines:[['เขาโดนหมากัด','káo dohn mǎa gàd'],['เขากัดหมา','káo gàd mǎa'],['หมาเขากัดคน','mǎa káo gàd khon']]},
+  {en:'I got told off.',lines:[['ผมโดนดุ','phǒm dohn dù'],['ผมดุเขา','phǒm dù káo'],['ผมไม่ดุ','phǒm mâi dù']]}],
+ place:[{en:'My phone’s been stolen.',th:["โทรศัพท์","ขโมย","ไปแล้ว"],rom:["toh-rá-sàb","kà-moi","bpai láew"],at:1},
+  {en:'My car got hit.',th:["รถ","ผม","ชน"],rom:["ród","phǒm","chon"],at:2}]},
+c_ayng:{why:'After an action it means by yourself. After an amount it means that’s all.',
+ which:[{en:'I made it myself.',lines:[['ผมทำเอง','phǒm tam ayng'],['แม่ทำให้ผม','mâe tam-hâi phǒm'],['ผมทำให้แม่','phǒm tam-hâi mâe']]},
+  {en:'It’s only ten baht.',lines:[['สิบบาทเอง','sìb bàad ayng'],['อีกสิบบาท','ìig sìb bàad'],['เกินสิบบาท','goen sìb bàad']]}],
+ place:[{en:'Is this home-made, or did you buy it?',th:["อันนี้","ทำ","หรือซื้อ"],rom:["an-née","tam","rǔe súe"],at:2},
+  {en:'I only waited five minutes.',th:["ผมรอ","ห้านาที"],rom:["phǒm roh","hâa naa-tee"],at:2}]},
+c_duay:{why:'At the end it means too. In a request it adds “while you’re at it”.',
+ which:[{en:'I want to go too.',lines:[['ผมอยากไปด้วย','phǒm yàag bpai dûay'],['ผมอยากไปเอง','phǒm yàag bpai ayng'],['ผมไม่อยากไป','phǒm mâi yàag bpai']]},
+  {en:'Close the door, would you?',lines:[['ปิดประตูด้วยนะ','bpìd bprà-dtuu dûay ná'],['ปิดประตูแล้วนะ','bpìd bprà-dtuu láew ná'],['อย่าปิดประตูนะ','yàa bpìd bprà-dtuu ná']]}],
+ place:[{en:'May I join you?',th:["ขอ","นั่ง","ได้ไหมครับ"],rom:["kǒh","nâng","dâai mái khráb"],at:2},
+  {en:'Take an umbrella as well.',th:["เอา","ร่ม","ไป"],rom:["ao","rôm","bpai"],at:3}]},
+c_laewalready:{why:'It comes after an action or a describing word, to say things have changed: it’s done, or it’s so now.',
+ which:[{en:'I’ve eaten.',lines:[['ผมกินแล้ว','phǒm gin láew'],['ผมจะกิน','phǒm jà gin'],['ผมยังไม่ได้กิน','phǒm yang mâi dâai gin']]},
+  {en:'It’s dark now.',lines:[['มืดแล้ว','mûed láew'],['ยังไม่มืด','yang mâi mûed'],['ใกล้จะมืด','glâi jà mûed']]}],
+ place:[{en:'The bus has left.',th:["รถ","ออก","ครับ"],rom:["ród","òhg","khráb"],at:2},
+  {en:'I’m not hungry any more.',th:["ผม","ไม่","หิว"],rom:["phǒm","mâi","hǐu"],at:3}]},
+c_naaworth:{why:'It goes in front of an action, to say something makes you want to do it.',
+ which:[{en:'That looks tasty.',lines:[['อันนั้นน่ากิน','an nán nâa gin'],['อันนั้นกินไม่ได้','an nán gin mâi dâai'],['อันนั้นกินหมดแล้ว','an nán gin mòd láew']]},
+  {en:'This film looks worth watching.',lines:[['หนังเรื่องนี้น่าดู','nǎng rûeang née nâa duu'],['หนังเรื่องนี้ดูแล้ว','nǎng rûeang née duu láew'],['หนังเรื่องนี้ดูยาก','nǎng rûeang née duu yâag']]}],
+ place:[{en:'This town’s a lovely place to live.',th:["เมืองนี้","อยู่","มาก"],rom:["mueang née","yùu","mâag"],at:1},
+  {en:'It’s well worth visiting.',th:["ที่นั่น","ไป","มาก"],rom:["têe-nân","bpai","mâag"],at:1}]},
+c_ying:{why:'It comes twice, in front of two things that grow together.',
+ which:[{en:'The more you practise, the better you get.',lines:[['ยิ่งฝึกยิ่งเก่ง','yîng fùeg yîng gèng'],['ไม่ฝึกก็เก่ง','mâi fùeg gôh gèng'],['ฝึกแล้วไม่เก่ง','fùeg láew mâi gèng']]},
+  {en:'The spicier the better.',lines:[['ยิ่งเผ็ดยิ่งดี','yîng pèd yîng dee'],['เผ็ดไปไม่ดี','pèd bpai mâi dee'],['ไม่เผ็ดก็ดี','mâi pèd gôh dee']]}],
+ place:[{en:'The later you go, the cheaper it is.',th:["ยิ่งดึก","ถูก"],rom:["yîng dùeg","tùug"],at:1},
+  {en:'The faster he talks, the more confused I get.',th:["เขายิ่งพูดเร็ว","ผม","งง"],rom:["káo yîng pûud reo","phǒm","ngong"],at:2}]},
+c_maedtae:{why:'It goes in front of the one you’d least expect.',
+ which:[{en:'Even children can eat it.',lines:[['แม้แต่เด็กก็กินได้','máe-dtàe dèg gôh gin dâai'],['เด็กเท่านั้นที่กินได้','dèg tâo-nán têe gin dâai'],['เด็กกินไม่ได้','dèg gin mâi dâai']]},
+  {en:'I haven’t got a single baht.',lines:[['ผมไม่มีแม้แต่บาทเดียว','phǒm mâi mee máe-dtàe bàad diaw'],['ผมมีบาทเดียว','phǒm mee bàad diaw'],['ผมขาดบาทเดียว','phǒm kàad bàad diaw']]}],
+ place:[{en:'Even Mum doesn’t know.',th:["แม่","ก็","ไม่รู้"],rom:["mâe","gôh","mâi rúu"],at:0},
+  {en:'Nobody came, not even one person.',th:["ไม่มีใครมา","คนเดียว"],rom:["mâi mee krai maa","khon-diaw"],at:1}]},
+c_yaang:{why:'It counts kinds of thing, such as the dishes in a meal, so the number goes in front of it.',
+ which:[{en:'I like everything.',lines:[['ผมชอบทุกอย่าง','phǒm chôhb túg yàang'],['ผมชอบทุกคน','phǒm chôhb túg khon'],['ผมชอบบางอย่าง','phǒm chôhb baang yàang']]},
+  {en:'Do it like this.',lines:[['ทำอย่างนี้','tam yàang-née'],['ทำอันนี้','tam an-née'],['ทำวันนี้','tam wan-née']]}],
+ place:[{en:'Let’s order three dishes.',th:["สั่ง","กับข้าว","สาม","นะ"],rom:["sàng","gàb-kâaw","sǎam","ná"],at:3},
+  {en:'He can do everything himself.',th:["เขา","ทำ","ทุก","เองได้"],rom:["káo","tam","túg","ayng dâai"],at:3}]},
+c_an:{why:'It counts small things, and stands for the thing itself when you don’t name it.',
+ which:[{en:'This one’s mine.',lines:[['อันนี้ของผม','an-née kǒhng phǒm'],['อันนั้นของผม','an nán kǒhng phǒm'],['อันนี้ของใคร','an-née kǒhng krai']]},
+  {en:'How much are they each?',lines:[['อันละเท่าไหร่','an lá tâo-rài'],['วันละเท่าไหร่','wan lá tâo-rài'],['คนละเท่าไหร่','khon lá tâo-rài']]}],
+ place:[{en:'I’ll take two.',th:["เอา","สอง","ครับ"],rom:["ao","sǒng","khráb"],at:2},
+  {en:'Which one’s better?',th:["ไหน","ดี","กว่า"],rom:["nǎi","dee","gwàa"],at:0}]},
+c_sag:{why:'It goes in front of a number, to make it sound small or not too exact.',
+ which:[{en:'Wait for about five minutes.',lines:[['รอสักห้านาที','roh sàg hâa naa-tee'],['รอมาห้านาทีแล้ว','roh maa hâa naa-tee láew'],['รออีกห้านาที','roh ìig hâa naa-tee']]},
+  {en:'I’d like to go just once.',lines:[['อยากไปสักครั้ง','yàag bpai sàg kráng'],['เคยไปครั้งเดียว','koei bpai kráng diaw'],['ไปทุกครั้ง','bpai túg kráng']]}],
+ place:[{en:'Give me two days or so.',th:["ขอเวลา","สองวัน","นะ"],rom:["kǒh way-laa","sǒng wan","ná"],at:1},
+  {en:'I didn’t see a single person.',th:["ไม่เห็น","ใคร","คน"],rom:["mâi hěn","krai","khon"],at:2}]},
+c_laper:{why:'It goes between the counting word and the price or amount, and means for each one.',
+ which:[{en:'Take it twice a day.',lines:[['กินวันละสองครั้ง','gin wan lá sǒng kráng'],['กินครั้งละสองเม็ด','gin kráng lá sǒng méd'],['กินมาสองวันแล้ว','gin maa sǒng wan láew']]},
+  {en:'They’re twenty baht each.',lines:[['อันละยี่สิบบาท','an lá yêe-sìb bàad'],['อันนี้ยี่สิบบาท','an-née yêe-sìb bàad'],['มียี่สิบอัน','mee yêe-sìb an']]}],
+ place:[{en:'It’s a hundred baht per person.',th:["คน","ร้อยบาท"],rom:["khon","rói bàad"],at:1},
+  {en:'How much is it a month?',th:["เดือน","เท่าไหร่"],rom:["duean","tâo-rài"],at:1}]},
+c_teelaone:{why:'It goes in front of a number or a counting word, and means that many at a time.',
+ which:[{en:'Go in one at a time.',lines:[['เข้าทีละคน','kâo tee-lá khon'],['เข้าได้คนเดียว','kâo dâai khon-diaw'],['เข้าทุกคนเลย','kâo túg khon loei']]},
+  {en:'Carry two boxes at a time.',lines:[['ยกทีละสองกล่อง','yóg tee-lá sǒng glòhng'],['ยกอีกสองกล่อง','yóg ìig sǒng glòhng'],['ยกแค่สองกล่อง','yóg kâe sǒng glòhng']]}],
+ place:[{en:'Ask one question at a time.',th:["ถาม","ข้อ","นะ"],rom:["tǎam","kôh","ná"],at:1},
+  {en:'Eat it one mouthful at a time.',th:["กิน","คำ","นะ"],rom:["gin","kam","ná"],at:1}]},
+c_taonan:{why:'It comes at the end, after the thing that’s the limit. Kâe, which also means only, goes in front.',
+ which:[{en:'Cash only.',lines:[['เงินสดเท่านั้น','ngoen-sòd tâo-nán'],['เงินสดก็ได้','ngoen-sòd gôh-dâai'],['ไม่มีเงินสด','mâi mee ngoen-sòd']]},
+  {en:'There are only ten tickets left.',lines:[['เหลือตั๋วสิบใบเท่านั้น','lǔea dtǔa sìb bai tâo-nán'],['ขายตั๋วไปสิบใบแล้ว','kǎai dtǔa bpai sìb bai láew'],['ไม่เหลือตั๋วสักใบ','mâi lǔea dtǔa sàg bai']]}],
+ place:[{en:'We’re only open on Saturdays.',th:["เปิด","วันเสาร์"],rom:["bpòed","wan-sǎo"],at:2},
+  {en:'Only two people came.',th:["มี","คนมา","สองคน"],rom:["mee","khon maa","sǒng khon"],at:3}]},
+c_maiask:{why:'It comes at the end, and turns a sentence into a yes-or-no question.',
+ which:[{en:'Are you hungry?',lines:[['หิวไหม','hǐu mái'],['หิวมาก','hǐu mâag'],['ไม่หิว','mâi hǐu']]},
+  {en:'Do you have iced tea?',lines:[['มีชาเย็นไหม','mee chaa-yen mái'],['มีชาเย็นครับ','mee chaa-yen khráb'],['ไม่มีชาเย็น','mâi mee chaa-yen']]}],
+ place:[{en:'Can you drive?',th:["คุณ","ขับรถ","เป็น"],rom:["khun","kàb-ród","bpen"],at:3},
+  {en:'Is the market far away?',th:["ตลาด","อยู่","ไกล"],rom:["dtà-làad","yùu","glai"],at:3}]},
+c_bplaoornot:{why:'After rǔe it asks “or not?”. After a thing it means empty, or with nothing added.',
+ which:[{en:'Is he Thai, or not?',lines:[['เขาเป็นคนไทยหรือเปล่า','káo bpen khon tai rǔe bplào'],['เขาไม่ใช่คนไทย','káo mâi châi khon tai'],['เขาเป็นคนไทยหรือลาว','káo bpen khon tai rǔe laao']]},
+  {en:'Just plain water, please.',lines:[['ขอน้ำเปล่าครับ','kǒh nám-bplào khráb'],['ขอน้ำแข็งครับ','kǒh nám-kǎeng khráb'],['ขอน้ำร้อนครับ','kǒh náam róhn khráb']]}],
+ place:[{en:'Is he coming or not?',th:["เขา","จะมา","หรือ"],rom:["káo","jà maa","rǔe"],at:3},
+  {en:'There’s an empty bottle on the table.',th:["มี","ขวด","อยู่บนโต๊ะ"],rom:["mee","kùad","yùu bon dtó"],at:2}]},
+c_baang:{why:'After a question it shows you expect more than one answer. After an action it means some, or now and then.',
+ which:[{en:'What have you bought?',lines:[['ซื้ออะไรมาบ้าง','súe à-rai maa bâang'],['ไม่ได้ซื้ออะไรมา','mâi dâai súe à-rai maa'],['จะซื้ออะไรอีก','jà súe à-rai ìig']]},
+  {en:'Let me have a go too.',lines:[['ให้ผมลองบ้าง','hâi phǒm lohng bâang'],['ให้ผมลองก่อน','hâi phǒm lohng gòhn'],['ผมไม่อยากลอง','phǒm mâi yàag lohng']]}],
+ place:[{en:'What’s in the fridge?',th:["ในตู้เย็น","มี","อะไร"],rom:["nai dtûu-yen","mee","à-rai"],at:3},
+  {en:'Do get some rest.',th:["พักผ่อน","เถอะนะ"],rom:["pág-pòhn","tòe ná"],at:1}]},
+c_na:{why:'It comes near the end, just before khráb, and makes a line gentler. After a question it asks someone to repeat.',
+ which:[{en:'See you tomorrow, OK?',lines:[['เจอกันพรุ่งนี้นะ','joe gan prûng-née ná'],['เจอกันพรุ่งนี้ไหม','joe gan prûng-née mái'],['เจอกันเมื่อวาน','joe gan mûea-waan']]},
+  {en:'What was the name again?',lines:[['ชื่ออะไรนะ','chûe à-rai ná'],['ชื่ออะไรก็ได้','chûe à-rai gôh-dâai'],['ไม่รู้ชื่ออะไร','mâi rúu chûe à-rai']]}],
+ place:[{en:'Drive carefully, won’t you?',th:["ขับรถ","ดีๆ","ครับ"],rom:["kàb-ród","dee-dee","khráb"],at:2},
+  {en:'Wait for me a moment, OK?',th:["รอ","ผม","ก่อน","ครับ"],rom:["roh","phǒm","gòhn","khráb"],at:3}]},
+c_lawhatabout:{why:'It comes at the end, and turns the question to someone or something else.',
+ which:[{en:'And you?',lines:[['แล้วคุณล่ะ','láew khun lâ'],['แล้วแต่คุณ','láew-dtàe khun'],['ถึงคุณแล้ว','tǔeng khun láew']]},
+  {en:'What about tomorrow?',lines:[['แล้วพรุ่งนี้ล่ะ','láew prûng-née lâ'],['พรุ่งนี้ก็ได้','prûng-née gôh-dâai'],['ไม่ใช่พรุ่งนี้','mâi châi prûng-née']]}],
+ place:[{en:'I’m having tea. What about you?',th:["ผมเอาชา","แล้ว","คุณ"],rom:["phǒm ao chaa","láew","khun"],at:3},
+  {en:'And what about that one?',th:["แล้ว","อันนั้น","ครับ"],rom:["láew","an nán","khráb"],at:2}]},
+c_si:{why:'It comes at the end, to urge someone on, or to say “of course”.',
+ which:[{en:'Go on, try it.',lines:[['ลองสิ','lohng sì'],['ลองแล้ว','lohng láew'],['ไม่ลอง','mâi lohng']]},
+  {en:'Of course I’m going.',lines:[['ไปสิ','bpai sì'],['ไปไหม','bpai mái'],['ไม่ไปหรอก','mâi bpai ròhg']]}],
+ place:[{en:'Go on, ask him.',th:["ถาม","เขา"],rom:["tǎam","káo"],at:2},
+  {en:'Go on, open the door.',th:["เปิด","ประตู"],rom:["bpòed","bprà-dtuu"],at:2}]},
+c_toelets:{why:'It comes at the end, to say “let’s” or to coax someone gently.',
+ which:[{en:'Let’s go home.',lines:[['กลับบ้านกันเถอะ','glàb bâan gan tòe'],['กลับบ้านกันแล้ว','glàb bâan gan láew'],['เพิ่งกลับบ้านกัน','pôeng glàb bâan gan']]},
+  {en:'Do have a rest.',lines:[['พักเถอะ','pág tòe'],['พักแล้ว','pág láew'],['ไม่ได้พัก','mâi dâai pág']]}],
+ place:[{en:'Let’s go.',th:["เรา","ไป","กัน"],rom:["rao","bpai","gan"],at:3},
+  {en:'Believe me.',th:["เชื่อ","ผม"],rom:["chûea","phǒm"],at:2}]},
+c_jangso:{why:'It comes at the end, after a describing word, to say how strongly you feel it.',
+ which:[{en:'It’s so hot.',lines:[['ร้อนจัง','róhn jang'],['ร้อนไหม','róhn mái'],['ไม่ร้อนเลย','mâi róhn loei']]},
+  {en:'I’m so hungry.',lines:[['หิวจัง','hǐu jang'],['หิวไหม','hǐu mái'],['ไม่ค่อยหิว','mâi kôi hǐu']]}],
+ place:[{en:'Your house is so pretty.',th:["บ้าน","คุณ","สวย"],rom:["bâan","khun","sǔay"],at:3},
+  {en:'Why are you so late?',th:["ทำไม","มาสาย"],rom:["tam-mai","maa sǎai"],at:2}]},
+c_gohdai:{why:'It comes at the end, to say something will do, or that either choice is fine.',
+ which:[{en:'Anywhere’s fine.',lines:[['ที่ไหนก็ได้','têe-nǎi gôh-dâai'],['ที่ไหนก็ไม่ไป','têe-nǎi gôh mâi bpai'],['ไปที่ไหนได้บ้าง','bpai têe-nǎi dâai bâang']]},
+  {en:'It’s fine to pay later.',lines:[['จ่ายทีหลังก็ได้','jàai tee-lǎng gôh-dâai'],['จ่ายไปแล้ว','jàai bpai láew'],['ต้องจ่ายก่อน','dtông jàai gòhn']]}],
+ place:[{en:'Any day’s fine.',th:["วันไหน","ครับ"],rom:["wan nǎi","khráb"],at:1},
+  {en:'We could walk, if you like.',th:["เดิน","ไป"],rom:["doen","bpai"],at:2}]},
+c_mang:{why:'It comes at the end, to show you’re only guessing.',
+ which:[{en:'He’s asleep, I suppose.',lines:[['เขาหลับแล้วมั้ง','káo làb láew máng'],['เขายังไม่หลับ','káo yang mâi làb'],['เขาหลับหรือยัง','káo làb rǔe yang']]},
+  {en:'It’s about a hundred, I’d guess.',lines:[['ร้อยหนึ่งมั้ง','rói nùeng máng'],['ร้อยหนึ่งเอง','rói nùeng ayng'],['เกินร้อยแล้ว','goen rói láew']]}],
+ place:[{en:'The shop’s closed, I suppose.',th:["ร้าน","ปิด","แล้ว"],rom:["ráan","bpìd","láew"],at:3},
+  {en:'She’s away on a trip, I’d guess.',th:["เขา","ไปเที่ยว"],rom:["káo","bpai tîaw"],at:2}]}};
 // CONTENT ONLY. "This week's mission": one small thing to do in Thai in real life.
 // id: never change one, the log uses it. do: the mission. say: lines to have ready, written with phǒm and khráb
 MORE.missions=[
@@ -1886,6 +2150,953 @@ pùug|ผูก|tie
 dtôn-mái|ต้นไม้|tree
 tàan|ถ่าน|battery; charcoal
 gròhb|กรอบ|crispy
+`);
+// CONTENT ONLY. Two more sentences for each word in game/common2.js, so a review shows the word in new company. Row: word|Thai|romanised|English.
+(MORE.ex??=[]).push(`
+c_dad|พ่ออยู่บ้านไหม|pôh yùu bâan mái|Is Dad at home?
+c_dad|เย็นนี้ผมต้องไปรับพ่อที่สนามบิน|yen née phǒm dtông bpai ráb pôh têe sà-nǎam-bin|I have to pick my dad up from the airport this evening.
+c_mum|แม่ผมไม่กินเผ็ดเลย|mâe phǒm mâi gin pèd loei|My mum doesn’t eat spicy food at all.
+c_mum|แม่บอกว่าอย่ากลับดึก|mâe bòhg wâa yàa glàb dùeg|Mum says not to come home late.
+c_ownchild|ลูกหลับหรือยัง|lûug làb rǔe yang|Is your little one asleep yet?
+c_ownchild|ผมไปส่งลูกที่โรงเรียนทุกเช้า|phǒm bpai sòng lûug têe rohng-rian túg cháo|I take my child to school every morning.
+c_kid|ร้านนี้มีเมนูเด็กไหมครับ|ráan née mee may-nuu dèg mái khráb|Does this place have a children’s menu?
+c_kid|เด็กคนนี้พูดเก่งมาก|dèg khon née pûud gèng mâag|This child is quite a talker.
+c_oldersib|พี่ผมอยู่ภูเก็ต|pêe phǒm yùu puu-gèd|My older brother lives in Phuket.
+c_oldersib|ถามพี่คนนั้นดูสิ|tǎam pêe khon nán duu sì|Try asking the person over there.
+c_youngersib|น้องผมยังเรียนอยู่|nóhng phǒm yang rian yùu|My younger brother is still studying.
+c_youngersib|น้องชื่ออะไรครับ|nóhng chûe à-rai khráb|What’s your name?
+c_family|ครอบครัวเขาใหญ่มาก|krôhb-krua káo yài mâag|They have a very big family.
+c_family|ครอบครัวคุณอยู่ที่ไหนครับ|krôhb-krua khun yùu têe-nǎi khráb|Where does your family live?
+c_partner|มีแฟนหรือยัง|mee faen rǔe yang|Are you seeing anyone?
+c_partner|เขามากับแฟน|káo maa gàb faen|He came with his girlfriend.
+c_husband|สามีฉันกลับดึกทุกวัน|sǎa-mee chǎn glàb dùeg túg-wan|My husband comes home late every day.
+c_husband|เขามาเมืองไทยกับสามี|káo maa mueang tai gàb sǎa-mee|She came to Thailand with her husband.
+c_wife|ภรรยาผมขับรถเก่งกว่าผม|pan-rá-yaa phǒm kàb-ród gèng gwàa phǒm|My wife is a better driver than me.
+c_wife|ภรรยาสบายดีไหมครับ|pan-rá-yaa sà-baai-dee mái khráb|Is your wife well?
+c_relative|เราเป็นญาติกัน|rao bpen yâad gan|We’re related.
+c_relative|ปีใหม่ญาติๆ มากันเยอะมาก|bpee mài yâad-yâad maa gan yóe mâag|Lots of relatives come at New Year.
+c_friend|ไปกับเพื่อนหรือไปคนเดียว|bpai gàb pûean rǔe bpai khon-diaw|Are you going with friends or on your own?
+c_friend|เพื่อนที่ทำงานชวนไปวิ่ง|pûean têe-tam-ngaan chuan bpai wîng|A friend from work has asked me to go running.
+c_marry|แต่งงานกันมากี่ปีแล้วครับ|dtàeng-ngaan gan maa gèe bpee láew khráb|How many years have you been married?
+c_marry|เพื่อนผมจะแต่งงานเดือนหน้า|pûean phǒm jà dtàeng-ngaan duean nâa|My friend is getting married next month.
+c_age|เขาอายุน้อยกว่าผม|káo aa-yú nói gwàa phǒm|He’s younger than me.
+c_age|ไม่ควรถามอายุ|mâi kuan tǎam aa-yú|You shouldn’t ask people’s age.
+c_growup|ลูกโตเร็วมาก|lûug dtoh reo mâag|Children grow up so fast.
+c_growup|โตขึ้นอยากเป็นอะไร|dtoh kûen yàag bpen à-rai|What do you want to be when you grow up?
+c_home|วันนี้ผมอยู่บ้านทั้งวัน|wan-née phǒm yùu bâan táng wan|I’m at home all day today.
+c_home|บ้านหลังนี้สวยจัง|bâan lǎng née sǔay jang|This house is so pretty.
+c_born|เกิดอะไรขึ้น|gòed à-rai kûen|What’s happened?
+c_born|ลูกเกิดเดือนไหน|lûug gòed duean nǎi|Which month was your child born?
+c_die|ปลาในตู้ตายไปสองตัว|bplaa nai dtûu dtaai bpai sǒng dtua|Two of the fish in the tank have died.
+c_die|ถ้าไม่รดน้ำ มันจะตายนะ|tâa mâi ród-náam, man jà dtaai ná|It’ll die if you don’t water it.
+c_lookafter|ดูแลตัวเองด้วยนะ|duu-lae dtua-ayng dûay ná|Take care of yourself.
+c_lookafter|พยาบาลดูแลดีมากครับ|pá-yaa-baan duu-lae dee mâag khráb|The nurses looked after me very well.
+c_person|มีกี่คนครับ|mee gèe khon khráb|How many people are there?
+c_person|คนนั้นใคร|khon nán krai|Who’s that person?
+c_teacher|ครูสอนสนุกมาก|kruu sǒhn sà-nùg mâag|The teacher makes lessons really fun.
+c_teacher|วันนี้ครูไม่มา|wan-née kruu mâi maa|The teacher isn’t in today.
+c_doctor|ไปหาหมอหรือยัง|bpai hǎa mǒh rǔe yang|Have you seen a doctor yet?
+c_doctor|หมอฟันอยู่ชั้นสอง|mǒh fan yùu chán sǒng|The dentist is on the second floor.
+c_repairer|เรียกช่างมาดูดีกว่า|rîag châang maa duu dee gwàa|We’d better get someone in to look at it.
+c_repairer|ช่างบอกว่าต้องเปลี่ยนใหม่|châang bòhg wâa dtông bplìan mài|The repairman says it needs replacing.
+c_police|ตำรวจอยู่หน้าซอย|dtam-rûad yùu nâa soi|There’s a policeman at the end of the street.
+c_police|ผมไปแจ้งตำรวจแล้วครับ|phǒm bpai jâeng dtam-rûad láew khráb|I’ve already reported it to the police.
+c_boss|ผมต้องถามหัวหน้าก่อน|phǒm dtông tǎam hǔa-nâa gòhn|I have to ask my boss first.
+c_boss|วันนี้หัวหน้าไม่เข้าออฟฟิศ|wan-née hǔa-nâa mâi kâo óhf-fíd|The boss isn’t coming into the office today.
+c_customer|ลูกค้าโทรมาถามราคา|lûug-káa toh maa tǎam raa-kaa|A customer rang to ask the price.
+c_customer|ร้านนี้มีลูกค้าประจำเยอะ|ráan née mee lûug-káa bprà-jam yóe|This shop has lots of regulars.
+c_owner|เจ้าของห้องอยู่ต่างประเทศ|jâo-kǒhng hôhng yùu dtàang-bprà-tâyd|The flat’s owner lives abroad.
+c_owner|หมาตัวนี้มีเจ้าของไหม|mǎa dtua née mee jâo-kǒhng mái|Does this dog belong to anyone?
+c_neighbour|เพื่อนบ้านช่วยรับพัสดุให้|pûean-bâan chûay ráb pád-sà-dù hâi|A neighbour took in the parcel for me.
+c_neighbour|เสียงมาจากห้องเพื่อนบ้าน|sǐang maa jàag hôhng pûean-bâan|The noise is coming from next door.
+c_westerner|ฝรั่งคนนั้นพูดไทยเก่ง|fà-ràng khon nán pûud tai gèng|That Westerner speaks good Thai.
+c_westerner|เขาคิดว่าฝรั่งไม่กินเผ็ด|káo kíd-wâa fà-ràng mâi gin pèd|They think Westerners don’t eat spicy food.
+c_monk|ที่นั่งนี้สำหรับพระครับ|têe-nâng née sǎm-ràb prá khráb|This seat is for monks.
+c_monk|ห้องนี้มีพระอยู่บนชั้น|hôhng née mee prá yùu bon chán|There’s a Buddha image on the shelf in this room.
+c_heshe|เขาบอกว่าไม่ว่าง|káo bòhg wâa mâi wâang|She said she wasn’t free.
+c_heshe|พวกเขามากันกี่คน|pûag káo maa gan gèe khon|How many of them are coming?
+c_toe|เธอยิ้มสวยมาก|toe yím sǔay mâag|She has a lovely smile.
+c_toe|ฉันคิดถึงเธอ|chǎn kíd-tǔeng toe|I miss you.
+c_you|คุณว่างวันไหนครับ|khun wâang wan nǎi khráb|Which day are you free?
+c_you|อันนี้ของคุณใช่ไหมครับ|an-née kǒhng khun châi mái khráb|Is this yours?
+c_we|เราเคยเจอกันไหม|rao koei joe gan mái|Have we met before?
+c_we|เรานั่งข้างนอกดีกว่า|rao nâng kâang-nôhg dee gwàa|We’d better sit outside.
+c_ichan|ฉันทำเองได้|chǎn tam ayng dâai|I can do it myself.
+c_ichan|เพื่อนฉันมาแล้ว|pûean chǎn maa láew|My friend’s here.
+c_oneself|เขาชอบพูดกับตัวเอง|káo chôhb pûud gàb dtua-ayng|He likes talking to himself.
+c_oneself|รู้จักตัวเองดีแค่ไหน|rúu-jàg dtua-ayng dee kâe-nǎi|How well do you know yourself?
+c_woman|ผู้หญิงคนนั้นเป็นใคร|pûu-yǐng khon nán bpen krai|Who’s that woman?
+c_woman|ร้านนี้ขายเสื้อผู้หญิง|ráan née kǎai sûea pûu-yǐng|This shop sells women’s clothes.
+c_man|ผู้ชายที่ใส่เสื้อแดงคือพี่ผม|pûu-chaai têe sài sûea daeng kue pêe phǒm|The man in the red shirt is my brother.
+c_man|ร้านนี้ตัดผมผู้ชายอย่างเดียว|ráan née dtàd-phǒm pûu-chaai yàang diaw|This place only does men’s haircuts.
+c_member|สมัครสมาชิกฟรีครับ|sà-màg sà-maa-chíg free khráb|It’s free to join.
+c_member|สมาชิกลดสิบเปอร์เซ็นต์|sà-maa-chíg lód sìb bpoe-sen|Members get ten per cent off.
+c_introduce|เพื่อนแนะนำร้านนี้|pûean náe-nam ráan née|A friend recommended this place.
+c_introduce|ขอแนะนำเพื่อนผมครับ|kǒh náe-nam pûean phǒm khráb|Let me introduce my friend.
+c_room|มีห้องว่างไหมครับ|mee hôhng-wâang mái khráb|Do you have any rooms free?
+c_room|ห้องผมอยู่ชั้นแปด|hôhng phǒm yùu chán bpàed|My flat is on the eighth floor.
+c_shop|ร้านเปิดกี่โมงครับ|ráan bpòed gèe mohng khráb|What time does the shop open?
+c_shop|แถวนี้มีร้านอาหารไหม|tǎew-née mee ráan-aa-hǎan mái|Are there any places to eat round here?
+c_road|ข้ามถนนตรงนี้ได้ไหม|kâam tà-nǒn dtrong-née dâai mái|Can we cross the road here?
+c_road|ถนนเส้นนี้รถติดทุกเย็น|tà-nǒn sên née ród-dtìd túg yen|This road is jammed every evening.
+c_town|เข้าเมืองไปทางไหนครับ|kâo mueang bpai taang nǎi khráb|Which way is it into town?
+c_town|เมืองนี้อาหารอร่อย|mueang née aa-hǎan à-ròi|The food in this town is good.
+c_village|เขาซื้อบ้านในหมู่บ้านนี้|káo súe bâan nai mùu-bâan née|They’ve bought a house on this estate.
+c_village|หน้าหมู่บ้านมีเซเว่น|nâa mùu-bâan mee say-wên|There’s a 7-Eleven at the front of the estate.
+c_templewat|วัดนี้เข้าฟรีไหมครับ|wád née kâo free mái khráb|Is it free to go into this temple?
+c_templewat|เข้าวัดต้องถอดรองเท้า|kâo wád dtông tòhd rohng-táao|You have to take your shoes off in a temple.
+c_school|โรงเรียนเปิดเดือนไหน|rohng-rian bpòed duean nǎi|Which month does school start?
+c_school|วันนี้เด็กไม่ไปโรงเรียน|wan-née dèg mâi bpai rohng-rian|The children aren’t at school today.
+c_bank|ผมต้องไปธนาคารก่อน|phǒm dtông bpai tá-naa-kaan gòhn|I have to go to the bank first.
+c_bank|วันนี้ธนาคารปิดครับ|wan-née tá-naa-kaan bpìd khráb|The bank is closed today.
+c_hotel|เจอกันที่โรงแรมนะ|joe gan têe rohng-raem ná|I’ll see you at the hotel.
+c_hotel|โรงแรมนี้มีอาหารเช้าไหมครับ|rohng-raem née mee aa-hǎan cháo mái khráb|Does this hotel do breakfast?
+c_mall|ห้างปิดสามทุ่มครับ|hâang bpìd sǎam tûm khráb|The shopping centre closes at nine in the evening.
+c_mall|ร้านนี้มีในห้างด้วย|ráan née mee nai hâang dûay|This shop has a branch in the shopping centre too.
+c_bridge|บนสะพานรถติดมาก|bon sà-paan ród-dtìd mâag|The traffic on the bridge is terrible.
+c_bridge|ร้านอยู่ใต้สะพาน|ráan yùu dtâi sà-paan|The shop is under the bridge.
+c_sea|ทะเลที่นี่น้ำใสมาก|tá-lay têe-nêe náam sǎi mâag|The sea here is really clear.
+c_sea|ผมชอบภูเขามากกว่าทะเล|phǒm chôhb puu-kǎo mâag gwàa tá-lay|I like the mountains more than the sea.
+c_upcountry|ผมชอบอยู่ต่างจังหวัดมากกว่า|phǒm chôhb yùu dtàang-jang-wàd mâag gwàa|I’d rather live outside Bangkok.
+c_upcountry|ช่วงวันหยุดคนไปต่างจังหวัดกันหมด|chûang wan-yùd khon bpai dtàang-jang-wàd gan mòd|Everyone leaves Bangkok for the holidays.
+c_abroad|คุณไปต่างประเทศบ่อยไหม|khun bpai dtàang-bprà-tâyd bòi mái|Do you go abroad often?
+c_abroad|ส่งไปต่างประเทศเท่าไหร่ครับ|sòng bpai dtàang-bprà-tâyd tâo-rài khráb|How much is it to send this abroad?
+c_country|เคยไปมากี่ประเทศแล้ว|koei bpai maa gèe bprà-tâyd láew|How many countries have you been to?
+c_country|ประเทศนี้ร้อนทั้งปี|bprà-tâyd née róhn táng bpee|This country is hot all year round.
+c_thai|คุณชอบอาหารไทยไหม|khun chôhb aa-hǎan tai mái|Do you like Thai food?
+c_thai|เขาเป็นคนไทยหรือเปล่า|káo bpen khon tai rǔe bplào|Is he Thai?
+c_window|ขอที่นั่งติดหน้าต่างครับ|kǒh têe-nâng dtìd nâa-dtàang khráb|Could I have a window seat?
+c_window|เปิดหน้าต่างแล้วยุงเข้า|bpòed nâa-dtàang láew yung kâo|Mosquitoes get in when the window’s open.
+c_box|ขอกล่องใส่กลับบ้านครับ|kǒh glòhng sài glàb bâan khráb|Could I have a box to take this home?
+c_box|กล่องใหญ่ไป เข้าลิฟต์ไม่ได้|glòhng yài bpai, kâo líb mâi dâai|The box is too big to go in the lift.
+c_rubbish|ทิ้งขยะที่ไหนครับ|tíng kà-yà têe-nǎi khráb|Where do I put the rubbish?
+c_rubbish|ขยะเต็มถังแล้ว|kà-yà dtem tǎng láew|The bin is full.
+c_rent|เช่ารถวันละเท่าไหร่ครับ|châo ród wan lá tâo-rài khráb|How much a day is it to hire a car?
+c_rent|ห้องนี้เช่าหรือซื้อ|hôhng née châo rǔe súe|Do you rent this flat, or did you buy it?
+c_move|เขาย้ายไปอยู่หัวหิน|káo yáai bpai yùu hǔa-hǐn|They’ve moved to Hua Hin.
+c_move|ย้ายไปนั่งตรงโน้นได้ไหมครับ|yáai bpai nâng dtrong nóhn dâai mái khráb|Could we move and sit over there?
+c_inside|มีใครอยู่ในห้องไหม|mee krai yùu nai hôhng mái|Is there anyone in the room?
+c_inside|ในซอยนี้มีร้านกาแฟไหม|nai soi née mee ráan-gaa-fae mái|Is there a coffee shop in this street?
+c_ontop|อย่านั่งบนพื้นเลย|yàa nâng bon púen loei|Don’t sit on the floor.
+c_ontop|วางไว้บนเตียงก็ได้|waang wái bon dtiang gôh-dâai|You can put it on the bed.
+c_under|รองเท้าอยู่ใต้เก้าอี้|rohng-táao yùu dtâi gâo-êe|The shoes are under the chair.
+c_under|จอดรถใต้ตึกได้ไหมครับ|jòhd ród dtâi dtùeg dâai mái khráb|Can I park under the building?
+c_beside|ข้างบ้านมีหมาสามตัว|kâang bâan mee mǎa sǎam dtua|There are three dogs next door.
+c_beside|ร้านยาอยู่ข้างธนาคาร|ráan yaa yùu kâang tá-naa-kaan|The chemist’s is next to the bank.
+c_behind|ผมปวดหลังมาก|phǒm bpùad lǎng mâag|My back really hurts.
+c_behind|โทรมาหลังหกโมงนะ|toh maa lǎng hòg mohng ná|Ring me after six.
+c_facefront|ล้างหน้าก่อนนอน|láang nâa gòhn nohn|Wash your face before bed.
+c_facefront|อาทิตย์หน้าว่างไหมครับ|aa-tíd nâa wâang mái khráb|Are you free next week?
+c_inthere|รอข้างในดีกว่า ข้างนอกร้อน|roh kâang-nai dee gwàa, kâang-nôhg róhn|Better wait inside. It’s hot out here.
+c_inthere|ข้างในกล่องว่างเปล่า|kâang-nai glòhng wâang bplào|There’s nothing inside the box.
+c_outside|วางรองเท้าไว้ข้างนอกนะ|waang rohng-táao wái kâang-nôhg ná|Leave your shoes outside.
+c_outside|วันนี้กินข้าวข้างนอกไหม|wan-née gin kâaw kâang-nôhg mái|Shall we eat out today?
+c_between|ระหว่างทางแวะซื้อน้ำหน่อย|rá-wàang taang wáe súe náam nòi|Let’s stop for some water on the way.
+c_between|เลือกไม่ถูก ระหว่างสองอันนี้|lûeag mâi tùug, rá-wàang sǒng an née|I can’t choose between these two.
+c_from|เขาเพิ่งกลับจากทะเล|káo pôeng glàb jàag tá-lay|They’ve just got back from the seaside.
+c_from|เดินจากสถานีห้านาที|doen jàag sà-tǎa-nee hâa naa-tee|It’s five minutes’ walk from the station.
+c_exactly|รูปนี้แขวนไม่ตรง|rûub née kwǎen mâi dtrong|This picture isn’t hanging straight.
+c_exactly|รถไฟมาตรงเวลาไหม|ród-fai maa dtrong way-laa mái|Is the train on time?
+c_here|เจ็บตรงนี้ครับ|jèb dtrong-née khráb|It hurts here.
+c_here|เซ็นตรงนี้เลยครับ|sen dtrong-née loei khráb|Sign just here, please.
+c_aroundhere|คุณอยู่แถวไหน|khun yùu tǎew nǎi|Which part of town do you live in?
+c_aroundhere|เข้าแถวตรงนี้ครับ|kâo tǎew dtrong-née khráb|Queue here, please.
+c_left|บันไดอยู่ทางซ้ายมือ|ban-dai yùu taang sáai mue|The stairs are on the left.
+c_left|เจ็บขาซ้าย|jèb kǎa sáai|My left leg hurts.
+c_right|ห้องน้ำอยู่ทางขวา|hôhng-náam yùu taang kwǎa|The toilets are on the right.
+c_right|ผมถนัดมือขวา|phǒm tà-nàd mue kwǎa|I’m right-handed.
+c_way|ทางนี้ใกล้กว่า|taang née glâi gwàa|It’s shorter this way.
+c_way|รถเยอะ ไปอีกทางดีกว่า|ród yóe, bpai ìig taang dee gwàa|There’s a lot of traffic. Let’s go another way.
+c_corner|วางไว้มุมห้องก็ได้|waang wái mum hôhng gôh-dâai|You can put it in the corner of the room.
+c_corner|ร้านอยู่มุมถนน|ráan yùu mum tà-nǒn|The shop is on the corner of the road.
+c_allover|เขาไปมาทั่วประเทศแล้ว|káo bpai maa tûa bprà-tâyd láew|He’s been all over the country.
+c_allover|ร้านนี้มีสาขาทั่วเมือง|ráan née mee sǎa-kǎa tûa mueang|This shop has branches all over the city.
+c_walk|ผมเดินมาจากบ้าน|phǒm doen maa jàag bâan|I walked here from home.
+c_walk|เดินช้าๆ หน่อย ผมตามไม่ทัน|doen cháa-cháa nòi, phǒm dtaam mâi tan|Walk a bit slower. I can’t keep up.
+c_run|อย่าวิ่งบนบันได|yàa wîng bon ban-dai|Don’t run on the stairs.
+c_run|ผมวิ่งไม่ไหวแล้ว|phǒm wîng mâi wǎi láew|I can’t run any more.
+c_enter|เข้าทางไหนครับ|kâo taang nǎi khráb|Which way is the entrance?
+c_enter|เข้าห้องไม่ได้ ลืมกุญแจ|kâo hôhng mâi dâai, luem gun-jae|I can’t get into my flat. I forgot my key.
+c_goout|เขาออกไปเมื่อกี้|káo òhg bpai mûea-gêe|She went out a moment ago.
+c_goout|ผมออกจากบ้านเจ็ดโมง|phǒm òhg jàag bâan jèd mohng|I leave home at seven.
+c_goup|ขึ้นลิฟต์ไปชั้นห้านะ|kûen líb bpai chán hâa ná|Take the lift up to the fifth floor.
+c_goup|ราคาขึ้นอีกแล้ว|raa-kaa kûen ìig láew|The price has gone up again.
+c_godown|เดี๋ยวลงไปรับข้างล่าง|dǐaw long bpai ráb kâang-lâang|I’ll come down and get you.
+c_godown|ผมลงตรงนี้ครับ|phǒm long dtrong-née khráb|I’m getting off here.
+c_goback|เขากลับไปแล้ว|káo glàb bpai láew|She’s gone home.
+c_goback|จะกลับมาเมื่อไหร่|jà glàb maa mûea-rài|When will you be back?
+c_pass|ผมเดินผ่านร้านนี้ทุกวัน|phǒm doen pàan ráan née túg-wan|I walk past this shop every day.
+c_pass|สอบผ่านแล้ว|sòhb pàan láew|I passed the exam.
+c_follow|ขับตามรถคันนั้นไป|kàb dtaam ród kan nán bpai|Drive after that car.
+c_follow|เดินไปก่อน เดี๋ยวผมตามไป|doen bpai gòhn, dǐaw phǒm dtaam bpai|You go on ahead. I’ll catch up.
+c_turnface|ผมเรียกแล้ว แต่เขาไม่หัน|phǒm rîag láew, dtàe káo mâi hǎn|I called, but he didn’t turn round.
+c_turnface|หันพัดลมมาทางนี้ได้ไหม|hǎn pád-lom maa taang née dâai mái|Could you turn the fan this way?
+c_drive|เขาขับรถเร็วไป|káo kàb-ród reo bpai|He drives too fast.
+c_drive|วันนี้ผมไม่ได้ขับรถมา|wan-née phǒm mâi dâai kàb-ród maa|I didn’t come by car today.
+c_sit|นั่งแท็กซี่ไปเร็วกว่า|nâng tág-sêe bpai reo gwàa|It’s quicker by taxi.
+c_sit|นั่งรอสักครู่นะครับ|nâng roh sàg-krûu ná khráb|Please take a seat and wait a moment.
+c_stand|ยืนรอตรงนี้ก่อนนะ|yuen roh dtrong-née gòhn ná|Stand and wait here for now.
+c_stand|ใครยืนอยู่หน้าประตู|krai yuen yùu nâa bprà-dtuu|Who’s that standing at the door?
+c_fall|ระวังตกน้ำ|rá-wang dtòg náam|Mind you don’t fall in.
+c_fall|ระวังตกบันได|rá-wang dtòg ban-dai|Mind you don’t fall down the stairs.
+c_travel|เดินทางปลอดภัยนะครับ|doen-taang bplòhd-pai ná khráb|Have a safe journey.
+c_travel|ช่วงปีใหม่คนเดินทางเยอะ|chûang bpee mài khon doen-taang yóe|Lots of people travel around New Year.
+c_gooutfun|เขาไปเที่ยวทะเลกับเพื่อน|káo bpai tîaw tá-lay gàb pûean|She’s gone to the seaside with friends.
+c_gooutfun|มาเที่ยวหรือมาทำงานครับ|maa tîaw rǔe maa tam-ngaan khráb|Are you here on holiday or for work?
+c_car|รถคันนี้ของใครครับ|ród kan née kǒhng krai khráb|Whose car is this?
+c_car|วันนี้รถเยอะ|wan-née ród yóe|There’s a lot of traffic today.
+c_train|รถไฟมาช้าครึ่งชั่วโมง|ród-fai maa cháa krûeng chûa-mohng|The train is half an hour late.
+c_train|เด็กๆ ชอบนั่งรถไฟ|dèg-dèg chôhb nâng ród-fai|The kids love going by train.
+c_plane|ผมไม่ค่อยชอบนั่งเครื่องบิน|phǒm mâi kôi chôhb nâng krûeang-bin|I don’t much like flying.
+c_plane|ตั๋วเครื่องบินแพงมาก|dtǔa krûeang-bin paeng mâag|Plane tickets are really expensive.
+c_crash|เมื่อกี้เดินชนโต๊ะ|mûea-gêe doen chon dtó|I just walked into the table.
+c_crash|ขอโทษครับที่เดินชน|kǒh-tôhd khráb têe doen chon|Sorry I bumped into you.
+c_fast|มาเร็วจัง|maa reo jang|You’re early.
+c_fast|เร็วๆ หน่อย เดี๋ยวตกรถ|reo-reo nòi, dǐaw dtòg-ród|Hurry up or we’ll miss the bus.
+c_slow|วันนี้เน็ตช้ามาก|wan-née néd cháa mâag|The internet’s very slow today.
+c_slow|ขอโทษครับที่มาช้า|kǒh-tôhd khráb têe maa cháa|Sorry I’m late.
+c_sendoff|เดี๋ยวผมไปส่งที่บ้าน|dǐaw phǒm bpai sòng têe bâan|I’ll take you home.
+c_sendoff|ส่งรูปมาให้ดูหน่อย|sòng rûub maa hâi duu nòi|Send me the photo so I can see it.
+c_receive|เย็นนี้ใครไปรับลูก|yen née krai bpai ráb lûug|Who’s picking the kids up this evening?
+c_receive|รับของที่ชั้นล่างได้เลย|ráb kǒhng têe chán lâang dâai-loei|You can collect it downstairs.
+c_hold|ถุงนี้หนัก ถือไหวไหม|tǔng née nàg, tǔe wǎi mái|This bag’s heavy. Can you manage?
+c_hold|เขาถือร่มมาด้วย|káo tǔe rôm maa dûay|She’s brought an umbrella.
+c_catch|จับราวไว้นะ|jàb raao wái ná|Hold on to the rail.
+c_catch|แมวจับนกได้|maew jàb nóg dâai|The cat caught a bird.
+c_lift|ยกเก้าอี้มาตรงนี้|yóg gâo-êe maa dtrong-née|Bring that chair over here.
+c_lift|ผมยกไม่ไหว|phǒm yóg mâi wǎi|I can’t lift it.
+c_putdown|วางตรงไหนดี|waang dtrong nǎi dee|Where shall I put it?
+c_putdown|อย่าวางแก้วใกล้คอม|yàa waang gâew glâi kom|Don’t put your glass near the computer.
+c_putin|ใส่เสื้อหนาๆ หน่อย ข้างนอกหนาว|sài sûea nǎa-nǎa nòi, kâang-nôhg nǎao|Wear something thick. It’s cold out.
+c_putin|ใส่ถุงไหมคะ|sài tǔng mái khá|Would you like a bag?
+c_keep|เก็บโต๊ะให้หน่อยครับ|gèb dtó hâi nòi khráb|Could you clear the table, please?
+c_keep|เก็บของเสร็จหรือยัง|gèb kǒhng sèd rǔe yang|Have you finished packing?
+c_throwaway|ข้าวบูดแล้ว ทิ้งเถอะ|kâaw bùud láew. tíng tòe|The rice has gone off. Throw it out.
+c_throwaway|ขวดนี้ทิ้งถังไหนครับ|kùad née tíng tǎng nǎi khráb|Which bin does this bottle go in?
+c_pull|ดึงแรงๆ เลย|dueng raeng-raeng loei|Pull it hard.
+c_pull|อย่าดึงหางแมว|yàa dueng hǎang maew|Don’t pull the cat’s tail.
+c_press|กดตรงไหนครับ|gòd dtrong nǎi khráb|Where do I press?
+c_press|กดปุ่มนี้แล้วรอสักครู่|gòd bpùm née láew roh sàg-krûu|Press this button and wait a moment.
+c_cut|ต้องตัดต้นไม้แล้ว|dtông dtàd dtôn-mái láew|The trees need cutting back.
+c_cut|เขาโดนตัดน้ำ|káo dohn dtàd náam|They’ve had their water cut off.
+c_use|ใช้บัตรได้ไหมครับ|chái bàd dâai mái khráb|Can I use a card?
+c_use|ขอใช้ห้องน้ำหน่อยครับ|kǒh chái hôhng-náam nòi khráb|May I use your toilet?
+c_change|เปลี่ยนเสื้อก่อนนะ|bplìan sûea gòhn ná|Let me change my shirt first.
+c_change|เขาเปลี่ยนงานบ่อย|káo bplìan ngaan bòi|He changes jobs a lot.
+c_arrange|เขาจัดดอกไม้สวยมาก|káo jàd dòhg-mái sǔay mâag|She arranges flowers beautifully.
+c_arrange|ใครจัดงานนี้|krai jàd ngaan née|Who organised this party?
+c_lookfor|หากุญแจไม่เจอ|hǎa gun-jae mâi joe|I can’t find my keys.
+c_lookfor|ผมกำลังหาห้องเช่า|phǒm gam-lang hǎa hôhng châo|I’m looking for a flat to rent.
+c_topup|เติมเต็มถังเลยครับ|dtoem dtem tǎng loei khráb|Fill it right up, please.
+c_topup|ถ้าจืดก็เติมน้ำปลา|tâa jùed gôh dtoem nám-bplaa|If it’s bland, add some fish sauce.
+c_share|แบ่งให้เพื่อนบ้าง|bàeng hâi pûean bâang|Give your friend some.
+c_share|แบ่งเป็นสี่ชิ้น|bàeng bpen sèe chín|Cut it into four pieces.
+c_letgo|ปล่อยเขาไปเถอะ|bplòi káo bpai tòe|Just let him be.
+c_letgo|อย่าปล่อยหมาออกไปนะ|yàa bplòi mǎa òhg bpai ná|Don’t let the dog out.
+c_separate|ขอน้ำแข็งแยกได้ไหมครับ|kǒh nám-kǎeng yâeg dâai mái khráb|Could I have the ice separately?
+c_separate|ผ้าขาวซักแยกนะ|pâa kǎaw ság yâeg ná|Wash the whites separately.
+c_leftover|กินไม่หมด เหลือครึ่งจาน|gin mâi mòd, lǔea krûeng jaan|I couldn’t finish. There’s half a plate left.
+c_leftover|เหลือตั๋วสองใบสุดท้าย|lǔea dtǔa sǒng bai sùd-táai|There are only two tickets left.
+c_comeoff|สายชาร์จหลุดอีกแล้ว|sǎai-cháad lùd ìig láew|The charger’s come out again.
+c_comeoff|ระวังรองเท้าหลุดนะ|rá-wang rohng-táao lùd ná|Watch your shoe. It’s coming off.
+c_speak|เขาพูดได้สามภาษา|káo pûud dâai sǎam paa-sǎa|She speaks three languages.
+c_speak|พูดไทยได้นิดหน่อยครับ|pûud tai dâai níd-nòi khráb|I speak a little Thai.
+c_chat|เขาคุยเก่งมาก|káo kui gèng mâag|He’s very chatty.
+c_chat|คุยโทรศัพท์อยู่ เดี๋ยวมา|kui toh-rá-sàb yùu, dǐaw maa|I’m on the phone. Back in a moment.
+c_tell|ถ้าจะมาบอกก่อนนะ|tâa jà maa bòhg gòhn ná|Let me know before you come.
+c_tell|ใครบอก|krai bòhg|Who told you that?
+c_ask|ลองถามพนักงานดู|lohng tǎam pá-nág-ngaan duu|Try asking the staff.
+c_ask|เขาถามว่าคุณมาจากไหน|káo tǎam wâa khun maa jàag nǎi|He asked where you’re from.
+c_answer|ถามแล้ว แต่เขาไม่ตอบ|tǎam láew, dtàe káo mâi dtòhb|I asked, but he didn’t answer.
+c_answer|ตอบไม่ถูกเลย|dtòhb mâi tùug loei|I don’t know what to say to that.
+c_recount|เขาเล่าเรื่องสนุกมาก|káo lâo-rûeang sà-nùg mâag|She tells a great story.
+c_recount|เดี๋ยวเล่าให้ฟังทีหลัง|dǐaw lâo hâi fang tee-lǎng|I’ll tell you about it later.
+c_call|เรียกรถให้หน่อยได้ไหม|rîag ród hâi nòi dâai mái|Could you get me a car?
+c_call|เรียกผมว่าแดงก็ได้|rîag phǒm wâa daeng gôh-dâai|You can call me Daeng.
+c_explain|ครูอธิบายเข้าใจง่าย|kruu à-tí-baai kâo-jai ngâai|The teacher explains things clearly.
+c_explain|ผมอธิบายไม่ถูก|phǒm à-tí-baai mâi tùug|I don’t know how to explain it.
+c_consult|ปรึกษาหมอก่อนดีกว่า|bprùeg-sǎa mǒh gòhn dee gwàa|Better ask a doctor first.
+c_consult|เขาปรึกษาแม่ทุกเรื่อง|káo bprùeg-sǎa mâe túg rûeang|She asks her mum’s advice about everything.
+c_warn|หมอเตือนว่าอย่ากินเค็ม|mǒh dtuean wâa yàa gin kem|The doctor warned me off salty food.
+c_warn|เตือนแล้ว แต่เขาไม่ฟัง|dtuean láew, dtàe káo mâi fang|I warned him, but he wouldn’t listen.
+c_translate|ช่วยแปลให้หน่อยได้ไหม|chûay bplae hâi nòi dâai mái|Could you translate this for me?
+c_translate|แปลเป็นไทยว่ายังไง|bplae bpen tai wâa yang-ngai|How do you say that in Thai?
+c_argue|อย่าทะเลาะกันเลย|yàa tá-lóh gan loei|Don’t argue, you two.
+c_argue|เด็กๆ ทะเลาะกันอีกแล้ว|dèg-dèg tá-lóh gan ìig láew|The kids are fighting again.
+c_lie|เขาไม่เคยโกหกผม|káo mâi koei goh-hòg phǒm|She’s never lied to me.
+c_lie|รู้ได้ยังไงว่าเขาโกหก|rúu dâai yang-ngai wâa káo goh-hòg|How do you know he’s lying?
+c_askfor|ขอเวลาอีกสิบนาทีครับ|kǒh way-laa ìig sìb naa-tee khráb|Could you give me ten more minutes?
+c_askfor|เขาขอเงินแม่บ่อย|káo kǒh ngoen mâe bòi|He’s always asking his mum for money.
+c_sorry|ขอโทษครับ ห้องน้ำอยู่ไหน|kǒh-tôhd khráb. hôhng-náam yùu nǎi|Excuse me, where’s the toilet?
+c_sorry|เขาขอโทษแล้ว|káo kǒh-tôhd láew|He’s said sorry.
+c_laugh|เขาหัวเราะเสียงดังมาก|káo hǔa-róh sǐang-dang mâag|She has a very loud laugh.
+c_laugh|อย่าหัวเราะผมสิ|yàa hǔa-róh phǒm sì|Hey, don’t laugh at me.
+c_cry|ดูหนังเรื่องนี้แล้วร้องไห้|duu nǎng rûeang née láew róhng-hâi|This film made me cry.
+c_cry|ร้องไห้ทำไม|róhng-hâi tam-mai|Why are you crying?
+c_sound|ไม่ค่อยได้ยินเสียงเลยครับ|mâi kôi dâai-yin sǐang loei khráb|I can hardly hear you.
+c_sound|เสียงเขาเพราะมาก|sǐang káo próh mâag|She has a lovely voice.
+c_language|คุณพูดได้กี่ภาษา|khun pûud dâai gèe paa-sǎa|How many languages can you speak?
+c_language|เขาเรียนภาษาญี่ปุ่นอยู่|káo rian paa-sǎa yêe-bpùn yùu|He’s learning Japanese.
+c_wordkam|ผมจำคำนี้ไม่ได้|phǒm jam kam née mâi dâai|I can’t remember this word.
+c_wordkam|เรียนวันละห้าคำพอ|rian wan lá hâa kam poh|Five words a day is enough.
+c_question|ขอคิดก่อน คำถามยากมาก|kǒh kíd gòhn, kam-tǎam yâag mâag|Let me think. That’s a hard question.
+c_question|เขามีคำถามเยอะ|káo mee kam-tǎam yóe|She’s got lots of questions.
+c_news|มีข่าวดีจะบอก|mee kàaw dee jà bòhg|I’ve got some good news to tell you.
+c_news|พ่อดูข่าวทุกเช้า|pôh duu kàaw túg cháo|Dad watches the news every morning.
+c_matter|เรื่องนี้อย่าบอกใครนะ|rûeang née yàa bòhg krai ná|Don’t tell anyone about this.
+c_matter|หนังเรื่องนี้สนุกมาก|nǎng rûeang née sà-nùg mâag|This film’s really good.
+c_name|ผมจำชื่อเขาไม่ได้|phǒm jam chûe káo mâi dâai|I can’t remember her name.
+c_name|ร้านนั้นชื่ออะไรนะ|ráan nán chûe à-rai ná|What’s that place called again?
+c_talkback|เขาเถียงเก่ง|káo tǐang gèng|He always has an answer.
+c_talkback|เถียงกันเรื่องเงินอีกแล้ว|tǐang gan rûeang ngoen ìig láew|They’re arguing about money again.
+c_job|หางานใหม่อยู่ครับ|hǎa ngaan mài yùu khráb|I’m looking for a new job.
+c_job|งานเริ่มกี่โมง|ngaan rôem gèe mohng|What time does the event start?
+c_towork|คุณทำงานอะไรครับ|khun tam-ngaan à-rai khráb|What do you do for a living?
+c_towork|วันนี้ผมทำงานที่บ้าน|wan-née phǒm tam-ngaan têe bâan|I’m working from home today.
+c_phone|ลืมโทรศัพท์ไว้ในรถ|luem toh-rá-sàb wái nai ród|I left my phone in the car.
+c_phone|โทรศัพท์ใครดัง|toh-rá-sàb krai dang|Whose phone is ringing?
+c_contact|ผมติดต่อเขาไม่ได้เลย|phǒm dtìd-dtòh káo mâi dâai loei|I can’t get hold of him at all.
+c_contact|ติดต่อที่เคาน์เตอร์ได้เลยค่ะ|dtìd-dtòh têe káo-dtôe dâai-loei khâ|Just ask at the counter.
+c_phonenumber|เบอร์นี้ไม่มีคนรับ|boe née mâi mee khon ráb|No one’s answering this number.
+c_phonenumber|เปลี่ยนเบอร์หรือเปล่า|bplìan boe rǔe bplào|Have you changed your number?
+c_takephoto|ที่นี่ถ่ายรูปได้ไหม|têe-nêe tàai-rûub dâai mái|Can I take photos here?
+c_takephoto|เขาชอบถ่ายรูปอาหาร|káo chôhb tàai-rûub aa-hǎan|She loves taking pictures of her food.
+c_picture|ในรูปคือใคร|nai rûub kue krai|Who’s that in the picture?
+c_picture|เขาวาดรูปสวยมาก|káo wâad rûub sǔay mâag|She draws beautifully.
+c_document|เอกสารไม่ครบครับ|àyg-gà-sǎan mâi krób khráb|Some of the paperwork is missing.
+c_document|เขาลืมเอกสารไว้ที่ออฟฟิศ|káo luem àyg-gà-sǎan wái têe óhf-fíd|He left the documents at the office.
+c_check|หมอขอตรวจหน่อยนะครับ|mǒh kǒh dtrùad nòi ná khráb|Let me examine you.
+c_check|ช่วยตรวจอีกทีได้ไหม|chûay dtrùad ìig tee dâai mái|Could you check it again?
+`);
+// CONTENT ONLY. Two more sentences for each word in game/common2.js, so a review shows the word in new company. Row: word|Thai|romanised|English.
+(MORE.ex??=[]).push(`
+c_company|เขาทำบริษัทญี่ปุ่น|káo tam boh-rí-sàd yêe-bpùn|He works for a Japanese company.
+c_company|บริษัทนี้ใหญ่มาก|boh-rí-sàd née yài mâag|This is a very big company.
+c_salary|เงินเดือนไม่ค่อยพอใช้|ngoen-duean mâi kôi poh chái|My salary hardly lasts the month.
+c_salary|งานดี แต่เงินเดือนน้อย|ngaan dee, dtàe ngoen-duean nói|It’s a good job, but the pay is low.
+c_resign|ผมคิดจะลาออกครับ|phǒm kíd jà laa-òhg khráb|I’m thinking of quitting.
+c_resign|ทำไมถึงลาออก|tam-mai tǔeng laa-òhg|Why did you leave the job?
+c_dayoff|เขาลาป่วยวันนี้|káo laa bpùay wan-née|She’s off sick today.
+c_dayoff|ปีนี้ลาไปกี่วันแล้ว|bpee née laa bpai gèe wan láew|How many days’ leave have you taken this year?
+c_cancel|ประชุมยกเลิกแล้ว|bprà-chum yóg-lôeg láew|The meeting’s been cancelled.
+c_cancel|ยกเลิกได้ถึงวันไหน|yóg-lôeg dâai tǔeng wan nǎi|What’s the last day I can cancel?
+c_reserve|ผมจองไว้แล้วครับ|phǒm johng wái láew khráb|I’ve got a booking.
+c_reserve|จองห้องออนไลน์ถูกกว่า|johng hôhng ohn-lai tùug gwàa|It’s cheaper to book a room online.
+c_machine|เปิดเครื่องยังไง|bpòed krûeang yang-ngai|How do you turn it on?
+c_machine|เครื่องนี้ราคาเท่าไหร่ครับ|krûeang née raa-kaa tâo-rài khráb|How much is this one?
+c_errand|ไปทำธุระแป๊บเดียว|bpai tam tú-rá bpáeb diaw|I’m just nipping out on an errand.
+c_errand|มีธุระอะไรหรือเปล่าครับ|mee tú-rá à-rai rǔe bplào khráb|Was there something you needed?
+c_quit|เลิกบ่นได้แล้ว|lôeg bòn dâai láew|That’s enough moaning.
+c_quit|เลิกกับแฟนแล้วเหรอ|lôeg gàb faen láew rǒe|Have you two broken up?
+c_begin|เริ่มเรียนไทยเมื่อไหร่|rôem rian tai mûea-rài|When did you start learning Thai?
+c_begin|เริ่มหิวแล้ว|rôem hǐu láew|I’m starting to get hungry.
+c_end|อ่านจบหรือยัง|àan jòb rǔe yang|Have you finished reading it?
+c_end|จบจากที่ไหนครับ|jòb jàag têe-nǎi khráb|Where did you study?
+c_getready|ต้องเตรียมอะไรไปบ้าง|dtông dtriam à-rai bpai bâang|What do I need to bring?
+c_getready|แม่เตรียมอาหารไว้ให้แล้ว|mâe dtriam aa-hǎan wái hâi láew|Mum’s got the food ready for us.
+c_wrapup|สรุปว่าเจอกันหกโมงนะ|sà-rùb wâa joe gan hòg mohng ná|So we’re meeting at six, then.
+c_wrapup|ช่วยสรุปให้หน่อยครับ|chûay sà-rùb hâi nòi khráb|Could you sum it up for me?
+c_practise|ฝึกบ่อยๆ เดี๋ยวก็เก่ง|fùeg bòi-bòi, dǐaw gôh gèng|Practise a lot and you’ll soon be good.
+c_practise|เขาฝึกว่ายน้ำอยู่|káo fùeg wâai-náam yùu|She’s practising her swimming.
+c_responsible|เขามีความรับผิดชอบมาก|káo mee kwaam-ráb-pìd-chôhb mâag|She’s very responsible.
+c_responsible|ผมรับผิดชอบเองครับ|phǒm ráb-pìd-chôhb ayng khráb|I’ll take responsibility.
+c_study|วันนี้มีเรียนถึงสี่โมง|wan-née mee rian tǔeng sèe mohng|I’ve got classes till four today.
+c_study|เรียนมาหกเดือนแล้วครับ|rian maa hòg duean láew khráb|I’ve been learning for six months.
+c_teach|เขาสอนภาษาอังกฤษ|káo sǒhn paa-sǎa ang-grìd|He teaches English.
+c_teach|ใครสอนคุณทำกับข้าว|krai sǒhn khun tam gàb-kâaw|Who taught you to cook?
+c_read|ผมอ่านเมนูไม่ออก|phǒm àan may-nuu mâi òhg|I can’t read the menu.
+c_read|เขาอ่านหนังสือก่อนนอน|káo àan nǎng-sǔe gòhn nohn|She reads before going to sleep.
+c_write|เขียนให้ดูหน่อยได้ไหม|kǐan hâi duu nòi dâai mái|Could you write it down for me?
+c_write|ผมเขียนไทยไม่เป็น|phǒm kǐan tai mâi bpen|I can’t write Thai.
+c_listen|เขาชอบฟังเพลงในรถ|káo chôhb fang playng nai ród|He likes listening to music in the car.
+c_listen|ฟังออก แต่พูดไม่ได้|fang òhg, dtàe pûud mâi dâai|I can follow it, but I can’t speak it.
+c_book|ผมซื้อหนังสือมาสองเล่ม|phǒm súe nǎng-sǔe maa sǒng lêm|I bought two books.
+c_book|เขาอ่านหนังสือเยอะ|káo àan nǎng-sǔe yóe|She reads a lot.
+c_exam|สอบเป็นยังไงบ้าง|sòhb bpen yang-ngai bâang|How did the exam go?
+c_exam|เขาสอบไม่ผ่าน|káo sòhb mâi pàan|He failed the exam.
+c_knowfact|รู้ไหมว่าร้านปิดกี่โมง|rúu mái wâa ráan bpìd gèe mohng|Do you know what time the shop closes?
+c_knowfact|เขารู้เรื่องนี้แล้ว|káo rúu rûeang née láew|She already knows about this.
+c_knowperson|ผมไม่ค่อยรู้จักใครที่นี่|phǒm mâi kôi rúu-jàg krai têe-nêe|I hardly know anyone here.
+c_knowperson|รู้จักร้านนี้ได้ยังไง|rúu-jàg ráan née dâai yang-ngai|How did you hear about this place?
+c_knowpolite|ทราบแล้วครับ ขอบคุณครับ|sâab láew khráb. kòhb-khun khráb|I understand, thank you.
+c_knowpolite|ทราบไหมครับว่าเขาอยู่ที่ไหน|sâab mái khráb wâa káo yùu têe-nǎi|Do you happen to know where he is?
+c_notice|ผมไม่ทันสังเกตเลย|phǒm mâi tan sǎng-gàyd loei|I didn’t notice at all.
+c_notice|สังเกตดีๆ มันไม่เหมือนกัน|sǎng-gàyd dee-dee, man mâi mǔean-gan|Look closely. They’re not the same.
+c_knowledge|ผมไม่มีความรู้เรื่องนี้เลย|phǒm mâi mee kwaam-rúu rûeang née loei|I know nothing about this.
+c_knowledge|ได้ความรู้เยอะเลย ขอบคุณครับ|dâai kwaam-rúu yóe loei, kòhb-khun khráb|I learned a lot. Thank you.
+c_example|มีตัวอย่างให้ดูไหม|mee dtua-yàang hâi duu mái|Do you have a sample I could see?
+c_example|ดูตัวอย่างหนังแล้วน่าสนุก|duu dtua-yàang nǎng láew nâa sà-nùg|The trailer makes the film look fun.
+c_easy|ง่ายกว่าที่คิด|ngâai gwàa têe kíd|It’s easier than I thought.
+c_easy|ร้านนี้หาง่ายไหมครับ|ráan née hǎa ngâai mái khráb|Is the shop easy to find?
+c_difficult|แถวนี้หาที่จอดรถยาก|tǎew-née hǎa têe-jòhd-ród yâag|It’s hard to find parking round here.
+c_difficult|ไม่ยากอย่างที่คิด|mâi yâag yàang têe kíd|It’s not as hard as you’d think.
+c_wrong|ผมเข้าใจผิดเอง|phǒm kâo-jai-pìd ayng|I misunderstood. My mistake.
+c_wrong|ผมสั่งผิดครับ ขอเปลี่ยนได้ไหม|phǒm sàng pìd khráb. kǒh bplìan dâai mái|I ordered the wrong one. Could I change it?
+c_true|เรื่องนี้จริงหรือเปล่า|rûeang née jing rǔe bplào|Is this true?
+c_true|ผมพูดจริงนะ|phǒm pûud jing ná|I’m serious.
+c_look|คืนนี้ดูอะไรดี|kuen-née duu à-rai dee|What shall we watch tonight?
+c_look|ดูแผนที่ก่อนดีกว่า|duu pǎen-têe gòhn dee gwàa|Better look at the map first.
+c_see|ผมไม่เห็นอะไรเลย|phǒm mâi hěn à-rai loei|I can’t see a thing.
+c_see|เห็นเขาเมื่อเช้า|hěn káo mûea-cháo|I saw him this morning.
+c_lookat|เขามองผมทำไม|káo mohng phǒm tam-mai|Why is he looking at me?
+c_lookat|มองไม่ค่อยเห็นครับ|mohng mâi kôi hěn khráb|I can’t see very well.
+c_language_way|วิธีใช้เขียนอยู่ข้างกล่อง|wí-tee chái kǐan yùu kâang glòhng|The instructions are on the side of the box.
+c_language_way|ลองวิธีอื่นดู|lohng wí-tee ùen duu|Try another way.
+c_day|ผมอยู่ที่นี่อีกสามวัน|phǒm yùu têe-nêe ìig sǎam wan|I’m here for three more days.
+c_day|วันนั้นคุณไม่อยู่|wan nán khun mâi yùu|You weren’t there that day.
+c_month|จ่ายทุกสิ้นเดือนครับ|jàai túg sîn duean khráb|You pay at the end of every month.
+c_month|เดือนหน้าผมไม่อยู่|duean nâa phǒm mâi yùu|I’m away next month.
+c_week|เขาไปสองอาทิตย์|káo bpai sǒng aa-tíd|She’s gone for two weeks.
+c_week|เจอกันอาทิตย์หน้า|joe gan aa-tíd nâa|See you next week.
+c_hour|นวดหนึ่งชั่วโมงเท่าไหร่ครับ|nûad nùeng chûa-mohng tâo-rài khráb|How much is an hour’s massage?
+c_hour|อีกชั่วโมงเดียวก็ถึง|ìig chûa-mohng diaw gôh tǔeng|We’ll be there in just an hour.
+c_minute|เดินกี่นาทีครับ|doen gèe naa-tee khráb|How many minutes is it on foot?
+c_minute|มาช้าไปนาทีเดียว|maa cháa bpai naa-tee diaw|I was just one minute late.
+c_today|วันนี้ร้อนมาก|wan-née róhn mâag|It’s very hot today.
+c_today|วันนี้พอแค่นี้ก่อน|wan-née poh kâe-née gòhn|Let’s leave it there for today.
+c_tomorrow|เจอกันพรุ่งนี้เช้า|joe gan prûng-née cháo|See you tomorrow morning.
+c_tomorrow|ค่อยทำพรุ่งนี้ก็ได้|kôi tam prûng-née gôh-dâai|You can do it tomorrow.
+c_yesterday|เมื่อวานผมไม่สบาย|mûea-waan phǒm mâi sà-baai|I wasn’t well yesterday.
+c_yesterday|ซื้อมาเมื่อวานนี้เอง|súe maa mûea-waan née ayng|I only bought it yesterday.
+c_morning|เขาตื่นแต่เช้า|káo dtùen dtàe cháo|She gets up early.
+c_morning|เช้าๆ อากาศดี|cháo-cháo aa-gàad dee|The air’s nice first thing in the morning.
+c_afternoon|เจอกันบ่ายสอง|joe gan bàai sǒng|See you at two in the afternoon.
+c_afternoon|ตอนบ่ายร้อนมาก|dtohn bàai róhn mâag|It’s very hot in the afternoons.
+c_coolevening|ขอน้ำเย็นแก้วหนึ่งครับ|kǒh náam yen gâew nùeng khráb|A glass of cold water, please.
+c_coolevening|กลับถึงบ้านตอนเย็น|glàb tǔeng bâan dtohn-yen|I get home in the evening.
+c_noon|เจอกันตอนเที่ยงนะ|joe gan dtohn tîang ná|See you at noon.
+c_noon|เที่ยงแล้วเหรอ|tîang láew rǒe|Is it noon already?
+c_night|เมื่อคืนฝนตกหนัก|mûea-kuen fǒn dtòg nàg|It rained heavily last night.
+c_night|เดี๋ยวคืนให้พรุ่งนี้|dǐaw kuen hâi prûng-née|I’ll give it back tomorrow.
+c_latenight|ดึกแล้ว กลับบ้านกันเถอะ|dùeg láew. glàb bâan gan tòe|It’s late. Let’s go home.
+c_latenight|อย่าโทรมาดึกๆ|yàa toh maa dùeg-dùeg|Don’t ring late at night.
+c_holiday|พรุ่งนี้เป็นวันหยุดครับ|prûng-née bpen wan-yùd khráb|Tomorrow’s a holiday.
+c_holiday|วันหยุดคนเยอะ ไปวันอื่นดีกว่า|wan-yùd khon yóe, bpai wan ùen dee gwàa|It’s crowded on holidays. Let’s go another day.
+c_time|ถึงเวลานอนแล้ว|tǔeng way-laa nohn láew|It’s bedtime.
+c_time|ไม่มีเวลากินข้าวเลย|mâi mee way-laa gin kâaw loei|I haven’t had time to eat.
+c_occasion|กินยาวันละสามครั้ง|gin yaa wan lá sǎam kráng|Take the medicine three times a day.
+c_occasion|ครั้งนี้ผมจ่ายเอง|kráng née phǒm jàai ayng|I’ll pay this time.
+c_period|ช่วงเช้าผมไม่ว่าง|chûang cháo phǒm mâi wâang|I’m busy in the mornings.
+c_period|ช่วงฝนตกรถติดมาก|chûang fǒn dtòg ród-dtìd mâag|The traffic’s awful when it rains.
+c_since|เปิดตั้งแต่กี่โมงครับ|bpòed dtâng-dtàe gèe mohng khráb|What time are you open from?
+c_since|เขารอตั้งแต่เช้า|káo roh dtâng-dtàe cháo|He’s been waiting since this morning.
+c_within|ส่งถึงภายในสามวัน|sòng tǔeng paai-nai sǎam wan|It’ll be delivered within three days.
+c_within|กินให้หมดภายในสองวัน|gin hâi mòd paai-nai sǒng wan|Eat it within two days.
+c_atonce|ถึงแล้วโทรมาทันทีนะ|tǔeng láew toh maa tan-tee ná|Ring me the minute you arrive.
+c_atonce|เขาตอบทันทีเลย|káo dtòhb tan-tee loei|He answered straight away.
+c_always|ผมพกร่มเสมอ|phǒm póg rôm sà-mǒe|I always carry an umbrella.
+c_always|เขายิ้มอยู่เสมอ|káo yím yùu sà-mǒe|He’s always smiling.
+c_fromnowon|ลงสถานีต่อไปครับ|long sà-tǎa-nee dtòh-bpai khráb|I’m getting off at the next station.
+c_fromnowon|ต่อไปจะไม่ลืมแล้ว|dtòh-bpai jà mâi luem láew|I won’t forget from now on.
+c_last|ชิ้นสุดท้ายใครเอา|chín sùd-táai krai ao|Who wants the last piece?
+c_last|วันนี้วันสุดท้ายแล้ว|wan-née wan sùd-táai láew|Today’s the last day.
+c_firstone|วันแรกตื่นเต้นมาก|wan râeg dtùen-dtên mâag|I was very nervous on the first day.
+c_firstone|ตอนแรกผมไม่ชอบ|dtohn râeg phǒm mâi chôhb|I didn’t like it at first.
+c_lastweek|เจอกันปีที่แล้ว|joe gan bpee têe-láew|We met last year.
+c_lastweek|เดือนที่แล้วค่าไฟแพงมาก|duean têe-láew kâa-fai paeng mâag|Last month’s electricity bill was huge.
+c_usedto|เมื่อก่อนตรงนี้เป็นตลาด|mûea-gòhn dtrong-née bpen dtà-làad|This used to be a market.
+c_usedto|เมื่อก่อนเขาไม่กินผัก|mûea-gòhn káo mâi gin pàg|She didn’t use to eat vegetables.
+c_until|กินจนอิ่ม|gin jon ìm|I ate until I was full.
+c_until|เหนื่อยจนเดินไม่ไหว|nùeay jon doen mâi wǎi|I’m so tired I can’t walk.
+c_eat|ผมกินได้ทุกอย่างครับ|phǒm gin dâai túg yàang khráb|I can eat anything.
+c_eat|กินน้ำเยอะๆ นะ|gin náam yóe-yóe ná|Drink plenty of water.
+c_food|อาหารที่นี่ไม่แพง|aa-hǎan têe-nêe mâi paeng|The food here isn’t expensive.
+c_food|แพ้อาหารอะไรไหมคะ|páe aa-hǎan à-rai mái khá|Do you have any food allergies?
+c_drink|เขาไม่ดื่มกาแฟ|káo mâi dùem gaa-fae|She doesn’t drink coffee.
+c_drink|น้ำนี้ดื่มได้ไหมครับ|náam née dùem dâai mái khráb|Is this water safe to drink?
+c_hungry|ผมหิวข้าวมาก|phǒm hǐu kâaw mâag|I’m starving.
+c_hungry|หิวน้ำจัง|hǐu náam jang|I’m so thirsty.
+c_sweet|มะม่วงลูกนี้หวานมาก|má-mûang lûug née wǎan mâag|This mango is really sweet.
+c_sweet|ผมไม่ชอบของหวาน|phǒm mâi chôhb kǒhng-wǎan|I don’t like sweet things.
+c_snack|ซื้อขนมมาฝาก|súe kà-nǒm maa fàag|I’ve brought you a little something to eat.
+c_snack|อย่ากินขนมก่อนข้าว|yàa gin kà-nǒm gòhn kâaw|Don’t eat sweets before your meal.
+c_fruit|ซื้อผลไม้ที่ตลาดถูกกว่า|súe pǒn-lá-mái têe dtà-làad tùug gwàa|Fruit’s cheaper at the market.
+c_fruit|กินผลไม้ทุกวันดีนะ|gin pǒn-lá-mái túg-wan dee ná|It’s good to eat fruit every day.
+c_meat|ผมไม่กินเนื้อสัตว์|phǒm mâi gin núea sàd|I don’t eat meat.
+c_meat|เนื้อนุ่มมาก|núea nûm mâag|The beef’s really tender.
+c_meal|กินวันละสองมื้อ|gin wan lá sǒng múe|I eat two meals a day.
+c_meal|มื้อเช้ากินที่ไหน|múe cháo gin têe-nǎi|Where do you have breakfast?
+c_hot|วันนี้ร้อนกว่าเมื่อวาน|wan-née róhn gwàa mûea-waan|It’s hotter today than yesterday.
+c_hot|กินตอนร้อนๆ อร่อยกว่า|gin dtohn róhn-róhn, à-ròi gwàa|It’s nicer while it’s hot.
+c_warm|น้ำยังอุ่นอยู่|náam yang ùn yùu|The water’s still warm.
+c_warm|ในผ้าห่มอุ่นดี|nai pâa-hòm ùn dee|It’s nice and warm under the blanket.
+c_fragrant|ดอกไม้นี้หอมมาก|dòhg-mái née hǒhm mâag|This flower smells wonderful.
+c_fragrant|ซักผ้าแล้วหอมดี|ság-pâa láew hǒhm dee|The clothes smell nice now they’re washed.
+c_smell|ห้องมีกลิ่นบุหรี่|hôhng mee glìn bù-rèe|The room smells of cigarettes.
+c_smell|ผมไม่ชอบกลิ่นทุเรียน|phǒm mâi chôhb glìn tú-rian|I don’t like the smell of durian.
+c_hard|ข้าวแข็ง หุงใหม่เถอะ|kâaw kǎeng, hǔng mài tòe|The rice is hard. Let’s cook it again.
+c_hard|ขนมปังแข็งหมดแล้ว|kà-nǒm-bpang kǎeng mòd láew|The bread’s gone hard.
+c_salty|ผมไม่ค่อยกินเค็ม|phǒm mâi kôi gin kem|I don’t eat much salty food.
+c_salty|เค็มไหม เติมน้ำได้นะ|kem mái, dtoem náam dâai ná|Is it salty? You can add water.
+c_sour|ขอเปรี้ยวๆ หน่อยครับ|kǒh bprîaw-bprîaw nòi khráb|Make it nice and sour, please.
+c_sour|ผมชอบเปรี้ยวมากกว่าหวาน|phǒm chôhb bprîaw mâag gwàa wǎan|I like sour things more than sweet.
+c_head|ระวังหัวนะ|rá-wang hǔa ná|Mind your head.
+c_head|อย่าจับหัวเขา|yàa jàb hǔa káo|Don’t touch his head.
+c_hand|มือเย็นจัง|mue yen jang|Your hands are cold.
+c_hand|จับมือกันไว้นะ|jàb mue gan wái ná|Hold hands, you two.
+c_arm|แขนเสื้อยาวไป|kǎen sûea yaao bpai|The sleeves are too long.
+c_arm|เจ็บแขนซ้ายครับ|jèb kǎen sáai khráb|My left arm hurts.
+c_leg|ขาผมยังเจ็บอยู่|kǎa phǒm yang jèb yùu|My leg still hurts.
+c_leg|โต๊ะนี้ขาหัก|dtó née kǎa hàg|This table has a broken leg.
+c_foot|ล้างเท้าก่อนเข้าบ้าน|láang táao gòhn kâo bâan|Wash your feet before coming in.
+c_foot|เขาเจ็บเท้า เดินไม่ไหว|káo jèb táao, doen mâi wǎi|Her foot hurts. She can’t walk.
+c_ear|หูไม่ค่อยได้ยิน|hǔu mâi kôi dâai-yin|I’m a bit hard of hearing.
+c_ear|เสียงดังจนปวดหู|sǐang-dang jon bpùad hǔu|It’s so loud it hurts my ears.
+c_neck|คอแห้ง ขอน้ำหน่อย|koh hâeng, kǒh náam nòi|My throat’s dry. Could I have some water?
+c_neck|นอนผิดท่า คอเคล็ดเลย|nohn pìd tâa, koh kléd loei|I slept badly and now I’ve got a stiff neck.
+c_belly|เขาท้องห้าเดือนแล้ว|káo tóhng hâa duean láew|She’s five months pregnant.
+c_belly|ที่นั่งนี้สำหรับคนท้อง|têe-nâng née sǎm-ràb khon tóhng|This seat is for pregnant women.
+c_tooth|ผมปวดฟันมาก|phǒm bpùad fan mâag|I’ve got terrible toothache.
+c_tooth|ไปหาหมอฟันพรุ่งนี้|bpai hǎa mǒh fan prûng-née|I’m going to the dentist tomorrow.
+c_blood|พรุ่งนี้ต้องไปตรวจเลือด|prûng-née dtông bpai dtrùad lûead|I have to have a blood test tomorrow.
+c_blood|เขากลัวเลือด|káo glua lûead|He’s scared of blood.
+c_wound|อย่าให้แผลโดนน้ำ|yàa hâi plǎe dohn náam|Don’t get the cut wet.
+c_wound|แผลนี้เจ็บไหม|plǎe née jèb mái|Does this cut hurt?
+c_ache|นั่งนานๆ ปวดหลัง|nâng naan-naan, bpùad lǎng|Sitting for ages makes my back ache.
+c_ache|ยังปวดอยู่ไหม|yang bpùad yùu mái|Does it still ache?
+c_ill|ลูกป่วยบ่อย|lûug bpùay bòi|My child is often ill.
+c_ill|ป่วยก็พักเถอะ|bpùay gôh pág tòe|If you’re ill, get some rest.
+c_medicine|ยานี้กินก่อนอาหารไหมครับ|yaa née gin gòhn aa-hǎan mái khráb|Do I take this before meals?
+c_medicine|ยาตัวนี้ทำให้ง่วง|yaa dtua née tam-hâi ngûang|This medicine makes you drowsy.
+c_weight|ผมอยากลดน้ำหนัก|phǒm yàag lód nám-nàg|I want to lose weight.
+c_weight|กระเป๋าน้ำหนักเกินครับ|grà-bpǎo nám-nàg goen khráb|Your bag is overweight.
+c_sleep|ผมไปนอนก่อนนะ|phǒm bpai nohn gòhn ná|I’m off to bed.
+c_sleep|นอนพักสักหน่อยเถอะ|nohn pág sàg nòi tòe|Have a lie-down for a while.
+c_fallasleep|เมื่อคืนหลับสบายไหม|mûea-kuen làb sà-baai mái|Did you sleep well last night?
+c_fallasleep|อย่าเสียงดัง เด็กหลับอยู่|yàa sǐang-dang, dèg làb yùu|Keep it down. The baby’s asleep.
+c_well|เก้าอี้ตัวนี้นั่งสบาย|gâo-êe dtua née nâng sà-baai|This chair’s comfortable.
+c_well|วันนี้ผมไม่ค่อยสบาย|wan-née phǒm mâi kôi sà-baai|I’m not feeling very well today.
+c_strong|ลมแรงมาก|lom raeng mâag|The wind’s very strong.
+c_strong|วันนี้ไม่มีแรงเลย|wan-née mâi mee raeng loei|I’ve got no energy today.
+c_love|เขารักแมวมาก|káo rág maew mâag|She loves her cat.
+c_love|รักนะ|rág ná|Love you.
+c_hate|เขาเกลียดงานนี้มาก|káo glìad ngaan née mâag|He hates this job.
+c_hate|ไม่ได้เกลียด แค่ไม่ชอบ|mâi dâai glìad, kâe mâi chôhb|I don’t hate it. I just don’t like it.
+c_angry|อย่าโกรธนะ|yàa gròhd ná|Don’t be cross.
+c_angry|เขาโกรธที่ผมมาสาย|káo gròhd têe phǒm maa sǎai|She was angry that I was late.
+c_sad|ฟังเพลงนี้แล้วเศร้า|fang playng née láew sâo|This song makes me sad.
+c_sad|ดูเขาเศร้าๆ นะ|duu káo sâo-sâo ná|He seems a bit down.
+c_upset|เขาเสียใจมากที่สอบไม่ผ่าน|káo sǐa-jai mâag têe sòhb mâi pàan|She was very upset at failing the exam.
+c_upset|อย่าเสียใจไปเลย|yàa sǐa-jai bpai loei|Don’t be upset.
+c_startled|เสียงดังจนแมวตกใจ|sǐang-dang jon maew dtòg-jai|The noise frightened the cat.
+c_startled|ไม่ต้องตกใจ ไม่มีอะไร|mâi dtông dtòg-jai, mâi mee à-rai|Don’t panic. It’s nothing.
+c_excited|พูดไทยทีไรตื่นเต้นทุกที|pûud tai tee-rai dtùen-dtên túg tee|I get nervous every time I speak Thai.
+c_excited|พรุ่งนี้จะไปเที่ยว ตื่นเต้นไหม|prûng-née jà bpai tîaw, dtùen-dtên mái|Are you excited about tomorrow’s trip?
+c_worry|ผมกังวลเรื่องงาน|phǒm gang-won rûeang ngaan|I’m worried about work.
+c_worry|เขากังวลเรื่องเงินมาก|káo gang-won rûeang ngoen mâag|He’s very worried about money.
+c_concerned|ไม่ต้องเป็นห่วง ผมดูแลตัวเองได้|mâi dtông bpen-hùang, phǒm duu-lae dtua-ayng dâai|Don’t worry about me. I can look after myself.
+c_concerned|ถึงแล้วโทรมาด้วย เป็นห่วง|tǔeng láew toh maa dûay, bpen-hùang|Ring when you get there. I’ll be worrying.
+c_lonely|แมวเหงา ไม่มีใครเล่นด้วย|maew ngǎo, mâi mee krai lên dûay|The cat’s lonely. Nobody’s playing with it.
+c_lonely|วันหยุดผมเหงามาก|wan-yùd phǒm ngǎo mâag|I get very lonely on my days off.
+c_shy|ผมอายเวลาพูดไทย|phǒm aai way-laa pûud tai|I’m shy about speaking Thai.
+c_shy|ร้องเพลงผิด อายมาก|róhng-playng pìd, aai mâag|I got the song wrong. It was so embarrassing.
+c_confused|แผนที่นี้ดูแล้วงง|pǎen-têe née duu láew ngong|This map’s confusing.
+c_confused|อย่าเพิ่งงงนะ|yàa pôeng ngong ná|Don’t get lost yet.
+c_irritable|รถติดจนหงุดหงิด|ród-dtìd jon ngùd-ngìd|The traffic put me in a bad mood.
+c_irritable|วันนี้หงุดหงิดอะไร|wan-née ngùd-ngìd à-rai|What’s put you in a mood today?
+c_annoyed|ยุงเยอะ น่ารำคาญ|yung yóe, nâa ram-kaan|There are so many mosquitoes. It’s annoying.
+c_annoyed|ถามบ่อยๆ เขารำคาญนะ|tǎam bòi-bòi, káo ram-kaan ná|If you keep asking, he’ll get annoyed.
+c_uncomfortable|อยู่กับเขาแล้วอึดอัด|yùu gàb káo láew ùed-àd|I feel awkward around him.
+c_uncomfortable|กางเกงคับ อึดอัดมาก|gaang-gayng káb, ùed-àd mâag|These trousers are tight and really uncomfortable.
+c_surprised|ผมไม่แปลกใจเลย|phǒm mâi bplàeg-jai loei|I’m not surprised at all.
+c_surprised|เขาแปลกใจที่ผมพูดไทยได้|káo bplàeg-jai têe phǒm pûud tai dâai|He was surprised I could speak Thai.
+c_pity|น่าสงสารจัง|nâa sǒng-sǎan jang|Poor thing.
+c_pity|สงสารช่าง ร้อนขนาดนี้|sǒng-sǎan châang, róhn kà-nàad-née|I feel for the repairman in this heat.
+c_miss|ไม่เจอกันนาน คิดถึงนะ|mâi joe gan naan, kíd-tǔeng ná|It’s been ages. I’ve missed you.
+c_miss|ผมคิดถึงกับข้าวแม่|phǒm kíd-tǔeng gàb-kâaw mâe|I miss Mum’s cooking.
+c_confident|มั่นใจหน่อย คุณทำได้|mân-jai nòi, khun tam dâai|Be confident. You can do it.
+c_confident|ใส่ชุดนี้แล้วมั่นใจขึ้น|sài chúd née láew mân-jai kûen|I feel more confident in this outfit.
+c_atease|เอาที่สบายใจเลย|ao têe sà-baai-jai loei|Whatever makes you happy.
+c_atease|จ่ายหนี้หมดแล้ว สบายใจจัง|jàai nêe mòd láew. sà-baai-jai jang|The debts are all paid. What a weight off my mind.
+c_fun|เรียนไทยสนุกดี|rian tai sà-nùg dee|Learning Thai’s good fun.
+c_fun|ไปเที่ยวให้สนุกนะ|bpai tîaw hâi sà-nùg ná|Have a great trip.
+c_jealous|ผมอิจฉาคนที่นอนหลับง่าย|phǒm ìd-chǎa khon têe nohn làb ngâai|I envy people who fall asleep easily.
+c_jealous|เขาอิจฉาที่คุณได้ไปทะเล|káo ìd-chǎa têe khun dâai bpai tá-lay|She’s jealous you got to go to the seaside.
+c_mood|อย่าเพิ่งถาม เขาอารมณ์ไม่ดี|yàa pôeng tǎam, káo aa-rom mâi dee|Don’t ask yet. He’s in a bad mood.
+c_mood|ผมไม่มีอารมณ์จะทำงานเลย|phǒm mâi mee aa-rom jà tam-ngaan loei|I’m not in the mood for work at all.
+c_satisfied|ผมถูกใจร้านนี้มาก|phǒm tùug-jai ráan née mâag|This place is just my kind of thing.
+c_satisfied|ยังไม่เจออันที่ถูกใจ|yang mâi joe an têe tùug-jai|I haven’t found one I really like yet.
+c_heart|เปลี่ยนใจแล้วครับ|bplìan jai láew khráb|I’ve changed my mind.
+c_heart|คุณอยู่ในใจผมเสมอ|khun yùu nai jai phǒm sà-mǒe|You’re always in my heart.
+c_smile|เขายิ้มให้ผมทุกเช้า|káo yím hâi phǒm túg cháo|She smiles at me every morning.
+c_smile|ยิ้มอะไรอยู่คนเดียว|yím à-rai yùu khon-diaw|What are you smiling to yourself about?
+c_kind|ขอบคุณครับ ใจดีจัง|kòhb-khun khráb. jai-dee jang|Thank you. That’s so kind.
+c_kind|หาหมอใจดีให้หน่อย|hǎa mǒh jai-dee hâi nòi|Could you find me a nice, kind doctor?
+c_fierce|ครูคนนี้ดุมาก|kruu khon née dù mâag|This teacher’s very strict.
+c_fierce|ผมโดนแม่ดุ|phǒm dohn mâe dù|Mum told me off.
+c_hardworking|วันนี้ขยันจัง|wan-née kà-yǎn jang|You’re keen today.
+c_hardworking|ขยันเรียนหน่อยนะ|kà-yǎn rian nòi ná|Study hard, won’t you?
+c_lazy|ผมขี้เกียจออกกำลังกาย|phǒm kêe-gìad òhg-gam-lang-gaai|I’m too lazy to exercise.
+c_lazy|แมวผมขี้เกียจมาก|maew phǒm kêe-gìad mâag|My cat’s very lazy.
+c_intelligent|หมาตัวนี้ฉลาด|mǎa dtua née chà-làad|This is a clever dog.
+c_intelligent|ซื้อตอนลดราคา ฉลาดดี|súe dtohn lód raa-kaa, chà-làad dee|Buying it in the sale was smart.
+c_funny|หนังเรื่องนี้ไม่ตลกเลย|nǎng rûeang née mâi dtà-lòg loei|This film isn’t funny at all.
+c_funny|เล่าเรื่องตลกให้ฟังหน่อย|lâo-rûeang dtà-lòg hâi fang nòi|Tell me a funny story.
+c_polite|คำนี้สุภาพไหมครับ|kam née sù-pâab mái khráb|Is this word polite?
+c_polite|แต่งตัวสุภาพหน่อยนะ วันนี้ไปวัด|dtàeng dtua sù-pâab nòi ná. wan-née bpai wád|Dress respectably. We’re going to a temple today.
+c_cute|ลูกคุณน่ารักมาก|lûug khun nâa-rág mâag|Your little one’s adorable.
+c_cute|พนักงานที่นี่น่ารักทุกคน|pá-nág-ngaan têe-nêe nâa-rág túg khon|The staff here are all lovely.
+c_pretty|วิวตรงนี้สวยมาก|wiw dtrong-née sǔay mâag|The view from here is beautiful.
+c_pretty|กระเป๋าใบนี้สวยแต่แพง|grà-bpǎo bai née sǔay dtàe paeng|This bag’s pretty, but it’s expensive.
+c_character|ผมติดนิสัยนอนดึก|phǒm dtìd ní-sǎi nohn dùeg|I’ve got into the habit of going to bed late.
+c_character|เราสองคนนิสัยไม่เหมือนกัน|rao sǒng khon ní-sǎi mâi mǔean-gan|The two of us are very different people.
+c_looks|พี่น้องหน้าตาเหมือนกันมาก|pêe-nóhng nâa-dtaa mǔean-gan mâag|The brothers look very alike.
+c_looks|อาหารจานนี้หน้าตาน่ากิน|aa-hǎan jaan née nâa-dtaa nâa gin|This dish looks tasty.
+c_tall|ตึกนั้นสูงมาก|dtùeg nán sǔung mâag|That building’s very tall.
+c_tall|ค่าไฟเดือนนี้สูงจัง|kâa-fai duean née sǔung jang|This month’s electricity bill is really high.
+c_fat|แมวตัวนี้อ้วนมาก|maew dtua née ûan mâag|This cat’s very fat.
+c_fat|กลัวอ้วน เลยไม่กินข้าวเย็น|glua ûan, loei mâi gin kâaw-yen|I’m scared of getting fat, so I skip dinner.
+c_thin|ผอมไปแล้ว กินเยอะๆ|pǒhm bpai láew. gin yóe-yóe|You’re too thin. Eat up.
+c_thin|หมาตัวนี้ผอมมาก น่าสงสาร|mǎa dtua née pǒhm mâag, nâa sǒng-sǎan|This dog’s so thin, poor thing.
+c_old_age|ผมแก่กว่าเขาสองปี|phǒm gàe gwàa káo sǒng bpee|I’m two years older than him.
+c_old_age|แก่แล้วลืมง่าย|gàe láew luem ngâai|You forget things when you get old.
+c_rich|เพื่อนผมรวยมาก|pûean phǒm ruay mâag|My friend’s very rich.
+c_rich|ไม่ต้องรวยก็มีความสุขได้|mâi dtông ruay gôh mee kwaam-sùg dâai|You don’t have to be rich to be happy.
+c_crazy|เขาบ้าฟุตบอลมาก|káo bâa fúd-bon mâag|He’s football mad.
+c_crazy|ราคานี้บ้าไปแล้ว|raa-kaa née bâa bpai láew|That price is crazy.
+c_close|เพื่อนสนิทผมอยู่เชียงใหม่|pûean sà-nìd phǒm yùu chiang-mài|My best friend lives in Chiang Mai.
+c_close|ยังไม่ค่อยสนิทกัน|yang mâi kôi sà-nìd gan|We don’t know each other that well yet.
+c_big|ห้องใหญ่ดี|hôhng yài dee|It’s a nice big room.
+c_big|เสื้อตัวนี้ใหญ่ไปหน่อย|sûea dtua née yài bpai nòi|This shirt’s a bit big.
+c_small|ห้องเล็กแต่น่าอยู่|hôhng lég dtàe nâa yùu|It’s a small flat, but it’s a nice one to live in.
+c_small|ตัวหนังสือเล็กมาก อ่านไม่ออก|dtua nǎng-sǔe lég mâag, àan mâi òhg|The writing’s so small I can’t read it.
+c_long_length|คิวยาวมาก ไปร้านอื่นดีกว่า|kiw yaao mâag, bpai ráan ùen dee gwàa|The queue’s really long. Let’s go somewhere else.
+c_long_length|เล็บยาวแล้ว ต้องตัด|léb yaao láew. dtông dtàd|My nails are long. They need cutting.
+c_heavy|โต๊ะตัวนี้หนักมาก|dtó dtua née nàg mâag|This table’s very heavy.
+c_heavy|เช้านี้ฝนตกหนัก|cháo née fǒn dtòg nàg|It rained heavily this morning.
+c_new|ลองใหม่อีกที|lohng mài ìig tee|Try again.
+c_new|เขาเพิ่งซื้อรถใหม่|káo pôeng súe ród mài|She’s just bought a new car.
+c_old_thing|ตึกนี้เก่ามาก|dtùeg née gào mâag|This building’s very old.
+c_old_thing|เสื้อเก่าไม่ใส่แล้ว ให้เขาไปเถอะ|sûea gào mâi sài láew. hâi káo bpai tòe|Give away the old clothes you don’t wear.
+c_clean|แก้วนี้ไม่สะอาดครับ|gâew née mâi sà-àad khráb|This glass isn’t clean.
+c_clean|ร้านเล็กๆ แต่สะอาด|ráan lég-lég, dtàe sà-àad|It’s a little place, but it’s clean.
+c_dirty|มือสกปรก ไปล้างก่อน|mue sòg-gà-bpròg, bpai láang gòhn|Your hands are dirty. Go and wash them.
+c_dirty|อย่าใช้ผ้าผืนนี้ มันสกปรก|yàa chái pâa pǔen née, man sòg-gà-bpròg|Don’t use this cloth. It’s filthy.
+c_dry|พื้นยังไม่แห้ง ระวังลื่น|púen yang mâi hâeng, rá-wang lûen|The floor’s not dry yet. Mind you don’t slip.
+c_dry|ปากแห้งมาก|bpàag hâeng mâag|My lips are very dry.
+c_wide|ถนนไม่กว้าง ขับช้าๆ|tà-nǒn mâi gwâang, kàb cháa-cháa|The road isn’t wide. Drive slowly.
+c_wide|เตียงกว้างเท่าไหร่ครับ|dtiang gwâang tâo-rài khráb|How wide is the bed?
+c_narrow|ห้องแคบ วางโต๊ะไม่ได้|hôhng kâeb, waang dtó mâi dâai|The room’s too small for a table.
+c_narrow|ที่จอดรถแคบไป|têe-jòhd-ród kâeb bpai|The parking space is too tight.
+c_loud|พูดดังๆ หน่อยได้ไหมครับ|pûud dang-dang nòi dâai mái khráb|Could you speak up a bit?
+c_loud|ร้านนี้ดังมาก คนต่อคิวทุกวัน|ráan née dang mâag, khon dtòh kiw túg-wan|This place is famous. People queue every day.
+c_dark|มืดแล้ว กลับกันเถอะ|mûed láew. glàb gan tòe|It’s dark. Let’s head home.
+c_dark|ซอยนี้มืด อย่าเดินคนเดียว|soi née mûed, yàa doen khon-diaw|This street’s dark. Don’t walk down it alone.
+c_strange|รสชาติแปลกๆ นะ|ród-châad bplàeg-bplàeg ná|It tastes a bit odd.
+c_strange|เขาทำตัวแปลกๆ|káo tam dtua bplàeg-bplàeg|He’s acting strangely.
+`);
+// CONTENT ONLY. Two more sentences for each word in game/common2.js, so a review shows the word in new company. Row: word|Thai|romanised|English.
+(MORE.ex??=[]).push(`
+c_ordinary|รถติดแบบนี้เรื่องธรรมดา|ród-dtìd bàeb-née rûeang tam-má-daa|Traffic like this is perfectly normal.
+c_ordinary|วันธรรมดาคนไม่เยอะ|wan tam-má-daa khon mâi yóe|It isn’t busy on weekdays.
+c_special|เอาพิเศษชามหนึ่งครับ|ao pí-sàyd chaam nùeng khráb|One large bowl, please.
+c_special|วันนี้วันพิเศษ|wan-née wan pí-sàyd|Today’s a special day.
+c_clear|ใส่แว่นแล้วเห็นชัดขึ้น|sài wâen láew hěn chád kûen|I can see better with my glasses on.
+c_clear|คุณพูดไทยชัดมาก|khun pûud tai chád mâag|You speak very clear Thai.
+c_neat|ห้องเขาเรียบร้อยมาก|hôhng káo rîab-rói mâag|His room’s very neat.
+c_neat|จ่ายเงินเรียบร้อยแล้ว|jàai ngoen rîab-rói láew|It’s all paid for.
+c_dangerous|ขับรถเร็วอันตราย|kàb-ród reo an-dtà-raai|Driving fast is dangerous.
+c_dangerous|ซอยนี้กลางคืนอันตรายไหม|soi née glaang-kuen an-dtà-raai mái|Is this street dangerous at night?
+c_safe|ถึงบ้านปลอดภัยแล้ว|tǔeng bâan bplòhd-pai láew|I’m home safe.
+c_safe|ใส่หมวกกันน็อกปลอดภัยกว่า|sài mùag-gan-nóg bplòhd-pai gwàa|It’s safer with a helmet on.
+c_important|วันนี้มีประชุมสำคัญ|wan-née mee bprà-chum sǎm-kan|I’ve got an important meeting today.
+c_important|ไม่สำคัญหรอก|mâi sǎm-kan ròhg|It really doesn’t matter.
+c_necessary|จำเป็นไหมครับ|jam-bpen mái khráb|Is that necessary?
+c_necessary|เอาไปแค่ของที่จำเป็น|ao bpai kâe kǒhng têe jam-bpen|Just take what you need.
+c_few|กินน้อยจัง|gin nói jang|You eat so little.
+c_few|เขามีเวลาน้อย|káo mee way-laa nói|She doesn’t have much time.
+c_awful|อากาศแย่ ใส่หน้ากากด้วยนะ|aa-gàad yâe, sài nâa-gàag dûay ná|The air’s terrible. Wear a mask.
+c_awful|แย่แล้ว ลืมกระเป๋าเงิน|yâe láew. luem grà-bpǎo ngoen|Oh no, I’ve forgotten my wallet.
+c_ready_free|มีโต๊ะว่างไหมครับ|mee dtó wâang mái khráb|Do you have a free table?
+c_ready_free|ว่างเมื่อไหร่โทรมานะ|wâang mûea-rài toh maa ná|Ring me when you’re free.
+c_interesting|มีที่ไหนน่าสนใจบ้างครับ|mee têe-nǎi nâa-sǒn-jai bâang khráb|Is there anywhere interesting to see?
+c_interesting|งานนี้น่าสนใจดี|ngaan née nâa-sǒn-jai dee|This job sounds quite interesting.
+c_colour|มีกี่สีครับ|mee gèe sěe khráb|How many colours does it come in?
+c_colour|สีนี้ไม่ค่อยเหมาะกับผม|sěe née mâi kôi mòh gàb phǒm|This colour doesn’t really suit me.
+c_red|เอาเสื้อสีแดงตัวนั้นครับ|ao sûea sěe-daeng dtua nán khráb|I’ll take that red shirt.
+c_red|แกงแดงเผ็ดกว่าไหม|gaeng daeng pèd gwàa mái|Is the red curry hotter?
+c_white|แมวสีขาวของใคร|maew sěe-kǎaw kǒhng krai|Whose is the white cat?
+c_white|ผ้าปูที่นอนสีขาวซักยาก|pâa bpuu têe-nohn sěe-kǎaw ság yâag|White sheets are hard to keep clean.
+c_black|กาแฟดำแก้วหนึ่งครับ|gaa-fae dam gâew nùeng khráb|One black coffee, please.
+c_black|รถสีดำร้อนมาก|ród sěe dam róhn mâag|Black cars get really hot.
+c_green|แกงเขียวเผ็ดไหม|gaeng kǐaw pèd mái|Is the green curry spicy?
+c_green|กระเป๋าสีเขียวสวยดี|grà-bpǎo sěe kǐaw sǔay dee|The green bag’s nice.
+c_yellow|แท็กซี่สีเขียวเหลือง|tág-sêe sěe kǐaw lǔeang|It’s a green and yellow taxi.
+c_yellow|เสื้อเหลืองตัวนั้นราคาเท่าไหร่|sûea lǔeang dtua nán raa-kaa tâo-rài|How much is that yellow shirt?
+c_skyblue|ผมหาเสื้อสีฟ้าอยู่|phǒm hǎa sûea sěe fáa yùu|I’m looking for a light blue shirt.
+c_skyblue|ห้องนี้ทาสีฟ้า|hôhng née taa sěe fáa|This room’s painted light blue.
+c_pink|ร้านนี้ทาสีชมพูทั้งร้าน|ráan née taa sěe-chom-puu táng ráan|The whole shop’s painted pink.
+c_pink|มีสีชมพูไหมครับ|mee sěe-chom-puu mái khráb|Do you have it in pink?
+c_grey|ท้องฟ้าสีเทา ฝนจะตกแล้ว|tóhng fáa sěe tao, fǒn jà dtòg láew|The sky’s grey. It’s about to rain.
+c_grey|แมวสีเทาตัวนั้นน่ารัก|maew sěe tao dtua nán nâa-rág|That grey cat’s cute.
+c_purple|รถไฟฟ้าสายสีม่วงไปไหน|ród-fai-fáa sǎai sěe mûang bpai nǎi|Where does the Purple Line go?
+c_purple|ดอกไม้สีม่วงสวยดี|dòhg-mái sěe mûang sǔay dee|The purple flowers are pretty.
+c_gold|เขาใส่ทองเส้นใหญ่|káo sài tohng sên yài|He’s wearing a big gold chain.
+c_gold|วันนี้ทองราคาขึ้น|wan-née tohng raa-kaa kûen|The price of gold’s gone up today.
+c_tenthousand|ค่าซ่อมหมื่นกว่าบาท|kâa sôhm mùen gwàa bàad|The repair cost over ten thousand baht.
+c_tenthousand|เครื่องนี้ราคาสองหมื่น|krûeang née raa-kaa sǒng mùen|This one’s twenty thousand.
+c_hundredthousand|เก็บเงินได้หนึ่งแสนแล้ว|gèb ngoen dâai nùeng sǎen láew|I’ve saved a hundred thousand.
+c_hundredthousand|ค่าผ่าตัดเป็นแสน|kâa pàa-dtàd bpen sǎen|The operation costs a hundred thousand or more.
+c_million|ถ้าได้ล้านหนึ่งจะทำอะไร|tâa dâai láan nùeng jà tam à-rai|What would you do with a million?
+c_million|บ้านแถวนี้หลายล้าน|bâan tǎew-née lǎai láan|Houses round here cost several million.
+c_pair|ถุงเท้าสามคู่ร้อย|tǔng-táao sǎam kûu rói|Socks are three pairs for a hundred.
+c_pair|คู่นี้แต่งงานกันแล้ว|kûu née dtàeng-ngaan gan láew|This couple’s married.
+c_style|ทำแบบนี้ถูกไหม|tam bàeb-née tùug mái|Am I doing it right like this?
+c_style|ผมชอบแบบเก่ามากกว่า|phǒm chôhb bàeb gào mâag gwàa|I prefer the old style.
+c_modelgen|เราเรียนรุ่นเดียวกัน|rao rian rûn diaw gan|We were in the same year at school.
+c_modelgen|รุ่นนี้ยังมีอะไหล่ไหมครับ|rûn née yang mee à-lài mái khráb|Can you still get parts for this model?
+c_pieceof|เค้กชิ้นนี้ใหญ่ไป|kég chín née yài bpai|This slice of cake’s too big.
+c_pieceof|ขออีกชิ้นได้ไหม|kǒh ìig chín dâai mái|Could I have another piece?
+c_dot|นัดเจอจุดเดิมนะ|nád joe jùd doem ná|Let’s meet at the usual spot.
+c_dot|เสื้อมีจุดดำเล็กๆ|sûea mee jùd dam lég-lég|There’s a small black spot on the shirt.
+c_decide|ตัดสินใจหรือยังว่าจะไปไหน|dtàd-sǐn-jai rǔe yang wâa jà bpai nǎi|Have you decided where to go?
+c_decide|ให้เขาตัดสินใจเอง|hâi káo dtàd-sǐn-jai ayng|Let her decide for herself.
+c_intend|ผมตั้งใจจะไปตั้งแต่เมื่อวาน|phǒm dtâng-jai jà bpai dtâng-dtàe mûea-waan|I’ve been meaning to go since yesterday.
+c_intend|เขาตั้งใจเรียนมาก|káo dtâng-jai rian mâag|She takes her studies seriously.
+c_tryhard|พยายามแล้ว แต่ทำไม่ได้|pá-yaa-yaam láew, dtàe tam mâi dâai|I tried, but I couldn’t do it.
+c_tryhard|พยายามอีกนิดเดียวก็ได้แล้ว|pá-yaa-yaam ìig níd-diaw gôh dâai láew|One more push and you’ll have it.
+c_hope|หวังว่าจะเจอกันอีกนะครับ|wǎng wâa jà joe gan ìig ná khráb|I hope we’ll meet again.
+c_hope|อย่าหวังมากนะ|yàa wǎng mâag ná|Don’t get your hopes up.
+c_believe|เชื่อผมเถอะ|chûea phǒm tòe|Trust me.
+c_believe|เขาไม่เชื่อที่ผมพูด|káo mâi chûea têe phǒm pûud|She doesn’t believe what I say.
+c_interested|สนใจตัวไหนคะ|sǒn-jai dtua nǎi khá|Which one are you interested in?
+c_interested|ผมสนใจอาหารไทยมาก|phǒm sǒn-jai aa-hǎan tai mâag|I’m very interested in Thai food.
+c_require|ไม่ต้องการถุงครับ|mâi dtông-gaan tǔng khráb|I don’t need a bag.
+c_require|เขาต้องการคนช่วย|káo dtông-gaan khon chûay|He needs someone to help.
+c_oughtto|ไม่ควรกินก่อนนอน|mâi kuan gin gòhn nohn|You shouldn’t eat before bed.
+c_oughtto|ผมควรทำยังไงดี|phǒm kuan tam yang-ngai dee|What should I do?
+c_agreedeal|ตกลงจะไปไหม|dtòg-long jà bpai mái|So are you coming, then?
+c_agreedeal|ตกลงกันแล้วว่าไปวันเสาร์|dtòg-long gan láew wâa bpai wan-sǎo|We’ve agreed to go on Saturday.
+c_chance|ยังไม่มีโอกาสได้คุยกันเลย|yang mâi mee oh-gàad dâai kui gan loei|We haven’t had a chance to talk yet.
+c_chance|โอกาสดีแบบนี้หายาก|oh-gàad dee bàeb-née hǎa yâag|Chances like this don’t come along often.
+c_problem|ไม่มีปัญหาครับ|mâi mee bpan-hǎa khráb|No problem.
+c_problem|แอร์มีปัญหาอีกแล้ว|ae mee bpan-hǎa ìig láew|The air con’s playing up again.
+c_idea|เป็นความคิดของใคร|bpen kwaam-kíd kǒhng krai|Whose idea was it?
+c_idea|ผมชอบความคิดนี้|phǒm chôhb kwaam-kíd née|I like this idea.
+c_certainly|ยังไม่แน่นอนครับ|yang mâi nâe-nohn khráb|It’s not certain yet.
+c_certainly|แน่นอนอยู่แล้ว|nâe-nohn yùu láew|Of course.
+c_yesright|คุณมาจากอังกฤษใช่ไหม|khun maa jàag ang-grìd châi mái|You’re from England, aren’t you?
+c_yesright|ไม่ใช่อันนี้ครับ|mâi châi an-née khráb|Not this one.
+c_suit|ร้านนี้เหมาะกับเด็ก|ráan née mòh gàb dèg|This place is good for children.
+c_suit|รองเท้าคู่นี้ไม่เหมาะใส่วิ่ง|rohng-táao kûu née mâi mòh sài wîng|These shoes aren’t right for running.
+c_missout|ผมพลาดเอง ขอโทษครับ|phǒm plâad ayng, kǒh-tôhd khráb|It was my slip. Sorry.
+c_missout|พลาดรถไฟไปนาทีเดียว|plâad ród-fai bpai naa-tee diaw|I missed the train by one minute.
+c_guess|ลองเดาดูสิ|lohng dao duu sì|Have a guess.
+c_guess|ไม่รู้ก็เดาไปก่อน|mâi rúu gôh dao bpai gòhn|If you don’t know, just guess for now.
+c_bychance|บังเอิญจัง ผมก็อยู่ซอยนี้|bang-oen jang, phǒm gôh yùu soi née|What a coincidence. I live in this street too.
+c_bychance|เจอร้านนี้โดยบังเอิญ|joe ráan née doi bang-oen|I found this place by chance.
+c_lucky|โชคดีนะครับ|chôhg-dee ná khráb|Good luck.
+c_lucky|วันนี้โชคดีได้ที่นั่ง|wan-née chôhg-dee dâai têe-nâng|I was lucky to get a seat today.
+c_givein|แม่ไม่ยอมให้ไป|mâe mâi yohm hâi bpai|Mum won’t let me go.
+c_givein|ผมยอมแล้ว|phǒm yohm láew|I give up.
+c_forbid|ในนี้ห้ามถ่ายรูป|nai née hâam tàai-rûub|No photos in here.
+c_forbid|หมอห้ามกินของทอด|mǒh hâam gin kǒhng tôhd|The doctor’s banned fried food.
+c_really_infact|ที่จริงเขามาถึงก่อนผม|têe-jing káo maa tǔeng gòhn phǒm|She actually got here before me.
+c_really_infact|ที่จริงไม่ต้องซื้อก็ได้|têe-jing mâi dtông súe gôh-dâai|You don’t actually have to buy one.
+c_do|เย็นนี้ผมทำกับข้าวเอง|yen née phǒm tam gàb-kâaw ayng|I’m cooking this evening.
+c_do|วันนี้ไม่ได้ทำอะไรเลย|wan-née mâi dâai tam à-rai loei|I haven’t done a thing today.
+c_play|เด็กๆ ออกไปเล่นข้างนอก|dèg-dèg òhg bpai lên kâang-nôhg|The kids have gone out to play.
+c_play|ผมพูดเล่น|phǒm pûud lên|I’m only joking.
+c_stop|ฝนหยุดแล้ว ไปกันเถอะ|fǒn yùd láew. bpai gan tòe|The rain’s stopped. Let’s go.
+c_stop|เขาหยุดวันจันทร์|káo yùd wan jan|She has Mondays off.
+c_stay|พักก่อนไหม|pág gòhn mái|Shall we take a break?
+c_stay|ขอพักห้านาทีนะ|kǒh pág hâa naa-tee ná|I’m taking five minutes’ rest.
+c_wait|รอใครอยู่ครับ|roh krai yùu khráb|Who are you waiting for?
+c_wait|ไม่ต้องรอผม กินก่อนเลย|mâi dtông roh phǒm, gin gòhn loei|Don’t wait for me. Start eating.
+c_meet|เจอกุญแจแล้ว|joe gun-jae láew|I’ve found the key.
+c_meet|เมื่อวานเจอเขาที่ตลาด|mûea-waan joe káo têe dtà-làad|I saw her at the market yesterday.
+c_sing|ผมร้องเพลงไม่เป็น|phǒm róhng-playng mâi bpen|I can’t sing.
+c_sing|ไปร้องเพลงกันไหม|bpai róhng-playng gan mái|Shall we go and sing karaoke?
+c_song|ขอเพลงช้าๆ หน่อย|kǒh playng cháa-cháa nòi|Put on something slow.
+c_song|ผมเรียนไทยจากเพลง|phǒm rian tai jàag playng|I learn Thai from songs.
+c_dance|ผมเต้นไม่เป็น|phǒm dtên mâi bpen|I can’t dance.
+c_dance|เด็กๆ กำลังเต้นอยู่หน้าทีวี|dèg-dèg gam-lang dtên yùu nâa tee-wee|The kids are dancing in front of the TV.
+c_film|หนังเรื่องนี้ยาวไปหน่อย|nǎng rûeang née yaao bpai nòi|This film’s a bit long.
+c_film|กระเป๋าหนังแพงกว่า|grà-bpǎo nǎng paeng gwàa|Leather bags cost more.
+c_drama|ละครจบแล้วเหรอ|lá-kohn jòb láew rǒe|Is the drama over already?
+c_drama|ผมดูละครฝึกฟังไทย|phǒm duu lá-kohn fùeg fang tai|I watch dramas to practise listening to Thai.
+c_makecause|อะไรทำให้เปลี่ยนใจ|à-rai tam-hâi bplìan jai|What made you change your mind?
+c_makecause|ชาทำให้นอนไม่หลับ|chaa tam-hâi nohn-mâi-làb|Tea keeps me awake.
+c_raise|มื้อนี้ผมเลี้ยงครับ|múe née phǒm líang khráb|This one’s on me.
+c_raise|เลี้ยงลูกคนเดียวเหนื่อยมาก|líang lûug khon-diaw nùeay mâag|Bringing up a child alone is exhausting.
+c_give_up_trick|เขาแกล้งหลับ|káo glâeng làb|He’s pretending to be asleep.
+c_give_up_trick|แกล้งผมหรือเปล่า|glâeng phǒm rǔe bplào|Are you pulling my leg?
+c_hide|ซ่อนกุญแจไว้ไหน|sôhn gun-jae wái nǎi|Where did you hide the key?
+c_hide|เด็กๆ ซ่อนขนมไว้|dèg-dèg sôhn kà-nǒm wái|The kids have hidden the sweets.
+c_secretly|ผมแอบได้ยินมา|phǒm àeb dâai-yin maa|I happened to overhear it.
+c_secretly|แอบชอบเขาเหรอ|àeb chôhb káo rǒe|Do you secretly fancy him?
+c_hug|เขากอดลูกก่อนไปทำงาน|káo gòhd lûug gòhn bpai tam-ngaan|She hugs her child before work.
+c_hug|หมอนนี้กอดสบาย|mǒhn née gòhd sà-baai|This pillow’s nice to hug.
+c_money|เงินไม่พอครับ|ngoen mâi poh khráb|I haven’t got enough money.
+c_money|เขาใช้เงินเก่ง|káo chái ngoen gèng|She’s good at spending money.
+c_price|ราคานี้รวมค่าส่งไหม|raa-kaa née ruam kâa sòng mái|Does this price include delivery?
+c_price|ราคาไม่แพง แต่ของดี|raa-kaa mâi paeng, dtàe kǒhng dee|It’s good quality and not expensive.
+c_costof|ใครจ่ายค่าอาหาร|krai jàai kâa aa-hǎan|Who’s paying for the food?
+c_costof|ค่าแท็กซี่ร้อยห้าสิบ|kâa tág-sêe rói hâa-sìb|The taxi was a hundred and fifty.
+c_include|ค่าห้องรวมค่าน้ำไหม|kâa hôhng ruam kâa-náam mái|Is water included in the rent?
+c_include|รวมผมด้วยเป็นห้าคน|ruam phǒm dûay bpen hâa khon|That’s five people, counting me.
+c_increase|เพิ่มข้าวเท่าไหร่ครับ|pôem kâaw tâo-rài khráb|How much is extra rice?
+c_increase|ค่าเช่าเพิ่มขึ้นทุกปี|kâa-châo pôem kûen túg bpee|The rent goes up every year.
+c_debt|จ่ายหนี้หมดแล้ว|jàai nêe mòd láew|I’ve paid off my debts.
+c_debt|ผมไม่ชอบเป็นหนี้|phǒm mâi chôhb bpen nêe|I don’t like owing money.
+c_savemoney|รถคันนี้ประหยัดน้ำมัน|ród kan née bprà-yàd nám-man|This car’s cheap to run.
+c_savemoney|ทำกินเองประหยัดกว่า|tam gin ayng bprà-yàd gwàa|It’s cheaper to cook for yourself.
+c_present|เปิดของขวัญเลย|bpòed kǒhng-kwǎn loei|Go on, open your present.
+c_present|ของขวัญวันเกิดปีนี้อยากได้อะไร|kǒhng-kwǎn wan-gòed bpee née yàag dâai à-rai|What do you want for your birthday this year?
+c_clothes|เสื้อผ้าร้านนี้ถูกดี|sûea-pâa ráan née tùug dee|The clothes here are nice and cheap.
+c_clothes|เก็บเสื้อผ้าเข้าตู้ด้วย|gèb sûea-pâa kâo dtûu dûay|Put your clothes away in the wardrobe.
+c_dog|หมาข้างบ้านเห่าทั้งคืน|mǎa kâang bâan hào táng kuen|Next door’s dog barked all night.
+c_dog|ผมพาหมาไปเดินเล่น|phǒm paa mǎa bpai doen lên|I’m taking the dog for a walk.
+c_cat|แมวไม่ยอมกินข้าว|maew mâi yohm gin kâaw|The cat won’t eat.
+c_cat|เลี้ยงแมวกี่ตัว|líang maew gèe dtua|How many cats have you got?
+c_bird|มีนกอยู่บนระเบียง|mee nóg yùu bon rá-biang|There’s a bird on the balcony.
+c_bird|นกตัวนี้สีสวยมาก|nóg dtua née sěe sǔay mâag|This bird’s a beautiful colour.
+c_animal|ลูกผมชอบสัตว์ทุกอย่าง|lûug phǒm chôhb sàd túg yàang|My child loves all animals.
+c_animal|พาเด็กไปดูสัตว์|paa dèg bpai duu sàd|I’m taking the kids to see the animals.
+c_ghost|เขาบอกว่าบ้านนั้นมีผี|káo bòhg wâa bâan nán mee pěe|They say that house is haunted.
+c_ghost|อย่าเล่าเรื่องผีตอนดึก|yàa lâo-rûeang pěe dtohn dùeg|Don’t tell ghost stories late at night.
+c_bite|โดนยุงกัดทั้งตัว|dohn yung gàd táng dtua|I’ve been bitten all over by mosquitoes.
+c_bite|อย่ากัดเล็บ|yàa gàd léb|Don’t bite your nails.
+c_weather|อากาศเปลี่ยน ระวังไม่สบาย|aa-gàad bplìan, rá-wang mâi sà-baai|The weather’s changing. Mind you don’t get ill.
+c_weather|อากาศในห้องไม่ดีเลย|aa-gàad nai hôhng mâi dee loei|The air in this room’s terrible.
+c_sunshine|อย่ายืนกลางแดด|yàa yuen glaang dàed|Don’t stand out in the sun.
+c_sunshine|เอาผ้าไปตากแดด|ao pâa bpai dtàag dàed|Hang the washing out in the sun.
+c_wind|ลมแรง ปิดหน้าต่างหน่อย|lom raeng, bpìd nâa-dtàang nòi|It’s windy. Could you close the window?
+c_wind|ยางไม่มีลม|yaang mâi mee lom|The tyre’s flat.
+c_firelight|เมื่อคืนไฟดับ|mûea-kuen fai dàb|There was a power cut last night.
+c_firelight|ไฟไหม้ตึกนั้น|fai mâi dtùeg nán|That building’s on fire.
+c_world|เขาไปเที่ยวมารอบโลก|káo bpai tîaw maa rôhb lôhg|He’s travelled all round the world.
+c_world|โลกร้อนขึ้นทุกปี|lôhg róhn kûen túg bpee|The world’s getting hotter every year.
+c_life|เขามีชีวิตง่ายๆ|káo mee chee-wíd ngâai-ngâai|He lives a simple life.
+c_life|ผมไม่เคยกินแบบนี้ในชีวิต|phǒm mâi koei gin bàeb-née nai chee-wíd|I’ve never eaten anything like this in my life.
+c_and|เขาพูดไทยและอังกฤษได้|káo pûud tai láe ang-grìd dâai|She speaks Thai and English.
+c_and|ร้านนี้ขายผักและผลไม้|ráan née kǎai pàg láe pǒn-lá-mái|This shop sells fruit and vegetables.
+c_inorderto|ผมเรียนไทยเพื่อคุยกับเพื่อนบ้าน|phǒm rian tai pûea kui gàb pûean-bâan|I’m learning Thai so I can talk to my neighbours.
+c_inorderto|ผมตื่นเช้าเพื่อไปวิ่ง|phǒm dtùen cháo pûea bpai wîng|I get up early to go running.
+c_meantfor|อันนี้สำหรับคุณ|an-née sǎm-ràb khun|This is for you.
+c_meantfor|ห้องนี้เล็กไปสำหรับสามคน|hôhng née lég bpai sǎm-ràb sǎam khon|This room’s too small for three.
+c_about|เขาถามเกี่ยวกับงานใหม่|káo tǎam gìaw-gàb ngaan mài|She asked about my new job.
+c_about|ผมไม่รู้อะไรเกี่ยวกับรถเลย|phǒm mâi rúu à-rai gìaw-gàb ród loei|I don’t know anything about cars.
+c_apartfrom|ทุกคนมาแล้ว นอกจากพี่นิด|túg khon maa láew, nôhg-jàag pêe níd|Everyone’s here except Níd.
+c_apartfrom|ผมว่างทุกวันนอกจากวันอาทิตย์|phǒm wâang túg-wan nôhg-jàag wan-aa-tíd|I’m free every day apart from Sunday.
+c_forexample|เช่นอะไรบ้างครับ|chên à-rai bâang khráb|Such as what?
+c_forexample|แพ้อาหารทะเล เช่น กุ้ง ปู|páe aa-hǎan tá-lay, chên gûng, bpuu|I’m allergic to seafood, such as prawns and crab.
+c_eachone|แต่ละคนชอบไม่เหมือนกัน|dtàe-lá khon chôhb mâi mǔean-gan|Everyone likes different things.
+c_eachone|ค่าไฟแต่ละเดือนประมาณพันหนึ่ง|kâa-fai dtàe-lá duean bprà-maan pan nùeng|The electricity’s about a thousand each month.
+c_some|บางคนไม่กินเนื้อ|baang khon mâi gin núea|Some people don’t eat beef.
+c_some|บางร้านรับแต่เงินสด|baang ráan ráb dtàe ngoen-sòd|Some shops only take cash.
+c_insteadof|ใครไปแทนผมได้บ้าง|krai bpai taen phǒm dâai bâang|Who could go in my place?
+c_insteadof|ไม่มีมะนาว ใช้มะขามแทน|mâi mee má-naao, chái má-kǎam taen|There’s no lime, so use tamarind instead.
+c_fairly|วันนี้ค่อนข้างยุ่งครับ|wan-née kôhn-kâang yûng khráb|I’m fairly busy today.
+c_fairly|ค่อนข้างแพงนะ ร้านนี้|kôhn-kâang paeng ná. ráan née|This place is quite expensive.
+c_hardly|เหนื่อยจนแทบเดินไม่ไหว|nùeay jon tâeb doen mâi wǎi|I’m so tired I can hardly walk.
+c_hardly|อาทิตย์นี้แทบไม่มีเวลาเลย|aa-tíd née tâeb mâi mee way-laa loei|I’ve had hardly any time this week.
+c_atleast|ต้องรออย่างน้อยครึ่งชั่วโมง|dtông roh yàang-nói krûeng chûa-mohng|You’ll have to wait at least half an hour.
+c_atleast|โทรมาบอกอย่างน้อยก็ยังดี|toh maa bòhg yàang-nói gôh yang dee|You could at least have rung to tell me.
+c_onlyone|ผมอยู่คนเดียว|phǒm yùu khon-diaw|I live alone.
+c_onlyone|กินคำเดียวหมด|gin kam diaw mòd|I finished it in one mouthful.
+c_regular|เขามากินที่นี่เป็นประจำ|káo maa gin têe-nêe bpen bprà-jam|She eats here regularly.
+c_regular|รถเมล์สายนี้ผมนั่งประจำ|ród-may sǎai née phǒm nâng bprà-jam|I take this bus regularly.
+c_sameasbefore|เขายังอยู่ที่เดิม|káo yang yùu têe doem|She still lives in the same place.
+c_sameasbefore|เจอกันร้านเดิมนะ|joe gan ráan doem ná|See you at the usual place.
+c_howmuch|ค่ารถไปสนามบินเท่าไหร่|kâa ród bpai sà-nǎam-bin tâo-rài|How much is the fare to the airport?
+c_howmuch|ต้องจ่ายเพิ่มเท่าไหร่ครับ|dtông jàai pôem tâo-rài khráb|How much more do I need to pay?
+c_what|นี่อะไรครับ|nêe à-rai khráb|What’s this?
+c_what|ไม่มีอะไรครับ|mâi mee à-rai khráb|It’s nothing.
+c_where|ซื้อมาจากที่ไหน|súe maa jàag têe-nǎi|Where did you buy it?
+c_where|พรุ่งนี้ไม่ไปที่ไหนเลย|prûng-née mâi bpai têe-nǎi loei|I’m not going anywhere tomorrow.
+c_which|คนไหนเป็นพี่|khon nǎi bpen pêe|Which one’s the older one?
+c_which|ไปวันไหนก็ได้|bpai wan nǎi gôh-dâai|We can go any day.
+c_who|ไปกับใครครับ|bpai gàb krai khráb|Who are you going with?
+c_who|มีใครเห็นกระเป๋าผมไหม|mee krai hěn grà-bpǎo phǒm mái|Has anyone seen my bag?
+c_when|มาถึงเมื่อไหร่|maa tǔeng mûea-rài|When did you get here?
+c_when|ว่างเมื่อไหร่ก็โทรมา|wâang mûea-rài gôh toh maa|Ring whenever you’re free.
+c_how|เป็นยังไงบ้างครับ|bpen yang-ngai bâang khráb|How are things?
+c_how|คำนี้เขียนยังไง|kam née kǐan yang-ngai|How do you write this word?
+c_it|เอามันออกไปได้ไหม|ao man òhg bpai dâai mái|Can you get it out of here?
+c_it|มันไม่ได้แพงขนาดนั้น|man mâi dâai paeng kà-nàad-nán|It’s not that expensive.
+c_carryon|แล้วไปไหนต่อ|láew bpai nǎi dtòh|Where are you off to next?
+c_carryon|พรุ่งนี้ค่อยคุยต่อ|prûng-née kôi kui dtòh|Let’s carry on talking tomorrow.
+c_tii|ร้านที่เปิดดึกอยู่ไหน|ráan têe bpòed dùeg yùu nǎi|Where’s a shop that opens late?
+c_tii|วันที่สองสนุกกว่า|wan têe sǒng sà-nùg gwàa|The second day was more fun.
+c_kohngof|รถของเขาสีแดง|ród kǒhng káo sěe-daeng|His car’s red.
+c_kohngof|ห้องนี้เป็นของใคร|hôhng née bpen kǒhng krai|Whose room is this?
+c_nii|ผมชอบเสื้อตัวนี้|phǒm chôhb sûea dtua née|I like this shirt.
+c_nii|ปีนี้ร้อนมาก|bpee née róhn mâag|It’s very hot this year.
+c_nan|คนนั้นเป็นเพื่อนผม|khon nán bpen pûean phǒm|That person’s a friend of mine.
+c_nan|วันนั้นฝนตกทั้งวัน|wan nán fǒn dtòg táng wan|It rained all that day.
+c_nanthat|นั่นไง รถมาแล้ว|nân ngai, ród maa láew|There it is. The bus is coming.
+c_nanthat|นั่นบ้านผมครับ|nân bâan phǒm khráb|That’s my house.
+c_niihere|นี่ราคาเท่าไหร่|nêe raa-kaa tâo-rài|How much is this?
+c_niihere|นี่ไง เจอแล้ว|nêe ngai, joe láew|Here it is. I’ve found it.
+c_wasay|รู้ไหมว่าเขาอยู่ไหน|rúu mái wâa káo yùu nǎi|Do you know where she is?
+c_wasay|ป้ายเขียนว่าห้ามจอด|bpâai kǐan wâa hâam jòhd|The sign says no parking.
+c_kue|คนนั้นคือครูผม|khon nán kue kruu phǒm|That’s my teacher.
+c_kue|คือ ผมลืมกระเป๋าเงินครับ|kue, phǒm luem grà-bpǎo ngoen khráb|The thing is, I’ve forgotten my wallet.
+c_suanasfor|ส่วนนี้เก็บไว้กินพรุ่งนี้|sùan née gèb wái gin prûng-née|Keep this part for tomorrow.
+c_suanasfor|เอาแค่ส่วนของผมก็พอ|ao kâe sùan kǒhng phǒm gôh poh|I’ll just take my share.
+c_tangwhole|ปวดทั้งตัวเลย|bpùad táng dtua loei|I ache all over.
+c_tangwhole|ทั้งสองร้านอร่อยเหมือนกัน|táng sǒng ráan à-ròi mǔean-gan|Both places are equally good.
+c_dtohn|โทรมาตอนไหนก็ได้|toh maa dtohn nǎi gôh-dâai|Ring any time.
+c_dtohn|ตอนเขามา ผมไม่อยู่|dtohn káo maa, phǒm mâi yùu|I was out when she came.
+c_puag|พวกเขาเป็นใคร|pûag káo bpen krai|Who are they?
+c_puag|พวกนี้ลดครึ่งราคา|pûag née lód krûeng raa-kaa|These are half price.
+c_tangtii|ทั้งที่กินแล้ว_ก็ยังหิวอยู่|táng-têe gin láew gôh yang hǐu yùu|I’ve eaten, and I’m still hungry.
+c_tangtii|เขาไม่ใส่หมวกทั้งที่แดดแรง|káo mâi sài mùag táng-têe dàed raeng|She isn’t wearing a hat, though the sun’s so strong.
+c_peua|ซื้อข้าวเผื่อผมด้วยนะ|súe kâaw pùea phǒm dûay ná|Get me some food too, would you?
+c_peua|เผื่อเวลารถติดด้วย|pùea way-laa ród-dtìd dûay|Allow extra time for traffic.
+c_yaang|ผมชอบทุกอย่างที่นี่|phǒm chôhb túg yàang têe-nêe|I like everything here.
+c_yaang|อย่าพูดอย่างนั้น|yàa pûud yàang-nán|Don’t talk like that.
+c_an|เอาสองอันครับ|ao sǒng an khráb|I’ll take two.
+c_an|อันนั้นสวยกว่า|an nán sǔay gwàa|That one’s nicer.
+c_sag|อยากไปญี่ปุ่นสักครั้ง|yàag bpai yêe-bpùn sàg kráng|I’d like to go to Japan just once.
+c_sag|รอสักครู่นะครับ|roh sàg-krûu ná khráb|Just a moment, please.
+c_laper|วันละร้อยบาท|wan lá rói bàad|It’s a hundred baht a day.
+c_laper|เอาอย่างละหนึ่งครับ|ao yàang lá nùeng khráb|One of each, please.
+c_teelaone|พูดทีละคนนะ|pûud tee-lá khon ná|One at a time, please.
+c_teelaone|กินทีละนิด|gin tee-lá níd|Eat a little at a time.
+c_taonan|ผมแค่ถามเท่านั้น|phǒm kâe tǎam tâo-nán|I was only asking.
+c_taonan|เหลือสองที่เท่านั้น|lǔea sǒng têe tâo-nán|There are only two places left.
+c_ja|ผมจะรอตรงนี้|phǒm jà roh dtrong-née|I’ll wait here.
+c_ja|จะเอาอะไรเพิ่มไหม|jà ao à-rai pôem mái|Do you want anything else?
+c_dai|ผมกินเผ็ดไม่ได้|phǒm gin pèd mâi dâai|I can’t eat spicy food.
+c_dai|เมื่อวานไม่ได้ไปทำงาน|mûea-waan mâi dâai bpai tam-ngaan|I didn’t go to work yesterday.
+c_gan|เขาไม่คุยกันแล้ว|káo mâi kui gan láew|They’re not speaking any more.
+c_gan|ช่วยกันทำเร็วกว่า|chûay gan tam reo gwàa|It’s quicker if we do it together.
+c_donehappen|ระวังโดนหลอก|rá-wang dohn lòhg|Mind you don’t get tricked.
+c_donehappen|เขาโดนหัวหน้าว่า|káo dohn hǔa-nâa wâa|He got told off by his boss.
+c_ayng|เขาซ่อมเองได้|káo sôhm ayng dâai|She can fix it herself.
+c_ayng|ร้อยเดียวเอง|rói diaw ayng|It’s only a hundred.
+c_duay|ขอน้ำแข็งด้วยครับ|kǒh nám-kǎeng dûay khráb|And some ice, please.
+c_duay|ปิดแอร์ด้วยนะ|bpìd ae dûay ná|Turn the air con off, would you?
+c_laewalready|เขาหลับแล้ว|káo làb láew|He’s asleep now.
+c_laewalready|ไม่เอาแล้วครับ|mâi ao láew khráb|I don’t want any more.
+c_naaworth|อากาศแบบนี้น่านอน|aa-gàad bàeb-née nâa nohn|This weather makes you want to stay in bed.
+c_naaworth|ที่นี่น่าอยู่มาก|têe-nêe nâa yùu mâag|This is a lovely place to live.
+c_ying|ยิ่งพูดเขายิ่งโกรธ|yîng pûud káo yîng gròhd|The more you say, the angrier he gets.
+c_ying|ยิ่งเร็วยิ่งดี|yîng reo yîng dee|The sooner the better.
+c_maedtae|เขาไม่พูดแม้แต่คำเดียว|káo mâi pûud máe-dtàe kam diaw|He didn’t say a single word.
+c_maedtae|แม้แต่น้ำก็ไม่มี|máe-dtàe náam gôh mâi mee|There isn’t even any water.
+c_maiask|คุณกินผักชีไหม|khun gin pàg-chee mái|Do you eat coriander?
+c_maiask|อยากไปด้วยไหม|yàag bpai dûay mái|Do you want to come too?
+c_bplaoornot|เปล่าครับ ไม่ได้โกรธ|bplào khráb. mâi dâai gròhd|No, I’m not angry.
+c_bplaoornot|ขอน้ำเปล่าขวดหนึ่งครับ|kǒh nám-bplào kùad nùeng khráb|A bottle of water, please.
+c_baang|ต้องใช้อะไรบ้าง|dtông chái à-rai bâang|What do I need?
+c_baang|พักบ้างนะ|pág bâang ná|Take a break now and then.
+c_na|อร่อยนะ ลองดู|à-ròi ná. lohng duu|It’s good, you know. Try it.
+c_na|เมื่อกี้พูดว่าอะไรนะครับ|mûea-gêe pûud wâa à-rai ná khráb|Sorry, what did you say just now?
+c_lawhatabout|แล้วข้าวล่ะ เอาไหม|láew kâaw lâ, ao mái|What about rice? Do you want some?
+c_lawhatabout|ทำไมล่ะ|tam-mai lâ|Why’s that?
+c_si|ชอบสิ|chôhb sì|Of course I like it.
+c_si|ลองถามเขาสิ|lohng tǎam káo sì|Go on, ask her.
+c_toelets|นอนเถอะ ดึกแล้ว|nohn tòe, dùeg láew|Go to sleep. It’s late.
+c_toelets|พักก่อนเถอะ หน้าซีดแล้ว|pág gòhn tòe, nâa sêed láew|Have a rest. You look pale.
+c_jangso|คิดถึงจัง|kíd-tǔeng jang|I miss you so much.
+c_jangso|เร็วจัง เสร็จแล้วเหรอ|reo jang, sèd láew rǒe|That was quick. Have you finished?
+c_gohdai|ถ้าไม่ว่าง ไม่ต้องมาก็ได้|tâa mâi wâang, mâi dtông maa gôh-dâai|You don’t have to come if you’re busy.
+c_gohdai|ก็ได้ ไปก็ไป|gôh-dâai, bpai gôh bpai|All right then, let’s go.
+c_mang|พรุ่งนี้มั้ง ไม่แน่ใจ|prûng-née máng, mâi nâe-jai|Tomorrow, I think. I’m not sure.
+c_mang|คงไม่มาแล้วมั้ง|kong mâi maa láew máng|I don’t suppose they’re coming now.
 `);
 // Signs to read: Thai | romanised | English | place | lettering | wrong readings. Signs with the same meaning share the same English, so the progress check never offers both.
 // Lettering: g station sign, b road or office sign, r warning or sale, w carved wood, n lit up at night, m marker pen on card, k chalkboard, p paper notice
