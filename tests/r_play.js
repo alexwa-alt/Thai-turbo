@@ -1,4 +1,4 @@
-// Walks both storylines and the farm story to the end three ways, then checks steps, coins and buttons in odd states.
+// Walks all three storylines and the farm story to the end three ways, then checks steps, coins and buttons in odd states.
 //   node r_play.js [shortest | skipping | swapping | odd]        nothing named: all of it, which takes a few minutes
 // Routes: the shortest one with Claude; skipping every chapter that can be skipped, without Claude; and swapping every step for something else.
 const {run,seed}=require('./lib.js');const only=process.argv[2]||'';
@@ -17,16 +17,16 @@ const helpers=()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),q=s=>document.qu
   if(screen==='where'&&!q('#body [data-act=job-next]')){const s=job.q[job.i].s;if(!B('look',`[data-i="${SPOTS[job.p].indexOf(s)}"]`))return 'STUCK nowhere to look';continue}
   if(screen==='shop'){const h=HOMEWARE.filter(h=>!S.own[h.id]&&h.price<=coins())[0];if(!h)return 'STUCK nothing to buy';hit(`#body [data-act=shop-at][data-id=${h.shop}]`);B('ask',`[data-id=${h.id}]`);B('buy-yes');B('unit-pick','[data-ok="1"]');for(let k=0;k<60&&screen!=='pay';k++)await w(50);let left=buy.price;for(const x of NOTES)while(left>=x){B('cash',`[data-n="${x}"]`);left-=x}B('cash-pay');continue}
   if(q('#body .grid')&&q('#body [data-act=tiles-check]')){document.querySelectorAll('#body .grid [data-ok="1"]').forEach(hit);B('tiles-check');continue}
-  if(['job-next','write-show','meet-next','next','spot-next'].some(a=>B(a)))continue;
+  if(['job-next','write-show','meet-next','next','spot-next','scene-next','drill-next','read-quiz'].some(a=>B(a)))continue;
   if($('#st').textContent==='Trace it'){B('spot');continue}
-  if(B('trace')||B('pick','[data-ok="1"]')||B('spot-pick','[data-ok="1"]')||B('fault-pick','[data-ok="1"]')||B('reveal-say')||B('grade','[data-r="3"]'))continue;
+  if(B('trace')||B('scene-pick','[data-ok="1"]')||B('drill-pick','[data-ok="1"]')||B('pick','[data-ok="1"]')||B('spot-pick','[data-ok="1"]')||B('fault-pick','[data-ok="1"]')||B('reveal-say')||B('grade','[data-r="3"]'))continue;
   return 'stop '+screen}return 'STUCK for ever in '+screen};
  // follows the story card to the end of story x. how: '' the shortest way, 'skip' leaves out every chapter it can, 'else' swaps every step
  const walk=async(x,how)=>{const log=[],bad=[];setS('story',x);if(S.set.storyOff)setS('storyOff',false);render();const X=STORIES.find(s=>s.id===x);let swaps=0;
   for(let n=0;n<220&&toDo(X);n++){const was=JSON.stringify([S.st[x],S.q]);if(TALEBOX.hidden){bad.push('no card at '+was);break}
    if(how==='skip'&&taleP()){hit('#story [data-act=story-log]');if(B('story-skip')){log.push('skip');await w(20);continue}await shut()}
    const e0=taleP()?.e,s0=taleP()?.s;if(how==='else'&&taleStep()&&!taleP().alt){const k=1+swaps++%3;for(let i=0;i<k;i++)hit('#story [data-act=story-else]');if(!taleP().alt){bad.push('no other choice for '+taleLine());break}if(/undefined|the your| 1 words/.test(taleLine()))bad.push(taleLine())}
-   hit('#story [data-act=story]');await w(0);let r='';
+   hit('#story [data-act=part-open]')||hit('#story [data-act=story]');await w(0);let r='';
    if(screen==='story'&&B('story-start'))r='start';
    else if(screen==='quest'&&B('quest-start'))r='start';
    else{for(const [a,pay] of [['story-end',()=>taleEp().coins],['quest-end',()=>quest().coins]]){const b=q(`#body [data-act=${a}]:not([data-stop])`);if(!b)continue;const p=pay(),c=S.earn;ACT[a](b);ACT[a](b);if(S.earn-c!==p)bad.push(`${a} paid ${S.earn-c}, not ${p}`);r='end'}}
@@ -39,7 +39,7 @@ const walks=async({open,ok})=>{
   const g=await open({phone,reply,state:seed({earn:900,set:{off_nudge:how==='else'?0:1}})});await g.ev(helpers);if(!claude)await g.ev(()=>{sample=null});if(!phone)await g.p.addStyleTag({content:'#scene svg,#home .cards,#sheet svg{display:none}'}); // nobody is watching, and drawing takes most of the time
   all.push([name,how,g])}
  await Promise.all(all.map(async([name,how,g])=>{
-  for(const x of ['party','trip']){const r=await Promise.race([g.p.evaluate(([x,how])=>W.walk(x,how),[x,how]),new Promise(r=>setTimeout(()=>r({bad:['too slow']}),330000))]);ok(`${name}: ${x} played to its end`,!r.bad.length,r.bad.join(' | ')||r.n+' activities')}
+  for(const x of ['party','trip','cafe']){const r=await Promise.race([g.p.evaluate(([x,how])=>W.walk(x,how),[x,how]),new Promise(r=>setTimeout(()=>r({bad:['too slow']}),330000))]);ok(`${name}: ${x} played to its end`,!r.bad.length,r.bad.join(' | ')||r.n+' activities')}
   const s=await g.st();if(how!=='skip')ok(name+': the farm story too',s.q.q===9,JSON.stringify(s.q));
   ok(name+': no card is left over',await g.p.locator('#story').isHidden())}))};
 const odd=async({open,ok})=>{const at=(e,s,o={})=>({party:{e,s,n:0,alt:null,k:[],t:5,...o}}),mk=async(o,x={})=>{const g=await open({reply,state:seed({earn:900,...o}),...x});await g.ev(helpers);return g};let g,r;

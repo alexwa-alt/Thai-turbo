@@ -261,7 +261,7 @@ Object.assign(EXTRA,{flag:b=>{addTutor(b.dataset);b.outerHTML='<span class="unch
  switches:()=>switches(),'switch':b=>{setS('off_'+b.dataset.id,on(b.dataset.id)?1:0);switches()}});
 const txt=x=>typeof x==='function'?x():x||'';
 const hereFor=p=>self.MORE?FEATS.filter(f=>on(f.id)&&f.here?.(p)):[];
-const GROUPS=['Words','Listening','Reading','Conversation','Speaking','Your progress'], TRY=['common','read','who','fast','signs','count','small','tones','family','tell','walk','together','formal','wt','rp','lessons'];
+const GROUPS=['Words','Listening','Reading','Conversation','Speaking','Your progress'], TRY=['common','read','who','fast','signs','count','small','tones','family','tell','walk','together','formal','wt','rp','lessons','cafe'];
 // One suggestion, so nobody has to choose from the whole list: the activity left alone the longest.
 const nextTry=l=>{const o=keep('try');return TRY.map(id=>l.find(f=>f.id===id)).filter(Boolean).sort((a,b)=>(o[a.id]||0)-(o[b.id]||0))[0]};
 function practice(p){const row=(f,s)=>`<button data-act="feat" data-id="${f.id}"${p?` data-p="${p}"`:''}><strong>${f.title}</strong><small>${s}</small></button>`;
@@ -322,7 +322,7 @@ EXTRA['meet-anyway']=()=>startMeet(...wanted);
 /* ---------- home screen and visits: every place is open from the start ---------- */
 // A word can be useful in several places. It is introduced in whichever one you reach first and counts as met in all of them.
 const known=id=>!!(S.intro[id]||S.cards[id+'.hear']||S.cards[id+'.say']);
-const inPlace=(w,p)=>w.isNew&&(w.place===p||!!ALSO[p]?.includes(w.id));
+const inPlace=(w,p)=>w.isNew&&(w.place===p&&!later(w)||!!ALSO[p]?.includes(w.id));
 const expose=(id,p)=>{const s=S.seen[id]??={};s[p]=(s[p]||0)+1};
 const homeOf=id=>{const p=Object.keys(S.seen[id]||{})[0];return p||(BY[id]?.isNew?BY[id].place:'')}; // where you met it first
 const fromWhere=id=>{const p=homeOf(id);return p?`met ${placeAt(p)}`:'one of your starter words'};
@@ -352,7 +352,7 @@ function goPlace(id){hunt=null;if(S.set.last!==id){S.set={...S.set,last:id};save
 // What you can do in this place. The first thing not yet done today is marked as next.
 function paintVisit(){const el=$('#visit');el.hidden=place==='home'||!!hunt;if(el.hidden)return put(el,'');
  const who=hostOf(place),all=placeWords(place).length,n=metIn(place),left=all-n,sim=similarAt(place).length,old=placeWords(place).filter(w=>known(w.id)&&homeOf(w.id)!==place),hosts=[...new Set(TALKS.filter(t=>!t.story).map(t=>t.who))].filter(x=>PEOPLE[x].place===place);
- const acts=[left&&['meet','Meet new words',`${left} left here, ${Math.min(5,left)} at a time`],['hunt','Find things','Hear a word, then tap it'],HOUSE.has(place)&&['where','Where is it?','Listen, then look in the right spot'],HOUSE.has(place)&&['fault','What’s broken?','Look, then say what’s wrong'],['talk',hosts.length>1?'Talk to someone':`Talk to ${esc(PEOPLE[hosts[0]].name)}`,'Role-play in Thai'],SELLS[who]&&['order','Fill orders','Hear an order, count it out'],sim&&['similar','Compare similar words',`${sim} ${sim>1?'sets':'set'} you know`],hereFor(place).length&&['more','More practice here',hereFor(place).map(f=>f.title).slice(0,3).join(', ')],SELLER[place]&&['shop','Shop for your home',toBuy(place).length?`Spend your ${coins()} coins, in Thai`:'You’ve bought everything here']].filter(Boolean),next=taleStarted()?taleHere()&&acts.find(a=>a[0]===taleStep()?.t):acts.find(a=>!/^(shop|more)$/.test(a[0])&&!did(a[0],place)); // while a story is running, only the story says what is next
+ const acts=[left&&['meet','Meet new words',`${left} left here, ${Math.min(5,left)} at a time`],['hunt','Find things','Hear a word, then tap it'],HOUSE.has(place)&&['where','Where is it?','Listen, then look in the right spot'],HOUSE.has(place)&&['fault','What’s broken?','Look, then say what’s wrong'],['talk',hosts.length>1?'Talk to someone':`Talk to ${esc(PEOPLE[hosts[0]].name)}`,'Role-play in Thai'],serving(who)&&['order','Fill orders','Hear an order, count it out'],sim&&['similar','Compare similar words',`${sim} ${sim>1?'sets':'set'} you know`],hereFor(place).length&&['more','More practice here',hereFor(place).map(f=>f.title).slice(0,3).join(', ')],SELLER[place]&&['shop','Shop for your home',toBuy(place).length?`Spend your ${coins()} coins, in Thai`:'You’ve bought everything here']].filter(Boolean),next=taleStarted()?taleHere()&&acts.find(a=>a[0]===taleStep()?.t):acts.find(a=>!/^(shop|more)$/.test(a[0])&&!did(a[0],place)); // while a story is running, only the story says what is next
  put(el,`<div class="who">${FACE(who)}<div><h3>${esc(placeAt(place).replace(/^./,c=>c.toUpperCase()))}</h3><small>${esc(PLACES.find(p=>p.id===place).here||'with '+hosts.map(h=>PEOPLE[h].name).join(' and '))} · ${n} of ${all} words met</small></div></div>
  <div class="todo">${acts.map(a=>`<button data-act="${a[0]==='similar'?'similar-here':'visit-'+a[0]}" class="${a===next?'next':''}"><strong>${a[1]}</strong><small>${a[0]!=='shop'&&did(a[0],place)?'✓ Done today'+(a[0]==='meet'?`, ${left} left`:''):a[2]}</small>${a===next?'<i>Next</i>':''}</button>`).join('')}</div>
  ${old.length?`<details class="old"><summary>You already know ${old.length} of these words from elsewhere</summary><p>${old.map(w=>`${esc(w.rom)} <small>(${fromWhere(w.id)})</small>`).join(', ')}</p></details>`:''}`)}
@@ -360,8 +360,8 @@ const level=()=>{const n=WORDS.filter(w=>known(w.id)).length;return S.q.q>6||n>1
 const placeName=id=>id==='farm'?'farm':id==='common'?'everyday words':PLACES.find(p=>p.id===id).name.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase());
 const placeAt=id=>id==='common'?'among the everyday words':PLACES.find(p=>p.id===id).at||(id==='farm'?'on the farm':`at the ${placeName(id)}`);
 const need=s=>s.n||1;
-const stepText=s=>s.t==='meet'?`Learn ${s.n} ${s.n===1?'word':'words'} for the ${placeName(s.place).replace(/^your /,'')}`:s.t==='hunt'?`Find ${s.n} things ${placeAt(s.place)}`:s.t==='talk'?`Talk to ${PEOPLE[TALKS.find(t=>t.id===s.id).who].name}: ${TALKS.find(t=>t.id===s.id).goal}`:s.t==='order'?`Fill ${s.n} orders for ${PEOPLE[s.who].name}`:s.t==='letter'?'Learn one Thai symbol':s.t==='where'?`Listen, and find lost things ${placeAt(s.place)}`:s.t==='fault'?`Say what’s broken ${placeAt(s.place)}`:s.t==='shop'?'Buy something for your flat':`Review ${s.n} words`;
-const stepVerb={meet:'Meet the words',hunt:'Start looking',talk:'Start talking',order:'Take the orders',letter:'Learn a symbol',water:'Start reviewing',where:'Start listening',fault:'Take a look',shop:'Go shopping'};
+const stepText=s=>STEPS[s.t]?STEPS[s.t].text(s):s.t==='meet'?`Learn ${s.n} ${s.n===1?'word':'words'} for the ${placeName(s.place).replace(/^your /,'')}`:s.t==='hunt'?`Find ${s.n} things ${placeAt(s.place)}`:s.t==='talk'?`Talk to ${PEOPLE[TALKS.find(t=>t.id===s.id).who].name}: ${TALKS.find(t=>t.id===s.id).goal}`:s.t==='order'?`Fill ${s.n} orders for ${PEOPLE[s.who].name}`:s.t==='letter'?'Learn one Thai symbol':s.t==='where'?`Listen, and find lost things ${placeAt(s.place)}`:s.t==='fault'?`Say what’s broken ${placeAt(s.place)}`:s.t==='shop'?'Buy something for your flat':`Review ${s.n} words`;
+const stepVerb={meet:'Meet the words',hunt:'Start looking',talk:'Start talking',order:'Take the orders',letter:'Learn a symbol',water:'Start reviewing',where:'Start listening',fault:'Take a look',shop:'Go shopping',words:'Meet the words',scene:'Choose what to say',read:'Open the notebook'};
 let qNews='';
 // Some steps may already be satisfied when you reach them, such as words met earlier.
 function settle(){const s=qStep();if(!s)return;if(s.t==='meet')S.q.n=Math.max(S.q.n,metIn(s.place));if(s.t==='letter'&&nextLetter()<0)S.q.n=need(s);
@@ -437,19 +437,19 @@ for(const p in TRIP_ALSO)ALSO[p]=[...new Set([...(ALSO[p]||[]),...TRIP_ALSO[p]])
 for(const x of STORIES)x.eps=x.chapters.flatMap((c,ch)=>c.village?[{id:'village',village:true,ch,steps:[]}]:c.eps.map(e=>({...e,ch})));
 const toDo=x=>(S.st[x.id]?.e||0)<x.eps.length, TALE=()=>STORIES.find(x=>x.id===S.set.story&&toDo(x))||STORIES.find(toDo)||null; // the story you picked in the Menu, or else the first one not finished
 const epAt=e=>e.at||PEOPLE[e.who].place;
-const taleP=()=>S.st[TALE()?.id]||null, taleStarted=()=>!!taleP()&&!S.set.storyOff, taleEp=()=>TALE()?.eps[taleP()?.e||0]||null;
+const taleP=()=>S.st[TALE()?.id]||null, taleStarted=()=>!!taleP()&&!S.set.storyOff&&!taleWait(), taleEp=()=>TALE()?.eps[taleP()?.e||0]||null;
 const taleStep=()=>{const p=taleP();return p?p.alt||taleEp().steps[p.s]||null:null};
-const stepAt=s=>s.t==='talk'?talkAt(talkOf(s.id)):s.t==='order'?PEOPLE[s.who].place:s.t==='shop'?'hliving':s.place||'';
-const taleWho=()=>{const e=taleEp(),s=taleStep();return e.village?quest()?.who||'saa':s?.t==='talk'?talkOf(s.id).who:s?.t==='order'?s.who:e.who};
+const stepAt=s=>STEPS[s.t]?'newcafe':s.t==='talk'?talkAt(talkOf(s.id)):s.t==='order'?PEOPLE[s.who].place:s.t==='shop'?'hliving':s.place||'';
+const taleWho=()=>{const e=taleEp(),s=taleStep();return e.village?quest()?.who||'saa':s?.t==='talk'?talkOf(s.id).who:s?.t==='order'?s.who:s?.with||e.who};
 const talePlace=()=>{const s=taleStep(),e=taleEp();return e.village?'':s?stepAt(s):epAt(e)};
 const taleHere=()=>taleStarted()&&!taleEp().village&&talePlace()===place;
 const setTale=o=>{const x=TALE();S.st={...S.st,[x.id]:{...S.st[x.id],...o,t:now()}}};
 const ever=(k,p)=>Object.values(S.days).some(d=>d[p+'.'+k]);
 // Is this step already done, perhaps before the story asked for it?
-const stepDone=s=>s.again?false:s.t==='meet'?metIn(s.place)>=Math.min(need(s),placeWords(s.place).length):s.t==='talk'?!!S.talks[s.id]?.n:s.t==='shop'?bought().length>0:s.t==='order'?ever('order',PEOPLE[s.who].place):ever(s.t,s.place);
+const stepDone=s=>s.again?false:STEPS[s.t]?STEPS[s.t].done(s):s.t==='meet'?metIn(s.place)>=Math.min(need(s),placeWords(s.place).length):s.t==='talk'?!!S.talks[s.id]?.n:s.t==='shop'?bought().length>0:s.t==='order'?ever('order',PEOPLE[s.who].place):ever(s.t,s.place);
 function settleTale(){for(let p=taleP();p;p=taleP()){const e=taleEp(),s=taleStep();
  if(e.village?!quest():false)setTale({e:p.e+1,s:-1,n:0,alt:null});else if(e.village||!s||!(p.alt?p.n>=need(s)||stepDone(e.steps[p.s])||s.t==='meet'&&metIn(s.place)>=placeWords(s.place).length:p.n>=need(s)&&s.t!=='meet'||stepDone(s)))return;else setTale({s:p.s+1,n:0,alt:null,ai:0})}}
-function tellTale(t,id,n){if(!taleP())return;const p=taleP(),was=p.e+'.'+p.s,s=taleStep();if(s&&s.t===t&&(t==='talk'?s.id===id:t==='order'?s.who===id:s.place?s.place===id:true))setTale({n:p.n+n});
+function tellTale(t,id,n){if(!taleP())return;const p=taleP(),was=p.e+'.'+p.s,s=taleStep();if(s&&s.t===t&&(t==='talk'||STEPS[t]?s.id===id:t==='order'?s.who===id:s.place?s.place===id:true))setTale({n:p.n+n});
  settleTale();const q=taleP();if(taleStarted()&&q&&was!==q.e+'.'+q.s)taleNews='Story step done.';save()}
 // A talk that belongs to a story joins the lists once you have got that far.
 const openTalk=t=>!t.story||!!S.talks[t.id]?.n||STORIES.some(x=>{const i=x.eps.findIndex(e=>e.steps.some(s=>s.id===t.id)),p=S.st[x.id];return i>=0&&p&&(p.e>i||p.e===i&&p.s>=0)});
@@ -466,17 +466,17 @@ const TALEBOX=document.createElement('section');TALEBOX.id='story';TALEBOX.setAt
 function paintTale(){settleTale();const x=TALE(),slot=place==='home'?$('#home .tale'):$('main');if(TALEBOX.parentNode!==slot)slot.prepend(TALEBOX);
  TALEBOX.hidden=!x||!!hunt||!!S.set.storyOff;const H=$('#talehead');if(H)H.hidden=H.nextElementSibling.hidden=TALEBOX.hidden;if(TALEBOX.hidden)return put(TALEBOX,'');
  const p=taleP(),e=taleEp();if(!p){put(TALEBOX,`${FACE(x.face)}<div class="tx"><small>${esc(x.hook||'Not sure where to start?')}</small><strong>${esc(x.ask)}</strong><span>${esc(x.tease)}</span></div><button class="yes" data-act="story">Start the story</button><div class="tl"><button class="link" data-act="story-off">Not now</button></div>`);return}
- const s=taleStep(),n=e.village?QUESTS.length:e.steps.length,d=e.village?S.q.q:Math.max(0,p.s),cnt=s&&need(s)>1&&(p.alt||s.t==='meet'||s.t==='order'||s.t==='hunt')?p.alt?p.n:s.t==='meet'?Math.min(need(s),metIn(s.place)):p.n:0;
- put(TALEBOX,`${FACE(taleWho())}<div class="tx"><small>${esc(x.title)}, chapter ${e.ch+1}: ${esc(x.chapters[e.ch].title)}</small><strong>${esc(s?.t==='talk'?`Talk to ${PEOPLE[talkOf(s.id).who].name}`:taleLine())}</strong>${s?.t==='talk'?`<span>${esc(talkOf(s.id).goal)}</span>`:''}<span class="pips" aria-label="${d} of ${n} ${e.village?'quests':'steps'} done">${Array.from({length:n},(_,i)=>`<i class="${i<d?'did':''}"></i>`).join('')}${cnt?`<em>${cnt}/${need(s)}</em>`:''}</span></div><button class="yes" data-act="story">${taleVerb()}</button><div class="tl">${e.village?'<button class="link" data-act="story-skip">Leave this chapter for later</button>':s?'<button class="link" data-act="story-else">Something else instead</button>':''}<button class="link" data-act="story-log">Story so far</button><button class="link" data-act="story-off">Pause</button></div>`)}
+ if(taleWait())return put(TALEBOX,waitCard());const s=taleStep(),n=e.village?QUESTS.length:e.steps.length,d=e.village?S.q.q:Math.max(0,p.s),cnt=s&&need(s)>1&&(p.alt||s.t==='meet'||s.t==='order'||s.t==='hunt')?p.alt?p.n:s.t==='meet'?Math.min(need(s),metIn(s.place)):p.n:0;
+ put(TALEBOX,`${FACE(taleWho())}<div class="tx"><small>${esc(x.title)}, chapter ${e.ch+1}: ${esc(x.chapters[e.ch].title)}</small><strong>${esc(s?.t==='talk'?`Talk to ${PEOPLE[talkOf(s.id).who].name}`:taleLine())}</strong>${s?.t==='talk'?`<span>${esc(talkOf(s.id).goal)}</span>`:''}<span class="pips" aria-label="${d} of ${n} ${e.village?'quests':'steps'} done">${Array.from({length:n},(_,i)=>`<i class="${i<d?'did':''}"></i>`).join('')}${cnt?`<em>${cnt}/${need(s)}</em>`:''}</span></div>${whereWeGot()}<button class="yes" data-act="story">${taleVerb()}</button><div class="tl">${e.village?'<button class="link" data-act="story-skip">Leave this chapter for later</button>':s?'<button class="link" data-act="story-else">Something else instead</button>':''}<button class="link" data-act="story-log">Story so far</button><button class="link" data-act="story-off">Pause</button></div>`)}
 const taleSteps=(e,at,p)=>`<ol class="steps">${e.steps.map((s,i)=>`<li class="${i<at||at<0&&stepDone(s)?'did':i===at?'at':''}">${esc(stepText(i===at&&p?.alt||s))}</li>`).join('')}</ol>`;
 const cast=l=>`<div class="cast">${l.map(w=>`<span>${FACE(w)}<small>${esc(PEOPLE[w].name)}</small></span>`).join('')}</div>`;
-function storyGo(){const x=TALE();if(!x)return storyLog();if(S.set.storyOff)setS('storyOff',false);if(!taleP()){S.st={...S.st,[x.id]:{e:0,s:-1,n:0,alt:null,k:[],t:now()}};save()}
- settleTale();taleNews='';if(!TALE()||TALE()!==x)return storyParty(x.id);const e=taleEp(),p=taleP(),s=taleStep(),c=x.chapters[e.ch];if(e.village)return questGo();
- if(p.s<0){travel(epAt(e));sheet('story',e.title,`<p class="kick">Chapter ${e.ch+1}: ${esc(c.title)}</p><p class="lead">${esc(e.story)}</p>${lineBox(e.who,e.intro)}<h3>What to do</h3>${taleSteps(e,-1)}<p class="hint">Reward: ${e.coins} coins. Anything you’ve already done is ticked off.</p><button class="go" data-act="story-start">Carry on</button>`);return say(e.intro.th)}
- if(!s){travel(epAt(e));const g=x.finale?[]:[...(e.quiet?[]:[e.who]),...(e.also||[])].filter(w=>!guests().includes(w)),last=p.e===x.eps.length-1;sheet('story',last?'What a night':'It worked out in the end',`<h3 class="big">${esc(e.title)}</h3>${lineBox(e.who,e.outro)}${last?`<p class="lead">${esc(x.end)}</p>`:''}<ul class="tally"><li><strong>${e.coins}</strong> coins</li></ul>${g.length&&!last?`<div class="invite">${cast(g)}<p><b>${g.map(w=>esc(PEOPLE[w].name)).join(' and ')}</b> will come to your party.</p></div>`:''}<button class="go" data-act="story-end">${last?x.finale?.go||'See who came':'What happens next?'}</button>${last?'':'<button class="soft wide" data-act="story-end" data-stop="1">That’s enough for now</button>'}`);return say(e.outro.th)}
+function storyGo(){const x=TALE();if(!x)return storyLog();if(lacks(x))return bringFirst(x.title,storyGo);if(S.set.storyOff)setS('storyOff',false);if(!taleP()){S.st={...S.st,[x.id]:{e:0,s:-1,n:0,alt:null,k:[],t:now()}};save()}
+ settleTale();taleNews='';if(!TALE()||TALE()!==x)return storyParty(x.id);const e=taleEp(),p=taleP(),s=taleStep(),c=x.chapters[e.ch];if(e.village)return questGo();if(taleWait())return waitSheet();
+ if(p.s<0){travel(epAt(e));sheet('story',e.title,`<p class="kick">Chapter ${e.ch+1}: ${esc(c.title)}</p><p class="lead">${esc(e.story)}</p>${lineBox(e.who,e.intro)}${e.fresh?unsure(e.intro):''}<h3>What to do</h3>${taleSteps(e,-1)}<p class="hint">Reward: ${e.coins} coins. Anything you’ve already done is ticked off.</p><button class="go" data-act="story-start">Carry on</button>`);return say(e.intro.th)}
+ if(!s){travel(epAt(e));const g=x.finale?[]:[...(e.quiet?[]:[e.who]),...(e.also||[])].filter(w=>!guests().includes(w)),last=p.e===x.eps.length-1;sheet('story',last?'What a night':'It worked out in the end',`<h3 class="big">${esc(e.title)}</h3>${lineBox(e.who,e.outro)}${e.fresh?unsure(e.outro):''}${last?`<p class="lead">${esc(x.end)}</p>`:''}<ul class="tally"><li><strong>${e.coins}</strong> coins</li></ul>${g.length&&!last?`<div class="invite">${cast(g)}<p><b>${g.map(w=>esc(PEOPLE[w].name)).join(' and ')}</b> will come to your party.</p></div>`:''}<button class="go" data-act="story-end">${last?x.finale?.go||'See who came':'What happens next?'}</button>${last?'':'<button class="soft wide" data-act="story-end" data-stop="1">That’s enough for now</button>'}`);return say(e.outro.th)}
  const left=Math.max(1,need(s)-(s.t==='meet'&&!p.alt?metIn(s.place):p.n));
  if(s.t==='meet')return startMeet(s.place,left);if(s.t==='hunt')return startHunt(s.place,left,'story');if(s.t==='order')return startOrders(s.who,s.lv,left,'story');
- if(s.t==='where')return startWhere(s.place);if(s.t==='fault')return startFaults(s.place);if(s.t==='shop')return shop();
+ if(s.t==='where')return startWhere(s.place);if(s.t==='fault')return startFaults(s.place);if(s.t==='shop')return shop();if(STEPS[s.t])return STEPS[s.t].go(s);
  if(s.t==='talk'){travel(talkAt(talkOf(s.id)));return startTalk(s.id)}
  const k=[...due(),...Object.keys(S.cards).filter(k=>live(k)&&S.cards[k].due>now()).sort((a,b)=>S.cards[a].due-S.cards[b].due)].slice(0,left);startSession(k)}
 function storyStart(){if(!taleP()||taleP().s>=0)return storyGo();setTale({s:0,n:0,alt:null,ai:0});settleTale();save();render();storyGo()}
@@ -485,18 +485,18 @@ function storyEnd(b){const e=taleEp(),p=taleP();if(!p||e.village||p.s<e.steps.le
  if(TALE()!==x)return storyParty(x.id);storyGo()}
 // Swap the step for a different kind of activity in the same place. Pressing it again goes round the choices and back to the start.
 function storyElse(){const e=taleEp(),p=taleP(),b=e?.steps[p?.s];if(!b)return;const at=stepAt(b),left=placeWords(at).length-metIn(at),h=hostOf(at),t=TALKS.find(t=>!t.story&&talkAt(t)===at),used=new Set(e.steps.map(s=>s.t));
- const l=[HOUSE.has(at)&&{t:'where',place:at},HOUSE.has(at)&&{t:'fault',place:at},{t:'hunt',place:at,n:4},SELLS[h]&&{t:'order',who:h,lv:1,n:2},left>0&&{t:'meet',place:at,n:Math.min(4,left)},Object.keys(S.cards).filter(live).length>7&&{t:'water',n:8},t&&{t:'talk',id:t.id}].filter(s=>s&&s.t!==b.t).sort((a,b)=>used.has(a.t)-used.has(b.t)).slice(0,3);
+ const l=[HOUSE.has(at)&&{t:'where',place:at},HOUSE.has(at)&&{t:'fault',place:at},{t:'hunt',place:at,n:4},serving(h)&&{t:'order',who:h,lv:1,n:2},left>0&&{t:'meet',place:at,n:Math.min(4,left)},Object.keys(S.cards).filter(live).length>7&&{t:'water',n:8},t&&{t:'talk',id:t.id}].filter(s=>s&&s.t!==b.t).sort((a,b)=>used.has(a.t)-used.has(b.t)).slice(0,3);
  const i=((p.ai||0)+1)%(l.length+1);setTale({alt:i?l[i-1]:null,ai:i,n:0});save();render();TALEBOX.querySelector('[data-act=story-else]')?.focus();toast(i?`Instead: ${stepText(l[i-1])}`:'Back to the first suggestion')}
-function storySkip(){const x=TALE(),p=taleP();if(!p)return;const ch=taleEp().ch,to=x.eps.findIndex(e=>e.ch>ch);if(to<0)return;setTale({e:to,s:-1,n:0,alt:null,ai:0,k:[...(p.k||[]),...x.eps.slice(p.e,to).map(e=>e.id)]});settleTale();save();if($('#sheet').open)closeSheet();else render();toast(`On to chapter ${taleEp().ch+1}: ${x.chapters[taleEp().ch].title}`)}
+function storySkip(){const x=TALE(),p=taleP();if(!p)return;const ch=taleEp().ch,to=x.eps.findIndex(e=>e.ch>ch);if(to<0)return;openPart(x,ch+1);setTale({e:to,s:-1,n:0,alt:null,ai:0,k:[...(p.k||[]),...x.eps.slice(p.e,to).map(e=>e.id)]});settleTale();save();if($('#sheet').open)closeSheet();else render();toast(`On to chapter ${taleEp().ch+1}: ${x.chapters[taleEp().ch].title}`)}
 function storyOff(){setS('storyOff',true);if($('#sheet').open)closeSheet();else render();toast('Story paused. It’s in the Menu when you want it.')}
 function storyOn(b){if(b?.dataset?.id)setS('story',b.dataset.id);setS('storyOff',false);render();storyGo()}
-function storyLog(id){const x=STORIES.find(x=>x.id===id)||TALE()||STORIES.at(-1),p=S.st[x.id],at=p?.e??-1,fin=at>=x.eps.length,here=fin?99:at<0?-1:x.eps[at].ch,on=x===TALE(),g=x.finale?[]:guests();
+function storyLog(id){const x=STORIES.find(x=>x.id===id)||TALE()||STORIES.at(-1);if(lacks(x))return bringFirst(x.title,()=>storyLog(x.id));const p=S.st[x.id],at=p?.e??-1,fin=at>=x.eps.length,here=fin?99:at<0?-1:x.eps[at].ch,on=x===TALE(),g=x.finale?[]:guests();
  sheet('log',x.title,`<p class="lead">${esc(x.tease)}</p>${x.chapters.map((c,i)=>{const l=x.eps.map((e,j)=>({e,j})).filter(({e})=>e.ch===i);return `<h3 class="${i>here?'later':''}">Chapter ${i+1}: ${esc(c.title)}</h3>${i>here?'':c.village?`<p class="note">${quest()?`${S.q.q} of ${QUESTS.length} quests done. ${i<here?'You can still do the rest in the village.':''}`:'You got the temple fair ready in time.'}</p>`:`<ol class="qlist">${l.filter(({j})=>j<=at).map(({e,j})=>{const sk=p.k?.includes(e.id);return `<li class="${sk?'later':j<at?'did':'at'}">${FACE(e.who)}<div><strong>${esc(e.title)}</strong><small>${sk?'Skipped':esc(j<at?e.so:e.story)}</small>${j===at&&p.s>=0?taleSteps(e,p.s,p):''}</div></li>`}).join('')}</ol>${i===here&&l.at(-1).j>at?`<p class="hint">${l.at(-1).j-at} more in this chapter</p>`:''}`}`}).join('')}
  ${g.length?`<h3>Guest list</h3>${cast(g)}`:''}<div class="stack">${fin?`<button class="go" data-act="story-party" data-id="${x.id}">${x.finale?.again||'See the party again'}</button>`:`<button class="go" data-act="story-on" data-id="${x.id}">${!p?'Start the story':S.set.storyOff||!on?'Carry on with the story':'Go to the next step'}</button>${p&&on&&!S.set.storyOff?'<button class="soft wide" data-act="story-off">Pause the story</button>':''}${p&&on&&here<x.chapters.length-1?`<button class="soft wide" data-act="story-skip">Skip to chapter ${here+2}</button>`:''}`}</div>`)}
 // The last picture: everyone you helped, in your own living room.
 const nextTale=()=>{const n=TALE();return n&&!S.st[n.id]?`<button class="soft wide" data-act="story-log" data-id="${n.id}">Next story: ${esc(n.title)}</button>`:''};
 // A story with its own finale: the people from it, at night, where it ended.
-function storyFinale(x){const f=x.finale,n=f.cast.length;taleNews='';travel(f.place);sheet('party',f.title,`<svg class="room" viewBox="0 0 1000 560" role="group" aria-label="${esc(f.title)}"><image href="art/${LIVE[f.place]?'t-':''}${f.place}-night.webp" width="1000" height="560"/>${f.cast.map((w,i)=>pic(w,110+780*i/(n-1),i%2?500:540,1.35)).join('')}</svg><p class="lead">${esc(f.text)}</p>${cast(f.cast)}<p class="hint">${esc(f.hint)}</p><button class="go" data-act="close">${esc(f.close)}</button>${nextTale()}`)}
+function storyFinale(x){const f=x.finale,n=f.cast.length;taleNews='';travel(f.place);sheet('party',f.title,`<svg class="room" viewBox="0 0 1000 560" role="group" aria-label="${esc(f.title)}"><image href="art/${LIVE[f.place]?'t-':''}${artAs(f.place)}-night.webp" width="1000" height="560"/>${f.cast.map((w,i)=>pic(w,110+780*i/(n-1),i%2?500:540,1.35)).join('')}</svg><p class="lead">${esc(f.text)}</p>${cast(f.cast)}<p class="hint">${esc(f.hint)}</p><button class="go" data-act="close">${esc(f.close)}</button>${nextTale()}`)}
 function storyParty(b){const x=STORIES.find(x=>x.id===(b?.dataset?.id||b));if(x?.finale)return storyFinale(x);taleNews='';const g=guests(),up={jiab:'jiabup',gohf:'gohfup'},n=g.length,back=g.slice(0,Math.ceil(n*.52)),front=g.slice(back.length),row=(l,y,k,x0,x1)=>l.map((w,i)=>pic(up[w]||w,l.length>1?x0+(x1-x0)*i/(l.length-1):500,y,k)).join('');
  travel('hliving');sheet('party','The housewarming',`${roomArt('hliving',{label:'Your living room, full of guests',over:row(back,476,1.25,90,915)+row(front,548,1.4,120,880)})}<p class="lead">${n} guests, one lantern, one karaoke microphone. Everyone you helped along the way came.</p>${cast(g)}<p class="hint">The conversations from the story are in the Menu, under All conversations.${quest()?' The farm story still has quests for you, and anyone you help there joins the picture.':''}</p><button class="go" data-act="close">Enjoy the party</button>${nextTale()}`)}
 
@@ -563,7 +563,7 @@ function giveOrder(){const o=ord,w=Object.fromEntries(o.want.map(x=>[x.g.id,x.n]
 
 /* ---------- daily errands: the same three all day, different tomorrow ---------- */
 function errands(){const seed=[...today()].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),pick=(a,k)=>a[(seed>>>k)%a.length],c=day();
- const who=pick(Object.keys(PEOPLE).filter(p=>SELLS[p]&&p!=='daeng'),2),p=pick(PLACES.filter(p=>p.id!=='farm'),5).id,free=TALKS.filter(t=>!t.story),t0=pick(free,8),t=t0.id===qStep()?.id?free[(free.indexOf(t0)+1)%free.length]:t0;
+ const who=pick(Object.keys(PEOPLE).filter(p=>SELLS[p]&&p!=='daeng'&&PEOPLE[p].place!=='newcafe'),2),p=pick(PLACES.filter(p=>p.id!=='farm'),5).id,free=TALKS.filter(t=>!t.story),t0=pick(free,8),t=t0.id===qStep()?.id?free[(free.indexOf(t0)+1)%free.length]:t0;
  return [{k:'order',who,text:`Fill three orders for ${PEOPLE[who].name}`,done:c.e_order},{k:'hunt',who:Object.keys(PEOPLE).find(x=>PEOPLE[x].place===p),p,text:`Find five things ${placeAt(p)}`,done:c.e_hunt},{k:'talk',who:t.who,t:t.id,text:`Have a chat: ${t.title}`,done:c.talk}]}
 function errandSheet(){sheet('errands','Daily challenges',`<p class="lead">Each one earns coins. New ones arrive tomorrow.</p><div class="talks">${errands().map((e,i)=>`<button data-act="errand" data-i="${i}" class="${e.done?'yes':''}">${FACE(e.who)}<span><strong>${esc(e.text)}</strong><small>${e.done?'Done today. You can repeat it.':e.k==='talk'?'20 coins or more':'15 coins, plus tips'}</small></span></button>`).join('')}</div>`)}
 function errandGo(i){const e=errands()[i],lv=level(),src=e.done?'extra':'errand';if(e.k==='order')return startOrders(e.who,lv,3,src);if(e.k==='hunt')return startHunt(e.p,5,src);travel(PEOPLE[e.who].place);startTalk(e.t)}
@@ -750,7 +750,7 @@ const tidyReply=x=>{if(Array.isArray(x))x.forEach(tidyReply);else if(x&&typeof x
 let chat=null, menuFor=[];
 const chatOpen=c=>chat===c&&screen==='chat'&&$('#sheet').open; // a reply that comes after you left the chat must not bring it back
 function talkMenu(who,at){menuFor=[who,at];const q=quest(),mine=who&&q&&(q.who===who||qStep()?.who===who),tale=taleStarted()&&!taleEp().village&&(who?taleWho()===who:at&&talePlace()===at&&/^talk$/.test(taleStep()?.t)),now=tale&&taleStep()?.t==='talk'?taleStep().id:'';sheet('talks',who?PEOPLE[who].name:'Who do you want to talk to?',`${who?`<p class="lead">${esc(PEOPLE[who].role)}</p>`:''}<div class="talks">${tale?`<button data-act="story" class="qrow">${FACE(taleWho())}<span><strong>${esc(TALE().title)}: ${esc(taleEp().title)}</strong><small>${esc(taleLine())}</small></span></button>`:''}${mine?`<button data-act="quest" class="qrow">${FACE(who)}<span><strong>Quest: ${esc(q.title)}</strong><small>${S.q.s<0?'They have something to ask you':qStep()?esc(stepText(qStep())):'Tell them it’s done'}</small></span></button>`:''}${TALKS.filter(t=>t.id!==now&&openTalk(t)&&(!who||t.who===who)&&(!at||talkAt(t)===at)).map(t=>`<button data-act="talk" data-id="${t.id}">${FACE(t.who)}<span><strong>${esc(t.title)}</strong><small>${esc(PEOPLE[t.who].name)}. ${esc(t.goal)}</small><small>${t.words.map(w=>esc(BY[w].rom)).join(' · ')}</small>${S.talks[t.id]?.n?`<small>Done ${S.talks[t.id].n} time${S.talks[t.id].n>1?'s':''}. It will go differently.</small>`:''}</span></button>`).join('')}</div>${sample?'':'<p class="hint">Conversations need Claude, which isn’t connected in this view. You can still hear the opening lines.</p>'}`)}
-function startTalk(id,go){const t=TALKS.find(x=>x.id===id),un=t.words.filter(w=>!known(w));
+function startTalk(id,go){const t=TALKS.find(x=>x.id===id),un=t.words.filter(w=>!known(w));if(!t.open)return bringFirst(t.title,()=>startTalk(id,go));
  if(!go)return sheet('before',t.title,`<p class="lead">${esc(ROLES[id].you)}</p><p class="goal">Your goal: ${esc(t.goal)}</p>${S.set.me?'':`<div class="ways"><h3>How do you speak?</h3>${wayPick()}</div>`}${howTo(t)}
  ${un.length?`<h3>${un.length===1?'A word':'Words'} you’ll need and haven’t met yet</h3><div class="wlist">${un.map(w=>`<div>${spk(BY[w].th)}<span><span class="rom sm">${hy(BY[w])}</span><br>${esc(BY[w].en)}</span></div>`).join('')}</div><button class="go" data-act="meet-for" data-id="${id}">Learn ${un.length===1?'it':'them'} first</button><button class="soft wide" data-act="talk-now" data-id="${id}">Go straight in</button>`:`<button class="go" data-act="talk-now" data-id="${id}">Start the conversation</button>`}`);
  chat={id,fresh:un,msgs:[{who:'v',...t.open}],busy:false,done:false,used:[],heard:!S.set.subs,draft:''};paintChat();say(t.open.th)}
@@ -1265,28 +1265,32 @@ const gameWord=([th,rom])=>RW.find(w=>w.th===th&&wkey(w.rom)===wkey(rom));
 const chapterDone=c=>keep('read.done')[c.id]!==undefined;
 // A chapter's different words, names left out, and how many of them you've met: in the game, or in a chapter you've finished
 const distinct=c=>[...new Map(c.lines.flatMap(wordsOf).map(x=>[x[0],x])).values()].filter(x=>!isName(wordMeaning(x)));
-const metWord=(x,c)=>{const w=gameWord(x);return !!w&&(known(w.id)||w.id.startsWith('r_')&&S.set.lvl!=='new')||Object.keys(S.mine).some(k=>!S.mine[k].gone&&S.mine[k].th===x[0])||MORE.chapters.some(o=>o!==c&&chapterDone(o)&&o.lines.some(l=>l[1].some(y=>y[0]===x[0])))};
+const metWord=(x,c)=>{const w=gameWord(x);return !!w&&(known(w.id)||w.id.startsWith('r_')&&S.set.lvl!=='new')||Object.keys(S.mine).some(k=>!S.mine[k].gone&&S.mine[k].th===x[0])||[...MORE.chapters,...(MORE.cafeChapters||[])].some(o=>o!==c&&chapterDone(o)&&o.lines.some(l=>l[1].some(y=>y[0]===x[0])))};
+
+// Two books: the mystery, and the notebook from the café story, one page for each episode you have reached. Each keeps its own place.
+const isNote=id=>/^c_/.test(id||''), notebook=()=>(MORE.cafeChapters||[]).slice(0,notePages()), bookOf=id=>isNote(id)?notebook():MORE.chapters, placeKey=c=>isNote(c.id)?'cafe.place':'read.place';
 
 function readList(){stopReading();rc=null;const L=MORE.chapters,at=keep('read.place'),now=L.find(c=>c.id===at.c);
- sheet('reader','Stories to read',`<p class="lead">One story in eight short chapters, easiest first. Things are going missing in a small Bangkok soi, and then coming back.</p>${now?`<button class="go" data-act="read-open" data-id="${now.id}">${at.l?'Carry on with':'Start'} chapter ${L.indexOf(now)+1}</button>`:''}<div class="rows chaps">${L.map((c,i)=>{const d=distinct(c);return `<button data-act="read-open" data-id="${c.id}"><b aria-hidden="true">${i+1}</b><span><strong>${esc(c.title)}</strong><small>${esc(c.tease)}</small><small>${c.lines.flatMap(wordsOf).length} words. You’ve met ${d.filter(x=>metWord(x,c)).length} of the ${d.length} different ones${chapterDone(c)?'. <i>✓ Read</i>':''}</small></span></button>`}).join('')}</div><button class="soft wide" data-act="practice">Back</button>`)}
+ sheet('reader','Stories to read',`<p class="lead">One story in eight short chapters, easiest first. Things are going missing in a small Bangkok soi, and then coming back.</p>${now?`<button class="go" data-act="read-open" data-id="${now.id}">${at.l?'Carry on with':'Start'} chapter ${L.indexOf(now)+1}</button>`:''}<div class="rows chaps">${L.map(chapterRow).join('')}</div>${notebook().length?`<h3>Pêe Wǎan’s notebook</h3><p class="note">One page for each episode of the café story you’ve reached.</p><div class="rows chaps">${notebook().map(chapterRow).join('')}</div>`:''}<button class="soft wide" data-act="practice">Back</button>`)}
+const chapterRow=(c,i)=>{const d=distinct(c);return `<button data-act="read-open" data-id="${c.id}"><b aria-hidden="true">${i+1}</b><span><strong>${esc(c.title)}</strong><small>${esc(c.tease)}</small><small>${c.lines.flatMap(wordsOf).length} words. You’ve met ${d.filter(x=>metWord(x,c)).length} of the ${d.length} different ones${chapterDone(c)?'. <i>✓ Read</i>':''}</small></span></button>`};
 
 const inThai=th=>!S.set.readrom&&[...th].every(knows);
 const wordFace=x=>inThai(x[0])?`<span lang="th">${esc(x[0])}</span>`:esc(romOf(x));
 const lineWords=(l,i)=>{let j=-1;return l[1].map((x,k,a)=>{j++;if(!Array.isArray(x))return '';const p=typeof a[k+1]==='string'?a[k+1]:'';return `<span class="nb"><button class="rw" data-act="read-word" data-i="${i}" data-j="${j}" aria-expanded="false">${wordFace(x)}</button>${p}</span>${p||!a.slice(k+1).some(Array.isArray)?' ':RGAP}`}).join('').trim()};
-function readOpen(id,l){stopReading();const L=MORE.chapters,c=L.find(c=>c.id===id)||L[0],at=keep('read.place');l??=at.c===c.id?at.l||0:0;rc={c,l,to:0,t:now(),n:readTimes(c)};
+function readOpen(id,l){stopReading();const L=bookOf(id),c=L.find(c=>c.id===id)||L[0],at=keep(placeKey(c));l??=at.c===c.id?at.l||0:0;rc={c,l,to:0,t:now(),n:readTimes(c)};
  const some=c.lines.some(l=>wordsOf(l).some(x=>[...x[0]].every(knows)));
  sheet('reader',`${L.indexOf(c)+1}. ${c.title}`,`<div class="rbar"><button class="go play" data-act="read-play">Play the whole chapter</button><button class="soft from" data-act="read-from" hidden>Play from here</button></div>
  <p class="rtitle">${c.th.map(x=>esc(romOf(x))).join(' ')}</p><p class="hint">Tap any word for its meaning and sound.${some?' Words you can read are in Thai script.':' Words will turn into Thai script here as you learn its symbols.'}</p>${some?`<button class="link" data-act="read-script" role="switch" aria-checked="${!S.set.readrom}">Thai script: ${S.set.readrom?'off':'on'}</button>`:''}${some?gapNote():''}${c.lines.every(l=>checked(lineOf(l).th))?'':'<p class="hint">The Thai in this story hasn’t been checked by a Thai speaker yet.</p>'}
  <ol class="rlines">${c.lines.map((l,i)=>{const x=lineOf(l);return `<li class="${l[0]?'said':''}" data-i="${i}">${spk(x.th).replace('data-act="speak"',`data-act="read-say" data-i="${i}"`)}<div class="taps" data-th="${esc(x.th)}" data-rom="${esc(x.rom)}" data-en="${esc(x.en)}">${l[0]?`<small class="rwho">${esc(l[0])}</small>`:''}<p class="rwords">${lineWords(l,i)}</p><p class="gl" role="status" hidden></p><div class="ren"><button class="link" data-act="read-en" data-i="${i}">English</button></div></div></li>`}).join('')}</ol>
  <button class="go" data-act="read-quiz">Answer ${c.q.length} questions about it</button><button class="soft wide" data-act="read-list">All chapters</button>`);
- gapPaint();if(l)goLine(l,1);setKeep('read.place',{c:c.id,l})}
+ gapPaint();if(l)goLine(l,1);setKeep(placeKey(c),{c:c.id,l})}
 // The two buttons at the top. from: is there a marked line to carry on from?
 function paintBar(from){const b=$('#sheet .play');if(!b)return;b.textContent=rc.on?'Stop':from?'Play from the start':'Play the whole chapter';$('#sheet .from').hidden=!from||!!rc.on}
 const lineEl=i=>$(`#sheet .rlines li[data-i="${i}"]`);
 // Marks a line as the current one and brings it into view
 function goLine(i,quiet){rc.l=i;document.querySelectorAll('#sheet .rlines [aria-current]').forEach(x=>x.removeAttribute('aria-current'));const el=lineEl(i);if(!el)return;el.setAttribute('aria-current','true');paintBar(i>0);
  const b=$('#body'),r=el.getBoundingClientRect(),v=b.getBoundingClientRect(),bar=$('#sheet .rbar').offsetHeight;if(quiet||r.top<v.top+bar+8||r.bottom>v.bottom-8)b.scrollTop+=r.top-v.top-bar-(v.height-bar)*.25}
-const keepPlace=()=>{const at=keep('read.place');if(rc&&(at.c!==rc.c.id||at.l!==rc.l))setKeep('read.place',{c:rc.c.id,l:rc.l})};
+const keepPlace=()=>{if(!rc)return;const k=placeKey(rc.c),at=keep(k);if(at.c!==rc.c.id||at.l!==rc.l)setKeep(k,{c:rc.c.id,l:rc.l})};
 
 function stopReading(){playing++;if(!rc?.on)return;rc.on=0;hush();paintBar(rc.l>0);keepPlace()}
 async function playFrom(i){stopReading();const me=playing,c=rc.c,here=()=>me===playing&&screen==='reader'&&$('#sheet').open;rc.on=1;paintBar();
@@ -1301,11 +1305,11 @@ function readEnglish(b){const l=lineOf(rc.c.lines[+b.dataset.i]);b.parentNode.in
 function readScript(b){setS('readrom',S.set.readrom?0:1);b.setAttribute('aria-checked',!S.set.readrom);b.textContent=`Thai script: ${S.set.readrom?'off':'on'}`;document.querySelectorAll('#sheet .rw').forEach(w=>w.innerHTML=wordFace(rc.c.lines[+w.dataset.i][1][+w.dataset.j]));gapPaint()}
 
 // The end of a chapter: what happened, then the words that were new. Words the game teaches can go into your reviews.
-function readQuiz(){stopReading();readThrough();const L=MORE.chapters,c=rc.c,n=L.indexOf(c),next=L[n+1];
+function readQuiz(){stopReading();readThrough();const c=rc.c,L=bookOf(c.id),n=L.indexOf(c),next=L[n+1];
  const key=c.key.split(' '),all=distinct(c),fresh5=[...key.map(k=>all.find(x=>x[0]===k)),...all.filter(x=>!key.includes(x[0])&&(gameWord(x)?.isNew||gameWord(x)&&S.set.lvl==='new'))].filter(x=>x&&!metWord(x,c)).slice(0,5);
  drill({id:'read',title:'Questions',items:c.q,card:q=>({ask:esc(q[0]),one:1,opts:[[esc(q[1]),1],...q.slice(2).map(t=>[esc(t),0])]}),miss:()=>'<p class="hint">Not that one. Have another go.</p>',
-  done:({right})=>{setKeep('read.done',{[c.id]:Math.max(right,keep('read.done')[c.id]||0)});setKeep('read.place',{c:(next||c).id,l:0});
-   return `${fresh5.length?`<h3>New words in this chapter</h3><div class="wlist newin">${fresh5.map(x=>{const w=gameWord(x);return `<div>${spk(x[0])}<span><b>${esc(x[1])}</b> <span lang="th">${esc(x[0])}</span><br>${esc(w?.en||wordMeaning(x))}</span>${w?`<button data-act="read-add" data-id="${w.id}">Add to my reviews</button>`:''}</div>`}).join('')}</div>`:''}${next?`<button class="go" data-act="read-open" data-id="${next.id}">Next chapter: ${esc(next.title)}</button>`:'<p class="lead">That’s the end of the story. You can read any chapter again.</p>'}<button class="soft wide" data-act="read-list">All chapters</button>`}})}
+  done:({right})=>{setKeep('read.done',{[c.id]:Math.max(right,keep('read.done')[c.id]||0)});setKeep(placeKey(c),{c:(next||c).id,l:0});progress('read',c.id);
+   return `${fresh5.length?`<h3>New words in this chapter</h3><div class="wlist newin">${fresh5.map(x=>{const w=gameWord(x);return `<div>${spk(x[0])}<span><b>${esc(x[1])}</b> <span lang="th">${esc(x[0])}</span><br>${esc(w?.en||wordMeaning(x))}</span>${w?`<button data-act="read-add" data-id="${w.id}">Add to my reviews</button>`:''}</div>`}).join('')}</div>`:''}${isNote(c.id)?taleStarted()?`<button class="go" data-act="story">Story: ${esc(taleVerb().replace(/^./,c=>c.toLowerCase()))}</button>`:'':next?`<button class="go" data-act="read-open" data-id="${next.id}">Next chapter: ${esc(next.title)}</button>`:'<p class="lead">That’s the end of the story. You can read any chapter again.</p>'}<button class="soft wide" data-act="read-list">All chapters</button>`}})}
 function readAdd(b){const w=BY[b.dataset.id];if(!w)return;introduce(w,w.place);save();b.outerHTML='<small role="status">Added to your reviews</small>'}
 
 // Your place follows you as you scroll, once you pause for a moment
@@ -1649,7 +1653,7 @@ const withTone=(r,t)=>noTone(r).replace(/[aeiou]/,v=>v+TACC[t]).normalize('NFC')
 // Words of one syllable whose spelling and romanised form agree. That check also leaves out the exceptions, such as ไหม and เขา as people say them.
 let toneList=null;const toneWords=()=>toneList??=RW.filter(w=>w.syl.length===1&&!w.syl[0].hidden&&!MORE.script.skip.includes(w.th)).map(w=>({w,p:spelt(w.th)})).filter(x=>x.p&&toneOf(x.p)===accent(x.w.rom)&&withTone(x.w.rom,accent(x.w.rom))===x.w.rom.normalize('NFC')).map(x=>({...x,t:accent(x.w.rom)}));
 const toneStep=({p})=>p.g==='h'?3:p.g==='l'?4:p.mark?2:1, toneCase=({p})=>p.g+p.mark+(p.mark?'':p.live?'o':p.short?'s':'d');
-const STEPS=[null,
+const TSTEPS=[null,
  {t:'The middle letters',s:'With no mark above them',say:()=>`<p class="lead">These letters are the middle group:</p>${groupRow('กจดตบปอ')}<ul class="rp-rules"><li>With no mark, the word stays <b>level</b>.</li><li>If it stops short at the end, on b, d or g or on a clipped vowel, it goes <b>low</b>.</li></ul>`},
  {t:'What the marks do',s:'Still the middle letters',say:()=>`<p class="lead">On the same middle letters, each mark always does the same thing.</p>${groupRow('กจดตบปอ')}<ul class="rp-rules">${[['\u0e48','low'],['\u0e49','falling'],['\u0e4a','high'],['\u0e4b','rising']].filter(x=>knows(x[0])).map(([c,t])=>`<li>${rpGlyph(c)} makes the word <b>${t}</b>.</li>`).join('')}</ul>`},
  {t:'The rising group',s:'Letters that lift a word',say:()=>`<p class="lead">These letters are the rising group:</p>${groupRow('ขฉฐถผฝศษสห')}<ul class="rp-rules"><li>With no mark, the word is <b>rising</b>.</li>${knows('\u0e48')?`<li>${rpGlyph('\u0e48')} makes it <b>low</b>.</li>`:''}${knows('\u0e49')?`<li>${rpGlyph('\u0e49')} makes it <b>falling</b>.</li>`:''}<li>If it stops short at the end, it’s <b>low</b>.</li>${knows('ห')?`<li>A silent ${rpGlyph('ห')} in front of another letter brings that letter into this group.</li>`:''}</ul>`},
@@ -1663,17 +1667,17 @@ const rpMute=()=>silent()||!!tnMark(tnVoice())&&!tnPass(tnVoice());
 const shape=t=>self.MORE?.tones?tnCurve(t):'';
 // Turns round the different cases, so one kind of word can't fill a round
 function mixed(l,n){const by={};for(const x of shuffle(l))(by[toneCase(x)]??=[]).push(x);const q=shuffle(Object.values(by)),o=[];while(o.length<n&&q.some(x=>x.length))for(const a of q)if(a.length&&o.length<n)o.push(a.pop());return o}
-function toneIntro(n){const s=STEPS[n];sheet('rp-tone',`Step ${n}: ${s.t}`,`${s.say()}<button class="go" data-act="rp-tone-go" data-n="${n}">Try some words</button><button class="soft wide" data-act="rp-tones">All four steps</button>`)}
+function toneIntro(n){const s=TSTEPS[n];sheet('rp-tone',`Step ${n}: ${s.t}`,`${s.say()}<button class="go" data-act="rp-tone-go" data-n="${n}">Try some words</button><button class="soft wide" data-act="rp-tones">All four steps</button>`)}
 function rpTone(n){const old=[1,2,3].filter(k=>k<n).flatMap(tonePool),items=shuffle([...mixed(tonePool(n),n>1?6:8),...(n>1?mixed(old,2):[])]).map(x=>{const all=(x.p.live?['m','l','f','h','r']:['l','f','h']).filter(t=>t!==x.t);return {...x,l:shuffle([x.t,...shuffle(all).slice(0,2)]).map(t=>({t,th:t===x.t?x.w.th:respell({...x.p,quick:x.p.lead==='เ'&&!x.p.vow&&/[^aeiou]e[^aeiou]/.test(noTone(x.w.rom))},t),rom:withTone(x.w.rom,t)}))}});
- drill({id:'rp',title:STEPS[n].t,items,again:()=>rpTone(n),
+ drill({id:'rp',title:TSTEPS[n].t,items,again:()=>rpTone(n),
   card:x=>{const mute=rpMute();return {keep:1,ask:'Which of these is it?',body:`<div class="card">${rpBig(x.w.th)}</div><p class="hint">${mute?'Work it out from the spelling, then tap the right one.':'Work it out from the spelling, then play all three.'}</p>${mute?'':`<div class="rp-three">${x.l.map((o,i)=>`<button data-act="rp-hear" data-th="${esc(o.th)}" aria-label="Play number ${i+1}">${ICON_PLAY}<span>${i+1}</span></button>`).join('')}</div>`}`,
     opts:x.l.map((o,i)=>[mute?`<b>${esc(o.rom)}</b>`:`<b>${i+1}</b><small class="rp-rom" hidden>${esc(o.rom)}</small>`,o.t===x.t])}},
   miss:x=>`<p class="note">Not that one. ${x.p.mark?`Look at the mark ${rpGlyph(x.p.mark)} and at which group ${rpGlyph(x.p.on[0])} is in.`:`There’s no mark. Look at which group ${rpGlyph(x.p.on[0])} is in, and how the word ends.`}</p>`,
   after:x=>`<div class="rp-why">${shape(x.t)}<div><p>${why(x)}</p><div class="rp-said">${spk(x.w.th)}<span><b>${esc(x.w.rom)}</b> ${esc(x.w.en)}</span></div></div></div>`,
   score:x=>{document.querySelectorAll('#sheet .rp-rom').forEach(r=>r.hidden=false);say(x.w.th)},
-  done:({right,of})=>{const by=keep('rp.tone').by||{},o=by[n]||{n:0,b:0};setKeep('rp.tone',{by:{...by,[n]:{n:o.n+1,b:Math.max(o.b,right/of)}}});return `${n<4&&toneOpen(n+1)?`<button class="go" data-act="rp-tone" data-n="${n+1}">Step ${n+1}: ${STEPS[n+1].t}</button>`:''}<button class="soft wide" data-act="rp-tones">All four steps</button>`}})}
+  done:({right,of})=>{const by=keep('rp.tone').by||{},o=by[n]||{n:0,b:0};setKeep('rp.tone',{by:{...by,[n]:{n:o.n+1,b:Math.max(o.b,right/of)}}});return `${n<4&&toneOpen(n+1)?`<button class="go" data-act="rp-tone" data-n="${n+1}">Step ${n+1}: ${TSTEPS[n+1].t}</button>`:''}<button class="soft wide" data-act="rp-tones">All four steps</button>`}})}
 const ICON_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
-function rpTones(){const by=keep('rp.tone').by||{};sheet('rp-tones','The tone from the spelling',`<p class="lead">Thai spelling tells you the tone. Four small steps, each with words you can already say.</p><div class="rows one">${[1,2,3,4].map(n=>`<button data-act="rp-tone" data-n="${n}" ${toneOpen(n)?'':'disabled'}><strong>${n}. ${STEPS[n].t}</strong><small>${!toneOpen(n)?'Opens as you learn more symbols and words':by[n]?`${STEPS[n].s}. <i>✓ Done</i>`:STEPS[n].s}</small></button>`).join('')}</div><button class="soft wide" data-act="rp">Back</button>`)}
+function rpTones(){const by=keep('rp.tone').by||{};sheet('rp-tones','The tone from the spelling',`<p class="lead">Thai spelling tells you the tone. Four small steps, each with words you can already say.</p><div class="rows one">${[1,2,3,4].map(n=>`<button data-act="rp-tone" data-n="${n}" ${toneOpen(n)?'':'disabled'}><strong>${n}. ${TSTEPS[n].t}</strong><small>${!toneOpen(n)?'Opens as you learn more symbols and words':by[n]?`${TSTEPS[n].s}. <i>✓ Done</i>`:TSTEPS[n].s}</small></button>`).join('')}</div><button class="soft wide" data-act="rp">Back</button>`)}
 
 /* 4. the same passage again, up to five times. Only your own times are kept and shown */
 const SAME=5;let same=null, passages=null; // same: the passage on screen {p, t (started)}
@@ -2152,6 +2156,74 @@ $('#sheet').addEventListener('close',fnStop);new MutationObserver(()=>{if(fnA||f
 feature({id:'friendnotes',title:'Voice notes',group:'Listening',sub:'Hear a friend say something short, and guess what it was about',start:fnOpen,
  act:{'fn-rec':fnRecord,'fn-back':b=>fnPlay(b,fnTake.blob,x=>{if(x){fnSaid='This device couldn’t play that back. Try recording again.';fnMinePaint()}}),'fn-share':fnShare,'fn-mine':b=>{const m=fnMine();if(m&&!m.bad)fnPlay(b,fnBlob(m),x=>x&&toast('This device can’t play that note.'))},'fn-remove':fnRemove,'fn-see':fnSee,'fn-hear':fnHear,'fn-check':fnCheck,'fn-all':fnOpen,
   'fn-reply':()=>{fnRe=fnAt?.id||'';fnOpen();$('#fnown').scrollIntoView({block:'start'});$('#fnown button')?.focus({preventScroll:true})}}});
+/* ---------- the café story: what the third storyline needs that the others don't ---------- */
+// game/cafe.js holds what the first screen needs. The rest (scenes, examples, what each character knows) comes with more.js and is joined on in ready().
+// It adds three kinds of step, a wait between its parts that you can always skip, and a shop that changes as the story goes on.
+const CAFE=STORIES.find(x=>x.id==='cafe'), CAFE_IDS=WORDS.filter(w=>w.place==='newcafe').map(w=>w.id), CAFE_WAIT=3*DAY;
+let cafeHere=false;
+// The last episode you have opened: 0 before the story starts. The shop, its words and its pictures follow it.
+const cafeAt=()=>{const p=S.st.cafe;return !p?0:Math.min(CAFE.eps.length-1,p.s<0?Math.max(0,p.e-1):p.e)}, cafeOpen=()=>cafeAt()>=4;
+const later=w=>w.place==='newcafe'&&!known(w.id)&&CAFE_IDS.indexOf(w.id)>=12*(cafeAt()+1); // a word that belongs to an episode still to come
+const cafeWords=s=>{const i=CAFE.eps.findIndex(e=>e.id===s.id)*12+s.h*6;return CAFE_IDS.slice(i,i+6)};
+const serving=who=>SELLS[who]&&(PEOPLE[who].place!=='newcafe'||cafeAt()>={leng:1,wan:4,nuan:5}[who])&&SELLS[who]; // nobody at the café sells anything before their part in it
+const CAFE_ROWS=CAFE_ROOM.trim().split('\n').map(r=>r.split(',').map(x=>{const [id,a,b]=x.split(' ');return ['k_'+id,+a,+b]}));
+Object.defineProperty(PLACED,'newcafe',{enumerable:true,get:()=>({list:CAFE_ROWS[cafeAt()],who:CAFE_WHO[cafeAt()].split(' ').map((w,i)=>[w,i?688:800,i?508:504])})});
+LOOKS.newcafe=()=>cafeOpen()?'cafeopen':'newcafe';
+
+// Each step: what it says, whether it is done, and what its button does. The story card, the list of steps and storyGo ask here.
+const STEPS={
+ words:{text:s=>`Learn six words for ${s.of}`,done:s=>cafeWords(s).every(known),go:s=>{travel('newcafe');meet={q:cafeWords(s).filter(id=>!known(id)).map(word),i:0,p:'newcafe'};meetCard()}},
+ scene:{text:s=>s.with==='chai'?'Get through the first morning':`Decide what to say to ${PEOPLE[s.with].name}`,done:s=>!!keep('cafe.scene')[s.id],go:s=>sceneOpen(s.id)},
+ read:{text:()=>'Read the next page of Pêe Wǎan’s notebook',done:s=>keep('read.done')[s.id]!==undefined,go:s=>{travel('newcafe');readOpen(s.id)}}};
+const notePages=()=>{const p=S.st.cafe;if(!p)return 0;return p.e+(p.s>=0&&CAFE.eps[p.e]?.steps.findIndex(s=>s.t==='read')<=p.s?1:0)};
+
+/* parts: each opens a few days after the one before was finished, or straight away if you ask */
+const PART=['one','two','three','four'], partKey=x=>x.id+'.part';
+function taleWait(){const x=TALE(),p=x&&S.st[x.id],e=p&&x.eps[p.e];if(!e||p.s>=0||x.eps[p.e-1]?.ch===e.ch)return null;const c=x.chapters[e.ch-1],at=(p.t||0)+CAFE_WAIT;return !c?.wait||keep(partKey(x))['o'+e.ch]||now()>=at?null:{x,ch:e.ch,at,why:c.wait}}
+const openPart=(x,ch)=>{if(x.chapters[ch-1]?.wait)setKeep(partKey(x),{['o'+ch]:1})};
+const waitDay=at=>{const d=new Date(at),t=new Date(now()+DAY);return d.toDateString()===t.toDateString()?'tomorrow':at-now()<DAY?'later today':'on '+d.toLocaleDateString('en-GB',{weekday:'long'})};
+const waitTitle=w=>`Part ${PART[w.ch]} opens ${waitDay(w.at)}`;
+const waitCard=()=>{const w=taleWait();return `${FACE(w.x.face)}<div class="tx"><small>${esc(w.x.title)}, part ${PART[w.ch]}: ${esc(w.x.chapters[w.ch].title)}</small><strong>${waitTitle(w)}</strong><span>${esc(w.why)}</span></div><button class="yes" data-act="part-open">Open it now</button><div class="tl"><button class="link" data-act="story-log">Story so far</button><button class="link" data-act="story-off">Pause</button></div>`};
+function waitSheet(){const w=taleWait();sheet('story',waitTitle(w),`<p class="lead">${esc(w.why)}</p><p class="note">There’s plenty to do until then. Your new words will come back in your reviews, and the shop is there to visit. You can also carry straight on.</p><button class="go" data-act="part-open">Open it now</button><button class="soft wide" data-act="close">I’ll wait</button>`)}
+
+/* back after a week or more: two lines on where the story was. Any story */
+const AWAY=7*DAY;
+function whereWeGot(){const x=TALE(),p=taleP(),e=taleEp();if(!p||p.s<0&&!p.e||now()-(p.t||0)<AWAY)return '';
+ if(e.village&&Object.keys(S.days).some(d=>now()-Date.parse(d)<AWAY&&Object.keys(S.days[d]).length))return ''; // the village doesn't note when you were last there, so go by any day you played
+ const was=doneEps(x).at(-1)?.so||e.story||'';return `<div class="gotto"><p><b>Where we got to.</b> ${esc(was||x.tease)}</p><p><b>What’s next.</b> ${esc(taleLine().replace(/[.?!]?$/,m=>m||'.'))}</p></div>`}
+
+/* for things that need more.js: fetch it first, say so meanwhile, and offer another go if it fails */
+const lacks=x=>x.id==='cafe'&&!cafeHere;
+let wanting=null;
+async function bringFirst(title,f){if(cafeHere)return f();wanting=[title,f];sheet('wait',title,'<p class="lead">Fetching it…</p>');
+ try{await more();if(screen==='wait'&&wanting?.[1]===f)f()}catch{if(screen==='wait')sheet('wait',title,'<p class="err" role="alert">That didn’t load. Check your connection and try again.</p><button class="go" data-act="cafe-again">Try again</button>')}}
+
+/* scenes: people talk to you, and you choose what to say. Works without Claude */
+let sc=null;
+const sceneMine=l=>({...asHer(l),mine:1}), sceneSet=()=>MORE.cafe.scenes[sc.id];
+function sceneOpen(id){travel('newcafe');sc={id,i:0,log:[],right:0,turns:0,slips:0};sceneNext()}
+function sceneNext(){const l=sceneSet().lines[sc.i];if(!l)return sceneEnd();if(l.length===2){sc.log.push({who:l[0],l:l[1]});sc.i++;scenePaint();return say(l[1].th)}
+ sc.turn=l;sc.slips=0;sc.o=shuffle([[l[1],1],l[2],l[3]].map(([x,why])=>({l:sceneMine(x),ok:why===1,why})));scenePaint();steady('[data-act=scene-pick]')}
+const sceneBub=({who,l},open)=>who==='me'?`<div class="me sc-me"><div class="lines">${spk(l.th)}${tapLine(l)}</div><small>${esc(l.en)}</small>${unsure(l)}</div>`:`<div class="them">${FACE(who)}<div><b class="rwho">${esc(PEOPLE[who].name)}</b><div class="lines">${spk(l.th)}${subs(l,open)}</div>${S.set.lvl==='new'?`<p>${esc(l.en)}</p>`:`<div class="peeks"><button data-act="flip" data-t="${esc(l.en)}">English</button></div>`}${unsure(l)}</div></div>`;
+function scenePaint(){const t=sceneSet(),q=sc.turn;
+ sheet('scene',t.title,`<div class="log">${sc.log.map(x=>sceneBub(x)).join('')}</div>${q?`<div class="sc-turn"><p class="ask">${esc(q[0])}</p><div class="opts one">${sc.o.map((o,i)=>`<button data-act="scene-pick" data-i="${i}" data-ok="${o.ok?1:0}"><b>${esc(o.l.rom)}</b><small ${S.set.lvl==='new'?'':'hidden'}>${esc(o.l.en)}</small></button>`).join('')}</div><div id="after" role="status"></div></div>`:'<button class="go" data-act="scene-next">Carry on</button>'}`);
+ const b=$('#body');b.scrollTop=q?Math.max(0,b.querySelector('.sc-turn').offsetTop-b.offsetTop-190):1e6;if(!q)$('#body [data-act=scene-next]').focus({preventScroll:true})}
+function scenePick(b){const o=sc.o[b.dataset.i];if(!sc.turn)return;say(o.l.th);
+ if(!o.ok){sc.slips++;b.disabled=true;b.classList.add('no');b.querySelector('small').hidden=false;$('#after').innerHTML=`<p class="note">${esc(o.why)}</p>`;return showAfter()}
+ sc.turns++;if(!sc.slips)sc.right++;sc.log.push({who:'me',l:o.l});sc.turn=null;sc.i++;scenePaint()}
+function sceneEnd(){const first=!keep('cafe.scene')[sc.id],pay=5+sc.right*2;reward(pay);bump('drill');setKeep('cafe.scene',{[sc.id]:now()});if(first)progress('scene',sc.id);else goalTick('drill');save();render();
+ sheet('done','That went well',`<ul class="tally"><li><strong>${sc.right} of ${sc.turns}</strong> right first time</li><li><strong>${pay}</strong> coins earned</li></ul><button class="soft wide" data-act="scene-go" data-id="${sc.id}">Play it again</button>${qFoot()}`)}
+function sceneList(){const d=keep('cafe.scene'),l=CAFE.eps.filter(e=>d[e.id]);
+ sheet('scenes','Café scenes',l.length?`<p class="lead">Moments from the café story. People talk, and you choose what to say.</p><div class="rows">${l.map(e=>`<button data-act="scene-go" data-id="${e.id}"><strong>${esc(MORE.cafe.scenes[e.id].title)}</strong><small>With ${esc(PEOPLE[e.steps.find(s=>s.t==='scene').with].name)}, from “${esc(e.title)}”</small></button>`).join('')}</div>`
+  :`<p class="lead">When you’ve played a scene in the café story, you can play it again here. People talk, and you choose what to say.</p><button class="go" data-act="story-log" data-id="cafe">See the café story</button>`)}
+
+feature({id:'cafe',title:'Café scenes',group:'Conversation',sub:()=>{const n=CAFE.eps.filter(e=>keep('cafe.scene')[e.id]).length;return n?`${n} of ${CAFE.eps.length} to play again`:'Choose what to say, from the café story'},start:sceneList,
+ ready(){const C=MORE.cafe,rows=t=>t.trim().split('\n').map(r=>r.split('|'));
+  for(const [id,ex,exr,exe] of rows(C.ex)){const w=BY[id];Object.assign(w,{ex,exr,exe,draft:1});if(spoken==='f'){w.own=[ex,exr];[w.ex,w.exr]=asShe(ex,exr)}}
+  for(const [id,note] of rows(C.notes))BY[id].note=note;LINKS.push(...C.links);
+  for(const t of CAFE_TALKS){const {you,idea,brief,open}=C.talks[t.id];Object.assign(t,{brief,open});ROLES[t.id]={you,idea}}
+  for(const e of CAFE.eps)Object.assign(e,C.eps[e.id],{fresh:1});cafeHere=true},
+ act:{'scene-next':sceneNext,'scene-pick':scenePick,'scene-go':b=>sceneOpen(b.dataset.id),'cafe-again':()=>bringFirst(...wanting),'part-open':()=>{const w=taleWait();if(w)openPart(w.x,w.ch);render();storyGo()}}});
 /* ---------- events ---------- */
 const setS=(k,v)=>{S.set={...S.set,[k]:v,t:now()};save()};
 const ACT={close:closeSheet,speak:b=>say(b.dataset.t),say:b=>item(b.dataset.id),reveal:b=>{b.hidden=true;$('.ans').hidden=false},

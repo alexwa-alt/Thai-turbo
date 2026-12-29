@@ -274,7 +274,6 @@ r_pisayd|พิ/เศษ|{p:พ}í-{s:ศ}ày{d:ษ}|special
 r_ragsaa|รัก/ษา|{r:ร}á{g:ก}-{s:ษ}ǎa|look after; treat (an illness)
 r_puuying|ผู้/หญิง|{p:ผ}ûu-{y:ญ}ǐ{ng:ง}|woman
 r_yai|ใหญ่|{y:ญ}ài|big
-r_sanyaa|สัญ/ญา|{s:ส}ǎ{n:ญ}-{y:ญ}aa|promise; contract
 r_yeebpun|ญี่/ปุ่น|{y:ญ}êe-{bp:ป}ù{n:น}|Japan
 r_paasaa|ภา/ษา|{p:ภ}aa-{s:ษ}ǎa|language
 r_paab|ภาพ|{p:ภ}âa{b:พ}|picture
@@ -298,7 +297,6 @@ r_fai|ไฟ|{f:ฟ}ai|fire; light
 r_fang|ฟัง|{f:ฟ}a{ng:ง}|listen
 r_free|ฟรี|{f:ฟ}{r:ร}ee|free of charge
 r_gaafae|กา/แฟ|{g:ก}aa-{f:ฟ}ae|coffee
-r_fun|ฝุ่น|{f:ฝ}ù{n:น}|dust
 r_faa|ฝา|{f:ฝ}ǎa|lid
 r_fueg|ฝึก|{f:ฝ}ùe{g:ก}|practise
 r_gwaydtiaw|ก๋วย/เตี๋ยว|{g:ก}ǔay-{dt:ต}ǐaw|noodle soup

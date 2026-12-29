@@ -59,5 +59,5 @@ lég-lég|เล็กๆ|small; little
 dang-dang|ดังๆ|loudly
 ngâai-ngâai|ง่ายๆ|simple; simply
 laan|ลาน|open ground; yard
-chǒey-chǒey|เฉยๆ|nothing special; just so-so
+chǒei-chǒei|เฉยๆ|nothing special; just so-so
 `);

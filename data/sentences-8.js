@@ -54,8 +54,6 @@ c_million|ถ้าได้ล้านหนึ่งจะทำอะไร|
 c_million|บ้านแถวนี้หลายล้าน|bâan tǎew-née lǎai láan|Houses round here cost several million.
 c_pair|ถุงเท้าสามคู่ร้อย|tǔng-táao sǎam kûu rói|Socks are three pairs for a hundred.
 c_pair|คู่นี้แต่งงานกันแล้ว|kûu née dtàeng-ngaan gan láew|This couple’s married.
-c_style|ทำแบบนี้ถูกไหม|tam bàeb-née tùug mái|Am I doing it right like this?
-c_style|ผมชอบแบบเก่ามากกว่า|phǒm chôhb bàeb gào mâag gwàa|I prefer the old style.
 c_modelgen|เราเรียนรุ่นเดียวกัน|rao rian rûn diaw gan|We were in the same year at school.
 c_modelgen|รุ่นนี้ยังมีอะไหล่ไหมครับ|rûn née yang mee à-lài mái khráb|Can you still get parts for this model?
 c_pieceof|เค้กชิ้นนี้ใหญ่ไป|kég chín née yài bpai|This slice of cake’s too big.
@@ -136,8 +134,6 @@ c_give_up_trick|เขาแกล้งหลับ|káo glâeng làb|He’s pr
 c_give_up_trick|แกล้งผมหรือเปล่า|glâeng phǒm rǔe bplào|Are you pulling my leg?
 c_hide|ซ่อนกุญแจไว้ไหน|sôhn gun-jae wái nǎi|Where did you hide the key?
 c_hide|เด็กๆ ซ่อนขนมไว้|dèg-dèg sôhn kà-nǒm wái|The kids have hidden the sweets.
-c_secretly|ผมแอบได้ยินมา|phǒm àeb dâai-yin maa|I happened to overhear it.
-c_secretly|แอบชอบเขาเหรอ|àeb chôhb káo rǒe|Do you secretly fancy him?
 c_hug|เขากอดลูกก่อนไปทำงาน|káo gòhd lûug gòhn bpai tam-ngaan|She hugs her child before work.
 c_hug|หมอนนี้กอดสบาย|mǒhn née gòhd sà-baai|This pillow’s nice to hug.
 c_money|เงินไม่พอครับ|ngoen mâi poh khráb|I haven’t got enough money.

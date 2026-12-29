@@ -50,10 +50,6 @@ c_police|ตำรวจอยู่หน้าซอย|dtam-rûad yùu nâa s
 c_police|ผมไปแจ้งตำรวจแล้วครับ|phǒm bpai jâeng dtam-rûad láew khráb|I’ve already reported it to the police.
 c_boss|ผมต้องถามหัวหน้าก่อน|phǒm dtông tǎam hǔa-nâa gòhn|I have to ask my boss first.
 c_boss|วันนี้หัวหน้าไม่เข้าออฟฟิศ|wan-née hǔa-nâa mâi kâo óhf-fíd|The boss isn’t coming into the office today.
-c_customer|ลูกค้าโทรมาถามราคา|lûug-káa toh maa tǎam raa-kaa|A customer rang to ask the price.
-c_customer|ร้านนี้มีลูกค้าประจำเยอะ|ráan née mee lûug-káa bprà-jam yóe|This shop has lots of regulars.
-c_owner|เจ้าของห้องอยู่ต่างประเทศ|jâo-kǒhng hôhng yùu dtàang-bprà-tâyd|The flat’s owner lives abroad.
-c_owner|หมาตัวนี้มีเจ้าของไหม|mǎa dtua née mee jâo-kǒhng mái|Does this dog belong to anyone?
 c_neighbour|เพื่อนบ้านช่วยรับพัสดุให้|pûean-bâan chûay ráb pád-sà-dù hâi|A neighbour took in the parcel for me.
 c_neighbour|เสียงมาจากห้องเพื่อนบ้าน|sǐang maa jàag hôhng pûean-bâan|The noise is coming from next door.
 c_westerner|ฝรั่งคนนั้นพูดไทยเก่ง|fà-ràng khon nán pûud tai gèng|That Westerner speaks good Thai.
@@ -78,8 +74,6 @@ c_man|ผู้ชายที่ใส่เสื้อแดงคือพ�
 c_man|ร้านนี้ตัดผมผู้ชายอย่างเดียว|ráan née dtàd-phǒm pûu-chaai yàang diaw|This place only does men’s haircuts.
 c_member|สมัครสมาชิกฟรีครับ|sà-màg sà-maa-chíg free khráb|It’s free to join.
 c_member|สมาชิกลดสิบเปอร์เซ็นต์|sà-maa-chíg lód sìb bpoe-sen|Members get ten per cent off.
-c_introduce|เพื่อนแนะนำร้านนี้|pûean náe-nam ráan née|A friend recommended this place.
-c_introduce|ขอแนะนำเพื่อนผมครับ|kǒh náe-nam pûean phǒm khráb|Let me introduce my friend.
 c_room|มีห้องว่างไหมครับ|mee hôhng-wâang mái khráb|Do you have any rooms free?
 c_room|ห้องผมอยู่ชั้นแปด|hôhng phǒm yùu chán bpàed|My flat is on the eighth floor.
 c_shop|ร้านเปิดกี่โมงครับ|ráan bpòed gèe mohng khráb|What time does the shop open?
@@ -114,8 +108,6 @@ c_thai|คุณชอบอาหารไทยไหม|khun chôhb aa-hǎan 
 c_thai|เขาเป็นคนไทยหรือเปล่า|káo bpen khon tai rǔe bplào|Is he Thai?
 c_window|ขอที่นั่งติดหน้าต่างครับ|kǒh têe-nâng dtìd nâa-dtàang khráb|Could I have a window seat?
 c_window|เปิดหน้าต่างแล้วยุงเข้า|bpòed nâa-dtàang láew yung kâo|Mosquitoes get in when the window’s open.
-c_box|ขอกล่องใส่กลับบ้านครับ|kǒh glòhng sài glàb bâan khráb|Could I have a box to take this home?
-c_box|กล่องใหญ่ไป เข้าลิฟต์ไม่ได้|glòhng yài bpai, kâo líb mâi dâai|The box is too big to go in the lift.
 c_rubbish|ทิ้งขยะที่ไหนครับ|tíng kà-yà têe-nǎi khráb|Where do I put the rubbish?
 c_rubbish|ขยะเต็มถังแล้ว|kà-yà dtem tǎng láew|The bin is full.
 c_rent|เช่ารถวันละเท่าไหร่ครับ|châo ród wan lá tâo-rài khráb|How much a day is it to hire a car?
@@ -172,8 +164,6 @@ c_godown|เดี๋ยวลงไปรับข้างล่าง|dǐaw l
 c_godown|ผมลงตรงนี้ครับ|phǒm long dtrong-née khráb|I’m getting off here.
 c_goback|เขากลับไปแล้ว|káo glàb bpai láew|She’s gone home.
 c_goback|จะกลับมาเมื่อไหร่|jà glàb maa mûea-rài|When will you be back?
-c_pass|ผมเดินผ่านร้านนี้ทุกวัน|phǒm doen pàan ráan née túg-wan|I walk past this shop every day.
-c_pass|สอบผ่านแล้ว|sòhb pàan láew|I passed the exam.
 c_follow|ขับตามรถคันนั้นไป|kàb dtaam ród kan nán bpai|Drive after that car.
 c_follow|เดินไปก่อน เดี๋ยวผมตามไป|doen bpai gòhn, dǐaw phǒm dtaam bpai|You go on ahead. I’ll catch up.
 c_turnface|ผมเรียกแล้ว แต่เขาไม่หัน|phǒm rîag láew, dtàe káo mâi hǎn|I called, but he didn’t turn round.
@@ -242,8 +232,6 @@ c_letgo|ปล่อยเขาไปเถอะ|bplòi káo bpai tòe|Just le
 c_letgo|อย่าปล่อยหมาออกไปนะ|yàa bplòi mǎa òhg bpai ná|Don’t let the dog out.
 c_separate|ขอน้ำแข็งแยกได้ไหมครับ|kǒh nám-kǎeng yâeg dâai mái khráb|Could I have the ice separately?
 c_separate|ผ้าขาวซักแยกนะ|pâa kǎaw ság yâeg ná|Wash the whites separately.
-c_leftover|กินไม่หมด เหลือครึ่งจาน|gin mâi mòd, lǔea krûeng jaan|I couldn’t finish. There’s half a plate left.
-c_leftover|เหลือตั๋วสองใบสุดท้าย|lǔea dtǔa sǒng bai sùd-táai|There are only two tickets left.
 c_comeoff|สายชาร์จหลุดอีกแล้ว|sǎai-cháad lùd ìig láew|The charger’s come out again.
 c_comeoff|ระวังรองเท้าหลุดนะ|rá-wang rohng-táao lùd ná|Watch your shoe. It’s coming off.
 c_speak|เขาพูดได้สามภาษา|káo pûud dâai sǎam paa-sǎa|She speaks three languages.
@@ -302,16 +290,10 @@ c_towork|คุณทำงานอะไรครับ|khun tam-ngaan à-rai 
 c_towork|วันนี้ผมทำงานที่บ้าน|wan-née phǒm tam-ngaan têe bâan|I’m working from home today.
 c_phone|ลืมโทรศัพท์ไว้ในรถ|luem toh-rá-sàb wái nai ród|I left my phone in the car.
 c_phone|โทรศัพท์ใครดัง|toh-rá-sàb krai dang|Whose phone is ringing?
-c_contact|ผมติดต่อเขาไม่ได้เลย|phǒm dtìd-dtòh káo mâi dâai loei|I can’t get hold of him at all.
-c_contact|ติดต่อที่เคาน์เตอร์ได้เลยค่ะ|dtìd-dtòh têe káo-dtôe dâai-loei khâ|Just ask at the counter.
 c_phonenumber|เบอร์นี้ไม่มีคนรับ|boe née mâi mee khon ráb|No one’s answering this number.
 c_phonenumber|เปลี่ยนเบอร์หรือเปล่า|bplìan boe rǔe bplào|Have you changed your number?
 c_takephoto|ที่นี่ถ่ายรูปได้ไหม|têe-nêe tàai-rûub dâai mái|Can I take photos here?
 c_takephoto|เขาชอบถ่ายรูปอาหาร|káo chôhb tàai-rûub aa-hǎan|She loves taking pictures of her food.
 c_picture|ในรูปคือใคร|nai rûub kue krai|Who’s that in the picture?
 c_picture|เขาวาดรูปสวยมาก|káo wâad rûub sǔay mâag|She draws beautifully.
-c_document|เอกสารไม่ครบครับ|àyg-gà-sǎan mâi krób khráb|Some of the paperwork is missing.
-c_document|เขาลืมเอกสารไว้ที่ออฟฟิศ|káo luem àyg-gà-sǎan wái têe óhf-fíd|He left the documents at the office.
-c_check|หมอขอตรวจหน่อยนะครับ|mǒh kǒh dtrùad nòi ná khráb|Let me examine you.
-c_check|ช่วยตรวจอีกทีได้ไหม|chûay dtrùad ìig tee dâai mái|Could you check it again?
 `);
