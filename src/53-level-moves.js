@@ -19,8 +19,8 @@ function moveFor(){const m=keep('moves');if(!on('moves')||!S.set.lvl||firstOn()|
   if(lv>low&&!no[k+'-']&&(end.length===MOVE.last&&ratio(end)<MOVE.down||k==='s'&&(keep('moves.left').n||0)>=MOVE.left))return {k,to:lv-1,d:'-'};
   if(lv<5&&(k==='s'||lv>1)&&ready&&!no[k+'+']&&all.length>=MOVE.enough&&new Set(rows.map(r=>r.d)).size>=MOVE.days&&ratio(all)>=MOVE.up)return {k,to:lv+1,d:'+'}}
  return null}
-const MOVES={'s+':['','','you finish your own replies, and hear a line before you read it','English is hidden until you ask for it, and you answer people in your own words','people use a wider range of everyday words','people talk to you as they would to another Thai person'],
- 's-':['','you choose what to say from two replies','every line has English under it','people keep to short, common lines','help is only a tap away'],
+const MOVES={'s+':['','','you finish your own replies, and hear a line before you read it','you answer people in your own words','people use a wider range of everyday words','people talk to you as they would to another Thai person'],
+ 's-':['','you choose what to say from two replies','you finish replies that are started for you','people keep to short, common lines','help is only a tap away'],
  'r+':['','','','you read whole words, with the sounds a tap away','you read sentences first and check the sounds after','stories come in script only'],
  'r-':['','','you practise one symbol at a time','the sounds are a tap away','you can check the sounds and the meaning']};
 const mvName=m=>m.k==='s'?`speaking level ${m.to}, ${SPEAKS[m.to-1].n}`:`reading level ${m.to}, ${READS5[m.to-1][0]}`;
@@ -38,7 +38,7 @@ Object.assign(EXTRA,{'move-yes':()=>{const m=moveFor();if(!m)return render();new
 feature({id:'moves',title:'Level suggestions',about:'Offers a new level when things look too easy or too hard.'});
 
 /* Easier and Harder: this turn only. bend is in src/05b, and goes back to 0 as soon as you leave the activity */
-const BENDS={hunt:['meaning','listen','once'],scene:['choices','en','first']};
+const BENDS={hunt:['meaning','listen','once'],scene:['choices','means','first']};
 const bendTo=lv=>{bend=lv-spLevel()};
 // The next level in that direction that would make a difference here, or 0
 const bendNext=(k,d)=>{const at=playLevel();for(let v=at+d;v>0&&v<6;v+=d)if(BENDS[k].some(g=>GETS[g][v-1]!==GETS[g][at-1]))return v;return 0};

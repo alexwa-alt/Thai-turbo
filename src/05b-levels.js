@@ -6,7 +6,8 @@ const spLevel=()=>S.set.sp&&OLDLVL[S.set.sp]===S.set.lvl?S.set.sp:FROMOLD[S.set.
 // Nobody who played before there were reading levels was asked, so theirs comes from the symbols they know.
 const rdLevel=()=>S.set.rd||(n=>n>=LETTERS.length?4:n>=24?3:2)(LETTERS.filter(l=>knows(l.c)).length);
 const GETS={ //    1 2 3 4 5
- en:              [1,1,0,0,0], // English under every line, without asking
+ whole:           [1,0,0,0,0], // the whole line in English is offered at once. Otherwise it comes after a word has been tapped
+ means:           [1,1,0,0,0], // what the replies mean is offered under them
  listen:          [0,1,1,1,1], // hear a line before seeing it
  hand:            [1,1,0,0,0], // a character may hand over the word when you're stuck
  starters:        [0,0,1,1,1], // knows the common words kept for reading practice
