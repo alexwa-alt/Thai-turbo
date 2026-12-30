@@ -3258,7 +3258,7 @@ kâe-née|แค่นี้|just this; that’s all
 bâan-gòed|บ้านเกิด|home town
 têe-nân|ที่นั่น|there`);
 // CONTENT ONLY. How sentences work: one short sentence with a gap, that you can say a lot with. They are listed in this order: move a block to change it.
-// lv: the speaking level it suits. The game offers the ones for your level first, after a chat. At levels 3 and 4, three quick questions come first, and three right answers skip it. th, rom: the pattern, with … for the gap. what: what it does. rule: how to use it, in one line. ex: three lines that use it. key: the part that is the same in each.
+// lv: the speaking level it suits. The game offers the ones for your level first, after a chat. From level 3, three quick questions come first, and three right answers skip it. th, rom: the pattern, with … for the gap. what: what it does. rule: how to use it, in one line. ex: three lines that use it. key: the part that is the same in each.
 // swap: words that sound natural in it. Row: Thai|romanised|the whole sentence in English. id also names its review card, so never change one.
 MORE.patterns=[
 {id:'maiq',lv:1,th:'…ไหม',rom:'… mái',key:'mái',what:'It asks a yes or no question',rule:'Say the thing, then add mái at the end to ask about it.',ex:[L('เจ็บไหม','jèb mái','Does it hurt?'),L('หนาวไหม','nǎao mái','Are you cold?'),L('คันมากไหม','kan mâag mái','Is it very itchy?')],swap:`
@@ -3365,7 +3365,7 @@ MORE.patterns=[
 ฝนตก|fǒn dtòg|I’m late because it was raining.
 ตื่นสาย|dtùen-sǎai|I’m late because I overslept.
 หลงทาง|lǒng-taang|I’m late because I got lost.
-ตกรถ|dtòg-ród|I’m late because I missed the van.
+ตกรถ|dtòg-ród|I’m late because I missed the bus.
 รอเพื่อน|roh pûean|I’m late because I was waiting for a friend.
 ไฟดับ|fai-dàb|I’m late because of a power cut.
 ลืมกุญแจ|luem gun-jae|I’m late because I forgot my key.`},
@@ -3391,12 +3391,12 @@ MORE.patterns=[
 กินทุเรียน|gin tú-rian|Have you ever eaten durian?
 นั่งเรือ|nâng ruea|Have you ever been on a boat?
 เห็นงู|hěn nguu|Have you ever seen a snake?
-ตกรถ|dtòg-ród|Have you ever missed a van?
+ตกรถ|dtòg-ród|Have you ever missed a bus?
 หลงทาง|lǒng-taang|Have you ever got lost?
 ลองปลาร้า|lohng bplaa-ráa|Have you ever tried fermented fish?
-ขายของ|kǎai kǒhng|Have you ever sold things?
-ไปน้ำตก|bpai nám-dtòg|Have you ever been to the waterfall?`},
-{id:'tee',lv:4,th:'ร้านที่…อยู่ไหน',rom:'ráan têe … yùu nǎi',key:'têe',what:'It says which one you mean',rule:'Name the thing, then têe and what tells it apart from the others.',ex:[L('ร้านที่เปิดดึกอยู่ไหน','ráan têe bpòed dùeg yùu nǎi','Where’s the shop that opens late?'),L('เสื้อที่ซื้อเมื่อวานเล็กไป','sûea têe súe mûea-waan lég bpai','The shirt I bought yesterday is too small.'),L('คนที่ใส่แว่นคือพี่ผม','khon têe sài wâen kue pêe phǒm','The one in glasses is my older brother.')],swap:`
+ขายของ|kǎai kǒhng|Have you ever sold anything?
+ไปน้ำตก|bpai nám-dtòg|Have you ever been to a waterfall?`},
+{id:'tee',lv:4,th:'ร้านที่…อยู่ไหน',rom:'ráan têe … yùu nǎi',key:'têe',what:'It says which one you mean',rule:'Name the thing, then têe and what tells it apart from the others.',ex:[L('ร้านที่เปิดดึกอยู่ไหน','ráan têe bpòed dùeg yùu nǎi','Where’s the shop that’s open late?'),L('เสื้อที่ซื้อเมื่อวานเล็กไป','sûea têe súe mûea-waan lég bpai','The shirt I bought yesterday is too small.'),L('คนที่ใส่แว่นคือพี่ผม','khon têe sài wâen kue pêe phǒm','The one in glasses is my older brother.')],swap:`
 ขายยา|kǎai yaa|Where’s the shop that sells medicine?
 ขายดอกไม้|kǎai dòhg-mái|Where’s the shop that sells flowers?
 ขายเสื้อ|kǎai sûea|Where’s the shop that sells shirts?
@@ -3404,7 +3404,7 @@ MORE.patterns=[
 เปิดวันอาทิตย์|bpòed wan-aa-tíd|Where’s the shop that’s open on Sundays?
 อร่อยที่สุด|à-ròi têe-sùd|Where’s the place with the best food?
 ถูกที่สุด|tùug têe-sùd|Where’s the cheapest shop?
-คนเยอะ|khon yóe|Where’s the shop with all the people in it?`}];
+คนเยอะ|khon yóe|Where’s the shop that’s always busy?`}];
 // CONTENT ONLY for "Reading practice" (src/43-script-more.js).
 // new: signs nobody has met anywhere else in the game. Thai | romanised | English | place | lettering | wrong readings. Rows as in signs.js.
 //   A sign is shown once and never again, so don't reuse one from signs.js, a word list or a story. tests/script2.js checks that.

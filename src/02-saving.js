@@ -12,7 +12,7 @@ const chatsHad=t=>(t?.n||0)-(t?.sk||0);
 function mergeOne(k,x,y){const late=(p,q)=>k==='cards'&&p.t>now()+DAY&&!(q.t>now()+DAY)&&(q.reps||0)>(p.reps||0),[old,nu]=late(x,y)||!late(y,x)&&(y.t||0)>(x.t||0)?[x,y]:[y,x];
  if(k==='cards')return !old.reps===!nu.reps||nu.reps?nu:old;if(k==='talks'){const n=Math.max(x.n||0,y.n||0),had=Math.max(chatsHad(x),chatsHad(y));return {...nu,n,...(n>had||nu.sk)&&{sk:n-had}}}if(k!=='gr')return nu;
  // z: when this symbol was put back among the lessons on purpose. That beats an older copy that still has it as known.
- const back=[[x,y],[y,x]].find(([p,q])=>p.z&&p.z>(q.z||0)&&p.z>(q.t||0));if(back)return back[0];
+ const back=[[x,y],[y,x]].find(([p,q])=>p.z&&p.z>(q.z||0)&&p.z>(q.t||0)&&!q.first&&!q.r);if(back)return back[0];
  const o={...old,...nu,ok:Math.max(x.ok||0,y.ok||0)};if(old.r&&nu.r)o.r={...old.r,...nu.r};if(old.first&&nu.first&&old.first<nu.first)o.first=old.first;return o}
 // Coins. Each device counts what it has earned in a row of its own, x['coins.<device>'].n, and what was paid for each thing is in x['coins.paid'].by.
 // S.earn and S.spent stay the totals: those rows, plus whatever is from before there were any. Joining two copies takes the larger of each row, so the same copy can come back any number of times.
