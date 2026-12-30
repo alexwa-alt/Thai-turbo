@@ -2,7 +2,7 @@
 const {chromium}=require('playwright'),L=require('./lib.js'),fs=require('fs'),was=chromium.launch.bind(chromium);
 chromium.launch=o=>was({...o,args:[...(o?.args||[]),'--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}); // this machine has no graphics chip, so imitate one
 const S=still=>L.seed({set:{sp:4,lvl:'good',me:'m',still}}),ALL=['town','house','village','upcountry'];
-const PART=process.argv[2]; // laptop, phone or rest, so they can run side by side. None: all three
+const PART=process.argv[2];if(PART&&!['laptop','phone','rest'].includes(PART))throw new Error('no such part: '+PART); // laptop, phone or rest, so they can run side by side. None: all three
 L.run(async({open,ok})=>{
  const go=(g,a)=>g.ev(a=>{place='home';area=a;render()},a),shown=(g,a,drawn=1)=>g.p.waitForFunction(([a,d])=>{const l=document.querySelector('.hero .live');return l.dataset.shown===a&&!l.matches('.wait')&&l.matches('.drawn')===!!d},[a,drawn],{timeout:30000}).then(()=>1,()=>0);
  // Read straight after drawing: how bright, how many different colours, and a number that changes if anything does
