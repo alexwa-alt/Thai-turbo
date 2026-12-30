@@ -41,7 +41,7 @@ run(async({open,ok})=>{let g,p,s;if(part.includes('1')){
  const s0=seed({words:['gunjae']});s0.set={subs:true,voice:'auto',rate:.85,signs:false,t:0};g=await open({phone:true,state:s0});p=g.p;await g.ev(()=>goPlace('market'));await p.reload();await p.waitForTimeout(500);ok('last place remembered before any setting is changed',await p.locator('.lastspot').count()===1);
  // ---- undo while sorting
  const first=await g.ev(()=>unsorted()[0].id);await g.ev(id=>{introduce(word(id),'farm');grade(id+'.hear',3);grade(id+'.hear',3);save()},first);
- const was=(await g.st()).cards[first+'.hear'];await p.click('header [data-act=menu]');await g.act('sort');await g.act('sorted','[data-v=shaky]');ok('“Shaky” keeps what was learnt',(await g.st()).cards[first+'.hear'].reps===2);
+ const was=(await g.st()).cards[first+'.hear'];await p.click('header [data-act=menu]');await p.click('#body [data-act=sort]');await g.act('sorted','[data-v=shaky]');ok('“Shaky” keeps what was learnt',(await g.st()).cards[first+'.hear'].reps===2);
  await g.act('unsort');await g.act('sorted','[data-v=know]');await g.act('unsort');const c1=(await g.st()).cards[first+'.hear'];ok('undo puts the old reviews back',c1?.reps===2&&c1.stability===was.stability&&c1.due===was.due,JSON.stringify(c1));
  await g.act('sorted','[data-v=new]');const second=await g.ev(()=>unsorted()[0].id);await g.act('sorted','[data-v=know]');await g.act('unsort');const s2=await g.st();ok('undo of a word not met leaves nothing behind',!s2.sort[second]&&!s2.cards[second+'.hear']);
  // ---- a double click while meeting words

@@ -33,8 +33,8 @@ const check=async(key,d)=>{
    // the quest mark takes the bubble's place when this person has something for you
    const [a,b]=TALK[who]||[34,-98],g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=pic('mark',a-4,b);e.append(g);add(who+'’s quest mark','text',await paint(shapes(g)));g.remove();continue}
   add((e.dataset.act||'thing')+' '+(e.dataset.id??e.dataset.i??''),'thing',await paint(shapes(e)))}
- // the fish pond is part of the painting, so its button has nothing of its own to see
- const empty=targets.filter(t=>!t.l.length&&t.name!=='thing bplaa'&&!/ bplaa$/.test(t.name)).map(t=>'nothing painted for '+t.name);
+ // the bathroom door is part of the painting too, and its exit sign is what you see. The fish pond is part of the painting, so its button has nothing of its own to see
+ const empty=targets.filter(t=>!t.l.length&&!targets.some(o=>o.name===t.name&&o.l.length)&&t.name!=='thing bplaa'&&!/ bplaa$/.test(t.name)).map(t=>'nothing painted for '+t.name);
 
  // one background person as the game draws them: their picture, with their speech mark if they can have one, and the button you tap
  const probe=document.createElement('div');probe.className='live folk';$('#scene').append(probe);const cache=new Map;

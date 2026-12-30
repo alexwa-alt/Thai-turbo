@@ -19,7 +19,7 @@ run(async({open,ok})=>{for(const phone of [true,false]){const T=phone?'phone: ':
  ok(T+'each chat left one good note, and none that weren’t said',await g.ev(()=>repLog().length===3&&repLog().every(r=>r.n.length===1&&/แล้ว/.test(r.n[0].about))),await g.ev(()=>JSON.stringify(repLog().map(r=>r.n.length))));
  ok(T+'Claude is asked to reuse the wording',await p.evaluate(()=>/copy that wording exactly: \[\\?"Leaves out/.test(window.T.prompts.filter(x=>/role-play/.test(x)).at(-1))));
  ok(T+'the feedback on screen is unchanged',await g.ev(()=>{S.x['rep.log'].l.length;return true})&&/Say it more naturally/.test(await g.text()));
- await g.act('close');await p.click('header [data-act=menu]');await g.shot('rep-menu'+(phone?1:0));await g.act('rep-open');await g.shot('rep-open'+(phone?1:0));
+ await g.act('close');await p.click('header [data-act=menu]');await g.shot('rep-menu'+(phone?1:0));await p.click('#body [data-act=rep-open]');await g.shot('rep-open'+(phone?1:0));
  // a reply with romanised Thai in it is asked for again
  await g.ev(()=>{self.badOnce=1});await g.act('rep-make');await wait();let t=await g.text(),txt=await p.inputValue('#reptext');await g.shot('rep-show'+(phone?1:0));await p.evaluate(()=>document.querySelector('#reptext').scrollIntoView());await g.shot('rep-text'+(phone?1:0));
  ok(T+'counted across the three chats',/3 times in 3 chats/.test(t)&&/พบ 3 ครั้ง ใน 3 บทสนทนา/.test(txt),txt.slice(0,400));ok(T+'one-offs are kept apart',/Also came up/.test(t)&&/เรื่องอื่นที่พบ/.test(txt));ok(T+'the forgotten word is there',/คำที่ยังจำไม่ค่อยได้/.test(txt)&&txt.includes(await g.ev(()=>BY.maa.th)));
