@@ -7,7 +7,7 @@ let made='';if(!/id:'vans'/.test(fs.readFileSync(G+'/trip.js','utf8'))){made=fs.
 const {run,seed}=require('./lib.js');
 run(async({open,ok})=>{for(const phone of [false,true])for(const dark of [false,true]){const n=(phone?'phone':'laptop')+(dark?' night':' day');const g=await open({phone,dark,state:seed({words:Object.values(WANT).join(' ').split(' ')})}),{p}=g;
   const wide=()=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),broken=()=>p.evaluate(()=>[...document.querySelectorAll('img,image')].filter(i=>{const u=i.getAttribute('src')||i.getAttribute('href');return /undefined$/.test(u)||u?.startsWith('data:image/gif')||i.naturalWidth===0&&i.complete}).length);
-  const cards=await p.evaluate(()=>[...document.querySelectorAll('.cards.areas button')].map(b=>{const r=b.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.width)]}));
+  await p.click('#tabs [data-id=explore]');const cards=await p.evaluate(()=>[...document.querySelectorAll('.cards.areas button')].map(b=>{const r=b.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.width)]}));
   ok(n+': four areas, '+(phone?'one above another':'side by side'),cards.length===4&&new Set(cards.map(c=>c[phone?0:1])).size===1,JSON.stringify(cards));ok(n+': home fits',await wide());
   await p.click('#home [data-act=area][data-id=upcountry]');await p.waitForFunction(()=>document.querySelector('#home .live [class*=van]'),null,{timeout:20000});await p.waitForLoadState('networkidle');
   ok(n+': area pictures',await broken()===0&&await wide());ok(n+': three place cards',await p.locator('#home .cards [data-act=go]').count()===3);
