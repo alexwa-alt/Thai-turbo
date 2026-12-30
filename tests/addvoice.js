@@ -1,17 +1,13 @@
 // Adding a friend's recording in the game: a made-up one of thirty tones read twice, with a cough, a line cut in two and one left out.
-const {run,seed}=require('./lib.js'),SR=16000;
-function wav(parts){const n=parts.reduce((t,p)=>t+p[1]*SR,0)|0,b=Buffer.alloc(44+2*n);b.write('RIFF',0);b.writeUInt32LE(36+2*n,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(SR,24);b.writeUInt32LE(2*SR,28);b.writeUInt16LE(2,32);b.writeUInt16LE(16,34);b.write('data',36);b.writeUInt32LE(2*n,40);
- let i=0;for(const [hz,d,v=.3] of parts)for(let k=0;k<(d*SR|0)&&i<n;k++,i++)b.writeInt16LE(((hz?v*Math.sin(2*Math.PI*hz*k/SR):0)+(Math.random()-.5)*.003)*32767|0,44+2*i);return b}
-const hz=i=>300+20*i, line=i=>[[hz(i),1.1,i%3?.4:.1],[0,1.5],[hz(i),.6,i%2?.6:.15],[0,1.8]], all=[...Array(30)].map((_,i)=>i+1);
+const {run,seed}=require('./lib.js'),{wav,hz,line,all,file}=require('./voicewav.js');
 const good=wav([[0,1],...all.flatMap(line)]), messy=wav([[0,1],...all.flatMap(i=>i===7?[]:i===4?[[150,.5],[0,1.7],[150,.5],[0,1.7],[150,.5],[0,1.7],...line(4)]:i===15?[[hz(15),1.1,.4],[0,.3],[hz(15),.6,.4],[0,1.8]]:i===9?[[hz(9),.5,.4],[0,1.4],[hz(9),.6,.4],[0,1.5],[hz(9),.6,.4],[0,1.8]]:line(i))]);
-const file=(name,buffer)=>({name,mimeType:'audio/wav',buffer});
 run(async({open,ok})=>{await Promise.all([['phone',{phone:true}],['laptop',{dark:true}]].map(async([t,o])=>{
  const g=await open({...o,state:seed({words:['maa']})}),p=g.p;
  await p.addInitScript(()=>{self.V=[];const s=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(w,at,d){if(this.context instanceof AudioContext){const x=this.buffer.getChannelData(0),r=this.buffer.sampleRate,a=(at+.15)*r|0,n=.3*r|0;let z=0,e=0;for(let i=a;i<a+n;i++){if(x[i]<0!==x[i+1]<0)z++;e+=x[i]*x[i]}V.push({hz:Math.round(z/.6),d:+d.toFixed(2),db:10*Math.log10(e/n)});setTimeout(()=>this.onended?.(),20)}else s.call(this,w,at,d)}});await p.reload();await p.waitForFunction(()=>self.MORE?.voices);
  const fits=async n=>ok(`${t} ${n} fits`,await p.evaluate(()=>{const b=document.querySelector('#body');return document.documentElement.scrollWidth<=innerWidth+1&&b.scrollWidth<=b.clientWidth+1}));
  const start=async()=>{await g.ev(()=>EXTRA['va-page']());await p.waitForSelector('#vafile',{state:'attached'})},put=async(f,wait='#sheet [data-act=va-keep]')=>{await p.check('#vayes');await p.setInputFiles('#vafile',f);await p.waitForSelector(wait,{timeout:30000})},at=()=>p.innerText('#body .hint'),clips=()=>g.ev(()=>MORE.voices.clips.map(c=>c.k));
  // the next line is only on screen once the last one is saved
- const press=async(a,x='')=>{const n=await g.ev(()=>va?.now&&(self.was=va.now,1));await p.evaluate(([a,x])=>{const b=document.querySelector(`#sheet [data-act="${a}"]${x}`);b.closest('details')?.setAttribute('open','');b.style.pointerEvents='';b.click()},[a,x]);await p.waitForFunction(()=>__ev('screen!=="va-line"||!va||va.now!==self.was'))};
+ const press=async(a,x='')=>{const n=await g.ev(()=>va?.now&&(self.was=va.now,1));await p.evaluate(([a,x])=>{const b=document.querySelector(`#sheet [data-act="${a}"]${x}`);b.closest('details')?.setAttribute('open','');b.style.pointerEvents='';__ev('va&&(va.shown=0)');b.click()},[a,x]);await p.waitForFunction(()=>__ev('screen!=="va-line"||!va||va.now!==self.was'))};
  await p.click('header button:has-text("Menu")');ok(t+' it is in the Menu',await p.locator('#sheet [data-act=va-page]').count()===1);await start();await fits('the page');await g.shot('av-page-'+t);
  await g.act('va-pick');ok(t+' not without their agreement',/agreed/.test(await p.innerText('#after')));
  await p.fill('#vaname','<b>Nok');await put(file('x.wav',Buffer.from('not a sound')),'#after .err');ok(t+' a file that isn’t sound is explained, and the name is still there',/couldn’t be read/.test(await p.innerText('#after'))&&await p.inputValue('#vaname')==='<b>Nok');
