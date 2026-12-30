@@ -1,5 +1,5 @@
 // CONTENT ONLY. How sentences work: one short sentence with a gap, that you can say a lot with. They are listed in this order: move a block to change it.
-// lv: the speaking level it suits. The game offers the ones for your level first, after a chat that used one. th, rom: the pattern, with … for the gap. what: what it does. rule: how to use it, in one line. ex: three lines that use it. key: the part that is the same in each.
+// lv: the speaking level it suits. The game offers the ones for your level first, after a chat. At levels 3 and 4, three quick questions come first, and three right answers skip it. th, rom: the pattern, with … for the gap. what: what it does. rule: how to use it, in one line. ex: three lines that use it. key: the part that is the same in each.
 // swap: words that sound natural in it. Row: Thai|romanised|the whole sentence in English. id also names its review card, so never change one.
 MORE.patterns=[
 {id:'maiq',lv:1,th:'…ไหม',rom:'… mái',key:'mái',what:'It asks a yes or no question',rule:'Say the thing, then add mái at the end to ask about it.',ex:[L('เจ็บไหม','jèb mái','Does it hurt?'),L('หนาวไหม','nǎao mái','Are you cold?'),L('คันมากไหม','kan mâag mái','Is it very itchy?')],swap:`
@@ -73,4 +73,76 @@ MORE.patterns=[
 คู่|kûu|Two pairs, please.
 กล่อง|glòhng|Two boxes, please.
 ห่อ|hòh|Two packets, please.
-แผ่น|pàen|Two sheets, please.`}];
+แผ่น|pàen|Two sheets, please.`},
+{id:'ruyang',lv:3,th:'…หรือยัง',rom:'… rǔe yang',key:'rǔe yang',what:'It asks if something has happened yet',rule:'Say the thing, then rǔe yang to ask “yet?”. Answer with láew for yes, or yang for not yet.',ex:[L('กินยาหรือยัง','gin yaa rǔe yang','Have you taken your medicine yet?'),L('จ่ายค่าไฟหรือยัง','jàai kâa-fai rǔe yang','Have you paid the electricity bill yet?'),L('ล็อกประตูหรือยัง','lóg bprà-dtuu rǔe yang','Have you locked the door yet?')],swap:`
+กินข้าว|gin kâaw|Have you eaten yet?
+จ่ายเงิน|jàai ngoen|Have you paid yet?
+ถึงบ้าน|tǔeng bâan|Are you home yet?
+อาบน้ำ|àab-náam|Have you had a shower yet?
+ซักผ้า|ság-pâa|Have you done the laundry yet?
+นัดหมอ|nád-mǒh|Have you made a doctor’s appointment yet?
+ซื้อตั๋ว|súe dtǔa|Have you bought the ticket yet?
+เช็คอิน|chég-in|Have you checked in yet?`},
+{id:'gamlang',lv:3,th:'ผมกำลัง…อยู่',rom:'phǒm gam-lang … yùu',key:'gam-lang',what:'It says what is happening right now',rule:'Put gam-lang before the action. A yùu at the end says you’re still in the middle of it.',ex:[L('แม่กำลังทอดปลาอยู่','mâe gam-lang tôhd bplaa yùu','Mum’s frying fish.'),L('ผมกำลังล้างจานอยู่','phǒm gam-lang láang-jaan yùu','I’m doing the washing-up.'),L('ช่างกำลังซ่อมแอร์อยู่','châang gam-lang sôhm ae yùu','The technician is mending the air con.')],swap:`
+กินข้าว|gin kâaw|I’m eating.
+ขับรถ|kàb-ród|I’m driving.
+อาบน้ำ|àab-náam|I’m having a shower.
+รอเพื่อน|roh pûean|I’m waiting for a friend.
+หากุญแจ|hǎa gun-jae|I’m looking for the key.
+ซักผ้า|ság-pâa|I’m doing the laundry.
+ดูหนัง|duu nǎng|I’m watching a film.
+ต่อคิว|dtòh-kiw|I’m queuing.`},
+{id:'gwaa',lv:3,th:'อันนี้…กว่า',rom:'an-née … gwàa',key:'gwàa',what:'It compares two things',rule:'Say what it’s like, then gwàa to say “more”.',ex:[L('ร้านนี้ถูกกว่า','ráan née tùug gwàa','This shop is cheaper.'),L('วิวจากข้างบนสวยกว่า','wiw jàag kâang-bon sǔay gwàa','The view is better from up there.'),L('ห้องเล็กอุ่นกว่า','hôhng lég ùn gwàa','The small room is warmer.')],swap:`
+แพง|paeng|This one’s more expensive.
+ถูก|tùug|This one’s cheaper.
+ใหญ่|yài|This one’s bigger.
+เล็ก|lég|This one’s smaller.
+หวาน|wǎan|This one’s sweeter.
+เผ็ด|pèd|This one’s spicier.
+หนัก|nàg|This one’s heavier.
+เบา|bao|This one’s lighter.`},
+{id:'proh',lv:3,th:'ผมมาช้าเพราะ…',rom:'phǒm maa cháa próh …',key:'próh',what:'It gives the reason',rule:'Say what happened, then próh and the reason.',ex:[L('มาช้าเพราะรถเสีย','maa cháa próh ród-sǐa','I’m late because my car broke down.'),L('ยอดขายตกเพราะฝน','yôhd-kǎai dtòg próh fǒn','Sales are down because of the rain.'),L('รั้วพังเพราะควาย','rúa pang próh kwaai','The fence broke because of the buffalo.')],swap:`
+รถติด|ród-dtìd|I’m late because of the traffic.
+ฝนตก|fǒn dtòg|I’m late because it was raining.
+ตื่นสาย|dtùen-sǎai|I’m late because I overslept.
+หลงทาง|lǒng-taang|I’m late because I got lost.
+ตกรถ|dtòg-ród|I’m late because I missed the van.
+รอเพื่อน|roh pûean|I’m late because I was waiting for a friend.
+ไฟดับ|fai-dàb|I’m late because of a power cut.
+ลืมกุญแจ|luem gun-jae|I’m late because I forgot my key.`},
+{id:'hainoi',lv:4,th:'…ให้หน่อยครับ',rom:'… hâi nòi khráb',key:'hâi nòi',what:'It asks somebody to do something for you',rule:'Say the action first, then hâi nòi to ask for it as a favour.',ex:[L('เปิดแอร์ให้หน่อยครับ','bpòed ae hâi nòi khráb','Could you turn the air con on for me, please?'),L('เก็บโต๊ะให้หน่อยครับ','gèb dtó hâi nòi khráb','Could you clear the table, please?'),L('ส่งรีโมทให้หน่อย','sòng ree-môhd hâi nòi','Could you pass me the remote?')],swap:`
+ปิดไฟ|bpìd fai|Could you turn the light off for me, please?
+ถ่ายรูป|tàai rûub|Could you take a photo for me, please?
+เรียกแท็กซี่|rîag tág-sêe|Could you call me a taxi, please?
+ถือถุง|tǔe tǔng|Could you hold this bag for me, please?
+เปิดประตู|bpòed bprà-dtuu|Could you open the door for me, please?
+หยิบแก้ว|yìb gâew|Could you pass me a glass, please?
+ดูแผนที่|duu pǎen-têe|Could you look at the map for me, please?
+เติมน้ำ|dtoem náam|Could you top up my water, please?`},
+{id:'taa',lv:4,th:'ถ้า…ก็ไม่ไป',rom:'tâa … gôh mâi bpai',key:'tâa … gôh',what:'It says what happens if something is so',rule:'Say tâa and the “if” part, then gôh and what follows from it.',ex:[L('ถ้าฝนตกก็ไม่ไป','tâa fǒn dtòg gôh mâi bpai','If it rains, I won’t go.'),L('ถ้าจืดก็เติมน้ำปลา','tâa jùed gôh dtoem nám-bplaa','If it’s bland, add some fish sauce.'),L('ถ้าหนาวก็ใส่เสื้อกันหนาว','tâa nǎao gôh sài sûea-gan-nǎao','If you’re cold, put a jumper on.')],swap:`
+รถติด|ród-dtìd|If the traffic’s bad, I won’t go.
+แพง|paeng|If it’s expensive, I won’t go.
+ไกล|glai|If it’s far, I won’t go.
+เหนื่อย|nùeay|If I’m tired, I won’t go.
+ไม่ว่าง|mâi wâang|If I’m not free, I won’t go.
+ร้านปิด|ráan bpìd|If the shop’s closed, I won’t go.
+ไม่สบาย|mâi sà-baai|If I’m not well, I won’t go.
+ร้อนมาก|róhn mâag|If it’s very hot, I won’t go.`},
+{id:'koei',lv:4,th:'เคย…ไหม',rom:'koei … mái',key:'koei',what:'It asks if somebody has ever done something',rule:'Put koei before the action to ask about ever. For never, say mâi koei.',ex:[L('เคยไปเชียงใหม่ไหม','koei bpai chiang-mài mái','Have you ever been to Chiang Mai?'),L('เราเคยเจอกันไหม','rao koei joe gan mái','Have we met before?'),L('ผมไม่เคยนวดเลย','phǒm mâi koei nûad loei','I’ve never had a massage.')],swap:`
+กินทุเรียน|gin tú-rian|Have you ever eaten durian?
+นั่งเรือ|nâng ruea|Have you ever been on a boat?
+เห็นงู|hěn nguu|Have you ever seen a snake?
+ตกรถ|dtòg-ród|Have you ever missed a van?
+หลงทาง|lǒng-taang|Have you ever got lost?
+ลองปลาร้า|lohng bplaa-ráa|Have you ever tried fermented fish?
+ขายของ|kǎai kǒhng|Have you ever sold things?
+ไปน้ำตก|bpai nám-dtòg|Have you ever been to the waterfall?`},
+{id:'tee',lv:4,th:'ร้านที่…อยู่ไหน',rom:'ráan têe … yùu nǎi',key:'têe',what:'It says which one you mean',rule:'Name the thing, then têe and what tells it apart from the others.',ex:[L('ร้านที่เปิดดึกอยู่ไหน','ráan têe bpòed dùeg yùu nǎi','Where’s the shop that opens late?'),L('เสื้อที่ซื้อเมื่อวานเล็กไป','sûea têe súe mûea-waan lég bpai','The shirt I bought yesterday is too small.'),L('คนที่ใส่แว่นคือพี่ผม','khon têe sài wâen kue pêe phǒm','The one in glasses is my older brother.')],swap:`
+ขายยา|kǎai yaa|Where’s the shop that sells medicine?
+ขายดอกไม้|kǎai dòhg-mái|Where’s the shop that sells flowers?
+ขายเสื้อ|kǎai sûea|Where’s the shop that sells shirts?
+ซ่อมมือถือ|sôhm mue-tǔe|Where’s the shop that mends phones?
+เปิดวันอาทิตย์|bpòed wan-aa-tíd|Where’s the shop that’s open on Sundays?
+อร่อยที่สุด|à-ròi têe-sùd|Where’s the place with the best food?
+ถูกที่สุด|tùug têe-sùd|Where’s the cheapest shop?
+คนเยอะ|khon yóe|Where’s the shop with all the people in it?`}];

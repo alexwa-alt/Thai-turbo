@@ -13,7 +13,7 @@ function unsort(){const [id,was]=sortHist.pop()||[];if(!id)return;delete S.sort[
 let meet=null;
 const wordPic=id=>{const b=PIC[id];if(!b)return '';if(SMALL.has(id)||!SPRITE[id])sprites(2).catch(()=>{});return `<svg class="wpic" viewBox="${-b[2]/2-6} ${-b[3]/2-6} ${b[0]/2+12} ${b[1]/2+12}" aria-hidden="true">${pic(id)}</svg>`};
 // Words close to ones you know come first, so the two can be compared while the old one is in mind.
-function startMeet(p,k){k=Math.min(k,gets('meet'));if(nudge(p,k))return;const l=(p==='common'?commonNext():placeWords(p)).filter(w=>!known(w.id)),q=(p==='common'?l:[...l.filter(linked),...l.filter(w=>!linked(w))]).slice(0,k);if(p!=='common')travel(p);if(!q.length)return;meet={q,i:0,p};meetCard()}
+function startMeet(p,k){k=Math.min(k,gets('meet'));if(nudge(p,k))return;const l=(p==='common'?commonNext():placeWords(p)).filter(w=>!known(w.id)),q=(p==='common'?l:gets('rare')?[...l].sort((a,b)=>b.syl.length-a.syl.length):[...l.filter(linked),...l.filter(w=>!linked(w))]).slice(0,k);if(p!=='common')travel(p);if(!q.length)return;meet={q,i:0,p};meetCard()}
 function meetFor(id){const t=TALKS.find(x=>x.id===id);meet={q:t.words.filter(w=>!known(w)).map(word),i:0,p:talkAt(t),then:id};meetCard()}
 function meetCard(){const w=meet.q[meet.i];if(!w){const q=[...shuffle(meet.q).map(x=>x.id+(isJob(x.id)?'.job':'.hear')),...shuffle(meet.q.filter(x=>!isJob(x.id))).map(x=>x.id+'.back')]; // Thai to English, then English to Thai
   const fit=meet.q.filter(linked).flatMap(w=>{const g=linksOf(w.id).find(g=>knownIn(g).length>1),o=shuffle(knownIn(g).filter(x=>x.id!==w.id))[0];return [w.id+'.fit',o.id+'.fit']});

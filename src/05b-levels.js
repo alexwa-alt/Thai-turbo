@@ -20,8 +20,20 @@ const GETS={ //    1 2 3 4 5
  upTo:            [5,5,9,9,9], // how many of each, at most
  numbers:         [1,1,0,0,0], // the numbers written out under an order
  choices:         [2,3,3,3,3], // replies to choose from in a scene
+ first:           [0,0,0,0,1], // says the reply aloud before the choices appear in a scene
+ once:            [0,0,0,0,1], // hears a hunt or an order once. Asking for it again counts as help
+ least:           [1,1,1,1,3], // different things in one order, at least
+ words:           [5,6,7,9,14], // words in one line from a character, at most
+ known:           [1,1,1,0,0], // characters are given the words you know, to build their lines from
+ cue:             [1,1,1,0,0], // an idea in English of what to say next, under every line
+ remind:          [1,1,1,0,1], // Claude is told the level again beside your newest line
+ polish:          [0,0,0,0,1], // feedback looks at manners and at sounding natural, even when nothing is wrong
+ sentence:        [0,0,0,0,1], // reviews ask for the word inside a whole sentence
+ rare:            [0,0,0,0,1], // longer words and set phrases come first among new ones
+ check:           [0,0,1,1,1], // three quick questions before a sentence pattern, to skip it if you know it
+ tell:            [0,0,1,1,2], // Tell it again: two sentences, the usual length, or longer with questions from the listener
  easy:            [1,2,0,0,0], // which easy chat stands in for a free conversation (src/52), where there is one
- rate:            [.75,.75,0,0,0]}; // how fast the voice starts out, unless you've chosen
+ rate:            [.75,.75,0,0,1]}; // how fast the voice starts out, unless you've chosen
 // The same for reading. Nothing at reading level 1 has to be read, and nothing learnt before is lost by going there.
 const RGETS={ //  1 2 3 4 5
  script:          [0,1,1,1,1], // symbols and Thai words come up in reviews, quests and suggestions
@@ -32,6 +44,8 @@ const RGETS={ //  1 2 3 4 5
 const reads=k=>RGETS[k][rdLevel()-1];
 // bend: levels up or down for the turn you are on, after Easier or Harder (src/53)
 let bend=0;const playLevel=()=>Math.max(1,Math.min(5,spLevel()+bend)), gets=k=>GETS[k][playLevel()-1];
+// How fast the voice starts out at a level. The speed you chose yourself wins; the usual one follows you when a turn is made easier or harder.
+const usual=n=>GETS.rate[n-1]||.85, voiceRate=()=>bend&&S.set.rate===usual(spLevel())?usual(playLevel()):S.set.rate;
 const COUNT=['','one','two','three','four','five'];
 // Extras that are hard going for somebody with no Thai yet. They stay open to everyone, with a word of warning, and aren't suggested.
 const FROM2=new Set(['fast','small','formal','tell','mission','walk','lessons','who','cafe','inlaws','together','gaps','read','friends']);
@@ -40,9 +54,9 @@ const tooSoon=id=>spLevel()<2&&FROM2.has(id);
 const SPEAKS=[
  {n:'Just starting',say:'I know a few words, or none',who:'The learner is a complete beginner who knows only a handful of Thai words and cannot read Thai script.',rule:'- BEGINNER: use only the very commonest words, 2 to 5 of them in a line. Prefer questions answered with one word, or a choice of two things. Accept one-word answers warmly. If they answer in English, say the Thai for it and carry on.\n'},
  {n:'First phrases',say:'I can order food and say hello',th:'เอาอันนี้ครับ',rom:'ao an-née khráb',en:'I’ll take this one.',who:'The learner is a beginner who can say hello, order food and use a few set phrases, and cannot read Thai script.',rule:'- BEGINNER: use very common words, 2 to 6 of them in a line. Prefer simple questions with short answers. Accept short answers warmly. If they answer in English, say the Thai for it and carry on.\n'},
- {n:'Getting by',say:'I can sort out everyday problems, slowly',th:'คีย์การ์ดใช้ไม่ได้',rom:'kee-gáad chái mâi dâai',en:'The key card doesn’t work.',who:'The learner speaks some everyday Thai, slowly and with gaps, and cannot read Thai script.',rule:'- Use common everyday words, and rephrase more simply if they seem lost.\n'},
- {n:'Comfortable',say:'I can chat easily, but I run out of words',th:'มาช้าเพราะรถเสีย',rom:'maa cháa próh ród-sǐa',en:'I’m late because my car broke down.',who:'The learner’s spoken fluency is quite good but their vocabulary is limited, and they can barely read Thai script.'},
- {n:'Advanced',say:'I can talk about most things and want to sound natural',th:'ถ้าหาไม่เจอ โทรมานะ',rom:'tâa hǎa-mâi-joe, toh maa ná',en:'If you can’t find it, give me a call.',who:'The learner speaks Thai fluently and wants to sound more natural.',rule:'- ADVANCED: speak as you would to another Thai person, with natural wording. Do not simplify your words.\n'}];
+ {n:'Getting by',say:'I can sort out everyday problems, slowly',th:'คีย์การ์ดใช้ไม่ได้',rom:'kee-gáad chái mâi dâai',en:'The key card doesn’t work.',who:'The learner speaks some everyday Thai, slowly and with gaps, and cannot read Thai script.',rule:'- Use only common everyday words, 3 to 6 of them in a line, and rephrase more simply if they seem lost.\n'},
+ {n:'Comfortable',say:'I can chat easily, but I run out of words',th:'มาช้าเพราะรถเสีย',rom:'maa cháa próh ród-sǐa',en:'I’m late because my car broke down.',who:'The learner’s spoken fluency is quite good but their vocabulary is limited, and they can barely read Thai script.',rule:'- Use a wide range of everyday words, 4 to 8 of them in a line. A less common word is welcome when it fits what you mean.\n'},
+ {n:'Advanced',say:'I can talk about most things and want to sound natural',th:'ถ้าหาไม่เจอ โทรมานะ',rom:'tâa hǎa-mâi-joe, toh maa ná',en:'If you can’t find it, give me a call.',who:'The learner speaks Thai fluently and wants to sound more natural.',rule:'- ADVANCED: speak as you would to another Thai person: natural wording, everyday idioms and set phrases, particles, 6 to 12 words in a line. Two short sentences are fine. Do not simplify your words, and do not explain them.\n'}];
 const READS5=[['Not yet','I don’t want script at the moment'],['Learning symbols','I’m learning the letters'],['Sounding out','I can read words slowly'],['Reading sentences','I can read a short message'],['Reading freely','I read without thinking about it']];
 const LEVEL=()=>SPEAKS[playLevel()-1];
 // What Claude is told about the learner. Someone who has said they read Thai isn't described as unable to.
