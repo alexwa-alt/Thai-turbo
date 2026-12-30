@@ -22,7 +22,7 @@ function ownForm(o){owKept=null;ow={who:'',ask:'',...o};if(!ow.id&&ownAll().leng
  <p class="hint">Say what you want and how you think it will go. If real details matter, such as a route or a price, put them in.</p>
  <label class="ownask">Who will you talk to?<select id="ownwho"><option value="">Whoever suits it best</option>${ownPeople().map(k=>`<option value="${k}" ${k===ow.who?'selected':''}>${esc(PEOPLE[k].name)}, ${esc(PEOPLE[k].role.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase()))}</option>`).join('')}</select></label>
  ${S.set.me?'':`<div class="ways"><h3>How do you speak?</h3>${wayPick()}</div>`}
- ${sample?`<p class="err" id="ownerr" role="alert"></p><button class="go" data-act="own-make">Set the scene</button><p class="hint">Claude reads what you write, and it’s saved privately with your progress. Leave out anything sensitive, such as card or ID numbers.</p>`:'<p class="note">Setting a scene needs Claude, which isn’t connected in this view.</p>'}`)}
+ ${sample?`<p class="err" id="ownerr" role="alert"></p><button class="go" data-act="own-make">Set the scene</button><p class="hint">Claude reads what you write. It’s saved with your progress, where other players can’t see it, but anyone who uses this browser could. Leave out names, card numbers and ID numbers.</p>`:'<p class="note">Setting a scene needs Claude, which isn’t connected in this view.</p>'}`)}
 
 /* turning it into a scene */
 const line3=(x,n=200)=>({th:str(x?.th,n),rom:str(x?.rom,n),en:str(x?.en,n)}), full=x=>!!(x.th&&x.rom&&x.en), wordsIn=r=>(r.match(/\p{L}[\p{L}\p{M}'’-]*/gu)||[]).length;
@@ -117,9 +117,13 @@ function ownEnd(){const {t,right,q,miss}=os;os=null;repAdd({id:t.id,n:[],...miss
  const pay=countTalk({id:t.id,at:-1,msgs:[],used:[],heard:0},t);render();
  sheet('done','How it turned out',`<div class="them">${FACE(t.who)}<div><p>${esc(t.end||'You got what you came for.')}</p></div></div><ul class="tally"><li><strong>${right} of ${q.length}</strong> words caught first time</li><li><strong>${pay}</strong> coins earned</li></ul><h3>Keep these for the real thing</h3>${ownList([...t.hear,...t.say],1)}<button class="go" data-act="own-play" data-id="${t.id}">Go through it again</button>${qFoot()}`)}
 
-function ownPlant(b){const w={th:b.dataset.th,rom:b.dataset.rom,en:b.dataset.en},g=WORDS.find(x=>x.th===w.th);b.disabled=true;b.textContent='Added';if(g){introduce(g);return save()}const id='m'+now()+Math.random().toString(36).slice(2,5);S.mine[id]={...w,t:now()};S.intro[id]=now();S.cards[id+'.hear']=fresh();S.cards[id+'.say']=fresh(now()+10*MIN);save()}
+function ownPlant(b){const w={th:b.dataset.th,rom:b.dataset.rom,en:b.dataset.en},g=WORDS.find(x=>x.th===w.th);b.disabled=true;b.textContent='Added';if(g){introduce(g);return save()}const id='m'+now()+Math.random().toString(36).slice(2,5);S.mine[id]={...w,own:'own',t:now()};S.intro[id]=now();S.cards[id+'.hear']=fresh();S.cards[id+'.say']=fresh(now()+10*MIN);save()}
+// Corrections and tutor questions that came out of it go as well. Words you chose to add stay in your list.
+function ownForget(id,r){const gone=x=>({...Object.fromEntries(Object.keys(x).map(k=>[k,''])),gone:1,t:now()}),ths=new Set([...(r.hear||[]),...(r.say||[]),...(r.turns||[]).flatMap(t=>[t.line,t.again]),r.open,...Object.values(r.own||{})].map(x=>x?.th).filter(Boolean));
+ for(const k in S.fixes)if(S.fixes[k].own===id){ths.add(S.fixes[k].th);S.fixes[k]=gone(S.fixes[k]);if(S.x['tutor.q.'+k])S.x['tutor.q.'+k]=gone(S.x['tutor.q.'+k])}
+ for(const k in S.tutor)if(S.tutor[k].own===id||ths.has(S.tutor[k].th))S.tutor[k]=gone(S.tutor[k])}
 // Removing one clears what you wrote as well. An empty row stays, so that another device knows it's gone.
-function ownDrop(id){const r=S.x['own.'+id],k=keptChats();if(k[id]){delete k[id];putChats(k)}if(chat?.id===id)chat=null;S.x['own.'+id]={...Object.fromEntries(Object.keys(r).map(k=>[k,''])),gone:1,t:now()};repForget(id);save();ownStart();toast('Removed.')}
+function ownDrop(id){const r=S.x['own.'+id],k=keptChats();if(k[id]){delete k[id];putChats(k)}if(chat?.id===id)chat=null;S.x['own.'+id]={...Object.fromEntries(Object.keys(r).map(k=>[k,''])),gone:1,t:now()};ownForget(id,r);repForget(id);save();ownStart();toast('Removed.')}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.id==='ownline'){e.preventDefault();ownAnswer()}});
 feature({id:'own',title:'Your own situation',group:'Speaking',sub:()=>{const n=ownAll().length;return n?`${n} saved. Describe another, or practise one again`:'Describe something you’ll need to do, and rehearse it'},start:ownStart,
  act:{'own-new':b=>ownForm(owKept&&!owKept.id?owKept:{who:b.dataset.who||''}),'own-open':b=>ownCard(b.dataset.id),'own-make':()=>{const ask=$('#ownask').value.trim(),who=$('#ownwho').value;ow={...ow,ask,who};if(ask.length<8)return void($('#ownerr').textContent='Write a sentence or two first.');ownMake({...ow})},

@@ -44,8 +44,8 @@ function ttLines(){const m=new Map(),add=(l,n)=>{const th=String(l.th).trim();if
  const core={TALKS,QUESTS,STORIES,AREAS,HOME_LINE,FAULTS,SPOTS,LOST,HAGGLE,THINK};
  for(const k of TT_CORE){const top={TALKS:'Conversation',QUESTS:'Farm story',STORIES:'Story',HAGGLE:'Shopping',THINK:'Shopping',FAULTS:'What’s broken?',SPOTS:'Where is it?',LOST:'Where is it?'}[k]||'Home screen';ttWalk(core[k],{top,at:top},l=>add(l,1))}
  for(const w of RW){const [ex,exr]=w.own||[w.ex,w.exr];if(ex&&exr)add({th:ex,rom:exr,en:w.exe,at:`Example for ${w.rom} (${w.en})`,w:w.id},w.draft?0:2);add({th:w.th,rom:w.rom,en:w.en,at:wordAt(w),w:w.id},2)}
- for(const id in S.mine){const x=S.mine[id];if(x.gone||!x.th)continue;add({th:x.th,rom:x.rom,en:x.en,at:'A word you saved',w:id},0);if(x.ex)add({th:x.ex,rom:x.exr,en:x.exe,at:`A line you saved with ${x.rom}`,w:id},0)}
- for(const x of Object.values(S.fixes))if(!x.gone&&x.th)add({th:x.th,rom:x.rom,en:x.en,say:x.why,at:x.said?`Claude’s correction of “${x.said}”`:'Claude’s correction'},0);
+ for(const id in S.mine){const x=S.mine[id];if(x.gone||!x.th||x.own)continue;add({th:x.th,rom:x.rom,en:x.en,at:'A word you saved',w:id},0);if(x.ex)add({th:x.ex,rom:x.exr,en:x.exe,at:`A line you saved with ${x.rom}`,w:id},0)}
+ for(const x of Object.values(S.fixes))if(!x.gone&&x.th&&!x.own)add({th:x.th,rom:x.rom,en:x.en,say:x.why,at:x.said?`Claude’s correction of “${x.said}”`:'Claude’s correction'},0);
  return m}
 // A word's example names the word and its meaning, so the bare word can wait. What the player meets soonest: this step of the story and the next, words waiting in places they go, reviews, then what they asked about.
 function ttSoon(m){const out=new Set(),put=th=>{if(m.has(th))out.add(th)},of={};for(const l of m.values())if(l.w)(of[l.w]??=[]).push(l.th);
