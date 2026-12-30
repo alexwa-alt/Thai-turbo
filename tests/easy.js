@@ -1,7 +1,7 @@
 // Easy chats at levels 1 and 2, sentence patterns, and the first story played from start to end at level 1 with no Claude.   node easy.js [chats|pats|story [level]]
 const {run,seed}=require('./lib.js');const only=process.argv[2],lv=+process.argv[3]||1,me=(o={})=>seed({...o,set:{sp:1,lvl:'new',...o.set}});
 // At level 1 the words come first. This goes past them
-const past=async g=>{if(await g.p.locator('#sheet [data-act=meet-next], #sheet .lp').count()){if(await g.p.locator('#sheet .lp').count()){await g.p.waitForTimeout(310);await g.act('loop-skip')}else await g.act('easy-go')}};
+const past=async g=>{if(await g.p.locator('#sheet [data-act=meet-next], #sheet .lp').count()){if(await g.p.locator('#sheet .lp').count()){await g.p.waitForTimeout(310);await g.ev(()=>EXTRA['loop-skip']({dataset:{id:lp.id}}))}else await g.act('easy-go')}};
 run(async({open,ok})=>{const jobs=[];
  if(!only||only==='chats')jobs.push(...[...[1,2].flatMap(h=>[0,1,2].map(n=>[true,[h],n])),[false,[1,2]]].map(async([phone,hows,part=0])=>{const T=phone?'phone '+part:'laptop',g=await open({phone,state:me()}),p=g.p;
   ok(T+' the content is sound',await g.ev(()=>{const E=MORE.easy,bad=[],w=r=>r.toLowerCase().normalize('NFC').match(/\p{L}[\p{L}\p{M}'’-]*/gu);const all=TALKS.map(t=>t.id).sort().join();if(all!==Object.keys(E).sort().join())bad.push('list');

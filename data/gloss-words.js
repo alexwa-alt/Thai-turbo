@@ -80,4 +80,7 @@ yen-yen|เย็นๆ|cool; nice and cool
 jà-mùug|จมูก|nose
 wai|ไว|quick; sharp
 úi|อุ๊ย|oh, oops
+bpàed-sìb-bpàed|แปดสิบแปด|eighty-eight
+yaa-gâe|ยาแก้|medicine for
+mâag-gwàa|มากกว่า|more; rather
 `);

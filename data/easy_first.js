@@ -3,93 +3,113 @@
 // Nothing here is asked for before it has been taught: every word in both answers is in "learn", or in the learn of an earlier part of the same story. tests/first-steps.js checks that, and how long the answers are.
 // id|step|learn|extra. step: 1 one-word answers, 2 up to two words, 3 up to three, 4 a short sentence (up to five). learn: word ids, taught just before if you haven't met them, four at most that are new.
 //   extra: words that aren't in the word lists, taught at the same time but never reviewed: Thai=romanised=English, with ; between them
-// ?|what they ask first, + the true answer, - the other one. Then the same again. you and end, where given, stand in for the usual ones.
-{const rows=t=>{const o={};let c;for(const r of t.trim().split('\n')){const [a,...x]=r.split('|');if('?+-'.includes(a)){const l=L(...x);if(a==='?')c.t.push({q:l});else c.t.at(-1)[a==='+'?'yes':'no']=l}else if(a==='you'||a==='end')c[a]=x.join('|');else{c=o[a]={step:+x[0],learn:x[1].split(' '),extra:(x[2]||'').split(';').filter(Boolean).map(w=>L(...w.split('='))),t:[]}}}
+// ?|what they ask first, + the true answer, - the other one. Then the same again. ! what happens if you say the other one. you and end, where given, stand in for the usual ones.
+{const rows=t=>{const o={};let c;for(const r of t.trim().split('\n')){const [a,...x]=r.split('|');if(a.length===1&&'?+-'.includes(a)){const l=L(...x);if(a==='?')c.t.push({q:l});else c.t.at(-1)[a==='+'?'yes':'no']=l}else if(a==='!')c.t.at(-1).slip=x.join('|');else if(a==='you'||a==='end')c[a]=x.join('|');else{c=o[a]={step:+x[0],learn:x[1].split(' '),extra:(x[2]||'').split(';').filter(Boolean).map(w=>L(...w.split('='))),t:[]}}}
  // "mâi" is taught with the first answer that needs it
  for(const id in o)if(o[id].t.some(t=>/(^| )mâi (?!láew)/.test(t.yes.rom+' | '+t.no.rom)))o[id].learn.unshift('mai');return o};
 MORE.begin=rows(`
 p_key|1|gunjae c_dai|แปด=bpàed=eight;สิบ=sìb=ten
-you|You’re back at the office with your suitcases still outside your flat. The key doesn’t work, and your flat is on floor 8.
+you|You’re down in the office now. Khun Naen is filling in a form for a spare key. The one you have doesn’t work, and your flat is on floor 8.
 ?|กุญแจใช้ได้ไหมคะ|gun-jae chái dâai mái khá?|Does the key work?
 +|ไม่ได้ครับ|mâi dâai khráb|No, it doesn’t.
 -|ได้ครับ|dâai khráb|Yes, it does.
+!|She closes the form. You open your hand, and show her half a key.
 ?|ชั้นแปดหรือชั้นสิบคะ|chán bpàed rǔe chán sìb khá?|Floor eight or floor ten?
 +|แปดครับ|bpàed khráb|Eight.
 -|สิบครับ|sìb khráb|Ten.
+!|She takes you up to floor 10. A family is having dinner. They’re very nice about it.
 p_parcel|1|c_yesright pasadu
-you|You’re at home, holding a parcel for someone called Khun Mǔu. That isn’t you.
+you|The rider has rung back. The label says Khun Mǔu, and that isn’t you.
 ?|พัสดุของพี่ใช่ไหมครับ|pád-sà-dù kǒhng pêe châi mái khráb?|This parcel is yours, isn’t it?
 +|ไม่ใช่ครับ|mâi châi khráb|No, it isn’t.
 -|ใช่ครับ|châi khráb|Yes, it is.
+!|He’s delighted. “Then there’s no problem,” he says. There is still a problem.
 ?|ของคุณหมูใช่ไหมครับ|kǒhng khun Mǔu châi mái khráb?|It’s Khun Mǔu’s, isn’t it?
 +|ใช่ครับ|châi khráb|Yes, it is.
 -|ไม่ใช่ครับ|mâi châi khráb|No, it isn’t.
+!|He asks who it’s for, then. You read him the label, and he says “Khun Mǔu” very slowly.
 p_train|1|bpai mee c_money bad
-you|You got on the wrong train, and now the gate won’t let you out. You want to go to Siam, and there’s no money left on your card.
+you|The gate still won’t let you out. You want to go to Siam, and there’s no money left on your card.
 ?|ไปสยามไหมครับ|bpai sà-yǎam mái khráb?|Are you going to Siam?
 +|ไปครับ|bpai khráb|Yes, I am.
 -|ไม่ไปครับ|mâi bpai khráb|No, I’m not.
+!|He points at the way out, and looks at the shut gate, and then at you.
 ?|ในบัตรมีเงินไหมครับ|nai bàd mee ngoen mái khráb?|Is there money on the card?
 +|ไม่มีครับ|mâi mee khráb|No, there isn’t.
 -|มีครับ|mee khráb|Yes, there is.
+!|He asks you to try the gate again. It hums at you both.
 p_leak|2|naam maag bpoed bpid
-you|You’re standing in two centimetres of water, and the shower has come off the wall. There’s a lot of water, and it has to be turned off.
+you|The shower is still running, and there’s more water than before. Châang Èg is under the basin, looking for its tap, and can’t see the floor from there.
 ?|น้ำมากไหมครับ|náam mâag mái khráb?|Is there a lot of water?
 +|มากครับ|mâag khráb|Yes, a lot.
 -|ไม่มากครับ|mâi mâag khráb|No, not much.
+!|He says that’s good. Then his toolbox floats past.
 ?|ให้เปิดหรือปิดน้ำครับ|hâi bpòed rǔe bpìd náam khráb?|Shall I turn the water on or off?
 +|ปิดน้ำครับ|bpìd náam khráb|Turn it off, please.
 -|เปิดน้ำครับ|bpòed náam khráb|Turn it on, please.
+!|The water gets louder. He says he thinks that was the wrong way.
 p_pink|2|c_maibpenrai c_sorry c_chohb
-you|That was your best white shirt, and now it’s pink. You aren’t cross, and you like the new colour a lot.
+you|Bpâa Dtǐm can’t stop saying sorry about your shirt. You aren’t cross. You like the new colour a lot.
 ?|เสื้อเป็นสีชมพูไปแล้ว ขอโทษนะคะ|sûea bpen sěe-chom-puu bpai láew. kǒh-tôhd ná khá|Your shirt has gone pink. I’m sorry.
 +|ไม่เป็นไรครับ|mâi-bpen-rai khráb|Never mind.
 -|ขอโทษครับ|kǒh-tôhd khráb|I’m sorry.
+!|Now she’s sorry that you’re sorry.
 ?|ชอบสีชมพูไหมคะ|chôhb sěe-chom-puu mái khá?|Do you like pink?
-+|ชอบมากครับ|chôhb mâag khráb|Yes, a lot.
++|ชอบมากครับ|chôhb mâag khráb|Yes, I like it a lot.
 -|ไม่ชอบครับ|mâi chôhb khráb|No, I don’t.
+!|She takes the shirt back to the machine, very slowly, hoping you’ll change your mind.
 p_card|2|c_today c_yesterday c_ao ngoensod
-you|The cash machine outside kept your card this morning. You need cash for the party.
+you|Khun Pim has a form to fill in, so she asks you again. The machine kept your card this morning, and you need some cash.
 ?|บัตรหายวันนี้หรือเมื่อวานคะ|bàd hǎai wan-née rǔe mûea-waan khá?|Did you lose the card today or yesterday?
 +|วันนี้ครับ|wan-née khráb|Today.
 -|เมื่อวานครับ|mûea-waan khráb|Yesterday.
+!|She finds yesterday’s form. It’s green. This one has to be pink.
 ?|เอาเงินสดไหมคะ|ao ngoen-sòd mái khá?|Would you like some cash?
 +|เอาเงินสดครับ|ao ngoen-sòd khráb|Yes, some cash, please.
 -|ไม่เอาครับ|mâi ao khráb|No, thank you.
+!|She puts the notes away again. You watch them go.
 p_chair|2|gaoii c_old_thing c_new sue
-you|Your friend Dtây has just sat down on your only chair, and it has broken. It was an old chair, and you’d be glad to go and buy a new one.
-?|เก้าอี้เก่าหรือใหม่|gâo-êe gào rǔe mài?|Was the chair old or new?
+you|The borrowed chairs have gone back. Dtây still feels bad about yours. It was an old chair, and you’d be glad to go and buy another.
+?|เก้าอี้เก่าหรือใหม่|gâo-êe gào rǔe mài?|Was that chair old or new?
 +|เก่าครับ|gào khráb|Old.
 -|ใหม่ครับ|mài khráb|New.
-?|ไปซื้อใหม่ไหม|bpai súe mài mái?|Shall we go and buy a new one?
+!|Dtây goes white, and asks how much it cost.
+?|ไปซื้อเก้าอี้ไหม|bpai súe gâo-êe mái?|Shall we go and buy a chair?
 +|ไปซื้อครับ|bpai súe khráb|Yes, let’s go and buy one.
 -|ไม่ซื้อครับ|mâi súe khráb|No, I’m not buying one.
+!|Dtây looks round the room, and sits down on the floor again.
 end|Dtây laughs, and promises to sit down more gently next time. You’ll look for some chairs together, and everyone else can sit on the floor.
 hbed|2|c_ill c_yang c_eat c_laewalready c_dai
-you|You’re ill in bed and haven’t eaten a thing. Your neighbour Auntie Jíab has rung to check on you.
+you|You’re ill in bed, and haven’t eaten a thing. Auntie Jíab is on her way over, but she rings again to check.
 ?|ป่วยเหรอลูก|bpùay rǒe lûug?|Are you ill, dear?
 +|ป่วยครับ|bpùay khráb|Yes, I’m ill.
 -|ไม่ได้ป่วยครับ|mâi dâai bpùay khráb|No, I’m not ill.
+!|She says you sound ill for somebody who isn’t.
 ?|กินข้าวหรือยังลูก|gin kâaw rǔe yang lûug?|Have you eaten yet, dear?
 +|ยังครับ|yang khráb|Not yet.
 -|กินแล้วครับ|gin láew khráb|Yes, I’ve eaten.
+!|She puts half of it back in the pan. Your stomach makes a noise.
 p_med|2|aicough c_ache c_belly c_medicine
-you|You have a cough. The medicine you took home is for an upset stomach, and you haven’t taken any of it.
+you|Khun Aem wants to be quite sure this time. You have a cough, and you haven’t taken any of the medicine you took home.
 ?|ไอหรือปวดท้องคะ|ai rǔe bpùad tóhng khá?|Is it a cough or a stomach ache?
 +|ไอครับ|ai khráb|A cough.
 -|ปวดท้องครับ|bpùad tóhng khráb|A stomach ache.
+!|She reaches for the box you’ve just brought back.
 ?|กินยาหรือยังคะ|gin yaa rǔe yang khá?|Have you taken the medicine yet?
 +|ยังครับ|yang khráb|Not yet.
 -|กินแล้วครับ|gin láew khráb|Yes, I have.
+!|She looks at the box. It’s still sealed.
 end|After meals, she says. She changes the medicine for one that’s right for a cough, and you both laugh about the mix-up.
 p_rash|2|kai c_eat maag|คัน=kan=itchy;กุ้ง=gûng=prawn, shrimp
-you|You’re very itchy, all over. Auntie Jíab’s rice porridge had shrimp in it.
+you|Doctor Ploi reads her notes back to you, to check. You’re very itchy, and there was shrimp in the porridge.
 ?|คันไหมคะ|kan mái khá?|Are you itchy?
 +|คันมากครับ|kan mâag khráb|Yes, very itchy.
 -|ไม่คันครับ|mâi kan khráb|No, I’m not itchy.
+!|She looks at your hand, which is scratching your other hand.
 ?|ในข้าวต้มมีไข่หรือมีกุ้งคะ|nai kâaw-dtôm mee kài rǔe mee gûng khá?|Was there egg or shrimp in the porridge?
 +|มีกุ้งครับ|mee gûng khráb|There was shrimp.
 -|มีไข่ครับ|mee kài khráb|There was egg.
+!|She turns back a page, and looks at the word “shrimp”.
 kwaai|3|kwaai rua c_pang c_maibpenrai c_laewalready
 you|You’re the farmer whose vegetables were eaten. You don’t mind that so much, but the fence is broken as well.
 ?|ควายกินผัก ขอโทษนะ|kwaai gin pàg. kǒh-tôhd ná|The buffalo ate your vegetables. Sorry.

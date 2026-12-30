@@ -8,7 +8,7 @@ s+=` const M='${M}',ph=M==='m';const p=await mk(ph?{viewport:{width:390,height:8
  for(let i=0;i<160;i++){const a=await st();const P=a.st&&a.st.party;if(P&&P.e>=17){log('STORY FINISHED after',i,'coins',a.earn);break}if(i===159)log('FAIL the party story never finished');
   if(P&&P.e===10&&!seen.includes('v')){seen.push('v');log('VILLAGE',await txt('#story'));await shot('village');await p.click('#story [data-act=story-skip]');await p.waitForTimeout(80);log('after leave',await txt('#story'));continue}
   const key=JSON.stringify([P?.e,P?.s,P?.n,P?.alt,a.talks?.p_key?.n]);if(key===last){log('STUCK',key,await txt('#story'));break}last=key;
-  if(P&&P.e===6&&P.s===0&&!P.alt){log('shop card',await txt('#story'));await p.click('#story [data-act=story-else]');await p.waitForTimeout(50);log(' swapped',await txt('#story'));await p.click('#story [data-act=story-else]');await p.waitForTimeout(50);log(' swapped',await txt('#story'));continue}
+  if(P&&P.e===6&&P.s===4&&!P.alt){log('shop card',await txt('#story'));await p.click('#story [data-act=story-else]');await p.waitForTimeout(50);log(' swapped',await txt('#story'));await p.click('#story [data-act=story-else]');await p.waitForTimeout(50);log(' swapped',await txt('#story'));continue}
   if(await p.locator('#story').isHidden()){log('HIDDEN',key);break}
   await p.click('#story [data-act=story]');await p.waitForTimeout(60);
   if(await vis(p,'#body [data-act=story-start]')){const e=(await st()).st.party.e;log('EP',e,await txt('#sheet h2'),'|',(await txt('#body')).slice(0,e<2?700:90));if(e<2||e===15)await shot('intro'+e);await A(p,'story-start');await p.waitForTimeout(60)}
