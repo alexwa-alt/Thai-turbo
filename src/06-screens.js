@@ -30,14 +30,15 @@ const label=id=>`${BY[id].rom}`;
 const sceneView=()=>{const q=quest(),st=q&&qStep();return {plots:plots(),letters:LETTERS.map((l,i)=>({c:l,state:knows(l.c)?'grown':i===nextLetter()?'next':'wait'})),own:S.own,sign,label:id=>hunt?'Something to look at':label(id),mark:taleHere()&&PEOPLE[taleWho()].place===place?taleWho():q?(st?.t==='order'?st.who:q.who):'',
  broken:q?.id==='fence',mood:q?.id==='storm'?'storm':q?.id==='fair'||!q?'fair':'',
  tag:id=>{const w=BY[id];if(hunt||!(S.intro[id]||S.cards[id+'.hear']))return null;return {html:sign(id),w:Math.max(44,tokens(w).reduce((n,x)=>n+[...x.t.normalize('NFC')].reduce((k,c)=>k+(/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/.test(c)?0:/[\u0e00-\u0e7f]/.test(c)?13.8:10.5),0),0)+16)}}}};
+// The game's name turns into Thai as you learn its symbols: Bai Nai, then ปai or นai, then ไปไหน.
+function paintName(){const k=c=>reads('script')&&knows(c),go=k('ไ')&&k('ป')?'<span lang="th">ไป</span>':k('ป')?'<b>ป</b>ai':'Bai',where=k('ไ')&&k('ห')&&k('น')?'<span lang="th">ไหน</span>':k('น')?'<b>น</b>ai':'Nai';$('h1 button').innerHTML=go+(/^<s/.test(go)&&/^<s/.test(where)?'':' ')+where}
 // Redraws a part of the page only if it has changed, so what you were pointing at, and its animation, carries on.
 const put=(el,h)=>{if(el.was!==h){el.was=h;el.innerHTML=h}};
 function render(){stillSet=S.set.still;speakAs();famFill();unlockReads();jwMove();const home=place==='home';document.body.classList.remove('booting');if(!home)sprites(2).catch(()=>{});$('#home').hidden=!home;$('#places').hidden=$('.pan').hidden=$('.trim').hidden=home;paintHome();
  if(!home){const sv=sceneView();put($('#scene .fg'),place==='farm'?farmSVG(sv):placeSVG(place,sv,bought(place).map(h=>[h.id,...h.at])));paintLive($('#scene .live'),LIVE[place]||PANES[place]?place:'',isNight()||sv.mood==='fair'&&place==='temple');arrive(place);$('#scene').className=(place==='farm'?isNight()?'farm night':'farm':'')+(hunt?' hunting':'');$('#scene').style.backgroundImage=backdropOf(place,sv.mood)}else{lastPlace='home';paintLive($('#scene .live'),'')}
  put($('#places'),home?'':`<button data-act="area" data-id="${areaOf(place)}" class="back"><b>${AREAS[areaOf(place)].name}</b><small>${AREAS[areaOf(place)].rom}</small></button>`+placesIn(areaOf(place)).map(p=>`<button data-act="go" data-id="${p.id}" ${p.id===place?'aria-current="page"':''}><b>${p.name}</b><small>${p.rom}</small></button>`).join(''));
  paintHunt();paintVisit();paintQuest();paintTale();
- $('#coins').textContent=coins();const nm=knows('น')&&knows('า')?'นา':knows('น')?'<b>น</b>aa':'Naa', dn=knows('ด')&&knows('ี')?'ดี':knows('ด')?'<b>ด</b>ee':'Dee';
- $('h1 button').innerHTML=`${nm}${nm==='นา'&&dn==='ดี'?'':' '}${dn}`;
+ $('#coins').textContent=coins();paintName();
  paintDaily();
  const R1=RW.filter(readable).length,W1=allWords().filter(w=>known(w.id)).length;$('#read').innerHTML=W1||R1?`<span><b>${W1}</b> ${W1===1?'word':'words'} ${gapLast()?'you know':'met'}</span>${R1?` <span><b>${R1}</b> you can read in Thai</span>`:''}`:'Everyday Thai, one place at a time';paintSync()}
 // Three things that work anywhere. They sit under the question on the home screen and under the place panel elsewhere.

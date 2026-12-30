@@ -290,14 +290,15 @@ const label=id=>`${BY[id].rom}`;
 const sceneView=()=>{const q=quest(),st=q&&qStep();return {plots:plots(),letters:LETTERS.map((l,i)=>({c:l,state:knows(l.c)?'grown':i===nextLetter()?'next':'wait'})),own:S.own,sign,label:id=>hunt?'Something to look at':label(id),mark:taleHere()&&PEOPLE[taleWho()].place===place?taleWho():q?(st?.t==='order'?st.who:q.who):'',
  broken:q?.id==='fence',mood:q?.id==='storm'?'storm':q?.id==='fair'||!q?'fair':'',
  tag:id=>{const w=BY[id];if(hunt||!(S.intro[id]||S.cards[id+'.hear']))return null;return {html:sign(id),w:Math.max(44,tokens(w).reduce((n,x)=>n+[...x.t.normalize('NFC')].reduce((k,c)=>k+(/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/.test(c)?0:/[\u0e00-\u0e7f]/.test(c)?13.8:10.5),0),0)+16)}}}};
+// The game's name turns into Thai as you learn its symbols: Bai Nai, then ปai or นai, then ไปไหน.
+function paintName(){const k=c=>reads('script')&&knows(c),go=k('ไ')&&k('ป')?'<span lang="th">ไป</span>':k('ป')?'<b>ป</b>ai':'Bai',where=k('ไ')&&k('ห')&&k('น')?'<span lang="th">ไหน</span>':k('น')?'<b>น</b>ai':'Nai';$('h1 button').innerHTML=go+(/^<s/.test(go)&&/^<s/.test(where)?'':' ')+where}
 // Redraws a part of the page only if it has changed, so what you were pointing at, and its animation, carries on.
 const put=(el,h)=>{if(el.was!==h){el.was=h;el.innerHTML=h}};
 function render(){stillSet=S.set.still;speakAs();famFill();unlockReads();jwMove();const home=place==='home';document.body.classList.remove('booting');if(!home)sprites(2).catch(()=>{});$('#home').hidden=!home;$('#places').hidden=$('.pan').hidden=$('.trim').hidden=home;paintHome();
  if(!home){const sv=sceneView();put($('#scene .fg'),place==='farm'?farmSVG(sv):placeSVG(place,sv,bought(place).map(h=>[h.id,...h.at])));paintLive($('#scene .live'),LIVE[place]||PANES[place]?place:'',isNight()||sv.mood==='fair'&&place==='temple');arrive(place);$('#scene').className=(place==='farm'?isNight()?'farm night':'farm':'')+(hunt?' hunting':'');$('#scene').style.backgroundImage=backdropOf(place,sv.mood)}else{lastPlace='home';paintLive($('#scene .live'),'')}
  put($('#places'),home?'':`<button data-act="area" data-id="${areaOf(place)}" class="back"><b>${AREAS[areaOf(place)].name}</b><small>${AREAS[areaOf(place)].rom}</small></button>`+placesIn(areaOf(place)).map(p=>`<button data-act="go" data-id="${p.id}" ${p.id===place?'aria-current="page"':''}><b>${p.name}</b><small>${p.rom}</small></button>`).join(''));
  paintHunt();paintVisit();paintQuest();paintTale();
- $('#coins').textContent=coins();const nm=knows('น')&&knows('า')?'นา':knows('น')?'<b>น</b>aa':'Naa', dn=knows('ด')&&knows('ี')?'ดี':knows('ด')?'<b>ด</b>ee':'Dee';
- $('h1 button').innerHTML=`${nm}${nm==='นา'&&dn==='ดี'?'':' '}${dn}`;
+ $('#coins').textContent=coins();paintName();
  paintDaily();
  const R1=RW.filter(readable).length,W1=allWords().filter(w=>known(w.id)).length;$('#read').innerHTML=W1||R1?`<span><b>${W1}</b> ${W1===1?'word':'words'} ${gapLast()?'you know':'met'}</span>${R1?` <span><b>${R1}</b> you can read in Thai</span>`:''}`:'Everyday Thai, one place at a time';paintSync()}
 // Three things that work anywhere. They sit under the question on the home screen and under the place panel elsewhere.
@@ -1759,7 +1760,7 @@ function ttRows(){const f=l=>l.map(x=>ttLine(x??'')).join(' | '),fixed=new Set((
   ...ttAsks().filter(x=>x.a).map(x=>f(['CORRECTION',{said:'the player was right',new:'the correction was right',both:'both are fine',ask:'not sure'}[x.a],x.said,x.th,x.why])),
   ...(e.of?[f(['HEARING',`${e.n} of ${e.of}`,e.miss.join('; '),v,e.d])]:[])]}
 function ttOut(){const l=ttRows(),n=k=>l.filter(r=>r.startsWith(k+' |')).length;
- sheet('tt-out','Send the answers to Claude',l.length?`<p class="lead">${n('FINE')} fine, ${n('CHANGE')} to change, ${n('NOT SURE')} not sure. Copy this and paste it into your chat with Claude, which will correct the game for everybody.</p><textarea id="tt-out" readonly rows="10" aria-label="The answers">${esc(['NAA DEE: THAI CHECKED BY A TUTOR',...l,`END | ${l.length} rows`].join('\n'))}</textarea><button class="go" data-act="tt-copy-out">Copy</button><p class="hint">Copying again later is fine. Claude skips what it already has.</p><button class="soft wide" data-act="tt-page">Back</button>`
+ sheet('tt-out','Send the answers to Claude',l.length?`<p class="lead">${n('FINE')} fine, ${n('CHANGE')} to change, ${n('NOT SURE')} not sure. Copy this and paste it into your chat with Claude, which will correct the game for everybody.</p><textarea id="tt-out" readonly rows="10" aria-label="The answers">${esc(['BAI NAI: THAI CHECKED BY A TUTOR',...l,`END | ${l.length} rows`].join('\n'))}</textarea><button class="go" data-act="tt-copy-out">Copy</button><p class="hint">Copying again later is fine. Claude skips what it already has.</p><button class="soft wide" data-act="tt-page">Back</button>`
   :'<p class="lead">Nothing new to send. Every answer so far is already in the game.</p><button class="go" data-act="tt-page">Back</button>')}
 async function ttCopy(b){const c=$('#tt-out');try{await navigator.clipboard.writeText(c.value);b.textContent='Copied'}catch{c.focus();c.select();toast('Copying was blocked here. The text is selected, so copy it yourself.')}}
 
@@ -2271,7 +2272,7 @@ function leFetch(n){leQuiet();hush();const a=leFile=document.createElement('audi
   catch{if(leFile!==a)return;leQuiet();box.innerHTML=`<p class="err" role="alert">The sound file didn’t load. Check your connection and try again.</p><button class="soft wide" data-act="lessons-file" data-n="${n}">Try again</button>`}};
  a.onended=()=>{tell('That’s the end of the lesson.');let s=0;for(let i=0;i<a.played.length;i++)s+=a.played.end(i)-a.played.start(i);if(s>a.duration*.8)leFinish(n);leAsk()};
  a.src=url;go();a.focus({preventScroll:true})}
-function leMedia(a,n){const m=navigator.mediaSession;if(!m)return;try{m.metadata=new MediaMetadata({title:leName(n),artist:'Naa Dee',album:'Say-it-first lessons'});const by=d=>{if(a.seekable.length&&a.seekable.end(0)>1)a.currentTime=Math.max(0,Math.min(a.seekable.end(0),a.currentTime+d))}; // if the server can't send the file in parts, moving would start it again
+function leMedia(a,n){const m=navigator.mediaSession;if(!m)return;try{m.metadata=new MediaMetadata({title:leName(n),artist:'Bai Nai',album:'Say-it-first lessons'});const by=d=>{if(a.seekable.length&&a.seekable.end(0)>1)a.currentTime=Math.max(0,Math.min(a.seekable.end(0),a.currentTime+d))}; // if the server can't send the file in parts, moving would start it again
  
  for(const [k,f] of [['play',()=>a.play()],['pause',()=>a.pause()],['seekbackward',e=>by(-(e?.seekOffset||10))],['seekforward',e=>by(e?.seekOffset||10)]])m.setActionHandler(k,f)}catch{}}
 const leSaid=()=>({yes:'<p class="hint" role="status">You said this lesson kept playing with the screen locked. The other lessons have no sound file yet, so they need the screen on.</p>',no:'<p class="hint" role="status">Lessons need the screen on. On your phone, the sound stopped when the screen locked.</p>'}[keep('lessons.lock').a]||'');

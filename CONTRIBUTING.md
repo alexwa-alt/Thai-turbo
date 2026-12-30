@@ -1,4 +1,6 @@
-# How to add to Naa Dee
+# How to add to Bai Nai
+
+The game used to be called Naa Dee. Saved progress still sits under `naa-dee-v1`, and that must never be renamed. In the story, Naa Dee is the name of the farm.
 
 Read this before writing anything. The player is an adult in Bangkok whose spoken Thai is quite good, whose vocabulary is limited, and who barely reads Thai script. A few friends, some of them beginners, play too. They use an iPhone and a laptop trackpad.
 
