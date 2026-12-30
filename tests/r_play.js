@@ -12,7 +12,7 @@ const helpers=()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),q=s=>document.qu
   if(!$('#sheet').open){if(!hunt)return 'closed';if(hunt.p!==place)return 'STUCK looking for things from '+hunt.p+' in '+place;const id=hunt.ids[hunt.i];if(!hit(`#scene [data-act=item][data-id="${id}"]`))return 'STUCK no '+id+' in '+place;continue}
   if(screen==='done')return 'done';if(screen==='nudge'){B('meet-anyway');continue}
   if(screen==='before'){B('talk-now')||B('loop-go');continue}
-  if(screen==='loop'){await w(loopWait);const b=loopNow();if(!(B('loop-next')||B('loop-do')||B('loop-open')||B('loop-had','[data-v="1"]')||B('loop-pick','[data-ok="1"]')||b.tap&&B('loop-tap',`[data-id="${b.tap}"]`)))return 'STUCK in the loop at '+b.k;continue}
+  if(screen==='loop'){await w(loopWait);const b=loopNow();if(!(B('loop-next')||B('loop-said')||B('loop-do')||B('loop-open')||B('loop-had','[data-v="1"]')||B('loop-pick','[data-ok="1"]')||(b.tap||b.hit)&&B('loop-tap',`[data-id="${b.tap||b.hit}"]`)))return 'STUCK in the loop at '+b.k;continue}
   if(screen==='loop-ready')return 'done';
   if(screen==='chat'){if(!sample){if(!B('talk-skip'))return 'STUCK in a chat';return 'skipped'}if(chat.busy){await w(5);continue}if(chat.done||chat.msgs.length>2)B('debrief');else{$('#line').value='ครับ';B('send')}continue}
   if(screen==='wait'){await w(5);continue}

@@ -4,18 +4,18 @@ const at=(sp,more={})=>seed({...more,set:{sp,rd:1,lvl:sp<3?'new':'good',me:'m',.
 run(async({open,ok})=>{
  const g=await open({phone:true,state:at(1)}),{p,ev,act,st}=g,has=s=>p.locator('#sheet '+s).count();
  // a conversation: words first, a quick check, then two short questions
- await ev(()=>startTalk('p_parcel'));await p.waitForTimeout(200);
+ await ev(()=>startTalk('hdoor'));await p.waitForTimeout(200);
  ok('the words come before the conversation',/Before you talk/.test(await g.text()));ok('with a way past them',await has('[data-act=easy-go]')===1);ok('and a page on the spellings',await has('[data-act=ears]')===1);
  ok('no “not checked” beside the words',await has('.unchk')===0);
  for(let i=0;i<12&&await has('[data-act=meet-next]');i++){await act('meet-next');await p.waitForTimeout(60)}
- ok('every word it needs is now met',await ev(()=>MORE.begin.p_parcel.learn.every(known)));
+ ok('every word it needs is now met',await ev(()=>MORE.begin.hdoor.learn.every(known)));
  for(let i=0;i<20&&await has('[data-act=pick][data-ok="1"]');i++){await act('pick','[data-ok="1"]');await act('next');await p.waitForTimeout(40)}
  ok('the check leads to the short conversation',await has('[data-act=easy-go][data-ready]')===1);await act('easy-go');await p.waitForTimeout(150);
  ok('two answers, in Thai only',await has('[data-act=easy-pick]')===2&&await has('[data-act=easy-pick] small')===0);
  await act('easy-pick','[data-ok="0"]');ok('a wrong one says what it means',/That means/.test(await p.innerText('#after')));
  for(let k=0;k<2;k++){await act('easy-pick','[data-ok="1"]');await act('easy-hide');await act('easy-show');await act('easy-next');await p.waitForTimeout(80)}
- ok('it finishes, and counts',(await st()).talks.p_parcel?.n===1);
- ok('a second time goes straight in',await ev(()=>{closeSheet();startTalk('p_parcel');return ez?.at==='pick'&&screen!=='meet'}));
+ ok('it finishes, and counts',(await st()).talks.hdoor?.n===1);
+ ok('a second time goes straight in',await ev(()=>{closeSheet();startTalk('hdoor');return ez?.at==='pick'&&screen!=='meet'}));
  ok('going past the words works',await ev(()=>{closeSheet();startTalk('mango');const m=screen==='meet';EXTRA['easy-go']({dataset:{id:'mango',ready:'1',asked:'1'}});return m&&ez.id==='mango'&&ez.at==='pick'}));
  // a woman's answers
  ok('answers follow how you speak',await ev(()=>{S.set.me='f';closeSheet();easyStart('p_key',0,1,1);const r=ez.o.every(([x])=>/kh[âá]/.test(x.rom)&&!/khráb/.test(x.rom));S.set.me='m';closeSheet();return r}));

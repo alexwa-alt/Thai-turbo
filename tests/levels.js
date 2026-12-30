@@ -3,6 +3,7 @@ const {run,seed}=require('./lib.js');
 run(async({open,ok})=>{
  const lv=async(set,extra)=>{const g=await open({state:seed({set:{lvl:undefined,...set},...extra})});const r=await g.ev(()=>[spLevel(),rdLevel(),gets('whole'),learnerIs()]);await g.p.close();return r};
  ok('new becomes 1',(await lv({lvl:'new'}))[0]===1);ok('some becomes 3',(await lv({lvl:'some'}))[0]===3);const good=await lv({lvl:'good'});ok('good becomes 4, with nothing changed',good[0]===4&&good[2]===0&&/quite good but their vocabulary is limited, and they can barely read/.test(good[3]));
+ {const g=await open({state:seed({set:{lvl:'new'}})});ok('every level setting asked for is in the table',!(await g.ev(async()=>{const t=await (await fetch('app.js')).text();return [...new Set([...t.matchAll(/\bgets\('(\w+)'\)/g)].map(m=>m[1]))].filter(k=>!GETS[k])})).length);await g.p.close()}
  ok('nobody asked: as before',(await lv({}))[0]===4);
  ok('an older copy that changed the setting wins',(await lv({lvl:'some',sp:1}))[0]===3);ok('otherwise the finer level stands',(await lv({lvl:'good',sp:5}))[0]===5);
  ok('reading level from symbols',(await lv({lvl:'good'},{symbols:30}))[1]===3&&(await lv({lvl:'good'},{symbols:99}))[1]===4&&good[1]===2);

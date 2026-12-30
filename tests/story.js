@@ -22,7 +22,7 @@ const mock=()=>{const store=JSON.parse(sessionStorage.getItem('DB')||'null');win
      for(const d of B.querySelectorAll('.goods>div')){const id=d.querySelector('[data-act=more]').dataset.id,g=GOODS[id];const k=N.findIndex(n=>txt.includes(g.th+n+g.cth));if(k>=0)for(let z=0;z<=k;z++)B.querySelector(`[data-act=more][data-id=${id}]`).click()}
      B.querySelector('[data-act=order-give]').click();return B.querySelector('.good')?'x':'ORDER '+txt+B.innerText}
    if(q('.grid')&&q('[data-act=tiles-check]')){document.querySelectorAll('.grid [data-ok="1"]').forEach(x=>x.click());c('[data-act=tiles-check]');return 'x'}
-   if(q('#body .lp'))return c('[data-act=loop-next]')||c('[data-act=loop-do]')||c('[data-act=loop-open]')||c('[data-act=loop-had][data-v="1"]')||c('[data-act=loop-pick][data-ok="1"]')||(()=>{const l=[...B.querySelectorAll('[data-act=loop-tap]:not([data-tried])')][0];if(!l)return 0;l.dataset.tried=1;l.dispatchEvent(new MouseEvent('click',{bubbles:true}));return 1})()?'x':'wait';
+   if(q('#body .lp'))return c('[data-act=loop-next]')||c('[data-act=loop-said]')||c('[data-act=loop-do]')||c('[data-act=loop-open]')||c('[data-act=loop-had][data-v="1"]')||c('[data-act=loop-pick][data-ok="1"]')||(()=>{const l=[...B.querySelectorAll('[data-act=loop-tap]:not([data-tried])')][0];if(!l)return 0;l.dataset.tried=1;l.dispatchEvent(new MouseEvent('click',{bubbles:true}));return 1})()?'x':'wait';
    if(c('[data-act=write-show]'))return 'x';
    if(c('[data-act=meet-next]')||c('[data-act=next]')||c('[data-act=spot-next]')||c('[data-act=trace]'))return 'x';
    if(q('#sheet h2').textContent==='Trace it')return c('[data-act=spot]')&&'x';

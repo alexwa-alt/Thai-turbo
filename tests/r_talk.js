@@ -20,7 +20,7 @@ run(async({open,ok})=>{for(const phone of [true,false]){const T=phone?'phone':'l
  ok(T+' help leaves the answer box alone',await p.evaluate(()=>keepLine.isConnected&&document.activeElement===keepLine&&keepLine.value==='ao')&&/Say what you want/.test(await g.text()));
  await g.act('help-me');ok(T+' and gives more when asked',/Show a whole answer/.test(await g.text()));await g.act('help-me');ok(T+' down to a whole line',/say it yourself/.test(await g.text())&&await p.inputValue('#line')==='ao');
  // opening an earlier line keeps you there
- await begin();for(let i=0;i<5;i++){await q([]);await talk('dâai khráb');await wait(120)}await ev(()=>{$('#body').scrollTop=0});await ev(()=>$('#body [data-act=show][data-i="0"]').click());ok(T+' an earlier line opens without a jump',await ev(()=>$('#body').scrollTop)<5&&await ev(()=>document.activeElement?.dataset?.i)==='0',await ev(()=>$('#body').scrollTop));
+ await begin();for(let i=0;i<5;i++){await q([]);await talk('dâai khráb');await wait(120)}await ev(()=>{$('#body').scrollTop=0});await ev(()=>$('#body [data-act=show][data-i="0"]:not([hidden])').click());ok(T+' an earlier line opens without a jump',await ev(()=>$('#body').scrollTop)<5&&await ev(()=>document.activeElement?.dataset?.i)==='0',await ev(()=>$('#body').scrollTop));
  await ev(()=>$('#body [data-act=subs]').click());ok(T+' so does the subtitle switch',await ev(()=>$('#body').scrollTop)<5);
  // a reply without its English
  await q([{th:'ได้ค่ะ',rom:'dâai khâ'}]);await talk('dâai');await wait(150);await p.locator('#sheet [data-act=show][data-k=en]').last().click();ok(T+' says so when there is no English',/No English came/.test(await g.text()));

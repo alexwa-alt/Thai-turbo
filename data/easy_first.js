@@ -42,7 +42,7 @@ you|You’re standing in two centimetres of water, and the shower has come off t
 -|เปิดน้ำครับ|bpòed náam khráb|Turn it on, please.
 p_pink|2|c_maibpenrai c_sorry c_chohb
 you|That was your best white shirt, and now it’s pink. You aren’t cross, and you like the new colour a lot.
-?|เสื้อเป็นสีชมพู ขอโทษนะคะ|sûea bpen sěe-chom-puu. kǒh-tôhd ná khá|Your shirt has gone pink. I’m sorry.
+?|เสื้อเป็นสีชมพูไปแล้ว ขอโทษนะคะ|sûea bpen sěe-chom-puu bpai láew. kǒh-tôhd ná khá|Your shirt has gone pink. I’m sorry.
 +|ไม่เป็นไรครับ|mâi-bpen-rai khráb|Never mind.
 -|ขอโทษครับ|kǒh-tôhd khráb|I’m sorry.
 ?|ชอบสีชมพูไหมคะ|chôhb sěe-chom-puu mái khá?|Do you like pink?
@@ -53,7 +53,7 @@ you|The cash machine outside kept your card this morning. You need cash for the 
 ?|บัตรหายวันนี้หรือเมื่อวานคะ|bàd hǎai wan-née rǔe mûea-waan khá?|Did you lose the card today or yesterday?
 +|วันนี้ครับ|wan-née khráb|Today.
 -|เมื่อวานครับ|mûea-waan khráb|Yesterday.
-?|รับเงินสดไหมคะ|ráb ngoen-sòd mái khá?|Would you like some cash?
+?|เอาเงินสดไหมคะ|ao ngoen-sòd mái khá?|Would you like some cash?
 +|เอาเงินสดครับ|ao ngoen-sòd khráb|Yes, some cash, please.
 -|ไม่เอาครับ|mâi ao khráb|No, thank you.
 p_chair|2|gaoii c_old_thing c_new sue
@@ -87,9 +87,9 @@ you|You’re very itchy, all over. Auntie Jíab’s rice porridge had shrimp in 
 ?|คันไหมคะ|kan mái khá?|Are you itchy?
 +|คันมากครับ|kan mâag khráb|Yes, very itchy.
 -|ไม่คันครับ|mâi kan khráb|No, I’m not itchy.
-?|กินไข่หรือกินกุ้งคะ|gin kài rǔe gin gûng khá?|Did you eat eggs or shrimp?
-+|กินกุ้งครับ|gin gûng khráb|I ate shrimp.
--|กินไข่ครับ|gin kài khráb|I ate eggs.
+?|ในข้าวต้มมีไข่หรือมีกุ้งคะ|nai kâaw-dtôm mee kài rǔe mee gûng khá?|Was there egg or shrimp in the porridge?
++|มีกุ้งครับ|mee gûng khráb|There was shrimp.
+-|มีไข่ครับ|mee kài khráb|There was egg.
 kwaai|3|kwaai rua c_pang c_maibpenrai c_laewalready
 you|You’re the farmer whose vegetables were eaten. You don’t mind that so much, but the fence is broken as well.
 ?|ควายกินผัก ขอโทษนะ|kwaai gin pàg. kǒh-tôhd ná|The buffalo ate your vegetables. Sorry.

@@ -19,7 +19,7 @@ p_chair:{a:L('ไม่เป็นไร เจ็บไหม','mâi-bpen-rai.
  end:'Dtây laughs and says yes. You’ll look for some chairs together, and everyone else can sit on the floor.'},
 hbed:{a:L('ผมเป็นไข้ครับ','phǒm bpen-kâi khráb','I’ve got a fever.'),ga:'bpen-kâi',na:'mall.a',v:L('กินข้าวหรือยังลูก','gin kâaw rǔe yang lûug?','Have you eaten yet, dear?'),b:L('ยังไม่ได้กินครับ','yang mâi dâai gin khráb','No, not yet.'),gb:'gin',nb:'p_train.a',p:'mai',
  end:'Auntie Jíab won’t hear of it. She’s bringing you some rice porridge, and you’re to stay in bed.'},
-p_med:{a:L('ไม่มีครับ ผมไอ','mâi mee khráb. phǒm ai','Nobody. I’ve got a cough.'),ga:'ai',na:'p_chair.b',v:L('อ๋อ เอายาแก้ไอนะคะ','ǒh, ao yaa-gâe-ai ná khá','Oh, you’ll want cough medicine.'),b:L('กินตอนไหนครับ','gin dtohn nǎi khráb?','When do I take it?'),gb:'gin',nb:'p_visa.b',p:'mai',
+p_med:{a:L('ไม่มีใครครับ ผมไอ','mâi mee krai khráb. phǒm ai','Nobody. I’ve got a cough.'),ga:'ai',na:'p_chair.b',v:L('อ๋อ เอายาแก้ไอนะคะ','ǒh, ao yaa-gâe-ai ná khá','Oh, you’ll want cough medicine.'),b:L('กินตอนไหนครับ','gin dtohn nǎi khráb?','When do I take it?'),gb:'gin',nb:'p_visa.b',p:'mai',
  end:'After meals, she says. She changes the medicine, and you both laugh about the mix-up.'},
 p_rash:{a:L('คันมากครับ','kan mâag khráb','Yes, very itchy.'),ga:'kan',na:'p_card.b',v:L('กินอะไรมาคะ','gin à-rai maa khá?','What have you eaten?'),b:L('กินกุ้งแห้งครับ','gin gûng-hâeng khráb','I ate some dried shrimp.'),gb:'gûng-hâeng',nb:'p_parcel.b',p:'maiq',
  end:'You’re allergic to it. With some tablets and rest you’ll be well in time for the party. Somebody has to tell Auntie Jíab, though.'},
