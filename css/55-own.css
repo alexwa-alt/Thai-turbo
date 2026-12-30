@@ -4,3 +4,5 @@
 .ownask:has(select){margin-top:18px}.own-list>div{padding:6px 0}.own-list>div>span>span{margin-left:6px}
 .ownpriv{display:flex;gap:12px;align-items:flex-start;margin:4px 0 16px;cursor:pointer}.ownpriv input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--pink)}.ownpriv small{display:block;color:var(--soft);font-size:15px;line-height:1.4}
 #body:has([data-private]) :is([data-act=flag],[data-act=ask-line],[data-act=keep],[data-act=tutor],[data-act=plant],[data-act=own-plant]){display:none}
+/* talking to one person: a ready-made chat, or your own situation */
+.pick2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}.pick2 button{text-align:left;padding:12px 14px}.pick2 small{display:block;font-weight:400;font-size:14px;color:var(--soft)}.pick2 [aria-pressed=true]{outline:2px solid var(--yes);outline-offset:-2px}

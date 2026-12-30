@@ -50,7 +50,7 @@ run(async({open,ok})=>{let g,p;const who='A haircut. Short at the sides and no f
  // no sound: the line is shown
  await g.ev(()=>{audioFailed=true;ownPlay(ownAll()[0].id)});ok('with no sound the line is shown',/dtàd nâa-máa|ao/.test(await g.text()));
  for(const [lv,phone] of [[3,true],[5,false]]){await mk(lv,{who:barber,phone});const T='L'+lv+' ';
-  await g.ev(w=>{travel(PEOPLE[w].place);talkMenu(w)},barber);ok(T+'offered beside the other conversations',/Your own situation/.test(await g.text()));await g.act('own-new');ok(T+'with that person chosen',await p.inputValue('#ownwho')===barber);
+  await g.ev(w=>{travel(PEOPLE[w].place);talkMenu(w)},barber);ok(T+'offered beside the other conversations',/Your own situation/.test(await g.text()));await g.act('own-with');ok(T+'with that person chosen',await p.inputValue('#ownwho')===barber);
   await make();let t=await g.text();ok(T+'card',/These will help/.test(t)&&/nâa-máa/.test(t)&&/Start the conversation/.test(t));await g.shot('own-card'+lv);const id=await g.ev(()=>ownAll()[0].id);
   // an unfinished chat with the same person from the game stays where it was
   const other=await g.ev(w=>TALKS.find(t=>t.who===w&&openTalk(t)).id,barber);await g.ev(o=>{startTalk(o,1);chat.msgs.push({who:'me',text:'dee'});keepChat(chat)},other);

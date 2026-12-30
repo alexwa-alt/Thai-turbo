@@ -19,7 +19,7 @@ const busyLooking=b=>{if(!hunt||!/^(plot|letter|talk-menu)$/.test(b.dataset.act)
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled){if(busyLooking(b)||e.detail>1&&b.dataset.act==='meet-next')return; // a double click on Next would pass over a new word unseen
  (ACT[b.dataset.act]||EXTRA[b.dataset.act])?.(b)}});
 document.addEventListener('keydown',e=>{const b=e.target.closest?.('g[data-act]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(!busyLooking(b))ACT[b.dataset.act]?.(b)}
- if(e.key==='Enter'&&!e.isComposing){if(e.target.id==='line')send();if(e.target.id==='try'){const r=$('[data-act=reveal-say]');if(r){if(!r.hidden)revealSay()}else $('[data-act=scene-said]')?.click()}}});
+ if(e.key==='Enter'&&!e.isComposing){if(e.target.id==='line')send();if(e.target.id==='try'){const r=$('[data-act=reveal-say]');if(r){if(!r.hidden)revealSay()}else $('[data-act=scene-said],[data-act=bg-said]')?.click()}}});
 document.addEventListener('input',e=>{if(e.target.id==='find')book(e.target.value);if(e.target.id==='line'&&chat)chat.draft=e.target.value});
 document.addEventListener('change',e=>{if(e.target.id==='rate')setS('rate',+e.target.value);if(e.target.id==='signs')setS('signs',e.target.checked);if(e.target.id==='still'){setS('still',e.target.checked);render()}if(e.target.name==='subs')setS('subs',{on:true,hard:'hard'}[e.target.value]||false)});
 const repaint=()=>render();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',repaint);new MutationObserver(repaint).observe(document.documentElement,{attributeFilter:['data-theme']});

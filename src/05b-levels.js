@@ -32,6 +32,7 @@ const GETS={ //    1 2 3 4 5
  rare:            [0,0,0,0,1], // longer words and set phrases come first among new ones
  check:           [0,0,1,1,1], // three quick questions before a sentence pattern, to skip it if you know it
  tell:            [0,0,1,1,2], // Tell it again: two sentences, the usual length, or longer with questions from the listener
+ folk:            [0,0,1,1,1], // says a reply before seeing it, when talking to somebody in the background (src/57)
  easy:            [1,2,0,0,0], // which easy chat stands in for a free conversation (src/52), where there is one
  rate:            [.75,.75,0,0,1]}; // how fast the voice starts out, unless you've chosen
 // The same for reading. Nothing at reading level 1 has to be read, and nothing learnt before is lost by going there.

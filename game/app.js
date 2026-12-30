@@ -231,6 +231,7 @@ const GETS={ //    1 2 3 4 5
  rare:            [0,0,0,0,1], // longer words and set phrases come first among new ones
  check:           [0,0,1,1,1], // three quick questions before a sentence pattern, to skip it if you know it
  tell:            [0,0,1,1,2], // Tell it again: two sentences, the usual length, or longer with questions from the listener
+ folk:            [0,0,1,1,1], // says a reply before seeing it, when talking to somebody in the background (src/57)
  easy:            [1,2,0,0,0], // which easy chat stands in for a free conversation (src/52), where there is one
  rate:            [.75,.75,0,0,1]}; // how fast the voice starts out, unless you've chosen
 // The same for reading. Nothing at reading level 1 has to be read, and nothing learnt before is lost by going there.
@@ -299,7 +300,7 @@ const put=(el,h)=>{if(el.was!==h){el.was=h;el.innerHTML=h}};
 function render(){stillSet=S.set.still;speakAs();famFill();unlockReads();jwMove();const home=place==='home';document.body.classList.remove('booting');if(!home)sprites(2).catch(()=>{});$('#home').hidden=!home;$('#places').hidden=$('.pan').hidden=$('.trim').hidden=home;paintHome();
  if(!home){const sv=sceneView();put($('#scene .fg'),place==='farm'?farmSVG(sv):placeSVG(place,sv,bought(place).map(h=>[h.id,...h.at])));paintLive($('#scene .live'),LIVE[place]||PANES[place]?place:'',isNight()||sv.mood==='fair'&&place==='temple');arrive(place);$('#scene').className=(place==='farm'?isNight()?'farm night':'farm':'')+(hunt?' hunting':'');$('#scene').style.backgroundImage=backdropOf(place,sv.mood)}else{lastPlace='home';paintLive($('#scene .live'),'')}
  put($('#places'),home?'':`<button data-act="area" data-id="${areaOf(place)}" class="back"><b>${AREAS[areaOf(place)].name}</b><small>${AREAS[areaOf(place)].rom}</small></button>`+placesIn(areaOf(place)).map(p=>`<button data-act="go" data-id="${p.id}" ${p.id===place?'aria-current="page"':''}><b>${p.name}</b><small>${p.rom}</small></button>`).join(''));
- paintHunt();paintVisit();paintQuest();paintTale();
+ paintHunt();paintVisit();paintQuest();paintTale();paintBackground();
  $('#coins').textContent=coins();paintName();
  paintDaily();
  const R1=RW.filter(readable).length,W1=allWords().filter(w=>known(w.id)).length;$('#read').innerHTML=W1||R1?`<span><b>${W1}</b> ${W1===1?'word':'words'} ${gapLast()?'you know':'met'}</span>${R1?` <span><b>${R1}</b> you can read in Thai</span>`:''}`:'Everyday Thai, one place at a time';paintSync()}
@@ -868,7 +869,7 @@ const tidyReply=x=>{if(Array.isArray(x))x.forEach(tidyReply);else if(x&&typeof x
 /* ---------- 5. conversations ---------- */
 let chat=null, menuFor=[];
 const chatOpen=c=>chat===c&&screen==='chat'&&$('#sheet').open; // a reply that comes after you left the chat must not bring it back
-function talkMenu(who,at){menuFor=[who,at];const q=quest(),mine=who&&q&&(q.who===who||qStep()?.who===who),tale=taleStarted()&&!taleEp().village&&(who?taleWho()===who:at&&talePlace()===at&&/^talk$/.test(taleStep()?.t)),now=tale&&taleStep()?.t==='talk'?taleStep().id:'';sheet('talks',who?PEOPLE[who].name:'Who do you want to talk to?',`${who?`<p class="lead">${esc(PEOPLE[who].role)}</p>`:''}<div class="talks">${tale?`<button data-act="story" class="qrow">${FACE(taleWho())}<span><strong>${esc(TALE().title)}: ${esc(taleEp().title)}</strong><small>${esc(taleLine())}</small></span></button>`:''}${mine?`<button data-act="quest" class="qrow">${FACE(who)}<span><strong>Quest: ${esc(q.title)}</strong><small>${S.q.s<0?'They have something to ask you':qStep()?esc(stepText(qStep())):'Tell them it’s done'}</small></span></button>`:''}${TALKS.filter(t=>t.id!==now&&openTalk(t)&&(!who||t.who===who)&&(!at||talkAt(t)===at)).map(t=>`<button data-act="talk" data-id="${t.id}">${FACE(t.who)}<span><strong>${esc(t.title)}</strong><small>${esc(PEOPLE[t.who].name)}. ${esc(t.goal)}</small><small>${t.words.map(w=>esc(BY[w].rom)).join(' · ')}</small>${keptChat(t.id)?'<small><b>Not finished. You can carry on where you left off.</b></small>':S.talks[t.id]?.n?`<small>${(n=>n?`Done ${n} time${n>1?'s':''}.${easyFor()?'':' It will go differently.'}`:'Skipped. You can still have this chat.')(chatsHad(S.talks[t.id]))}</small>`:''}</span></button>`).join('')}</div>${ownRows(who,at)}${sample||gets('easy')?'':'<p class="hint">Conversations need Claude, which isn’t connected in this view. You can still hear the opening lines.</p>'}`)}
+function talkMenu(who,at){menuFor=[who,at];const q=quest(),mine=who&&q&&(q.who===who||qStep()?.who===who),tale=taleStarted()&&!taleEp().village&&(who?taleWho()===who:at&&talePlace()===at&&/^talk$/.test(taleStep()?.t)),now=tale&&taleStep()?.t==='talk'?taleStep().id:'';sheet('talks',who?PEOPLE[who].name:'Who do you want to talk to?',`${who?`<p class="lead">${esc(PEOPLE[who].role)}</p>${ownChoice(who)}`:''}<div class="talks">${tale?`<button data-act="story" class="qrow">${FACE(taleWho())}<span><strong>${esc(TALE().title)}: ${esc(taleEp().title)}</strong><small>${esc(taleLine())}</small></span></button>`:''}${mine?`<button data-act="quest" class="qrow">${FACE(who)}<span><strong>Quest: ${esc(q.title)}</strong><small>${S.q.s<0?'They have something to ask you':qStep()?esc(stepText(qStep())):'Tell them it’s done'}</small></span></button>`:''}${TALKS.filter(t=>t.id!==now&&openTalk(t)&&(!who||t.who===who)&&(!at||talkAt(t)===at)).map(t=>`<button data-act="talk" data-id="${t.id}">${FACE(t.who)}<span><strong>${esc(t.title)}</strong><small>${esc(PEOPLE[t.who].name)}. ${esc(t.goal)}</small><small>${t.words.map(w=>esc(BY[w].rom)).join(' · ')}</small>${keptChat(t.id)?'<small><b>Not finished. You can carry on where you left off.</b></small>':S.talks[t.id]?.n?`<small>${(n=>n?`Done ${n} time${n>1?'s':''}.${easyFor()?'':' It will go differently.'}`:'Skipped. You can still have this chat.')(chatsHad(S.talks[t.id]))}</small>`:''}</span></button>`).join('')}</div>${who?'':ownRows(who,at)}${sample||gets('easy')?'':'<p class="hint">Conversations need Claude, which isn’t connected in this view. You can still hear the opening lines.</p>'}`)}
 // A situation you wrote yourself (src/55) brings its own words, and who you are in it.
 const tWord=(t,w)=>BY[w]||{id:w,...t.own?.[w]}, roleOf=t=>t.you?t:ROLES[t.id];
 // An unfinished chat is kept on this device for a day, the latest one with each person and one for each situation of your own, so closing it by accident loses nothing.
@@ -1655,7 +1656,7 @@ function ttWalk(v,c,note){
  for(const k in v)if(k!=='th'&&k!=='rom'&&k!=='gone'&&!(set&&k==='lines')&&(typeof v[k]==='object'||String(v[k]).includes('|')))ttWalk(v[k],{top:c.top,at,en:v.want||'',id:BY[k]?k:c.id},note)}
 const ttWords=v=>Array.isArray(v)&&v.length>0&&v.some(Array.isArray)&&v.every(x=>Array.isArray(x)?isThai(x[0])&&isRom(x[1]):typeof x==='string'&&!/[\p{L}\p{M}]/u.test(x));
 const ttJoin=(l,k)=>l.map(x=>Array.isArray(x)?(k?' ':'')+x[k]:k?x:' ').join('').trim();
-const ttTop=k=>k==='easy'?'Easy conversations':k==='patternLines'?'How sentences work':k==='chapters'?'Stories to read':k==='ex'?'An example sentence':(FEATS.find(f=>f.id===k)||FEATS.find(f=>k.startsWith(f.id)||f.id.slice(0,5)===k.slice(0,5)))?.title||'Extra practice';
+const ttTop=k=>k==='exchanges'?'People in the background':k==='easy'?'Easy conversations':k==='patternLines'?'How sentences work':k==='chapters'?'Stories to read':k==='ex'?'An example sentence':(FEATS.find(f=>f.id===k)||FEATS.find(f=>k.startsWith(f.id)||f.id.slice(0,5)===k.slice(0,5)))?.title||'Extra practice';
 const TT_SKIP=new Set(['checked','fixes','alike','pairCheck','tutorAsk','patterns']);
 const wordAt=w=>w.mine?'A word you saved':w.set?`Everyday words: ${w.set}`:w.isNew?`Words to meet ${placeAt(w.place)}`:'Starter words';
 // Map of Thai -> {th,rom,en,at,say,w,n}. n: 0 marked “Not checked yet” in the game, 1 said by people in the stories, 2 word lists, 3 meanings of tapped words
@@ -2745,6 +2746,12 @@ const ownRow=t=>`<button data-act="own-open" data-id="${t.id}">${FACE(t.who)}<sp
 // In the list of conversations with somebody, or in a place
 function ownRows(who,at){if(!on('own'))return '';const l=ownAll().filter(t=>who?t.who===who:!at||talkAt(t)===at),here=at?ownPeople().filter(p=>PEOPLE[p].place===at):[];
  return `<h3>Your own situation</h3>${l.length?`<div class="talks">${l.map(ownRow).join('')}</div>`:''}<button class="soft wide" data-act="own-new" data-who="${who||(here.length===1?here[0]:'')}">Describe something you’ll need to do</button>`}
+// At the top when you go to talk to one person: a chat that's ready, or a situation of your own with them
+const ownWith=who=>ownAll().filter(t=>t.who===who);
+function ownChoice(who){if(!on('own')||!ownPeople().includes(who))return '';const n=ownWith(who).length;
+ return `<div class="pick2"><button data-act="own-ready" aria-pressed="true"><strong>Ready-made chats</strong><small>Pick one from the list below</small></button><button data-act="own-with" data-who="${who}"><strong>Your own situation</strong><small>${n?`${n} saved, or describe a new one`:'Say what you need to do, and practise it'}</small></button></div>`}
+function ownWithList(who){const l=ownWith(who);if(!l.length)return ownForm(owKept&&!owKept.id?{...owKept,who}:{who});
+ sheet('own',`Your own situation with ${PEOPLE[who].name}`,`<button class="go" data-act="own-new" data-who="${who}">Describe a new one</button><h3>Practise again</h3><div class="talks">${l.map(ownRow).join('')}</div><button class="soft wide" data-act="talk-menu" data-who="${who}">Ready-made chats instead</button>`)}
 function ownStart(){const l=ownAll();if(!l.length)return ownForm(owKept||{});sheet('own','Your own situation',`<p class="lead">Rehearse something before you have to do it for real.</p><button class="go" data-act="own-new">Describe a new one</button><h3>Practise again</h3><div class="talks">${l.map(ownRow).join('')}</div>`)}
 function ownForm(o){owKept=null;ow={who:'',ask:'',...o};if(!ow.id&&ownKept().length>=OWN_MAX)return sheet('own','Your own situation',`<p class="lead">You have ${OWN_MAX} saved, which is as many as fit. Remove one you’ve finished with, then describe the new one.</p><div class="talks">${ownKept().map(ownRow).join('')}</div>`);
  sheet('own',ow.id?'Change your situation':'Your own situation',`<label class="ownask">What will you need to do? Write it in English.<textarea id="ownask" rows="5" maxlength="${OWN_TEXT}" autocomplete="off" placeholder="I’m having my hair cut. I want it short at the sides, longer on top, and no fringe.">${esc(ow.ask)}</textarea></label>
@@ -2857,7 +2864,7 @@ function ownDrop(id){ownErase(id);ownStart();toast('Removed.')}
 function ownErase(id){if(chat?.id===id)chat=null;if(ownSecret?.id===id)return void(ownSecret=null);const r=S.x['own.'+id],k=keptChats();if(k[id]){delete k[id];putChats(k)}S.x['own.'+id]={...Object.fromEntries(Object.keys(r).map(k=>[k,''])),gone:1,t:now()};ownForget(id,r);repForget(id);save()}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.id==='ownline'){e.preventDefault();ownAnswer()}});
 feature({id:'own',title:'Your own situation',group:'Speaking',sub:()=>{const n=ownKept().length;return n?`${n} saved. Describe another, or practise one again`:'Describe something you’ll need to do, and rehearse it'},start:ownStart,
- act:{'own-new':b=>ownForm(owKept&&!owKept.id?owKept:{who:b.dataset.who||''}),'own-open':b=>ownCard(b.dataset.id),'own-make':()=>{const ask=$('#ownask').value.trim(),who=$('#ownwho').value;ow={...ow,ask,who,priv:$('#ownpriv').checked};if(ask.length<8)return void($('#ownerr').textContent='Write a sentence or two first.');ownMake({...ow})},
+ act:{'own-with':b=>ownWithList(b.dataset.who),'own-ready':()=>$('.pick2+.talks button')?.scrollIntoView({block:'nearest',behavior:still()?'auto':'smooth'}),'own-new':b=>ownForm(owKept&&!owKept.id?owKept:{who:b.dataset.who||''}),'own-open':b=>ownCard(b.dataset.id),'own-make':()=>{const ask=$('#ownask').value.trim(),who=$('#ownwho').value;ow={...ow,ask,who,priv:$('#ownpriv').checked};if(ask.length<8)return void($('#ownerr').textContent='Write a sentence or two first.');ownMake({...ow})},
   'own-fit':b=>{const t=ownTalk(b.dataset.id);ownMake({id:t.id,priv:t.priv,who:t.who,ask:t.ask})},'own-swap':b=>{const t=ownTalk(b.dataset.id);ownMake({id:t.id,priv:t.priv,who:t.better,ask:t.ask})},'own-edit':b=>{const t=ownTalk(b.dataset.id);ownForm(owKept?.id===t.id?owKept:{id:t.id,priv:t.priv,who:t.who,ask:t.ask})},
   'own-drop':b=>{if(b.dataset.sure)return ownDrop(b.dataset.id);b.dataset.sure=1;b.textContent='Tap again to remove it for good'},'own-plant':ownPlant,'own-warm':b=>ownWarm(b.dataset.id),'own-play':b=>ownPlay(b.dataset.id),
   'own-again':()=>ownSay(),'own-heard':ownHeard,'own-pick':ownPick,'own-help':()=>{os.help=1;ownPaint()},'own-answer':ownAnswer,'own-next':ownNext}});
@@ -2972,6 +2979,68 @@ feature({id:'report',title:'Report for your teacher',about:'Keeps notes on your 
  act:{'rep-open':()=>repOpen(),'rep-show':()=>repShow(),'rep-make':b=>repMake(b.dataset.all),'rep-off':b=>{const k=b.dataset.k,l=keep('rep.last').off||[];setKeep('rep.last',{off:l.includes(k)?l.filter(x=>x!==k):[...l,k]});repStay(()=>repShow(),`#sheet [data-act=rep-off][data-k="${k}"]`)},
   'rep-lang':b=>{setKeep('rep.last',{both:b.dataset.v?1:0});repStay(()=>repShow(),`#sheet [data-act=rep-lang][data-v="${b.dataset.v}"]`)},
   'rep-copy':async b=>{const c=$('#reptext');try{await navigator.clipboard.writeText(c.value);b.textContent='Copied. Paste it into a message'}catch{c.focus();c.select();toast('Copying was blocked here. The text is selected, so copy it by hand.')}}}});
+/* ---------- people in the background, small things that move, and the short exchanges you can have with some of them ---------- */
+// What is in each place, and what people say, is in data/background.js. Nobody here is one of the PEOPLE, and nothing they say comes from Claude.
+// Saved: keep('bg.log') {by:{exchange:{n: times finished, d: the day it last paid coins}}}.
+const BG_PAY=5;
+let bg=null; // the place on show: {place, el, id: the exchange on offer, done, slid}
+let bx=null; // the exchange being had: {id, way, i, log, o: the replies to choose from, at:'pick'|'say'|'shown', said}
+const bgLog=id=>keep('bg.log').by?.[id]||{n:0}, bgWay=id=>{const w=MORE.exchanges[id].ways;return w[bgLog(id).n%w.length]};
+const bgHeld=()=>document.hidden||$('#sheet').open||!!$('.stage.unseen')||!!hunt;
+// Counts only the time you could be watching. false once the place has been left.
+const bgWait=async(me,s)=>{for(let t=0;t<s*5;){if(bg!==me)return false;await pause(200);if(!bgHeld())t++}return bg===me};
+const bgSpeech='<span class="says"><svg viewBox="0 0 46 34" aria-hidden="true"><path d="M12 2H34Q44 2 44 13T34 24H22L13 33L15 24H12Q2 24 2 13T12 2Z" fill="#fffaf0" stroke="#d9a336" stroke-width="2.6"/><g fill="#b93a2a"><circle cx="13" cy="13" r="2.8"/><circle cx="23" cy="13" r="2.8"/><circle cx="33" cy="13" r="2.8"/></g></svg></span>';
+// One figure, in a box whose bottom middle is where they stand
+const BOX=[230,310,115,282], bgPart=p=>part(...BOX,p);
+function bgFigure(c,o){const w=c.id,sit=/^z(sit|chair)$/.test(w),parts=[...sit?[]:[[w+'l',2,-98,1,'legb'],[w+'l',2,-98,1,'lega']],...c.reach?[[c.arm,10,-168,1,'reach']]:[],[w,0,0],...c.reach?[]:c.arm?[[c.arm,-4,-130,1,'sip']]:sit?[]:[[w+'a',-4,-172,1,'arm']]];
+ const [bw,bh,ox,oy]=BOX,s=o.s,at=`left:${pct((o.x-ox*s)/20)};top:${pct((o.y-oy*s)/11.2)};width:${pct(bw*s/20)};aspect-ratio:${bw}/${bh}`,talk=o.talk,tag=talk?'button':'div';
+ return `<${tag} class="bg-p ${o.cls||''}" style="${at}" ${talk?`data-act="bg-talk" data-id="${talk}" aria-label="Talk to ${esc(MORE.exchanges[talk].who.replace(/^[AT]/,m=>m.toLowerCase()))}: ${esc(MORE.exchanges[talk].title)}"`:'aria-hidden="true"'}><span class="bg-in"><i class="shade"></i><span class="bg-in ${o.face<0?'flip':''}">${parts.map(bgPart).join('')}</span></span>${talk?bgSpeech.replace('class="says"',`class="says" style="top:${w==='zsit'?1:-13}%"`):''}</${tag}>`}
+const bgThings=d=>(d.lamp||[]).map(([x,y,w,h,c,s])=>`<i class="lamp ${w>100?'wide':''}" style="left:${pct(x/20)};top:${pct(y/11.2)};width:${pct(w/20)};height:${pct(h/11.2)};background:${c};--d:${s}s"></i>`).join('')+(d.steam||[]).map(([x,y,s],i)=>vapour(x,y,s,i)).join('')+(d.drip||[]).map(([x,y],i)=>`<i class="dripb" style="left:${pct(x/20)};top:${pct(y/11.2)};--w:-${i*.6}s"></i>`).join('')+(d.fan?ceiling(...d.fan):'');
+// Who has something to say this time: whichever exchange you've had least
+const bgPick=d=>[...d.sits||[],...d.walks?.who||[]].flatMap(c=>c.talk||[]).sort((a,b)=>bgLog(a).n-bgLog(b).n)[0]||'';
+function paintBackground(){const d=on('people')&&place!=='home'&&self.MORE?.places?.[place];
+ if(!d){if(bg){bg.el.remove();bg=null}return}
+ if(bg?.place===place&&bg.still===still())return;
+ const kept=bg?.place===place?bg:null;bg?.el.remove();const el=document.createElement('div');el.className='live folk';$('#scene').append(el);
+ const me=bg={place,el,still:still(),id:kept?kept.id:bgPick(d),done:kept?.done,slid:kept?.slid};
+ el.innerHTML=bgThings(d)+(d.sits||[]).map((c,i)=>{const [x,y]=me.slid&&c.moves||[c.x,c.y];return bgFigure(c,{...c,x,y,cls:c.moves?'slid':'',talk:!me.done&&c.talk?.includes(me.id)&&me.id})}).join('')+'<div class="bg-walk"></div>';
+ sprites(2).catch(()=>{});if(d.walks)bgStroll(me,d.walks)}
+// One person at a time comes in, looks round and leaves. The one with something to say comes first. With movement off, that person just stands there.
+async function bgStroll(me,w){const put=(c,x,face)=>{const h=me.el.querySelector('.bg-walk');h.innerHTML=bgFigure(c,{...w,x,face,cls:'bg-w',talk:!me.done&&c.talk?.includes(me.id)&&me.id});return h.firstChild};
+ const list=[...w.who].sort((a,b)=>!!b.talk?.includes(me.id)-!!a.talk?.includes(me.id));
+ if(me.still)return void put(list[0],w.stops[0][0],1);
+ for(let n=0;;n++){if(!await bgWait(me,n?4+chance(n+9)*7:.6))return;const c=list[n%list.length],e=put(c,w.from,1),flip=e.querySelector('.bg-in .bg-in');let x=w.from;
+  const go=async to=>{flip.classList.toggle('flip',to<x);e.classList.add('going');const cq=v=>`${((v-w.from)/20).toFixed(2)}cqw 0`,a=e.animate({translate:[cq(x),cq(to)]},{duration:Math.abs(to-x)/190*1000,fill:'forwards'});x=to;
+   while(a.playState!=='finished'){if(bg!==me)return false;bgHeld()?a.pause():a.playState==='paused'&&a.play();await pause(120)}e.classList.remove('going');return bg===me};
+  for(const [to,s] of w.stops){if(!await go(to))return;if(!await bgWait(me,s))return}
+  if(!await go(w.from))return;e.remove()}}
+
+/* the exchange itself: from speaking level 3 you say your part before you see it, and below that you choose it */
+const bgMine=l=>({...asHer({th:l.th,rom:l.rom,en:l.en})}), bgTurn=()=>bx.way.say[bx.i];
+const bgFace=id=>{const d=Object.values(MORE.places).flatMap(p=>[...p.sits||[],...p.walks?.who||[]]).find(c=>c.talk?.includes(id)),k=d.id,[w,h,ax,ay]=SIZE(k),dy=k==='zsit'?42:0;return `<svg class="bgface" viewBox="${ax-40} ${ay-262+dy} 90 90" aria-hidden="true"><image href="${SRC(k)}" width="${w}" height="${h}"/></svg>`};
+function bgTalk(id){if(!bg||!MORE.exchanges[id])return;bx={id,way:bgWay(id),i:0,log:[],at:'',said:''};bgOn()}
+// Plays their lines up to your next turn
+function bgOn(){let l;while((l=bgTurn())&&!l.me){bx.log.push(l);bx.i++;say(l.th)}
+ if(!l)return bgEnd();bx.said='';bx.at=gets('folk')?'say':'pick';bx.o=shuffle([[bgMine(l),1],[bgMine(l.no),0]]);bgPaint()}
+function bgPaint(){const x=MORE.exchanges[bx.id],l=bgTurn(),mine=l&&bgMine(l),who=esc(x.who);
+ const turn=bx.at==='pick'?`<p class="ask">What do you say?</p><div class="opts one">${bx.o.map(([o,ok],i)=>`<button data-act="bg-pick" data-i="${i}" data-ok="${ok}"><b>${esc(o.rom)}</b>${gets('en')?`<small>${esc(o.en)}</small>`:''}</button>`).join('')}</div>`
+  :bx.at==='say'?`<p class="ask">Say this in Thai</p><div class="card"><p class="ans">${esc(l.en)}</p></div>${sayBox()}<button class="go" data-act="bg-said">I’ve said it</button>`
+  :`<p class="ask">${bx.said?'Yours, and one way to say it':'One way to say it'}</p>${bx.said?`<p class="hint">You said: ${esc(bx.said)}</p>`:''}<div class="card"><div class="lines mid">${spk(mine.th)}${tapLine(mine)}</div><p>${esc(mine.en)}</p>${unsure(l)}</div><button class="go" data-act="bg-next">Carry on</button>${bx.said===null?'':'<button class="soft wide" data-act="bg-again">Say it again</button>'}`;
+ sheet('people',x.title,`<p class="goal">${esc(x.goal)}</p><div class="log">${bgLines()}</div><div class="ez-turn">${turn}<div id="after" role="status"></div></div>`);
+ const b=$('#body');b.scrollTop=bx.log.length?1e6:0;if(bx.at==='pick')steady('[data-act=bg-pick]');else if(bx.at!=='say'){steady('.ez-turn>button');b.querySelector('.go').focus({preventScroll:true})}}
+const bgLines=()=>bx.log.map(l=>l.mine?`<div class="me sc-me"><div class="lines">${spk(l.th)}${tapLine(l)}</div><small>${esc(l.en)}</small></div>`:`<div class="them">${bgFace(bx.id)}<div><b class="rwho">${esc(MORE.exchanges[bx.id].who)}</b><div class="lines">${spk(l.th)}${tapLine(l)}</div>${gets('en')||silent()?`<p>${esc(l.en)}</p>`:`<details class="bgen"><summary>In English</summary><p>${esc(l.en)}</p></details>`}${unsure(l)}</div></div>`).join('');
+function bgPickReply(b){if(bx.at!=='pick')return;const [o,ok]=bx.o[+b.dataset.i];if(!ok){b.disabled=true;b.classList.add('no');bx.slip=1;$('#after').innerHTML=`<p class="note">That means “${esc(o.en)}” It doesn’t fit here.</p>`;return showAfter()}
+ tried(!bx.slip);bx.slip=0;bx.said=null;bx.at='shown';bgPaint();say(o.th)}
+function bgNext(){bx.log.push({...bgMine(bgTurn()),mine:1});bx.i++;bgOn()}
+function bgEnd(){const {id,way}=bx,was=bgLog(id),pays=was.d!==today();setKeep('bg.log',{by:{...keep('bg.log').by,[id]:{n:was.n+1,d:today()}}});bump('people');if(pays)reward(BG_PAY);save();
+ if(bg){bg.done=1;if(way.moves)bg.slid=1}
+ sheet('people',MORE.exchanges[id].title,`<div class="log">${bgLines()}</div><p class="lead">${esc(way.end)}</p>${pays?`<p class="hint">${BG_PAY} coins earned.</p>`:''}<button class="go" data-act="close">Done</button>`);$('#body').scrollTop=1e6;$('#body .go').focus({preventScroll:true})}
+// Back in the scene: the speech mark goes, and a borrowed chair crosses the room
+function bgAfter(){if(!bg?.done)return;for(const b of bg.el.querySelectorAll('button.bg-p')){b.querySelector('.says')?.remove();b.disabled=true;b.setAttribute('aria-hidden','true')}
+ const c=bg.slid&&MORE.places[bg.place].sits.find(c=>c.moves),e=c&&bg.el.querySelector('.slid');if(e){const [bw,,ox,oy]=BOX,[x,y]=c.moves;e.style.left=pct((x-ox*c.s)/20);e.style.top=pct((y-oy*c.s)/11.2)}}
+$('#sheet').addEventListener('close',()=>{if(bx&&!$('#sheet').open){bx=null;stopMic();bgAfter()}});
+feature({id:'people',title:'People in the background',about:'Passers-by in the coffee shop and the pharmacy, and short exchanges with some of them',ready:()=>paintBackground(),
+ act:{'bg-talk':b=>bgTalk(b.dataset.id),'bg-pick':bgPickReply,'bg-next':bgNext,'bg-again':()=>{bx.at='say';bgPaint()},'bg-said':()=>{stopMic();bx.said=$('#try')?.value.trim()||'';bx.at='shown';bgPaint();say(bgMine(bgTurn()).th)}}});
 /* ---------- events ---------- */
 const setS=(k,v)=>{S.set={...S.set,[k]:v,t:now()};save()};
 const ACT={close:closeSheet,speak:b=>say(b.dataset.t),say:b=>item(b.dataset.id),reveal:b=>{b.hidden=true;$('.ans').hidden=false},
@@ -2993,7 +3062,7 @@ const busyLooking=b=>{if(!hunt||!/^(plot|letter|talk-menu)$/.test(b.dataset.act)
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled){if(busyLooking(b)||e.detail>1&&b.dataset.act==='meet-next')return; // a double click on Next would pass over a new word unseen
  (ACT[b.dataset.act]||EXTRA[b.dataset.act])?.(b)}});
 document.addEventListener('keydown',e=>{const b=e.target.closest?.('g[data-act]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(!busyLooking(b))ACT[b.dataset.act]?.(b)}
- if(e.key==='Enter'&&!e.isComposing){if(e.target.id==='line')send();if(e.target.id==='try'){const r=$('[data-act=reveal-say]');if(r){if(!r.hidden)revealSay()}else $('[data-act=scene-said]')?.click()}}});
+ if(e.key==='Enter'&&!e.isComposing){if(e.target.id==='line')send();if(e.target.id==='try'){const r=$('[data-act=reveal-say]');if(r){if(!r.hidden)revealSay()}else $('[data-act=scene-said],[data-act=bg-said]')?.click()}}});
 document.addEventListener('input',e=>{if(e.target.id==='find')book(e.target.value);if(e.target.id==='line'&&chat)chat.draft=e.target.value});
 document.addEventListener('change',e=>{if(e.target.id==='rate')setS('rate',+e.target.value);if(e.target.id==='signs')setS('signs',e.target.checked);if(e.target.id==='still'){setS('still',e.target.checked);render()}if(e.target.name==='subs')setS('subs',{on:true,hard:'hard'}[e.target.value]||false)});
 const repaint=()=>render();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',repaint);new MutationObserver(repaint).observe(document.documentElement,{attributeFilter:['data-theme']});
