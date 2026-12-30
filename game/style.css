@@ -477,3 +477,5 @@ body:has(#sheet[open]) :is(.folk,.bg-under) *,.unseen :is(.folk,.bg-under) *{ani
 @media (max-width:560px){.ears li{grid-template-columns:auto minmax(0,1fr) 90px}.ears.two li{grid-template-columns:auto minmax(0,1fr)}.ears em{grid-column:2/-1;margin-top:-6px}}
 .ears-q{display:flex;align-items:center;gap:12px;margin:0 0 10px}
 .nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 14px}.nums button{display:grid;gap:2px;justify-items:center;padding:10px 4px}.nums b{font-size:26px;line-height:1.1}.nums span{font-size:15px}.nums-big{font-size:64px;font-weight:700;line-height:1.1;text-align:center}
+/* Moving water, light and gold (src/62-glow.js). It fades in over the painting. */
+.live .glow{inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}.live .glow.on{opacity:1}

@@ -1,0 +1,2 @@
+/* Moving water, light and gold (src/62-glow.js). It fades in over the painting. */
+.live .glow{inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}.live .glow.on{opacity:1}
