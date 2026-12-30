@@ -45,7 +45,7 @@ const check=async(key,d)=>{
    // an arm that sips or reaches is drawn at both ends of its movement
    for(const deg of g.classList.contains('sip')?[0,-46]:g.classList.contains('reach')?[-138,-152]:[rest]){at();if(o.face<0){cx.translate(2*ox,0);cx.scale(-1,1)}cx.translate(x+px,y+py);cx.rotate(deg*Math.PI/180);cx.drawImage(i,-px,-py,w,h)}}
   const says=el.querySelector('.says');
-  if(says){at();cx.translate(css(says,'left')*bw,css(says,'top')*bh);const k=css(says,'width')*bw/46;cx.scale(k,k);cx.fill(new Path2D(says.querySelector('path').getAttribute('d')))}
+  if(says){at();const c=getComputedStyle(says),W0=el.offsetWidth,part=v=>parseFloat(v)/W0*bw;cx.translate(part(c.left),part(c.top));const k=part(c.width)/46;cx.scale(k,k);cx.fill(new Path2D(says.querySelector('path').getAttribute('d')))}
   const m=new Uint8Array(W*H);for(const i of read())m[i]=1;
   const r={m,name:o.id+' at '+o.x+','+o.y,tap:o.talk&&[(o.x-ox*s)/2,(o.y-oy*s)/2,(o.x+(bw-ox)*s)/2,(o.y+(bh-oy)*s)/2],painted:m.includes(1)};cache.set(id,r);return r};
 

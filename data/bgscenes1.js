@@ -34,8 +34,8 @@ clinic:{lamp:[[1553,232,204,196,'#8dffc0',3.2]],sway:[[72,122,90,362,.8,4.2],[60
 hospital:{screen:[[1185,691,98,60,'beat']],
  lamp:[[288,770,56,32,'#4db8ff',1.1],[222,108,50,54,'#ff6a4a',1.5],[978,52,60,60,'#ffd76a',3.5],[1530,52,60,60,'#ffd76a',4.4]],
  walks:{y:1108,s:.92,from:-160,stops:[[1508,10]],who:[{id:'znurse',talk:['findlift']},{id:'zman'},{id:'zoffice'}]}},
-// the queue number on the counter counts on, the cash machine's screen runs, and customers wait
-bank:{num:[[804,694,74,52,['44','45','46','47','48','49'],4,'#2e2320','#f3b64a']],screen:[[150,700,124,78,'text']],
+// the queue number on the board counts on, the cash machine's screen runs, and customers wait
+bank:{num:[[1290,338,146,92,['44','45','46','47','48','49'],4,'#2e2320','#f3b64a']],screen:[[150,700,124,78,'text']],
  lamp:[[268,52,60,60,'#ffd76a',3.2],[1490,52,60,60,'#ffd76a',4.3]],
  sits:[{id:'zchair',x:552,y:1096,s:.95,face:1},{id:'zsit',arm:'zsita',x:560,y:1096,s:.95,face:1}],
  walks:{y:1112,s:.93,from:-160,stops:[[1000,9]],who:[{id:'zauntie',talk:['number']},{id:'zman'},{id:'zoffice'}]}}});
