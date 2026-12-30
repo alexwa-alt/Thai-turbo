@@ -1,0 +1,43 @@
+# Runs every test on GitHub's machines, shared between ten of them. It starts when a branch whose name begins with check/ is pushed,
+# or from the Actions page (choose "Tests", then "Run workflow"). It can only read the repo, and uses no passwords or keys.
+name: Tests
+on:
+  push:
+    branches: ['check/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    name: Part ${{ matrix.part }} of 10
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Get the browser
+        run: |
+          npm install -g playwright@1.63.0
+          echo "NODE_PATH=$(npm root -g)" >> "$GITHUB_ENV"
+          playwright install --with-deps chromium
+          sudo apt-get install -y -q ffmpeg python3-numpy python3-pil fonts-noto-core
+      - name: Run this part of the tests
+        env:
+          SHARD: ${{ matrix.part }}/10
+          SLOTS: 3
+          TIMES: /tmp/times.txt
+        run: tests/run.sh
+      - name: How long each took, in seconds
+        if: always()
+        run: sort -k2 -n -r /tmp/times.txt

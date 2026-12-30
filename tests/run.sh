@@ -5,7 +5,8 @@ cd "$(dirname "$0")";export NODE_OPTIONS="-r $PWD/pages.js";export OUT="${OUT:-/
 # Words the older tests print when something is wrong. They only print it, so it is looked for here.
 export TROUBLE='NO ?HUNT|LOOP|STUCK|HIDDEN|NOSPOT|NOTHOME|MEET LEFT|COVERED|TAGHIT|TAUGHT TWICE|ONE OPTION|NOTBOUGHT|PRICE\?|BADBACK|BADUP|[a-z] BAD [a-z]|BAD \[ *[^] ]|NOGLOSS|(^|[^A-Za-z])(ORDER|OVER|OFF|HIT|WIDE|GAP|ERR|LEFT|TAGS)( |$|:)|(wide|WIDE) true|broken( imgs)? \[ *[^] ]|"cov":\[[^]]'
 one(){ o=$(TIMEFORMAT='TOOK %R %U %S';{ time timeout 900 ./slot.sh $1; } 2>&1);c=$?;[ -z "$TIMES" ]||echo "$(echo "$o"|grep ^TOOK) $1">>"$TIMES";o=$(echo "$o"|grep -v ^TOOK);b=$(echo "$o"|grep -E "^ *FAIL|^BAD|$TROUBLE"|cut -c1-160|head -3);e=$(echo "$o"|grep ERRORS|grep -v 'ERRORS \[\]');[ $c = 0 ]&&[ -z "$b$e" ]&&echo "ok    $1"||{ [ -z "$2" ]&&{ one "$1" again;return;};echo "FAIL  $1 (exit $c) $b $e"|cut -c1-400;}; };export -f one
-go(){ if [ "$1" = --list ];then cat;exit;fi;xargs -P ${SLOTS:-4} -d '\n' -I{} bash -c 'one "$1"' _ {} | tee "$OUT"; }
+# SHARD=2/10 takes every tenth test, starting with the second: how GitHub shares them between machines (.github/workflows/tests.yml).
+go(){ if [ "$1" = --list ];then cat;exit;fi;if [ -n "$SHARD" ];then awk -v i=${SHARD%/*} -v n=${SHARD#*/} 'NR%n==i%n';else cat;fi|xargs -P ${SLOTS:-4} -d '\n' -I{} bash -c 'one "$1"' _ {} | tee "$OUT"; }
 { for n in 0 1 2 3;do echo "env PART=$n node -r ./hier.js mk.js";done
  for n in laptop phone rest;do echo "node areas.js $n";done
  for t in 'r_play.js shortest' 'r_play.js skipping' 'r_play.js swapping' 'r_play.js odd' 'r_core.js 1' 'r_core.js 2' 'party.js d' 'party.js m' 'shoptest4.js 0' 'shoptest4.js 1' 'shoptest4.js 2' 'shoptest4.js 3' ladder.js playr.js play2.js live.js playh.js win.js house.js house2.js fo.js pan.js party2.js link.js enough.js nav.js home.js ways.js short.js ask.js role.js play.js;do echo "node -r ./hier.js $t";done

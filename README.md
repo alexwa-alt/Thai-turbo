@@ -24,7 +24,7 @@ The game runs as a Claude artifact. Conversations and online saving need Claude,
 - **Thai script, one symbol at a time:** 65 symbols, the last eleven only to recognise. Words turn into Thai in the subtitles once you know their symbols.
 - **With friends, if you want:** one weekly goal between you, counted in days, and voice notes to listen to and guess.
 - **Where are my gaps?** A five-minute check that finds which common words you’re missing, and decides which ones come next. Subtitles can then show only the hard ones.
-- **The time in Bangkok:** the outdoor pictures show morning, afternoon, sunset or night to match the clock there, and the page is dark at night. Three small buttons on the picture change the time of day, bring rain or start a festival. Drag an area’s picture to look around it.
+- **The time in Bangkok:** the outdoor pictures show morning, afternoon, sunset or night to match the clock there, and the page is dark at night. Buttons at the top of the Menu change the time of day, bring rain or start a festival. Drag an area’s picture to look around it.
 - **Extra practice:** 565 everyday words, words that go together, everyday against formal speech, reading drills, counting words, word families, fast speech, tones, a hands-free round, ten say-it-first lessons for a walk, signs, an eight-chapter mystery, what to call people, small words such as ná, telling a story three times, and a weekly real-life mission.
 
 Each extra activity can be switched off in the Menu.
@@ -75,6 +75,8 @@ While you work, this is quicker. It runs only the tests your change touches, goi
 ```bash
 ./build.sh && tools/near.sh
 ```
+
+The full set also runs on GitHub, shared between ten machines. Push to a branch whose name starts with `check/`, then look on the Actions page.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) explains how to add an activity or new Thai.
 
