@@ -1,0 +1,20 @@
+/* Day or night, rain and the festival (src/63-sky.js) */
+#home{--skytop:46px}#skybar{position:relative;z-index:1;width:max-content;height:46px;margin:0 max(12px,2vw) -46px auto;top:var(--skytop);display:flex;border:1px solid transparent;border-image:var(--plain) 13 fill/13px stretch;padding:0 5px}#home.plain #skybar{display:none}
+#skybar button{width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center;position:relative}#skybar svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;position:relative}
+#skybar [aria-pressed=true]::before{content:'';position:absolute;inset:5px;background:#e8b44a;border-radius:50%}#skybar [aria-pressed=true]{color:#3b1512}#skybar [aria-busy]{opacity:.5}
+@media(max-width:700px){#home{--skytop:36px}}
+.live .sky{inset:0;opacity:1;transition:opacity .9s;overflow:hidden}:root:not(.alive) .live .sky{transition:none}.live .sky.out{opacity:0}.live .sky>*{position:absolute;display:block}@starting-style{.live .sky{opacity:0}}
+.live .drops{background:#4a5f7a1f}.live .drops canvas{width:100%;height:100%}.live .drops.n{background:#0d182633}.live .clouds{background:#6f879985}.live .clouds.n{background:#141c2a80}.live .clouds img{filter:brightness(.74) saturate(.45)}.live .clouds.n img{filter:none}
+.live .lant{bottom:0;aspect-ratio:76/82;translate:0 calc(var(--y)*-1)}.live .lant img{inset:0;width:100%}.live :is(.lant,.flo) img:first-child{inset:-75%;width:250%;opacity:.45}.live .n :is(.lant,.flo) img:first-child{opacity:1}
+.live .flo{aspect-ratio:120/110;translate:var(--x) 0}.live .flo img{inset:0;width:100%}.live .string{width:39%;top:-1.5%;transform-origin:50% 0}
+.alive .lant{animation:rise var(--d) linear var(--w) infinite}@keyframes rise{from{translate:0 100%}25%{translate:1cqw -14cqw}50%{translate:-.6cqw -28cqw}75%{translate:1cqw -42cqw}to{translate:0 -58cqw}}
+.alive .flo{animation:adrift var(--d) linear var(--w) infinite}@keyframes adrift{from{translate:-8cqw 0}to{translate:108cqw 0}}.alive .flo img:last-child{animation:rockabye 3.4s ease-in-out var(--w) infinite alternate}@keyframes rockabye{from{rotate:-4deg;translate:0 -3%}to{rotate:4deg;translate:0 3%}}
+.alive .string{animation:swingy 4.5s ease-in-out var(--w) infinite alternate}@keyframes swingy{from{rotate:-1deg}to{rotate:1deg}}
+.alive .clouds img{animation:loom 14s ease-in-out var(--w) infinite alternate}@keyframes loom{from{translate:-1.5cqw 0}to{translate:1.5cqw 0}}
+.live.wet :is(.star,.ring){opacity:0;animation:none}.alive .live.wet .frond{animation-duration:calc(var(--d)*.45)}
+/* The near leaves on the home picture */
+.live .branch{width:21%;left:-1.5%;top:-1%;transform-origin:0 0}.live .reeds{width:10.5%;left:-1.5%;bottom:-3%;transform-origin:20% 100%}.live .reeds.b{left:91%;scale:-1 1}.alive .branch{animation:nod 6s ease-in-out infinite alternate}@keyframes nod{from{rotate:-.7deg}to{rotate:1deg}}.alive .reeds{animation:lean 4.6s ease-in-out infinite alternate}@keyframes lean{from{rotate:-1.2deg}to{rotate:1.4deg}}
+/* Night, or day, runs down the paper in about a second */
+.hero .live.over{z-index:1}.hero .live.washin{-webkit-mask:url(art/v-wash.webp) 0 100%/100% 300% no-repeat;mask:url(art/v-wash.webp) 0 100%/100% 300% no-repeat;animation:washin 1.15s cubic-bezier(.4,.1,.7,.9) both}@keyframes washin{from{-webkit-mask-position:0 100%;mask-position:0 100%}to{-webkit-mask-position:0 0;mask-position:0 0}}
+/* Things that move are painted once for the day. In the late sun they take a little of its colour. */
+:root[data-look=sunset] .hero .live>:is(.cloud,.frond,.nuts,.train,.tuk,.rig,.walker,.branch,.reeds),:root[data-look=sunset] #scene>.live .frond{filter:sepia(.28) saturate(1.25) hue-rotate(-12deg)}

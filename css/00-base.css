@@ -75,7 +75,7 @@ button.w[aria-expanded=true]{background:var(--pink);color:var(--onpink);text-dec
 .train{left:0;width:61.5%;top:39.7%;aspect-ratio:1984/264;translate:20cqw}.train .rattle{position:absolute;inset:0}.train img{width:51.2%;top:0}.train .rear{left:0;scale:-1 1}.train .front{right:0}
 .tuk{left:-6.26%;width:12.38%;top:60.3%;aspect-ratio:364/264;transform-origin:50.5% 100%;translate:36cqw}.tuk .putter{position:absolute;inset:0}.tuk .bodywork{width:100%}.tuk .wh{width:33%;top:69.7%}.tuk .a{left:8.8%}.tuk .b{left:62.6%}
 .puff{position:absolute;left:4%;top:76%;width:9%;aspect-ratio:1;border-radius:50%;background:#fff3dc;opacity:0}.beam{position:absolute;left:90%;top:52%;width:70%;height:52%;background:linear-gradient(90deg,#ffe09a99,#ffe09a00);clip-path:polygon(0 38%,100% 0,100% 100%,0 48%)}
-.live .boat{width:12%;left:7%;top:76%}.live .boat.b{width:11%;left:81%;top:76.5%}.glint{height:.18cqw;width:3cqw;border-radius:50%;background:#fbe6b0;opacity:.35}
+.live .boat{width:11%;left:27.5%;top:77.5%}.live .boat.b{width:10%;left:63%;top:78%}.glint{height:.18cqw;width:3cqw;border-radius:50%;background:#fbe6b0;opacity:.35}
 #scene image{transform-box:fill-box;transform-origin:50% 100%}.steam{opacity:0}
 .alive .bob{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{translate:0 -5px}}
 .alive .star{animation:shimmer var(--d) ease-in-out var(--w) infinite}@keyframes shimmer{0%,100%{opacity:.95;scale:1}50%{opacity:.18;scale:.72}}

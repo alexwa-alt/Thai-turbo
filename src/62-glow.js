@@ -11,7 +11,7 @@ const GLOW={home:{top:2,water:880,gold:[[400,135,430,830,1,2],[1640,225,470,830,
 let glowJob=0,glowSlow=false,glowKit=null,glowLost=0;
 const glowOn=()=>S.set.glow!==false&&!still()&&!glowSlow;
 const GLOW_HEAD=`#version 300 es
-precision highp float;uniform sampler2D uBase,uFront,uMap,uB1,uB2,uNoise;uniform vec4 uFree,uWet,uFloodA,uFloodB,uGoldA,uGoldB,uGoldS;uniform vec3 uOrb,uFire;uniform float uT,uNight,uFirst;uniform vec2 uStep;uniform vec4 uTap[5];in vec2 v;out vec4 o;
+precision highp float;uniform sampler2D uBase,uFront,uMap,uB1,uB2,uNoise;uniform vec4 uFree,uWet,uFloodA,uFloodB,uGoldA,uGoldB,uGoldS;uniform vec3 uOrb,uFire;uniform float uT,uNight,uFirst,uRain;uniform vec2 uStep;uniform vec4 uTap[5];in vec2 v;out vec4 o;
 float ns(vec2 p){return texture(uNoise,p/256.).r;}float lum(vec3 c){return dot(c,vec3(.3,.59,.11));}
 vec3 at(vec2 p){return textureLod(uBase,clamp(p/vec2(2000,1120),.001,.999),0.).rgb;}`;
 const GLOW_FS={
@@ -42,9 +42,10 @@ void main(){vec2 p=v*vec2(2000,1120);vec3 raw=at(p),map=texture(uMap,v).rgb;floa
  vec4 c=vec4(max(add,0.),0.);
  if(wet>.002){float per=1./(1.+D*.006);vec2 q=vec2(p.x*.9*per+300.,D*3.2*per);float w1=sin(q.y*.17-uT*1.5+ns(q*vec2(.22,.5)+uT*2.)*7.),w2=ns(vec2(q.x*.6+uT*7.,q.y*1.5-uT*5.))-.5;vec2 sl=vec2(w1*.5+w2*2.2,w2*1.6);float ring=0.;
   for(int i=0;i<5;i++){vec4 t=uTap[i];if(t.z<0.)continue;vec2 d=(p-t.xy)*vec2(1,2.6);float r=length(d),f=t.z*170.,a=exp(-pow((r-f)/26.,2.))*exp(-t.z*1.1),k=sin((r-f)*.2)*a;sl+=normalize(d+.001)*k*3.2;ring+=max(0.,k)*1.6;}
+  if(uRain>.5)for(int i=0;i<2;i++){vec2 g=p*vec2(1,2.4)/(64.+float(i)*30.)+float(i)*7.3,id=floor(g),f=fract(g)-.5;float h=ns(id*19.+float(i)*50.),t=fract(uT*.9+h*5.);f-=(vec2(ns(id*7.),ns(id*11.+4.))-.5)*.5;float r=length(f),a=smoothstep(.05,0.,abs(r-t*.34))*(1.-t);sl+=normalize(f+.001)*a*1.8;ring+=a*.45;}
   float far=clamp(D/240.,0.,1.);vec2 src=vec2(p.x+sl.x*(5.+far*16.),p.y-D-D*1.75+sl.y*(3.+far*12.));vec3 rf=at(src);vec3 pig=mix(raw,vec3(lum(raw))*vec3(.5,.9,1.),.15);
   float line=smoothstep(.03,.12,abs(lum(raw)-lum(at(p+vec2(0,5)))));vec3 wa=mix(pig,rf*mix(vec3(.74,.93,.95),vec3(.62,.74,.94),uNight),.56-.16*far);wa=mix(wa,raw*1.12,line*.4);wa*=.93+.12*ns(p*.35+sl*2.);
-  float path=smoothstep(uOrb.z*1.3+D*.4,10.,abs(p.x-uOrb.x+sl.x*12.))*smoothstep(.35,1.,w1*.6+w2*1.6+.25)*step(1.,uOrb.z);wa+=path*mix(vec3(.42,.3,.13),vec3(.5,.44,.3),uNight)+ring*mix(vec3(.4),vec3(.3,.36,.42),uNight)+B(src)*uNight*.55;
+  float path=smoothstep(uOrb.z*1.3+D*.4,10.,abs(p.x-uOrb.x+sl.x*12.))*(1.-uRain*.7)*smoothstep(.35,1.,w1*.6+w2*1.6+.25)*step(1.,uOrb.z);wa+=path*mix(vec3(.42,.3,.13),vec3(.5,.44,.3),uNight)+ring*mix(vec3(.4),vec3(.3,.36,.42),uNight)+B(src)*uNight*.55;
   wa*=1.-.34*exp(-max(D,0.)/9.);c=mix(c,vec4(wa+add*.3,1.),wet);}
  o=c;}`};
 // Sets the graphics chip up. Gives nothing back if this browser has none, or would only imitate one.
@@ -63,7 +64,7 @@ function glowSetup(){const cv=document.createElement('canvas');cv.className='glo
  {const g=Array.from({length:65536},(_,i)=>chance(i*1.37+.11)),N=new Uint8Array(262144),at=(x,y)=>g[((y+256)%256)*256+(x+256)%256];for(let y=0;y<256;y++)for(let x=0;x<256;x++){let s=0;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++)s+=at(x+i,y+j)*(2-Math.abs(i))*(2-Math.abs(j));const k=(y*256+x)*4;N[k]=N[k+1]=N[k+2]=Math.max(0,Math.min(255,(s/16-.5)*1.9*255+128));N[k+3]=255}tex('uNoise',N,256,256,1)}
  const F={};const into=(n,w,h)=>{if(!F[n]){const t=tex(n,null,w,h);F[n]=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,F[n]);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0)}gl.bindFramebuffer(gl.FRAMEBUFFER,F[n]);gl.viewport(0,0,w,h)};
  const set=(P,flip)=>{P();gl.uniform1f(P('uFlip'),flip);for(const n of ['uBase','uFront','uMap','uB1','uB2','uNoise'])gl.uniform1i(P(n),UNIT[n]);const c=K.c||{},f=(c.flood||[]);gl.uniform4f(P('uFree'),...(c.free||[-2,-1]),0,0);gl.uniform4f(P('uWet'),c.water||0,c.road||0,K.lean,0);const [A,B]=[0,1].map(i=>c.gold?.[i]||[0,0,0,1,1,1]);gl.uniform4f(P('uGoldA'),...A.slice(0,4));gl.uniform4f(P('uGoldB'),...B.slice(0,4));gl.uniform4f(P('uGoldS'),...A.slice(4),...B.slice(4));gl.uniform4f(P('uFloodA'),...(f[0]||[0,1,-1]),0);gl.uniform4f(P('uFloodB'),...(f[1]||[0,1,-1]),0);
-  gl.uniform3f(P('uOrb'),...(K.orb||[0,0,0]));gl.uniform3f(P('uFire'),...(c.fire||[0,0]),c.fire?1:0);gl.uniform1f(P('uNight'),K.night?1:0);gl.uniform1f(P('uT'),K.t)};
+  gl.uniform3f(P('uOrb'),...(K.orb||[0,0,0]));gl.uniform3f(P('uFire'),...(c.fire||[0,0]),c.fire?1:0);gl.uniform1f(P('uNight'),K.night?1:0);gl.uniform1f(P('uRain'),sky.rain?1:0);gl.uniform1f(P('uT'),K.t)};
  // A new picture: work out its gold and its lamps, and soften the lamplight.
  K.load=(p,night,all,front)=>{K.c=GLOW[p];K.orb=LIVE[p].orb;K.night=night;tex('uBase',all);tex('uFront',front);gl.disable(gl.SCISSOR_TEST);
   set(K.map,1);into('uMap',1000,560);gl.drawArrays(gl.TRIANGLES,0,3);
@@ -81,7 +82,7 @@ const glowAlone=i=>{const c=document.createElement('canvas');c.width=1000;c.heig
 // Called when a moving picture has just taken over from its poster (showHero in motion.js).
 self.glow=(el,p,night)=>{const me=++glowJob;glowKit?.cv.remove();if(!GLOW[p]||!glowOn())return;
  const go=()=>{if(me!==glowJob||!glowOn())return;try{glowKit??=glowSetup();if(!glowKit){glowSlow=true;return}
-   const K=glowKit,full=[...el.querySelectorAll(':scope>img.full')],top=GLOW[p].top;if(!full[top])return;K.load(p,night,glowFlat(el,top+1),glowAlone(full[top]));K.cv.classList.remove('on');full[top].after(K.cv);K.draw(0);requestAnimationFrame(()=>K.cv.classList.add('on'));glowRun(me,K)
+   const K=glowKit,full=[...el.querySelectorAll(':scope>img.full')],top=GLOW[p].top;if(!full[top])return;K.load(p,night,glowFlat(el,top+1),glowAlone(full[top]));K.cv.classList.remove('on');full[top].after(K.cv);K.draw(0);self.dressSky(el,p,night);requestAnimationFrame(()=>K.cv.classList.add('on'));glowRun(me,K)
   }catch{glowKit?.cv.remove();glowKit=null;glowSlow=true}};
  self.requestIdleCallback?requestIdleCallback(go,{timeout:1500}):setTimeout(go,300)};
 // About 30 pictures a second is enough for water, and is kinder to the battery. It rests out of sight and behind an open sheet.

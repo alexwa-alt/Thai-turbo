@@ -32,9 +32,9 @@ run(async({ok,open})=>{
     ok(M+'the first number shows',await g.ev(()=>{const a=$('.bg-num').getBoundingClientRect(),b=$('.bg-num span').getBoundingClientRect();return Math.abs(a.top-b.top)<3}))}
    else{await g.ev(()=>menu());await g.p.waitForTimeout(300);ok(M+'all wait behind a sheet',await moving()===0,await moving());await g.ev(()=>closeSheet());await g.p.waitForTimeout(300);ok(M+'and carry on after it',await moving()>=14)}}
   ok(T+'night is the scene’s night',await g.ev(d=>$('.folk').classList.contains('night')===d,!!o.dark));
-  await g.ev(d=>{document.documentElement.dataset.theme=d},o.dark?'light':'dark');await g.p.waitForTimeout(300);
+  await g.ev(d=>{document.documentElement.dataset.look=d},o.dark?'day':'night');await g.p.waitForTimeout(300);
   ok(T+'changing light repaints it with the other painting',await g.ev(d=>$('.folk').classList.contains('night')!==d&&$('.bg-sway img')?.getAttribute('src').includes(d?'-day':'-night'),!!o.dark));
-  await g.ev(()=>delete document.documentElement.dataset.theme);
+  await g.ev(d=>{document.documentElement.dataset.look=d},o.dark?'night':'day');
   // outdoors the painting is in layers
   await set('vans',{sway:[[200,200,200,200,1,3]]},false);await g.p.waitForTimeout(700);
   ok(T+'sways a layered picture too',await g.ev(()=>$('.bg-sway img')?.getAttribute('src').startsWith('art/l-vans-')));

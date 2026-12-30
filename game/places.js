@@ -46,7 +46,7 @@ const DECOR={}; // pictures in a place that aren't words: {place: () => svg}
 // Indoor backdrops live in art/<place>-day.webp and -night.webp. Outdoor ones are built in layers by motion.js.
 const LOOKS={}, artAs=id=>LOOKS[id]?.()||id; // a place that changes in a story: which of its pictures to use now
 const backdropOf=(id,mood)=>{if(LIVE[id])return '';const f=`${artAs(id)}-${isNight()||mood==='fair'&&id==='temple'?'night':'day'}`;hold(f);return `url(art/${f}.webp)`};
-const thumbOf=id=>`art/t-${artAs(id)}-${isNight()?'night':'day'}.webp`;
+const thumbOf=id=>`art/t-${artAs(id)}-${AREAS[id]?lookNow():isNight()?'night':'day'}.webp`; // the area pictures come in all four times of day, the small ones of places in two
 // Things made of several pieces, so that some of them can move. Pieces are measured in picture pixels from the thing's own foot point.
 const bit=(id,x,y,s=1,cls='',css='')=>{const [w,h,ax,ay]=SIZE(id),k=s/2;return `<image href="${SRC(id)}" x="${x/2-ax*k}" y="${y/2-ay*k}" width="${w*k}" height="${h*k}" class="${cls}" style="transform-origin:${pct(ax/w*100)} ${pct(ay/h*100)};${css}"/>`};
 const dusk=(id,k)=>isNight()?`<g style="filter:brightness(${k})">${pic(id)}</g>`:pic(id); // big pieces of land would glow at night

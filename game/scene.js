@@ -11,7 +11,8 @@ const PIC={"kwaai":[430,330,190,316],"daeng":[190,262,96,250],"noi":[170,262,82,
 const LIKE={}; // a person whose picture depends on what you chose: {id: the picture to use}
 const artOf=id=>LIKE[id]?artOf(LIKE[id]):SPRITE[id]||(SMALL.has(id)?BLANK+'#'+id:`art/${id}.webp`); // small pictures live together in sprites.js; load.js fills in the blanks when it arrives
 const pic=(id,x=0,y=0,s=1)=>{const [w,h,ax,ay]=PIC[id],k=s/2;hold(id);return `<image href="${artOf(id)}" x="${x-ax*k}" y="${y-ay*k}" width="${w*k}" height="${h*k}"/>`};
-const isNight=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+const lookNow=()=>document.documentElement.dataset.look; // day (the morning), jade (the afternoon), sunset or night: index.html and src/63-sky.js
+const isNight=()=>lookNow()==='night';
 const hold=k=>{if(typeof Image!=='undefined'&&!SMALL.has(k))grab(artOf(k)).catch(()=>{})}; // pictures you have seen are held so redraws don't flicker
 const tap=(id,v,art)=>`<g class="hit thing" role="button" tabindex="0" data-act="item" data-id="${id}" aria-label="${v.label(id)}">${art}</g>`;
 const post=(x,y,w,id,v)=>`<g class="hit board" role="button" tabindex="0" data-act="say" data-id="${id}" transform="translate(${x} ${y})">${pic(w>80?'signw':'sign')}<text y="-1" text-anchor="middle" class="sign">${v.sign(id)}</text></g>`;

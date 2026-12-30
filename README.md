@@ -23,6 +23,7 @@ The game runs as a Claude artifact. Conversations and online saving need Claude,
 - **Thai script, one symbol at a time:** 65 symbols, the last eleven only to recognise. Words turn into Thai in the subtitles once you know their symbols.
 - **With friends, if you want:** one weekly goal between you, counted in days, and voice notes to listen to and guess.
 - **Where are my gaps?** A five-minute check that finds which common words you’re missing, and decides which ones come next. Subtitles can then show only the hard ones.
+- **The time in Bangkok:** the outdoor pictures show morning, afternoon, sunset or night to match the clock there, and the page is dark at night. Three small buttons on the picture change the time of day, bring rain or start a festival.
 - **Extra practice:** 565 everyday words, words that go together, everyday against formal speech, reading drills, counting words, word families, fast speech, tones, a hands-free round, ten say-it-first lessons for a walk, signs, an eight-chapter mystery, what to call people, small words such as ná, telling a story three times, and a weekly real-life mission.
 
 Each extra activity can be switched off in the Menu.
@@ -83,7 +84,7 @@ Review timing uses [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) 
 
 The fonts come from Google Fonts when the page opens: Mali, Charm and Kanit by Cadson Demak, and Noto Sans Thai Looped and Noto Serif Thai by the Noto Project, all under the SIL Open Font License 1.1.
 
-The pictures are drawn by the scripts in `art/`. The reading figures in `trials/` were counted from the Thai National Corpus word list.
+The pictures are drawn by the scripts in `art/`. `days.js`, `days.py` and `riverside.js` paint the outdoor ones for each time of day. The reading figures in `trials/` were counted from the Thai National Corpus word list.
 
 ### The trial lesson recording
 

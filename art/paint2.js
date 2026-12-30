@@ -1,9 +1,16 @@
 // The five village places: backdrops, villagers, and a painter for items.js
 const R=(x,y,w,h)=>`M${x} ${y}H${x+w}V${y+h}H${x}Z`;
-const sky=(n,P)=>{if(globalThis.LV?.fg)return '';const fl=[];for(let i=0;i<64;i++)fl.push(flower(((i*.618034)%1)*2000,20+((i*.7549)%1)*400,.42+rnd(i)*.3,n?'#7d5a34':'#f0b184'));
+// The daytime sky: broad wet bands of colour that run into each other, and thin streaks of cloud. No stars.
+const daySky=()=>{const {sky:S,streak}=DAYS[DAY],blot=(x,y,w,h,s)=>{let d='';for(let i=0;i<=12;i++){const a=i/12*6.283,r=.78+.4*rnd(i%12+s*3.1);d+=`${i?'L':'M'}${(x+Math.cos(a)*w*r).toFixed(1)} ${(y+Math.sin(a)*h*r).toFixed(1)}`}return d+'Z'};let o=`<rect width=2000 height=1120 fill="${S[2]}"/>`;
+ [[0,230,0],[150,330,1],[330,480,2],[470,620,3],[590,1120,4]].forEach(([a,b,i])=>{o+=`<g filter="url(#sb)"><rect x=-100 y=${a-40} width=2200 height=${b-a+80} fill="${S[i]}"/></g>`});
+ for(let i=0;i<26;i++){const y=rnd(i*3)*620;o+=`<path d="${blot(rnd(i*7)*2000,y,190+rnd(i)*240,26+rnd(i+4)*46,i+200)}" fill="${S[Math.min(4,Math.floor(y/140)+(i%2))]}" opacity=".5" filter="url(#sb2)"/>`}
+ for(let i=0;i<15;i++){const x=rnd(i*5+1)*2000,y=90+rnd(i*9+2)*480,w=150+rnd(i)*260;o+=`<path d="M${x-w} ${y}Q${x-w*.3} ${y-13} ${x+w*.2} ${y-6}T${x+w} ${y+3}Q${x+w*.2} ${y+11} ${x-w} ${y}Z" fill="${streak}" opacity=".5" filter="url(#w)"/>`}
+ return `<defs><filter id=sb x=-5% y=-60% width=110% height=220%><feGaussianBlur stdDeviation="0 52"/></filter><filter id=sb2 x=-40% y=-120% width=180% height=340%><feGaussianBlur stdDeviation="46 17"/></filter></defs>${o}<rect width=2000 height=1120 fill="${S[0]}" opacity=".12" filter="url(#W)"/>`};
+const sunGlow=(x,y,r)=>globalThis.LV?.fg?'':`<g filter="url(#sb2)"><circle cx=${x} cy=${y} r=${r*2.06} fill="${DAYS[DAY].glow}" opacity=".5"/></g>`;
+const sky=(n,P)=>{if(globalThis.LV?.fg)return '';if(!n)return daySky();const fl=[];for(let i=0;i<64;i++)fl.push(flower(((i*.618034)%1)*2000,20+((i*.7549)%1)*400,.42+rnd(i)*.3,n?'#7d5a34':'#f0b184'));
  return `<defs><linearGradient id=sk x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="${P.sky0}"/><stop offset=.55 stop-color="${P.sky1}"/><stop offset=1 stop-color="${P.sky2}"/></linearGradient></defs><rect width=2000 height=760 fill="url(#sk)"/><path d="M-60-60H2060V600H-60Z" fill="${P.sky0}" opacity=".45" filter="url(#W)"/>${globalThis.LV?'':fl.join('')}`};
 const ring=(x,y,r)=>`<circle cx=${x} cy=${y} r=${r*1.24} fill=none stroke="${G}" stroke-width=3.5 filter="url(#p)"/>${Array.from({length:32},(_,i)=>`<path d="M${x} ${y-r*1.4}l6 12-6 10-6-10z" fill="${G}" transform="rotate(${i*11.25} ${x} ${y})"/>`).join('')}`;
-const orb=(x,y,r,P)=>`${LVon('orb',[x,y,r])?'':ring(x,y,r)}${globalThis.LV?.fg?'':f(P.sun,`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0-${2*r} 0Z`,{line:G,w:3.4})}`;
+const orb=(x,y,r,P)=>`${P.sun===DAYS[DAY].pal.sun?sunGlow(x,y,r):''}${LVon('orb',[x,y,r])?'':ring(x,y,r)}${globalThis.LV?.fg?'':f(P.sun,`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0-${2*r} 0Z`,{line:G,w:3.4})}`;
 const tufts=(n,k,y0,y1)=>Array.from({length:k},(_,i)=>{const x=rnd(i)*2000,y=y0+rnd(i+90)*(y1-y0);return line(`M${x} ${y}q-2-14-10-20M${x+4} ${y}v-24M${x+8} ${y}q2-14 10-20`,n?'#5f8f5a':'#4c7f48',2.4)+(i%2?flower(x+40,y+8,.36,i%3?'#f6e3bd':'#d9697a'):'')}).join('');
 const paperOn=n=>globalThis.LV?.fg?'':`<rect width=2000 height=1120 filter="url(#paper)" style="mix-blend-mode:multiply" opacity="${n?.45:.55}"/>`;
 const shade=(x,y,r)=>`<ellipse cx=${x} cy=${y} rx=${r} ry=${r*.16} fill="#3b231d" opacity=".25"/>`;
