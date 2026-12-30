@@ -1,0 +1,8 @@
+/* hear yourself (src/61c-hear-yourself.js): one small row under the Thai */
+.hm{width:100%;display:grid;justify-items:center;gap:4px}.hm-b{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+.hm button{min-height:44px;padding:6px 14px;font-size:15px}.hm button.soft{background:var(--paper)}
+.hm-dot{display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:var(--pink)}
+.hm-live{display:flex;align-items:center;font-weight:600;font-variant-numeric:tabular-nums}.hm-live .hm-dot{background:#d3291c;animation:hm-pulse 1s ease-in-out infinite}.hm-clock{min-width:1.2em;margin-left:6px}
+.hm .hm-note{margin:0;font-size:14px;color:var(--soft)}
+@keyframes hm-pulse{50%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.hm-live .hm-dot{animation:none}}

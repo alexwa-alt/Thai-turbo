@@ -761,12 +761,22 @@ function storyLog(id){const x=STORIES.find(x=>x.id===id)||TALE()||STORIES.filter
  ${g.length?`<h3>Guest list</h3>${cast(g)}`:''}<div class="stack">${fin?`<button class="go" data-act="story-party" data-id="${x.id}">${x.finale?.again||'See the party again'}</button>`:`<button class="go" data-act="story-on" data-id="${x.id}">${!p?'Start the story':S.set.storyOff||!on?'Carry on with the story':'Go to the next step'}</button>${p&&on&&!S.set.storyOff?x.side?'<button class="soft wide" data-act="story-main">Leave it for now</button>':'<button class="soft wide" data-act="story-off">Pause the story</button>':''}${p&&on&&!r&&here<x.chapters.length-1?`<button class="soft wide" data-act="story-skip">Skip to chapter ${here+2}</button>`:''}`}${x.side&&p?'<button class="soft wide" data-act="partner-edit">Change your partner’s name</button>':''}${sceneAgain(x.id)}</div>`)}
 // The café and the family stories have moments where you chose what to say. Those can be played again from here.
 const sceneAgain=id=>{const f=featOf({cafe:'cafe',family:'inlaws'}[id]);return f?.can()?`<button class="soft wide" data-act="feat" data-id="${f.id}">${f.title}: choose what to say again</button>`:''};
-// The last picture: everyone you helped, in your own living room.
 const nextTale=()=>{const n=TALE();return n&&!S.st[n.id]?`<button class="soft wide" data-act="story-log" data-id="${n.id}">Next story: ${esc(n.title)}</button>`:''};
 // A story with its own finale: the people from it, at night, where it ended.
 function storyFinale(x){const f=x.finale,n=f.cast.length;taleNews='';travel(f.place);sheet('party',f.title,`<svg class="room" viewBox="0 0 1000 560" role="group" aria-label="${esc(f.title)}"><image href="art/${LIVE[f.place]?'t-':''}${artAs(f.place)}-night.webp" width="1000" height="560"/>${f.cast.map((w,i)=>pic(w,110+780*i/(n-1),i%2?500:540,1.35)).join('')}</svg><p class="lead">${esc(f.text)}</p>${cast(f.cast)}<p class="hint">${esc(f.hint)}</p><button class="go" data-act="close">${esc(f.close)}</button>${nextTale()}`)}
-function storyParty(b){const x=STORIES.find(x=>x.id===(b?.dataset?.id||b));if(x?.finale)return storyFinale(x);taleNews='';const g=guests(),up={jiab:'jiabup',gohf:'gohfup'},n=g.length,back=g.slice(0,Math.ceil(n*.52)),front=g.slice(back.length),row=(l,y,k,x0,x1)=>l.map((w,i)=>pic(up[w]||w,l.length>1?x0+(x1-x0)*i/(l.length-1):500,y,k)).join('');
- travel('hliving');sheet('party','The housewarming',`${roomArt('hliving',{label:'Your living room, full of guests',over:row(back,476,1.25,90,915)+row(front,548,1.4,120,880)})}<p class="lead">${n} guests, one lantern, one karaoke microphone. Everyone you helped along the way came.</p>${cast(g)}<p class="hint">The conversations from the story are in the Menu, under All conversations.${quest()?' The farm story still has quests for you, and anyone you help there joins the picture.':''}</p><button class="go" data-act="close">Enjoy the party</button>${nextTale()}`)}
+// What people at the party remember: three to five things this player did, each from someone who is there and no one twice. The lines are in data/remember.js.
+function partyMemories(g){const M=self.MORE?.remember;if(!M)return [];const x=STORIES.find(x=>x.id==='party'),p=S.st[x.id],did=keep('loop.did'),fill=(t,o)=>t.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+ const slips=Object.entries(M.did).flatMap(([k,l])=>did[k]?Array.isArray(l)?l:l[did[k]]||[]:[]);
+ const good=[...doneEps(x).map(e=>M.ep[e.id]),...QUESTS.slice(0,S.q.q).map(q=>M.quest[q.id]),p?.e>=x.eps.length&&!p.k?.length&&M.all].filter(Boolean);
+ for(const w of g){const n=TALKS.filter(t=>t.who===w).reduce((n,t)=>n+chatsHad(S.talks[t.id]),0);if(n>1)good.push([w,fill(M.chats,{name:PEOPLE[w].name,n})])}
+ // things anyone might have heard about: [no one in particular, the line, what goes in it]
+ const home=bought(),cut=home.filter(h=>S.x['coins.paid']?.by?.[h.id]<h.price),days=Object.keys(S.days).length,thing=l=>BY[shuffle(l)[0].id].en.split(';')[0].toLowerCase();
+ if(home.length)good.push(home.length>1?[0,M.bought,{n:home.length}]:[0,M.one,{thing:thing(home)}]);if(cut.length)good.push([0,M.haggled,{thing:thing([...cut])}]);if(days>2)good.push([0,M.days,{n:days}]);
+ const said=new Map();for(const [who,t,o] of [...shuffle(slips),...shuffle(good)]){const w=who||shuffle(g.filter(w=>!said.has(w)))[0];if(said.size<5&&g.includes(w)&&!said.has(w))said.set(w,who?t:fill(t,{...o,name:PEOPLE[w].name}))}
+ return [...said]}
+// The last picture: everyone you helped, in your own living room.
+function storyParty(b){const x=STORIES.find(x=>x.id===(b?.dataset?.id||b));if(x?.finale)return storyFinale(x);if(!self.MORE)return bringFirst('The housewarming',()=>storyParty(x.id));taleNews='';const g=guests(),up={jiab:'jiabup',gohf:'gohfup'},n=g.length,back=g.slice(0,Math.ceil(n*.52)),front=g.slice(back.length),row=(l,y,k,x0,x1)=>l.map((w,i)=>pic(up[w]||w,l.length>1?x0+(x1-x0)*i/(l.length-1):500,y,k)).join('');
+ travel('hliving');const m=partyMemories(g);sheet('party','The housewarming',`${roomArt('hliving',{label:'Your living room, full of guests',over:row(back,476,1.25,90,915)+row(front,548,1.4,120,880)})}${m.length?`<h3>What they remember</h3><div class="log">${m.map(([w,t])=>`<div class="them">${FACE(w)}<div>${esc(t)}</div></div>`).join('')}</div>`:''}<p class="lead">${n} guests, one lantern, one karaoke microphone. Everyone you helped along the way came.</p>${cast(g)}<p class="hint">The conversations from the story are in the Menu, under All conversations.${quest()?' The farm story still has quests for you, and anyone you help there joins the picture.':''}</p><button class="go" data-act="close">Enjoy the party</button>${nextTale()}`)}
 
 /* ---------- search a scene ---------- */
 let hunt=null;
@@ -937,7 +947,7 @@ function card(){const k=ses.q[ses.i];if(!k)return sesDone();if(!live(k)){ses.i++
  if(skill==='back')return sheet('ses',T,`<p class="ask">Which one means this?</p><div class="card"><p class="ans">${esc(w.en)}</p></div>${opts(others(allWords(),x=>x.rom,w,3,rivals(w)),x=>`<span class="pickword">${hy(x)}</span>`,w)}`);
  if(skill==='fit'){const g=linksOf(id).filter(g=>knownIn(g).length>1)[0];if(!g){ses.i++;return card()}return sheet('ses',T,`<p class="ask">Which word fits?</p><div class="card"><p class="ans">${esc(g.m.find(x=>x.id===id).cue)}</p></div>${opts(knownIn(g).filter(x=>x.id!==id).map(x=>BY[x.id]),x=>`<span class="pickword">${hy(x)}</span>`,w)}`)}
  if(skill==='read'||skill==='lword'){return sheet('ses',T,`<p class="ask">${skill==='lword'?'You can read this whole word now. What does it say?':'How do you say this?'}</p><div class="card"><div class="glyph word ${longWord(w.th)} ${S.set.signs?'sans':''}" lang="th">${esc(w.th)}</div></div>${opts(others(RW.filter(x=>x.syl.length===w.syl.length),x=>x.rom,w),x=>`<b>${esc(x.rom)}</b>`,w)}`)}
- const whole=gets('sentence')&&w.exe&&!w.mine;sheet('ses',T,`<p class="ask">${whole?'Say the whole sentence in Thai, out loud.':'Say this in Thai, out loud.'}</p><div class="card"><p class="ans">${esc(whole?w.exe:w.en)}</p>${whole?`<p class="note">It uses the word for: ${esc(w.en)}</p>`:gapLine(w)}</div>${gets('hearFirst')?'<button class="soft wide" data-act="hear-first">Hear it first</button>':''}${sayBox()}<button class="go" data-act="reveal-say">Show the answer</button><div id="after" hidden><p id="match" role="status"></p><div class="ex">${spk(w.th)}<div><span class="rom sm">${hy(w)}</span>${w.cl?`<br>Count with ${esc(w.cl)}`:''}</div></div>${exBox(w)}${grades()}</div>`)}
+ const whole=gets('sentence')&&w.exe&&!w.mine;sheet('ses',T,`<p class="ask">${whole?'Say the whole sentence in Thai, out loud.':'Say this in Thai, out loud.'}</p><div class="card"><p class="ans">${esc(whole?w.exe:w.en)}</p>${whole?`<p class="note">It uses the word for: ${esc(w.en)}</p>`:gapLine(w)}</div>${gets('hearFirst')?'<button class="soft wide" data-act="hear-first">Hear it first</button>':''}${sayBox()}<button class="go" data-act="reveal-say">Show the answer</button><div id="after" hidden><p id="match" role="status"></p><div class="ex">${spk(w.th)}<div><span class="rom sm">${hy(w)}</span>${w.cl?`<br>Count with ${esc(w.cl)}`:''}</div></div>${exBox(w)}${hearMine({th:whole?w.ex:w.th})}${grades()}</div>`)}
 const sayBox=()=>`<div class="say"><input id="try" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Speak, or type it if you like" aria-label="Your answer">${micBtn('try')}</div>`;
 const grades=()=>`<p class="hint">How did that go?</p><div class="row3"><button data-act="grade" data-r="1">Missed it</button><button data-act="grade" data-r="2">Nearly</button><button data-act="grade" data-r="3">Got it</button></div>`;
 // At the top level the answer is the whole sentence that was asked for, not the word alone.
@@ -3680,7 +3690,7 @@ function loopTwist(L,lv){const t=L.twist,ride=L.play.at?loopRounds(L,L.play,lv):
 const loopMissed=()=>Object.entries(keep('loop.miss')).filter(([,id])=>id&&loopOf(id)).slice(0,2);
 const loopTurns=(id,lv)=>{const L=loopOf(id),n=Math.min(lv,2)-1;return [...L.warm?loopWarm(L,lv):[],...loopRounds(L,L.play,lv),...L.twist.t.map(x=>({...x,k:'play',r:x,o:x.o?.[n],who:L.twist.who,see:x.look}))].filter(t=>t.k==='play'&&t.q&&t.o&&!t.any)};
 function loopSecond(){const l=loopMissed().map(([th,id])=>{for(const lv of [loopLv(),1,2,3]){const t=loopTurns(id,lv).find(t=>t.q.th===th);if(t)return {...t,p:t.p?.kind==='ride'?null:t.p,from:id,second:1,mem:null,done:t.done}}}).filter(Boolean);
- return l.length?[{k:'outro',note:l.length>1?'Two questions caught you out earlier. Have another go at them.':'One question caught you out earlier. Have another go at it.',art:l[0].art,who:l[0].who,p:l[0].p,i:l[0].i,of:l[0].of,second:1},...l]:[]}
+ return l.length?[{k:'outro',note:l.length>1?'Two questions caught you out earlier. Here they are again.':'One question caught you out earlier. Here it is again.',art:l[0].art,who:l[0].who,r:l[0].r,p:l[0].p,i:l[0].i,of:l[0].of,second:1},...l]:[]}
 const LOOPMAKE={words:loopWords,join:loopJoin,twist:loopTwist};
 
 // words and join run on without a stop. go: past the choice of talking first
@@ -3724,7 +3734,7 @@ function loopPaint(){const L=loopOf(lp.id),b=loopNow(),w=b.w&&loopW(b.w),l=b.l&&
    :`${open?'':`<p class="ask">${ride?'Stay on, or get off?':out?b.p.ask||'Tap that one to rule it out':'What do you say?'}</p>`}${out?'':`<div class="opts ${ride||b.oo.every(([x])=>x.rom.length<20)?'duo':'one'}">${ride?RIDE.map((t,i)=>btn(t,i,i===b.is)).join(''):b.oo.map(([x,ok,i])=>btn(`<b>${esc(x.rom)}</b>${open?`<small>${esc(x.en)}</small>`:''}`,i,open&&b.any?i===b.is:ok,`data-en="${esc(x.en)}" data-th="${esc(x.th)}"`)).join('')}</div>`}${open?`${b.ok?`<p class="note lp-ok">${esc(b.ok)}</p>`:''}${next()}`:''}`}`}
  else if(b.k==='gap'){const [a,z]=gapParts(l,b.gap);h=`<p class="ask">${b.ask?esc(b.ask):'Finish your reply'}</p>${card(open?shown(l)+mark(l):`<p class="ez-gap">${esc(a)}<i>…</i>${esc(z)}</p><p class="ans">${esc(l.en)}</p>`)}${open?next():`<div class="opts trio">${b.oo.map(x=>`<button data-act="loop-pick" data-ok="${+(x===b.gap)}"><b class="ez-w">${esc(x)}</b></button>`).join('')}</div>`}`}
  const talk=lp.part!=='twist'?`<p class="meet-l"><button class="link" data-act="ears">How do I read these spellings?</button>${lp.lv===3&&loopTalked(lp.id)?'':lp.lv<3&&lp.l.some((t,i)=>i>lp.i&&t.k==='play'&&t.p)?(lp.fast?'':'<button class="link" data-act="loop-fast">I know these. Skip the words</button>'):`<button class="link" data-act="${lp.lv<3?'loop-skip':'talk-now'}" data-id="${lp.id}">I know these. Start the conversation</button>`}</p>`:'';
- sheet('loop',taleEp()?.steps?.some(s=>s.id===lp.id)?taleEp().title:talkOf(lp.id).title,`<div class="lp ${b.q?'lp-q':''}"><p class="lp-bar" role="img" aria-label="${lp.i+1} of ${lp.l.length}"><i style="width:${lp.i/lp.l.length*100}%"></i></p>${b.k==='tip'&&b.li.length||own_?.art?'':loopArt({...b,art})}<div class="lp-turn-box">${h}<div id="after" role="status"></div></div>${talk}</div>`);
+ sheet('loop',b.second?'Another go':taleEp()?.steps?.some(s=>s.id===lp.id)?taleEp().title:talkOf(lp.id).title,`<div class="lp ${b.q?'lp-q':''}"><p class="lp-bar" role="img" aria-label="${lp.i+1} of ${lp.l.length}"><i style="width:${lp.i/lp.l.length*100}%"></i></p>${b.k==='tip'&&b.li.length||own_?.art?'':loopArt({...b,art})}<div class="lp-turn-box">${h}<div id="after" role="status"></div></div>${talk}</div>`);
  steady('.lp button:not(.spk,.link), .lp .look');own_?.on?.(b,open);$('.lp-turn-box .go')?.focus({preventScroll:true});if(open)[...document.querySelectorAll('.lp-turn-box .go,.lp-turn-box .row2')].at(-1)?.scrollIntoView({block:'nearest'})}
 const loopKeyFor=(id,s)=>id+(isJob(id)?'.job':'.'+s);
 // The first go at a word in each way counts towards when it next comes up in your reviews.
@@ -3860,7 +3870,55 @@ function loopArt(b){const a=b.art||'room',tap=(b.tap||b.hit)&&lp.at==='ask',P=LO
  if(P){const d=P.draw(b,tap);h+=b.p?.board?(a==='slip'?d:`<g transform="translate(-4 62) scale(.5)">${d}</g>`)+lpBoard(b):d}
  return `<svg class="room lp-art" viewBox="${see[0]} ${see[1]} ${see[2]} ${see[2]*(P?.6:.56)}" role="${tap?'group':'img'}" aria-label="${tap&&!P?'Tap what you hear':label}">${h}</svg>`}
 /* ---------- hear yourself: record a line, and play it back beside the Thai ---------- */
-const hearMine=l=>'';
+// hearMine(line) is one small row, put wherever the Thai has just been shown for something you were asked to say aloud. It gives no mark, and nothing waits for it.
+// The recording is held in memory only. It's never saved or sent, it's dropped when the sheet changes or closes, and the microphone's tracks are stopped as soon as it ends.
+// Saved: keep('hear').told, once the line about that has been shown beside a working microphone.
+const HM_MAX=6, HM_GAP=600, HM_PRIVATE='It stays on this screen, and it’s gone when you move on.';
+const HM_WHY={NotFoundError:'No microphone was found on this device.',NotReadableError:'Another app may be using the microphone. Close it, then try again.',NotAllowedError:'The microphone isn’t allowed on this page. If you’ve just allowed it, try again.'};
+let hm=null; // the one row in use: {row, at: ask, on or done, st, mr, id, parts, url, el, playing: '', both or mine, run}
+const hmCan=()=>fnCan()&&!silent();
+const hmDot='<i class="hm-dot" aria-hidden="true"></i>';
+function hmButtons(h){if(h?.at==='ask')return '<button class="soft" data-act="hm-stop">Starting… press to cancel</button>';
+ if(h?.at==='on')return `<span class="hm-live">${hmDot}Recording <span class="hm-clock" aria-hidden="true">${HM_MAX}</span></span><button class="soft" data-act="hm-stop">Stop</button>`;
+ if(h?.at==='done')return `<button class="soft" data-act="hm-both">${h.playing==='both'?'Stop':'Play both'}</button><button class="soft" data-act="hm-me">${h.playing==='mine'?'Stop':'Just me'}</button><button class="soft" data-act="hm-rec">Again</button>`;
+ return `<button class="soft" data-act="hm-rec">${hmDot}Record yourself</button>`}
+const hearMine=l=>l?.th&&hmCan()?`<div class="hm" data-th="${esc(l.th)}"><div class="hm-b">${hmButtons()}</div><p class="hm-note" role="status"></p></div>`:'';
+// Keeps the keyboard on the button that was in use, or on the first one if that has gone
+function hmPaint(row,h,note){const box=row.querySelector('.hm-b'),f=document.activeElement,had=box.contains(f)&&f.dataset.act;box.innerHTML=hmButtons(h);
+ if(note!==undefined)row.querySelector('.hm-note').textContent=note;
+ if(had!==false)(box.querySelector(`[data-act="${had}"]`)||box.querySelector('button')).focus({preventScroll:true});
+ // the row can grow, and Yes and Not yet stay where they can be pressed
+ document.querySelector('#body .lp .row2')?.scrollIntoView({block:'nearest'})}
+function hmHalt(h){clearTimeout(h.cut);h.run++;if(h.el){h.el.onended=h.el.onerror=null;h.el.pause();h.el=null}}
+function hmQuiet(note){const h=hm;if(!h?.playing)return;hmHalt(h);h.playing='';hmPaint(h.row,h,note)}
+function hmDrop(){const h=hm;hm=null;if(!h)return;hmHalt(h);fnRelease(h);if(h.url)URL.revokeObjectURL(h.url);h.parts=[];if(h.row.isConnected)hmPaint(h.row,null,'')}
+function hmFail(h,why){if(hm!==h)return fnRelease(h);hmDrop();hmPaint(h.row,null,why)}
+async function hmRec(b){const row=b.closest('.hm');hmDrop();stopMic();hush();const first=!keep('hear').told,h=hm={row,at:'ask',parts:[],run:0,playing:''};hmPaint(row,h,first?HM_PRIVATE:'');steady('.hm button');
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});if(hm!==h)return st.getTracks().forEach(t=>t.stop()); // moved on while the browser was asking
+  h.st=st;const mr=h.mr=new MediaRecorder(st,{mimeType:fnAsk()});
+  mr.ondataavailable=e=>{if(e.data?.size)h.parts.push(e.data)};
+  mr.onstop=()=>{fnRelease(h);if(hm!==h)return;const blob=new Blob(h.parts,{type:mr.mimeType||fnAsk()});h.parts=[];if(!blob.size||performance.now()-h.t0<400)return hmFail(h,'That was too short to hear. Try again.');
+   h.url=URL.createObjectURL(blob);h.at='done';hmPaint(row,h,first?HM_PRIVATE:'Recorded.');steady('.hm button')};
+  mr.onerror=()=>hmFail(h,'The recording stopped by itself. Try again.');
+  mr.start();h.t0=performance.now();h.at='on';if(first){setKeep('hear',{told:1});save()}
+  h.id=setInterval(()=>{const left=HM_MAX-(performance.now()-h.t0)/1000,c=row.querySelector('.hm-clock');if(c)c.textContent=Math.max(1,Math.ceil(left));if(left<=0)fnRelease(h)},200);
+  hmPaint(row,h,first?HM_PRIVATE:'Recording.')}
+ catch(e){hmFail(h,HM_WHY[e?.name]||'The microphone didn’t start. Try again.')}}
+function hmStop(){const h=hm;if(!h)return;if(h.at==='ask')return hmDrop();fnRelease(h)}
+// An iPhone only lets a sound start from a tap, so it is made and touched during the tap, before the Thai is spoken
+function hmReady(h){const el=h.el=new Audio(h.url);el.play().catch(()=>{});el.pause();return el}
+function hmMine(h,run){if(hm!==h||h.run!==run)return;const end=note=>{if(hm===h&&h.run===run)hmQuiet(note)},el=h.el;el.onended=()=>end();el.onerror=()=>end('That didn’t play. Try recording again.');
+ h.cut=setTimeout(end,(HM_MAX+2)*1000);el.play().catch(()=>end('That didn’t play. Tap it again.'))}
+async function hmPlay(b,both){const h=hm,what=both?'both':'mine';if(!h||h.row!==b.closest('.hm')||h.at!=='done')return;const same=h.playing===what;hmQuiet();stopMic();hush();if(same)return;
+ hmReady(h);const run=++h.run;h.playing=what;hmPaint(h.row,h,'');
+ if(both){try{await Promise.race([say(h.row.dataset.th),new Promise(r=>setTimeout(r,8000))])}catch{}await new Promise(r=>setTimeout(r,HM_GAP))}
+ hmMine(h,run)}
+Object.assign(EXTRA,{'hm-rec':hmRec,'hm-stop':hmStop,'hm-both':b=>hmPlay(b,1),'hm-me':b=>hmPlay(b,0)});
+// The microphone goes off and the recording goes with it when the sheet closes or shows something else. A hidden page stops recording and playing.
+$('#sheet').addEventListener('close',hmDrop);new MutationObserver(()=>{if(hm&&!hm.row.isConnected)hmDrop()}).observe($('#body'),{childList:true,subtree:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&hm)hm.at==='done'?hmQuiet():hmDrop()});addEventListener('pagehide',hmDrop);
+// Any other speaker button takes over from the playback
+document.addEventListener('click',e=>{if(e.target.closest('.spk'))hmQuiet()},true);
 /* ---------- something to do with your hands, a different one in each lesson of the loop ---------- */
 const loopHand=(L,lv)=>[];
 // Moving water, light and gold on the home picture (src/64-areas.js draws the area pictures), drawn by the graphics chip (WebGL2).
