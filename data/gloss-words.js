@@ -71,7 +71,6 @@ nág-ban-chee|นักบัญชี|accountant
 laan|ลาน|open ground; yard
 chǒei-chǒei|เฉยๆ|nothing special; just so-so
 doh-nád|โดนัท|donut; also the cat’s name in “Where’s Donut?”
-fút-bohn|ฟุตบอล|football
 sôhn-hǎa|ซ่อนหา|hide-and-seek
-ròhk|หรอก|(softens a “no”: not really, don’t worry)
+dâan-kâang|ด้านข้าง|at the side
 `);
