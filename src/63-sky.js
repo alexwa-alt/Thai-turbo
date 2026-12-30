@@ -6,7 +6,7 @@ const keepSky=()=>{try{localStorage.setItem(SKYKEY,JSON.stringify(sky))}catch{}}
 const lookWanted=()=>{const now=partOfDay();if(sky.look&&sky.was!==now){delete sky.look;delete sky.was;keepSky()}return sky.look||now};
 function wearSky(){const l=lookWanted(),t=l==='night'?'dark':'light';if(ROOT.dataset.theme!==t)ROOT.dataset.theme=t;if(ROOT.dataset.look!==l)ROOT.dataset.look=l;paintSkyBar()}
 // The next paintings are fetched first, so that the page and the picture change together
-let turning='';async function turnTo(l){if(turning===l)return;turning=l;paintSkyBar();if(!still()&&!$('#home').hidden&&!$('#home .hero').hidden)await Promise.race([Promise.all(partsOf(area||'home',l).map(u=>grab(u,1))).catch(()=>{}),pause(4000)]);if(turning!==l)return;turning='';wearSky()}
+let turning='';async function turnTo(l){if(turning===l)return;turning=l;paintSkyBar();if(!still()&&!$('#home').hidden&&!$('#home .hero').hidden)await Promise.race([Promise.all([...partsOf(area||'home',l).map(u=>grab(u,1)),self.areaReady?.(area,l)]).catch(()=>{}),pause(4000)]);if(turning!==l)return;turning='';wearSky()}
 const checkClock=()=>{const l=lookWanted();if(l!==lookNow()&&!turning)turnTo(l)};
 setInterval(checkClock,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkClock()});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',checkClock);
 new MutationObserver(()=>{if((ROOT.dataset.theme==='dark')!==isNight())wearSky()}).observe(ROOT,{attributeFilter:['data-theme']}); // the page this one sits in may set it too
@@ -18,7 +18,7 @@ const nextLook=l=>{const k=Object.keys(TIMESOFDAY);return k[(k.indexOf(l)+1)%k.l
 const skyButton=(k,icon,name,more)=>`<button data-act="sky" data-k="${k}" aria-label="${name}" title="${name}" ${more}><svg viewBox="0 0 24 24" aria-hidden="true">${SKYICON[icon]}</svg></button>`;
 function paintSkyBar(){const l=turning||lookNow(),h=skyButton('time',l,`${TIMESOFDAY[l]}. Change to ${TIMESOFDAY[nextLook(l)].toLowerCase()}`,turning?'aria-busy="true"':'')+skyButton('rain','rain','Rain',`aria-pressed="${!!sky.rain}"`)+skyButton('fest','fest','Festival',`aria-pressed="${!!sky.fest}"`);if(SKYBAR.dataset.h===h)return;SKYBAR.dataset.h=h;const k=SKYBAR.contains(document.activeElement)&&document.activeElement.dataset.k;SKYBAR.innerHTML=h;if(k)SKYBAR.querySelector(`[data-k=${k}]`).focus({preventScroll:true})}
 const heroLive=()=>document.querySelector('.hero .live');
-const partsOf=(p,look)=>[...new Set([...liveHTML(p,look==='night',()=>true,look).matchAll(/src="(art\/[^"]+)"/g)].map(m=>m[1])),'art/v-wash.webp'];
+const partsOf=(p,look)=>AREAS[p]?[areaPic(p,look)]:[...new Set([...liveHTML(p,look==='night',()=>true,look).matchAll(/src="(art\/[^"]+)"/g)].map(m=>m[1])),'art/v-wash.webp'];
 self.skySet=o=>{Object.assign(sky,o);if('look' in o){sky.was=partOfDay();if(sky.look===sky.was)delete sky.look;if(!sky.look)delete sky.was}keepSky();paintSkyBar();dressSky(heroLive(),area||'home',isNight());if('look' in o)turnTo(lookWanted())};
 EXTRA.sky=b=>{const k=b.dataset.k;skySet(k==='time'?{look:nextLook(turning||lookNow())}:{[k]:sky[k]?0:1})};
 wearSky();
@@ -30,12 +30,12 @@ const RIVERS={home:[892,1100],village:[985,1100]}; // pictures with water wide e
 const floatOn=(y0,y1,i)=>{const k=chance(i+61),y=y0+30+k*(y1-y0-70),d=90+chance(i+7)*60;return `<i class="flo" style="top:${pct(y/11.2)};width:${pct(3.2+k*2.6)};--x:${(i*17.3%104).toFixed(1)}cqw;--d:${d.toFixed(0)}s;--w:-${((i*17.3%104+8)/116*d).toFixed(1)}s"><img alt="" src="art/v-halo.webp"><img alt="" src="art/v-float.webp"></i>`};
 const layer=(cls,html)=>{const d=document.createElement('div');d.className='sky '+cls;d.ariaHidden='true';d.innerHTML=html;return d};
 // Puts on, or takes off, whatever the buttons say. Safe to call again at any time.
-self.dressSky=(el,p,night)=>{if(!el||!el.children.length||!AREAS[p]&&p!=='home')return;const full=[...el.querySelectorAll(':scope>img.full')],n=night?' n':'';
+self.dressSky=(el,p,night)=>{if(!el||!el.children.length||!AREAS[p]&&p!=='home')return;if(el.matches('.drawn'))return areaSky();const full=[...el.querySelectorAll(':scope>img.full')],n=night?' n':'';
  const want=(k,on,make)=>{const old=el.querySelectorAll(`:scope>.sky[class*=${k}]:not(.out)`);if(on&&!old.length)make();if(!on)old.forEach(x=>{x.classList.add('out');setTimeout(()=>x.remove(),still()?0:900)})};
- want('fest',sky.fest,()=>{full[1]?.before(layer('fest far'+n,LANTS.slice(0,8).map(lantern).join('')));full[2]?.before(layer('fest mid'+n,LANTS.slice(8).map((l,i)=>lantern(l,i+1)).join('')));
+ want('fest',sky.fest,()=>{full[1]?.before(layer('fest far'+n,LANTS.slice(0,8).map(lantern).join('')));{const mid=layer('fest mid'+n,(full[2]?LANTS.slice(8):LANTS).map((l,i)=>lantern(l,i+1)).join(''));full[2]?full[2].before(mid):el.append(mid)}
   el.append(layer('fest near'+n,[0,1,2].map(i=>`<img alt="" src="${artOf('lanterns')}" class="string" style="left:${pct(i*37-6)};--w:-${i*1.3}s">`).join('')+(RIVERS[p]?Array.from({length:7},(_,i)=>floatOn(...RIVERS[p],i)).join(''):'')))});
  want('rain',sky.rain,()=>{full[1]?.before(layer('rain clouds'+n,[[1540,130,2.5],[820,50,2],[150,80,2.2]].map(([x,y,s],i)=>`<img alt="" src="art/v-cloud2${night?'n':'d'}.webp" style="left:${pct((x-200*s)/20)};top:${pct(y/11.2)};width:${pct(20*s)};--w:-${i*3}s">`).join('')));
-  const r=layer('rain drops'+n,'<canvas></canvas>');p==='house'?full[1]?.before(r):el.append(r);raining(r.firstChild,p)});
+  const r=layer('rain drops'+n,'<canvas></canvas>');r.classList.toggle('dry',p==='house');el.append(r);raining(r.firstChild,p)});
  el.classList.toggle('wet',!!sky.rain)};
 // Rain in brush strokes, drawn 30 times a second. It rests out of sight and behind an open sheet, and stands still with "reduce motion".
 function raining(cv,p){const x=cv.getContext('2d'),W=1000,H=560,ground=p==='house'?0:p==='town'?390:RIVERS[p]?400:430,drop=Array.from({length:130},(_,i)=>({x:chance(i*3+1)*(W+160),y:chance(i*5+2)*H,z:.45+chance(i*7+3)*.75}));cv.width=W;cv.height=H;let last=0,seen=true;const splash=[];

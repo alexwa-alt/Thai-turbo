@@ -533,7 +533,7 @@ const areaCard=a=>{const l=placesIn(a),w=WORDS.filter(x=>l.some(p=>inPlace(x,p.i
 const lastSpot=()=>{const p=PLACES.find(x=>x.id===S.set.last);return p&&openPlace(p)?`<button class="lastspot" data-act="go" data-id="${p.id}"><img src="${thumbOf(p.id)}" width="64" height="36" alt=""><span><small>Carry on where you left off</small><strong>${p.name}</strong></span></button>`:''};
 function paintHome(){if(place!=='home')return;const A=AREAS[area],line=A?A.line:HOME_LINE,plain=!A&&(tab!=='today'||welKept().step==='coffee');
  for(const b of document.querySelectorAll('#tabs button'))b.dataset.id===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
- $('#home .hero').hidden=plain;$('#home').classList.toggle('plain',plain);
+ $('#home .hero').hidden=plain;$('#home').classList.toggle('plain',plain);$('#home').classList.toggle('inarea',!!A);
  const up=A?'<button class="up" data-act="tab" data-id="explore">All areas</button>':'';if($('#upbox').innerHTML!==up)$('#upbox').innerHTML=up;$('#home .hero').setAttribute('aria-label',A?A.alt:HOME_ALT);
  const q=`<div class="q"><h2>${A?A.head:'Where are you going today?'}</h2><div class="lines">${spk(line.th)}${tapLine(line)}</div></div>`;
  const h=A?`${q}<h3>${A.name}</h3>${area==='house'?goalLine():''}<div class="cards">${placesIn(area).map(placeCard).join('')}</div>`
@@ -3573,7 +3573,7 @@ function numsGo(){const l=shuffle(TEN),items=[...l.slice(0,5).map(x=>({x,ear:1})
  drill({id:'nums',title:'Numbers one to ten',items,again:numsGo,card:({x,ear})=>({ask:ear?'Which number is it?':'How do you say this?',body:`<div class="card">${ear?spk(x.th,1)+(silent()?`<div class="rom">${esc(x.rom)}</div>`:''):`<div class="nums-big">${x.n}</div>`}</div>`,opts:[[ear?x.n:esc(x.rom),1],...near(x).map(y=>[ear?y.n:esc(y.rom),0])]}),
   say:({x,ear})=>ear?x.th:'',miss:()=>'<p class="note">Not that one.</p>',after:({x})=>{say(x.th);return `<p class="note"><b>${x.n}</b> is <b>${esc(x.rom)}</b>.</p>`},done:()=>{setKeep('dayone',{...dayOne(),nums:1});render();return ''}})}
 Object.assign(EXTRA,{ears,'ears-pick':earPick,'ears-next':()=>{ear.i++;ear.n=Math.random()<.5?0:1;earTry();const q=$('#eartry .spk');if(q){q.focus({preventScroll:true});say(EARS_TRY[ear.i][ear.n].th)}},'ears-done':earsDone,'day-stuck':stuckPage,'day-stuck-done':stuckEnd,nums,'nums-go':numsGo,'nums-say':b=>say(TEN[b.dataset.n-1].th)});
-// Moving water, light and gold on the home and area pictures, drawn by the graphics chip (WebGL2).
+// Moving water, light and gold on the home picture (src/64-areas.js draws the area pictures), drawn by the graphics chip (WebGL2).
 // One see-through canvas sits inside the picture, over the painting and under the people, boats and cars. Where there is water it paints
 // a reflection of the painting. Everywhere else it only adds light. Without it the picture is exactly as it was, so anything that goes wrong
 // (no graphics chip, a slow one, a lost connection to it) just takes the canvas away.
@@ -3581,8 +3581,7 @@ Object.assign(EXTRA,{ears,'ears-pick':earPick,'ears-next':()=>{ear.i++;ear.n=Mat
 // road: where wet-looking light starts on the ground. flood: buildings lit from below at night. fire: a camp fire. free: a band to leave alone, because a train passes behind.
 // gold: the few special things that shimmer, a temple or a chedi, each as middle, half width, top and bottom, then how fast it
 // widens from its point: the first number is where it is full width (2 is half way down), the second how hollow the curve is. No other gold edge moves.
-const GLOW={home:{top:2,water:880,gold:[[400,135,430,830,1,2],[1640,225,470,830,2,1.1]],flood:[[395,215,822],[1637,235,822]],free:[470,628]},town:{top:1,road:786},house:{top:1,gold:[[760,52,80,228,2.4,1]]},
- village:{top:1,water:896,gold:[[268,210,410,760,1.8,1.1],[928,104,305,572,1.45,1.7]],flood:[[270,190,800],[935,110,790]]},upcountry:{top:2,gold:[[1556,62,445,608,1.45,1.7]],fire:[410,975],flood:[[1546,60,770]]}};
+const GLOW={home:{top:2,water:880,gold:[[400,135,430,830,1,2],[1640,225,470,830,2,1.1]],flood:[[395,215,822],[1637,235,822]],free:[470,628]}};
 let glowJob=0,glowSlow=false,glowKit=null,glowLost=0;
 const glowOn=()=>S.set.glow!==false&&!still()&&!glowSlow;
 const GLOW_HEAD=`#version 300 es
@@ -3623,10 +3622,11 @@ void main(){vec2 p=v*vec2(2000,1120);vec3 raw=at(p),map=texture(uMap,v).rgb;floa
   float path=smoothstep(uOrb.z*1.3+D*.4,10.,abs(p.x-uOrb.x+sl.x*12.))*(1.-uRain*.7)*smoothstep(.35,1.,w1*.6+w2*1.6+.25)*step(1.,uOrb.z);wa+=path*mix(vec3(.42,.3,.13),vec3(.5,.44,.3),uNight)+ring*mix(vec3(.4),vec3(.3,.36,.42),uNight)+B(src)*uNight*.55;
   wa*=1.-.34*exp(-max(D,0.)/9.);c=mix(c,vec4(wa+add*.3,1.),wet);}
  o=c;}`};
+const glowFake=gl=>{const fake=/swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL??gl.RENDERER));if(fake)gl.getExtension('WEBGL_lose_context')?.loseContext();return fake}; // drawn by the processor: too slow
 // Sets the graphics chip up. Gives nothing back if this browser has none, or would only imitate one.
 function glowSetup(){const cv=document.createElement('canvas');cv.className='glow';cv.ariaHidden='true';
  const gl=cv.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,failIfMajorPerformanceCaveat:!self.glowAnyway});if(!gl)return null;
- if(!self.glowAnyway&&/swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL??gl.RENDERER))){gl.getExtension('WEBGL_lose_context')?.loseContext();return null}
+ if(!self.glowAnyway&&glowFake(gl))return null;
  const K={cv,gl,taps:Array.from({length:5},()=>[0,0,-1,0]),n:0,lean:0,scale:1,t:20};
  const vs='#version 300 es\nin vec2 a;out vec2 v;uniform float uFlip;void main(){v=vec2(a.x*.5+.5,.5+a.y*.5*uFlip);gl_Position=vec4(a,0,1);}';
  const make=fs=>{const P=gl.createProgram();for(const [k,s] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,GLOW_HEAD+fs]]){const h=gl.createShader(k);gl.shaderSource(h,s);gl.compileShader(h);gl.attachShader(P,h)}gl.bindAttribLocation(P,0,'a');gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))throw new Error('glow');
@@ -3669,7 +3669,7 @@ function glowRun(me,K){let last=0,n=0,sum=0,tries=0,seen=true;const eye=new Inte
  h.addEventListener('pointerdown',e=>{const p=where(e);if(p&&glowKit.c.water&&p[1]>glowKit.c.water)glowKit.taps[glowKit.n++%5]=[...p,0,0]});
  h.addEventListener('pointermove',e=>{if(glowKit&&e.pointerType==='mouse')glowKit.lean=e.clientX/innerWidth*1.2},{passive:true})}
 const glowSetting=()=>`<label class="set"><input type="checkbox" id="glow" ${S.set.glow!==false?'checked':''}> Moving water, light and gold on the big pictures</label>`;
-document.addEventListener('change',e=>{if(e.target.id!=='glow')return;setS('glow',e.target.checked);if(e.target.checked){glowSlow=false;if(glowKit)glowKit.scale=1}const el=document.querySelector('.hero .live');if(el.children.length)self.glow(el,area||'home',isNight())});
+document.addEventListener('change',e=>{if(e.target.id!=='glow')return;setS('glow',e.target.checked);if(e.target.checked){glowSlow=false;if(glowKit)glowKit.scale=1}areaSlow=false;const el=document.querySelector('.hero .live');if(area)areaAgain();else if(el.children.length)self.glow(el,'home',isNight())});
 // The time of day, rain and the festival, in the pictures. The time of day is the time in Bangkok, and the whole page is dark at night.
 // Three small buttons at the top right of the home and area pictures change them. The choices belong to this device, not to your progress, so they are kept under their own name.
 const SKYKEY='naa-dee-sky',ROOT=document.documentElement,TIMESOFDAY={day:'Morning',jade:'Afternoon',sunset:'Sunset',night:'Night'};let sky={};try{sky=JSON.parse(localStorage.getItem(SKYKEY))||{}}catch{}
@@ -3678,7 +3678,7 @@ const keepSky=()=>{try{localStorage.setItem(SKYKEY,JSON.stringify(sky))}catch{}}
 const lookWanted=()=>{const now=partOfDay();if(sky.look&&sky.was!==now){delete sky.look;delete sky.was;keepSky()}return sky.look||now};
 function wearSky(){const l=lookWanted(),t=l==='night'?'dark':'light';if(ROOT.dataset.theme!==t)ROOT.dataset.theme=t;if(ROOT.dataset.look!==l)ROOT.dataset.look=l;paintSkyBar()}
 // The next paintings are fetched first, so that the page and the picture change together
-let turning='';async function turnTo(l){if(turning===l)return;turning=l;paintSkyBar();if(!still()&&!$('#home').hidden&&!$('#home .hero').hidden)await Promise.race([Promise.all(partsOf(area||'home',l).map(u=>grab(u,1))).catch(()=>{}),pause(4000)]);if(turning!==l)return;turning='';wearSky()}
+let turning='';async function turnTo(l){if(turning===l)return;turning=l;paintSkyBar();if(!still()&&!$('#home').hidden&&!$('#home .hero').hidden)await Promise.race([Promise.all([...partsOf(area||'home',l).map(u=>grab(u,1)),self.areaReady?.(area,l)]).catch(()=>{}),pause(4000)]);if(turning!==l)return;turning='';wearSky()}
 const checkClock=()=>{const l=lookWanted();if(l!==lookNow()&&!turning)turnTo(l)};
 setInterval(checkClock,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkClock()});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',checkClock);
 new MutationObserver(()=>{if((ROOT.dataset.theme==='dark')!==isNight())wearSky()}).observe(ROOT,{attributeFilter:['data-theme']}); // the page this one sits in may set it too
@@ -3690,7 +3690,7 @@ const nextLook=l=>{const k=Object.keys(TIMESOFDAY);return k[(k.indexOf(l)+1)%k.l
 const skyButton=(k,icon,name,more)=>`<button data-act="sky" data-k="${k}" aria-label="${name}" title="${name}" ${more}><svg viewBox="0 0 24 24" aria-hidden="true">${SKYICON[icon]}</svg></button>`;
 function paintSkyBar(){const l=turning||lookNow(),h=skyButton('time',l,`${TIMESOFDAY[l]}. Change to ${TIMESOFDAY[nextLook(l)].toLowerCase()}`,turning?'aria-busy="true"':'')+skyButton('rain','rain','Rain',`aria-pressed="${!!sky.rain}"`)+skyButton('fest','fest','Festival',`aria-pressed="${!!sky.fest}"`);if(SKYBAR.dataset.h===h)return;SKYBAR.dataset.h=h;const k=SKYBAR.contains(document.activeElement)&&document.activeElement.dataset.k;SKYBAR.innerHTML=h;if(k)SKYBAR.querySelector(`[data-k=${k}]`).focus({preventScroll:true})}
 const heroLive=()=>document.querySelector('.hero .live');
-const partsOf=(p,look)=>[...new Set([...liveHTML(p,look==='night',()=>true,look).matchAll(/src="(art\/[^"]+)"/g)].map(m=>m[1])),'art/v-wash.webp'];
+const partsOf=(p,look)=>AREAS[p]?[areaPic(p,look)]:[...new Set([...liveHTML(p,look==='night',()=>true,look).matchAll(/src="(art\/[^"]+)"/g)].map(m=>m[1])),'art/v-wash.webp'];
 self.skySet=o=>{Object.assign(sky,o);if('look' in o){sky.was=partOfDay();if(sky.look===sky.was)delete sky.look;if(!sky.look)delete sky.was}keepSky();paintSkyBar();dressSky(heroLive(),area||'home',isNight());if('look' in o)turnTo(lookWanted())};
 EXTRA.sky=b=>{const k=b.dataset.k;skySet(k==='time'?{look:nextLook(turning||lookNow())}:{[k]:sky[k]?0:1})};
 wearSky();
@@ -3702,12 +3702,12 @@ const RIVERS={home:[892,1100],village:[985,1100]}; // pictures with water wide e
 const floatOn=(y0,y1,i)=>{const k=chance(i+61),y=y0+30+k*(y1-y0-70),d=90+chance(i+7)*60;return `<i class="flo" style="top:${pct(y/11.2)};width:${pct(3.2+k*2.6)};--x:${(i*17.3%104).toFixed(1)}cqw;--d:${d.toFixed(0)}s;--w:-${((i*17.3%104+8)/116*d).toFixed(1)}s"><img alt="" src="art/v-halo.webp"><img alt="" src="art/v-float.webp"></i>`};
 const layer=(cls,html)=>{const d=document.createElement('div');d.className='sky '+cls;d.ariaHidden='true';d.innerHTML=html;return d};
 // Puts on, or takes off, whatever the buttons say. Safe to call again at any time.
-self.dressSky=(el,p,night)=>{if(!el||!el.children.length||!AREAS[p]&&p!=='home')return;const full=[...el.querySelectorAll(':scope>img.full')],n=night?' n':'';
+self.dressSky=(el,p,night)=>{if(!el||!el.children.length||!AREAS[p]&&p!=='home')return;if(el.matches('.drawn'))return areaSky();const full=[...el.querySelectorAll(':scope>img.full')],n=night?' n':'';
  const want=(k,on,make)=>{const old=el.querySelectorAll(`:scope>.sky[class*=${k}]:not(.out)`);if(on&&!old.length)make();if(!on)old.forEach(x=>{x.classList.add('out');setTimeout(()=>x.remove(),still()?0:900)})};
- want('fest',sky.fest,()=>{full[1]?.before(layer('fest far'+n,LANTS.slice(0,8).map(lantern).join('')));full[2]?.before(layer('fest mid'+n,LANTS.slice(8).map((l,i)=>lantern(l,i+1)).join('')));
+ want('fest',sky.fest,()=>{full[1]?.before(layer('fest far'+n,LANTS.slice(0,8).map(lantern).join('')));{const mid=layer('fest mid'+n,(full[2]?LANTS.slice(8):LANTS).map((l,i)=>lantern(l,i+1)).join(''));full[2]?full[2].before(mid):el.append(mid)}
   el.append(layer('fest near'+n,[0,1,2].map(i=>`<img alt="" src="${artOf('lanterns')}" class="string" style="left:${pct(i*37-6)};--w:-${i*1.3}s">`).join('')+(RIVERS[p]?Array.from({length:7},(_,i)=>floatOn(...RIVERS[p],i)).join(''):'')))});
  want('rain',sky.rain,()=>{full[1]?.before(layer('rain clouds'+n,[[1540,130,2.5],[820,50,2],[150,80,2.2]].map(([x,y,s],i)=>`<img alt="" src="art/v-cloud2${night?'n':'d'}.webp" style="left:${pct((x-200*s)/20)};top:${pct(y/11.2)};width:${pct(20*s)};--w:-${i*3}s">`).join('')));
-  const r=layer('rain drops'+n,'<canvas></canvas>');p==='house'?full[1]?.before(r):el.append(r);raining(r.firstChild,p)});
+  const r=layer('rain drops'+n,'<canvas></canvas>');r.classList.toggle('dry',p==='house');el.append(r);raining(r.firstChild,p)});
  el.classList.toggle('wet',!!sky.rain)};
 // Rain in brush strokes, drawn 30 times a second. It rests out of sight and behind an open sheet, and stands still with "reduce motion".
 function raining(cv,p){const x=cv.getContext('2d'),W=1000,H=560,ground=p==='house'?0:p==='town'?390:RIVERS[p]?400:430,drop=Array.from({length:130},(_,i)=>({x:chance(i*3+1)*(W+160),y:chance(i*5+2)*H,z:.45+chance(i*7+3)*.75}));cv.width=W;cv.height=H;let last=0,seen=true;const splash=[];
@@ -3715,6 +3715,53 @@ function raining(cv,p){const x=cv.getContext('2d'),W=1000,H=560,ground=p==='hous
   if(ground){if(dt&&splash.length<26)splash.push({x:chance(last+splash.length)*W,y:ground+chance(last*1.7+splash.length*3)*(H-ground),t:0});x.lineWidth=1;for(let i=splash.length;i--;){const s=splash[i];s.t+=dt*2.2;if(s.t>1){splash.splice(i,1);continue}x.strokeStyle=`rgba(236,244,250,${(.55*(1-s.t)).toFixed(2)})`;x.beginPath();x.ellipse(s.x,s.y,2+s.t*11,1+s.t*3.6,0,0,7);x.stroke()}}};
  paint(0);if(still())return;const eye=new IntersectionObserver(l=>{seen=l.at(-1).isIntersecting});eye.observe(cv);
  const step=t=>{if(!cv.isConnected)return eye.disconnect();requestAnimationFrame(step);if(t-last<30)return;const dt=Math.min(.06,(t-last)/1000);last=t;if(seen&&!document.hidden&&!document.querySelector('dialog[open]'))paint(dt)};requestAnimationFrame(step)}
+// The four area pictures: Around Bangkok, In the home, Out in the village and Upcountry. The graphics chip draws them (WebGL2) from painted layers
+// that slide past each other. game/areas.js holds what draws them, made from scenes/ by build.sh, and art/p-<area>-<time of day>.json the layers.
+// A finished still picture shows first and stays wherever the chip can't be used: none in this device, too slow, a lost or very slow connection, or switched off in the settings.
+let areaKit=null,areaJob=0,areaSlow=false,areaLost=0,areaScript;
+// A moving picture is about 1 MB. On a very slow connection, or with the browser's data saver on, the still one stays. (iPhones don't say, so there it's the switch in the settings.)
+const thin=()=>{const c=navigator.connection;return !!c&&(c.saveData||/2g/.test(c.effectiveType))}, areaOn=()=>S.set.glow!==false&&!areaSlow&&!thin(), areaPic=(p,l)=>`art/t-${p}-${l}.webp`, PACKS={};
+const tries=async f=>{for(let n=0;;n++)try{return await f()}catch(e){if(n===4)throw e;await again(n)}};
+const areaCode=()=>areaScript??=tries(()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='areas.js';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('areas.js'))};document.head.append(s)})).catch(e=>{areaScript=null;throw e});
+const areaPack=(p,l)=>PACKS[p+l]??=tries(async()=>{const r=await fetch(`art/p-${p}-${l}.json`);if(!r.ok)throw new Error('no layers');return r.json()}).catch(()=>{delete PACKS[p+l];throw new Error('no layers')});
+// Fetched ahead when the time of day is about to change, so the page and the picture change together
+self.areaAhead=()=>areaCode().catch(()=>{});
+self.areaReady=(p,l)=>AREAS[p]&&areaKit?.on===p?areaPack(p,l):0;
+const areaFiles=p=>({layers:async()=>STAGE.META[p].layers,parts:async()=>STAGE.META[p].parts,sheet:()=>grab(`art/a-${p}.webp`,1),layer:async(n,l)=>{const b=(await areaPack(p,l))[n];return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('no layers'));i.src='data:image/webp;base64,'+b})}});
+// One canvas and one connection to the chip, used for all four. Gives nothing back if this browser has none, or would only imitate one.
+function areaSetup(){const cv=document.createElement('canvas');cv.className='stagecv';cv.tabIndex=0;cv.role='img';
+ const gl=cv.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:!self.glowAnyway});if(!gl||!self.glowAnyway&&glowFake(gl))return null;
+ const K=STAGE.Stage(cv);K.cv=cv;K.tall=1042;K.dirty=1; // 1042: as high as the still picture shows, so the two line up
+ const hinted=()=>{cv.parentNode?.querySelector('.lookhint')?.remove();try{localStorage.setItem('naa-dee-looked',1)}catch{}},pan=d=>{K.cam+=d;K.dirty=1;hinted()};
+ let drag=null,moved=0;cv.onpointerdown=e=>{drag=[e.clientX,K.cam];moved=0;cv.setPointerCapture(e.pointerId)};
+ cv.onpointermove=e=>{if(drag){const d=e.clientX-drag[0];moved=Math.max(moved,Math.abs(d));if(moved>6){K.cam=drag[1]-d/cv.clientWidth*K.span()*1.2;K.dirty=1;hinted()}}else if(e.pointerType==='mouse'&&!still()){const r=cv.getBoundingClientRect();K.lean=[(e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1]}};
+ cv.onpointerup=e=>{if(drag&&moved<7&&!still())K.tap(...K.toScene(e.clientX,e.clientY));drag=null};cv.onpointercancel=()=>drag=null;cv.onpointerleave=()=>{if(!drag)K.lean=[0,0]};
+ cv.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();pan(e.deltaX*1.4)}},{passive:false});
+ cv.onkeydown=e=>{const d={ArrowLeft:-90,ArrowRight:90}[e.key];if(d){e.preventDefault();pan(d)}};
+ cv.addEventListener('webglcontextlost',()=>{if(areaKit!==K)return;areaKit=null;if(++areaLost>2)areaSlow=true;areaAgain()}); // a phone may drop it in the background
+ return K}
+const areaAgain=()=>{const el=heroLive();if(place==='home'&&area&&el){el.dataset.key='';delete el.dataset.shown;paintLive(el,area,isNight())}};
+const areaSky=now=>{const K=areaKit;if(!K)return;K.rain=sky.rain?1:0;K.fest=sky.fest?1:0;K.dirty=1;if(now||still())K.jump()};
+// Called by showHero in motion.js when the picture at the top is one of the four.
+self.showArea=async(el,p,night,key)=>{const me=++areaJob,hero=el.parentNode,poster=hero.querySelector('.poster'),l=lookFor(night),pic=areaPic(p,l),mine=()=>me===areaJob&&el.dataset.key===key;
+ glowJob++;glowKit?.cv.remove();for(const o of hero.querySelectorAll('.live.old'))o.remove();el.classList.remove('washin','over');
+ const same=areaOn()&&areaKit?.on===p&&el.contains(areaKit.cv);
+ if(!same){el.classList.remove('drawn');el.classList.add('wait');el.innerHTML='';delete el.dataset.shown;poster.src=pic;grab(pic,1).then(()=>{if(mine()&&poster.complete&&!poster.naturalWidth)reload(poster,'src')}).catch(()=>{})}
+ if(areaOn())try{await Promise.all([areaCode(),areaPack(p,l)]);if(!mine())return;
+   areaKit??=areaSetup();if(!areaKit)areaSlow=true;else{const K=areaKit;if(K.on!==p){K.on=p;K.set(STAGE.AREAS[p],areaFiles(p))}K.calm=K.still=still();if(K.still)K.lean=[0,0];
+    await K.show(l,!same||still());delete PACKS[p+l];if(!mine())return;if(areaKit!==K)throw new Error('lost');
+    K.cv.ariaLabel=AREAS[p].alt+'. Drag, or use the arrow keys, to look around.';el.classList.remove('wet');
+    if(!same){el.classList.add('drawn');el.append(K.cv);let seen=0;try{seen=localStorage.getItem('naa-dee-looked')}catch{}areaSky(1);K.draw(0);if(!seen&&K.span()<1500){const h=document.createElement('p');h.className='lookhint';h.ariaHidden='true';h.textContent='Drag to look around';el.append(h)}areaRun(me,K)}else{K.dirty=1;areaKit.job=me}
+    el.dataset.shown=p;el.classList.remove('wait');hero.role='group';poster.src=pic;fetchLater(night);return}
+  }catch(e){if(!mine())return;if(!/^(no |areas\.js|lost)/.test(e.message)){areaSlow=true;areaKit?.cv.remove();areaKit=null}else setTimeout(()=>{if(mine()&&!el.classList.contains('drawn'))areaAgain()},12000)}
+ // the still picture, with the rain and the lanterns over it
+ if(!mine())return;await grab(pic,1).catch(()=>{});if(!mine())return;hero.role='img';el.classList.remove('drawn');el.innerHTML=`<img alt="" class="full" src="${pic}">`;poster.src=pic;dressSky(el,p,night);el.dataset.shown=p;el.classList.remove('wait');fetchLater(night)};
+// It rests out of sight and behind an open sheet. With movement off it is only drawn again when something has changed.
+// If the device can't keep up it draws less sharply, and if that isn't enough the still picture takes over until the game is opened again.
+function areaRun(me,K){K.job=me;let last=0,n=0,sum=0,seen=true,size='';const eye=new IntersectionObserver(l=>{seen=l.at(-1).isIntersecting});eye.observe(K.cv);
+ const step=t=>{if(areaKit!==K||!K.cv.isConnected){eye.disconnect();return}requestAnimationFrame(step);const gap=t-last;last=t;if(!seen||document.hidden||document.querySelector('dialog[open]')){n=sum=0;return}
+  if(still()){const z=K.cv.clientWidth+'x'+K.cv.clientHeight;if(!K.dirty&&z===size)return;size=z;K.dirty=0;K.jump();K.draw(0);return}
+  K.draw(Math.min(.05,gap/1000));if(gap<400){sum+=gap;if(++n===50){const ms=sum/n;n=sum=0;if(ms>30){if(K.scale>.45)K.scale*=.82;else if(ms>70&&!self.glowAnyway){areaSlow=true;areaAgain()}}}}};requestAnimationFrame(step)}
 /* ---------- events ---------- */
 const setS=(k,v)=>{S.set={...S.set,[k]:v,t:now()};save()};
 const ACT={close:closeSheet,speak:b=>say(b.dataset.t),say:b=>item(b.dataset.id),reveal:b=>{b.hidden=true;$('.ans').hidden=false},

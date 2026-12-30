@@ -1,7 +1,9 @@
 const fs=require('fs');let s=fs.readFileSync(__dirname+'/story.js','utf8');s=s.slice(0,s.indexOf(" const p=await mk({viewport:{width:1100"));
+// PART=0..3 checks a quarter of the symbols (each still against all the others), so the four can run side by side.
+const PART=process.env.PART,N4=PART===undefined?1:4,NAME='mkgen'+(process.env.SLIM||'')+(PART??'');
 const LOOKS=fs.readFileSync(__dirname+'/../src/04-script.js','utf8').match(/const LOOK=(\[[^;]*\]);/)[1].replace(/\\u/g,'\\u'); // the game's own look-alike groups
 s+=` const p=await mk({viewport:{width:600,height:700}},1);
- const out=await p.evaluate(async()=>{await document.fonts.load('300px "Noto Sans Thai Looped"','กี');const N=560,LS=LETTERS;
+ const out=await p.evaluate(async()=>{await document.fonts.load('300px "Noto Sans Thai Looped"','กี');const N=560,LS=LETTERS,mine=i=>i%${N4}===${+PART||0},gc=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,o){return gc.call(this,k,k==='2d'?{...o,willReadFrequently:true}:o)}; // read back often: keep them out of the graphics chip
   const can=()=>{const c=document.createElement('canvas');c.width=c.height=N;return c};
   const SLIM=${+(process.env.SLIM??3)},slim=(c,by)=>{const s=can(),x=s.getContext('2d');x.drawImage(c,0,0);x.globalCompositeOperation='destination-in';for(let a=0;a<16;a++)x.drawImage(c,by*Math.cos(a*Math.PI/8),by*Math.sin(a*Math.PI/8));return s};
   const ref=(l,full)=>{const c=can(),x=c.getContext('2d');x.font='400 330px "Noto Sans Thai Looped"';if(!l.mark)x.fillText(l.c,130,400);else{x.fillText('อ'+l.c,130,400);x.globalCompositeOperation='destination-out';x.fillText('อ',130,400);x.lineWidth=10;x.strokeText('อ',130,400)}return l.mark&&SLIM&&!full?slim(c,SLIM):c};
@@ -11,7 +13,7 @@ s+=` const p=await mk({viewport:{width:600,height:700}},1);
   const R=LS.map(l=>ref(l)),SP=LS.map(l=>spine(ref(l,1))),hand=(sp,amp)=>{const c=can(),x=c.getContext('2d'),r=()=>Math.random()*6.28,[a,b,e,f]=[r(),r(),r(),r()],xs=sp.map(q=>q[0]),ys=sp.map(q=>q[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0,k=(200+Math.random()*180)/Math.max(w,h),sk=(Math.random()-.5)*.2,st=1+(Math.random()-.5)*.25;
    for(const [X,Y] of sp){let u=(X-x0)*k*st,v=(Y-y0)*k;u+=amp*Math.sin(v/45+a)+amp*.6*Math.sin(u/30+b)+sk*v;v+=amp*Math.sin(u/45+e)+amp*.6*Math.sin(v/30+f);x.beginPath();x.arc(70+u,70+v,14,0,7);x.fill()}return c};
   const LOOK=${LOOKS},HUNG=/[\\u0e31\\u0e33-\\u0e3a\\u0e47-\\u0e4e]/,tw=l=>[...new Set(LOOK.filter(g=>g.includes(l.c)).join('').replaceAll(l.c,''))].filter(c=>HUNG.test(c)===!!l.mark).map(c=>[c,ref({c,mark:HUNG.test(c)})]),RT=LS.map(tw);const res={own:{},wrong:{}};let T=0,F=0;const t0=performance.now();
-  LS.forEach((l,i)=>{for(const amp of [3,7,11]){let ok=0;for(let n=0;n<8;n++){T++;if(MARK(hand(SP[i],amp),R[i],RT[i]).ok)ok++}(res.own[l.c]??=[]).push(ok)}});
-  const ms=(performance.now()-t0)/T;let W=0,P=0;LS.forEach((a,i)=>LS.forEach((b,j)=>{if(i===j)return;let ok=0;for(let n=0;n<3;n++){W++;if(MARK(hand(SP[i],5),R[j],RT[j]).ok){ok++;P++}}if(ok)res.wrong[a.c+' taken for '+b.c]=ok}));
-  return {...res,ms,sum:[3,7,11].map((a,k)=>Object.values(res.own).reduce((s,v)=>s+v[k],0)+'/'+LS.length*8),P,W}});
- log(JSON.stringify(out,null,0));const own=out.sum.map(x=>+x.split('/')[0]/+x.split('/')[1]);if(Math.min(...own)<.85||out.P/out.W>.03)log('FAIL good writing accepted:',out.sum.join(' '),'other symbols accepted:',out.P,'of',out.W);log('ERRORS',errs);await b.close();srv.close()})();`;fs.writeFileSync(__dirname+'/mkgen'+(process.env.SLIM||'')+'.js',s);require('./mkgen'+(process.env.SLIM||'')+'.js');
+  LS.forEach((l,i)=>{if(!mine(i))return;for(const amp of [3,7,11]){let ok=0;for(let n=0;n<8;n++){T++;if(MARK(hand(SP[i],amp),R[i],RT[i]).ok)ok++}(res.own[l.c]??=[]).push(ok)}});
+  const ms=(performance.now()-t0)/T;let W=0,P=0;LS.forEach((a,i)=>mine(i)&&LS.forEach((b,j)=>{if(i===j)return;let ok=0;for(let n=0;n<3;n++){W++;if(MARK(hand(SP[i],5),R[j],RT[j]).ok){ok++;P++}}if(ok)res.wrong[a.c+' taken for '+b.c]=ok}));
+  return {...res,ms,sum:[3,7,11].map((a,k)=>Object.values(res.own).reduce((s,v)=>s+v[k],0)+'/'+LS.filter((l,i)=>mine(i)).length*8),P,W}});
+ log(JSON.stringify(out,null,0));const own=out.sum.map(x=>+x.split('/')[0]/+x.split('/')[1]);if(Math.min(...own)<.85||out.P/out.W>.03)log('FAIL good writing accepted:',out.sum.join(' '),'other symbols accepted:',out.P,'of',out.W);log('ERRORS',errs);await b.close();srv.close()})();`;fs.writeFileSync(__dirname+'/'+NAME+'.js',s);require('./'+NAME+'.js');

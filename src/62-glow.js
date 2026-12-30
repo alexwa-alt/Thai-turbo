@@ -1,4 +1,4 @@
-// Moving water, light and gold on the home and area pictures, drawn by the graphics chip (WebGL2).
+// Moving water, light and gold on the home picture (src/64-areas.js draws the area pictures), drawn by the graphics chip (WebGL2).
 // One see-through canvas sits inside the picture, over the painting and under the people, boats and cars. Where there is water it paints
 // a reflection of the painting. Everywhere else it only adds light. Without it the picture is exactly as it was, so anything that goes wrong
 // (no graphics chip, a slow one, a lost connection to it) just takes the canvas away.
@@ -6,8 +6,7 @@
 // road: where wet-looking light starts on the ground. flood: buildings lit from below at night. fire: a camp fire. free: a band to leave alone, because a train passes behind.
 // gold: the few special things that shimmer, a temple or a chedi, each as middle, half width, top and bottom, then how fast it
 // widens from its point: the first number is where it is full width (2 is half way down), the second how hollow the curve is. No other gold edge moves.
-const GLOW={home:{top:2,water:880,gold:[[400,135,430,830,1,2],[1640,225,470,830,2,1.1]],flood:[[395,215,822],[1637,235,822]],free:[470,628]},town:{top:1,road:786},house:{top:1,gold:[[760,52,80,228,2.4,1]]},
- village:{top:1,water:896,gold:[[268,210,410,760,1.8,1.1],[928,104,305,572,1.45,1.7]],flood:[[270,190,800],[935,110,790]]},upcountry:{top:2,gold:[[1556,62,445,608,1.45,1.7]],fire:[410,975],flood:[[1546,60,770]]}};
+const GLOW={home:{top:2,water:880,gold:[[400,135,430,830,1,2],[1640,225,470,830,2,1.1]],flood:[[395,215,822],[1637,235,822]],free:[470,628]}};
 let glowJob=0,glowSlow=false,glowKit=null,glowLost=0;
 const glowOn=()=>S.set.glow!==false&&!still()&&!glowSlow;
 const GLOW_HEAD=`#version 300 es
@@ -48,10 +47,11 @@ void main(){vec2 p=v*vec2(2000,1120);vec3 raw=at(p),map=texture(uMap,v).rgb;floa
   float path=smoothstep(uOrb.z*1.3+D*.4,10.,abs(p.x-uOrb.x+sl.x*12.))*(1.-uRain*.7)*smoothstep(.35,1.,w1*.6+w2*1.6+.25)*step(1.,uOrb.z);wa+=path*mix(vec3(.42,.3,.13),vec3(.5,.44,.3),uNight)+ring*mix(vec3(.4),vec3(.3,.36,.42),uNight)+B(src)*uNight*.55;
   wa*=1.-.34*exp(-max(D,0.)/9.);c=mix(c,vec4(wa+add*.3,1.),wet);}
  o=c;}`};
+const glowFake=gl=>{const fake=/swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL??gl.RENDERER));if(fake)gl.getExtension('WEBGL_lose_context')?.loseContext();return fake}; // drawn by the processor: too slow
 // Sets the graphics chip up. Gives nothing back if this browser has none, or would only imitate one.
 function glowSetup(){const cv=document.createElement('canvas');cv.className='glow';cv.ariaHidden='true';
  const gl=cv.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,failIfMajorPerformanceCaveat:!self.glowAnyway});if(!gl)return null;
- if(!self.glowAnyway&&/swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL??gl.RENDERER))){gl.getExtension('WEBGL_lose_context')?.loseContext();return null}
+ if(!self.glowAnyway&&glowFake(gl))return null;
  const K={cv,gl,taps:Array.from({length:5},()=>[0,0,-1,0]),n:0,lean:0,scale:1,t:20};
  const vs='#version 300 es\nin vec2 a;out vec2 v;uniform float uFlip;void main(){v=vec2(a.x*.5+.5,.5+a.y*.5*uFlip);gl_Position=vec4(a,0,1);}';
  const make=fs=>{const P=gl.createProgram();for(const [k,s] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,GLOW_HEAD+fs]]){const h=gl.createShader(k);gl.shaderSource(h,s);gl.compileShader(h);gl.attachShader(P,h)}gl.bindAttribLocation(P,0,'a');gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))throw new Error('glow');
@@ -94,4 +94,4 @@ function glowRun(me,K){let last=0,n=0,sum=0,tries=0,seen=true;const eye=new Inte
  h.addEventListener('pointerdown',e=>{const p=where(e);if(p&&glowKit.c.water&&p[1]>glowKit.c.water)glowKit.taps[glowKit.n++%5]=[...p,0,0]});
  h.addEventListener('pointermove',e=>{if(glowKit&&e.pointerType==='mouse')glowKit.lean=e.clientX/innerWidth*1.2},{passive:true})}
 const glowSetting=()=>`<label class="set"><input type="checkbox" id="glow" ${S.set.glow!==false?'checked':''}> Moving water, light and gold on the big pictures</label>`;
-document.addEventListener('change',e=>{if(e.target.id!=='glow')return;setS('glow',e.target.checked);if(e.target.checked){glowSlow=false;if(glowKit)glowKit.scale=1}const el=document.querySelector('.hero .live');if(el.children.length)self.glow(el,area||'home',isNight())});
+document.addEventListener('change',e=>{if(e.target.id!=='glow')return;setS('glow',e.target.checked);if(e.target.checked){glowSlow=false;if(glowKit)glowKit.scale=1}areaSlow=false;const el=document.querySelector('.hero .live');if(area)areaAgain();else if(el.children.length)self.glow(el,'home',isNight())});

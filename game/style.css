@@ -499,3 +499,13 @@ body:has(#sheet[open]) :is(.folk,.bg-under) *,.unseen :is(.folk,.bg-under) *{ani
 .hero .live.over{z-index:1}.hero .live.washin{-webkit-mask:url(art/v-wash.webp) 0 100%/100% 300% no-repeat;mask:url(art/v-wash.webp) 0 100%/100% 300% no-repeat;animation:washin 1.15s cubic-bezier(.4,.1,.7,.9) both}@keyframes washin{from{-webkit-mask-position:0 100%;mask-position:0 100%}to{-webkit-mask-position:0 0;mask-position:0 0}}
 /* Things that move are painted once for the day. In the late sun they take a little of its colour. */
 :root[data-look=sunset] .hero .live>:is(.cloud,.frond,.nuts,.train,.tuk,.rig,.walker,.branch,.reeds),:root[data-look=sunset] #scene>.live .frond{filter:sepia(.28) saturate(1.25) hue-rotate(-12deg)}
+/* The area pictures drawn by the graphics chip (src/64-areas.js) */
+.inarea .hero{height:clamp(330px,min(54vw,78vh),800px)}.inarea .hero :is(.live,.poster){width:max(100cqw,178.572cqh);top:auto;bottom:0;translate:-50% 0}
+.inarea .hero .live.drawn{inset:0;width:100%;height:100%;aspect-ratio:auto;translate:none;pointer-events:auto}
+.stagecv{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}.stagecv:active{cursor:grabbing}.stagecv:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.lookhint{position:absolute;left:50%;bottom:14px;translate:-50% 0;margin:0;padding:5px 16px;background:var(--paper);color:var(--ink);border:2px solid #d9a336;font-weight:600;font-size:15px;pointer-events:none;white-space:nowrap}
+.live .drops.dry{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,18.4% 18.2%,92.5% 18.2%,92.5% 52.6%,18.4% 52.6%,18.4% 18.2%)}
+/* The welcome sign hangs below the picture, roof and all, so the river, the pool and the canal can be seen */
+#home:not(.inarea) .hero{height:clamp(270px,min(50vw,65vh),720px)}#home:not(.inarea) .hero :is(.live,.poster){top:66%;translate:-50% -66%}
+#home .where>.q{margin-top:68px}#home .where>.q::before{width:min(200px,60%)}
+@media(max-width:700px){#home .where>.q{margin-top:58px}#home .where>.q::before{width:170px}}

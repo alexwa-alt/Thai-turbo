@@ -12,7 +12,7 @@ function grab(u,first){return GOT[u]??=(async()=>{for(let n=0;;n++){try{const i=
 async function mend(t,a,u){while(t.isConnected&&t.getAttribute(a)===u){try{await grab(u);if(t.getAttribute(a)===u)reload(t,a);return}catch{await pause(12000)}}}
 document.addEventListener('error',e=>{const t=e.target,a=t instanceof HTMLImageElement?'src':t instanceof SVGImageElement?'href':'',u=a&&t.getAttribute(a);if(u?.startsWith('art/')&&(t.tries=(t.tries||0)+1)<=3)mend(t,a,u)},true);
 // sprites.js is half of all the code by size, and the home screen needs none of it, so it comes afterwards.
-// sprites2.js holds the road trip's pictures and the window frames, and sprites3.js the café's. Each follows the one before, so nothing else waits for them. sprites(2) resolves when the first two are here.
+// sprites2.js holds the road trip's pictures and the window frames, sprites3.js the café's, and sprites4.js bigger things in the scenes. Each follows the one before, so nothing else waits for them. sprites(2) resolves when the first two are here.
 const spriteJob={};function sprites(n=1){return spriteJob[n]??=(async()=>{if(n>1)try{await sprites(n-1)}catch(e){delete spriteJob[n];throw e}for(let k=0;;k++){try{await new Promise((ok,no)=>{const s=document.createElement('script');s.src=`sprites${n>1?n:''}.js`;s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});break}catch{if(k===4){delete spriteJob[n];throw new Error('no small pictures')}await again(k)}}
  for(const [q,a] of [['img','src'],['image','href']])for(const el of document.querySelectorAll(`${q}[${a}^="${BLANK}"]`)){const u=SPRITE[el.getAttribute(a).split('#')[1]];if(u)el.setAttribute(a,u)}
- if(n<3)sprites(n+1).catch(()=>{})})()}
+ if(n<4)sprites(n+1).catch(()=>{})})()}

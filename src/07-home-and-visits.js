@@ -26,7 +26,7 @@ const areaCard=a=>{const l=placesIn(a),w=WORDS.filter(x=>l.some(p=>inPlace(x,p.i
 const lastSpot=()=>{const p=PLACES.find(x=>x.id===S.set.last);return p&&openPlace(p)?`<button class="lastspot" data-act="go" data-id="${p.id}"><img src="${thumbOf(p.id)}" width="64" height="36" alt=""><span><small>Carry on where you left off</small><strong>${p.name}</strong></span></button>`:''};
 function paintHome(){if(place!=='home')return;const A=AREAS[area],line=A?A.line:HOME_LINE,plain=!A&&(tab!=='today'||welKept().step==='coffee');
  for(const b of document.querySelectorAll('#tabs button'))b.dataset.id===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
- $('#home .hero').hidden=plain;$('#home').classList.toggle('plain',plain);
+ $('#home .hero').hidden=plain;$('#home').classList.toggle('plain',plain);$('#home').classList.toggle('inarea',!!A);
  const up=A?'<button class="up" data-act="tab" data-id="explore">All areas</button>':'';if($('#upbox').innerHTML!==up)$('#upbox').innerHTML=up;$('#home .hero').setAttribute('aria-label',A?A.alt:HOME_ALT);
  const q=`<div class="q"><h2>${A?A.head:'Where are you going today?'}</h2><div class="lines">${spk(line.th)}${tapLine(line)}</div></div>`;
  const h=A?`${q}<h3>${A.name}</h3>${area==='house'?goalLine():''}<div class="cards">${placesIn(area).map(placeCard).join('')}</div>`

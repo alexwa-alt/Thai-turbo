@@ -9,7 +9,7 @@ run(async({open,ok})=>{for(const phone of [false,true])for(const dark of [false,
   const wide=()=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),broken=()=>p.evaluate(()=>[...document.querySelectorAll('img,image')].filter(i=>{const u=i.getAttribute('src')||i.getAttribute('href');return /undefined$/.test(u)||u?.startsWith('data:image/gif')||i.naturalWidth===0&&i.complete}).length);
   await p.click('#tabs [data-id=explore]');const cards=await p.evaluate(()=>[...document.querySelectorAll('.cards.areas button')].map(b=>{const r=b.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.width)]}));
   ok(n+': four areas, '+(phone?'one above another':'side by side'),cards.length===4&&new Set(cards.map(c=>c[phone?0:1])).size===1,JSON.stringify(cards));ok(n+': home fits',await wide());
-  await p.click('#home [data-act=area][data-id=upcountry]');await p.waitForFunction(()=>document.querySelector('#home .live [class*=van]'),null,{timeout:20000});await p.waitForLoadState('networkidle');
+  await p.click('#home [data-act=area][data-id=upcountry]');await p.waitForFunction(()=>document.querySelector('#home .live').dataset.shown==='upcountry',null,{timeout:20000});await p.waitForLoadState('networkidle');
   ok(n+': area pictures',await broken()===0&&await wide());ok(n+': three place cards',await p.locator('#home .cards [data-act=go]').count()===3);
   for(const pl in WANT){await p.evaluate(x=>goPlace(x),pl);await p.waitForFunction(()=>SPRITE.kaeo&&document.querySelector('#scene .live img'),null,{timeout:20000});await p.waitForLoadState('networkidle');
    ok(`${n}: ${pl} pictures`,await broken()===0&&await wide(),await broken());
@@ -21,4 +21,4 @@ run(async({open,ok})=>{for(const phone of [false,true])for(const dark of [false,
    const ids=WANT[pl].split(' ');ok(`${n}: ${pl} has its eight things, each with room for a finger`,ids.every(i=>r.out[i]>=1200),JSON.stringify(r.out));ok(`${n}: ${pl} labels apart and inside`,r.tags>=8&&!r.over&&!r.off,JSON.stringify([r.tags,r.over,r.off]));
    ok(`${n}: ${pl} person`,await p.locator(`#scene [data-who="${WHO[pl]}"]`).count()===1&&/viewBox/.test(await p.evaluate(w=>FACE(w),WHO[pl])));}
   await p.close()}
- const files=fs.readdirSync(path.join(__dirname,'../game/art')).filter(f=>/^[lt]-(vans|roadside|guest|upcountry)-/.test(f));ok('every picture comes in all its times of day, and none is left over: 24 paintings and 10 cards',files.length===34,files.length)});
+ const files=fs.readdirSync(path.join(__dirname,'../game/art')).filter(f=>/^[lt]-(vans|roadside|guest|upcountry)-/.test(f));ok('every picture comes in all its times of day, and none is left over: 12 paintings and 10 cards',files.length===22,files.length)});

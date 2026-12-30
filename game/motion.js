@@ -19,7 +19,6 @@ const lookFor=night=>night?'night':isNight()?'day':lookNow(); // which set of pa
 function liveHTML(p,night,seen=()=>true,look=lookFor(night)){if(PANES[p])return roomHTML(p,night,look);const m=night?'n':'d',t=look,L=LIVE[p],f=`${p}-${t}`,[ox,oy,r]=L.orb;
  const back=full(f)+starsOf(m,seen,L.orb)+at('ring',ox,oy,r/100,'ring')+cloudsOf(p,m),crowns=L.palms.map(crown).join('');
  if(PLACE_ART[p])return full(f)+PLACE_ART[p](m,night)+crowns;
- if(AREAS[p])return back+full(f+'-1')+AREA_ART[p](m,night,f,crowns);
  if(p!=='home')return back+full(f+'-1')+crowns;
  const half=k=>`<img alt="" src="art/v-train${m}.webp" class="${k}">`;
  return back+full(f+'-1')+`<div class="train"><div class="rattle">${half('rear')}${half('front')}</div></div>`+full(f+'-2')
@@ -41,23 +40,23 @@ function paintLive(el,p,night){document.documentElement.classList.toggle('alive'
 // The picture at the top of the home and area screens. A finished still of it (the poster) shows at once. The moving version is
 // put together out of sight and takes over when every piece has arrived, so you never see it half built.
 // If only the time of day changes, the new painting runs down over the old one like a wash of wet paint. The old one stays until that is done.
-async function showHero(el,p,night,key){const hero=el.parentNode,poster=hero.querySelector('.poster');
+async function showHero(el,p,night,key){if(AREAS[p])return self.showArea(el,p,night,key);const hero=el.parentNode,poster=hero.querySelector('.poster');
  const olds=()=>[...hero.querySelectorAll('.live.old')],clear=()=>olds().forEach(o=>o.remove());let wash=false;
  if(el.dataset.shown===p&&!still()){const nu=document.createElement('div');nu.className='live wait over';nu.dataset.key=key;el.classList.add('old');el.dataset.key='';el.before(nu);el=nu;wash=true}else if(olds().some(o=>o.dataset.shown===p)&&!still())wash=true;else clear();
  const still1=`art/t-${p}-${lookFor(night)}.webp`,mine=()=>el.dataset.key===key;
- el.classList.remove('washin');el.classList.add('wait');el.innerHTML='';delete el.dataset.shown;if(!wash&&poster.getAttribute('src')!==still1)poster.src=still1;
+ el.classList.remove('washin','drawn');el.classList.add('wait');el.innerHTML='';delete el.dataset.shown;if(!wash&&poster.getAttribute('src')!==still1)poster.src=still1;
  grab(still1,1).then(()=>{if(mine()&&!wash&&poster.complete&&!poster.naturalWidth)reload(poster,'src')}).catch(()=>{});
- try{if(AREAS[p])await sprites(p==='upcountry'?2:1);const html=liveHTML(p,night);await Promise.all([...new Set([...html.matchAll(/src="(art\/[^"]+)"/g)].map(m=>m[1]))].map(u=>grab(u,1)));if(!mine())return;
+ try{const html=liveHTML(p,night);await Promise.all([...new Set([...html.matchAll(/src="(art\/[^"]+)"/g)].map(m=>m[1]))].map(u=>grab(u,1)));if(!mine())return;
   el.innerHTML=html;await Promise.all([...el.querySelectorAll('img.full')].map(i=>i.decode().catch(()=>{})));if(!mine())return;
-  if(p==='home')depart(el);else runArea(el,p);rest(el);self.dressSky?.(el,p,night);el.dataset.shown=p;el.classList.remove('wait');
+  depart(el);rest(el);self.dressSky?.(el,p,night);el.dataset.shown=p;el.classList.remove('wait');
   if(wash){inStep(olds()[0],el);el.classList.add('washin');await pause(1200);if(!mine()||!el.isConnected)return;clear();el.classList.remove('washin','over');poster.src=still1}
   self.glow?.(el,p,night);fetchLater(night)
  }catch{if(mine()){clear();poster.src=still1;el.dataset.key='';fetchLater(night);setTimeout(()=>{if(!el.dataset.key)render()},12000)}}} // still offline: the poster stays, and it tries again
 // Everything in the new painting picks up where the old one had got to, so the train doesn't jump.
 function inStep(a,b){const all=el=>{const m={};for(const x of el?.getAnimations({subtree:true})||[]){const t=x.effect.target,k=t.className+(x.animationName||'');(m[k]??=[]).push(x)}return m},was=all(a),is=all(b);for(const k in is)is[k].forEach((x,i)=>{const t=was[k]?.[i]?.currentTime;if(t!=null)x.currentTime=t})}
-// Once the first screen is finished: the small pictures, then the three area pictures, one at a time.
+// Once the first screen is finished: the small pictures, then the four areas' still pictures, one at a time.
 let ahead='';async function fetchLater(night){while(self.greet?.busy?.())await pause(1500); // somebody new gets their first lesson before pictures of places they haven't opened
- sprites().catch(()=>{});const m=lookFor(night);if(ahead===m||navigator.connection?.saveData)return;ahead=m;await pause(1200);for(const a in AREAS)for(const k of ['','-1','-2']){if(ahead!==m)return;await grab(`art/l-${a}-${m}${k}.webp`).catch(()=>{})}}
+ sprites().catch(()=>{});const m=lookFor(night);if(ahead===m||navigator.connection?.saveData)return;ahead=m;await pause(1200);for(const a in AREAS){if(ahead!==m)return;await grab(`art/t-${a}-${m}.webp`).catch(()=>{})}self.areaAhead?.()}
 // The people and things drawn over a scene move too. They rest while the scene is out of sight, and behind an open sheet (see 00-base.css).
 new IntersectionObserver(l=>l.forEach(e=>e.target.classList.toggle('unseen',!e.isIntersecting))).observe(document.querySelector('.stage'));
 function rest(el){watcher?.unobserve(el);watcher??=new IntersectionObserver(l=>l.forEach(e=>{if(!still())e.target.getAnimations({subtree:true}).forEach(a=>e.isIntersecting?a.play():a.pause())}));watcher.observe(el)}
