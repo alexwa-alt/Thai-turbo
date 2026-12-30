@@ -2,7 +2,7 @@
 //   const {run,seed}=require('./lib.js'); run(async({open,ok})=>{const g=await open({phone:true,state:seed({...})}); ...})
 // open() gives {p (the Playwright page), act(name,extra) clicks a button in the open sheet, st() reads saved progress, shot(name), text(), ev(fn,...args) runs fn inside the game's own scope}
 // Claude and the Thai voice are stand-ins. window.T.said lists what the voice was asked to say; window.T.prompts what Claude was asked.
-const http=require('http'),fs=require('fs'),path=require('path');const {chromium}=require('playwright');
+const http=require('http'),fs=require('fs'),path=require('path');const {chromium}=(require('./pages.js'),require('playwright'));
 const D=process.env.D||__dirname+'/../game',ty={html:'text/html',js:'text/javascript',css:'text/css',webp:'image/webp'};
 const blank=()=>({v:1,cards:{},sort:{},intro:{},gr:{},own:{},days:{},fixes:{},tutor:{},mine:{},talks:{},x:{},seen:{},q:{q:0,s:-1,n:0},st:{},earn:0,spent:0,set:{subs:true,voice:'auto',rate:.85,signs:false,lvl:'good',me:'m',tapped:1,t:1}});
 // seed({symbols:n, words:[ids], set:{}, ...}) makes saved progress: the first n symbols known, these words met

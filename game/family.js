@@ -54,7 +54,7 @@ const FAMILY_TALKS=[
 for(const t of FAMILY_TALKS){t.brief='';ROLES[t.id]={you:'',idea:''};TALKS.push(t);if(!t.free){t.story=1;STORY_TALKS.push(t)}}
 
 // side: it never joins the queue of main stories, and starts only from its own card or from the Menu.
-STORIES.push({id:'family',side:1,title:'Meeting the family',face:'ohn',hook:'A side quest, whenever you like',ask:'Your partner’s family wants to meet you',tease:'You’re invited to Saturday lunch at the family home: a kind mother, a silent father, an aunt with questions, and a grandmother who decides.',
+STORIES.push({id:'family',side:1,title:'Meeting the family',face:'ohn',hook:'A side quest, whenever you like',ask:'Your partner’s family wants to meet you',tease:'Saturday lunch at the family home, with an aunt who has questions.',
  context:'The learner has been going out with {N} for a year. {N} has now taken the learner to meet the family for the first time, at Saturday lunch in their old wooden house in Bangkok: the mother, Mâe Ohn (แม่อร), the father, the grandmother and the aunt, Bpâa Jǔm (ป้าจุ๋ม). The dog is called Kài-dtǔn (ไข่ตุ๋น). {N} is {gender}.',
  finale:{place:'family',title:'Your own plate',go:'Stay a little longer',again:'See the last evening again',cast:['yaaip','jum','faen','ohn','pohw'],
   text:'Khun Yaai has fallen asleep in front of the fan. Bpâa Jǔm has opened her fourth album. Your shoe came back, slightly chewed, and nobody has said who took it. There are six enamel plates on the rack now.',hint:'Your plate is on the wall of your own kitchen. The conversations are in the Menu, under All conversations, and the scenes are under Extra practice. You can drop in on Mâe Ohn at any time.',close:'Say goodbye, for now'},

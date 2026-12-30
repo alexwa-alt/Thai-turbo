@@ -1,0 +1,5 @@
+// The home screen has three pages. Tests written before that click an area or read the daily buttons straight from the home screen: turn to the right page first, with a real click.
+const pw=require('playwright');if(!pw.chromium.threePages){const L=pw.chromium.launch.bind(pw.chromium);pw.chromium.threePages=true;
+const turn=async(p,c,s)=>{const to=/^#home (button|\.cards )?\[?.*data-(act=(area|go)|id)/.test(s)||/^\[data-act=area\]/.test(s)?'explore':/^#dock/.test(s)?'today':'';if(!to||await p.locator(s).count())return;const t=p.locator(`#tabs [data-id=${to}]`);if(await t.isVisible().catch(()=>false)&&!await p.locator('#sheet[open]').count())await c(`#tabs [data-id=${to}]`)};
+const wrap=p=>{const c=p.click.bind(p);for(const k of ['click','innerText','focus']){const f=p[k].bind(p);p[k]=async(s,...a)=>{await turn(p,c,s);return f(s,...a)}}return p};
+pw.chromium.launch=async o=>{const b=await L(o),n=b.newContext.bind(b),q=b.newPage.bind(b);b.newContext=async o=>{const x=await n(o),g=x.newPage.bind(x);x.newPage=async()=>wrap(await g());return x};b.newPage=async o=>wrap(await q(o));return b}}

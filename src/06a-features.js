@@ -26,12 +26,13 @@ Object.assign(EXTRA,{flag:b=>{addTutor(b.dataset);b.outerHTML='<span class="unch
  switches:()=>switches(),'switch':b=>{setS('off_'+b.dataset.id,on(b.dataset.id)?1:0);switches()}});
 const txt=x=>typeof x==='function'?x():x||'';
 const hereFor=p=>self.MORE?FEATS.filter(f=>on(f.id)&&f.here?.(p)):[];
-const GROUPS=['Words','Listening','Reading','Choosing what to say','Speaking','With friends','How it’s going'], TRY=['common','own','read','who','fast','signs','count','small','tones','family','tell','walk','together','formal','wt','rp','lessons','cafe','inlaws','gaps'];
+const GROUPS=['Building sentences','Words','Listening','Speaking','Choosing what to say','Reading','With friends','How it’s going'], TRY=['common','own','read','who','fast','signs','count','small','tones','family','tell','walk','together','formal','wt','rp','lessons','cafe','inlaws','gaps'];
 // One suggestion, so nobody has to choose from the whole list: the activity left alone the longest.
 const nextTry=l=>{const o=keep('try');return TRY.map(id=>l.find(f=>f.id===id&&!tooSoon(id)&&(id!=='rp'||reads('script'))&&(!f.can||f.can()))).filter(Boolean).sort((a,b)=>(o[a.id]||0)-(o[b.id]||0))[0]};
+const practiceList=()=>FEATS.filter(f=>f.start&&f.group&&on(f.id));
 function practice(p){const row=(f,s)=>`<button data-act="feat" data-id="${f.id}"${p?` data-p="${p}"`:''}><strong>${f.title}</strong><small>${s}</small></button>`;
  if(p)return sheet('practice',`More practice ${placeAt(p)}`,`<div class="rows">${hereFor(p).map(f=>row(f,f.here(p))).join('')}</div>`);
- const l=FEATS.filter(f=>f.start&&f.group&&on(f.id)),t=nextTry(l),o=keep('try'),was=l.reduce((a,f)=>(o[f.id]||0)>(o[a?.id]||0)?f:a,null)?.group||'Words'; // the group you used last is open
+ const l=practiceList(),t=nextTry(l),o=keep('try'),was=l.reduce((a,f)=>(o[f.id]||0)>(o[a?.id]||0)?f:a,null)?.group||'Words'; // the group you used last is open
  sheet('practice','Extra practice',(t?`<button class="try" data-act="try" data-f="${t.id}"><small>Try this one next</small><strong>${t.title}</strong><small>${txt(t.sub)}</small></button>`:'')
   +GROUPS.filter(g=>l.some(f=>f.group===g)).map(g=>{const m=l.filter(f=>f.group===g);return `<details class="grp" ${g===was?'open':''}><summary>${g}<small>${m.map(f=>f.title).join(' · ')}</small></summary><div class="rows duo">${m.map(f=>row(f,tooSoon(f.id)?'Easier once you know a few phrases. You can still try it':txt(f.sub))).join('')}</div></details>`}).join(''))}
 function switches(){const y=$('#body').scrollTop,was=screen;sheet('switches','Turn activities on or off',`<p class="lead">If one of the newer activities misbehaves or isn’t for you, switch it off here. Your progress in it is kept.</p><div class="rows">${FEATS.filter(f=>!DOWN.has(f.id)).map(f=>`<button data-act="switch" data-id="${f.id}" role="switch" aria-checked="${on(f.id)}" class="${on(f.id)?'':'offed'}"><strong>${f.title}</strong><small><b>${on(f.id)?'On':'Off'}</b>${f.about?`. ${f.about}`:''}</small></button>`).join('')}</div><button class="go" data-act="menu">Back to the Menu</button>`);if(was==='switches')$('#body').scrollTop=y}

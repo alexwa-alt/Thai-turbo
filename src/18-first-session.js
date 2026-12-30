@@ -10,7 +10,7 @@ const FIRST=[
  {t:'Say one of them yourself',v:'say one yourself',done:()=>FIRST_IDS.some(id=>S.cards[id+'.say']?.reps),go:()=>startSession(['kanombpang.say'],'Say it yourself',1)}];
 const firstOn=()=>!!keep('first').on&&!taleStarted(), firstStep=()=>firstOn()?FIRST.find(s=>!s.done()):null;
 const firstGo=()=>{setKeep('first',{on:1});const s=firstStep();s?s.go():firstEnd()};
-function firstEnd(){setKeep('first',{on:0});render();sheet('start','You’ve made a start',`<p class="lead">You know five Thai words, and you’ve used them in a shop. They’ll come back under “Review your words” so you don’t forget them.</p><button class="go" data-act="story">Begin the main story</button><button class="soft wide" data-act="home">Choose somewhere to go</button>`)}
+function firstEnd(){setKeep('first',{on:0});render();sheet('start','You’ve made a start',`<p class="lead">You know five Thai words, and you’ve used them in a shop. They’ll come back under “Review your words” so you don’t forget them.</p><button class="go" data-act="story">Begin the main story</button><button class="soft wide" data-act="tab" data-id="explore">Choose somewhere to go</button>`)}
 // The card on the home screen, for anyone who stopped part-way
 const firstCard=()=>{const s=firstStep();return s?`<div class="hello"><div><strong>Your first session</strong><span>Step ${FIRST.indexOf(s)+1} of ${FIRST.length}. ${s.t}.</span></div><button data-act="first">Carry on</button></div>`:''};
 // At the end of each part: the next one

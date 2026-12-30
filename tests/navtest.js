@@ -2,9 +2,9 @@ const fs=require('fs');let s=fs.readFileSync(__dirname+'/story.js','utf8');s=s.s
 s+=` const one=async(o,tag)=>{const p=await mk(o,1);const h=()=>p.innerText('#home h2');const say=(...a)=>log(tag,...a);
  const N={};for(const a of ['town','house','village']){await p.click('#home [data-act=area][data-id='+a+']');const ids=await p.evaluate(()=>[...document.querySelectorAll('#home .cards [data-act=go]')].map(b=>b.dataset.id));N[a]=ids;
   for(const id of ids){await p.click('#home [data-act=go][data-id='+id+']');const t=await p.evaluate(()=>({n:document.querySelectorAll('#places [data-act=go]').length,cur:document.querySelector('#places [aria-current]')?.dataset.id,hid:document.querySelector('#home').hidden,b:document.querySelector('#places .back').innerText.replace(/\\n/g,' ')}));if(t.n!==ids.length||t.cur!==id||!t.hid)say('BAD',id,JSON.stringify(t));await p.click('#places .back');if(!await p.locator('#home [data-act=go][data-id='+id+']').count())say('BADBACK',id)}
-  await p.click('#home .up');if(await h()!=='Where are you going today?')say('BADUP',a)}
+  await p.click('#home .up');if(await h()!=='Explore Thailand')say('BADUP',a)}
  say('every place listed once:',Object.values(N).flat().length,await p.evaluate(()=>PLACES.length),new Set(Object.values(N).flat()).size,JSON.stringify(Object.fromEntries(Object.entries(N).map(([k,v])=>[k,v.length]))));
- say('last visited',(await p.innerText('.lastspot')).replace(/\\n/g,' / '));await p.click('.lastspot');await p.click('header [data-act=home]');say('title goes home:',await h());
+ await p.click('#tabs [data-id=today]');say('last visited',(await p.innerText('.lastspot')).replace(/\\n/g,' / '));await p.click('.lastspot');await p.click('header [data-act=home]');say('title goes home:',await h());
  await p.focus('#home [data-act=area][data-id=village]');await p.keyboard.press('Enter');await p.waitForTimeout(100);say('keyboard:',await h(),'focus on',await p.evaluate(()=>document.activeElement.tagName));
  const w=await p.locator('#home .q button.w').count();for(let i=0;i<w;i++){await p.locator('#home .q button.w').nth(i).click();}say('words tap:',await p.innerText('#home .q .gl').catch(()=>'NOGLOSS'));
  await p.click('#home [data-act=go][data-id=temple]');say('tab stops moving pictures left in home:',await p.evaluate(()=>document.querySelector('#home').hidden));

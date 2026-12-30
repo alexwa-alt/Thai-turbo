@@ -36,7 +36,7 @@ function taleNotes(t){return STORIES.filter(x=>S.st[x.id]&&(!t.story||x.eps.some
  return `\nWHAT HAS HAPPENED SO FAR, where "you" means the learner. ${x.context} ${l.map(e=>e.so).join(' ')} ${t.story?'Refer to it only where your character would know and it fits.':'You were part of this. Mention it once if it fits naturally.'}`}).join('')}
 const TALEBOX=document.createElement('section');TALEBOX.id='story';TALEBOX.setAttribute('aria-label','The story');
 // One card on every screen: the next step of the story, a button that takes you there, and a way out of it.
-function paintTale(){settleTale();const x=TALE(),slot=place==='home'?x?.side&&$('#home .side')||$('#home .tale'):$('main');if(TALEBOX.parentNode!==slot)slot.prepend(TALEBOX);
+function paintTale(){settleTale();const x=TALE(),slot=place==='home'?x?.side&&$('#home .side')||$('#home .tale'):$('main');if(!slot)return TALEBOX.remove();if(TALEBOX.parentNode!==slot)slot.prepend(TALEBOX);
  TALEBOX.hidden=!x||!!hunt||!!S.set.storyOff;const H=$('#talehead');if(H)H.hidden=H.nextElementSibling.hidden=x?.side?!mainCard():TALEBOX.hidden;if(TALEBOX.hidden)return put(TALEBOX,'');
  const p=taleP(),e=taleEp();if(!p){put(TALEBOX,`${FACE(x.face)}<div class="tx"><small>${esc(x.hook||'Not sure where to start?')}</small><strong>${esc(x.ask)}</strong><span>${esc(x.tease)}</span></div><button class="yes" data-act="story">Start the story</button><div class="tl"><button class="link" data-act="story-off">Not now</button></div>`);return}
  if(taleWait())return put(TALEBOX,waitCard());const s=taleStep(),n=e.village?QUESTS.length:e.steps.length,d=e.village?S.q.q:Math.max(0,p.s),cnt=s&&need(s)>1&&(p.alt||s.t==='meet'||s.t==='order'||s.t==='hunt')?p.alt?p.n:s.t==='meet'?Math.min(need(s),metIn(s.place)):p.n:0;

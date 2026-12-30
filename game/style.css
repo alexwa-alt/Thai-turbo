@@ -165,6 +165,19 @@ span.unchk{border:0;cursor:auto}
 .wpic{display:block;height:96px;max-width:200px;margin:0 auto 4px}.nums{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 8px}
 button.w.th{display:inline-flex;flex-direction:column;align-items:center;vertical-align:baseline;text-decoration:none;line-height:1.35;border-bottom:1.5px dotted currentColor}button.w.th [lang=th]{font-size:1.25em;font-weight:500}button.w.th small{font-size:12.5px;font-weight:400;line-height:1.1;margin:0;opacity:.85}
 .lf{flex:1;min-width:0}
+/* the three home pages: Today, Learn and Explore. They stay in reach at the top, because the Claude app puts its own button over the bottom of the page. */
+#tabs{position:sticky;top:-22px;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);padding:22px max(8px,calc(50vw - 330px)) 0;background:light-dark(#7a2118,#4c150e);border-bottom:3px solid #d9a336}
+#tabs button{border:0;border-image:none;background:none;min-height:50px;padding:8px 4px;font-size:18px;font-weight:600;color:#fbe3b4;position:relative}
+#tabs [aria-current]{color:#fff;font-weight:700}#tabs [aria-current]::after{content:'';position:absolute;left:22%;right:22%;bottom:2px;height:4px;border-radius:4px;background:#f6cf6b}
+#tabs button:focus-visible{outline:3px solid #fff6df;outline-offset:-5px}
+#upbox{position:relative;z-index:1}#home .hero[hidden]{display:none}#home.plain .where{margin-top:0;padding-top:18px}
+.where h2.pg{color:#f6cf6b;font:700 32px/1.35 Charm,Mali,serif;text-align:center;margin:0}
+.learn{display:grid;gap:12px;margin-top:16px}.learn .grp{background:var(--paper);border:3px solid #d9a336;border-radius:14px;overflow:hidden}
+.learn .grp summary{padding:13px 16px;display:grid;grid-template-columns:1fr auto;column-gap:12px;list-style:none;font-size:18px}.learn .grp summary::-webkit-details-marker{display:none}
+.learn .grp summary::after{content:'+';grid-area:1/2/3/3;align-self:center;color:var(--pink);font-size:24px;line-height:1}.learn .grp[open] summary::after{content:'–'}
+.learn .grp summary small{min-width:0}.learn .grp summary:focus-visible{outline:3px solid var(--pink);outline-offset:-4px}
+.learn .grp .rows{padding:2px 12px 14px;margin:0}
+.where .lastspot{margin-top:18px}
 .wordrun{line-height:2;margin:0 0 10px}.wordrun .dim{opacity:.75}
 /* read the sign */
 .signview{position:relative;aspect-ratio:1000/560;max-height:270px;width:100%;background:#345 center/cover;border:3px solid #d9a336;display:grid;place-items:center;margin:0 0 10px;overflow:hidden}

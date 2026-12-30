@@ -1,4 +1,5 @@
 // Places now sit one level down. Older tests click a place straight from the home screen: walk there through its area, with real clicks.
+require('./pages.js');
 const pw=require('playwright'),L=pw.chromium.launch.bind(pw.chromium);const V=['farm','market','kitchen','garage','temple'],H=['hbath','hkitchen','hliving','hbed','hlaundry','hdoor'];const areaFor=i=>V.includes(i)?'village':H.includes(i)?'house':'town';
 const wrap=p=>{const c=p.click.bind(p);p.click=async(s,o)=>{if(s==='#places [data-act=home]')s='#places [data-act=area]';const m=/^#home \[data-id=(\w+)\]$/.exec(s);if(m&&!await p.locator(s).count()){if(await p.locator('#home .up').count())await c('#home .up');await c('#home [data-act=area][data-id='+areaFor(m[1])+']')}const k=/^#places \[data-id=(\w+)\]$/.exec(s);if(k&&!await p.locator(s).count()){await c('header h1 button');return p.click('#home [data-id='+k[1]+']',o)}return c(s,o)};return p};
 pw.chromium.launch=async o=>{const b=await L(o),n=b.newContext.bind(b),q=b.newPage.bind(b);b.newContext=async o=>{const x=await n(o),g=x.newPage.bind(x);x.newPage=async()=>wrap(await g());return x};b.newPage=async o=>wrap(await q(o));return b};
