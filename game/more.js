@@ -3316,6 +3316,7 @@ steps:[
 check:[{want:'Where’s the taxi?',me:L('แท็กซี่อยู่ไหนครับ','tág-sêe yùu nǎi khráb?','Where’s the taxi?'),ok:[TAXI,WHERE],...thing,clue:'taxi: tág-sêe'},{want:'Where do you buy coffee?',me:L('ซื้อกาแฟที่ไหนครับ','súe gaa-fae têe-nǎi khráb?','Where do you buy coffee?'),ok:[COFFEE,DO],...act,clue:'buy: súe. coffee: gaa-fae'},{want:'I’m at the café.',me:L('ผมอยู่ที่คาเฟ่','phǒm yùu têe kaa-fây','I’m at the café.'),ok:[`อยู่=yùu`,CAFE],no:`ไหน=nǎi`,wrong:'nǎi asks a question.',shape:'at',miss:'Say yùu têe, then the place.',first:'Say yùu têe, then the place.',order:'yùu têe comes first, then the place.',clue:'café: kaa-fây'}]}]}
 (MORE.gloss??=[]).push(`boh-raan|โบราณ|ancient; old-fashioned
 kaa-fây|คาเฟ่|café
+baa|บาร์|bar
 mí-nì-máad|มินิมาร์ท|minimart
 ay-tee-em|เอทีเอ็ม|ATM; cash machine
 dâan-lǎng|ด้านหลัง|the back; behind
