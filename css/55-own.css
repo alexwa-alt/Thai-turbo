@@ -1,0 +1,4 @@
+.ownask{display:block;font-weight:600;margin:0 0 12px}#body .ownask textarea,#body .ownask select{display:block;width:100%;box-sizing:border-box;margin-top:6px;font:inherit;font-weight:400;font-size:17px}
+#body .ownask select{min-height:48px;padding:8px 10px;border:1.5px solid var(--line);border-radius:4px;background:var(--paper);color:inherit}
+.own-who{display:flex;gap:12px;align-items:center;margin-bottom:10px}.own-who small{display:block;color:var(--soft)}#ownerr:empty{display:none}
+.ownask:has(select){margin-top:18px}.own-list>div{padding:6px 0}.own-list>div>span>span{margin-left:6px}

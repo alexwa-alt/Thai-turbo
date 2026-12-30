@@ -28,7 +28,7 @@ setInterval(()=>{if(!$('#sheet').open&&!document.hidden&&!$('#scene').contains(d
 
 /* ---------- start ---------- */
 S=tidy(merge(blank(),local.get()));uid=local.who();
-const boot=d=>{render();if(TALKS.some(t=>t.id===d?.chat?.id)){chat=d.chat;chat.busy=false;if(chat.help?.busy)chat.help=null;if(chat.msgs.at(-1)?.who==='me')chat.err='The page was updated. Your chat is still here.';const t=talkOf(chat.id);t.open?paintChat():bringFirst(t.title,()=>paintChat())}};
+const boot=d=>{render();if(d?.chat&&talkOf(d.chat.id)){chat=d.chat;chat.busy=false;if(chat.help?.busy)chat.help=null;if(chat.msgs.at(-1)?.who==='me')chat.err='The page was updated. Your chat is still here.';const t=talkOf(chat.id);t.open?paintChat():bringFirst(t.title,()=>paintChat())}};
 const hot=self.claude?.hot;hot?.snapshot?.(()=>({chat:chat&&screen==='chat'?chat:null}));
 render();if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 if(FEATS.length)setTimeout(()=>more().catch(()=>{}),2500);

@@ -41,7 +41,7 @@ const BENDS={hunt:['meaning','listen','once'],scene:['choices','en','first']};
 const bendTo=lv=>{bend=lv-spLevel()};
 // The next level in that direction that would make a difference here, or 0
 const bendNext=(k,d)=>{const at=playLevel();for(let v=at+d;v>0&&v<6;v+=d)if(BENDS[k].some(g=>GETS[g][v-1]!==GETS[g][at-1]))return v;return 0};
-const chatNext=(d,easy)=>{if(easy){const v=ez.how+d;return v<3?v:sample?3:0}const at=playLevel(),v=at+d;return v>5?0:d<0&&at<=3?Math.min(2,at):v};
+const chatNext=(d,easy)=>{if(easy){const v=ez.how+d;return v<3?v:sample?3:0}const at=playLevel(),v=at+d;return v>5?0:d<0&&at<=3?ownTalk(chat.id)?0:Math.min(2,at):v};
 // Orders get shorter or longer first. Past three things, you hear them only once; before one thing, the numbers are written out.
 const orderNext=d=>d<0?gets('once')?4:ord.lv>1?ord.lv-1:playLevel()>1?1:0:ord.lv<3?ord.lv+1:gets('once')?0:5;
 const nextFor=(k,d)=>k==='chat'||k==='easy'?chatNext(d,k==='easy'):k==='order'?orderNext(d):bendNext(k,d);

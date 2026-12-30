@@ -2,7 +2,7 @@
 // Progress is kept per story in S.st: e episode, s step (-1 before it starts), n count, alt a stand-in for the step, k episodes skipped.
 // Nothing waits for a story. It only suggests, and it counts what you did by yourself.
 let taleNews='';
-const talkAt=t=>t.at||PEOPLE[t.who].place, talkOf=id=>TALKS.find(t=>t.id===id);
+const talkAt=t=>t.at||PEOPLE[t.who].place, talkOf=id=>TALKS.find(t=>t.id===id)||ownTalk(id);
 for(const p in TRIP_ALSO)ALSO[p]=[...new Set([...(ALSO[p]||[]),...TRIP_ALSO[p]])];LINKS.push(...TRIP_LINKS);
 for(const x of STORIES)x.eps=x.chapters.flatMap((c,ch)=>c.village?[{id:'village',village:true,ch,steps:[]}]:c.eps.map(e=>({...e,ch})));
 // A skipped chapter you picked in the story log is played on the side, in x['tale.again']: your place in the story stays where it was.
