@@ -30,6 +30,18 @@ const PLACED={
  garage:{list:[['bprajae',410,214],['kaikuang',514,214],['kohn',610,214],['baed',406,344],['oil',524,344],['alai',650,344],['graba',200,480],['loh',420,506],['yaang',540,506]],who:[['dtom',812,496,1.4]]},
  clinic:{list:[['pill',400,206],['syringe',532,206],['bparohd',668,206],['bandage',500,322],['naagaag',650,322],['khonkai',200,476],['maitao',380,476]],who:[['ploi',800,490,1.4]]},
  temple:{list:[['jaydee',160,372],['rakang',352,392],['waytee',800,372],['tong',598,384],['tuub',220,508],['puang',340,508],['glohng',700,508],['kohmfai',462,214]],who:[['saa',484,520,1.3]]}};
+// The way out: an open door indoors, a signpost outdoors, and in the bathroom the door already in the painting. Each leads back to the page of the area the place is in.
+// {place: [picture, x, y, size]}. Pictures by art/paint18.js. None is needed while you're looking for things, when a stray tap would lose your place.
+for(const k of ['waytown','wayhall','waybaan'])PIC[k]=[210,410,106,396];PIC.waypost=[230,290,110,276];
+const WAYOUT={bank:['waytown',510,406],bts:['waytown',952,404],cafe:['waytown',946,406],clinic:['waytown',918,406],condo:['waytown',420,410],family:['waytown',414,406],food:['waytown',915,406],gym:['waytown',915,406],hospital:['waytown',414,406],immig:['waytown',626,406],mall:['waytown',697,406],massage:['waytown',366,406],newcafe:['waytown',668,406],pharm:['waytown',662,406],salon:['waytown',945,406],super:['waytown',662,406],taxi:['waypost',952,398],
+ hbath:['',905,318],hbed:['wayhall',212,406],hdoor:['wayhall',786,410],hkitchen:['wayhall',936,406],hlaundry:['wayhall',252,410,.84],hliving:['wayhall',950,406],
+ kitchen:['waybaan',952,406],garage:['waybaan',938,406],farm:['waypost',256,346,.85],market:['waypost',772,548],temple:['waypost',72,500],
+ vans:['waybaan',690,384,.86],roadside:['waypost',712,546],guest:['waypost',953,550]};
+const wayOut=(id,v)=>{const w=WAYOUT[id];if(!w||!v.out)return ['',''];const [k,x,y,s=1]=w,post=k==='waypost',up=k?post?-98:-179.5:-238,at=`data-act="area" data-id="${v.out.id}" transform="translate(${x} ${y})${s===1?'':` scale(${s})`}"`;
+ return [`<g class="hit wayout" role="button" tabindex="0" aria-label="Way out: back to ${v.out.name}" ${at}><title>Back to ${v.out.name}</title>${k?dusk(k,.86):'<rect x="-80" y="-222" width="158" height="300" fill="transparent"/><rect x="-42" y="-250" width="84" height="25" rx="2" fill="#f8ecd0" stroke="#4a2417" stroke-width="2"/>'}</g>`,
+  `<g class="hit waysign" aria-hidden="true" ${at}><rect x="${post?-50:-41}" y="${up-24}" width="${post?94:82}" height="42" fill="transparent"/><text x="${post?-2:0}" y="${up+6}" text-anchor="middle" class="sign" style="font-size:${post?15.5:17}px">Way out</text></g>`]};
+// The door goes in first, so that everything else in the place stands in front of it. Its sign goes in last, so that it can always be read and tapped.
+const withWay=(svg,id,v)=>{const [door,sign]=wayOut(id,v);return svg.replace(/^<svg[^>]*>/,m=>m+door).replace(/<\/svg>$/,m=>sign+m)};
 const DECOR={}; // pictures in a place that aren't words: {place: () => svg}
 // Indoor backdrops live in art/<place>-day.webp and -night.webp. Outdoor ones are built in layers by motion.js.
 const LOOKS={}, artAs=id=>LOOKS[id]?.()||id; // a place that changes in a story: which of its pictures to use now

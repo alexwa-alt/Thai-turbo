@@ -17,7 +17,7 @@ lampohng|super|hliving|280|42,264,60,272|ตัว dtua,ใบ bai,ผืน pǔ
 dtuggadtaa|market|hbed|290|516,452,532,494|ตัว dtua,ผืน pǔen,ต้น dtôn
 kohmhua|cafe|hbed|310|222,376,222,380|ดวง duang,ต้น dtôn,เล่ม lêm
 giitaa|market|hliving|340|590,392,590,214|ตัว dtua,คัน kan,ใบ bai
-dtuujodmaai|super|hdoor|360|792,312,792,314|ตู้ dtûu,ผืน pǔen,คัน kan
+dtuujodmaai|super|hdoor|360|364,292,364,294|ตู้ dtûu,ผืน pǔen,คัน kan
 mohtohd|super|hkitchen|390|270,132,262,22|ใบ bai,ผืน pǔen,เล่ม lêm
 dtuubplaa|market|hliving|420|784,298,784,206|ตู้ dtûu,ผืน pǔen,เล่ม lêm
 krueangchong|cafe|hkitchen|450|376,132,376,138|เครื่อง krûeang,ต้น dtôn,ผืน pǔen

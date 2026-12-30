@@ -61,3 +61,5 @@
 /* everything in the background waits while a sheet is open or the scene is out of sight */
 body:has(#sheet[open]) :is(.folk,.bg-under) *,.unseen :is(.folk,.bg-under) *{animation-play-state:paused!important}
 .bgface{width:46px;height:46px;border-radius:50%;flex:none;background:#d98d63}.bgyou{font-size:15px}
+/* The way out of a place: a door, or a signpost outdoors */
+.wayout:hover{filter:brightness(1.07)}
