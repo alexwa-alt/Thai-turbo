@@ -5,6 +5,8 @@ const KEY='naa-dee-v1';
 // Two copies of what an activity keeps for itself: the newer one wins item by item, and nothing finished on either device is dropped.
 function mergeX(x,y){if(!x||!y)return x||y;const [old,nu]=(y.t||0)>(x.t||0)?[x,y]:[y,x],o={...old,...nu};if(old.by&&nu.by)o.by={...old.by,...nu.by};
  if(Array.isArray(old.l)&&Array.isArray(nu.l)){const id=r=>r.k||flat(r),has=new Set(nu.l.map(id)),was=new Map(old.l.map(r=>[id(r),r])),at=r=>r.w||r.d||'';o.l=[...old.l.filter(r=>!has.has(id(r))),...nu.l.map(r=>({...was.get(id(r)),...r}))];if(o.l.length>nu.l.length)o.l.sort((a,b)=>at(a)<at(b)?-1:at(a)>at(b)?1:0)}return o}
+// A situation of your own (src/55) is taken whole from one copy. Once removed it stays removed, so what you wrote can’t come back from another device.
+const wholeRow=(x,y)=>!x||!y?x||y:x.gone?x:y.gone?y:(y.t||0)>(x.t||0)?y:x;
 // A chat’s n counts every time you got past it, sk how many of those were skipped.
 const chatsHad=t=>(t?.n||0)-(t?.sk||0);
 // A symbol’s record only ever grows, so an older device can’t undo what you have learnt. A card you have reviewed beats a brand new one for the same word.
@@ -28,7 +30,7 @@ function earn(n){joinTabs();S.earn+=n;const i='coins.'+device();S.x[i]={n:(S.x[i
 function spend(id,n){joinTabs();S.spent+=n;const p=S.x['coins.paid'];S.x['coins.paid']={by:{...p?.by,[id]:n},t:now()}}
 function merge(a,b){const o=blank();if(!a)return b;if(!b)return a;
  for(const k of ['cards','sort','gr','fixes','tutor','mine','talks'])for(const i of new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})])){const x=a[k]?.[i],y=b[k]?.[i];if(x||y)o[k][i]=!x?y:!y?x:mergeOne(k,x,y)}
- for(const i of new Set([...Object.keys(a.x||{}),...Object.keys(b.x||{})]))o.x[i]=mergeX(a.x?.[i],b.x?.[i]);
+ for(const i of new Set([...Object.keys(a.x||{}),...Object.keys(b.x||{})]))o.x[i]=i.startsWith('own.')?wholeRow(a.x?.[i],b.x?.[i]):mergeX(a.x?.[i],b.x?.[i]);
  for(const s of [a,b])for(const i in s.seen||{}){o.seen[i]??={};for(const p in s.seen[i])o.seen[i][p]=Math.max(o.seen[i][p]||0,s.seen[i][p])}
  for(const k of ['intro','own'])for(const s of [a,b])for(const i in s[k]||{})o[k][i]=Math.min(o[k][i]||Infinity,s[k][i]);
  for(const s of [a,b])for(const d in s.days||{}){o.days[d]??={};for(const n in s.days[d])o.days[d][n]=Math.max(o.days[d][n]||0,s.days[d][n])}

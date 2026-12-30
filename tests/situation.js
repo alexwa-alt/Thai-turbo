@@ -36,6 +36,17 @@ run(async({open,ok})=>{let g,p;const who='A haircut. Short at the sides and no f
  await g.ev(()=>ownForm({}));await make('twice please, a haircut');ok('a poor scene is asked for again',await g.ev(()=>ownAll().length)===2);
  await g.ev(()=>ownForm({}));await make('nonsense please and thanks');ok('one that never works keeps what you wrote',/didn’t turn into a scene/.test(await g.text())&&/nonsense/.test(await p.inputValue('#ownask')));
  await make('I want to fire a gun');ok('something it can’t help with',/isn’t something/.test(await g.text())&&await g.ev(()=>ownAll().length)===2);
+ // the opposite of the answer isn't praised
+ await g.ev(()=>{setS('sp',2);ownPlay(ownAll()[0].id);os.i=1;ownTurn();os.at='say';ownPaint()});for(const [v,yes] of [['mâi ao',0],['ไม่เอา',0],['ao khráb',1],['เอาครับ',1]]){await p.fill('#ownline',v);await g.act('own-answer');ok('“'+v+'” for “ao”',/That’s it/.test(await g.text())===!!yes);await g.ev(()=>{os.at='say';ownPaint()})}
+ // a voice that fails on the first line: the line appears
+ await g.ev(()=>{tts={speak:async()=>{throw {code:'x'}},stop:async()=>{}};audioFailed=false;ownPlay(ownAll()[0].id)});await p.waitForTimeout(150);ok('the line appears when the voice fails',/dtàd/.test(await g.text()));
+ await g.ev(()=>{audioFailed=false;ownWarm(ownAll()[0].id)});await p.waitForTimeout(150);ok('and so does the word in the warm-up',await p.locator('#sheet .card .ez-w').count()===1);
+ // things that happen while Claude is still writing
+ const slow=()=>g.ev(()=>{self.go=null;self.old=self.old||sample;sample={json:async(...a)=>{await new Promise((ok,no)=>self.go=e=>e?no({code:'x'}):ok());return old.json(...a)}}}),let2=e=>g.ev(e=>{const f=self.go;self.go=null;sample=old;f(e)},e||0).then(()=>p.waitForTimeout(200));
+ await slow();await g.ev(()=>{const t=ownAll()[0];self.gone=t.id;ownMake({id:t.id,who:t.who,ask:t.ask});ownDrop(t.id)});await let2();ok('a scene removed meanwhile stays removed',await g.ev(()=>!ownTalk(gone)&&!S.x['own.'+gone].ask));
+ await slow();await g.ev(()=>{ownMake({who:'',ask:'A haircut that got lost'});closeSheet()});await let2(1);await g.ev(()=>ownStart());await g.act('own-new');ok('what you wrote is kept if it failed after you left',/got lost/.test(await p.inputValue('#ownask')));
+ // removed on one device, practised later on another
+ ok('removal wins across devices',await g.ev(()=>{const a=blank(),b=blank();a.x['own.a']={gone:1,ask:'',t:5};b.x['own.a']={who:'maa',ask:'secret',n:2,t:9};const m=merge(a,b).x['own.a'],n=merge(b,a).x['own.a'];return m.gone===1&&!m.ask&&n.gone===1&&!n.ask}));
  // no sound: the line is shown
  await g.ev(()=>{audioFailed=true;ownPlay(ownAll()[0].id)});ok('with no sound the line is shown',/dtàd nâa-máa|ao/.test(await g.text()));
  for(const [lv,phone] of [[3,true],[5,false]]){await mk(lv,{who:barber,phone});const T='L'+lv+' ';
@@ -47,9 +58,11 @@ run(async({open,ok})=>{let g,p;const who='A haircut. Short at the sides and no f
   const pr=await p.evaluate(()=>JSON.stringify(window.T.prompts.at(-1)));ok(T+'Claude is given the scene',/no fringe/.test(pr)&&/ด้านข้าง/.test(pr));ok(T+'your word counts as used',/You used sân/.test(await g.text())&&/You used dâan kâang/.test(await g.text())&&await p.locator('.chips .yes').count()===2);await g.shot('own-chat'+lv);
   await g.act('close');ok(T+'both unfinished chats are kept',await g.ev(([a,b])=>!!keptChat(a)&&!!keptChat(b),[id,other]));
   await p.reload();await p.waitForFunction(()=>self.MORE);await g.ev(i=>ownCard(i),id);await g.act('talk-on');ok(T+'carries on after a reload',/kâang sân/.test(await g.text()));
+  if(lv===3){await g.ev(i=>{self.bak=S.x['own.'+i];S.x['own.'+i]={...bak,open:null,words:'',turns:[]};if(!talkOf(i).words.length)throw 0;S.x['own.'+i]={gone:1,t:now()}},id);await p.fill('#line','dee khráb');await g.act('send');await p.waitForTimeout(250);ok(T+'a chat can go on if it was removed elsewhere',/dee khráb/.test(await g.text())&&await p.locator('#line').isEnabled());ok(T+'but it isn’t listed',await g.ev(()=>ownAll().length)===0);await g.ev(i=>{S.x['own.'+i]=bak;save()},id)}
   const before=await g.ev(()=>JSON.stringify([S.talks,S.q,S.st]));await g.act('debrief');await p.waitForTimeout(250);ok(T+'feedback',/You got the haircut/.test(await g.text()));ok(T+'no story step or other chat is ticked off',await g.ev(()=>JSON.stringify([S.talks,S.q,S.st]))===before);
   ok(T+'only its own unfinished chat is cleared',await g.ev(([a,b])=>!keptChat(a)&&!!keptChat(b),[id,other]));
   await g.ev(()=>{setS('sp',1);setS('lvl','new')});await g.ev(i=>ownCard(i),id);ok(T+'offers to fit a new level',/different speaking level/.test(await g.text()));await g.act('own-fit');await p.waitForTimeout(200);ok(T+'and does',await g.ev(i=>ownTalk(i).turns.length===4&&ownTalk(i).n===1,id));
+  await g.ev(()=>{setS('sp',4);setS('lvl','good')});await g.ev(i=>{const t=ownTalk(i);return ownMake({id:i,who:t.who,ask:t.ask})},id);await g.ev(i=>{startTalk(i,1);const t=ownTalk(i);ownMake({id:i,who:t.who,ask:t.ask});startTalk(i,1)},id);await p.waitForTimeout(250);ok(T+'a chat open when its scene changes gives way to the new card',/These will help/.test(await g.text()));
   await g.act('own-edit');ok(T+'can be changed',/no fringe/.test(await p.inputValue('#ownask')));await g.ev(i=>ownCard(i),id);await g.act('own-drop');ok(T+'removing asks first',await g.ev(()=>ownAll().length)===1);await g.act('own-drop');ok(T+'and clears what you wrote',!/no fringe/.test(JSON.stringify((await g.st()).x))&&await g.ev(()=>ownAll().length)===0)}
  // a better person for it
  await g.ev(()=>{setS('sp',4);setS('lvl','good')});await g.ev(()=>ownForm({who:'maa'}));if(await g.ev(()=>!!PEOPLE.maa)){await make();ok('suggests somebody better',/may suit this better/.test(await g.text()));await g.act('own-swap');await p.waitForTimeout(200);ok('and changes to them',await g.ev(()=>ownAll()[0].who)===barber)}

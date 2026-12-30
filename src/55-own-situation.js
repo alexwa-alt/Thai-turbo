@@ -4,19 +4,20 @@
 //   for speaking levels 3 to 5   brief, open, idea, words (ids), own {id:{th,rom,en}} for words that aren't in the game: a free chat, run by src/14
 //   for levels 1 and 2           hear, say, turns, end: a listening scene, written in one go, so it can be checked before you see it
 const OWN_MAX=20, OWN_TEXT=600;
-const ownTalk=id=>{const r=/^own/.test(id)&&S.x['own.'+id];return r&&!r.gone&&PEOPLE[r.who]?{...r,id,mine:1}:undefined};
-const ownAll=()=>Object.keys(S.x).filter(k=>k.startsWith('own.')).map(k=>ownTalk(k.slice(4))).filter(Boolean).sort((a,b)=>b.made-a.made);
+// If it is removed, or made into a listening scene, on another device while you're in the middle of its chat, that chat can still be finished.
+const ownSeen={}, ownTalk=id=>{if(!/^own/.test(id))return;const r=S.x['own.'+id];const mid=chat?.id===id&&ownSeen[id]?.open&&!r?.open;return r&&!r.gone&&PEOPLE[r.who]&&!mid?ownSeen[id]={...r,id,mine:1}:chat?.id===id?ownSeen[id]:undefined};
+const ownAll=()=>Object.keys(S.x).filter(k=>k.startsWith('own.')).map(k=>!S.x[k].gone&&ownTalk(k.slice(4))).filter(Boolean).sort((a,b)=>b.made-a.made);
 const ownPeople=()=>Object.keys(PEOPLE).filter(k=>{const p=PLACES.find(x=>x.id===PEOPLE[k].place);return p&&openPlace(p)});
 const ownFits=t=>gets('easy')?!!t.turns:!!t.open; // made for the kind of practice your level gets
-let ow=null, os=null; // ow: what is being described. os: the listening scene being played
+let ow=null, os=null, owKept=null; // ow: what is being described. owKept: the same, when the scene never came and you had moved on. os: the listening scene being played
 
 /* describing it */
-const ownRow=t=>`<button data-act="own-open" data-id="${t.id}">${FACE(t.who)}<span><strong>${esc(t.title)}</strong><small>${esc(PEOPLE[t.who].name)}. ${esc(t.goal)}</small>${keptChat(t.id)?'<small><b>Not finished. You can carry on where you left off.</b></small>':t.n?`<small>Practised ${t.n} time${t.n>1?'s':''}</small>`:''}</span></button>`;
+const ownRow=t=>`<button data-act="own-open" data-id="${t.id}">${FACE(t.who)}<span><strong>${esc(t.title)}</strong><small>${esc(PEOPLE[t.who].name)}. ${esc(t.goal)}</small>${t.open&&keptChat(t.id)?'<small><b>Not finished. You can carry on where you left off.</b></small>':t.n?`<small>Practised ${t.n} time${t.n>1?'s':''}</small>`:''}</span></button>`;
 // In the list of conversations with somebody, or in a place
 function ownRows(who,at){if(!on('own'))return '';const l=ownAll().filter(t=>who?t.who===who:!at||talkAt(t)===at),here=at?ownPeople().filter(p=>PEOPLE[p].place===at):[];
  return `<h3>Your own situation</h3>${l.length?`<div class="talks">${l.map(ownRow).join('')}</div>`:''}<button class="soft wide" data-act="own-new" data-who="${who||(here.length===1?here[0]:'')}">Describe something you’ll need to do</button>`}
-function ownStart(){const l=ownAll();if(!l.length)return ownForm({});sheet('own','Your own situation',`<p class="lead">Rehearse something before you have to do it for real.</p><button class="go" data-act="own-new">Describe a new one</button><h3>Saved</h3><div class="talks">${l.map(ownRow).join('')}</div>`)}
-function ownForm(o){ow={who:'',ask:'',...o};if(!ow.id&&ownAll().length>=OWN_MAX)return sheet('own','Your own situation',`<p class="lead">You have ${OWN_MAX} saved, which is as many as fit. Remove one you’ve finished with, then describe the new one.</p><div class="talks">${ownAll().map(ownRow).join('')}</div>`);
+function ownStart(){const l=ownAll();if(!l.length)return ownForm(owKept||{});sheet('own','Your own situation',`<p class="lead">Rehearse something before you have to do it for real.</p><button class="go" data-act="own-new">Describe a new one</button><h3>Saved</h3><div class="talks">${l.map(ownRow).join('')}</div>`)}
+function ownForm(o){owKept=null;ow={who:'',ask:'',...o};if(!ow.id&&ownAll().length>=OWN_MAX)return sheet('own','Your own situation',`<p class="lead">You have ${OWN_MAX} saved, which is as many as fit. Remove one you’ve finished with, then describe the new one.</p><div class="talks">${ownAll().map(ownRow).join('')}</div>`);
  sheet('own',ow.id?'Change your situation':'Your own situation',`<label class="ownask">What will you need to do? Write it in English.<textarea id="ownask" rows="5" maxlength="${OWN_TEXT}" placeholder="I’m having my hair cut. I want it short at the sides, longer on top, and no fringe.">${esc(ow.ask)}</textarea></label>
  <p class="hint">Say what you want and how you think it will go. If real details matter, such as a route or a price, put them in.</p>
  <label class="ownask">Who will you talk to?<select id="ownwho"><option value="">Whoever suits it best</option>${ownPeople().map(k=>`<option value="${k}" ${k===ow.who?'selected':''}>${esc(PEOPLE[k].name)}, ${esc(PEOPLE[k].role.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase()))}</option>`).join('')}</select></label>
@@ -43,7 +44,7 @@ Reply with only one JSON object. English parts are plain British English with no
 ${easy?`The learner understands very little, so this is practice at catching single words and answering with one. Nobody will reply to them live, so write the whole scene now.
 {"no":"","who":"","better":"","title":"at most 6 words","you":"who the learner is here, one sentence starting with You’re","goal":"one sentence starting with a verb","check":"","hear":[{"th":"","rom":"","en":""}],"say":[{"th":"","rom":"","en":""}],"turns":[{"line":{"th":"","rom":"","en":""},"again":{"th":"","rom":"","en":""},"hear":0,"want":"","say":0}],"end":"one sentence in English on how it turned out"}
 hear: 4 or 5 single words the learner is most likely to hear in this situation in real life, each with a different meaning.
-say: 3 or 4 very short answers of one or two words, as people really say them, each with a different meaning. Include a way to turn something down if it fits. No ending word such as ครับ or ค่ะ.
+say: 3 or 4 very short answers of one or two words, as people really say them, each with a clearly different meaning, so that no two could answer the same thing (not both Yes and Yes, please). Include a way to turn something down if it fits. No ending word such as ครับ or ค่ะ.
 turns: ${easy===1?4:5} lines from the character, in order. line: one short spoken sentence of at most ${n} words with exactly one of the hear words in it, spelt the same way. again: another natural way of saying it with the same hear word, also at most ${n} words, clearly different from line, and right for the same answer. hear and say: the position of the word and of the answer, counting from 0. want: in English, what the learner wants to get across here, such as: You don’t want one. Only that one answer may fit it.`
 :`{"no":"","who":"","better":"","title":"at most 6 words","you":"who the learner is here and what has happened, one sentence starting with You’re","goal":"one sentence starting with a verb","check":"","brief":"60 to 120 words of English telling the actor how to play it: every fact given, what they ask and in what order, and how it ends","open":{"th":"","rom":"","en":""},"idea":"one thing the learner could say first, in English, starting with Say","words":[{"th":"","rom":"","en":""}]}
 open: the character’s first line, at most ${n} words.
@@ -59,22 +60,23 @@ function ownScene(r){const bad=[],uniq=l=>l.filter((x,i)=>full(x)&&l.findIndex(y
  return {ok:hear.length>2&&say.length>2&&turns.length>2&&turns.filter(t=>t.again).length>1,bad,hear,say,turns,end:str(r?.end,200)}}
 function ownChat(r){const own={},words=[];(Array.isArray(r?.words)?r.words:[]).slice(0,6).map(x=>line3(x,60)).filter(full).forEach((x,i)=>{const w=WORDS.find(w=>w.th===x.th);if(w){if(!words.includes(w.id))words.push(w.id)}else{own['o'+i]=x;words.push('o'+i)}});
  const open=line3(r?.open),brief=str(r?.brief,1200);return {ok:words.length>2&&full(open)&&!!brief,open,brief,idea:str(r?.idea,160)||'Say what you need.',words,own}}
-async function ownMake(o){const me=ow=o,here=()=>ow===me&&screen==='wait'&&$('#sheet').open,title=o.id?'Changing your scene':'Setting the scene';sheet('wait',title,'<p class="lead" role="status">Working out who says what. This can take half a minute.</p>');
+async function ownMake(o){const me=ow=o,mine=uid,lost=()=>mine&&uid!==mine||o.id&&(!S.x['own.'+o.id]||S.x['own.'+o.id].gone), // somebody else is signed in now, or it has been removed
+ here=()=>ow===me&&screen==='wait'&&$('#sheet').open,title=o.id?'Changing your scene':'Setting the scene';sheet('wait',title,'<p class="lead" role="status">Working out who says what. This can take half a minute.</p>');
  try{const easy=gets('easy'),make=easy?ownScene:ownChat,ask=ownPrompt(o.who,o.ask);let r=await sample.json(ask,{cache:false}),x;const no=()=>str(r?.no,240);
-  if(!no()){x=make(r);if(!x.ok&&easy){r=await sample.json([{role:'user',content:ask},{role:'assistant',content:JSON.stringify(r)},{role:'user',content:`Some of that breaks the rules: ${x.bad.slice(0,6).join('; ')}. Write the whole scene again, with every rule kept. Same JSON format.`}],{cache:false});if(!no())x=make(r)}}
-  if(no()){if(here())ownBack(no());return}
+  if(!no()){x=make(r);if(!x.ok){r=await sample.json([{role:'user',content:ask},{role:'assistant',content:JSON.stringify(r)},{role:'user',content:`Some of that breaks the rules: ${(x.bad||['something is missing: it needs open, brief and at least 3 words']).slice(0,6).join('; ')}. Write the whole scene again, with every rule kept. Same JSON format.`}],{cache:false});if(!no())x=make(r)}}
+  if(lost())return void(here()&&ownStart());if(no()){if(here())ownBack(no());return}
   const who=o.who||(ownPeople().includes(r.who)?r.who:''),title=str(r.title,60),you=str(r.you,240),goal=str(r.goal,240);if(!x.ok||!who||!title||!you||!goal)throw {code:'invalid_json'};
-  const {ok,bad,...scene}=x,id=o.id||'own'+now().toString(36)+Math.random().toString(36).slice(2,5),better=o.who&&r.better!==who&&ownPeople().includes(r.better)?r.better:'',old=ownTalk(id)||{n:0,made:now()};
-  if(o.id){const k=keptChats();if(k[id]){delete k[id];putChats(k)}if(chat?.id===id)chat=null} // a half-finished chat belonged to the scene as it was
+  let inChat=false;const {ok,bad,...scene}=x,id=o.id||'own'+now().toString(36)+Math.random().toString(36).slice(2,5),better=o.who&&r.better!==who&&ownPeople().includes(r.better)?r.better:'',old=ownTalk(id)||{n:0,made:now()};
+  if(o.id){const k=keptChats();if(k[id]){delete k[id];putChats(k)}if(chat?.id===id){inChat=screen==='chat'&&$('#sheet').open;chat=null}} // a half-finished chat belonged to the scene as it was
   S.x['own.'+id]={who,ask:o.ask,made:old.made,n:old.n,title,you,goal,check:str(r.check,240),better,brief:'',open:null,turns:null,...scene,t:now()};save();
-  if(here()){ow=null;ownCard(id)}else toast('Your situation is ready. It’s under Extra practice.')}
- catch(e){if(here())ownBack(e?.code==='invalid_json'?'That didn’t turn into a scene. Try again, or describe it a little differently.':whyAI(e))}}
+  if(here()||inChat){ow=null;ownCard(id);if(inChat)toast('Your changes are ready, so this chat starts afresh.')}else toast('Your situation is ready. It’s under Extra practice.')}
+ catch(e){if(lost())return void(here()&&ownStart());if(!here()){owKept=o;return toast('Your scene didn’t arrive. What you wrote is still there, under Your own situation.')}ownBack(e?.code==='invalid_json'?'That didn’t turn into a scene. Try again, or describe it a little differently.':whyAI(e))}}
 function ownBack(msg){ownForm(ow);$('#ownerr').textContent=msg}
 
 /* the card you see before you start */
 const ownHas=w=>{const g=WORDS.find(x=>x.th===w.th);return g?known(g.id):allWords().some(x=>x.th===w.th)};
 const ownList=(l,plant)=>`<div class="wlist own-list">${l.map(w=>`<div>${spk(w.th)}<span><b>${esc(w.rom)}</b> <span>${esc(w.en)}</span>${WORDS.some(x=>x.th===w.th)||!unsure(w)?'':`<br>${unsure(w)}`}</span>${!plant?'':ownHas(w)?'<small>In your words</small>':`<button data-act="own-plant" data-th="${esc(w.th)}" data-rom="${esc(w.rom)}" data-en="${esc(w.en)}" aria-label="Add ${esc(w.rom)} to my words">Add</button>`}</div>`).join('')}</div>`;
-function ownCard(id){const t=ownTalk(id);if(!t)return ownStart();const p=PEOPLE[t.who],b=PEOPLE[t.better],kept=keptChat(id),fits=ownFits(t),l=t.turns&&fits;os=null;
+function ownCard(id){const t=ownTalk(id);if(!t)return ownStart();const p=PEOPLE[t.who],b=PEOPLE[t.better],kept=t.open&&keptChat(id),fits=ownFits(t),l=t.turns&&fits;os=null;
  sheet('own',t.title,`<div class="who own-who">${FACE(t.who)}<div><strong>${esc(p.name)}</strong><small>${esc(p.role)}, ${esc(placeAt(p.place))}</small></div></div><p class="lead">${esc(t.you)}</p><p class="goal">Your goal: ${esc(t.goal)}</p>
  ${t.check?`<p class="note"><b>Before you go:</b> ${esc(t.check)}</p>`:''}
  ${!fits?`<p class="lead">This was made for a different speaking level.</p>${sample?`<button class="go" data-act="own-fit" data-id="${id}">Make it fit your level now</button>`:''}${kept?`<button class="soft wide" data-act="talk-on" data-id="${id}">Carry on with the unfinished chat</button>`:''}`
@@ -84,13 +86,15 @@ function ownCard(id){const t=ownTalk(id);if(!t)return ownStart();const p=PEOPLE[
  ${b&&sample?`<p class="note">${esc(b.name)}, ${esc(b.role.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase()))}, may suit this better. <button class="link" data-act="own-swap" data-id="${id}">Talk to them instead</button></p>`:''}
  <p class="bend"><button class="link" data-act="own-edit" data-id="${id}">Change it</button><button class="link" data-act="own-drop" data-id="${id}">Remove it</button></p>`)}
 const ownLost=[{th:'ไม่เข้าใจครับ',rom:'mâi kâo-jai khráb',en:'I don’t understand.'},{th:'พูดอีกทีได้ไหมครับ',rom:'pûud ìig tee dâai mái khráb?',en:'Could you say that again?'}];
-function ownWarm(id){const t=ownTalk(id);drill({id:'own',title:'Listen for the word',items:shuffle(t.hear),say:w=>w.th,card:w=>({ask:'What does this mean?',body:`<div class="card">${spk(w.th,1)}${silent()?`<b class="ez-w">${esc(w.rom)}</b>`:''}</div>`,opts:[[esc(w.en),1],...shuffle(t.hear.filter(x=>x!==w)).slice(0,2).map(x=>[esc(x.en),0])],one:1}),
+function ownWarm(id){const t=ownTalk(id);let shown=silent();drill({id:'own',title:'Listen for the word',items:shuffle(t.hear),say:w=>{const i=dr.i;say(w.th).then(()=>{if(!shown&&silent()&&dr.id==='own'&&dr.i===i&&screen==='drill'){shown=1;drillCard()}})},card:w=>({ask:'What does this mean?',body:`<div class="card">${spk(w.th,1)}${silent()?`<b class="ez-w">${esc(w.rom)}</b>`:''}</div>`,opts:[[esc(w.en),1],...shuffle(t.hear.filter(x=>x!==w)).slice(0,2).map(x=>[esc(x.en),0])],one:1}),
  miss:()=>'<p class="note">Not that one. Play it again.</p>',after:w=>`<div class="ex">${spk(w.th)}<div><b>${esc(w.rom)}</b><br>${esc(w.en)}</div></div>`,done:()=>`<button class="go" data-act="own-play" data-id="${id}">Start the scene</button>`})}
 
 /* the listening scene: catch the word, then answer with one. After that, the same words in other sentences */
 function ownPlay(id){const t=ownTalk(id);if(!t?.turns)return ownCard(id);travel(talkAt(t));os={id,t,q:[...t.turns.map(x=>({...x,l:x.line})),...t.turns.filter(x=>x.again).map(x=>({...x,l:x.again,two:1}))],i:0,right:0,log:[]};ownTurn()}
 function ownTurn(){const q=os.q[os.i],t=os.t;os.at='hear';os.slips=0;os.msg='';os.help=0;if(q.two&&!os.two){os.two=1;os.log=[]}
- os.ho=shuffle([[t.hear[q.hear],1],...shuffle(t.hear.filter(h=>h!==t.hear[q.hear]&&!q.l.th.includes(h.th))).slice(0,2).map(h=>[h,0])]);os.so=shuffle([[t.say[q.say],1],...shuffle(t.say.filter((s,i)=>i!==q.say)).slice(0,2).map(s=>[s,0])]);ownPaint();say(q.l.th)}
+ os.ho=shuffle([[t.hear[q.hear],1],...shuffle(t.hear.filter(h=>h!==t.hear[q.hear]&&!q.l.th.includes(h.th))).slice(0,2).map(h=>[h,0])]);os.so=shuffle([[t.say[q.say],1],...shuffle(t.say.filter((s,i)=>i!==q.say)).slice(0,2).map(s=>[s,0])]);ownPaint();ownSay()}
+// If the voice turns out not to work, the line is shown instead.
+async function ownSay(){const me=os,i=me.i;try{await say(me.q[i].l.th)}catch{}if(os===me&&me.i===i&&me.at==='hear'&&silent()&&!me.shown){me.shown=1;ownPaint()}}
 function ownPaint(){const {t}=os,q=os.q[os.i],h=t.hear[q.hear],a=t.say[q.say],name=esc(PEOPLE[t.who].name),two=gets('easy')>1,again=`<button class="soft wide" data-act="own-again">Ask to hear it again</button>`;
  const opt=(o,act,both)=>`<div class="opts one">${o.map(([x,ok],i)=>`<button data-act="${act}" data-i="${i}" data-ok="${ok}"><b class="ez-w">${esc(x.rom)}</b>${both?`<small>${esc(x.en)}</small>`:''}</button>`).join('')}</div>`;
  const turn=os.at==='hear'?`<p class="ask">Which word did you hear?</p>${opt(os.ho,'own-heard',1)}${again}`
@@ -101,11 +105,13 @@ function ownPaint(){const {t}=os,q=os.q[os.i],h=t.hear[q.hear],a=t.say[q.say],na
  <div class="them">${FACE(t.who)}<div><b class="rwho">${name}</b><div class="lines">${spk(q.l.th)}${os.at==='hear'&&!silent()?'<span class="hint">Listen</span>':tapLine(q.l)}</div>${os.at==='hear'?'':`<p>${esc(q.l.en)}</p><p class="kick">You caught <b>${esc(h.rom)}</b>: ${esc(h.en)}</p>${unsure(q.l)}`}</div></div></div><div class="ez-turn">${turn}<div id="after" role="status"></div></div>`);
  $('#body').scrollTop=1e6;if(os.at==='done')$('#sheet .ez-turn .go').focus({preventScroll:true});else if($('#ownline')&&matchMedia('(hover:hover)').matches)$('#ownline').focus({preventScroll:true});steady('.ez-turn button[data-ok]')}
 function ownWrong(b,msg){os.slips++;b.disabled=true;b.classList.add('no');$('#after').innerHTML=`<p class="note">${msg}</p>`;showAfter()}
-function ownHeard(b){const [x,ok]=os.ho[+b.dataset.i],q=os.q[os.i];if(os.at!=='hear')return;if(!ok){ownWrong(b,'Not that one. Listen again.');return void say(q.l.th)}if(!os.slips)os.right++;os.at='say';ownPaint()}
+function ownHeard(b){const [x,ok]=os.ho[+b.dataset.i],q=os.q[os.i];if(os.at!=='hear')return;if(!ok){ownWrong(b,'Not that one. Listen again.');return void ownSay()}if(!os.slips)os.right++;os.at='say';ownPaint()}
 function ownSaid(msg=''){os.at='done';os.msg=msg;ownPaint();say(os.t.say[os.q[os.i].say].th)}
-function ownPick(b){const [x,ok]=os.so[+b.dataset.i];if(os.at!=='say')return;if(!ok){say(x.th);return ownWrong(b,`That means “${esc(x.en)}”. Look at what you want to say.`)}ownSaid()}
+function ownPick(b){const [x,ok]=os.so[+b.dataset.i];if(os.at!=='say')return;if(!ok){say(x.th);return ownWrong(b,`That means “${esc(x.en)}”. Another one fits better here.`)}ownSaid()}
 // A free answer is never marked wrong, because there's more than one good one.
-function ownAnswer(){const v=$('#ownline')?.value.trim();if(!v||os.at!=='say')return;const a=os.t.say[os.q[os.i].say],w=x=>` ${x.split(/[\s.,?!…-]+/).map(strip).filter(Boolean).join(' ')} `;ownSaid(v.replace(/\s/g,'').includes(a.th.replace(/\s/g,''))||w(v).includes(w(a.rom))?'That’s it.':`You said “${v}”. That may work too. Here’s the answer from this scene.`)}
+function ownAnswer(){const v=$('#ownline')?.value.trim();if(!v||os.at!=='say')return;const a=os.t.say[os.q[os.i].say],w=x=>` ${x.split(/[\s.,?!…-]+/).map(strip).filter(Boolean).join(' ')} `;const bare=s=>s.replace(/\s/g,''),has=x=>bare(v).includes(bare(x.th))||w(v).includes(w(x.rom)),no=(th,rom)=>/ไม่/.test(th)||/ mai /.test(w(rom)),longer=os.t.say.some(x=>x!==a&&has(x)&&(x.th.includes(a.th)||w(x.rom).includes(w(a.rom))));
+ // “mâi ao” has “ao” in it and means the opposite
+ ownSaid(has(a)&&!longer&&(no(v,v)?no(a.th,a.rom):true)?'That’s it.':`You said “${v}”. That may work too. Here’s the answer from this scene.`)}
 function ownNext(){const q=os.q[os.i];os.log=[...os.log,{l:q.l},{me:1,l:os.t.say[q.say]}].slice(-4);if(++os.i<os.q.length)return ownTurn();ownEnd()}
 function ownEnd(){const {t,right,q}=os;os=null;for(const x of [...t.hear,...t.say]){const w=WORDS.find(w=>w.th===x.th);if(w)known(w.id)?expose(w.id,talkAt(t)):introduce(w,talkAt(t))}
  const pay=countTalk({id:t.id,at:-1,msgs:[],used:[],heard:0},t);render();
@@ -116,7 +122,7 @@ function ownPlant(b){const w={th:b.dataset.th,rom:b.dataset.rom,en:b.dataset.en}
 function ownDrop(id){const r=S.x['own.'+id],k=keptChats();if(k[id]){delete k[id];putChats(k)}if(chat?.id===id)chat=null;S.x['own.'+id]={...Object.fromEntries(Object.keys(r).map(k=>[k,''])),gone:1,t:now()};save();ownStart();toast('Removed.')}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.id==='ownline'){e.preventDefault();ownAnswer()}});
 feature({id:'own',title:'Your own situation',group:'Speaking',sub:()=>{const n=ownAll().length;return n?`${n} saved. Describe another, or practise one again`:'Describe something you’ll need to do, and rehearse it'},start:ownStart,
- act:{'own-new':b=>ownForm({who:b.dataset.who||''}),'own-open':b=>ownCard(b.dataset.id),'own-make':()=>{const ask=$('#ownask').value.trim(),who=$('#ownwho').value;ow={...ow,ask,who};if(ask.length<8)return void($('#ownerr').textContent='Write a sentence or two first.');ownMake({...ow})},
-  'own-fit':b=>{const t=ownTalk(b.dataset.id);ownMake({id:t.id,who:t.who,ask:t.ask})},'own-swap':b=>{const t=ownTalk(b.dataset.id);ownMake({id:t.id,who:t.better,ask:t.ask})},'own-edit':b=>{const t=ownTalk(b.dataset.id);ownForm({id:t.id,who:t.who,ask:t.ask})},
+ act:{'own-new':b=>ownForm(owKept&&!owKept.id?owKept:{who:b.dataset.who||''}),'own-open':b=>ownCard(b.dataset.id),'own-make':()=>{const ask=$('#ownask').value.trim(),who=$('#ownwho').value;ow={...ow,ask,who};if(ask.length<8)return void($('#ownerr').textContent='Write a sentence or two first.');ownMake({...ow})},
+  'own-fit':b=>{const t=ownTalk(b.dataset.id);ownMake({id:t.id,who:t.who,ask:t.ask})},'own-swap':b=>{const t=ownTalk(b.dataset.id);ownMake({id:t.id,who:t.better,ask:t.ask})},'own-edit':b=>{const t=ownTalk(b.dataset.id);ownForm(owKept?.id===t.id?owKept:{id:t.id,who:t.who,ask:t.ask})},
   'own-drop':b=>{if(b.dataset.sure)return ownDrop(b.dataset.id);b.dataset.sure=1;b.textContent='Tap again to remove it for good'},'own-plant':ownPlant,'own-warm':b=>ownWarm(b.dataset.id),'own-play':b=>ownPlay(b.dataset.id),
-  'own-again':()=>say(os.q[os.i].l.th),'own-heard':ownHeard,'own-pick':ownPick,'own-help':()=>{os.help=1;ownPaint()},'own-answer':ownAnswer,'own-next':ownNext}});
+  'own-again':()=>ownSay(),'own-heard':ownHeard,'own-pick':ownPick,'own-help':()=>{os.help=1;ownPaint()},'own-answer':ownAnswer,'own-next':ownNext}});
