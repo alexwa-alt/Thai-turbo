@@ -40,7 +40,7 @@ const breakdown=w=>`<div class="bits">${[...w.th].map(c=>LETTERS.find(l=>l.c===c
 // "back" and "fit" have no schedule of their own: a miss makes the word come round sooner, and it doesn't count towards watering.
 const PSEUDO=new Set(['back','fit','lword']);
 // self: you marked yourself. Those pay for having a go, whatever you say, so there is nothing to gain by being kind to yourself.
-function score(k,r,self){const [id,s]=parts(k);if(!PSEUDO.has(s))grade(k,r);else if(r<R.Good&&s!=='lword')grade(id+'.hear',r);ses.seen++;if(SYM.has(s))climb(id,s,r>=R.Good);
+function score(k,r,self){const [id,s]=parts(k);if(!ses.again[k])triedCard(k,r>=R.Good);if(!PSEUDO.has(s))grade(k,r);else if(r<R.Good&&s!=='lword')grade(id+'.hear',r);ses.seen++;if(SYM.has(s))climb(id,s,r>=R.Good);
  if(self?!ses.again[k]:r>=R.Good){const c=ses.les?1:{lwrite:4,say:3}[s]||2;ses.coins+=c;reward(c)}
  if(r>=R.Good){ses.right++;if(s==='letter'&&!ses.les){const was=knows(id);addOk(id);if(!was&&knows(id))S.gr[id].first=today();if(!was&&knows(id))progress('letter')}}
  else if(!ses.again[k]){ses.again[k]=1;ses.q.push(k)}

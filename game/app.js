@@ -217,7 +217,8 @@ const GETS={ //    1 2 3 4 5
  choices:         [2,3,3,3,3], // replies to choose from in a scene
  easy:            [1,2,0,0,0], // which easy chat stands in for a free conversation (src/52), where there is one
  rate:            [.75,.75,0,0,0]}; // how fast the voice starts out, unless you've chosen
-const gets=k=>GETS[k][spLevel()-1];
+// bend: levels up or down for the turn you are on, after Easier or Harder (src/53)
+let bend=0;const playLevel=()=>Math.max(1,Math.min(5,spLevel()+bend)), gets=k=>GETS[k][playLevel()-1];
 const COUNT=['','one','two','three','four','five'];
 // Extras that are hard going for somebody with no Thai yet. They stay open to everyone, with a word of warning, and aren't suggested.
 const FROM2=new Set(['fast','small','formal','tell','mission','walk','lessons','who','cafe','inlaws','together','gaps','read','friends']);
@@ -230,7 +231,7 @@ const SPEAKS=[
  {n:'Comfortable',say:'I can chat easily, but I run out of words',th:'มาช้าเพราะรถเสีย',rom:'maa cháa próh ród-sǐa',en:'I’m late because my car broke down.',who:'The learner’s spoken fluency is quite good but their vocabulary is limited, and they can barely read Thai script.'},
  {n:'Advanced',say:'I can talk about most things and want to sound natural',th:'ถ้าหาไม่เจอ โทรมานะ',rom:'tâa hǎa-mâi-joe, toh maa ná',en:'If you can’t find it, give me a call.',who:'The learner speaks Thai fluently and wants to sound more natural.',rule:'- ADVANCED: speak as you would to another Thai person, with natural wording. Do not simplify your words.\n'}];
 const READS5=[['Not yet','I don’t want script at the moment'],['Learning symbols','I’m learning the letters'],['Sounding out','I can read words slowly'],['Reading sentences','I can read a short message'],['Reading freely','I read without thinking about it']];
-const LEVEL=()=>SPEAKS[spLevel()-1];
+const LEVEL=()=>SPEAKS[playLevel()-1];
 // What Claude is told about the learner. Someone who has said they read Thai isn't described as unable to.
 const learnerIs=()=>S.set.rd>3?LEVEL().who.replace(/,? (and they|but they|and|but) (cannot|can barely) read Thai script/,'')+' They can read Thai script.':LEVEL().who;
 /* ---------- small UI helpers ---------- */
@@ -245,7 +246,7 @@ function nameSpks(){for(const b of document.querySelectorAll('.spk'))if(b.named|
 new MutationObserver(l=>{if(l.some(m=>m.type==='attributes'||[...m.addedNodes].some(n=>n.nodeType===1)))nameSpks()}).observe(document.body,{childList:true,subtree:true,attributeFilter:['hidden']});
 const micBtn=id=>canListen()?`<button class="mic" data-act="mic" data-for="${id}" aria-pressed="false" aria-label="Speak in Thai"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`:'';
 let screen='';
-function sheet(name,title,html){stopMic();screen=name;$('#sheet h2').textContent=title;$('#sheet h2').classList.toggle('plainer',/[ǎěǐǒǔ\u0e00-\u0e7f]/i.test(title));$('#body').innerHTML=html;if(!$('#sheet').open)$('#sheet').showModal();else if(document.activeElement===document.body)$('#body').focus({preventScroll:true});$('#body').scrollTop=0} // the button you pressed is gone: a screen reader is told the new title, and Tab starts at the top of the new screen
+function sheet(name,title,html){if(!/^(order|scene|easy|chat|before|wait)$/.test(name))bend=0;stopMic();screen=name;$('#sheet h2').textContent=title;$('#sheet h2').classList.toggle('plainer',/[ǎěǐǒǔ\u0e00-\u0e7f]/i.test(title));$('#body').innerHTML=html;if(!$('#sheet').open)$('#sheet').showModal();else if(document.activeElement===document.body)$('#body').focus({preventScroll:true});$('#body').scrollTop=0} // the button you pressed is gone: a screen reader is told the new title, and Tab starts at the top of the new screen
 // What came back after an answer. On a small phone it can land below the fold.
 const showAfter=()=>{const a=$('#after');if(a?.textContent.trim())a.scrollIntoView({block:'nearest'})}
 const closeSheet=()=>$('#sheet').close();
@@ -411,7 +412,7 @@ const areaCard=a=>{const l=placesIn(a),w=WORDS.filter(x=>l.some(p=>inPlace(x,p.i
 const lastSpot=()=>{const p=PLACES.find(x=>x.id===S.set.last);return p&&openPlace(p)?`<button class="lastspot" data-act="go" data-id="${p.id}"><img src="${thumbOf(p.id)}" width="64" height="36" alt=""><span><small>Carry on where you left off</small><strong>${p.name}</strong></span></button>`:''};
 function paintHome(){if(place!=='home')return;const A=AREAS[area],line=A?A.line:HOME_LINE;
  const up=A?'<button class="up" data-act="home">All areas</button>':'';if($('#upbox').innerHTML!==up)$('#upbox').innerHTML=up;$('#home .hero').setAttribute('aria-label',A?A.alt:HOME_ALT);
- const h=`<div class="q"><h2>${A?A.head:'Where are you going today?'}</h2><div class="lines">${spk(line.th)}${tapLine(line)}</div></div>${!A&&isNewHere()?'<div class="hello"><div><strong>New here?</strong><span>Answer three quick questions and the game will start at your level.</span></div><button data-act="hello">Set up</button></div>':''}${A?'':firstCard()}${A?'':`<h3 class="sec" id="talehead">Main story</h3><p class="secsub">Follow it one step at a time.</p>`}<div class="tale">${A?'':mainCard()}</div>${A?'':`<h3 class="sec" id="sidehead">Side Quests</h3><p class="secsub">Extra stories. Play them whenever you like.</p><div class="side">${sideCard()}</div>`}
+ const h=`<div class="q"><h2>${A?A.head:'Where are you going today?'}</h2><div class="lines">${spk(line.th)}${tapLine(line)}</div></div>${!A&&isNewHere()?'<div class="hello"><div><strong>New here?</strong><span>Answer three quick questions and the game will start at your level.</span></div><button data-act="hello">Set up</button></div>':''}${A?'':firstCard()+moveCard()}${A?'':`<h3 class="sec" id="talehead">Main story</h3><p class="secsub">Follow it one step at a time.</p>`}<div class="tale">${A?'':mainCard()}</div>${A?'':`<h3 class="sec" id="sidehead">Side Quests</h3><p class="secsub">Extra stories. Play them whenever you like.</p><div class="side">${sideCard()}</div>`}
  ${A?`<h3>${A.name}</h3>${area==='house'?goalLine():''}<div class="cards">${placesIn(area).map(placeCard).join('')}</div>`:`<h3 class="sec">Explore Thailand</h3><p class="secsub">Go anywhere you like, in any order.</p><div class="cards areas">${Object.keys(AREAS).filter(a=>placesIn(a).length).map(areaCard).join('')}</div>${lastSpot()}`}<div class="daily"></div>`;
  if(h!==homeHtml){homeHtml=h;$('#home .where').innerHTML=h}paintLive($('#home .live'),area||'home',isNight())} // the picture is separate, so new progress never restarts it
 function goHome(a=''){hunt=null;place='home';area=AREAS[a]?a:'';if($('#sheet').open)closeSheet();else render();scrollTo({top:0});$('#home h2').tabIndex=-1;$('#home h2').focus({preventScroll:true})}
@@ -586,11 +587,11 @@ function startHunt(p,n,src,only){travel(p);const pool=only||(p==='farm'?FARMTHIN
  scrollTo({top:0,behavior:'smooth'});huntSay()}
 const huntLine=()=>{const w=BY[hunt.ids[hunt.i]];return {th:w.th+'อยู่ไหน',rom:w.rom+' yùu nǎi?'}};
 const huntSay=()=>{if(hunt)setTimeout(()=>hunt&&say(huntLine().th),250)};
-function paintHunt(){const el=$('#hunt');if(!hunt){el.hidden=true;return}el.hidden=false;const l=huntLine(),w=BY[hunt.ids[hunt.i]];
- put(el,`${spk(l.th)}<div><small>Find it in the picture: ${hunt.i+1} of ${hunt.ids.length}</small>${listenFirst(l,hunt.help||gets('meaning')||!known(w.id))}${hunt.help||known(w.id)&&gets('meaning')?`<span>${esc(w.en)}</span>`:known(w.id)?'':`<span>New word: ${esc(w.en)}</span>`}</div>${hunt.help||gets('meaning')||!known(w.id)?'':'<button data-act="hunt-help">What’s that?</button>'}<button data-act="hunt-stop">Stop</button>`)}
+function paintHunt(){const el=$('#hunt');if(!hunt){if(!$('#sheet').open)bend=0;el.hidden=true;return}el.hidden=false;const l=huntLine(),w=BY[hunt.ids[hunt.i]];
+ put(el,`${spk(l.th)}<div><small>Find it in the picture: ${hunt.i+1} of ${hunt.ids.length}</small>${listenFirst(l,hunt.help||gets('meaning')||!known(w.id))}${hunt.help||known(w.id)&&gets('meaning')?`<span>${esc(w.en)}</span>`:known(w.id)?'':`<span>New word: ${esc(w.en)}</span>`}</div>${hunt.help||gets('meaning')||!known(w.id)?'':'<button data-act="hunt-help">What’s that?</button>'}<button data-act="hunt-stop">Stop</button>${bendLinks('hunt')}`)}
 function item(id){const w=BY[id];if(!hunt){say(w.th);return toast(`${w.rom}: ${w.en}`)}
  const t=hunt.ids[hunt.i];if(id!==t){hunt.miss++;say(w.th);return toast(`That’s ${w.rom}: ${w.en}. Keep looking.`)}
- const clean=!hunt.miss&&!hunt.help;if(clean){hunt.got++;reward(2);const k=id+'.hear';if(S.cards[k]&&S.cards[k].due<=now())grade(k,R.Good)}
+ const clean=!hunt.miss&&!hunt.help;tried(clean);if(clean){hunt.got++;reward(2);const k=id+'.hear';if(S.cards[k]&&S.cards[k].due<=now())grade(k,R.Good)}
  toast(`Yes! ${w.rom}: ${w.en}`);if(known(id))expose(id,hunt.p);else if(w.isNew)introduce(w,hunt.p);hunt.i++;hunt.miss=hunt.help=0;const h=hunt;const end=h.i>=h.ids.length;if(end)hunt=null;progress('hunt',h.p);
  if(!end){save();render();return setTimeout(huntSay,500)}
  mark('hunt',h.p);if(h.src==='errand'){day().e_hunt=1;reward(15)}save();render();sheet('done','Found them all',`<ul class="tally"><li><strong>${h.got}/${h.ids.length}</strong> found first time</li><li><strong>${h.got*2+(h.src==='errand'?15:0)}</strong> coins earned</li></ul>${qFoot()}`)}
@@ -603,7 +604,7 @@ const spotsIn=p=>SPOTS[p].filter(s=>!(s[5]&&S.own[s[5]]));
 const roomArt=(p,o={})=>`<svg class="room" viewBox="${o.view||'0 0 1000 560'}" role="group" aria-label="${o.label}"><image href="art/${p}-${isNight()?'night':'day'}.webp" width="1000" height="560"/>${thingsIn(p).filter(([i])=>!(o.hide||[]).includes(i)).map(([i,x,y])=>`<g transform="translate(${x} ${y})">${pic(i)}</g>`).join('')}${o.over||''}</svg>`;
 const jobEnd=t=>{const j=job;sheet('done',t,`<ul class="tally"><li><strong>${j.got}/${j.q.length}</strong> right first time</li><li><strong>${j.got*2}</strong> coins earned</li></ul>${qFoot()}`)};
 // The last right answer finishes the job, even if you close the sheet without pressing Next.
-const jobRight=()=>{if(!job.tries){job.got++;reward(2)}if(job.i===job.q.length-1){mark(job.k,job.p);progress(job.k,job.p);render()}save()};
+const jobRight=()=>{tried(!job.tries);if(!job.tries){job.got++;reward(2)}if(job.i===job.q.length-1){mark(job.k,job.p);progress(job.k,job.p);render()}save()};
 const jobNext=()=>{const b=$('[data-act=job-next]');b.focus();b.scrollIntoView({block:'nearest'})};
 const once=(k,p)=>{const f=!S.seen[k];if(f){expose(k,p);save()}return f};
 function startWhere(p){travel(p);const at=shuffle(spotsIn(p)).slice(0,5);job={k:'where',p,q:shuffle(LOST).slice(0,5).map((o,i)=>({o,s:at[i]})),i:0,got:0,tries:0,show:whereCard,first:once('x_where',p)};whereCard()}
@@ -633,11 +634,11 @@ function nextOrder(){if(ord.i>=ord.n){const o=ord;ord=null;return sheet('done','
 const ONE={mangoes:'mango',bunches:'bunch',chillies:'chilli',batteries:'battery',torches:'torch',fish:'fish',sandwiches:'sandwich',loaves:'loaf',potatoes:'potato'};
 const one=en=>en.replace(/\S+(?= of |$)/,w=>ONE[w]||w.replace(/s$/,''));
 const goodWord=g=>WORDS.find(w=>w.th===g.th), goodKnown=g=>{const w=goodWord(g);return w?known(w.id):!!S.seen['g_'+g.id]};
-function paintOrder(){const o=ord;sheet('order',`Order ${o.i+1} of ${o.n}`,`${lineBox(o.who,o.line,{en:o.en||o.done,first:!(o.en||o.done||o.miss)})}${gets('numbers')?`<p class="hint nums">${NUM.slice(0,5).map((x,i)=>`<span><b>${x[1]}</b> ${i+1}</span>`).join('')}</p>`:''}<p class="ask">Fill the basket</p><div class="goods">${SELLS[o.who].map(id=>{const g=GOODS[id],n=o.sel[id]||0;return `<div class="${n?'on':''}"><span><b>${esc(g.en)}</b>${o.done&&n?`<br><small>${esc(g.rom)}, counted in ${esc(g.crom)}</small>`:o.fresh.includes(id)?`<br><small>New: ${esc(g.rom)}</small>`:gets('meaning')?`<br><small>${esc(g.rom)}</small>`:''}</span><button data-act="less" data-id="${id}" aria-label="One fewer ${esc(g.en)}" ${n&&!o.done?'':'disabled'}>−</button><output>${n}</output><button data-act="more" data-id="${id}" aria-label="One more ${esc(g.en)}" ${n<9&&!o.done?'':'disabled'}>+</button></div>`}).join('')}</div>${o.msg?`<p class="${o.done?'good':'err'}" role="status">${esc(o.msg)}</p>`:''}${o.done?'<button class="go" data-act="order-next">Next</button>':`<button class="go" data-act="order-give" ${Object.values(o.sel).some(Boolean)?'':'disabled'}>Hand it over</button>`}`)}
+function paintOrder(){const o=ord;sheet('order',`Order ${o.i+1} of ${o.n}`,`${lineBox(o.who,o.line,{en:o.en||o.done,first:!(o.en||o.done||o.miss)})}${gets('numbers')?`<p class="hint nums">${NUM.slice(0,5).map((x,i)=>`<span><b>${x[1]}</b> ${i+1}</span>`).join('')}</p>`:''}<p class="ask">Fill the basket</p><div class="goods">${SELLS[o.who].map(id=>{const g=GOODS[id],n=o.sel[id]||0;return `<div class="${n?'on':''}"><span><b>${esc(g.en)}</b>${o.done&&n?`<br><small>${esc(g.rom)}, counted in ${esc(g.crom)}</small>`:o.fresh.includes(id)?`<br><small>New: ${esc(g.rom)}</small>`:gets('meaning')?`<br><small>${esc(g.rom)}</small>`:''}</span><button data-act="less" data-id="${id}" aria-label="One fewer ${esc(g.en)}" ${n&&!o.done?'':'disabled'}>−</button><output>${n}</output><button data-act="more" data-id="${id}" aria-label="One more ${esc(g.en)}" ${n<9&&!o.done?'':'disabled'}>+</button></div>`}).join('')}</div>${o.msg?`<p class="${o.done?'good':'err'}" role="status">${esc(o.msg)}</p>`:''}${o.done?'<button class="go" data-act="order-next">Next</button>':`<button class="go" data-act="order-give" ${Object.values(o.sel).some(Boolean)?'':'disabled'}>Hand it over</button>${bendLinks('order')}`}`)}
 const qty=(id,d)=>{const y=$('#body').scrollTop;ord.sel[id]=Math.max(0,Math.min(9,(ord.sel[id]||0)+d));ord.msg='';paintOrder();$('#body').scrollTop=y;$(`#body [data-act=${d>0?'more':'less'}][data-id=${id}]:enabled`)?.focus()};
 function giveOrder(){const o=ord,w=Object.fromEntries(o.want.map(x=>[x.g.id,x.n]));const extra=Object.keys(o.sel).filter(k=>o.sel[k]&&!w[k]),lack=Object.keys(w).filter(k=>!o.sel[k]),num=Object.keys(w).filter(k=>o.sel[k]&&o.sel[k]!==w[k]);
  if(extra.length||lack.length||num.length){o.miss++;o.msg=extra.length?`I didn’t ask for ${GOODS[extra[0]].en}.`:lack.length?'Something is still missing. Listen again.':`Check how many ${GOODS[num[0]].en}.`;if(o.miss>1)o.en=1;paintOrder();return say(o.line.th)}
- const pay=o.miss||o.en?2:4+o.lv*2;reward(pay);o.coins+=pay;o.done=1;o.msg=`Just right. ${pay} coins.`;if(o.i===o.n-1){mark('order',PEOPLE[o.who].place);mark('o_'+o.who,PEOPLE[o.who].place);if(o.src==='errand'){day().e_order=1;reward(15);o.coins+=15}}for(const x of o.want){const w=goodWord(x.g),p=PEOPLE[o.who].place;if(w?.isNew)introduce(w,p);else expose(w?w.id:'g_'+x.g.id,p)}progress('order',o.who);save();render();paintOrder();say('ขอบคุณ')}
+ const pay=o.miss||o.en?2:4+o.lv*2;tried(!o.miss&&!o.en);reward(pay);o.coins+=pay;o.done=1;o.msg=`Just right. ${pay} coins.`;if(o.i===o.n-1){mark('order',PEOPLE[o.who].place);mark('o_'+o.who,PEOPLE[o.who].place);if(o.src==='errand'){day().e_order=1;reward(15);o.coins+=15}}for(const x of o.want){const w=goodWord(x.g),p=PEOPLE[o.who].place;if(w?.isNew)introduce(w,p);else expose(w?w.id:'g_'+x.g.id,p)}progress('order',o.who);save();render();paintOrder();say('ขอบคุณ')}
 
 /* ---------- daily errands: the same three all day, different tomorrow ---------- */
 // A rota: goes through the whole list in a shuffled order, then shuffles again, so everything comes round before anything repeats. The day decides, so every device agrees.
@@ -657,7 +658,7 @@ const isNewHere=()=>settled&&!S.set.lvl&&!Object.keys(S.cards).length&&!Object.k
 let hi={};
 function helloSheet(again){if(again!==1)hi={sp:S.set.lvl?spLevel():0,rd:S.set.lvl?rdLevel():0};const y=$('#body').scrollTop,pick=(k,i,n,t)=>`<button data-act="hello-pick" data-k="${k}" data-v="${i+1}" aria-pressed="${hi[k]===i+1}" class="${hi[k]===i+1?'yes':''}"><b>${i+1}. ${n}</b><small>“${t}”</small></button>`;
  sheet('hello','Your level',`<h3>How much Thai do you speak?</h3><div class="opts one lv">${SPEAKS.map(x=>x.th&&S.set.me==='f'?{...x,...(([th,rom])=>({th,rom}))(asShe(x.th,x.rom))}:x).map((x,i)=>`<div>${pick('sp',i,x.n,x.say)}${x.th?`<p>${spk(x.th,0,x.rom)}<span>Such as <b>${esc(x.rom)}</b><br>${esc(x.en)}</span></p>`:''}</div>`).join('')}</div><h3>How much Thai script do you read?</h3><div class="opts one">${READS5.map((x,i)=>pick('rd',i,...x)).join('')}</div><h3>How do you speak?</h3><div class="ways">${wayPick()}</div><button class="go" data-act="hello-go" ${hi.sp?'':'disabled'}>${isNewHere()?'Start':'Save'}</button>`);if(again===1)$('#body').scrollTop=y}
-function helloGo(){const first=isNewHere(),was=S.set.lvl?spLevel():0,wasRead=S.set.lvl?rdLevel():0;S.set={...S.set,sp:hi.sp,lvl:OLDLVL[hi.sp],...hi.rd&&{rd:hi.rd},...!was&&S.set.rate===.85&&GETS.rate[hi.sp-1]&&{rate:GETS.rate[hi.sp-1]},t:now()};if(hi.sp===1)for(const w of unsorted())S.sort[w.id]={v:'new',t:1}; // t:1, so an answer you gave yourself on another device wins
+function helloGo(){const first=isNewHere(),was=S.set.lvl?spLevel():0,wasRead=S.set.lvl?rdLevel():0;newLevel(hi);if(hi.sp===1)for(const w of unsorted())S.sort[w.id]={v:'new',t:1}; // t:1, so an answer you gave yourself on another device wins
  if(hi.rd>2&&hi.rd>wasRead)for(const l of LETTERS)if(!knows(l.c))S.gr[l.c]={...S.gr[l.c],ok:3,met:1,kept:1,t:now()};
  save();render();if(!first){closeSheet();return toast(was===1&&hi.sp>1&&unsorted().length?'Saved. If you’d like to check which words you already know, it’s in the Menu.':'Saved. New conversations will follow it.')}
  const go=(a,t)=>`<button class="go" data-act="${a}">${t}</button>`,or=(a,t)=>`<button class="soft wide" data-act="${a}">${t}</button>`;
@@ -748,7 +749,7 @@ const breakdown=w=>`<div class="bits">${[...w.th].map(c=>LETTERS.find(l=>l.c===c
 // "back" and "fit" have no schedule of their own: a miss makes the word come round sooner, and it doesn't count towards watering.
 const PSEUDO=new Set(['back','fit','lword']);
 // self: you marked yourself. Those pay for having a go, whatever you say, so there is nothing to gain by being kind to yourself.
-function score(k,r,self){const [id,s]=parts(k);if(!PSEUDO.has(s))grade(k,r);else if(r<R.Good&&s!=='lword')grade(id+'.hear',r);ses.seen++;if(SYM.has(s))climb(id,s,r>=R.Good);
+function score(k,r,self){const [id,s]=parts(k);if(!ses.again[k])triedCard(k,r>=R.Good);if(!PSEUDO.has(s))grade(k,r);else if(r<R.Good&&s!=='lword')grade(id+'.hear',r);ses.seen++;if(SYM.has(s))climb(id,s,r>=R.Good);
  if(self?!ses.again[k]:r>=R.Good){const c=ses.les?1:{lwrite:4,say:3}[s]||2;ses.coins+=c;reward(c)}
  if(r>=R.Good){ses.right++;if(s==='letter'&&!ses.les){const was=knows(id);addOk(id);if(!was&&knows(id))S.gr[id].first=today();if(!was&&knows(id))progress('letter')}}
  else if(!ses.again[k]){ses.again[k]=1;ses.q.push(k)}
@@ -839,7 +840,7 @@ const keptChats=()=>{try{return Object.fromEntries(Object.entries(JSON.parse(loc
 const keptChat=id=>{const c=keptChats()[talkOf(id)?.who];return c?.id===id?c:null};
 const KEEPCHATS=8, CHATSIZE=5e4;
 function putChats(l){try{localStorage.setItem(chatBox(),JSON.stringify(Object.fromEntries(Object.entries(l).sort((a,b)=>b[1].t-a[1].t).slice(0,KEEPCHATS))));return true}catch{return false}}
-function keepChat(c){if(!c?.msgs.some(m=>m.who==='me'))return false;const {id,at,fresh,msgs,used,heard,done,hinted,given,draft}=c,o={id,at,fresh,msgs,used,heard,done,hinted,given,draft,t:now()};return JSON.stringify(o).length<CHATSIZE&&putChats({...keptChats(),[talkOf(id).who]:o})}
+function keepChat(c){if(!c?.msgs.some(m=>m.who==='me'))return false;const {id,at,fresh,msgs,used,heard,done,hinted,given,draft,bend}=c,o={id,at,fresh,msgs,used,heard,done,hinted,given,draft,bend,t:now()};return JSON.stringify(o).length<CHATSIZE&&putChats({...keptChats(),[talkOf(id).who]:o})}
 function dropChat(c){const l=keptChats(),w=talkOf(c.id).who;if(l[w]?.at===c.at){delete l[w];putChats(l)}}
 function carryOn(id){const k=keptChat(id),t=talkOf(id);if(!k)return startTalk(id);if(!t.open)return bringFirst(t.title,()=>carryOn(id));if(chat?.at!==k.at||chat.id!==id)chat={...k,busy:false};const m=chat.msgs.at(-1);if(m.who==='me'&&!chat.busy)chat.err||='Your last line is saved, but the answer didn’t arrive.';paintChat();if(m.who==='v')say(m.th)}
 EXTRA['talk-on']=b=>carryOn(b.dataset.id);
@@ -847,7 +848,7 @@ function startTalk(id,go,free){if(!go&&!free&&easyFor(id)&&!(sample&&keptChat(id
  const k=!go&&keptChat(id),h=k&&Math.floor((now()-k.t)/36e5);if(k)return sheet('before',t.title,`<p class="lead">You’re part-way through this chat with ${esc(PEOPLE[t.who].name)}. You left it ${h?`${h} hour${h>1?'s':''} ago`:'a short while ago'}, and it’s saved on this device for a day.</p><p class="goal">Your goal: ${esc(t.goal)}</p><button class="go" data-act="talk-on" data-id="${id}">Carry on where you left off</button><button class="soft wide" data-act="${easyFor(id)&&!free?'easy-go':'talk-now'}" data-id="${id}">Start again from the beginning</button>`);
  if(!go)return sheet('before',t.title,`<p class="lead">${esc(ROLES[id].you)}</p><p class="goal">Your goal: ${esc(t.goal)}</p>${S.set.me?'':`<div class="ways"><h3>How do you speak?</h3>${wayPick()}</div>`}${howTo(t)}
  ${un.length?`<h3>${un.length===1?'A word':'Words'} you’ll need and haven’t met yet</h3><div class="wlist">${un.map(w=>`<div>${spk(BY[w].th)}<span><span class="rom sm">${hy(BY[w])}</span><br>${esc(BY[w].en)}</span></div>`).join('')}</div><button class="go" data-act="meet-for" data-id="${id}">Learn ${un.length===1?'it':'them'} first</button><button class="soft wide" data-act="talk-now" data-id="${id}">Go straight in</button>`:`<button class="go" data-act="talk-now" data-id="${id}">Start the conversation</button>`}`);
- chat={id,at:now(),fresh:un,msgs:[{who:'v',...t.open}],busy:false,done:false,used:[],heard:!S.set.subs,draft:''};paintChat();say(t.open.th)}
+ chat={id,at:now(),bend,fresh:un,msgs:[{who:'v',...t.open}],busy:false,done:false,used:[],heard:!S.set.subs,draft:''};paintChat();say(t.open.th)}
 // What to give another chance: corrections Claude was sure of and words saved from a line, until each has been reviewed three times.
 const newer=(o,skill,ok)=>Object.keys(o).filter(k=>!o[k].gone&&ok(o[k])&&(S.cards[k+'.'+skill]?.reps||0)<3).sort((a,b)=>o[b].t-o[a].t).slice(0,3).map(k=>o[k]);
 const recentFixes=()=>newer(S.fixes,'fix',f=>!f.unsure), recentMine=()=>newer(S.mine,'say',()=>true);
@@ -907,17 +908,17 @@ const howTo=t=>{const n=esc(PEOPLE[t.who].name);return `<div class="brief"><p><b
 const c_hint=t=>{const h=chat.hinted;return !h||chat.busy||h.n!==chat.msgs.length?'':`<div class="nudge" role="status">${esc(PEOPLE[t.who].name)} looks a little puzzled. ${h.open?`<b>${esc(h.hint)}</b>`:'<button class="link" data-act="puzzle">Why?</button>'}</div>`};
 EXTRA.puzzle=()=>{chat.draft=$('#line')?.value||'';chat.hinted.open=1;paintChat()};
 // at: the line you just asked something about (-1 for the subtitles). Unless it’s the newest, stay there instead of jumping to the end.
-function paintChat(at){const stay=at<chat.msgs.length-1&&$('#body').scrollTop;const t=TALKS.find(x=>x.id===chat.id),noAudio=!canSpeak()||audioFailed;
+function paintChat(at){bend=chat.bend||0;const stay=at<chat.msgs.length-1&&$('#body').scrollTop;const t=TALKS.find(x=>x.id===chat.id),noAudio=!canSpeak()||audioFailed;
  const bub=(m,i)=>m.who==='me'?`<div class="me"><p>${esc(m.text)}</p>${(m.hit||[]).map(h=>`<small>You used ${esc(BY[h].rom)}</small>`).join('')}</div>`:
  `<div class="them">${FACE(t.who)}<div><div class="lines">${spk(m.th)}${subs(m,m.show?.rom)}</div>${m.show?.th?`<p lang="th" class="th">${esc(m.th)}</p>`:''}${m.show?.en||gets('en')?`<p>${esc(m.en)||'No English came with this line. Tap a word for its meaning.'}</p>`:''}<div class="peeks">${[['rom','Sounds'],['th','Thai script'],['en','English']].filter(([k])=>!m.show?.[k]&&!(k==='en'&&gets('en'))&&!(k==='rom'&&(noAudio||S.set.subs))).map(([k,l])=>`<button data-act="show" data-i="${i}" data-k="${k}">${l}</button>`).join('')}<button data-act="tutor" data-i="${i}">${m.flag?'On tutor list':'Check with tutor'}</button></div></div></div>`;
  const said=chat.msgs.some(m=>m.who==='me');
  sheet('chat',t.title,`<details class="how"><summary>How this works</summary>${howTo(t)}</details><p class="goal">${esc(ROLES[t.id].you)} Your goal: ${esc(t.goal)}</p><p class="hint">Try to use these words in Thai as you go:</p><div class="chips">${t.words.map(w=>`<span class="${chat.used.includes(w)?'yes':''}">${esc(chat.used.includes(w)?BY[w].rom:BY[w].en)}</span>`).join('')}</div>${subBtn()}<div class="log">${chat.msgs.map(bub).join('')}${chat.busy?`<div class="them">${FACE(t.who)}<div><p class="hint">Thinking…</p></div></div>`:''}</div>
  ${chat.err?`<p class="err" role="alert">${esc(chat.err)}</p><button class="soft wide" data-act="retry">Try again</button>`:''}
- ${chat.done?'<button class="go" data-act="debrief">See your feedback</button>':sample?`${chat.copied&&!chat.busy?`<p class="nudge" role="status">That looked like a translation of ${esc(PEOPLE[t.who].name)}’s line. Give your own answer instead, as if you were there.</p>`:''}${c_hint(t)}<p class="turn" id="turn"><b>${chat.busy?'':`Your turn: answer ${esc(PEOPLE[t.who].name)} in Thai.`}</b> <span>${said?`Goal: ${esc(t.goal)}`:`Idea: ${esc(ROLES[t.id].idea)}`}</span></p><div class="say"><input id="line" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your answer in Thai" aria-label="Your answer in Thai" aria-describedby="turn" value="${esc(chat.draft)}" ${chat.busy?'disabled':''}>${chat.busy?micBtn('line').replace('<button','<button disabled'):micBtn('line')}<button class="yes" data-act="send" ${chat.busy?'disabled':''}>Say it</button></div><div id="help">${helpBox()}</div>${said&&!chat.busy?'<button class="soft wide" data-act="debrief">Finish and get feedback</button>':''}`:`<p class="hint">Replying needs Claude, which isn’t connected in this view.</p>${qStep()?.id===t.id||taleStep()?.id===t.id?'<button class="soft wide" data-act="talk-skip">Skip this chat for now</button>':''}`}`);
+ ${chat.done?'<button class="go" data-act="debrief">See your feedback</button>':sample?`${chat.copied&&!chat.busy?`<p class="nudge" role="status">That looked like a translation of ${esc(PEOPLE[t.who].name)}’s line. Give your own answer instead, as if you were there.</p>`:''}${c_hint(t)}<p class="turn" id="turn"><b>${chat.busy?'':`Your turn: answer ${esc(PEOPLE[t.who].name)} in Thai.`}</b> <span>${said?`Goal: ${esc(t.goal)}`:`Idea: ${esc(ROLES[t.id].idea)}`}</span></p><div class="say"><input id="line" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your answer in Thai" aria-label="Your answer in Thai" aria-describedby="turn" value="${esc(chat.draft)}" ${chat.busy?'disabled':''}>${chat.busy?micBtn('line').replace('<button','<button disabled'):micBtn('line')}<button class="yes" data-act="send" ${chat.busy?'disabled':''}>Say it</button></div><div id="help">${helpBox()}</div>${said&&!chat.busy?'<button class="soft wide" data-act="debrief">Finish and get feedback</button>':''}${chat.busy?'':bendLinks('chat')}`:`<p class="hint">Replying needs Claude, which isn’t connected in this view.</p>${qStep()?.id===t.id||taleStep()?.id===t.id?'<button class="soft wide" data-act="talk-skip">Skip this chat for now</button>':''}`}`);
  if(stay!==false){$('#body').scrollTop=stay;return void $(at<0?'#body [data-act=subs]':`#body .peeks [data-i="${at}"]`)?.focus({preventScroll:true})}
  $('#body').scrollTop=1e6;if(!chat.busy&&!chat.done&&matchMedia('(hover:hover)').matches)$('#line')?.focus()}
 // Counts a finished conversation: coins, today's challenge and the stories.
-function countTalk(c,t){const heard=c.msgs.filter(m=>m.who==='v'&&!m.show?.rom&&!m.show?.en&&!m.show?.th).length,pay=20+c.used.length*5+(canSpeak()&&c.heard?heard*2:0);reward(pay);dropChat(c);S.talks[t.id]={...S.talks[t.id],n:(S.talks[t.id]?.n||0)+1,t:now()};bump('talk');mark('talk',talkAt(t));progress('talk',t.id);save();return pay}
+function countTalk(c,t){const heard=c.msgs.filter(m=>m.who==='v'&&!m.show?.rom&&!m.show?.en&&!m.show?.th).length,pay=20+c.used.length*5+(canSpeak()&&c.heard?heard*2:0);reward(pay);dropChat(c);S.talks[t.id]={...S.talks[t.id],n:(S.talks[t.id]?.n||0)+1,t:now()};if(c.at>0)S.x['moves.left']={n:0,at:c.at,t:now()};bump('talk');mark('talk',talkAt(t));progress('talk',t.id);save();return pay}
 async function debrief(){const c=chat,t=TALKS.find(x=>x.id===c.id),here=()=>chat===c&&screen==='look'&&$('#sheet').open,away=(pay,more)=>{if(chat===c)chat=null;render();toast(`${pay} coins for your chat with ${PEOPLE[t.who].name}.${more}`)};sheet('look','Looking back at your chat','<p class="lead">Finding the one or two changes that would help most…</p>');
  try{const r=await sample.json(`A learner of Thai has just finished this role-play. Goal: ${t.goal}
 ${c.msgs.map(m=>m.who==='v'?`VILLAGER: ${m.th}`:`LEARNER: ${m.text}`).join('\n')}
@@ -1088,7 +1089,7 @@ function signsPlay(pool,again){drill({id:'signs',title:'Read the sign',items:sig
  card:s=>({ask:'What does this sign say?',body:`${signBoard(s)}<p class="hint">Say it to yourself first. Tap a symbol to hear it.</p>${signBits(s)}`,opts:[[`<b>${esc(s.rom)}</b>`,1],...s.no.map(x=>[`<b>${esc(x)}</b>`,0])]}),
  miss:()=>'<p class="note">Not that one. Tap the symbols under the sign and put the sounds together.</p>',
  after:s=>`<div class="ex">${spk(s.th)}<div>${tapLine(s)}${esc(s.en.replace(/^./,c=>c.toUpperCase()))}<br>${unsure(s)}</div></div>`,
- score:(s,first)=>{const g=signLog(s);setKeep('signs.'+s.th,{ok:(g.ok||0)+(first?1:0),n:(g.n||0)+1});say(s.th)},
+ score:(s,first)=>{tried(first,'r');const g=signLog(s);setKeep('signs.'+s.th,{ok:(g.ok||0)+(first?1:0),n:(g.n||0)+1});say(s.th)},
  done:()=>{const x=signsNext();return x?`<p class="lead">${signsMore(x)}</p><button class="soft wide" data-act="letter-next">Learn the next symbol</button>`:''}})}
 function signsStart(){const pool=signs().filter(signOk);if(pool.length)return signsPlay(pool,signsStart);const x=signsNext();
  sheet('signs','Read the sign',x?`<p class="lead">Signs here use only symbols you’ve learnt, so there’s nothing to guess at. You’re ${signCount(x.syms.length,'symbol')} away from your first one.</p><div class="card"><p class="note">${x.syms.length===1?'This one opens it':'These open it'}</p><div class="signneed">${x.syms.map(signGlyph).join('')}</div><p class="note">Each lesson takes a couple of minutes.</p></div><button class="go" data-act="letter-next">Learn the next symbol</button><button class="soft wide" data-act="practice">Back</button>`:'<p class="lead">There are no signs to read just now.</p><button class="soft wide" data-act="practice">Back</button>')}
@@ -2457,11 +2458,11 @@ function sceneNext(){const l=sceneSet().lines[sc.i];if(!l)return sceneEnd();if(l
  sc.turn=l;sc.slips=0;sc.o=shuffle([[l[1],1],l[2],l[3]].slice(0,gets('choices')).map(([x,why])=>({l:sceneMine(x),ok:why===1,why})));scenePaint();steady('[data-act=scene-pick]')}
 const sceneBub=({who,l},open)=>who==='me'?`<div class="me sc-me"><div class="lines">${spk(l.th)}${tapLine(l)}</div><small>${esc(l.en)}</small>${unsure(l)}</div>`:`<div class="them">${FACE(who)}<div><b class="rwho">${esc(PEOPLE[who].name)}</b><div class="lines">${spk(l.th)}${S.set.subs||silent()?subs(l,open):`<div class="lf"><button class="link" data-act="show-line" data-th="${esc(l.th)}">Show the words</button><div hidden>${tapLine(l)}</div></div>`}</div>${gets('en')?`<p>${esc(l.en)}</p>`:`<div class="peeks"><button data-act="flip" data-t="${esc(l.en)}">English</button></div>`}${unsure(l)}</div></div>`;
 function scenePaint(){const t=sceneSet(),q=sc.turn;
- sheet('scene',t.title,`<div class="log">${sc.log.map(x=>sceneBub(x)).join('')}</div>${q?`<div class="sc-turn"><p class="ask">${esc(q[0])}</p><div class="opts one">${sc.o.map((o,i)=>`<button data-act="scene-pick" data-i="${i}" data-ok="${o.ok?1:0}"><b>${esc(o.l.rom)}</b><small ${gets('en')?'':'hidden'}>${esc(o.l.en)}</small></button>`).join('')}</div><div id="after" role="status"></div></div>`:'<button class="go" data-act="scene-next">Carry on</button>'}`);
+ sheet('scene',t.title,`<div class="log">${sc.log.map(x=>sceneBub(x)).join('')}</div>${q?`<div class="sc-turn"><p class="ask">${esc(q[0])}</p><div class="opts one">${sc.o.map((o,i)=>`<button data-act="scene-pick" data-i="${i}" data-ok="${o.ok?1:0}"><b>${esc(o.l.rom)}</b><small ${gets('en')?'':'hidden'}>${esc(o.l.en)}</small></button>`).join('')}</div><div id="after" role="status"></div>${bendLinks('scene')}</div>`:'<button class="go" data-act="scene-next">Carry on</button>'}`);
  const b=$('#body');b.scrollTop=q?Math.max(0,b.querySelector('.sc-turn').offsetTop-b.offsetTop-190):1e6;if(!q)$('#body [data-act=scene-next]').focus({preventScroll:true})}
 function scenePick(b){const o=sc.o[b.dataset.i];if(!sc.turn)return;say(o.l.th);
  if(!o.ok){sc.slips++;b.disabled=true;b.classList.add('no');b.querySelector('small').hidden=false;$('#after').innerHTML=`<p class="note">${esc(o.why)}</p>`;return showAfter()}
- sc.turns++;if(!sc.slips)sc.right++;sc.log.push({who:'me',l:o.l});sc.turn=null;sc.i++;scenePaint()}
+ sc.turns++;tried(!sc.slips);if(!sc.slips)sc.right++;sc.log.push({who:'me',l:o.l});sc.turn=null;sc.i++;scenePaint()}
 function sceneEnd(){const first=!keep('cafe.scene')[sc.id],pay=5+sc.right*2;reward(pay);bump('drill');setKeep('cafe.scene',{[sc.id]:now()});if(first)progress('scene',sc.id);else goalTick('drill');save();render();
  sheet('done','That went well',`<ul class="tally"><li><strong>${sc.right} of ${sc.turns}</strong> right first time</li><li><strong>${pay}</strong> coins earned</li></ul><button class="soft wide" data-act="scene-go" data-id="${sc.id}">Play it again</button>${qFoot()}`)}
 function sceneList(){const d=keep('cafe.scene'),l=CAFE.eps.filter(e=>d[e.id]);
@@ -2548,11 +2549,11 @@ function easyPaint(){const t=talkOf(ez.id),l=ezWant(),name=esc(PEOPLE[t.who].nam
   :ez.at==='hear'?`<p class="ask">That’s it. Listen, and say it with the voice.</p><div class="card"><div class="lines mid">${spk(l.th)}${tapLine(l)}</div><p>${esc(l.en)}</p>${unsure(ezRow()[ez.k?'b':'a'])}</div><button class="go" data-act="easy-hide">Now say it from memory</button>`
   :ez.at==='say'?`<p class="ask">Say this to ${name}, out loud</p><div class="card"><p class="ans">${esc(l.en)}</p></div><button class="go" data-act="easy-show">I’ve said it</button><button class="soft wide" data-act="easy-back">Let me see it again</button>`
   :`<p class="ask">Was it like this?</p><div class="card"><div class="lines mid">${spk(l.th)}${tapLine(l)}</div><p>${esc(l.en)}</p></div><button class="go" data-act="easy-next">Yes, carry on</button><button class="soft wide" data-act="easy-hide">Say it again</button>`;
- sheet('easy',t.title,`<p class="goal">${esc(ROLES[t.id].you)}</p><div class="log">${ez.log.map(x=>x.who==='me'?`<div class="me sc-me"><div class="lines">${spk(x.l.th)}${tapLine(x.l)}</div><small>${esc(x.l.en)}</small></div>`:`<div class="them">${FACE(x.who)}<div><b class="rwho">${name}</b><div class="lines">${spk(x.l.th)}${tapLine(x.l)}</div><p>${esc(x.l.en)}</p>${x.new?unsure(x.l):''}</div></div>`).join('')}</div><div class="ez-turn">${turn}<div id="after" role="status"></div></div>`);
+ sheet('easy',t.title,`<p class="goal">${esc(ROLES[t.id].you)}</p><div class="log">${ez.log.map(x=>x.who==='me'?`<div class="me sc-me"><div class="lines">${spk(x.l.th)}${tapLine(x.l)}</div><small>${esc(x.l.en)}</small></div>`:`<div class="them">${FACE(x.who)}<div><b class="rwho">${name}</b><div class="lines">${spk(x.l.th)}${tapLine(x.l)}</div><p>${esc(x.l.en)}</p>${x.new?unsure(x.l):''}</div></div>`).join('')}</div><div class="ez-turn">${turn}<div id="after" role="status"></div>${bendLinks('easy')}</div>`);
  const b=$('#body');b.scrollTop=1e6;if(ez.at==='pick')steady('[data-act=easy-pick]');else{steady('.ez-turn>button');b.querySelector('.go').focus({preventScroll:true})}}
 function easyPick(b){const [x,ok]=ez.o[+b.dataset.i];if(ez.at!=='pick')return;
  if(!ok){ez.slips++;b.disabled=true;b.classList.add('no');if(x.th)say(x.th);$('#after').innerHTML=`<p class="note">${ez.how===1?`That means “${esc(x.en)}” It doesn’t fit here.`:`Not that one. Look at the English again.`}</p>`;return showAfter()}
- if(!ez.slips)ez.right++;ez.at='hear';easyPaint();say(ezWant().th)}
+ tried(!ez.slips);if(!ez.slips)ez.right++;ez.at='hear';easyPaint();say(ezWant().th)}
 function easyNext(){ez.log.push({who:'me',l:ezWant()});if(ez.k)return easyEnd();const r=ezRow();ez.log.push({who:talkOf(ez.id).who,l:r.v,new:1});ez.k=1;ez.at='pick';easyDeal();easyPaint();say(r.v.th)}
 // Counts as the conversation, for the story, the challenges and your coins. The chat's own words that were in your replies count as met.
 function easyEnd(){const t=talkOf(ez.id),r=ezRow(),used=t.words.filter(w=>(r.a.th+r.b.th).includes(BY[w].th));for(const w of used)if(!known(w))introduce(BY[w],talkAt(t));else expose(w,talkAt(t));
@@ -2560,6 +2561,57 @@ function easyEnd(){const t=talkOf(ez.id),r=ezRow(),used=t.words.filter(w=>(r.a.t
  sheet('done','How it turned out',`<div class="them">${FACE(t.who)}<div><p>${esc(r.end)}</p></div></div><ul class="tally"><li><strong>${e.right} of 2</strong> right first time</li><li><strong>${pay}</strong> coins earned</li></ul>${patOffer(r.p,[r.a,r.b])}${qFoot()}<button class="link ez-more" data-act="easy-go" data-id="${t.id}">Do this one again</button>${sample?` <button class="link ez-more" data-act="easy-free" data-id="${t.id}">Try it as a free chat</button>`:''}`)}
 Object.assign(EXTRA,{'easy-go':b=>easyStart(b.dataset.id,0,b.dataset.asked),'easy-pick':easyPick,'easy-hide':()=>{ez.at='say';easyPaint();hush()},'easy-back':()=>{ez.at='hear';easyPaint();say(ezWant().th)},'easy-show':()=>{ez.at='shown';easyPaint();say(ezWant().th)},'easy-next':easyNext,
  'easy-free':b=>startTalk(b.dataset.id,0,1)});
+/* ---------- moving between levels: how you are getting on, one suggestion at a time, and Easier or Harder for just this turn ---------- */
+// The game never changes your level by itself. It keeps the answers you gave at this level, right first time or not, and offers a move.
+// Saved: moves.s3 is speaking level 3, moves.r2 reading level 2: {from: when you started at it, l:[one row per day and device {k, d, r:'1101…'}]}.
+// moves: {at: when you last answered a suggestion, wait: days to leave you alone, no: {'s+':1}}. moves.left: {n: conversations in a row closed early, at: the last one}.
+const MOVE={up:.85,down:.6,enough:40,days:3,last:30,week:7,no:14,left:2};
+const mvKey=k=>`moves.${k}${k==='s'?spLevel():rdLevel()}`;
+const mvRows=k=>{const x=keep(mvKey(k)),f=(x.from||0).toString(36);return (x.l||[]).filter(r=>r.k.endsWith('.'+f))};
+// ok: right first time. kind: s for speaking and listening, r for reading. Turns made easier or harder don't count.
+function tried(ok,kind='s'){if(bend||ord?.bent&&screen==='order')return;const key=mvKey(kind),x=keep(key),k=`${today()}.${device()}.${(x.from||0).toString(36)}`,l=(x.l||[]).filter(r=>r.k!==k),r=(x.l||[]).find(r=>r.k===k);
+ S.x[key]={...x,l:[...l,{k,d:today(),r:((r?.r||'')+(ok?1:0)).slice(-80)}].slice(-20),t:now()}}
+const READSKILL=new Set(['read','lword']), triedCard=(k,ok)=>{const s=parts(k)[1];tried(ok,SYM.has(s)||READSKILL.has(s)?'r':'s')};
+const ratio=s=>s?[...s].filter(c=>c==='1').length/s.length:0;
+function leftEarly(c){if(!c||c.done||keep('moves.left').at===c.at)return;setKeep('moves.left',{n:(keep('moves.left').n||0)+1,at:c.at})}
+// What to suggest now, or nothing
+function moveFor(){const m=keep('moves');if(!on('moves')||!S.set.lvl||firstOn()||m.at&&now()-m.at<(m.wait||MOVE.week)*DAY)return null;
+ for(const k of ['s','r']){if(k==='r'&&!S.set.rd)continue;const lv=k==='s'?spLevel():rdLevel(),rows=mvRows(k),all=rows.map(r=>r.r).join(''),end=all.slice(-MOVE.last),no=m.no||{};
+  const low=k==='r'?2:1,ready=k==='s'||lv===2&&LETTERS.filter(l=>knows(l.c)).length>=24||lv>2&&LETTERS.every(l=>knows(l.c));
+  if(lv>low&&!no[k+'-']&&(end.length===MOVE.last&&ratio(end)<MOVE.down||k==='s'&&(keep('moves.left').n||0)>=MOVE.left))return {k,to:lv-1,d:'-'};
+  if(lv<5&&(k==='s'||lv>1)&&ready&&!no[k+'+']&&all.length>=MOVE.enough&&new Set(rows.map(r=>r.d)).size>=MOVE.days&&ratio(all)>=MOVE.up)return {k,to:lv+1,d:'+'}}
+ return null}
+const MOVES={'s+':['','','you finish your own replies, and hear a line before you read it','English is hidden until you ask for it, and you answer people in your own words','people use a wider range of everyday words','people talk to you as they would to another Thai person'],
+ 's-':['','you choose what to say from two replies','every line has English under it','people keep to short, common lines','help is only a tap away'],
+ 'r+':['','','','you read whole words, with the sounds a tap away','you read sentences first and check the sounds after','stories come in script only'],
+ 'r-':['','','you practise one symbol at a time','the sounds are a tap away','you can check the sounds and the meaning']};
+const mvName=m=>m.k==='s'?`speaking level ${m.to}, ${SPEAKS[m.to-1].n}`:`reading level ${m.to}, ${READS5[m.to-1][0]}`;
+const moveCard=()=>{const m=moveFor();return m?`<div class="hello mv"><div><strong>${m.d==='+'?`Ready for ${mvName(m)}?`:`Would ${mvName(m)}, suit you better?`}</strong><span>${m.d==='+'?'You’ve been getting most things right first time.':'The last few goes looked like hard work.'} At level ${m.to}, ${MOVES[m.k+m.d][m.to]}. You keep everything you’ve learnt.</span></div><p><button data-act="move-yes">Try it</button><button class="soft" data-act="move-later">Not now</button><button class="link" data-act="move-never">Don’t suggest this again</button></p></div>`:''};
+// Every change of level goes through here. The older setting is written too, for a device with an older copy. A voice speed you chose yourself is left alone.
+function newLevel({sp,rd}){const was=S.set.lvl?spLevel():0,usual=n=>GETS.rate[n-1]||.85,set={...S.set,t:now()};
+ if(sp){Object.assign(set,{sp,lvl:OLDLVL[sp]});if(sp!==was&&S.set.rate===(was?usual(was):.85))set.rate=usual(sp)}
+ const read=rd&&rd!==S.set.rd;if(rd)set.rd=rd;S.set=set;for(const k of [sp&&sp!==was&&'s',read&&'r'])if(k&&(was||k==='r'))S.x[mvKey(k)]={from:now(),l:[],t:now()};if(sp&&sp!==was)S.x['moves.left']={n:0,t:now()}}
+const answered=(wait,o)=>{setKeep('moves',{at:now(),wait,...o});render()};
+Object.assign(EXTRA,{'move-yes':()=>{const m=moveFor();if(!m)return render();newLevel(m.k==='s'?{sp:m.to}:{rd:m.to});answered(MOVE.week);toast(`You’re at ${mvName(m)}. You can change it in the Menu at any time.`)},
+ 'move-later':()=>{answered(MOVE.no);toast('All right. Your level stays as it is.')},'move-never':()=>{const m=moveFor();answered(MOVE.week,m&&{no:{...keep('moves').no,[m.k+m.d]:1}});toast('It won’t be suggested again. You can still change your level in the Menu.')}});
+feature({id:'moves',title:'Level suggestions',about:'Offers a new level when things look too easy or too hard.'});
+
+/* Easier and Harder: this turn only. bend is in src/05b, and goes back to 0 as soon as you leave the activity */
+const BENDS={hunt:['meaning','listen'],scene:['choices','en']};
+const bendTo=lv=>{bend=lv-spLevel()};
+// The next level in that direction that would make a difference here, or 0
+const bendNext=(k,d)=>{const at=playLevel();for(let v=at+d;v>0&&v<6;v+=d)if(BENDS[k].some(g=>GETS[g][v-1]!==GETS[g][at-1]))return v;return 0};
+const chatNext=(d,easy)=>{if(easy){const v=ez.how+d;return v<3?v:sample?3:0}const at=playLevel(),v=at+d;return v>5?0:d<0&&at<=3&&EASY.has(chat.id)?Math.min(2,at):v};
+const orderNext=d=>d<0?ord.lv>1?ord.lv-1:playLevel()>1?1:0:ord.lv<3?ord.lv+1:0;
+const nextFor=(k,d)=>k==='chat'||k==='easy'?chatNext(d,k==='easy'):k==='order'?orderNext(d):bendNext(k,d);
+const bendLinks=k=>`<p class="bend">${[[-1,'Easier'],[1,'Harder']].filter(([d])=>nextFor(k,d)>0).map(([d,t])=>`<button class="link" data-act="bend" data-k="${k}" data-d="${d}">${t}</button>`).join('')}</p>`;
+EXTRA.bend=b=>{const k=b.dataset.k,d=+b.dataset.d,v=nextFor(k,d);if(!v)return;
+ if(k==='hunt'){bendTo(v);render();return huntSay()}
+ if(k==='scene'){bendTo(v);return sceneNext()}
+ if(k==='order'){if(d<0&&ord.lv===1)bendTo(1);else ord.lv=v;ord.bent=1;return nextOrder()}
+ if(k==='easy'){const id=ez.id;bendTo(v);return v<3?easyStart(id,1,1):startTalk(id,1)}
+ chat.draft=$('#line')?.value||'';if(d<0&&playLevel()<=3&&EASY.has(chat.id)){const id=chat.id;keepChat(chat);chat=null;bendTo(v);return easyStart(id,1,1)}
+ chat.bend=v-spLevel();paintChat();toast(d<0?'The next lines will be simpler.':'The next lines will be harder.')};
 /* ---------- how sentences work: one sentence pattern at a time. Meet it, spot it, see the rule, then swap other words in ---------- */
 // The patterns are in data/patterns.js. Saved: keep('pat.done') {by:{id:when}}, and one review card each, S.cards[id+'.pat']. keep('pat.wait') {n}: easy chats since the last new one.
 const patOf=id=>MORE.patterns.find(p=>p.id===id), patDone=id=>!!keep('pat.done').by?.[id];
@@ -2618,7 +2670,7 @@ document.addEventListener('keydown',e=>{const b=e.target.closest?.('g[data-act]'
 document.addEventListener('input',e=>{if(e.target.id==='find')book(e.target.value);if(e.target.id==='line'&&chat)chat.draft=e.target.value});
 document.addEventListener('change',e=>{if(e.target.id==='rate')setS('rate',+e.target.value);if(e.target.id==='signs')setS('signs',e.target.checked);if(e.target.id==='still'){setS('still',e.target.checked);render()}if(e.target.name==='subs')setS('subs',{on:true,hard:'hard'}[e.target.value]||false)});
 const repaint=()=>render();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',repaint);new MutationObserver(repaint).observe(document.documentElement,{attributeFilter:['data-theme']});
-$('#sheet').addEventListener('close',()=>{if($('#sheet').open)return render();if(screen==='chat'&&keepChat(chat))toast('This chat is saved on this device for a day. Open it again to carry on.');stopMic();hush();screen='';render()}); // the news comes a moment late: another sheet may be open by then
+$('#sheet').addEventListener('close',()=>{if($('#sheet').open)return render();if(screen==='chat'&&keepChat(chat)&&(leftEarly(chat),1))toast('This chat is saved on this device for a day. Open it again to carry on.');stopMic();hush();screen='';render()}); // the news comes a moment late: another sheet may be open by then
 setInterval(()=>{if(!$('#sheet').open&&!document.hidden&&!$('#scene').contains(document.activeElement))render()},60000);
 
 /* ---------- start ---------- */

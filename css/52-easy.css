@@ -1,3 +1,5 @@
 .ez-turn{margin-top:8px}.ez-turn .card{padding:12px 14px}.ez-w{font:600 19px/1.35 inherit!important;font-family:inherit!important;font-size:19px!important;line-height:1.35!important;font-weight:600!important;display:inline!important}
 .trio .ez-w{font-size:16px!important}.trio button:has(.ez-w){padding-inline:4px}.ez-gap{font-size:22px;font-weight:600;margin:0 0 6px}.ez-gap i{font-style:normal;display:inline-block;min-width:3em;border-bottom:2px dashed currentColor;margin:0 .3em;text-align:center}
 .pat{font-size:21px;color:var(--thai)}.pat-offer{text-align:center;margin:10px 0}.pat-offer p{margin:0 0 6px}.ez-more{margin:10px 8px 0}
+.bend{text-align:center;margin:12px 0 0}.bend:empty{display:none}.bend .link{margin:0 12px;padding:8px}#hunt .bend{margin:0}#hunt .bend .link{margin:0}
+.hello.mv{flex-wrap:wrap}.hello.mv div{flex-basis:100%}.hello.mv p{margin:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}

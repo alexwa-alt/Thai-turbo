@@ -22,7 +22,8 @@ const GETS={ //    1 2 3 4 5
  choices:         [2,3,3,3,3], // replies to choose from in a scene
  easy:            [1,2,0,0,0], // which easy chat stands in for a free conversation (src/52), where there is one
  rate:            [.75,.75,0,0,0]}; // how fast the voice starts out, unless you've chosen
-const gets=k=>GETS[k][spLevel()-1];
+// bend: levels up or down for the turn you are on, after Easier or Harder (src/53)
+let bend=0;const playLevel=()=>Math.max(1,Math.min(5,spLevel()+bend)), gets=k=>GETS[k][playLevel()-1];
 const COUNT=['','one','two','three','four','five'];
 // Extras that are hard going for somebody with no Thai yet. They stay open to everyone, with a word of warning, and aren't suggested.
 const FROM2=new Set(['fast','small','formal','tell','mission','walk','lessons','who','cafe','inlaws','together','gaps','read','friends']);
@@ -35,6 +36,6 @@ const SPEAKS=[
  {n:'Comfortable',say:'I can chat easily, but I run out of words',th:'มาช้าเพราะรถเสีย',rom:'maa cháa próh ród-sǐa',en:'I’m late because my car broke down.',who:'The learner’s spoken fluency is quite good but their vocabulary is limited, and they can barely read Thai script.'},
  {n:'Advanced',say:'I can talk about most things and want to sound natural',th:'ถ้าหาไม่เจอ โทรมานะ',rom:'tâa hǎa-mâi-joe, toh maa ná',en:'If you can’t find it, give me a call.',who:'The learner speaks Thai fluently and wants to sound more natural.',rule:'- ADVANCED: speak as you would to another Thai person, with natural wording. Do not simplify your words.\n'}];
 const READS5=[['Not yet','I don’t want script at the moment'],['Learning symbols','I’m learning the letters'],['Sounding out','I can read words slowly'],['Reading sentences','I can read a short message'],['Reading freely','I read without thinking about it']];
-const LEVEL=()=>SPEAKS[spLevel()-1];
+const LEVEL=()=>SPEAKS[playLevel()-1];
 // What Claude is told about the learner. Someone who has said they read Thai isn't described as unable to.
 const learnerIs=()=>S.set.rd>3?LEVEL().who.replace(/,? (and they|but they|and|but) (cannot|can barely) read Thai script/,'')+' They can read Thai script.':LEVEL().who;

@@ -23,7 +23,7 @@ document.addEventListener('keydown',e=>{const b=e.target.closest?.('g[data-act]'
 document.addEventListener('input',e=>{if(e.target.id==='find')book(e.target.value);if(e.target.id==='line'&&chat)chat.draft=e.target.value});
 document.addEventListener('change',e=>{if(e.target.id==='rate')setS('rate',+e.target.value);if(e.target.id==='signs')setS('signs',e.target.checked);if(e.target.id==='still'){setS('still',e.target.checked);render()}if(e.target.name==='subs')setS('subs',{on:true,hard:'hard'}[e.target.value]||false)});
 const repaint=()=>render();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',repaint);new MutationObserver(repaint).observe(document.documentElement,{attributeFilter:['data-theme']});
-$('#sheet').addEventListener('close',()=>{if($('#sheet').open)return render();if(screen==='chat'&&keepChat(chat))toast('This chat is saved on this device for a day. Open it again to carry on.');stopMic();hush();screen='';render()}); // the news comes a moment late: another sheet may be open by then
+$('#sheet').addEventListener('close',()=>{if($('#sheet').open)return render();if(screen==='chat'&&keepChat(chat)&&(leftEarly(chat),1))toast('This chat is saved on this device for a day. Open it again to carry on.');stopMic();hush();screen='';render()}); // the news comes a moment late: another sheet may be open by then
 setInterval(()=>{if(!$('#sheet').open&&!document.hidden&&!$('#scene').contains(document.activeElement))render()},60000);
 
 /* ---------- start ---------- */

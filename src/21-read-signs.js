@@ -17,7 +17,7 @@ function signsPlay(pool,again){drill({id:'signs',title:'Read the sign',items:sig
  card:s=>({ask:'What does this sign say?',body:`${signBoard(s)}<p class="hint">Say it to yourself first. Tap a symbol to hear it.</p>${signBits(s)}`,opts:[[`<b>${esc(s.rom)}</b>`,1],...s.no.map(x=>[`<b>${esc(x)}</b>`,0])]}),
  miss:()=>'<p class="note">Not that one. Tap the symbols under the sign and put the sounds together.</p>',
  after:s=>`<div class="ex">${spk(s.th)}<div>${tapLine(s)}${esc(s.en.replace(/^./,c=>c.toUpperCase()))}<br>${unsure(s)}</div></div>`,
- score:(s,first)=>{const g=signLog(s);setKeep('signs.'+s.th,{ok:(g.ok||0)+(first?1:0),n:(g.n||0)+1});say(s.th)},
+ score:(s,first)=>{tried(first,'r');const g=signLog(s);setKeep('signs.'+s.th,{ok:(g.ok||0)+(first?1:0),n:(g.n||0)+1});say(s.th)},
  done:()=>{const x=signsNext();return x?`<p class="lead">${signsMore(x)}</p><button class="soft wide" data-act="letter-next">Learn the next symbol</button>`:''}})}
 function signsStart(){const pool=signs().filter(signOk);if(pool.length)return signsPlay(pool,signsStart);const x=signsNext();
  sheet('signs','Read the sign',x?`<p class="lead">Signs here use only symbols you’ve learnt, so there’s nothing to guess at. You’re ${signCount(x.syms.length,'symbol')} away from your first one.</p><div class="card"><p class="note">${x.syms.length===1?'This one opens it':'These open it'}</p><div class="signneed">${x.syms.map(signGlyph).join('')}</div><p class="note">Each lesson takes a couple of minutes.</p></div><button class="go" data-act="letter-next">Learn the next symbol</button><button class="soft wide" data-act="practice">Back</button>`:'<p class="lead">There are no signs to read just now.</p><button class="soft wide" data-act="practice">Back</button>')}
