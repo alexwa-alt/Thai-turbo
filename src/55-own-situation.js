@@ -113,7 +113,7 @@ function ownAnswer(){const v=$('#ownline')?.value.trim();if(!v||os.at!=='say')re
  // “mâi ao” has “ao” in it and means the opposite
  ownSaid(has(a)&&!longer&&(no(v,v)?no(a.th,a.rom):true)?'That’s it.':`You said “${v}”. That may work too. Here’s the answer from this scene.`)}
 function ownNext(){const q=os.q[os.i];os.log=[...os.log,{l:q.l},{me:1,l:os.t.say[q.say]}].slice(-4);if(++os.i<os.q.length)return ownTurn();ownEnd()}
-function ownEnd(){const {t,right,q,miss}=os;os=null;repAdd({id:t.id,n:[],...miss&&{miss}});for(const x of [...t.hear,...t.say]){const w=WORDS.find(w=>w.th===x.th);if(w)known(w.id)?expose(w.id,talkAt(t)):introduce(w,talkAt(t))}
+function ownEnd(){const {t,right,q,miss}=os;os=null;repAdd({id:t.id,listen:1,n:[],...miss&&{miss}});for(const x of [...t.hear,...t.say]){const w=WORDS.find(w=>w.th===x.th);if(w)known(w.id)?expose(w.id,talkAt(t)):introduce(w,talkAt(t))}
  const pay=countTalk({id:t.id,at:-1,msgs:[],used:[],heard:0},t);render();
  sheet('done','How it turned out',`<div class="them">${FACE(t.who)}<div><p>${esc(t.end||'You got what you came for.')}</p></div></div><ul class="tally"><li><strong>${right} of ${q.length}</strong> words caught first time</li><li><strong>${pay}</strong> coins earned</li></ul><h3>Keep these for the real thing</h3>${ownList([...t.hear,...t.say],1)}<button class="go" data-act="own-play" data-id="${t.id}">Go through it again</button>${qFoot()}`)}
 
