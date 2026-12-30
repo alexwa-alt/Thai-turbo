@@ -26,6 +26,10 @@ button.spk,button.mic,#hunt .spk{background:var(--lotus) center/100% 100%;color:
 .say button:last-child:not(.mic){--bi:var(--lacg);border-image:var(--bi) 18 fill/18px stretch;color:var(--cream);background:none}
 .say input,.find{border:1px solid transparent;border-radius:0;border-image:var(--plain) 13 fill/13px stretch;padding:8px 18px}
 
+/* A green button on its own is lacquer, like the main ones. Stitched cloth only suits tiles, where the pattern repeats: stretched, its threads turn into wide bands. */
+button:is(.yes,.no):not(.w,.link,#story>*){border-image:var(--bi) 15 fill/15px round}
+button.yes:not([aria-pressed],.w,.link,:is(.opts,.todo,.days,.rows,.talks,.grid,.lets,.row2,.row3) *,#story>*){--bi:var(--lacg);border-image:var(--bi) 18 fill/18px stretch;color:var(--cream);padding-inline:20px}
+
 /* gilded paper panels */
 .q,#story,#visit,#quest,.cards button{border:1px solid transparent;border-radius:0;outline:0;background:none;border-image:var(--frame) 30 fill/30px round}
 #story,#visit,#quest{padding:22px 26px 16px}#visit{padding-bottom:24px}

@@ -3949,6 +3949,10 @@ dtrùad-sòhb|ตรวจสอบ|check; inspect (formal)
 nág-ban-chee|นักบัญชี|accountant
 laan|ลาน|open ground; yard
 chǒei-chǒei|เฉยๆ|nothing special; just so-so
+doh-nád|โดนัท|donut; also the cat’s name in “Where’s Donut?”
+fút-bohn|ฟุตบอล|football
+sôhn-hǎa|ซ่อนหา|hide-and-seek
+ròhk|หรอก|(softens a “no”: not really, don’t worry)
 `);
 // CONTENT ONLY. Grammar Quests: each teaches one way of building a sentence, with less help as it goes on. src/58-grammar-quests.js runs them.
 // title, sub ("Learn how to..."), can: what you can say by the end. pat: the pattern in data/patterns.js that brings it back in reviews. shape: what stays at the top of the screen, by name.
