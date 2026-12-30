@@ -40,7 +40,7 @@ function loopTwist(L,lv){const t=L.twist,ride=L.play.at?loopRounds(L,L.play,lv):
 const loopMissed=()=>Object.entries(keep('loop.miss')).filter(([,id])=>id&&loopOf(id)).slice(0,2);
 const loopTurns=(id,lv)=>{const L=loopOf(id),n=Math.min(lv,2)-1;return [...L.warm?loopWarm(L,lv):[],...loopRounds(L,L.play,lv),...L.twist.t.map(x=>({...x,k:'play',r:x,o:x.o?.[n],who:L.twist.who,see:x.look}))].filter(t=>t.k==='play'&&t.q&&t.o&&!t.any)};
 function loopSecond(){const l=loopMissed().map(([th,id])=>{for(const lv of [loopLv(),1,2,3]){const t=loopTurns(id,lv).find(t=>t.q.th===th);if(t)return {...t,p:t.p?.kind==='ride'?null:t.p,from:id,second:1,mem:null,done:t.done}}}).filter(Boolean);
- return l.length?[{k:'outro',note:l.length>1?'Two questions caught you out earlier. Here they are again.':'One question caught you out earlier. Here it is again.',art:l[0].art,who:l[0].who,p:l[0].p,i:l[0].i,of:l[0].of,second:1},...l]:[]}
+ return l.length?[{k:'outro',note:l.length>1?'Two questions caught you out earlier. Here they are again.':'One question caught you out earlier. Here it is again.',art:l[0].art,who:l[0].who,r:l[0].r,p:l[0].p,i:l[0].i,of:l[0].of,second:1},...l]:[]}
 const LOOPMAKE={words:loopWords,join:loopJoin,twist:loopTwist};
 
 // words and join run on without a stop. go: past the choice of talking first

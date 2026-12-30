@@ -10,6 +10,8 @@ run(async({open,ok})=>{
   await p.click('#sheet [data-act=loop-pick][data-ok="0"]');await p.click('#sheet [data-act=loop-pick][data-ok="1"]');ok('missed again, so it stays, with its own lesson',await ev(th=>keep('loop.miss')[th]==='p_key',th));
   await ev(()=>loopOpen('p_leak','twist'));await p.click('#sheet [data-act=loop-next]');await p.click('#sheet [data-act=loop-pick][data-ok="1"]');ok('right, so it goes',await ev(th=>!keep('loop.miss')[th],th));
   ok('and the next part opens as usual',await ev(()=>{loopOpen('p_leak','twist');return !lp.l[0].second}));
+  // whichever question it is, its pictures can be drawn
+  ok('every one can be drawn again',await ev(()=>{const bad=[];for(const id in MORE.loops)for(const l of [1,2,3])for(const t of loopTurns(id,l)){S.x['loop.miss']={[t.q.th]:id};try{loopOpen('p_leak','twist');loopNext()}catch(e){bad.push(id+l+t.q.rom+e.message)}}S.x['loop.miss']={};closeSheet();return bad.join()})==='');
   // more than two: only two at a time, whichever lesson they're from
   ok('two at most, and one line before them',await ev(()=>{for(const id of ['p_key','p_card','p_rash'])setKeep('loop.miss',{[loopTurns(id,loopLv())[0].q.th]:id});return loopSecond().length})===3);
   ok('and they leave what is remembered alone',!await ev(()=>{const x=Object.keys(MORE.loops).map(id=>{loopTurns(id,1).forEach(t=>setKeep('loop.miss',{[t.q.th]:id}));return id});return x.some(()=>loopSecond().some(t=>t.mem))}));
