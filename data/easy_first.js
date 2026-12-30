@@ -109,7 +109,7 @@ you|Doctor Ploi reads her notes back to you, to check. You’re very itchy, and 
 ?|ในข้าวต้มมีไข่หรือมีกุ้งคะ|nai kâaw-dtôm mee kài rǔe mee gûng khá?|Was there egg or shrimp in the porridge?
 +|มีกุ้งครับ|mee gûng khráb|There was shrimp.
 -|มีไข่ครับ|mee kài khráb|There was egg.
-!|She turns back a page, and looks at the word “shrimp”.
+!|There was, but it isn’t the egg that’s itching. She turns back a page, and looks at the word “shrimp”.
 kwaai|3|kwaai rua c_pang c_maibpenrai c_laewalready
 you|You’re the farmer whose vegetables were eaten. You don’t mind that so much, but the fence is broken as well.
 ?|ควายกินผัก ขอโทษนะ|kwaai gin pàg. kǒh-tôhd ná|The buffalo ate your vegetables. Sorry.

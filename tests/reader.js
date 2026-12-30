@@ -14,7 +14,7 @@ run(async({open,ok})=>{
   await p.click('[data-act=practice]');await g.act('feat','[data-id=read]');await p.waitForSelector('.chaps');
   ok(T+'eight chapters listed, with length and words met',await p.locator('.chaps button').count()===8&&/132 words\. You’ve met \d+ of the \d+/.test(await g.text()));ok(T+'list fits',await fits());await g.shot('rd-list-'+T.replace(/ /g,''));
   await p.click('.chaps button >> nth=0');
-  ok(T+'English hidden at first',!/just moved to this soi/.test(await g.text()));await p.locator('[data-act=read-en]').first().click();ok(T+'English shown when asked, for that line only',/just moved to this soi/.test(await g.text())&&!/no air comes out/.test(await g.text()));
+  ok(T+'English hidden at first',!/just moved to this soi/.test(await g.text()));await p.locator('.rlines li .taps button').first().click();await p.locator('[data-act=read-en]').first().click();ok(T+'English shown when asked, for that line only',/just moved to this soi/.test(await g.text())&&!/no air comes out/.test(await g.text()));
   // tapping: พัดลม is a game word, the second line's third word
   const w=p.locator('.rlines li').nth(1).locator('.rw').nth(2);await w.click();ok(T+'tap gives meaning',/pád-lom fan/.test(await p.locator('.rlines li').nth(1).locator('.gl').innerText()));ok(T+'tap plays that word',await p.evaluate(()=>T.said.at(-1))==='พัดลม');await w.click();ok(T+'second tap closes it',await p.locator('.rlines .gl:visible').count()===0);
   // script: known symbols only, and the switch

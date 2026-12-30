@@ -32,6 +32,7 @@ button.yes:not([aria-pressed],.w,.link,:is(.opts,.todo,.days,.rows,.talks,.grid,
 .q{padding:20px 28px;margin-top:-20px}.q::before{content:'';position:absolute;left:50%;bottom:calc(100% - 5px);translate:-50% 0;width:min(330px,72%);aspect-ratio:330/112;background:var(--roof) center/100% 100%;pointer-events:none}
 .cards button{position:relative;padding:12px;overflow:visible}.cards img,.areas .pv img{border:0}.cards button>img,.cards .pv{border:0;overflow:hidden}
 .areas .pv::after{content:'';position:absolute;inset:0;background:var(--arch) center/100% 100%}
+.cards.areas .pv{background:none}.cards.areas .pv img{border:0;-webkit-mask:var(--archcut) center/100% 100%;mask:var(--archcut) center/100% 100%}
 .areas button::before{content:'';position:absolute;z-index:2;width:34px;height:34px;left:calc(50% - 17px);top:-13px;background:var(--marigold) center/100%;filter:drop-shadow(0 2px 1px #0006)}
 .cards span:not(.pv)::before{content:'';display:block;height:14px;margin:-9px -12px 9px;background:var(--silk) center/25px 14px}.areas span:not(.pv)::before{margin:-12px -16px 10px}
 .cards em,.bar{height:9px;border-radius:0;border:1px solid #d9a336;background:light-dark(#fff,#0e241d)}

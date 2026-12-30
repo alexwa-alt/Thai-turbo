@@ -33,7 +33,11 @@ def roof(w,h,a,b):  # front of a Thai temple: steep nested gables with gold barg
     return uri(w,h+8,t,f'0 -8 {w} {h+8}').replace("<svg ","<svg ",1)
 petal=lambda n,r,f,e:''.join(f"<path transform='rotate({360*i/n} 50 50)' d='M50,{50-r}C{50+r*.36},{50-r*.72} {50+r*.3},{50-r*.3} 50,50C{50-r*.3},{50-r*.3} {50-r*.36},{50-r*.72} 50,{50-r}Z' fill='{f}' stroke='{e}' stroke-width='2'/>" for i in range(n))
 lotus=uri(100,100,petal(12,49,'#b5362a','#e6b84a')+petal(12,40,'#8f281d','#e6b84a')+"<circle cx='50' cy='50' r='27' fill='#b5362a' stroke='#e6b84a' stroke-width='2.5'/>")
-arch=uri(100,100,"<path d='M0,0H100V100H0Z M4,100V40C4,24 22,22 32,14C40,8 46,6 50,1C54,6 60,8 68,14C78,22 96,24 96,40V100Z' fill='#8f281d' fill-rule='evenodd'/><path d='M4,101V40C4,24 22,22 32,14C40,8 46,6 50,1C54,6 60,8 68,14C78,22 96,24 96,40V101' fill='none' stroke='#e6b84a' stroke-width='2.5' vector-effect='non-scaling-stroke'/>").replace("width='100' height='100'","width='100' height='100' preserveAspectRatio='none'",1)
+ARCH="M1.5,99V40C1.5,24 20,21 31,13C40,7 46,5 50,1.5C54,5 60,7 69,13C80,21 98.5,24 98.5,40V99Z"
+stretch=lambda body:uri(100,100,body).replace("width='100' height='100'","width='100' height='100' preserveAspectRatio='none'",1)
+# the arch round the picture of each part of the country: the shape it's cut to, and the gold line. The card shows through at the corners.
+archcut=stretch(f"<path d='{ARCH}'/>")
+arch=stretch(f"<path d='{ARCH}' fill='none' stroke='#e6b84a' stroke-width='2.5' vector-effect='non-scaling-stroke'/>")
 dz="<rect width='60' height='34' fill='#6b1f4a'/><path d='M0,2.5H60M0,31.5H60' stroke='#e9b949' stroke-width='3'/>"
 for x in(0,60,30):
     for i,c in enumerate(['#e9b949','#6b1f4a','#2f8f83','#f6e7c4']):
@@ -72,7 +76,7 @@ DAY=dict(paper='#fdf5e2',fibre='#a98a55',gilt='#d9a336',line='#b5362a',plain='#f
 NIGHT=dict(paper='#16332a',fibre='#7fa592',gilt='#b98a2c',line='#8f4030',plain='#1b3c31',cloth=('#234a3d','#d99b3a','#3f6b59'),yes=('#1d5237','#7fdc9a','#3f8a60'),no=('#4b2b23','#ffb0a0','#8a5144'),on=('#5a4a1c','#ffd86e','#a98328'),label=('#2a5345','#6f9482'),labely=('#1d5237','#5fae7e'),chk=('#12302a','#0a1f1b'))
 def pal(p):
     return ''.join(f'--{k}:{v};' for k,v in dict(frame=frame(p),plain=gilt(p['plain'],p['gilt'],None,4,60),cloth=cloth(p['cloth']),clothyes=cloth(p['yes']),clothno=cloth(p['no']),clothon=cloth(p['on']),label=label(*p['label']),labelyes=label(*p['labely']),checks=check(*p['chk'])).items())
-SHARED=dict(framered=frame(dict(paper='#8f281d',fibre='#d98a4a',gilt='#f0c65e',line='#e09a4a')),gold=gilt('#fbdf93','#6d1a10','#b57a16'),lac=gilt('#a8301f','#6d1a10','#f0c65e'),lacg=gilt('#1f7a5a','#0f4a37','#f0c65e'),clothred=cloth(('#a8281d','#ffe3a3','#6d1323')),labelred=label('#a8281d','#6d1323'),lotus=lotus,marigold=uri(100,100,mari()),silk=silk,arch=arch,roof=roof(330,104,'#b5362a','#1f7a5a'),rope=rope(),tassel=tassel)
+SHARED=dict(framered=frame(dict(paper='#8f281d',fibre='#d98a4a',gilt='#f0c65e',line='#e09a4a')),gold=gilt('#fbdf93','#6d1a10','#b57a16'),lac=gilt('#a8301f','#6d1a10','#f0c65e'),lacg=gilt('#1f7a5a','#0f4a37','#f0c65e'),clothred=cloth(('#a8281d','#ffe3a3','#6d1323')),labelred=label('#a8281d','#6d1323'),lotus=lotus,marigold=uri(100,100,mari()),silk=silk,arch=arch,archcut=archcut,roof=roof(330,104,'#b5362a','#1f7a5a'),rope=rope(),tassel=tassel)
 night=pal(NIGHT)
 css=f''':root{{{pal(DAY)}{''.join(f'--{k}:{v};' for k,v in SHARED.items())}--edge:light-dark(#e2c98f,#3f6b59);--cream:#fff3d8;--rf:108px;--gw:146px;--paper:light-dark(#fdf5e2,#16332a)}}
 @media(prefers-color-scheme:dark){{:root:not([data-theme=light]){{{night}}}}}

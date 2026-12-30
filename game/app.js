@@ -2936,7 +2936,7 @@ function easyNext(){ez.log.push({who:'me',l:ezWant()});if(ez.k)return easyEnd();
 // Counts as the conversation, for the story, the challenges and your coins. The chat's own words that were in your replies count as met.
 function easyEnd(){const t=talkOf(ez.id),r=ezRow(),used=ez.how===1?r.learn.filter(w=>!known(w)&&(r.a.th+r.b.th).includes(word(w).th)):t.words.filter(w=>(r.a.th+r.b.th).includes(BY[w].th));for(const w of ez.how===1?r.learn.filter(known):[])expose(w,talkAt(t));for(const w of used)if(!known(w))introduce(BY[w],talkAt(t));else expose(w,talkAt(t));
  const pay=countTalk({id:t.id,at:-1,msgs:[],used,heard:0},t),e=ez;ez=null;render();
- sheet('done','How it turned out',`<div class="them">${FACE(t.who)}<div><p>${esc(r.end)}</p></div></div><ul class="tally"><li><strong>${e.right} of 2</strong> right first time</li><li><strong>${pay}</strong> coins earned</li></ul>${patOffer(r.p,[r.a,r.b])}${qFoot()}<button class="link ez-more" data-act="easy-go" data-id="${t.id}">Do this one again</button>${sample?` <button class="link ez-more" data-act="easy-free" data-id="${t.id}">Try it as a free chat</button>`:''}`)}
+ sheet('done','How it turned out',`<div class="them">${FACE(t.who)}<div><p>${esc(r.end)}</p></div></div><ul class="tally"><li><strong>${pay}</strong> coins earned</li></ul>${patOffer(r.p,[r.a,r.b])}${qFoot()}<button class="link ez-more" data-act="easy-go" data-id="${t.id}">Do this one again</button>${sample?` <button class="link ez-more" data-act="easy-free" data-id="${t.id}">Try it as a free chat</button>`:''}`)}
 Object.assign(EXTRA,{'easy-go':b=>easyStart(b.dataset.id,0,b.dataset.asked,b.dataset.ready),'easy-pick':easyPick,'easy-hide':()=>{ez.at='say';easyPaint();hush()},'easy-back':()=>{ez.at='hear';easyPaint();say(ezWant().th)},'easy-show':()=>{ez.at='shown';easyPaint();say(ezWant().th)},'easy-next':easyNext,
  'easy-free':b=>startTalk(b.dataset.id,0,1)});
 /* ---------- moving between levels: how you are getting on, one suggestion at a time, and Easier or Harder for just this turn ---------- */
@@ -3669,7 +3669,7 @@ function loopWords(L,lv,had){const all=L.words[lv-1],fresh=all.filter(w=>!loopKn
 const loopWarm=(L,lv)=>L.warm[Math.min(lv,2)-1].map(x=>({...x,k:'play',r:x,who:L.who}));
 const loopRounds=(L,p,lv)=>{const l=loopAt(p.rounds,lv);return [{k:'intro',p,art:l[0].art,r:{...l[0],quiet:1}},...l.map((r,i)=>({...r,k:'play',r,p,i,of:l.length,who:r.who||L.who})),{k:'outro',p,note:p.end,art:l.at(-1).done||l.at(-1).art,r:l.at(-1),i:l.length}]};
 function loopJoin(L,lv){const n=Math.min(lv,2)-1,r=L.reply[n],t=L.then[n],l=[];if(lv===3)return [...L.warm?loopWarm(L,lv):[],...L.play.at?[]:loopRounds(L,L.play,lv)];
- const art=r.art||L.art,whole={k:'say',l:r.l,ask:r.ask,art};l.push({k:'gap',...r,art});if(t.words){l.push(whole);for(const w of t.words)l.push({k:'new',w,art:t.art,tap:w.tap,want:w.tap,note:w===t.words[0]?t.see:''});{const w=shuffle(t.words)[0];l.push({k:'hear',w,of:t.words,art:t.art,tap:w.tap,want:w.tap})}}
+ const art=r.art||L.art,whole={k:'say',l:r.l,ask:r.ask,art};l.push({k:'gap',...r,art});if(t.words){l.push(whole);for(const w of t.words)l.push({k:'new',w,art:t.art,tap:w.tap,want:w.tap,note:w===t.words[0]?t.see:''});for(const w of shuffle(t.words))l.push({k:'hear',w,of:t.words,art:t.art,tap:w.tap,want:w.tap});}
  else l.push(...t.new?[{k:'new',kick:t.new,w:loopLine(t.l),art:t.art,note:t.see},...loopOld(L,1)]:[],{k:'say',l:t.l,ask:t.ask,art:t.art,note:t.new?'':t.see});return [...l,{...whole}]}
 // What you did in an activity can come up again: back holds a line for each thing that's remembered
 const loopBack=t=>Object.entries(t.back||{}).map(([k,v])=>{const d=keep('loop.did')[k];return d?typeof v==='string'?v:v[d]:''}).filter(Boolean).join(' ');
@@ -3735,7 +3735,7 @@ function loopTap(el){const b=loopNow(),id=el.dataset.id;if(lp.at!=='ask')return;
 function loopHad(el){const b=loopNow(),ok=el.dataset.v==='1',L=loopOf(lp.id);
  if(b.k==='try'){if(ok){introduce(word(b.w),L.place);loopScore(b,1,'say')}else{lp.l.splice(lp.i+1,0,{k:'new',w:b.w,...loopHow(L,b.w)});lp.l.push({k:'say',w:b.w})}save()}else loopScore(b,ok,'say');loopNext()}
 function loopNext(){lp.i++;const b=loopNow();if(b?.k==='gap'&&lp.lv===2&&!lp.slips)return loopNext();if(b)return loopShow();
- const {id,part,then,lv,slips}=lp;loopMark(id,part);if(part==='words'&&lp.fast){loopMark(id,'join');lp=null;goalTick('loop');tellTale('loop-done',id,0);render();return loopReady(id,lv,1)}if(part==='words'){loopOpen(id,'join',then,1,1);if(lp)lp.slips=slips;return}
+ const {id,part,then,lv,slips}=lp;loopMark(id,part);if(part==='words'&&lp.fast){loopMark(id,'join');lp=null;goalTick('loop');tellTale('loop-done',id,0);render();return loopReady(id,lv,1)}if(part==='words'){loopOpen(id,'join',then,1,1);if(lp){lp.slips=slips;if(loopNow().k==='gap'&&lv===2&&!slips)loopNext()}return}
  lp=null;goalTick('loop');bump('drill');tellTale('loop-done',id,0);render();
  if(part==='join'&&lv===3&&loopTalked(id))return sheet('done','That’s all of them',`<p class="lead">Most of these words will come back in your reviews.</p>${qFoot()}`);
  if(part==='join')return loopReady(id,lv);
