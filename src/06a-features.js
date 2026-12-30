@@ -13,7 +13,7 @@ function feature(f){FEATS.push(f);Object.assign(EXTRA,f.act);for(const k in f.sk
 // more.js holds the content. A file in data/ can add meanings for its own lines: (MORE.gloss??=[]).push(`romanised|Thai|meaning`). It arrives after the home screen, or when something first needs it.
 let moreJob;
 function more(){return moreJob??=(async()=>{for(let n=0;;n++){try{await new Promise((ok,no)=>{const s=document.createElement('script');s.src='more.js';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});break}catch{if(n===4){moreJob=null;throw new Error('no content')}await again(n)}}
- for(const t of MORE.gloss||[])addGloss(glossRows(t));for(const f of FEATS)f.ready?.();if(!$('#sheet').open)render()})()}
+ for(const t of MORE.gloss||[])addGloss(glossRows(t));for(const f of FEATS)f.ready?.();vaJoin();if(!$('#sheet').open)render()})()}
 // Small facts each activity keeps for itself, saved with everything else. Keys start with the activity's id.
 const keep=k=>S.x[k]||{}, setKeep=(k,o)=>{S.x[k]={...S.x[k],...o,t:now()};save()};
 // New Thai carries this mark until it is listed in data/checked.js. One tap puts it on the tutor list.

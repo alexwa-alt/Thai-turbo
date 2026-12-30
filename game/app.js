@@ -318,7 +318,7 @@ function menu(){const u=unsorted().length,nw=notesNew().length,li=nextLetter(),t
  sheet('menu','Menu',`<div class="rows">${r('all-places','All places','Everywhere you can go, in one list')}</div><h3>Look something up</h3><div class="rows">${r('book','Word book',`Every word in the game. You${gapLast()?' know':'’ve met'} ${met}`)}${r('similar','Similar words',sm?`${sm} ${sm===1?'set':'sets'} to compare`:'Fills up as you meet words')}${r('letters','Thai symbols',`${LETTERS.filter(l=>learnt(l.c)).length} of ${LETTERS.length} learnt`)}</div>
  <h3>Practise</h3><div class="rows">${r('practice','Extra practice','Words, listening, reading, speaking and more')}${r('talk-menu','All conversations','Pick any person, anywhere')}${on('gq')?r('feat','Grammar Quests','Learn how to build Thai sentences','gq'):''}${on('own')?r('feat','Your own situation','Describe anything, and practise it','own'):''}${u?r('sort','Check what you already know',`Tell the game which words are new. ${u} left`):nw?r('meet-notes','New starter words',`${nw} to meet`):''}</div>
  <h3>Stories</h3><div class="rows">${STORIES.map(x=>`<button data-act="story-log" data-id="${x.id}"><strong>${x.title}</strong><small>${taleStatus(x)}</small></button>`).join('')}${r('quest-log','The farm story',quest()?`Quest ${S.q.q+1} of ${QUESTS.length}`:'Finished')}</div>
- <h3>For a Thai friend or tutor</h3><div class="rows">${on('report')?r('rep-open','Report for your teacher','What to practise, from your own chats, in Thai'):''}${on('tutor')?r('feat','Check the Thai','For a Thai speaker to go through with you','tutor'):''}${r('tutor-list','Questions for your tutor',tl?`${tl} saved`:'Nothing saved yet')}${r('voice-page','Record your voice for the game','Thirty short lines for a Thai friend to read')}</div>
+ <h3>For a Thai friend or tutor</h3><div class="rows">${on('report')?r('rep-open','Report for your teacher','What to practise, from your own chats, in Thai'):''}${on('tutor')?r('feat','Check the Thai','For a Thai speaker to go through with you','tutor'):''}${r('tutor-list','Questions for your tutor',tl?`${tl} saved`:'Nothing saved yet')}${r('voice-page','Record your voice for the game','Thirty short lines for a Thai friend to read')}${r('va-page','Add a recording','Hear your friend in Fast ears')}</div>
  <h3>Your home</h3><div class="rows">${r('shop','Things for your home',`Spend your ${coins()} coins. You own ${bought().length} of ${HOMEWARE.length}`)}</div>
  <h3>Settings</h3><div class="rows">${r('how-speak','How you speak',`With ${me().i} and ${me().end}`)}${r('sound','Sound and voices','Choose a voice and its speed')}${r('hello','Your level',S.set.lvl?`Speaking: ${LEVEL().n.toLowerCase()}. Reading: ${READS5[rdLevel()-1][0].toLowerCase()}`:'Sets how people talk to you')}${r('pace','How often you review',S.set.light?'Lighter':'Standard')}${FEATS.length?r('switches','Turn activities on or off',`${FEATS.filter(f=>on(f.id)).length} of ${FEATS.filter(f=>!DOWN.has(f.id)).length} on`):''}${r('backup','Back up or move your progress','Copy it to another browser or device')}</div>`)}
 const notesNew=()=>WORDS.filter(w=>!w.isNew&&S.sort[w.id]?.v==='new'&&!known(w.id));
@@ -345,7 +345,7 @@ function feature(f){FEATS.push(f);Object.assign(EXTRA,f.act);for(const k in f.sk
 // more.js holds the content. A file in data/ can add meanings for its own lines: (MORE.gloss??=[]).push(`romanised|Thai|meaning`). It arrives after the home screen, or when something first needs it.
 let moreJob;
 function more(){return moreJob??=(async()=>{for(let n=0;;n++){try{await new Promise((ok,no)=>{const s=document.createElement('script');s.src='more.js';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});break}catch{if(n===4){moreJob=null;throw new Error('no content')}await again(n)}}
- for(const t of MORE.gloss||[])addGloss(glossRows(t));for(const f of FEATS)f.ready?.();if(!$('#sheet').open)render()})()}
+ for(const t of MORE.gloss||[])addGloss(glossRows(t));for(const f of FEATS)f.ready?.();vaJoin();if(!$('#sheet').open)render()})()}
 // Small facts each activity keeps for itself, saved with everything else. Keys start with the activity's id.
 const keep=k=>S.x[k]||{}, setKeep=(k,o)=>{S.x[k]={...S.x[k],...o,t:now()};save()};
 // New Thai carries this mark until it is listed in data/checked.js. One tap puts it on the tutor list.
@@ -712,8 +712,9 @@ function errandGo(i){const e=errands()[i],lv=level(),src=e.done?'extra':'errand'
 
 /* ---------- a first visit, and your level (src/05b) ---------- */
 let settled=false; // true once we know whether there is progress saved online, so nobody with progress is greeted as new
-const settle1=()=>{if(!settled){settled=true;render()}};
-const isNewHere=()=>settled&&!S.set.lvl&&!Object.keys(S.cards).length&&!Object.keys(S.intro).length&&!S.q.q&&S.q.s<0;
+const settle1=()=>{if(!settled){settled=true;render();welHeld()}};
+const isNewHere=()=>settled&&nothingYet();
+const nothingYet=()=>!S.set.lvl&&!Object.keys(S.cards).length&&!Object.keys(S.intro).length&&!S.q.q&&S.q.s<0;
 let hi={};
 function helloSheet(again){if(again!==1)hi={sp:S.set.lvl?spLevel():0,rd:S.set.lvl?rdLevel():0};const y=$('#body').scrollTop,pick=(k,i,n,t)=>`<button data-act="hello-pick" data-k="${k}" data-v="${i+1}" aria-pressed="${hi[k]===i+1}" class="${hi[k]===i+1?'yes':''}"><b>${i+1}. ${n}</b><small>“${t}”</small></button>`;
  sheet('hello','Your level',`<h3>How much Thai do you speak?</h3><div class="opts one lv">${SPEAKS.map(x=>x.th&&S.set.me==='f'?{...x,...(([th,rom])=>({th,rom}))(asShe(x.th,x.rom))}:x).map((x,i)=>`<div>${pick('sp',i,x.n,x.say)}${x.th?`<p>${spk(x.th,0,x.rom)}<span>Such as <b>${esc(x.rom)}</b><br>${esc(x.en)}</span></p>`:''}</div>`).join('')}</div><h3>How much Thai script do you read?</h3><div class="opts one">${READS5.map((x,i)=>pick('rd',i,...x)).join('')}</div><h3>How do you speak?</h3><div class="ways">${wayPick()}</div><button class="go" data-act="hello-go" ${hi.sp?'':'disabled'}>${isNewHere()?'Start':'Save'}</button>`);if(again===1)$('#body').scrollTop=y}
@@ -1064,8 +1065,9 @@ function payUp(){const t=buy.cash.reduce((a,b)=>a+b,0),h=buy.h,s=SELLER[h.shop];
  sheet('done','It’s yours',`<div class="card">${thumb(h.id)}<p class="ans">${hy(w)}</p>${spk(w.th)}<p class="note">${esc(w.en)}, counted with <b>${esc(h.cl[0].rom)}</b></p></div><p class="lead">You paid ${paid} coins${off?` and saved ${off} by bargaining`:''}. ${was?'':'The word is now in your reviews. '}You have ${coins()} left.</p>${taleNews?`<p class="qnews" role="status">${taleNews}</p>`:''}<button class="go" data-act="see-it" data-id="${h.id}">See it ${esc(roomOf(h))}</button>${taleNews?'<button class="soft wide" data-act="story">Back to the story</button>':''}<button class="soft wide" data-act="shop-at" data-id="${h.shop}">Keep shopping</button>`);taleNews='';say('ขอบคุณ'+s.end[0])}
 function goSee(id){const h=HOMEWARE.find(x=>x.id===id);if($('#sheet').open)closeSheet();goPlace(h.room);setTimeout(()=>document.querySelector(`#scene [data-id="${id}"]`)?.classList.add('fresh'),60);setTimeout(()=>{const g=document.querySelector(`#scene [data-id="${id}"]`);let e=g&&g.parentElement;while(e&&e.scrollWidth<=e.clientWidth+4)e=e.parentElement;if(e&&e!==document.documentElement&&e!==document.body){const a=g.getBoundingClientRect(),b=e.getBoundingClientRect();e.scrollLeft+=a.left+a.width/2-b.left-b.width/2}},90);toast(`${BY[id].rom}: ${BY[id].en}`)}
 const TEST=()=>`สวัสดี${me().end==='khráb'?'ครับ':'ค่ะ'} วันนี้ไก่อยู่ในสวน`;
-const wayPick=()=>`<div class="opts one">${Object.entries(WAYS).map(([k,w])=>`<button data-act="speak-as" data-k="${k}" aria-pressed="${S.set.me===k}" class="${S.set.me===k?'yes':''}"><b>${w.i} and ${w.end}</b><small>${w.rom}</small></button>`).join('')}</div>`;
-function howYouSpeak(){sheet('speak','How you speak',`<p class="lead">Choose how you refer to yourself and end a polite sentence. The people you talk to, your feedback and the example sentences will follow it.</p>${wayPick()}<p class="hint">Anything already saved to your reviews from a conversation stays as it was.</p><button class="soft wide" data-act="close">Done</button>`)}
+// Said in full each time: somebody new to Thai can't know what the two words mean, or which is theirs
+const wayPick=()=>`<p class="way-why">In Thai, the word for “I” and the polite word at the end of a sentence depend on whether a man or a woman is speaking. Choose the one you’d use yourself. You can change it later in the Menu.</p><div class="opts one">${Object.entries(WAYS).map(([k,w])=>`<button data-act="speak-as" data-k="${k}" aria-pressed="${S.set.me===k}" class="${S.set.me===k?'yes':''}"><b>${k==='m'?'How men speak':'How women speak'}</b><small>${w.i} means “I”, and ${w.end} makes it polite</small></button>`).join('')}</div>`;
+function howYouSpeak(){sheet('speak','How you speak',`<p class="lead">The people you talk to, your feedback and the example sentences will follow what you choose.</p>${wayPick()}<p class="hint">Anything already saved to your reviews from a conversation stays as it was.</p><button class="soft wide" data-act="close">Done</button>`)}
 function pickWay(b){setS('me',b.dataset.k);render();say(me().th);if(screen==='speak')return howYouSpeak();const box=b.closest('.ways');if(box)box.innerHTML=`<p class="hint">You’ll speak with <b>${me().i}</b> and <b>${me().end}</b>. You can change this in the Menu, under How you speak.</p>`}
 function soundCheck(){const v=S.set;sheet('sound','Sound and voices',`<p class="lead">Play each voice and keep the one that sounds most like real Thai. You should hear: <b>sà-wàd-dee ${me().end}, wan-née gài yùu nai sǔan</b>.</p>
  <div class="wlist"><div><span><b>Your device’s Thai voice</b><br>${voices.length?esc(voices[0].name):'None found on this device or browser'}</span><button data-act="test" data-v="device" ${voices.length?'':'disabled'}>Play</button><button data-act="use" data-v="device" class="${v.voice==='device'?'yes':''}" ${voices.length?'':'disabled'}>${v.voice==='device'?'In use':'Use'}</button></div>
@@ -2213,13 +2215,14 @@ const vcWho=p=>typeof vcNames[p]==='string'&&vcNames[p]?`${esc(vcNames[p])}’s 
 // The line as one of the people said it, if anybody has. k is its usual everyday form, under which progress is kept
 function vcPick(x){const v=shuffle(MORE.voices.clips.filter(c=>c.k===x.fth&&vcOk(c)))[0];if(!v)return x;const y={...x,k:x.fth,v};if(v.fth)Object.assign(y,{fth:v.fth,from:v.from,note:v.note||'',gap:[x.gap[0],v.gap,[x.gap[2],x.gap[1]].find(g=>g!==v.gap&&g!==x.gap[0])]});vcAt[y.k+' '+v.p]=y;return y}
 // First names come with the recordings, not with the code
-function vcStart(){if(vcAsked||!vcAny())return;vcAsked=1;fetch('voices/names.json').then(r=>r.ok?r.json():{}).then(n=>{vcNames=n||{};for(const e of document.querySelectorAll('.vc-who [data-p]'))e.innerHTML=vcWho(e.dataset.p)}).catch(()=>{})}
+function vcStart(){if(vcAsked||!MORE.voices.clips.some(c=>!c.own&&vcOk(c)))return;vcAsked=1;fetch('voices/names.json').then(r=>r.ok?r.json():{}).then(n=>{vcNames={...n,...vcNames};for(const e of document.querySelectorAll('.vc-who [data-p]'))e.innerHTML=vcWho(e.dataset.p)}).catch(()=>{})}
 const vcGet=u=>vcBuf[u]??=(async()=>{for(let n=0;;n++)try{const r=await fetch(u,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw 0;return await vcCtx.decodeAudioData(await r.arrayBuffer())}catch{if(n||!navigator.onLine){delete vcBuf[u];vcBad.add(u);throw new Error('no recording')}await again(0)}})();
 function vcStop(){vcOn?.stop();vcOn=null}
 // part: c careful, e everyday. Resolves when it has finished, or fails if the recording can't be had
+// Sound may only be switched on by a tap, so a page that will play something later calls this from the tap before it
+const vcWake=()=>{if(!vcCtx){vcCtx=new (self.AudioContext||self.webkitAudioContext)();try{navigator.audioSession.type='playback'}catch{}}return vcCtx.resume().catch(()=>{})}; // or an iPhone on silent plays nothing
 async function vcPlay(c,part){hush();stopMic();let end;const me=vcOn={stop(){try{this.src?.stop()}catch{}end()}},over=new Promise(r=>end=r);
- if(!vcCtx){vcCtx=new (self.AudioContext||self.webkitAudioContext)();try{navigator.audioSession.type='playback'}catch{}} // or an iPhone on silent plays nothing
- const awake=vcCtx.resume().catch(()=>{});let b;if(part==='e'&&vcNoise()&&!vcBad.has(vcFile(c.p,1)))b=await vcGet(vcFile(c.p,1)).catch(()=>null);
+ const awake=vcWake();let b;if(part==='e'&&vcNoise()&&!vcBad.has(vcFile(c.p,1)))b=await vcGet(vcFile(c.p,1)).catch(()=>null);
  b??=await vcGet(vcFile(c.p));if(vcOn!==me)return;await Promise.race([awake,pause(600)]);if(vcOn!==me)return;if(vcCtx.state!=='running'){vcOn=null;return toast('Tap the speaker to hear it.')}
  const [s,e]=c[part],g=vcCtx.createGain(),t=vcCtx.currentTime;me.src=vcCtx.createBufferSource();me.src.buffer=b;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.03);g.gain.setValueAtTime(1,t+e-s-.03);g.gain.linearRampToValueAtTime(0,t+e-s);
  me.src.connect(g).connect(vcCtx.destination);me.src.onended=()=>{if(vcOn===me)vcOn=null;end()};me.src.start(t,s,e-s);return over}
@@ -2240,7 +2243,7 @@ const VC_YES=['ยินยอมให้นำเสียงที่อั�
 const VC_NAME=['ชื่อเล่นที่ให้แสดงในเกม (ถ้าไม่อยากให้แสดงชื่อ เขียนว่า “ไม่แสดง”): ','First name or nickname to show in the game (or write “don’t show”): '];
 const vcLines=()=>MORE.voices.lines.map(k=>MORE.fast.find(x=>x.fth===k)).map(x=>({th:x.th,eg:x.kind==='rl'?'':x.fth})); // with an r or l left out, the everyday spelling only looks like a mistake
 function vcPage(){const l=vcLines(),two=([a,b])=>`<span lang="th">${a}</span><br><span class="hint">${b}</span>`;
- sheet('voice-page','Record your voice for the game',`<div class="vc-page"><p class="lead">For a Thai friend to read aloud. Copy it and send it to them, or hand them this screen.</p><button class="go" data-act="voice-copy">Copy it to send</button>
+ sheet('voice-page','Record your voice for the game',`<div class="vc-page"><p class="lead">For a Thai friend to read aloud. Copy it and send it to them, or hand them this screen.</p><button class="go" data-act="voice-copy">Copy it to send</button><button class="soft wide" data-act="va-page">Add a finished recording</button>
  <h3>${two(['วิธีอัดเสียง','How to record'])}</h3><ol>${VC_HOW.map(s=>`<li>${two(s)}</li>`).join('')}</ol>
  <h3>${two([`${l.length} ประโยค`,`The ${l.length} lines`])}</h3><ol class="vc-lines">${l.map((x,i)=>`<li><i>${i+1}</i><b lang="th">${esc(x.th)}</b>${x.eg?`<span lang="th">กับเพื่อน เช่น ${esc(x.eg)}</span>`:''}</li>`).join('')}</ol>
  <h3>${two(['ข้อความยินยอม','Message of agreement'])}</h3><div class="vc-yes"><p>${two(VC_YES)}</p><p>${two(VC_NAME)}</p></div><p class="hint">Copy this part into the message that comes with the recording, with the name filled in.</p><button class="soft wide" data-act="voice-yes">Copy the agreement only</button></div>`)}
@@ -2251,6 +2254,106 @@ Object.assign(EXTRA,{'voice-copy':b=>vcCopy(b,vcText()),'voice-yes':b=>vcCopy(b,
  'voice-page':async()=>{try{if(!self.MORE?.voices)sheet('wait','Record your voice for the game','<p class="lead">Fetching it…</p>');await more();vcPage()}catch{sheet('wait','Record your voice for the game','<p class="err" role="alert">That didn’t load. Check your connection and try again.</p><button class="go" data-act="voice-page">Try again</button>')}},
  'vc-hear':b=>vcSay(vcAt[b.dataset.k],b.dataset.part),
  'vc-noise':b=>{const v=!vcNoise();setKeep('voices.noise',{on:v});for(const e of document.querySelectorAll('[data-act=vc-noise]'))e.setAttribute('aria-pressed',v);vcSay(vcAt[b.dataset.k])}});
+/* ---------- adding a friend's recording: choose the file, listen to each line, keep the ones that are right ---------- */
+// Nothing here leaves the browser. It is kept in IndexedDB, a store for bigger things than localStorage takes, in one table with three kinds of row:
+//   who/<id>       {id, name, at, step: goes up with every save, so a second tab can't write over it, i: line, j: next piece, P: pieces as [start, end] in hundredths of a second, hist: for going back, n: lines kept, done}
+//   file/<id>      the recording as it came, only until it has been gone through
+//   clip/<id>/<k>  {k: the line, c, e}: the careful and the everyday reading, as 16-bit sound
+// The cutting is the same as in tools/voices.py, which does this for recordings that go out with the game to everybody.
+const VA_SR=24000, VA_N=VA_SR/100, VA_MAX=80e6, VA_LONG=1200; // samples a second, samples in a hundredth, biggest file in bytes, longest recording in seconds
+let va=null,vaDb,vaJob=null,vaNew=0; // the recording being gone through; the store; the file being opened; 1 when there are new lines for Fast ears to know about
+const vaOpen=()=>vaDb??=new Promise((r,n)=>{const q=indexedDB.open('bai-nai-voices',1);q.onupgradeneeded=()=>q.result.createObjectStore('x');q.onsuccess=()=>{q.result.onclose=()=>vaDb=null;r(q.result)};q.onerror=()=>n(q.error)}).catch(e=>{vaDb=null;throw e});
+const vaDo=async(mode,f)=>{let t;try{t=(await vaOpen()).transaction('x',mode)}catch(e){if(e?.name!=='InvalidStateError')throw e;vaDb=null;t=(await vaOpen()).transaction('x',mode)} // an iPhone drops the connection when it has been away a while
+ return new Promise((r,n)=>{const q=f(t.objectStore('x'));t.oncomplete=()=>r(q?.result);t.onerror=t.onabort=()=>n(t.error||new Error('not saved'))})};
+const vaAll=p=>IDBKeyRange.bound(p,p+'\uffff'), vaList=p=>vaDo('readonly',s=>s.getAll(vaAll(p)));
+const vaDrop=id=>vaDo('readwrite',s=>{s.delete('who/'+id);s.delete('file/'+id);s.delete(vaAll(`clip/${id}/`))});
+const vaRow=v=>{const {id,name,at,step,i,j,P,hist,n}=v;return {id,name,at,step,i,j,P,hist,n}};
+// Saves a step, unless another tab has deleted this recording, finished it or gone further with it
+const vaSave=(v,f)=>{const was=v.step;v.step++;return vaDo('readwrite',s=>{const q=s.get('who/'+v.id);q.onsuccess=()=>{if(q.result?.step!==was||q.result.done){v.lost=1;s.transaction.abort()}else f(s)};return q})};
+const vaFail=async v=>{if(!v.lost)return vaSay('That couldn’t be saved. This device may be out of space.');if(va===v)va=null;if(/^va-(line|end)$/.test(screen)){vcStop();await vaPage();vaSay('That recording was changed in another tab. Start again from the list above.')}};
+const vaName=w=>w.name?`${esc(w.name)}’s voice`:'A friend’s voice';
+
+/* cutting it up */
+const vaDbOf=v=>20*Math.log10(Math.max(v,1e-7));
+const vaLoud=x=>Array.from({length:x.length/VA_N|0},(_,k)=>{let t=0;for(let i=k*VA_N;i<(k+1)*VA_N;i++)t+=x[i]*x[i];return vaDbOf(Math.sqrt(t/VA_N))});
+// Every stretch of sound as [start, end], before short silences are bridged
+function vaBursts(x){const R=vaLoud(x),at=i=>R[Math.min(R.length-1,Math.max(0,i))],L=R.map((_,i)=>(at(i-2)+at(i-1)+at(i)+at(i+1)+at(i+2))/5),s=[...L].sort((a,b)=>a-b),lo=s[s.length*.1|0],hi=s[s.length*.97|0],out=[];if(!(hi-lo>=8))return out;
+ const cut=lo+Math.max(6,.3*(hi-lo));let from=-1;L.push(-999);L.forEach((v,i)=>{if(v>cut){if(from<0)from=i}else if(from>=0){out.push([from,i]);from=-1}});return out}
+function vaPieces(b,gap){const o=[];for(const [s,e] of b)if(o.length&&s-o.at(-1)[1]<gap*100)o.at(-1)[1]=e;else o.push([s,e]);return o.filter(([s,e])=>e-s>=12)} // shorter than an eighth of a second is a click
+// The silence that gives as many pieces as there should be. The middle one, if several do
+function vaGap(b,want){const g=[...Array(45)].map((_,i)=>.3+.05*i),n=g.map(x=>Math.abs(vaPieces(b,x).length-want)),m=Math.min(...n);let run=[],cur=[];g.forEach((x,i)=>{cur=n[i]===m?[...cur,x]:[];if(cur.length>run.length)run=cur});return run[run.length>>1]}
+// All the files as one stretch of sound, without the rumble below a voice, and where the sounds in it are
+async function vaRead(files){const C=self.OfflineAudioContext||self.webkitOfflineAudioContext,parts=[],b=[];let at=0;
+ for(const f of files){const d=await new C(1,VA_SR,VA_SR).decodeAudioData(f.slice(0)),o=new C(1,Math.max(1,Math.ceil(d.duration*VA_SR)),VA_SR),s=o.createBufferSource(),h=o.createBiquadFilter();h.type='highpass';h.frequency.value=70;s.buffer=d;s.connect(h).connect(o.destination);s.start();
+  const x=(await o.startRendering()).getChannelData(0);b.push(...vaBursts(x).map(([s,e])=>[s+at,e+at]));const y=new Float32Array((Math.ceil(x.length/VA_N)+300)*VA_N);y.set(x);parts.push(y);at+=y.length/VA_N}
+ const x=new Float32Array(at*VA_N);let i=0;for(const p of parts){x.set(p,i);i+=p.length}return {x,b}}
+const vaLength=f=>new Promise(r=>{const a=document.createElement('audio'),u=URL.createObjectURL(f),end=()=>{clearTimeout(t);URL.revokeObjectURL(u);r(isFinite(a.duration)?a.duration:0)},t=setTimeout(end,4000);a.preload='metadata';a.onloadedmetadata=a.onerror=end;a.src=u}); // in seconds, or 0 if the browser can't tell
+// One piece as two, at the longest silence inside it
+function vaSplit([s,e]){const l=va.b.filter(([a,z])=>a>=s&&z<=e);let best=0,cut;for(let i=1;i<l.length;i++){const g=l[i][0]-l[i-1][1];if(g>best){best=g;cut=[[s,l[i-1][1]],[l[i][0],e]]}}return cut}
+// One reading: a little room at each end, faded, and as loud as all the others
+function vaTidy(x,[s,e]){const y=x.slice(Math.max(0,(s-8)*VA_N),(e+8)*VA_N),L=vaLoud(y),top=Math.max(...L),v=L.filter(l=>l>top-25),rms=vaDbOf(Math.sqrt(v.reduce((t,l)=>t+10**(l/10),0)/v.length)),g=Math.min(10**((-20-rms)/20),.84/Math.max(1e-6,y.reduce((m,s)=>Math.max(m,Math.abs(s)),0))),n=.02*VA_SR;
+ return Int16Array.from(y,(s,i)=>s*g*Math.min(1,i/n,(y.length-1-i)/n)*32767)}
+// Several readings end to end, with the time each one starts and stops
+function vaTrack(l){const rest=.3*VA_SR,b=new AudioBuffer({length:l.reduce((n,a)=>n+a.length+rest,rest),sampleRate:VA_SR}),x=b.getChannelData(0);let at=0;return {b,t:l.map(a=>{for(let i=0;i<a.length;i++)x[at+i]=a[i]/32768;const t=[at/VA_SR,(at+a.length)/VA_SR];at+=a.length+rest;return t})}}
+// Lets Fast ears play what has been kept. Each person is one track under a file name nobody ever fetches
+async function vaJoin(){vaNew=0;try{const people=await vaList('who/'),tracks=[];for(const w of people){const l=w.n?await vaList(`clip/${w.id}/`):[];if(l.length)tracks.push([w,l,vaTrack(l.flatMap(r=>[r.c,r.e]))])}
+  const V=MORE.voices;V.clips=V.clips.filter(c=>!c.own);for(const [w,l,{b,t}] of tracks){const p='own-'+w.id;vcBuf[vcFile(p)]=Promise.resolve(b);vcBad.add(vcFile(p,1));vcNames[p]=w.name;l.forEach((r,i)=>V.clips.push({k:r.k,p,own:1,c:t[2*i],e:t[2*i+1]}))}}catch{}} // no store in this browser: the computer voice carries on
+
+/* the pages */
+const vaLines=()=>MORE.voices.lines;
+async function vaPage(){let l=[],bad=0;try{l=await vaList('who/')}catch{bad=1}
+ sheet('va-page','Add a recording',bad?'<p class="err" role="alert">This browser won’t let the game keep a recording. A private window often causes that. Try an ordinary one.</p>':
+ `<p class="lead">For when a friend has read the lines and sent you the sound file. You listen to each line and keep the ones that are right. After that, you’ll hear them in Fast ears instead of the computer voice.</p>
+ ${l.length?`<h3>On this device</h3><div class="va-list">${l.map(w=>`<div><span><b>${vaName(w)}</b><small>${w.n||0} ${w.n===1?'line':'lines'} kept${w.done?'':`, ${vaLines().length-w.i} still to hear`}</small></span>${w.done?'':`<button class="soft" data-act="va-carry" data-id="${w.id}">Carry on</button>`}<button class="soft" data-act="va-drop" data-id="${w.id}" aria-label="Delete ${vaName(w)}">Delete</button></div>`).join('')}</div><h3>Add another</h3>`:''}
+ <label class="fnlabel">Their first name or nickname<input id="vaname" maxlength="20" autocomplete="off" placeholder="Leave it empty for “A friend”"></label>
+ <label class="ownpriv va-yes"><input type="checkbox" id="vayes"><span><b>They’ve agreed to this</b><small>They sent the message of agreement, or told you yes.</small></span></label>
+ <input type="file" id="vafile" accept="audio/*,video/mp4,.m4a,.mp3,.wav,.ogg,.opus,.aac,.flac,.caf,.webm" multiple hidden><button class="go" data-act="va-pick">Choose the sound file</button><div id="after" role="status"></div>
+ <p class="hint">On an iPhone, save the recording to Files first, then choose it from there.</p>
+ <h3>Where it’s kept</h3><p>Only in this browser, on this device. It isn’t sent anywhere, so friends who play won’t hear it, and neither will you on another phone or laptop. It’s deleted if you clear this browser’s data, and some browsers also clear it when you haven’t played for a while.</p>
+ <button class="soft wide" data-act="voice-page">See the lines to read</button>`)}
+const vaSay=t=>{const a=$('#after');if(a){a.innerHTML=`<p class="err" role="alert">${t}</p>`;showAfter()}};
+const vaWait=()=>{sheet('va-wait','Add a recording','<p class="lead" role="status">Finding the separate readings. This can take a minute.</p>');const me=vaJob={};return ()=>vaJob===me&&screen==='va-wait'}; // the answer says whether the player is still waiting for this one
+async function vaTake(list){const stem=f=>f.name.replace(/\.\w+$/,''),files=[...list].sort((a,b)=>stem(a).localeCompare(stem(b),'en',{numeric:true})),name=$('#vaname').value.trim();if(!files.length)return;
+ if(files.reduce((n,f)=>n+f.size,0)>VA_MAX)return vaSay('That file is too big. Thirty lines should take about five minutes to read. Ask for the sound on its own, without video.');
+ const on=vaWait();let raw,got;const back=t=>{if(!on())return;vaPage().then(()=>{if(screen!=='va-page'||!$('#vaname'))return;$('#vaname').value=name;$('#vayes').checked=true;vaSay(t)})};
+ let long=0;for(const f of files)long+=await vaLength(f);if(long>VA_LONG)return back('That recording is over 20 minutes long. Thirty lines should take about five. Ask for just the part with the lines.');if(!on())return;
+ try{raw=await Promise.all(files.map(f=>f.arrayBuffer()));got=await vaRead(raw)}catch{return back('That file couldn’t be read as sound. Ask your friend to send it as an m4a, mp3 or wav file.')}
+ const P=vaPieces(got.b,vaGap(got.b,2*vaLines().length));if(P.length<2)return back('No separate readings could be heard in that file. Check that it’s the right one, and that there’s a silence after each line.');
+ if(!on())return;const v={id:Date.now().toString(36),name,at:now(),step:0,i:0,j:0,P,hist:[],n:0,x:got.x,b:got.b,found:P.length};
+ try{await vaDo('readwrite',s=>{s.put(raw,'file/'+v.id);s.put(vaRow(v),'who/'+v.id)})}catch{return back('This browser has no room to keep the recording. Free some space on this device and try again.')}
+ navigator.storage?.persist?.().catch(()=>{});if(on()){va=v;vaLine()}}
+async function vaCarry(id){const on=vaWait();try{const w=await vaDo('readonly',s=>s.get('who/'+id)),raw=await vaDo('readonly',s=>s.get('file/'+id)),{x,b}=await vaRead(raw);if(!on())return;va={...w,x,b,found:w.P.length};vaLine()}catch{if(on()){await vaPage();vaSay('That recording couldn’t be opened. Close this and try again.')}}}
+const vaOver=()=>va.i>=vaLines().length||va.j>=va.P.length;
+// One line: the two sounds that should be it, and what to do if they aren't
+function vaLine(){if(vaOver())return vaEnd();const of=vaLines().length,x=MORE.fast.find(f=>f.fth===vaLines()[va.i]),one=va.j+1>=va.P.length,{b,t}=vaTrack(va.P.slice(va.j,va.j+2).map(p=>vaTidy(va.x,p))),more=va.j+2<va.P.length;vcBuf[vcFile('try')]=Promise.resolve(b);va.now={p:'try',c:t[0],e:t[1]};
+ va.shown=performance.now();const hear=(p,th)=>spk(th).replace('data-act="speak"',`data-act="va-hear" data-part="${p}"`),fix=(d,n)=>`<h4>The ${n} sound</h4><div class="acts"><button class="soft" data-act="va-fix" data-v="skip" data-d="${d}" ${more?'':'disabled'}>Not a line: skip it</button><button class="soft" data-act="va-fix" data-v="join" data-d="${d}" ${more?'':'disabled'}>Cut short: add the next one</button><button class="soft" data-act="va-fix" data-v="split" data-d="${d}">Two in one: split it</button></div>`;
+ sheet('va-line','Check the recording',`<div class="bar" aria-hidden="true"><i style="width:${va.i/of*100}%"></i></div><p class="hint" id="vaat">Line ${va.i+1} of ${of}</p>${one?'<p class="note">Only one sound is left. If both readings are in it, split it.</p>':va.i||va.hist.length?'':`<p class="note">${va.found===2*of?`Both sounds will play. If one doesn’t match its words, open “Something’s not right”.`:`${va.found} readings found, and ${of} lines read twice would be ${2*of}. Somewhere they’ll get out of step. When they do, open “Something’s not right”.`}</p>`}
+ <p class="ask">Is this what you hear?</p><div class="fe-pair va-pair" id="vawords"><div>${hear('c',x.th)}<div><small>First, slowly</small>${feTap({th:x.th,rom:x.rom,en:x.en},x.gap[0])}</div></div>${one?'':`<div>${hear('e',x.fth)}<div><small>Then, everyday</small>${feTap({th:x.fth,rom:x.from,en:x.en},x.gap[1])}</div></div>`}</div><p>${esc(x.en)}</p>
+ ${one?'<button class="go" data-act="va-fix" data-v="split" data-d="0" aria-describedby="vaat vawords">Split it</button>':'<button class="go" data-act="va-keep" aria-describedby="vaat vawords">Yes, keep them</button>'}<button class="soft wide" data-act="va-leave">Leave this line out</button><p class="hint">Fast ears shows these words while the sound plays. If your friend used different ones, leave the line out.</p>
+ ${one?'':`<details class="va-fix"><summary>Something’s not right</summary>${fix(0,'first')}${fix(1,'second')}<h4>The line</h4><div class="acts"><button class="soft" data-act="va-fix" data-v="miss">They didn’t read this one</button></div></details>`}
+ ${va.hist.length?'<button class="soft wide" data-act="va-back">Undo the last step</button>':''}<div id="after" role="status"></div>`);steady('#body .go,#body .wide');$('#body .go').focus({preventScroll:true});vaBoth()}
+async function vaBoth(){const me=va.now,on=()=>va?.now===me&&!me.tap&&screen==='va-line'&&$('#sheet').open;try{await vcPlay(me,'c');await pause(450);if(me.e&&on())await vcPlay(me,'e')}catch{}}
+// Every step can be undone, and is saved before the next line is shown
+async function vaStep(f,clip){if(!va||va.busy)return;const v=va,old=vaRow(v);v.busy=1;v.hist=[...v.hist,[v.i,v.j,v.P,v.n]].slice(-90);v.P=[...v.P];f(v);
+ try{await vaSave(v,s=>{if(clip)s.put(clip,`clip/${v.id}/${clip.k}`);s.put(vaRow(v),'who/'+v.id)});if(clip)vaNew=1}catch{Object.assign(v,old);v.busy=0;return void vaFail(v)}
+ v.busy=0;if(va===v&&screen==='va-line')vaLine()}
+const vaKeep=()=>va&&!va.busy&&performance.now()-va.shown>300&&vaStep( // so a second press meant for the last line can't keep this one unheard
+ v=>{v.i++;v.j+=2;v.n++},{k:vaLines()[va.i],c:vaTidy(va.x,va.P[va.j]),e:vaTidy(va.x,va.P[va.j+1])});
+async function vaBack(){if(!va?.hist.length||va.busy)return;const v=va,old=vaRow(v);v.busy=1;const [i,j,P,n]=v.hist.at(-1);v.hist=v.hist.slice(0,-1);Object.assign(v,{i,j,P,n});
+ try{await vaSave(v,s=>{if(i<old.i)s.delete(`clip/${v.id}/${vaLines()[i]}`);s.put(vaRow(v),'who/'+v.id)});vaNew=1}catch{Object.assign(v,old);v.busy=0;return void vaFail(v)}v.busy=0;if(va===v&&/^va-(line|end)$/.test(screen))vaLine()}
+function vaEnd(){const of=vaLines().length,left=of-va.i,n=va.n;vcStop();
+ sheet('va-end','Check the recording',`<p class="lead">${n?`${n} of the ${of} lines ${n===1?'is':'are'} ready, in ${va.name?vaName(va):'your friend’s voice'}.`:'You didn’t keep any lines.'}</p>${left?`<p>The recording ended with ${left} ${left===1?'line':'lines'} to go. If that’s wrong, undo the last step.</p>`:''}
+ <button class="go" data-act="va-done">Finish</button><button class="soft wide" data-act="va-back">Undo the last step</button><p class="hint">${n?'Finishing deletes the full recording from this browser. Only the lines you kept stay.':'Finishing deletes the recording from this browser.'}</p><div id="after" role="status"></div>`)}
+async function vaDone(){if(!va||va.busy)return;const v=va;v.busy=1;const was=v.step;try{await vaSave(v,s=>{s.delete('file/'+v.id);if(v.n)s.put({id:v.id,name:v.name,at:v.at,n:v.n,step:v.step,done:1},'who/'+v.id);else s.delete('who/'+v.id)})}catch{v.step=was;v.busy=0;return void vaFail(v)}
+ va=null;await vaJoin();if(screen!=='va-end')return;if(v.n)feStart();else vaPage()}
+$('#sheet').addEventListener('close',()=>{if($('#sheet').open)return;va=vaJob=null;delete vcBuf[vcFile('try')];if(vaNew)vaJoin()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.repeat&&screen==='va-line')e.preventDefault()},true); // Enter held down answers once
+document.addEventListener('change',e=>{if(e.target.id==='vafile'){vaTake(e.target.files);e.target.value=''}if(e.target.id==='vayes'&&e.target.checked&&$('#after'))$('#after').textContent=''});
+Object.assign(EXTRA,{'va-page':async()=>{try{if(!self.MORE?.voices)sheet('wait','Add a recording','<p class="lead">Fetching it…</p>');await more();await vaPage()}catch{sheet('wait','Add a recording','<p class="err" role="alert">That didn’t load. Check your connection and try again.</p><button class="go" data-act="va-page">Try again</button>')}},
+ 'va-pick':()=>$('#vayes').checked?(vcWake(),$('#vafile').click()):vaSay('First check that your friend has agreed, and tick the box.'),
+ 'va-carry':b=>{vcWake();vaCarry(b.dataset.id)},'va-hear':b=>{if(va?.now){va.now.tap=1;vcPlay(va.now,b.dataset.part).catch(()=>{})}},'va-keep':vaKeep,'va-leave':()=>vaStep(v=>{v.i++;v.j+=2}),'va-back':vaBack,'va-done':vaDone,
+ 'va-fix':b=>{const k=b.dataset.v,d=+b.dataset.d,two=k==='split'&&va&&vaSplit(va.P[va.j+d]);if(k==='split'&&!two)return vaSay('There’s no silence in that sound to split it at. Skip the sound, then choose “They didn’t read this one”.');vaStep(v=>{const at=v.j+d;if(k==='miss')v.i++;else if(k==='skip')v.P.splice(at,1);else if(two)v.P.splice(at,1,...two);else v.P.splice(at,2,[v.P[at][0],v.P[at+1][1]])})},
+ 'va-drop':async b=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Delete for good?';b.setAttribute('aria-label',b.textContent);return}try{await vaDrop(b.dataset.id)}catch{return vaSay('That couldn’t be deleted. Try again.')}await vaJoin();if(screen==='va-page'){await vaPage();toast('Deleted.')}}});
 /* ---------- say-it-first lessons: you're asked for a line, have time to say it, then hear it twice ---------- */
 // Content and the order of turns come from data/lessons.js, which tools/lesson-audio.py helps to make.
 // Saved: keep('lessons.at') {by:{lesson:turn}}, where to carry on. keep('lessons.done') {by:{lesson:times}}. keep('lessons.lock') {a:'yes'|'no',d}, whether the sound file went on with the phone locked.
@@ -3211,12 +3314,16 @@ $('#sheet').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.repeat&&screen=
 $('#sheet').addEventListener('close',()=>{if(gram&&!$('#sheet').open){gram=null;stopMic();render()}});
 /* ---------- somebody new: two questions, a coffee ordered in Thai, then a Today page with one thing on it ---------- */
 // Saved: keep('welcome') {step: 'need' or 'coffee' while it is going on, need: what they want Thai for, said: 1 once the coffee is ordered, quiet: 1 while Today is kept short}.
-const WEL_LEVELS=[[1,'I’m brand new','No Thai yet, or only hello'],[2,'I know a little','I can order food and say a few things'],[4,'I get by, and want more','I can chat, and I want more words']];
+// The first page of it is in game/index.html, so that it is on screen before this code has arrived.
 const WEL_NEEDS={food:['Food and drink',['cafe','food','super']],around:['Getting around',['taxi','bts','condo']],people:['Meeting people',['salon','food','condo']],living:['Living here',['super','pharm','condo']],any:['Not sure yet',['super','cafe','taxi']]};
 const WEL_FEW=5, WEL_FULL=20; // words to meet in each place, and how many words end the short Today page
 let wel=null; // the coffee: {at:'word'|'check'|'order'|'sweet'|'say'|'end', i, put: tiles placed, bag: tiles in the order shown, o: answers to choose from}
 const welKept=()=>keep('welcome'), welPut=o=>setKeep('welcome',{...welKept(),...o});
-const welMeeting=()=>isNewHere()||!!welKept().step;
+const welMeeting=()=>nothingYet()||!!welKept().step;
+greet.busy=()=>welMeeting()||!!wel; // nothing else is fetched meanwhile
+// Until we know whether there is progress saved online, a choice waits. If there is some, it is dropped, because they aren't new
+const welHolds=b=>!settled&&nothingYet()&&(greet.hold(b),true);
+function welHeld(){const t=greet.tap;greet.tap=null;if(t&&isNewHere())document.querySelector(`.wel.hello [data-act="${t[0]}"]${t[1]?`[data-v="${t[1]}"]`:''}`)?.click()}
 const welQuiet=()=>!!welKept().quiet&&!taleStarted()&&!S.q.q&&WORDS.filter(w=>known(w.id)).length<WEL_FULL;
 // Things they have said aloud: the coffee's five, and any word they have tried to say since
 const welSay=()=>{const mine=new Set(['gaew','waannoi']);return (welKept().said?5:0)+Object.keys(S.cards).filter(k=>k.endsWith('.say')&&S.cards[k].reps&&!mine.has(k.slice(0,-4))).length};
@@ -3225,7 +3332,7 @@ const welRow=(a,v,t,s,on)=>`<button data-act="${a}" data-v="${v}" ${on===undefin
 function welPage(){const k=welKept().step;
  if(k==='need')return `<div class="wel"><h2 class="pg">What would help most?</h2><p class="secsub">It only decides what we suggest first.</p><div class="rows">${Object.entries(WEL_NEEDS).map(([v,[t]])=>welRow('wel-need',v,t)).join('')}</div>${welOut}</div>`;
  if(k==='coffee')return `<div class="wel"><h2 class="pg">Order a coffee in Thai</h2><img class="wel-pic" src="${thumbOf('cafe')}" width="400" height="224" alt=""><p class="secsub">Hear five words, then order with them. It takes about five minutes, with no typing and no Thai script.</p>${S.set.me?'':`<h3>How do you speak?</h3>${wayPick()}`}<button class="go" data-act="wel-coffee">Start</button>${welOut}</div>`;
- return `<div class="wel hello"><h2 class="pg">Welcome to Bai Nai</h2><p class="secsub">A game about everyday life in Thailand, in Thai. How much do you know already?</p><div class="rows">${WEL_LEVELS.map(([v,t,s])=>welRow('wel-level',v,t,s)).join('')}</div>${welOut}<button class="wel-more" data-act="hello">Choose my level more exactly</button></div>`}
+ return greet()}
 const welNext=()=>{const l=(WEL_NEEDS[welKept().need]||WEL_NEEDS.any)[1];return l.find(p=>metIn(p)<WEL_FEW)};
 // Today for the first few days: what you can say, one next step, one short repeat
 function welToday(){const p=welNext(),n=welSay(),d=due().length;
@@ -3234,7 +3341,8 @@ function welToday(){const p=welNext(),n=welSay(),d=due().length;
 
 /* the coffee */
 const welL=k=>MORE.welcome[k], welMine=k=>asHer(welL(k)), welWords=()=>MORE.welcome.words;
-function welStart(at='word'){if(!self.MORE?.welcome)return toast('Still getting ready. Try again in a moment.');wel={at,i:0,n:0};if(at!=='word')welTurn();welPaint()}
+async function welStart(at='word'){if(!self.MORE?.welcome){sheet('wait','Order a coffee','<p class="lead" role="status">Your coffee lesson is on its way.</p>');try{await more()}catch{if(screen==='wait')sheet('wait','Order a coffee','<p class="err" role="alert">That didn’t load. Check your connection and try again.</p><button class="go" data-act="wel-coffee">Try again</button>');return}if(screen!=='wait')return}
+ wel={at,i:0,n:0};if(at!=='word')welTurn();welPaint()}
 function welTurn(){wel.o=null;wel.put=0;if(wel.at==='check'){const w=welWords();wel.o=shuffle([w[wel.i],...shuffle(w.filter(x=>x!==w[wel.i])).slice(0,2)])}
  if(wel.at==='order')wel.bag=shuffle(welL('tiles').map((_,i)=>i));if(wel.at==='sweet')wel.o=shuffle([[welMine('less'),1],[welMine('other'),0]])}
 const welEnd=r=>S.set.me==='f'&&r==='khráb'?'khâ':r;
@@ -3255,12 +3363,12 @@ function welPick(b){if(b.dataset.ok==='1'){for(const x of document.querySelector
  b.disabled=true;b.classList.add('no');$('#after').innerHTML=`<p class="note">${wel.at==='check'?'Not that one. Listen again.':'That means “Iced, please.” He knows that already.'}</p>`;if(wel.at==='check')say(welWords()[wel.i].th);showAfter()}
 function welTile(b){const i=+b.dataset.i;if(i!==wel.put){$('#after').innerHTML=`<p class="note">Next is “${esc(welL('tiles')[wel.put][1])}”.</p>`;return showAfter()}wel.put++;welPaint();if(wel.put<5)$('#body .wel-tiles button:enabled')?.focus({preventScroll:true})}
 
-function welLevel(b){const sp=+b.dataset.v;hi={sp,rd:1};helloSave();if(sp>2){welPut({step:''});render();return helloPlace()}welPut({step:'need'});render();welTop()}
+function welLevel(b){if(welHolds(b))return;const sp=+b.dataset.v;hi={sp,rd:1};helloSave();if(sp>2){welPut({step:''});render();return helloPlace()}welPut({step:'need'});render();welTop()}
 const welTop=()=>{scrollTo({top:0});const h=$('.wel h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
 Object.assign(EXTRA,{'wel-level':welLevel,'wel-need':b=>{welPut({need:b.dataset.v,step:'coffee'});render();welTop()},
  // Leaving is never a dead end: the page is the full one, and the coffee stays in the coffee shop's list on Learn
- 'wel-out':()=>{if(isNewHere()){hi={sp:1,rd:1};helloSave()}welPut({step:'',quiet:0});render();scrollTo({top:0})},
- 'wel-all':()=>{welPut({quiet:0});render();scrollTo({top:0})},'wel-coffee':()=>welStart(),'wel-again':()=>welStart('order'),'wel-go':welGo,'wel-pick':welPick,'wel-tile':welTile,
+ 'wel-out':b=>{if(welHolds(b))return;if(isNewHere()){hi={sp:1,rd:1};helloSave()}welPut({step:'',quiet:0});render();scrollTo({top:0})},
+ 'wel-all':()=>{welPut({quiet:0});render();scrollTo({top:0})},'wel-coffee':()=>S.set.me?welStart():toast('First choose how you speak.'),'wel-again':()=>welStart('order'),'wel-go':welGo,'wel-pick':welPick,'wel-tile':welTile,
  'wel-next':b=>{goPlace(b.dataset.id);startMeet(b.dataset.id,WEL_FEW)}});
 /* ---------- events ---------- */
 const setS=(k,v)=>{S.set={...S.set,[k]:v,t:now()};save()};
@@ -3295,7 +3403,7 @@ S=tidy(merge(blank(),local.get()));uid=local.who();
 const boot=d=>{render();if(d?.chat&&talkOf(d.chat.id)){chat=d.chat;chat.busy=false;if(chat.help?.busy)chat.help=null;if(chat.msgs.at(-1)?.who==='me')chat.err='The page was updated. Your chat is still here.';const t=talkOf(chat.id);t.open?paintChat():bringFirst(t.title,()=>paintChat())}};
 const hot=self.claude?.hot;hot?.snapshot?.(()=>({chat:chat&&screen==='chat'&&ownSecret?.id!==chat.id?chat:null}));
 render();if(hot?.ready)hot.ready(boot);else boot(hot?.data);
-if(FEATS.length)setTimeout(()=>more().catch(()=>{}),2500);
+if(FEATS.length)setTimeout(()=>more().catch(()=>{}),welMeeting()?0:2500);
 setTimeout(settle1,hosted()?6000:0);
 if(hosted()){connect();
  const got=(n,f)=>service(n).then(x=>{if(x){f(x);if(screen==='sound')soundCheck();if(n==='sample'&&screen==='talks')talkMenu(...menuFor);if(n==='sample'&&screen==='chat')paintChat()}}).catch(()=>{});

@@ -8,13 +8,14 @@ const vcWho=p=>typeof vcNames[p]==='string'&&vcNames[p]?`${esc(vcNames[p])}’s 
 // The line as one of the people said it, if anybody has. k is its usual everyday form, under which progress is kept
 function vcPick(x){const v=shuffle(MORE.voices.clips.filter(c=>c.k===x.fth&&vcOk(c)))[0];if(!v)return x;const y={...x,k:x.fth,v};if(v.fth)Object.assign(y,{fth:v.fth,from:v.from,note:v.note||'',gap:[x.gap[0],v.gap,[x.gap[2],x.gap[1]].find(g=>g!==v.gap&&g!==x.gap[0])]});vcAt[y.k+' '+v.p]=y;return y}
 // First names come with the recordings, not with the code
-function vcStart(){if(vcAsked||!vcAny())return;vcAsked=1;fetch('voices/names.json').then(r=>r.ok?r.json():{}).then(n=>{vcNames=n||{};for(const e of document.querySelectorAll('.vc-who [data-p]'))e.innerHTML=vcWho(e.dataset.p)}).catch(()=>{})}
+function vcStart(){if(vcAsked||!MORE.voices.clips.some(c=>!c.own&&vcOk(c)))return;vcAsked=1;fetch('voices/names.json').then(r=>r.ok?r.json():{}).then(n=>{vcNames={...n,...vcNames};for(const e of document.querySelectorAll('.vc-who [data-p]'))e.innerHTML=vcWho(e.dataset.p)}).catch(()=>{})}
 const vcGet=u=>vcBuf[u]??=(async()=>{for(let n=0;;n++)try{const r=await fetch(u,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw 0;return await vcCtx.decodeAudioData(await r.arrayBuffer())}catch{if(n||!navigator.onLine){delete vcBuf[u];vcBad.add(u);throw new Error('no recording')}await again(0)}})();
 function vcStop(){vcOn?.stop();vcOn=null}
 // part: c careful, e everyday. Resolves when it has finished, or fails if the recording can't be had
+// Sound may only be switched on by a tap, so a page that will play something later calls this from the tap before it
+const vcWake=()=>{if(!vcCtx){vcCtx=new (self.AudioContext||self.webkitAudioContext)();try{navigator.audioSession.type='playback'}catch{}}return vcCtx.resume().catch(()=>{})}; // or an iPhone on silent plays nothing
 async function vcPlay(c,part){hush();stopMic();let end;const me=vcOn={stop(){try{this.src?.stop()}catch{}end()}},over=new Promise(r=>end=r);
- if(!vcCtx){vcCtx=new (self.AudioContext||self.webkitAudioContext)();try{navigator.audioSession.type='playback'}catch{}} // or an iPhone on silent plays nothing
- const awake=vcCtx.resume().catch(()=>{});let b;if(part==='e'&&vcNoise()&&!vcBad.has(vcFile(c.p,1)))b=await vcGet(vcFile(c.p,1)).catch(()=>null);
+ const awake=vcWake();let b;if(part==='e'&&vcNoise()&&!vcBad.has(vcFile(c.p,1)))b=await vcGet(vcFile(c.p,1)).catch(()=>null);
  b??=await vcGet(vcFile(c.p));if(vcOn!==me)return;await Promise.race([awake,pause(600)]);if(vcOn!==me)return;if(vcCtx.state!=='running'){vcOn=null;return toast('Tap the speaker to hear it.')}
  const [s,e]=c[part],g=vcCtx.createGain(),t=vcCtx.currentTime;me.src=vcCtx.createBufferSource();me.src.buffer=b;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.03);g.gain.setValueAtTime(1,t+e-s-.03);g.gain.linearRampToValueAtTime(0,t+e-s);
  me.src.connect(g).connect(vcCtx.destination);me.src.onended=()=>{if(vcOn===me)vcOn=null;end()};me.src.start(t,s,e-s);return over}
@@ -35,7 +36,7 @@ const VC_YES=['ยินยอมให้นำเสียงที่อั�
 const VC_NAME=['ชื่อเล่นที่ให้แสดงในเกม (ถ้าไม่อยากให้แสดงชื่อ เขียนว่า “ไม่แสดง”): ','First name or nickname to show in the game (or write “don’t show”): '];
 const vcLines=()=>MORE.voices.lines.map(k=>MORE.fast.find(x=>x.fth===k)).map(x=>({th:x.th,eg:x.kind==='rl'?'':x.fth})); // with an r or l left out, the everyday spelling only looks like a mistake
 function vcPage(){const l=vcLines(),two=([a,b])=>`<span lang="th">${a}</span><br><span class="hint">${b}</span>`;
- sheet('voice-page','Record your voice for the game',`<div class="vc-page"><p class="lead">For a Thai friend to read aloud. Copy it and send it to them, or hand them this screen.</p><button class="go" data-act="voice-copy">Copy it to send</button>
+ sheet('voice-page','Record your voice for the game',`<div class="vc-page"><p class="lead">For a Thai friend to read aloud. Copy it and send it to them, or hand them this screen.</p><button class="go" data-act="voice-copy">Copy it to send</button><button class="soft wide" data-act="va-page">Add a finished recording</button>
  <h3>${two(['วิธีอัดเสียง','How to record'])}</h3><ol>${VC_HOW.map(s=>`<li>${two(s)}</li>`).join('')}</ol>
  <h3>${two([`${l.length} ประโยค`,`The ${l.length} lines`])}</h3><ol class="vc-lines">${l.map((x,i)=>`<li><i>${i+1}</i><b lang="th">${esc(x.th)}</b>${x.eg?`<span lang="th">กับเพื่อน เช่น ${esc(x.eg)}</span>`:''}</li>`).join('')}</ol>
  <h3>${two(['ข้อความยินยอม','Message of agreement'])}</h3><div class="vc-yes"><p>${two(VC_YES)}</p><p>${two(VC_NAME)}</p></div><p class="hint">Copy this part into the message that comes with the recording, with the name filled in.</p><button class="soft wide" data-act="voice-yes">Copy the agreement only</button></div>`)}

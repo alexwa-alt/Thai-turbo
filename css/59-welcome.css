@@ -8,3 +8,6 @@
 .wel-line{min-height:58px;border:2px dashed #d9a336;border-radius:12px;padding:12px 14px;font-size:20px;line-height:1.5;text-align:center;margin:10px 0}.wel-line span{opacity:.75;font-size:16px}
 .wel-tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:12px}.wel-tiles button{display:grid;gap:2px;padding:10px 16px}.wel-tiles b{font-size:19px}.wel-tiles button:disabled{visibility:hidden}
 .wel-list{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px}.wel-list li{display:flex;align-items:center;gap:10px}
+.wel-wait{margin:0;text-align:center;min-height:1.5em}.wel [data-held]{outline:3px solid #f6cf6b;outline-offset:2px}
+.way-why{margin:6px 0 10px;font-size:16px;line-height:1.5}.wel h3{margin:4px 0 -6px}
+.where :is(.way-why,.wel-wait){color:#f6ead0}

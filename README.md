@@ -53,6 +53,13 @@ Two activities share something between people (`src/49-friends.js`). Everything 
 
 Changing `frGroup` or these rules changes what people were promised, so change the words on screen with them.
 
+## Recordings of real people
+
+A Thai friend can read thirty lines aloud, and Fast ears then plays them instead of the computer voice. There are two ways in:
+
+- **In the game, for one device:** Menu, then "Add a recording". The player chooses the sound file, says that the reader has agreed, then listens to each line and keeps the good ones. The sound stays in that browser (IndexedDB, a store for bigger things) and is never sent anywhere. The full recording is deleted at the end, and a person can be deleted at any time. See `src/47b-add-recording.js`.
+- **For everybody who plays:** `tools/voices.py` cuts recordings up and puts them in `game/voices/`, which is never part of the public code.
+
 ## Checking a change
 
 You need Node.js and Playwright. This joins the pieces, then runs every test, four at a time. It ends with an error if any fail:

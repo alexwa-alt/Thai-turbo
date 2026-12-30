@@ -1,7 +1,8 @@
 /* ---------- a first visit, and your level (src/05b) ---------- */
 let settled=false; // true once we know whether there is progress saved online, so nobody with progress is greeted as new
-const settle1=()=>{if(!settled){settled=true;render()}};
-const isNewHere=()=>settled&&!S.set.lvl&&!Object.keys(S.cards).length&&!Object.keys(S.intro).length&&!S.q.q&&S.q.s<0;
+const settle1=()=>{if(!settled){settled=true;render();welHeld()}};
+const isNewHere=()=>settled&&nothingYet();
+const nothingYet=()=>!S.set.lvl&&!Object.keys(S.cards).length&&!Object.keys(S.intro).length&&!S.q.q&&S.q.s<0;
 let hi={};
 function helloSheet(again){if(again!==1)hi={sp:S.set.lvl?spLevel():0,rd:S.set.lvl?rdLevel():0};const y=$('#body').scrollTop,pick=(k,i,n,t)=>`<button data-act="hello-pick" data-k="${k}" data-v="${i+1}" aria-pressed="${hi[k]===i+1}" class="${hi[k]===i+1?'yes':''}"><b>${i+1}. ${n}</b><small>“${t}”</small></button>`;
  sheet('hello','Your level',`<h3>How much Thai do you speak?</h3><div class="opts one lv">${SPEAKS.map(x=>x.th&&S.set.me==='f'?{...x,...(([th,rom])=>({th,rom}))(asShe(x.th,x.rom))}:x).map((x,i)=>`<div>${pick('sp',i,x.n,x.say)}${x.th?`<p>${spk(x.th,0,x.rom)}<span>Such as <b>${esc(x.rom)}</b><br>${esc(x.en)}</span></p>`:''}</div>`).join('')}</div><h3>How much Thai script do you read?</h3><div class="opts one">${READS5.map((x,i)=>pick('rd',i,...x)).join('')}</div><h3>How do you speak?</h3><div class="ways">${wayPick()}</div><button class="go" data-act="hello-go" ${hi.sp?'':'disabled'}>${isNewHere()?'Start':'Save'}</button>`);if(again===1)$('#body').scrollTop=y}

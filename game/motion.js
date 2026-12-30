@@ -44,7 +44,8 @@ async function showHero(el,p,night,key){const poster=el.parentNode.querySelector
   if(p==='home')depart(el);else runArea(el,p);rest(el);el.classList.remove('wait');fetchLater(night)
  }catch{if(mine()){el.dataset.key='';fetchLater(night);setTimeout(()=>{if(!el.dataset.key)render()},12000)}}} // still offline: the poster stays, and it tries again
 // Once the first screen is finished: the small pictures, then the three area pictures, one at a time.
-let ahead='';async function fetchLater(night){sprites().catch(()=>{});const m=night?'night':'day';if(ahead===m||navigator.connection?.saveData)return;ahead=m;await pause(1200);for(const a in AREAS)for(const k of ['','-1','-2']){if(ahead!==m)return;await grab(`art/l-${a}-${m}${k}.webp`).catch(()=>{})}}
+let ahead='';async function fetchLater(night){while(self.greet?.busy?.())await pause(1500); // somebody new gets their first lesson before pictures of places they haven't opened
+ sprites().catch(()=>{});const m=night?'night':'day';if(ahead===m||navigator.connection?.saveData)return;ahead=m;await pause(1200);for(const a in AREAS)for(const k of ['','-1','-2']){if(ahead!==m)return;await grab(`art/l-${a}-${m}${k}.webp`).catch(()=>{})}}
 // The people and things drawn over a scene move too. They rest while the scene is out of sight, and behind an open sheet (see 00-base.css).
 new IntersectionObserver(l=>l.forEach(e=>e.target.classList.toggle('unseen',!e.isIntersecting))).observe(document.querySelector('.stage'));
 function rest(el){watcher?.unobserve(el);watcher??=new IntersectionObserver(l=>l.forEach(e=>{if(!still())e.target.getAnimations({subtree:true}).forEach(a=>e.isIntersecting?a.play():a.pause())}));watcher.observe(el)}

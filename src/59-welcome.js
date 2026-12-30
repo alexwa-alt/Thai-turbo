@@ -1,11 +1,15 @@
 /* ---------- somebody new: two questions, a coffee ordered in Thai, then a Today page with one thing on it ---------- */
 // Saved: keep('welcome') {step: 'need' or 'coffee' while it is going on, need: what they want Thai for, said: 1 once the coffee is ordered, quiet: 1 while Today is kept short}.
-const WEL_LEVELS=[[1,'I’m brand new','No Thai yet, or only hello'],[2,'I know a little','I can order food and say a few things'],[4,'I get by, and want more','I can chat, and I want more words']];
+// The first page of it is in game/index.html, so that it is on screen before this code has arrived.
 const WEL_NEEDS={food:['Food and drink',['cafe','food','super']],around:['Getting around',['taxi','bts','condo']],people:['Meeting people',['salon','food','condo']],living:['Living here',['super','pharm','condo']],any:['Not sure yet',['super','cafe','taxi']]};
 const WEL_FEW=5, WEL_FULL=20; // words to meet in each place, and how many words end the short Today page
 let wel=null; // the coffee: {at:'word'|'check'|'order'|'sweet'|'say'|'end', i, put: tiles placed, bag: tiles in the order shown, o: answers to choose from}
 const welKept=()=>keep('welcome'), welPut=o=>setKeep('welcome',{...welKept(),...o});
-const welMeeting=()=>isNewHere()||!!welKept().step;
+const welMeeting=()=>nothingYet()||!!welKept().step;
+greet.busy=()=>welMeeting()||!!wel; // nothing else is fetched meanwhile
+// Until we know whether there is progress saved online, a choice waits. If there is some, it is dropped, because they aren't new
+const welHolds=b=>!settled&&nothingYet()&&(greet.hold(b),true);
+function welHeld(){const t=greet.tap;greet.tap=null;if(t&&isNewHere())document.querySelector(`.wel.hello [data-act="${t[0]}"]${t[1]?`[data-v="${t[1]}"]`:''}`)?.click()}
 const welQuiet=()=>!!welKept().quiet&&!taleStarted()&&!S.q.q&&WORDS.filter(w=>known(w.id)).length<WEL_FULL;
 // Things they have said aloud: the coffee's five, and any word they have tried to say since
 const welSay=()=>{const mine=new Set(['gaew','waannoi']);return (welKept().said?5:0)+Object.keys(S.cards).filter(k=>k.endsWith('.say')&&S.cards[k].reps&&!mine.has(k.slice(0,-4))).length};
@@ -14,7 +18,7 @@ const welRow=(a,v,t,s,on)=>`<button data-act="${a}" data-v="${v}" ${on===undefin
 function welPage(){const k=welKept().step;
  if(k==='need')return `<div class="wel"><h2 class="pg">What would help most?</h2><p class="secsub">It only decides what we suggest first.</p><div class="rows">${Object.entries(WEL_NEEDS).map(([v,[t]])=>welRow('wel-need',v,t)).join('')}</div>${welOut}</div>`;
  if(k==='coffee')return `<div class="wel"><h2 class="pg">Order a coffee in Thai</h2><img class="wel-pic" src="${thumbOf('cafe')}" width="400" height="224" alt=""><p class="secsub">Hear five words, then order with them. It takes about five minutes, with no typing and no Thai script.</p>${S.set.me?'':`<h3>How do you speak?</h3>${wayPick()}`}<button class="go" data-act="wel-coffee">Start</button>${welOut}</div>`;
- return `<div class="wel hello"><h2 class="pg">Welcome to Bai Nai</h2><p class="secsub">A game about everyday life in Thailand, in Thai. How much do you know already?</p><div class="rows">${WEL_LEVELS.map(([v,t,s])=>welRow('wel-level',v,t,s)).join('')}</div>${welOut}<button class="wel-more" data-act="hello">Choose my level more exactly</button></div>`}
+ return greet()}
 const welNext=()=>{const l=(WEL_NEEDS[welKept().need]||WEL_NEEDS.any)[1];return l.find(p=>metIn(p)<WEL_FEW)};
 // Today for the first few days: what you can say, one next step, one short repeat
 function welToday(){const p=welNext(),n=welSay(),d=due().length;
@@ -23,7 +27,8 @@ function welToday(){const p=welNext(),n=welSay(),d=due().length;
 
 /* the coffee */
 const welL=k=>MORE.welcome[k], welMine=k=>asHer(welL(k)), welWords=()=>MORE.welcome.words;
-function welStart(at='word'){if(!self.MORE?.welcome)return toast('Still getting ready. Try again in a moment.');wel={at,i:0,n:0};if(at!=='word')welTurn();welPaint()}
+async function welStart(at='word'){if(!self.MORE?.welcome){sheet('wait','Order a coffee','<p class="lead" role="status">Your coffee lesson is on its way.</p>');try{await more()}catch{if(screen==='wait')sheet('wait','Order a coffee','<p class="err" role="alert">That didn’t load. Check your connection and try again.</p><button class="go" data-act="wel-coffee">Try again</button>');return}if(screen!=='wait')return}
+ wel={at,i:0,n:0};if(at!=='word')welTurn();welPaint()}
 function welTurn(){wel.o=null;wel.put=0;if(wel.at==='check'){const w=welWords();wel.o=shuffle([w[wel.i],...shuffle(w.filter(x=>x!==w[wel.i])).slice(0,2)])}
  if(wel.at==='order')wel.bag=shuffle(welL('tiles').map((_,i)=>i));if(wel.at==='sweet')wel.o=shuffle([[welMine('less'),1],[welMine('other'),0]])}
 const welEnd=r=>S.set.me==='f'&&r==='khráb'?'khâ':r;
@@ -44,10 +49,10 @@ function welPick(b){if(b.dataset.ok==='1'){for(const x of document.querySelector
  b.disabled=true;b.classList.add('no');$('#after').innerHTML=`<p class="note">${wel.at==='check'?'Not that one. Listen again.':'That means “Iced, please.” He knows that already.'}</p>`;if(wel.at==='check')say(welWords()[wel.i].th);showAfter()}
 function welTile(b){const i=+b.dataset.i;if(i!==wel.put){$('#after').innerHTML=`<p class="note">Next is “${esc(welL('tiles')[wel.put][1])}”.</p>`;return showAfter()}wel.put++;welPaint();if(wel.put<5)$('#body .wel-tiles button:enabled')?.focus({preventScroll:true})}
 
-function welLevel(b){const sp=+b.dataset.v;hi={sp,rd:1};helloSave();if(sp>2){welPut({step:''});render();return helloPlace()}welPut({step:'need'});render();welTop()}
+function welLevel(b){if(welHolds(b))return;const sp=+b.dataset.v;hi={sp,rd:1};helloSave();if(sp>2){welPut({step:''});render();return helloPlace()}welPut({step:'need'});render();welTop()}
 const welTop=()=>{scrollTo({top:0});const h=$('.wel h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
 Object.assign(EXTRA,{'wel-level':welLevel,'wel-need':b=>{welPut({need:b.dataset.v,step:'coffee'});render();welTop()},
  // Leaving is never a dead end: the page is the full one, and the coffee stays in the coffee shop's list on Learn
- 'wel-out':()=>{if(isNewHere()){hi={sp:1,rd:1};helloSave()}welPut({step:'',quiet:0});render();scrollTo({top:0})},
- 'wel-all':()=>{welPut({quiet:0});render();scrollTo({top:0})},'wel-coffee':()=>welStart(),'wel-again':()=>welStart('order'),'wel-go':welGo,'wel-pick':welPick,'wel-tile':welTile,
+ 'wel-out':b=>{if(welHolds(b))return;if(isNewHere()){hi={sp:1,rd:1};helloSave()}welPut({step:'',quiet:0});render();scrollTo({top:0})},
+ 'wel-all':()=>{welPut({quiet:0});render();scrollTo({top:0})},'wel-coffee':()=>S.set.me?welStart():toast('First choose how you speak.'),'wel-again':()=>welStart('order'),'wel-go':welGo,'wel-pick':welPick,'wel-tile':welTile,
  'wel-next':b=>{goPlace(b.dataset.id);startMeet(b.dataset.id,WEL_FEW)}});

@@ -113,7 +113,7 @@ def person(d,lines,L,check):
     N=notes(d/'notes.txt'); say=lambda t:print(f'  {t}')
     print(f'\n{d.name}')
     if not N['agreed']: say('Left out: notes.txt has no line saying “agreed yes”.'); return
-    fs=sorted(f for f in d.iterdir() if f.suffix.lower() in AUDIO)
+    fs=sorted((f for f in d.iterdir() if f.suffix.lower() in AUDIO),key=lambda f:[int(t) if t.isdigit() else t.lower() for t in re.split(r'(\d+)',f.stem)])
     if not fs: say('No recording here.'); return
     h=SR//100; X=[]; b=[]; at=0; todo=[i for i in range(1,len(lines)+1) if i not in N['missing']]; want=2*len(todo)
     for f in fs: # each file has its own background, so its silences are measured by themselves
