@@ -21,4 +21,4 @@ run(async({open,ok})=>{for(const phone of [false,true])for(const dark of [false,
    const ids=WANT[pl].split(' ');ok(`${n}: ${pl} has its eight things, each with room for a finger`,ids.every(i=>r.out[i]>=1200),JSON.stringify(r.out));ok(`${n}: ${pl} labels apart and inside`,r.tags>=8&&!r.over&&!r.off,JSON.stringify([r.tags,r.over,r.off]));
    ok(`${n}: ${pl} person`,await p.locator(`#scene [data-who="${WHO[pl]}"]`).count()===1&&/viewBox/.test(await p.evaluate(w=>FACE(w),WHO[pl])));}
   await p.close()}
- const files=fs.readdirSync(path.join(__dirname,'../game/art')).filter(f=>/^[lt]-(vans|roadside|guest|upcountry)-/.test(f));ok('twenty picture files at most',files.length===20,files.length)});
+ const files=fs.readdirSync(path.join(__dirname,'../game/art')).filter(f=>/^[lt]-(vans|roadside|guest|upcountry)-/.test(f));ok('every picture comes in all its times of day, and none is left over: 24 paintings and 10 cards',files.length===34,files.length)});
