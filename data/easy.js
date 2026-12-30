@@ -1,7 +1,7 @@
 // CONTENT ONLY. Easy chats: what a beginner does in place of a free conversation. The first line is the conversation's own opening line.
 // a: your first reply. v: what they say back. b: your second reply. Your lines are written with phǒm and khráb.
 // ga, gb: the word left out of each reply at level 2. na, nb: a reply borrowed from another chat ('chat.a' or 'chat.b') that clearly doesn't fit. p: the sentence pattern in it (data/patterns.js), if there is one. It must really be there, in your lines or theirs.
-// end: what happens, in English. It must agree with the story. Every id here is also in EASY in src/52-easy-chats.js.
+// end: what happens, in English. It must agree with the story. The rest are in data/easy_more.js.
 MORE.easy={
 p_key:{a:L('กุญแจใช้ไม่ได้ครับ','gun-jae chái mâi dâai khráb','The key doesn’t work.'),ga:'gun-jae',na:'mango.b',v:L('เลขห้องอะไรคะ','lâyg-hôhng à-rai khá?','What’s your room number?'),b:L('แปดหนึ่งแปดครับ','bpàed nùeng bpàed khráb','Eight one eight.'),gb:'nùeng',nb:'p_rash.a',p:'maidai',
  end:'Khun Naen reads the number on the key. It’s for room 808. She is very embarrassed, and gives you the right one.'},

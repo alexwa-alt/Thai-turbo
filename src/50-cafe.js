@@ -16,7 +16,7 @@ LOOKS.newcafe=()=>cafeOpen()?'cafeopen':'newcafe';
 const STEPS={
  words:{text:s=>`Learn ${['four','five','six'][(s.n||6)-4]} words for ${s.of}`,done:s=>cafeWords(s).every(known),go:s=>{travel(stepAt(s));meet={q:cafeWords(s).filter(id=>!known(id)).map(word),i:0,p:s.in||'newcafe'};meetCard()}},
  scene:{text:s=>s.with==='chai'?'Get through the first morning':`Decide what to say to ${PEOPLE[s.with].name}`,done:s=>!!keep('cafe.scene')[s.id],go:s=>sceneOpen(s.id)},
- read:{text:()=>'Read the next page of Pêe Wǎan’s notebook',done:s=>keep('read.done')[s.id]!==undefined,go:s=>{travel('newcafe');readOpen(s.id)}}};
+ read:{text:()=>`${reads('story')==='hear'?'Listen to':'Read'} the next page of Pêe Wǎan’s notebook`,done:s=>keep('read.done')[s.id]!==undefined,go:s=>{travel('newcafe');readOpen(s.id);if(reads('story')==='hear')playFrom(0)}}};
 const notePages=()=>{const p=S.st.cafe;if(!p)return 0;return p.e+(p.s>=0&&CAFE.eps[p.e]?.steps.findIndex(s=>s.t==='read')<=p.s?1:0)};
 
 /* parts: each opens a few days after the one before was finished, or straight away if you ask. Going back to a skipped chapter neither waits nor opens anything */

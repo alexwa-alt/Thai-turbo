@@ -27,7 +27,7 @@ const moveCard=()=>{const m=moveFor();return m?`<div class="hello mv"><div><stro
 // Every change of level goes through here. The older setting is written too, for a device with an older copy. A voice speed you chose yourself is left alone.
 function newLevel({sp,rd}){const was=S.set.lvl?spLevel():0,usual=n=>GETS.rate[n-1]||.85,set={...S.set,t:now()};
  if(sp){Object.assign(set,{sp,lvl:OLDLVL[sp]});if(sp!==was&&S.set.rate===(was?usual(was):.85))set.rate=usual(sp)}
- const read=rd&&rd!==S.set.rd;if(rd)set.rd=rd;S.set=set;for(const k of [sp&&sp!==was&&'s',read&&'r'])if(k&&(was||k==='r'))S.x[mvKey(k)]={from:now(),l:[],t:now()};if(sp&&sp!==was)S.x['moves.left']={n:0,t:now()}}
+ const read=rd&&rd!==S.set.rd;if(rd)set.rd=rd;S.set=set;for(const k of [sp&&sp!==was&&'s',read&&'r'])if(k&&(was||k==='r'))S.x[mvKey(k)]={from:now(),l:[],t:now()};if(sp&&sp!==was)S.x['moves.left']={n:0,t:now()};if(read)settle()}
 const answered=(wait,o)=>{setKeep('moves',{at:now(),wait,...o});render()};
 Object.assign(EXTRA,{'move-yes':()=>{const m=moveFor();if(!m)return render();newLevel(m.k==='s'?{sp:m.to}:{rd:m.to});answered(MOVE.week);toast(`You’re at ${mvName(m)}. You can change it in the Menu at any time.`)},
  'move-later':()=>{answered(MOVE.no);toast('All right. Your level stays as it is.')},'move-never':()=>{const m=moveFor();answered(MOVE.week,m&&{no:{...keep('moves').no,[m.k+m.d]:1}});toast('It won’t be suggested again. You can still change your level in the Menu.')}});
@@ -38,7 +38,7 @@ const BENDS={hunt:['meaning','listen'],scene:['choices','en']};
 const bendTo=lv=>{bend=lv-spLevel()};
 // The next level in that direction that would make a difference here, or 0
 const bendNext=(k,d)=>{const at=playLevel();for(let v=at+d;v>0&&v<6;v+=d)if(BENDS[k].some(g=>GETS[g][v-1]!==GETS[g][at-1]))return v;return 0};
-const chatNext=(d,easy)=>{if(easy){const v=ez.how+d;return v<3?v:sample?3:0}const at=playLevel(),v=at+d;return v>5?0:d<0&&at<=3&&EASY.has(chat.id)?Math.min(2,at):v};
+const chatNext=(d,easy)=>{if(easy){const v=ez.how+d;return v<3?v:sample?3:0}const at=playLevel(),v=at+d;return v>5?0:d<0&&at<=3?Math.min(2,at):v};
 const orderNext=d=>d<0?ord.lv>1?ord.lv-1:playLevel()>1?1:0:ord.lv<3?ord.lv+1:0;
 const nextFor=(k,d)=>k==='chat'||k==='easy'?chatNext(d,k==='easy'):k==='order'?orderNext(d):bendNext(k,d);
 const bendLinks=k=>`<p class="bend">${[[-1,'Easier'],[1,'Harder']].filter(([d])=>nextFor(k,d)>0).map(([d,t])=>`<button class="link" data-act="bend" data-k="${k}" data-d="${d}">${t}</button>`).join('')}</p>`;
@@ -47,5 +47,5 @@ EXTRA.bend=b=>{const k=b.dataset.k,d=+b.dataset.d,v=nextFor(k,d);if(!v)return;
  if(k==='scene'){bendTo(v);return sceneNext()}
  if(k==='order'){if(d<0&&ord.lv===1)bendTo(1);else ord.lv=v;ord.bent=1;return nextOrder()}
  if(k==='easy'){const id=ez.id;bendTo(v);return v<3?easyStart(id,1,1):startTalk(id,1)}
- chat.draft=$('#line')?.value||'';if(d<0&&playLevel()<=3&&EASY.has(chat.id)){const id=chat.id;keepChat(chat);chat=null;bendTo(v);return easyStart(id,1,1)}
+ chat.draft=$('#line')?.value||'';if(d<0&&playLevel()<=3){const id=chat.id;keepChat(chat);chat=null;bendTo(v);return easyStart(id,1,1)}
  chat.bend=v-spLevel();paintChat();toast(d<0?'The next lines will be simpler.':'The next lines will be harder.')};

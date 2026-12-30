@@ -22,6 +22,14 @@ const GETS={ //    1 2 3 4 5
  choices:         [2,3,3,3,3], // replies to choose from in a scene
  easy:            [1,2,0,0,0], // which easy chat stands in for a free conversation (src/52), where there is one
  rate:            [.75,.75,0,0,0]}; // how fast the voice starts out, unless you've chosen
+// The same for reading. Nothing at reading level 1 has to be read, and nothing learnt before is lost by going there.
+const RGETS={ //  1 2 3 4 5
+ script:          [0,1,1,1,1], // symbols and Thai words come up in reviews, quests and suggestions
+ lessons:         [0,1,1,0,0], // the next symbol is offered every day
+ fresh:           [0,0,1,0,0], // the list of symbols shows only the ones still to learn
+ signs:           ['hear','spot','read','bare','clock'],
+ story:           ['hear','pick','tap','tap','only']};
+const reads=k=>RGETS[k][rdLevel()-1];
 // bend: levels up or down for the turn you are on, after Easier or Harder (src/53)
 let bend=0;const playLevel=()=>Math.max(1,Math.min(5,spLevel()+bend)), gets=k=>GETS[k][playLevel()-1];
 const COUNT=['','one','two','three','four','five'];

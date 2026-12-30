@@ -348,3 +348,7 @@ fieldset.subs3{border:0;margin:0 0 6px;padding:0}.subs3 legend{padding:0;margin:
 .pat{font-size:21px;color:var(--thai)}.pat-offer{text-align:center;margin:10px 0}.pat-offer p{margin:0 0 6px}.ez-more{margin:10px 8px 0}
 .bend{text-align:center;margin:12px 0 0}.bend:empty{display:none}.bend .link{margin:0 12px;padding:8px}#hunt .bend{margin:0}#hunt .bend .link{margin:0}
 .hello.mv{flex-wrap:wrap}.hello.mv div{flex-basis:100%}.hello.mv p{margin:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.heard .rwords,.heard .gl{display:none}.heard .rwho{display:block}
+.nb:has(.rth){display:inline-block;vertical-align:top}.rth{display:block;font-size:.78em;line-height:1.5;color:var(--soft);font-weight:400}.rth b{color:var(--pink);font-weight:700}
+.signview.gone .signboard{visibility:hidden}
+#dock .later{margin:.3rem 0 0;text-align:center}#dock .later .link{color:#f6cf6b}.go+.lets{margin-top:18px}

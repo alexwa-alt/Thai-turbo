@@ -1,9 +1,8 @@
 /* ---------- easy chats: what the two beginner levels do in place of a free conversation. Two exchanges, no Claude ---------- */
-// The lines are in data/easy.js. This list is here as well, because the daily challenges are chosen before that file has arrived.
+// The lines are in data/easy.js and data/easy_more.js. Every conversation has some.
 // Level 1 picks a reply, then says it from the English. Level 2 fills in the missing word, then says the whole reply.
-const EASY=new Set('p_key p_parcel p_train p_leak p_pink p_card p_chair hbed p_med p_rash kwaai mango shop soup truck back plan storm fair p_visa p_hair mall p_short p_burnt p_noise p_toast'.split(' '));
 let ez=null; // ez: the chat being played. k: which of your two replies. at: pick, say or shown
-const easyFor=id=>EASY.has(id)&&gets('easy');
+const easyFor=()=>gets('easy');
 const ezMine=l=>({...asHer(l),mine:1}), ezRow=()=>MORE.easy[ez.id], ezWant=()=>ezMine(ezRow()[ez.k?'b':'a']);
 function easyStart(id,again,asked){const t=talkOf(id);if(!S.set.me&&!asked)return sheet('before',t.title,`<div class="ways"><h3>How do you speak?</h3>${wayPick()}</div><button class="go" data-act="easy-go" data-id="${id}" data-asked="1">Start the conversation</button>`);if(!self.MORE?.easy)return easyFetch(t);if(!again)travel(talkAt(t));chat=null;ez={id,k:0,at:'pick',how:gets('easy'),log:[{who:t.who,l:t.open}],right:0,slips:0};easyDeal();easyPaint();say(t.open.th)}
 async function easyFetch(t){sheet('wait',t.title,'<p class="lead">Fetching it…</p>');try{await more();if(screen==='wait')easyStart(t.id,0,1)}catch{if(screen==='wait')sheet('wait',t.title,`<p class="err" role="alert">That didn’t load. Check your connection and try again.</p><button class="go" data-act="easy-go" data-id="${t.id}">Try again</button>`)}}
