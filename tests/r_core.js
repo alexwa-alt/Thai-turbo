@@ -38,7 +38,7 @@ run(async({open,ok})=>{let g,p,s;if(part.includes('1')){
  g=await open({state:seed({words:['maa'],mine:{m5:{th:'หวาน',rom:'wǎan',en:'sweet',t:3}},intro:{m5:1},cards:{'m5.hear':{due:1,stability:1,difficulty:5,elapsed_days:0,scheduled_days:1,learning_steps:0,reps:1,lapses:0,state:2,last_review:1,t:1}}})});p=g.p;
  ok('own word is due',/1 due now/.test(await p.innerText('#dock')));await p.click('header [data-act=menu]');await g.act('book');await g.act('drop-word');await g.act('close');ok('removed word isn’t asked again',!/due now/.test(await p.innerText('#dock')),await p.innerText('#dock [data-act=water]'));
  // ---- a new player who hasn't opened any settings
- const s0=seed();s0.set={subs:true,voice:'auto',rate:.85,signs:false,t:0};g=await open({phone:true,state:s0});p=g.p;await g.ev(()=>goPlace('market'));await p.reload();await p.waitForTimeout(500);ok('last place remembered before any setting is changed',await p.locator('.lastspot').count()===1);
+ const s0=seed({words:['gunjae']});s0.set={subs:true,voice:'auto',rate:.85,signs:false,t:0};g=await open({phone:true,state:s0});p=g.p;await g.ev(()=>goPlace('market'));await p.reload();await p.waitForTimeout(500);ok('last place remembered before any setting is changed',await p.locator('.lastspot').count()===1);
  // ---- undo while sorting
  const first=await g.ev(()=>unsorted()[0].id);await g.ev(id=>{introduce(word(id),'farm');grade(id+'.hear',3);grade(id+'.hear',3);save()},first);
  const was=(await g.st()).cards[first+'.hear'];await p.click('header [data-act=menu]');await g.act('sort');await g.act('sorted','[data-v=shaky]');ok('“Shaky” keeps what was learnt',(await g.st()).cards[first+'.hear'].reps===2);

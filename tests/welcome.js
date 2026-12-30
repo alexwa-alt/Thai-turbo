@@ -1,5 +1,5 @@
 // Somebody new: two questions, a coffee ordered in Thai, a short Today page. And every way out of it.
-const {run,seed}=require('./lib');const O=process.env.OUT;
+const {run,seed}=require('./lib');const O=process.env.SHOTS;
 run(async({ok,open})=>{
  const blank=()=>{const s=seed();delete s.set.lvl;delete s.set.me;s.set.t=0;return s};
  await Promise.all([['phone ',{phone:true},'1','m'],['laptop ',{},'2','f']].map(async([T,o,lvl,me])=>{
