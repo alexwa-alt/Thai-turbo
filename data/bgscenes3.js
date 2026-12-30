@@ -15,16 +15,16 @@ market:{sway:[[48,305,704,158,.5,4.6],[724,305,672,158,.5,5.3],[1372,305,230,152
 // steam off the pot, flames under pot and pan, lanterns; a customer waits beside the cook
 kitchen:{steam:[[652,676,.9],[710,668,.8]],lamp:[[640,798,22,18,'#ff9a3a',.9],[688,798,22,18,'#ffc45a',1.3],[944,798,22,18,'#ff9a3a',1.1],[988,798,22,18,'#ffc45a',.8],[393,55,54,60,'#ff8a5a',3.1],[672,43,52,56,'#ffc45a',4],[973,55,54,60,'#ff8a5a',3.6]],
  walks:{y:1108,s:.98,from:2160,stops:[[1700,11]],who:[{id:'zboy',talk:['chilli']},{id:'zoffice'}]}},
-// sparks off the battery terminal, the lantern glows; a customer waits, looking at her phone
+// sparks off the battery terminal, the lantern glows; a customer waits for his car
 garage:{spark:[[780,598,66]],lamp:[[973,55,54,60,'#ffc45a',3]],
- sits:[{id:'zoffice',arm:'zofficea',x:1336,y:1100,s:.95,face:1,talk:['howlong']}]},
+ sits:[{id:'zman',x:1336,y:1100,s:.95,face:1,talk:['howlong']}]},
 // thin smoke off the incense, the lanterns glow, the gold catches the light; visitors stroll in
 temple:{steam:[[412,866,.36],[440,858,.4],[468,866,.36]],lamp:[[880,306,86,98,'#ff8a4a',3.3],[668,318,32,38,'#ffc45a',2.4],[783,340,32,38,'#ffc45a',3.1],[1034,340,32,38,'#ff8a5a',2.7],[1152,318,32,38,'#ffc45a',3.8]],
  glint:[[222,490,196,160,45]],
  walks:{y:1100,s:.95,from:2160,stops:[[1745,10]],who:[{id:'zmeera',talk:['photo']},{id:'zpuean'}]}},
 // the station clock ticks; a traveller asks after the van
 vans:{hand:[[1408,252,70,60,'#b93a2a']],
- walks:{y:1110,s:.95,from:-160,stops:[[74,10]],who:[{id:'zpuean',talk:['vanleft']},{id:'ztour'}]}},
+ walks:{y:1110,s:.95,from:-160,stops:[[74,10]],who:[{id:'zoffice',talk:['vanleft']},{id:'ztour'}]}},
 // the engine is still steaming; someone wanders up from the tyre shop
 roadside:{steam:[[545,826,.8],[600,818,.9]],
  walks:{y:1104,s:.95,from:2160,stops:[[1870,11]],who:[{id:'zolder',talk:['whereyou']},{id:'ztour'}]}},

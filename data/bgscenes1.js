@@ -17,7 +17,7 @@ salon:{glint:[[254,272,176,292,46]],lamp:[[1170,54,60,60,'#ffd76a',3.6]],
 mall:{glint:[[1500,128,372,276,2]],lamp:[[1174,416,38,38,'#ffd76a',2.4],[530,52,60,60,'#ffd76a',3.3],[1360,52,60,60,'#ffd76a',4.2]],
  walks:{y:1114,s:.92,from:-160,stops:[[550,5],[1420,9]],who:[{id:'zmeera',talk:['suit']},{id:'zman'},{id:'zpuean'}]}},
 // the ticket machine's screen runs, the exit sign glows, and passengers wait by the ticket desk
-bts:{screen:[[590,758,98,76,'text']],lamp:[[742,120,220,100,'#6dff9a',4.4]],
+bts:{screen:[[590,758,98,76,'text']],lamp:[[736,124,209,84,'#6dff9a',4.4]],
  walks:{y:1114,s:.87,from:2160,stops:[[1310,9],[1500,5]],who:[{id:'ztour',talk:['siam']},{id:'zoffice'},{id:'zolder'}]}},
 // the three traffic lights change, each in its own time, and people wait on the pavement by the bus stop
 taxi:{lamp:[[1127,370,40,40,'#ff5a3a',2.9],[1127,418,40,40,'#ffc43a',4.1],[1127,464,40,40,'#4dff8a',5.3]],
@@ -34,8 +34,8 @@ clinic:{lamp:[[1553,232,204,196,'#8dffc0',3.2]],sway:[[72,122,90,362,.8,4.2],[60
 hospital:{screen:[[1185,691,98,60,'beat']],
  lamp:[[288,770,56,32,'#4db8ff',1.1],[222,108,50,54,'#ff6a4a',1.5],[978,52,60,60,'#ffd76a',3.5],[1530,52,60,60,'#ffd76a',4.4]],
  walks:{y:1108,s:.92,from:-160,stops:[[1508,10]],who:[{id:'znurse',talk:['findlift']},{id:'zman'},{id:'zoffice'}]}},
-// the queue number on the board counts on, the cash machine's screen runs, and customers wait
-bank:{num:[[1290,338,146,92,['44','45','46','47','48','49'],4,'#2e2320','#f3b64a']],screen:[[150,700,124,78,'text']],
+// the queue number has a board of its own, and counts on slowly, the cash machine's screen runs, and customers wait
+bank:{num:[[560,150,166,130,['44','45','46','47','48','49'],12,'#397060','#f3ead6']],screen:[[150,700,124,78,'text']],
  lamp:[[268,52,60,60,'#ffd76a',3.2],[1490,52,60,60,'#ffd76a',4.3]],
  sits:[{id:'zchair',x:552,y:1096,s:.95,face:1},{id:'zsit',arm:'zsita',x:560,y:1096,s:.95,face:1}],
  walks:{y:1112,s:.93,from:-160,stops:[[1000,9]],who:[{id:'zauntie',talk:['number']},{id:'zman'},{id:'zoffice'}]}}});

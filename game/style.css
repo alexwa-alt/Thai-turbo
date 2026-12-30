@@ -383,7 +383,7 @@ fieldset.subs3{border:0;margin:0 0 6px;padding:0}.subs3 legend{padding:0;margin:
 .folk .bg-in{position:absolute;inset:0}.folk .flip{scale:-1 1}
 .folk .shade{position:absolute;left:22%;width:56%;bottom:6.5%;height:4%;border-radius:50%;background:#3b231d;opacity:.24}
 .folk .says{position:absolute;left:30%;top:-3%;width:40%;aspect-ratio:46/34}.folk .says svg{width:100%;height:100%;display:block;overflow:visible}
-.folk button.bg-p:disabled{opacity:1;cursor:default}.folk button.bg-p:focus-visible{outline:3px solid #fff6df;outline-offset:2px}.folk .lamp{position:absolute;border-radius:50%;opacity:.35;mix-blend-mode:screen}.folk .lamp.wide{border-radius:4px;opacity:.1}
+.folk button.bg-p:disabled{opacity:1;cursor:default}.folk button.bg-p:focus-visible{outline:3px solid #fff6df;outline-offset:2px}.folk .lamp{position:absolute;border-radius:50%;opacity:.35;mix-blend-mode:screen}.folk .lamp.wide{margin:0;border-radius:4px;opacity:.1}
 .folk .dripb{position:absolute;width:.3%;height:1.6%;border-radius:9px;background:#5a3322}
 .hunting .folk .bg-w{display:none}.hunting .folk .says{display:none}.hunting .folk button{pointer-events:none}
 .folk .lega,.folk .legb{rotate:0deg}

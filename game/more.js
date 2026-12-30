@@ -65,7 +65,7 @@ salon:{glint:[[254,272,176,292,46]],lamp:[[1170,54,60,60,'#ffd76a',3.6]],
 mall:{glint:[[1500,128,372,276,2]],lamp:[[1174,416,38,38,'#ffd76a',2.4],[530,52,60,60,'#ffd76a',3.3],[1360,52,60,60,'#ffd76a',4.2]],
  walks:{y:1114,s:.92,from:-160,stops:[[550,5],[1420,9]],who:[{id:'zmeera',talk:['suit']},{id:'zman'},{id:'zpuean'}]}},
 // the ticket machine's screen runs, the exit sign glows, and passengers wait by the ticket desk
-bts:{screen:[[590,758,98,76,'text']],lamp:[[742,120,220,100,'#6dff9a',4.4]],
+bts:{screen:[[590,758,98,76,'text']],lamp:[[736,124,209,84,'#6dff9a',4.4]],
  walks:{y:1114,s:.87,from:2160,stops:[[1310,9],[1500,5]],who:[{id:'ztour',talk:['siam']},{id:'zoffice'},{id:'zolder'}]}},
 // the three traffic lights change, each in its own time, and people wait on the pavement by the bus stop
 taxi:{lamp:[[1127,370,40,40,'#ff5a3a',2.9],[1127,418,40,40,'#ffc43a',4.1],[1127,464,40,40,'#4dff8a',5.3]],
@@ -82,8 +82,8 @@ clinic:{lamp:[[1553,232,204,196,'#8dffc0',3.2]],sway:[[72,122,90,362,.8,4.2],[60
 hospital:{screen:[[1185,691,98,60,'beat']],
  lamp:[[288,770,56,32,'#4db8ff',1.1],[222,108,50,54,'#ff6a4a',1.5],[978,52,60,60,'#ffd76a',3.5],[1530,52,60,60,'#ffd76a',4.4]],
  walks:{y:1108,s:.92,from:-160,stops:[[1508,10]],who:[{id:'znurse',talk:['findlift']},{id:'zman'},{id:'zoffice'}]}},
-// the queue number on the board counts on, the cash machine's screen runs, and customers wait
-bank:{num:[[1290,338,146,92,['44','45','46','47','48','49'],4,'#2e2320','#f3b64a']],screen:[[150,700,124,78,'text']],
+// the queue number has a board of its own, and counts on slowly, the cash machine's screen runs, and customers wait
+bank:{num:[[560,150,166,130,['44','45','46','47','48','49'],12,'#397060','#f3ead6']],screen:[[150,700,124,78,'text']],
  lamp:[[268,52,60,60,'#ffd76a',3.2],[1490,52,60,60,'#ffd76a',4.3]],
  sits:[{id:'zchair',x:552,y:1096,s:.95,face:1},{id:'zsit',arm:'zsita',x:560,y:1096,s:.95,face:1}],
  walks:{y:1112,s:.93,from:-160,stops:[[1000,9]],who:[{id:'zauntie',talk:['number']},{id:'zman'},{id:'zoffice'}]}}});
@@ -132,16 +132,16 @@ market:{sway:[[48,305,704,158,.5,4.6],[724,305,672,158,.5,5.3],[1372,305,230,152
 // steam off the pot, flames under pot and pan, lanterns; a customer waits beside the cook
 kitchen:{steam:[[652,676,.9],[710,668,.8]],lamp:[[640,798,22,18,'#ff9a3a',.9],[688,798,22,18,'#ffc45a',1.3],[944,798,22,18,'#ff9a3a',1.1],[988,798,22,18,'#ffc45a',.8],[393,55,54,60,'#ff8a5a',3.1],[672,43,52,56,'#ffc45a',4],[973,55,54,60,'#ff8a5a',3.6]],
  walks:{y:1108,s:.98,from:2160,stops:[[1700,11]],who:[{id:'zboy',talk:['chilli']},{id:'zoffice'}]}},
-// sparks off the battery terminal, the lantern glows; a customer waits, looking at her phone
+// sparks off the battery terminal, the lantern glows; a customer waits for his car
 garage:{spark:[[780,598,66]],lamp:[[973,55,54,60,'#ffc45a',3]],
- sits:[{id:'zoffice',arm:'zofficea',x:1336,y:1100,s:.95,face:1,talk:['howlong']}]},
+ sits:[{id:'zman',x:1336,y:1100,s:.95,face:1,talk:['howlong']}]},
 // thin smoke off the incense, the lanterns glow, the gold catches the light; visitors stroll in
 temple:{steam:[[412,866,.36],[440,858,.4],[468,866,.36]],lamp:[[880,306,86,98,'#ff8a4a',3.3],[668,318,32,38,'#ffc45a',2.4],[783,340,32,38,'#ffc45a',3.1],[1034,340,32,38,'#ff8a5a',2.7],[1152,318,32,38,'#ffc45a',3.8]],
  glint:[[222,490,196,160,45]],
  walks:{y:1100,s:.95,from:2160,stops:[[1745,10]],who:[{id:'zmeera',talk:['photo']},{id:'zpuean'}]}},
 // the station clock ticks; a traveller asks after the van
 vans:{hand:[[1408,252,70,60,'#b93a2a']],
- walks:{y:1110,s:.95,from:-160,stops:[[74,10]],who:[{id:'zpuean',talk:['vanleft']},{id:'ztour'}]}},
+ walks:{y:1110,s:.95,from:-160,stops:[[74,10]],who:[{id:'zoffice',talk:['vanleft']},{id:'ztour'}]}},
 // the engine is still steaming; someone wanders up from the tyre shop
 roadside:{steam:[[545,826,.8],[600,818,.9]],
  walks:{y:1104,s:.95,from:2160,stops:[[1870,11]],who:[{id:'zolder',talk:['whereyou']},{id:'ztour'}]}},
@@ -157,7 +157,7 @@ trolleyq:{title:'Is this the queue?',who:'A shopper',goal:'There are trolleys ev
    {me:1,...L('ขอโทษครับ ต่อคิวตรงนี้หรือเปล่าครับ','kǒh-tôhd khráb. dtòh-kiw dtrong-née rǔe bplào khráb?','Excuse me. Is this where I queue?'),no:L('ขอโทษครับ วันนี้วันอะไรครับ','kǒh-tôhd khráb. wan-née wan à-rai khráb?','Excuse me. What day is it today?')},
    L('ใช่ค่ะ ต่อจากพี่ได้เลย','châi khâ. dtòh jàag pêe dâai loei','Yes. You can go behind me.'),
    {me:1,...L('คิวยาวเหมือนกันนะครับ','kiw yaao mǔean-gan ná khráb','It’s quite a long queue.'),no:L('น้ำลึกเหมือนกันนะครับ','náam lúeg mǔean-gan ná khráb','The water’s quite deep.')},
-   L('วันนี้คนเยอะค่ะ ช่องโน้นสั้นกว่านะคะ','wan-née khon yóe khâ. chôhng nóhn sân gwàa ná khá','It’s busy today. The one over there is shorter.'),
+   L('วันนี้คนเยอะค่ะ ช่องโน้นคิวสั้นกว่านะคะ','wan-née khon yóe khâ. chôhng nóhn kiw sân gwàa ná khá','It’s busy today. The queue over there is shorter.'),
    {me:1,...L('งั้นผมไปช่องโน้นนะครับ','ngán phǒm bpai chôhng nóhn ná khráb','I’ll go to that one, then.'),no:L('งั้นผมไปนอนนะครับ','ngán phǒm bpai nohn ná khráb','I’ll go to bed, then.')}],end:'You change queues. The one you left starts moving at once.'},
   {say:[
    {me:1,...L('ขอโทษครับ ต่อคิวตรงนี้หรือเปล่าครับ','kǒh-tôhd khráb. dtòh-kiw dtrong-née rǔe bplào khráb?','Excuse me. Is this where I queue?'),no:L('ขอโทษครับ วันนี้วันอะไรครับ','kǒh-tôhd khráb. wan-née wan à-rai khráb?','Excuse me. What day is it today?')},
@@ -166,11 +166,11 @@ trolleyq:{title:'Is this the queue?',who:'A shopper',goal:'There are trolleys ev
    L('ใช่ค่ะ ยาวหน่อยนะคะ','châi khâ. yaao nòi ná khá','That’s it. It’s a bit long.'),
    {me:1,...L('ไม่เป็นไรครับ ขอบคุณครับ','mâi-bpen-rai khráb. kòhb-khun khráb','That’s all right. Thank you.'),no:L('ไม่เผ็ดครับ ขอบคุณครับ','mâi pèd khráb. kòhb-khun khráb','It isn’t spicy. Thank you.')}],end:'It is a bit long. You can’t see the front of it.'}]},
 /* food. Women: zauntie zmeera zoffice zpuean zsit */
-dish:{title:'What’s that dish?',who:'A customer',goal:'Someone has a plate of something that looks very good, and you’d like to know what it is.',
+dish:{title:'What’s that drink?',who:'A customer',goal:'Someone has a drink that looks very good, and you’d like to know what it is.',
  ways:[{say:[
    {me:1,...L('ขอโทษครับ อันนี้อะไรครับ น่ากินจัง','kǒh-tôhd khráb. an-née à-rai khráb? nâa gin jang','Excuse me. What’s this? It looks so good.'),no:L('ขอโทษครับ ตรงนี้จอดรถได้ไหมครับ','kǒh-tôhd khráb. dtrong-née jòhd ród dâai mái khráb?','Excuse me. Can I park here?')},
-   L('กะเพราหมูกรอบค่ะ','gà-prao mǔu gròhb khâ','Crispy pork with holy basil.'),
-   {me:1,...L('เผ็ดไหมครับ','pèd mái khráb?','Is it spicy?'),no:L('ไกลไหมครับ','glai mái khráb?','Is it far?')},
+   L('ชามะนาวค่ะ','chaa má-naao khâ','Iced lime tea.'),
+   {me:1,...L('หวานไหมครับ','wǎan mái khráb?','Is it sweet?'),no:L('กี่โมงครับ','gèe mohng khráb?','What time is it?')},
    L('นิดหน่อยค่ะ แต่อร่อย','níd-nòi khâ. dtàe à-ròi','A little, but it’s delicious.'),
    {me:1,...L('ร้านไหนครับ','ráan nǎi khráb?','Which stall?'),no:L('วันไหนครับ','wan nǎi khráb?','Which day?')},
    L('ร้านโน้นค่ะ คิวยาวหน่อยนะคะ','ráan nóhn khâ. kiw yaao nòi ná khá','That one over there. The queue’s a bit long.')],end:'You join the queue. It’s a bit long, as promised.'}]},
@@ -179,12 +179,12 @@ waited:{title:'Have you waited long?',who:'A customer',goal:'You’re both waiti
  ways:[{say:[
    L('รอนานหรือยังคะ','roh naan rǔe yang khá?','Have you been waiting long?'),
    {me:1,...L('เพิ่งมาครับ','pôeng maa khráb','I’ve only just got here.'),no:L('สองร้อยบาทครับ','sǒng rói bàad khráb','Two hundred baht.')},
-   L('พี่รอมาครึ่งชั่วโมงแล้ว','pêe roh maa krûeng chûa-mohng láew','I’ve been waiting half an hour.'),
+   L('รอมาครึ่งชั่วโมงแล้วค่ะ','roh maa krûeng chûa-mohng láew khâ','I’ve been waiting half an hour.'),
    {me:1,...L('โห นานเหมือนกันนะครับ','hǒh. naan mǔean-gan ná khráb','Wow. That’s quite a while.'),no:L('โห ถูกเหมือนกันนะครับ','hǒh. tùug mǔean-gan ná khráb','Wow. That’s quite cheap.')},
    L('นานค่ะ แต่ช่างที่นี่ตัดสวย','naan khâ. dtàe châang têe-nêe dtàd sǔay','It is, but they cut hair beautifully here.'),
    {me:1,...L('งั้นผมรอได้ครับ','ngán phǒm roh dâai khráb','Then I can wait.'),no:L('งั้นผมว่ายน้ำได้ครับ','ngán phǒm wâai-náam dâai khráb','Then I can swim.')}],end:'You both go back to watching the hairdresser, who is in no hurry at all.'}]},
 /* mall. Women: zoffice zmeera zpuean zauntie */
-suit:{title:'Does this suit me?',who:'A shopper',goal:'A shopper is at the mirror in a new top, and turns to you.',
+suit:{title:'Does this suit me?',who:'A shopper',goal:'A shopper has just tried on a new top, and turns to you.',
  ways:[{say:[
    L('ขอโทษนะคะ ตัวนี้ใส่แล้วดูดีไหมคะ','kǒh-tôhd ná khá. dtua née sài láew duu dee mái khá?','Excuse me. Does this one look good on me?'),
    {me:1,...L('ดูดีครับ สีสวยด้วย','duu dee khráb. sěe sǔay dûay','It does. It’s a nice colour too.'),no:L('ไม่ไกลครับ เดินไปได้','mâi glai khráb. doen bpai dâai','It’s not far. You can walk.')},
@@ -194,14 +194,14 @@ suit:{title:'Does this suit me?',who:'A shopper',goal:'A shopper is at the mirro
 /* bts. ztour (a man) */
 siam:{title:'Does this train go to Siam?',who:'A tourist',goal:'A tourist is looking from the map to the train and back again.',
  ways:[{say:[
-   L('ขอโทษครับ รถไฟไปสยามไหมครับ','kǒh-tôhd khráb. ród-fai bpai sà-yǎam mái khráb?','Excuse me. Does the train go to Siam?'),
+   L('ขอโทษครับ รถไฟฟ้าไปสยามไหมครับ','kǒh-tôhd khráb. ród-fai-fáa bpai sà-yǎam mái khráb?','Excuse me. Does the train go to Siam?'),
    {me:1,...L('ไปครับ ขึ้นได้เลย','bpai khráb. kûen dâai loei','It does. You can get on.'),no:L('ไม่เผ็ดครับ กินได้เลย','mâi pèd khráb. gin dâai loei','It isn’t spicy. You can eat it.')},
    L('ต้องเปลี่ยนรถไหมครับ','dtông bplìan ród mái khráb?','Do I have to change?'),
    {me:1,...L('ไม่ต้องครับ ลงที่สยามได้เลย','mâi dtông khráb. long têe sà-yǎam dâai loei','No need. Just get off at Siam.'),no:L('ไม่ต้องครับ อาบน้ำแล้ว','mâi dtông khráb. àab-náam láew','No need. I’ve had a shower.')},
    L('ขอบคุณครับ ผมพูดไทยไม่เก่ง','kòhb-khun khráb. phǒm pûud tai mâi gèng','Thank you. I don’t speak Thai well.'),
    {me:1,...L('เก่งแล้วครับ','gèng láew khráb','You speak it well.'),no:L('สุกแล้วครับ','sùg láew khráb','It’s ripe.')}],end:'He gets on, still holding the map, and looking a little taller.'},
   {say:[
-   L('ขอโทษครับ รถไฟไปสยามไหมครับ','kǒh-tôhd khráb. ród-fai bpai sà-yǎam mái khráb?','Excuse me. Does the train go to Siam?'),
+   L('ขอโทษครับ รถไฟฟ้าไปสยามไหมครับ','kǒh-tôhd khráb. ród-fai-fáa bpai sà-yǎam mái khráb?','Excuse me. Does the train go to Siam?'),
    {me:1,...L('ฝั่งนี้ไม่ไปครับ ต้องไปฝั่งโน้น','fàng née mâi bpai khráb. dtông bpai fàng nóhn','Not from this side. You need the other side.'),no:L('ร้านนี้ไม่มีครับ ต้องไปตลาด','ráan née mâi mee khráb. dtông bpai dtà-làad','This shop hasn’t got any. You need the market.')},
    L('ไปฝั่งโน้นยังไงครับ','bpai fàng nóhn yang-ngai khráb?','How do I get to the other side?'),
    {me:1,...L('ลงบันไดก่อน แล้วขึ้นอีกฝั่งครับ','long ban-dai gòhn, láew kûen ìig fàng khráb','Down the stairs first, then up the other side.'),no:L('ต้มน้ำก่อน แล้วใส่ไข่ครับ','dtôm náam gòhn, láew sài kài khráb','Boil the water first, then put the egg in.')},
@@ -230,10 +230,10 @@ holdlift:{title:'Hold the lift',who:'A neighbour',goal:'You’re in the lift, an
    L('ชั้นแปดค่ะ','chán bpàed khâ','Eight, please.'),
    {me:1,...L('ได้ครับ กดให้แล้วครับ','dâai khráb. gòd hâi láew khráb','Sure. I’ve pressed it for you.'),no:L('ได้ครับ กินให้แล้วครับ','dâai khráb. gin hâi láew khráb','Sure. I’ve eaten it for you.')}],end:'You ride up in silence, both watching the numbers.'}]},
 /* clinic. Men: zsitm zman zolder */
-seat:{title:'Is this seat free?',who:'A man waiting',goal:'The waiting room is nearly full. There’s an empty seat next to him, with a bag on it.',
+seat:{title:'Is this seat free?',who:'A man waiting',goal:'The waiting room is nearly full. There’s an empty seat next to him.',
  ways:[{say:[
    {me:1,...L('ขอโทษครับ นั่งตรงนี้ได้ไหมครับ','kǒh-tôhd khráb. nâng dtrong-née dâai mái khráb?','Excuse me. Can I sit here?'),no:L('ขอโทษครับ ปลูกผักตรงนี้ได้ไหมครับ','kǒh-tôhd khráb. bplùug pàg dtrong-née dâai mái khráb?','Excuse me. Can I grow vegetables here?')},
-   L('ได้ครับ เดี๋ยวเอากระเป๋าออกให้','dâai khráb. dǐaw ao grà-bpǎo òhg hâi','You can. I’ll move my bag.'),
+   L('ได้ครับ ว่างอยู่ครับ','dâai khráb. wâang yùu khráb','You can. It’s free.'),
    {me:1,...L('ขอบคุณครับ รอนานไหมครับ','kòhb-khun khráb. roh naan mái khráb?','Thank you. Is it a long wait?'),no:L('ขอบคุณครับ ไปทะเลไหมครับ','kòhb-khun khráb. bpai tá-lay mái khráb?','Thank you. Shall we go to the sea?')},
    L('ไม่นานครับ เหลืออีกสองคน','mâi naan khráb. lǔea ìig sǒng khon','Not long. There are two more people.'),
    {me:1,...L('ก็เร็วดีนะครับ','gôh reo dee ná khráb','That’s pretty quick.'),no:L('ก็หวานดีนะครับ','gôh wǎan dee ná khráb','That’s nice and sweet.')}],end:'You sit down. Two people can take longer than you’d think.'},
@@ -263,14 +263,14 @@ number:{title:'What number are you?',who:'A customer',goal:'Everyone has a ticke
    {me:1,...L('ตอนเช้าคนน้อยกว่าไหมครับ','dtohn-cháo khon nói gwàa mái khráb?','Is it quieter in the morning?'),no:L('ตอนเช้าเสื้อถูกกว่าไหมครับ','dtohn-cháo sûea tùug gwàa mái khráb?','Are shirts cheaper in the morning?')},
    L('น้อยกว่าค่ะ แต่พี่ตื่นไม่ไหว','nói gwàa khâ. dtàe pêe dtùen mâi wǎi','It is, but I can’t get up that early.')],end:'Nobody is called for the next ten minutes.'}]},
 /* gym. zfit (a man) */
-using:{title:'Are you using this?',who:'A man at the gym',goal:'You’d like to use the machine, but he’s sitting on it.',
+using:{title:'Are you using this?',who:'A man at the gym',goal:'You’d like to use the running machine, but he’s standing right beside it.',
  ways:[{say:[
    {me:1,...L('ขอโทษครับ เครื่องนี้ใช้อยู่ไหมครับ','kǒh-tôhd khráb. krûeang née chái yùu mái khráb?','Excuse me. Are you using this machine?'),no:L('ขอโทษครับ เครื่องนี้ซักผ้าได้ไหมครับ','kǒh-tôhd khráb. krûeang née ság pâa dâai mái khráb?','Excuse me. Can this machine wash clothes?')},
-   L('อีกเซตเดียวครับ','ìig séd diaw khráb','Just one more set.'),
+   L('อีกห้านาทีครับ','ìig hâa naa-tee khráb','Five more minutes.'),
    {me:1,...L('ตามสบายครับ','dtaam-sà-baai khráb','Take your time.'),no:L('เช็คบิลด้วยครับ','chég-bin dûay khráb','Can I have the bill, please?')},
    L('เสร็จแล้วครับ เชิญเลย','sèd láew khráb. choen loei','I’m done. It’s all yours.'),
-   {me:1,...L('ขอบคุณครับ หนักกี่โลครับ','kòhb-khun khráb. nàg gèe loh khráb?','Thank you. How many kilos is it?'),no:L('ขอบคุณครับ โลละเท่าไหร่ครับ','kòhb-khun khráb. loh lá tâo-rài khráb?','Thank you. How much is it a kilo?')},
-   L('หกสิบครับ เอาออกบ้างก็ได้นะ','hòg-sìb khráb. ao òhg bâang gôh dâai ná','Sixty. You can take some off.')],end:'You take some off. Then you take some more off.'}]},
+   {me:1,...L('ขอบคุณครับ วิ่งกี่กิโลครับ','kòhb-khun khráb. wîng gèe gì-loh khráb?','Thank you. How many kilometres did you run?'),no:L('ขอบคุณครับ โลละเท่าไหร่ครับ','kòhb-khun khráb. loh lá tâo-rài khráb?','Thank you. How much is it a kilo?')},
+   L('ห้ากิโลครับ วิ่งช้าๆ ก็ได้นะ','hâa gì-loh khráb. wîng cháa-cháa gôh dâai ná','Five. You can run slowly.')],end:'You run slowly. Then you run more slowly.'}]},
 /* massage. Women: zsit zoffice zmeera zpuean zauntie */
 firsttime:{title:'Is this your first time?',who:'A customer',goal:'You’re both waiting for a massage, and she looks very much at home.',
  ways:[{say:[
@@ -297,7 +297,7 @@ recommend:{title:'What’s good here?',who:'A customer',goal:'You can’t decide
    L('เค้กมะพร้าวค่ะ แต่หมดเร็วนะคะ','kég má-práaw khâ. dtàe mòd reo ná khá','The coconut cake, but it sells out fast.'),
    {me:1,...L('งั้นต้องรีบสั่งครับ','ngán dtông rêeb sàng khráb','I’d better order quickly, then.'),no:L('งั้นต้องรีบนอนครับ','ngán dtông rêeb nohn khráb','I’d better get to bed, then.')}],end:'You order the coconut cake. She looks at it for slightly too long.'}]},
 /* family. Women: zauntie */
-shoes:{title:'Where do my shoes go?',who:'An auntie at the house',goal:'You’ve just arrived at the house, and everyone else is barefoot.',
+shoes:{title:'Where do my shoes go?',who:'An auntie at the house',goal:'You’ve just arrived at the house, and there’s a row of shoes by the steps.',
  ways:[{say:[
    {me:1,...L('วางรองเท้าตรงไหนครับ','waang rohng-táao dtrong nǎi khráb?','Where do I put my shoes?'),no:L('จอดเรือตรงไหนครับ','jòhd ruea dtrong nǎi khráb?','Where do I park the boat?')},
    L('ตรงบันไดได้เลยจ้ะ','dtrong ban-dai dâai loei jâ','Just there by the steps.'),
@@ -305,11 +305,11 @@ shoes:{title:'Where do my shoes go?',who:'An auntie at the house',goal:'You’ve
    L('ได้จ้ะ ระวังหมานะ มันชอบคาบไป','dâai jâ. rá-wang mǎa ná. man chôhb kâab bpai','That’s fine. Watch out for the dog. It likes to carry them off.'),
    {me:1,...L('งั้นวางสูงๆ ดีกว่าครับ','ngán waang sǔung-sǔung dee gwàa khráb','Then I’d better put them up high.'),no:L('งั้นเปิดแอร์ดีกว่าครับ','ngán bpòed ae dee gwàa khráb','Then I’d better turn on the air conditioner.')}],end:'You put them up high. Everyone else’s are on the ground, but you were warned.'}]},
 /* hlaundry. Women: zauntie zmeera zpuean zoffice */
-balcony:{title:'Hello across the balcony',who:'A neighbour',goal:'Your neighbour is out on the next balcony, and says hello.',
+balcony:{title:'Hello from the roof',who:'A neighbour',goal:'Your neighbour is up on the roof across the way, and calls hello.',
  ways:[{say:[
-   L('สวัสดีค่ะ ตากผ้าเหมือนกันเลย','sà-wàd-dee khâ. dtàag pâa mǔean-gan loei','Hello. You’re hanging out washing too.'),
-   {me:1,...L('สวัสดีครับ วันนี้แดดดีนะครับ','sà-wàd-dee khráb. wan-née dàed dee ná khráb','Hello. The sun’s good today.'),no:L('สวัสดีครับ ขอเมนูหน่อยครับ','sà-wàd-dee khráb. kǒh may-nuu nòi khráb','Hello. Can I have the menu, please?')},
-   L('ดีค่ะ แต่เย็นนี้ฝนน่าจะตก','dee khâ. dtàe yen née fǒn nâa-jà dtòg','It is, but it’ll probably rain this evening.'),
+   L('สวัสดีค่ะ ตากผ้าอยู่เหรอคะ','sà-wàd-dee khâ. dtàag pâa yùu rǒe khá?','Hello. Hanging out your washing?'),
+   {me:1,...L('สวัสดีครับ วันนี้อากาศดีนะครับ','sà-wàd-dee khráb. wan-née aa-gàad dee ná khráb','Hello. Nice weather today.'),no:L('สวัสดีครับ ขอเมนูหน่อยครับ','sà-wàd-dee khráb. kǒh may-nuu nòi khráb','Hello. Can I have the menu, please?')},
+   L('ดีค่ะ แต่เดี๋ยวฝนน่าจะตก','dee khâ. dtàe dǐaw fǒn nâa-jà dtòg','It is, but it’ll probably rain soon.'),
    {me:1,...L('งั้นต้องรีบเก็บครับ','ngán dtông rêeb gèb khráb','I’d better get it in quickly, then.'),no:L('งั้นต้องใส่เกลือครับ','ngán dtông sài gluea khráb','It needs salt, then.')},
    L('ถ้าฝนมา เดี๋ยวตะโกนบอกนะคะ','tâa fǒn maa, dǐaw dtà-gohn bòhg ná khá','If it starts, I’ll give you a shout.')],end:'You believe her. She has the voice for it.'},
   {say:[
@@ -377,7 +377,7 @@ photo:{title:'Can I take a photo?',who:'A visitor',goal:'You’d like a photo, b
    {me:1,...L('ขอโทษครับ ข้างในถ่ายรูปได้ไหมครับ','kǒh-tôhd khráb. kâang-nai tàai-rûub dâai mái khráb?','Excuse me. Can I take photos inside?'),no:L('ขอโทษครับ ข้างในมีที่จอดรถไหมครับ','kǒh-tôhd khráb. kâang-nai mee têe jòhd ród mái khráb?','Excuse me. Is there parking inside?')},
    L('ข้างในไม่ได้ค่ะ ข้างนอกได้','kâang-nai mâi dâai khâ. kâang-nôhg dâai','Not inside. Outside is fine.'),
    {me:1,...L('ครับ งั้นถ่ายข้างนอกก็พอ','khráb. ngán tàai kâang-nôhg gôh poh','Right. Outside will do, then.'),no:L('ครับ งั้นเอาไก่สองชิ้นก็พอ','khráb. ngán ao gài sǒng chín gôh poh','Right. Two pieces of chicken will do, then.')},
-   L('ให้พี่ถ่ายให้ไหมคะ','hâi pêe tàai hâi mái khá?','Shall I take one of you?'),
+   L('ถ่ายให้ไหมคะ','tàai hâi mái khá?','Shall I take one of you?'),
    {me:1,...L('ขอบคุณครับ กดตรงนี้ครับ','kòhb-khun khráb. gòd dtrong-née khráb','Thank you. Press here.'),no:L('ขอบคุณครับ จอดตรงนี้ครับ','kòhb-khun khráb. jòhd dtrong-née khráb','Thank you. Stop here.')},
    L('หนึ่ง สอง สาม ยิ้มหน่อยค่ะ','nùeng, sǒng, sǎam. yím nòi khâ','One, two, three. Smile.')],end:'She takes eleven. Her thumb is in three of them.'}]},
 /* vans. Women: zoffice zmeera zpuean zauntie */
