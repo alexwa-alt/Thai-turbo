@@ -3952,6 +3952,13 @@ chǒei-chǒei|เฉยๆ|nothing special; just so-so
 doh-nád|โดนัท|donut; also the cat’s name in “Where’s Donut?”
 sôhn-hǎa|ซ่อนหา|hide-and-seek
 dâan-kâang|ด้านข้าง|at the side
+fohm|ฟอร์ม|form (to fill in)
+prae|แพร|Prae (a woman’s name)
+fǎa-fàed|ฝาแฝด|twins
+yen-yen|เย็นๆ|cool; nice and cool
+jà-mùug|จมูก|nose
+wai|ไว|quick; sharp
+úi|อุ๊ย|oh, oops
 `);
 // CONTENT ONLY. Grammar Quests: each teaches one way of building a sentence, with less help as it goes on. src/58-grammar-quests.js runs them.
 // title, tag (a word or two for the trail on the Learn page), at (which part of the first picture shows there), sub ("Learn how to..."), can: what you can say by the end. pat: the pattern in data/patterns.js that brings it back in reviews. shape: what stays at the top of the screen, by name.

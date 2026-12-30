@@ -73,4 +73,11 @@ chǒei-chǒei|เฉยๆ|nothing special; just so-so
 doh-nád|โดนัท|donut; also the cat’s name in “Where’s Donut?”
 sôhn-hǎa|ซ่อนหา|hide-and-seek
 dâan-kâang|ด้านข้าง|at the side
+fohm|ฟอร์ม|form (to fill in)
+prae|แพร|Prae (a woman’s name)
+fǎa-fàed|ฝาแฝด|twins
+yen-yen|เย็นๆ|cool; nice and cool
+jà-mùug|จมูก|nose
+wai|ไว|quick; sharp
+úi|อุ๊ย|oh, oops
 `);
