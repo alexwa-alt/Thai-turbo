@@ -464,7 +464,7 @@ body:has(#sheet[open]) :is(.folk,.bg-under) *,.unseen :is(.folk,.bg-under) *{ani
 .wel-more{border:0;border-image:none;background:none;color:#fbe3b4;text-decoration:underline;min-height:44px}
 .where .wel-n{font-weight:600;text-align:center;color:#fbe3b4;font-size:20px;margin:6px 0 0}.wel-n b{color:#f6cf6b;font:700 34px/1 Charm,Mali,serif;padding:0 3px}
 .wel-next{padding:0;border:3px solid #d9a336;border-image:none;border-radius:16px;overflow:hidden;background:var(--paper);text-align:left;display:block}.wel-next img{width:100%;height:auto;display:block}.wel-next span{display:grid;gap:3px;padding:14px 18px 16px}.wel-next strong{font-size:21px}.wel-next em{font-style:normal;opacity:.8}
-.wel-cup{display:block;width:min(100%,280px);margin:2px auto 8px}.wel-two b,.wel-two small{display:block}.wel-two b{font-size:20px}#body .wel-two{margin-top:12px}#body .bar{margin-bottom:12px}
+.wel-cup{display:block;width:min(100%,280px);margin:2px auto 8px}.wel-map{width:min(76%,250px)}.wel-two b,.wel-two small{display:block}.wel-two b{font-size:20px}#body .wel-two{margin-top:12px}#body .bar{margin-bottom:12px}
 .wel-list{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px}.wel-list li{display:flex;align-items:center;gap:10px}
 .wel-wait{margin:0;text-align:center;min-height:1.5em}.wel [data-held]{outline:3px solid #f6cf6b;outline-offset:2px}
 .way-why{margin:6px 0 10px;font-size:16px;line-height:1.5}.wel h3{margin:4px 0 -6px}
