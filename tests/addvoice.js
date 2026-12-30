@@ -8,7 +8,7 @@ run(async({open,ok})=>{await Promise.all([['phone',{phone:true}],['laptop',{dark
  const start=async()=>{await g.ev(()=>EXTRA['va-page']());await p.waitForSelector('#vafile',{state:'attached'})},put=async(f,wait='#sheet [data-act=va-keep]')=>{await p.check('#vayes');await p.setInputFiles('#vafile',f);await p.waitForSelector(wait,{timeout:30000})},at=()=>p.innerText('#body .hint'),clips=()=>g.ev(()=>MORE.voices.clips.map(c=>c.k));
  // the next line is only on screen once the last one is saved
  const press=async(a,x='')=>{const n=await g.ev(()=>va?.now&&(self.was=va.now,1));await p.evaluate(([a,x])=>{const b=document.querySelector(`#sheet [data-act="${a}"]${x}`);b.closest('details')?.setAttribute('open','');b.style.pointerEvents='';__ev('va&&(va.shown=0)');b.click()},[a,x]);await p.waitForFunction(()=>__ev('screen!=="va-line"||!va||va.now!==self.was'))};
- await p.click('header button:has-text("Menu")');ok(t+' it is in the Menu',await p.locator('#sheet [data-act=va-page]').count()===1);await start();await fits('the page');await g.shot('av-page-'+t);
+ await p.click('#tabs [data-id=mine]');ok(t+' it is on My Thai',await p.locator('#home [data-act=va-page]').count()===1);await start();await fits('the page');await g.shot('av-page-'+t);
  await g.act('va-pick');ok(t+' not without their agreement',/agreed/.test(await p.innerText('#after')));
  await p.fill('#vaname','<b>Nok');await put(file('x.wav',Buffer.from('not a sound')),'#after .err');ok(t+' a file that isn’t sound is explained, and the name is still there',/couldn’t be read/.test(await p.innerText('#after'))&&await p.inputValue('#vaname')==='<b>Nok');
  await put(file('x.wav',wav([[0,4]])),'#after .err');ok(t+' silence is explained',/No separate readings/.test(await p.innerText('#after')));

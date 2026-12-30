@@ -60,7 +60,7 @@ function sceneList(){const d=keep('cafe.scene'),l=CAFE.eps.filter(e=>d[e.id]);
  sheet('scenes','Café scenes',l.length?`<p class="lead">Moments from the café story. People talk, and you choose what to say.</p><div class="rows">${l.map(e=>`<button data-act="scene-go" data-id="${e.id}"><strong>${esc(MORE.cafe.scenes[e.id].title)}</strong><small>With ${esc(PEOPLE[e.steps.find(s=>s.t==='scene').with].name)}, from “${esc(e.title)}”</small></button>`).join('')}</div>`
   :`<p class="lead">When you’ve played a scene in the café story, you can play it again here. People talk, and you choose what to say.</p><button class="go" data-act="story-log" data-id="cafe">See the café story</button>`)}
 
-feature({id:'cafe',can:()=>CAFE.eps.some(e=>keep('cafe.scene')[e.id]),title:'Café scenes',group:'Choosing what to say',sub:()=>{const n=CAFE.eps.filter(e=>keep('cafe.scene')[e.id]).length;return n?`${n} of ${CAFE.eps.length} to play again`:'Choose what to say, from the café story'},start:sceneList,
+feature({id:'cafe',can:()=>CAFE.eps.some(e=>keep('cafe.scene')[e.id]),title:'Café scenes',group:'Speak',sub:()=>{const n=CAFE.eps.filter(e=>keep('cafe.scene')[e.id]).length;return n?`${n} of ${CAFE.eps.length} to play again`:'Choose what to say, from the café story'},start:sceneList,
  ready(){const C=MORE.cafe,rows=t=>t.trim().split('\n').map(r=>r.split('|'));
   for(const [id,ex,exr,exe] of rows(C.ex)){const w=BY[id];Object.assign(w,{ex,exr,exe,draft:1});if(spoken==='f'){w.own=[ex,exr];[w.ex,w.exr]=asShe(ex,exr)}}
   for(const [id,note] of rows(C.notes))BY[id].note=note;LINKS.push(...C.links);

@@ -9,7 +9,7 @@ function helloSheet(again){if(again!==1)hi={sp:S.set.lvl?spLevel():0,rd:S.set.lv
 function helloSave(){const wasRead=S.set.lvl?rdLevel():0;newLevel(hi);if(hi.sp===1)for(const w of unsorted())S.sort[w.id]={v:'new',t:1}; // t:1, so an answer you gave yourself on another device wins
  if(hi.rd>2&&hi.rd>wasRead)for(const l of LETTERS)if(!knows(l.c))S.gr[l.c]={...S.gr[l.c],ok:3,met:1,kept:1,t:now()};
  save()}
-function helloGo(){const first=isNewHere(),was=S.set.lvl?spLevel():0;helloSave();render();if(!first){closeSheet();return toast(was===1&&hi.sp>1&&unsorted().length?'Saved. If you’d like to check which words you already know, it’s in the Menu.':'Saved. New conversations will follow it.')}
+function helloGo(){const first=isNewHere(),was=S.set.lvl?spLevel():0;helloSave();render();if(!first){closeSheet();return toast(was===1&&hi.sp>1&&unsorted().length?'Saved. If you’d like to check which words you already know, it’s on the My Thai page.':'Saved. New conversations will follow it.')}
  helloPlace()}
 function helloPlace(){const go=(a,t)=>`<button class="go" data-act="${a}">${t}</button>`,or=(a,t)=>`<button class="soft wide" data-act="${a}">${t}</button>`;
  sheet('start','A good place to start',hi.sp===1?`<p class="lead">Start with a short conversation about whatever you want Thai for. Or learn five things in a supermarket, find them, and hand them to a customer.</p>${go('wel-begin','Have a first conversation')}${or('first','Learn five words in the supermarket')}${or('close','Look around first')}`

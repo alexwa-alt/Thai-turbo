@@ -3,7 +3,7 @@ const {run}=require('./lib');const SHOTS=process.env.SHOTS,ONLY=process.argv[2];
 const NEXT=id=>id==='yesno'?'The Wrong Party':'Nothing Too Spicy'; // the first one not finished, in the order they are best played
 run(async({ok,open})=>{
  const play=async(id,o,lv)=>{const g=await open(o),wide=[],bad=[],tag=id+(lv>1?' laptop':' phone');await g.ev(l=>{S.set.sp=l;S.set.lvl=OLDLVL[l];save()},lv);
-  await g.p.click('#tabs [data-id=learn]');await g.p.click(`.gq-card[data-id=${id}]`);const first=await g.text();ok(tag+': the first page says what it teaches',/Learn how to/.test(first)&&/By the end you’ll be able to/.test(first));if(SHOTS)await g.shot(`${id}-${lv}-open`);await g.act('gq-new');
+  await g.p.click('#tabs [data-id=learn]');await g.p.click(`.trail [data-id=${id}]`);const first=await g.text();ok(tag+': the first page says what it teaches',/Learn how to/.test(first)&&/By the end you’ll be able to/.test(first));if(SHOTS)await g.shot(`${id}-${lv}-open`);await g.act('gq-new');
   for(let n=0;n<40;n++){const s=await g.ev(()=>gram&&{i:gram.i,k:gqStep().k,rom:gqStep().me&&gqMe(gqStep()).rom,words:gqStep().me&&gqWords(gqStep()),cards:gqStep().ex?0:1});if(!s)break;if(SHOTS)await g.shot(`${id}-${lv}-${String(s.i).padStart(2,0)}`);
    if(await g.p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1||document.querySelector('#body').scrollWidth>document.querySelector('#body').clientWidth+1))wide.push(s.i);
    const gone=await g.p.evaluate(()=>[...document.querySelectorAll('#sheet image')].filter(i=>!i.getAttribute('href')||/undefined/.test(i.getAttribute('href'))).length||/undefined|null|NaN/.test(document.querySelector('#body').innerText));if(gone)bad.push(s.i+' something missing');

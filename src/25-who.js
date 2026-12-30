@@ -33,7 +33,7 @@ function whoPick(b){const s=wh.l[wh.i],was=!b.querySelector('.who-w').hidden,o=w
  const n=$('#after .go');n.focus({preventScroll:true});n.scrollIntoView({block:'nearest'})}
 // The finish is the drill's own, so coins and the weekly goal are counted in one place.
 function whoEnd(){const {l,right,fine,p}=wh;dr={title:'Who am I talking to',items:l,right,again:()=>whoGo(p),done:()=>fine?`<p class="lead">${fine===1?'One more was':fine+' more were'} fine to say, just not the best fit.</p>`:''};drillDone()}
-feature({id:'who',title:'Who am I talking to?',group:'Choosing what to say',sub:()=>{const n=self.MORE?.who?metOf('who',MORE.who):0;return n?`${n} of ${MORE.who.length} people met`:'What to call people, and yourself'},
+feature({id:'who',title:'Who am I talking to?',group:'Speak',sub:()=>{const n=self.MORE?.who?metOf('who',MORE.who):0;return n?`${n} of ${MORE.who.length} people met`:'What to call people, and yourself'},
  ready(){for(const [r,th,en] of glossRows(MORE.whoFirst)){const k=wkey(r);(DICT[k]??=[]).unshift({th,en})}},
  start:whoStart,here:p=>{const n=whoHere(p).length;return n?'Pick the right word for “you” and “I”':''},startHere:p=>whoGo(p),
  act:{'who-go':()=>whoGo(),'who-pick':whoPick,'who-next':()=>{wh.i++;whoCard()}}});

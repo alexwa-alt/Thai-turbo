@@ -85,7 +85,7 @@ The full set also runs on GitHub, shared between ten machines. Push to a branch 
 - One change per commit, so each can be undone alone.
 - Never rename or delete anything in saved progress.
 - `city.js`, `skin.css`, `scene.js`, `sprites.js`, `sprites2.js`, `sprites3.js`, `sprites4.js`, `areas.js`, `small.js` and `live-data.js` are generated. Change their sources in `art/`.
-- New Thai carries a “Not checked yet” mark until a Thai speaker has checked it. The tutor’s answers come from the “Check the Thai” page in the Menu as a block of text: `python3 tools/checked.py answers.txt --apply` puts them in.
+- New Thai carries a “Not checked yet” mark until a Thai speaker has checked it. The tutor’s answers come from the “Check the Thai” page under My Thai as a block of text: `python3 tools/checked.py answers.txt --apply` puts them in.
 
 ## Credits
 

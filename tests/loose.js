@@ -40,7 +40,7 @@ run(async({open,ok,errs})=>{
   // 6. the word check
   g=await open({phone,state:{...S0,set:{...S0.set,lvl:undefined}}});p=g.p;const left=()=>g.ev(()=>unsorted().length);const all=await left();const pickLvl=async v=>{await g.ev(()=>helloSheet());await g.act('hello-pick',`[data-k=sp][data-v="${v}"]`);await g.act('hello-go');await p.keyboard.press('Escape')};
   await pickLvl(1);ok(T+' new to Thai: no word check',all>5&&await left()===0);await g.ev(()=>{const w=notesNew()[0];introduce(w,'farm');save()});await pickLvl(3);ok(T+' a new level brings it back, without words you have met',await left()===all-1);
-  await p.click('header [data-act=menu]');ok(T+' it is in the Menu',await p.locator('#sheet [data-act=sort]').count()===1);await g.act('sort');await g.act('sorted','[data-v=know]');ok(T+' an answer of your own stays',await left()===all-2);await g.act('unsort');ok(T+' and can be undone',await left()===all-1);
+  await p.click('#tabs [data-id=mine]');ok(T+' it is on My Thai',await p.locator('#home [data-act=sort]').count()===1);await p.click('#home [data-act=sort]');await g.act('sorted','[data-v=know]');ok(T+' an answer of your own stays',await left()===all-2);await g.act('unsort');ok(T+' and can be undone',await left()===all-1);
   // 7. a round on the family in front of you
   g=await open({phone,state:seed({words:['gai']})});p=g.p;let right=0;for(let i=0;i<6;i++){const id=await g.ev(i=>{const f=MORE.families[(i*7)%MORE.families.length];famOpen(f.id);return f.id},i);await g.act('fam-go');right+=await g.ev(id=>dr.items[0].f.id===id&&dr.items.slice(0,3).every(x=>x.f.id===id)&&new Set(dr.items.slice(0,6).map(x=>x.f.id)).size===2,id)}ok(T+' the round starts with the family you were looking at',right===6,right);
   // 8. speaker buttons

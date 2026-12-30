@@ -44,7 +44,7 @@ async function repMake(all){const rows=repRows(all),said=rows.filter(r=>!r.liste
   if(list.length||goods.length){const ask=repPrompt(list,goods,before),r=await sample.json(ask,{cache:false});x=repRead(r,list,before.length);if(x.bad.length)x=repRead(await sample.json([{role:'user',content:ask},{role:'assistant',content:JSON.stringify(r)},{role:'user',content:`Some of that breaks the rules: ${x.bad.slice(0,5).join('; ')}. Write the whole object again, with every rule kept.`}],{cache:false}),list,before.length,1);if(x.bad.length)throw {code:'invalid_json'}}
   if(who&&uid!==who)return void(here()&&closeSheet());if(rows.some(r=>S.x['own.'+r.id]?.gone))return repMake(all); // removed while this was being written
   setKeep('rep.last',{at:now(),from:rows[0]?.w||now(),to:rows.at(-1)?.w||now(),chats:said,had:[...all?[]:was.had||[],...rows.map(r=>r.k)].slice(-REP_KEEP*2),habits:x.habits,once:x.once,good:x.good,words,ask:x.ask||[],better:!said?[]:before.filter((h,i)=>!x.seen.includes(i)).map(h=>({th:h.th,en:h.en})),off:[]});
-  if(here())repShow();else toast('Your report is ready. It’s in the Menu.')}
+  if(here())repShow();else toast('Your report is ready. It’s on the My Thai page.')}
  catch(e){const m=e?.code==='invalid_json'?'The report didn’t come out right. Your notes are safe, so try again.':whyAI(e);if(!here())return toast(m);sheet('rep','Report for your teacher',`<p class="err" role="alert">${esc(m)}</p><button class="go" data-act="rep-make"${all?' data-all="1"':''}>Try again</button>`)}}
 let repJob=null;
 const repPrompt=(l,goods,before)=>`You are writing part of a short report for the Thai teacher of somebody learning Thai as a foreign language. Below are notes on slips the learner made in practice chats. Group them into habits.

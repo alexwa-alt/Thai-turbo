@@ -1,5 +1,5 @@
 // CONTENT ONLY. Grammar Quests: each teaches one way of building a sentence, with less help as it goes on. src/58-grammar-quests.js runs them.
-// title, sub ("Learn how to..."), can: what you can say by the end. pat: the pattern in data/patterns.js that brings it back in reviews. shape: what stays at the top of the screen, by name.
+// title, tag (a word or two for the trail on the Learn page), at (which part of the first picture shows there), sub ("Learn how to..."), can: what you can say by the end. pat: the pattern in data/patterns.js that brings it back in reviews. shape: what stays at the top of the screen, by name.
 // pics: game/art/q-name.webp. Figures: [picture, x, y, size, facing, arm] on a picture 2000 wide and 900 high.
 // steps, in order. part: 1 to 6, see GQPARTS in the source.
 // THE RULE FOR NOUNS: a quest teaches a sentence, not words. Every noun the learner has to use, or tell apart, must be one Thai took from English (loan), so nobody needs to have learned it.
@@ -12,7 +12,7 @@
 {const WHERE=`อยู่ไหน=yùu nǎi/อยู่ที่ไหน=yùu têe-nǎi/อยู่ตรงไหน=yùu dtrong nǎi/อยู่ทางไหน=yùu taang nǎi/อยู่แถวไหน=yùu tǎew nǎi/ไปทางไหน=bpai taang nǎi`, DO=`ที่ไหน=têe-nǎi/ตรงไหน=dtrong nǎi`, CAFE=`คาเฟ่=kaa-fây/คาเฟ่=cafe/ร้านกาแฟ=ráan gaa-fae`, ATM=`เอทีเอ็ม=ay-tee-em/เอทีเอ็ม=atm`, SEVEN=`เซเว่น=say-wên/เซเว่น=seven/เซเว่น=eleven`, MART=`มินิมาร์ท=mí-nì-máad/มินิมาร์ท=minimart/มินิมาร์ท=minimat`, TAXI=`แท็กซี่=tág-sêe/แท็กซี่=taxi`, COFFEE=`ซื้อกาแฟ=súe gaa-fae/กาแฟซื้อ=gaa-fae súe/ซื้อกาแฟ=sue coffee`,
  SHOP=`ไอศกรีม=ai-sà-greem/ไอศกรีม=ice cream/ไอติม=i-dtim`;
  const thing={shape:'thing',order:'Swap them round. Name the thing first, and finish with yùu nǎi.',miss:'You’ve named it. Now finish with yùu nǎi, to ask where it is.'}, act={shape:'act',order:'Swap them round. Say what you want to do first, and finish with têe-nǎi.',miss:'That’s the action. Now finish with têe-nǎi, to ask where.',no:`อยู่=yùu`,wrong:'yùu is for asking where a thing is. For something you do, use têe-nǎi by itself.'};
-MORE.quests=[{id:'where',title:'Lost in the Ancient City',sub:'Learn how to use the question word “where”',can:'ask where anything is, ask where to do something, and say where you are',pat:'yuunai',face:'zpuean',v:1,
+MORE.quests=[{id:'where',tag:'where?',title:'Lost in the Ancient City',sub:'Learn how to use the question word “where”',can:'ask where anything is, ask where to do something, and say where you are',pat:'yuunai',face:'zpuean',v:1,
 loan:['kaa-fây','ay-tee-em','say-wên','mí-nì-máad','tág-sêe','gaa-fae','ai-sà-greem','klí-nìg'],frame:['yùu','nǎi','têe-nǎi','têe','bpai','maa','phǒm'],
 
 story:'The Ancient City is a huge park outside Bangkok, full of copies of old temples and palaces. Your friend has the car keys and has wandered off. Your phone is dead, and the map is only a drawing.',

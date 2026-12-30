@@ -46,7 +46,7 @@ DECOR.hkitchen=()=>famDone()?pic('y_plate',208,170,1.1):'';
 
 /* the scenes, to play again */
 const famScenes=()=>FAMILY.eps.flatMap(e=>e.steps.filter(s=>s.t==='scene').map(s=>({...s,ep:e}))), famPlayed=()=>famScenes().filter(s=>keep('cafe.scene')[s.id]);
-feature({id:'inlaws',can:()=>famPlayed().length>0,title:'Family scenes',group:'Choosing what to say',sub:()=>famPlayed().length?`${famPlayed().length} of ${famScenes().length} to play again`:'Choose what to say, from “Meeting the family”',
+feature({id:'inlaws',can:()=>famPlayed().length>0,title:'Family scenes',group:'Speak',sub:()=>famPlayed().length?`${famPlayed().length} of ${famScenes().length} to play again`:'Choose what to say, from “Meeting the family”',
  start(){const l=famPlayed();sheet('scenes','Family scenes',l.length?`<p class="lead">Moments from meeting the family. People talk, and you choose what to say.</p><div class="rows">${l.map(s=>`<button data-act="scene-go" data-id="${s.id}"><strong>${esc(MORE.family.scenes[s.id].title)}</strong><small>With ${esc(PEOPLE[s.with].name)}, from “${esc(s.ep.title)}”</small></button>`).join('')}</div>`
   :`<p class="lead">When you’ve played a scene in this story, you can play it again here. People talk, and you choose what to say.</p><button class="go" data-act="story-log" data-id="family">See the story</button>`)},
  ready(){const C=MORE.family,rows=t=>t.trim().split('\n').map(r=>r.split('|'));

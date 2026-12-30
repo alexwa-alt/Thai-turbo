@@ -165,18 +165,39 @@ span.unchk{border:0;cursor:auto}
 .wpic{display:block;height:96px;max-width:200px;margin:0 auto 4px}.nums{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 8px}
 button.w.th{display:inline-flex;flex-direction:column;align-items:center;vertical-align:baseline;text-decoration:none;line-height:1.35;border-bottom:1.5px dotted currentColor}button.w.th [lang=th]{font-size:1.25em;font-weight:500}button.w.th small{font-size:12.5px;font-weight:400;line-height:1.1;margin:0;opacity:.85}
 .lf{flex:1;min-width:0}
-/* the three home pages: Today, Learn and Explore. They stay in reach at the top, because the Claude app puts its own button over the bottom of the page. */
-#tabs{position:sticky;top:-22px;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);padding:22px max(8px,calc(50vw - 330px)) 0;background:light-dark(#7a2118,#4c150e);border-bottom:3px solid #d9a336}
+/* the four home pages: Today, Learn, Explore and My Thai. They stay in reach at the top, because the Claude app puts its own button over the bottom of the page. */
+#tabs{position:sticky;top:-22px;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);padding:22px max(4px,calc(50vw - 360px)) 0;background:light-dark(#7a2118,#4c150e);border-bottom:3px solid #d9a336}
 #tabs button{border:0;border-image:none;background:none;min-height:50px;padding:8px 4px;font-size:18px;font-weight:600;color:#fbe3b4;position:relative}
 #tabs [aria-current]{color:#fff;font-weight:700}#tabs [aria-current]::after{content:'';position:absolute;left:22%;right:22%;bottom:2px;height:4px;border-radius:4px;background:#f6cf6b}
 #tabs button:focus-visible{outline:3px solid #fff6df;outline-offset:-5px}
 #upbox{position:relative;z-index:1}#home .hero[hidden]{display:none}#home.plain .where{margin-top:0;padding-top:18px}
 .where h2.pg{color:#f6cf6b;font:700 32px/1.35 Charm,Mali,serif;text-align:center;margin:0}
-.learn{display:grid;gap:12px;margin-top:16px}.learn .grp{background:var(--paper);border:3px solid #d9a336;border-radius:14px;overflow:hidden}
-.learn .grp summary{padding:13px 16px;display:grid;grid-template-columns:1fr auto;column-gap:12px;list-style:none;font-size:18px}.learn .grp summary::-webkit-details-marker{display:none}
-.learn .grp summary::after{content:'+';grid-area:1/2/3/3;align-self:center;color:var(--pink);font-size:24px;line-height:1}.learn .grp[open] summary::after{content:'–'}
-.learn .grp summary small{min-width:0}.learn .grp summary:focus-visible{outline:3px solid var(--pink);outline-offset:-4px}
-.learn .grp .rows{padding:2px 12px 14px;margin:0}
+/* the next step, the trail and the doors */
+.nxt{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;text-align:left;width:100%;max-width:760px;margin:14px auto 0;padding:18px 20px;border:1px solid transparent;border-radius:0;background:none;border-image:var(--framered) 30 fill/30px round;color:#fff3d8;font-weight:400}
+.nxt i{display:block;align-self:stretch;min-height:98px;border-radius:9px;background:center/cover;border:2px solid #d9a336}.nxt.plain{grid-template-columns:1fr}
+.nxt small{display:block;color:#f6cf6b;font-weight:600;font-size:14.5px}.nxt strong{display:block;font-size:20px;line-height:1.25;margin:2px 0 3px;color:#fff}.nxt span span{font-size:16px}.nxt .wgdots{display:none}
+.where h3.pgh{color:#f6cf6b;font:700 27px/1.3 Charm,Mali,serif;margin:22px 0 0;text-align:center}
+.trail{display:flex;align-items:flex-start;overflow-x:auto;overscroll-behavior-x:contain;margin:0 -12px;padding:8px 8px 6px;scrollbar-width:thin;scrollbar-color:#d9a336 transparent;position:relative}
+.trail button{flex:1 0 122px;border:0;border-image:none;background:none;color:#fff3d8;padding:0 4px 6px;font-weight:400;position:relative;border-radius:12px}
+.trail button+button::before{content:'';position:absolute;right:calc(50% + 50px);width:calc(100% - 100px);top:44px;border-top:5px dotted #d9a336}
+.trail i{display:block;width:92px;height:92px;margin:3px auto 8px;border-radius:50%;background:center/cover;border:4px solid #b98a3a;box-shadow:0 0 0 3px #7a2118}
+.trail .did i{border-color:#f6cf6b}.trail .now i{border-color:#fff3d8;box-shadow:0 0 0 4px #d9562f}
+.trail .did::after{content:'✓';position:absolute;top:66px;left:calc(50% + 22px);width:28px;height:28px;border-radius:50%;background:#1f7a3f;border:2px solid #f6cf6b;color:#fff;font:700 16px/24px Mali}
+.trail strong{display:block;font-size:15px;line-height:1.25;color:#fff}.trail small{display:block;font-size:14px;line-height:1.3;color:#f6ead0;margin-top:2px}
+.trail button:focus-visible{outline:3px solid #fff6df;outline-offset:-3px}.where .more{display:block;margin:0 auto;min-height:44px;color:#f6cf6b}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.doors button{padding:18px;border:1px solid transparent;border-radius:0;background:none;border-image:var(--frame) 30 fill/30px round;text-align:left;font-weight:400;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
+.doors i{display:block;height:84px;flex:none;background-size:230%;margin-bottom:8px;border-bottom:4px solid #8f281d}.doors strong{font:700 25px/1.2 Charm,Mali,serif;color:var(--thai)}.doors small{font-size:14.5px;line-height:1.3;color:var(--ink)}
+@media(hover:hover){.doors button:hover i,.trail button:hover i{filter:brightness(1.07)}}
+@media(min-width:760px){.nxt{grid-template-columns:230px 1fr;padding:26px 30px}.nxt i{min-height:130px}.doors{grid-template-columns:repeat(4,1fr);gap:16px}.doors i{height:130px}}
+/* behind a door, the full list of quests, and My Thai */
+.doorpic{height:clamp(140px,20vw,230px);margin:-18px calc(50% - 50vw) 14px;background-size:cover;border-bottom:3px solid #d9a336}
+.up2{border:1px solid transparent;border-radius:0;background:none;border-image:var(--plain) 13 fill/13px stretch;padding:6px 18px 6px 16px;font-size:16px;min-height:44px}.up2::before{content:'';display:inline-block;width:9px;height:9px;border:solid currentColor;border-width:0 0 3px 3px;rotate:45deg;margin:0 8px 1px 3px}
+.panel{display:block;width:100%;max-width:860px;margin:14px auto 0;padding:20px 22px 22px;border:1px solid transparent;border-radius:0;background:none;border-image:var(--frame) 30 fill/30px round;color:var(--ink);text-align:left}
+.where .panel h3{color:var(--ink);font-size:19px;margin:20px 0 8px}.where .panel h3:first-child{margin-top:0}.panel>.hint{margin-top:0}.rows.one{grid-template-columns:1fr}
+.nums3{display:flex;justify-content:space-around;gap:8px;text-align:center}.nums3 p{margin:0;flex:1}.nums3 b{display:block;font:700 clamp(24px,6.6vw,34px)/1.5 Charm,Mali,serif;color:var(--thai);white-space:nowrap}.nums3 small{display:block;font-size:14.5px;line-height:1.3}
+.week{font-weight:400}.week strong,.week small{display:block}.week strong{font-size:19px}.week .wgdots{display:flex;justify-content:space-between;max-width:420px;margin:8px 0}.week .wgdots i{width:26px;height:26px}
+.talkto{margin-top:18px}
 .where .lastspot{margin-top:18px}
 /* the ribbon of places: the way to the full list stays in reach at the left, however far it is scrolled */
 #places button.allp{position:sticky;left:0;z-index:1;border:2px solid #d9a336;border-image:none;border-radius:10px;background:#7a2118;color:#fff6df;box-shadow:7px 0 0 var(--paper),-44px 0 0 var(--paper)}#places .allp small{color:#fbe3b4}#places .allp:focus-visible{outline-offset:-4px}

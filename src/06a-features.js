@@ -1,6 +1,6 @@
 /* ---------- extra activities: each can be switched off alone, and brings its own screens and cards ---------- */
 // To add one, call feature({...}) from a file of its own (src/2x-name.js):
-//   id, title, sub (text or a function), group   how it is listed under Extra practice. Without a group it isn't listed there
+//   id, title, sub (text or a function), group   how it is listed under Extra practice, which opens from the end of an activity. Without a group it isn't listed there
 //   can()          optional: false while there is nothing to do in it yet, so it isn't suggested
 //   start()        opens it. Content comes from data/ by way of self.MORE, which is ready by then
 //   here(place)    optional: text for the button in a place, or '' if there is nothing for it there. startHere(place) opens it
@@ -27,7 +27,7 @@ Object.assign(EXTRA,{flag:b=>{addTutor(b.dataset);b.outerHTML='<span class="unch
  switches:()=>switches(),'switch':b=>{setS('off_'+b.dataset.id,on(b.dataset.id)?1:0);switches()}});
 const txt=x=>typeof x==='function'?x():x||'';
 const hereFor=p=>self.MORE?FEATS.filter(f=>on(f.id)&&f.here?.(p)):[];
-const GROUPS=['Building sentences','Words','Listening','Speaking','Choosing what to say','Reading','With friends','How it’s going'], TRY=['gq','common','own','read','who','fast','signs','count','small','tones','family','tell','walk','together','formal','wt','rp','lessons','cafe','inlaws','gaps'];
+const GROUPS=['Grammar','Listen','Speak','Read','Words','My Thai'], TRY=['gq','common','own','read','who','fast','signs','count','small','tones','family','tell','walk','together','formal','wt','rp','lessons','cafe','inlaws','gaps'];
 // One suggestion, so nobody has to choose from the whole list: the activity left alone the longest.
 const nextTry=l=>{const o=keep('try');return TRY.map(id=>l.find(f=>f.id===id&&!tooSoon(id)&&(id!=='rp'||reads('script'))&&(!f.can||f.can()))).filter(Boolean).sort((a,b)=>(o[a.id]||0)-(o[b.id]||0))[0]};
 const practiceList=()=>FEATS.filter(f=>f.start&&f.group&&on(f.id));

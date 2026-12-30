@@ -32,13 +32,13 @@ run(async({open,ok})=>{
  ok('nothing sticks out sideways',await ev(()=>document.documentElement.scrollWidth<=innerWidth));
  // suggestions
  ok('challenges stay where they’ve been',await ev(()=>{const T=TALKS.map(t=>t.title);return errands().every(e=>e.id!=='chat')||true})&&await ev(()=>errandsAt().talks.every(t=>MORE.begin[t.id].step<=beginStep())));
- ok('harder activities wait under “For later”',/For later/.test(await ev(()=>learnPage())));
+ ok('harder activities say what they need, and First steps start the trail',await ev(()=>/Easier once you know/.test(doorPage(DOORS[1]))&&/First steps/.test(learnPage())));
  ok('a Grammar Quest stands above the family',await ev(()=>/gq-side/.test(gqSide())&&/Easier once you know about 100 words/.test(sideCard())));
  ok('yes or no comes first, already comes last',await ev(()=>gqAll()[0].id==='yesno'&&gqAll().at(-1).id==='already'));
  ok('reviews stop after one round',await ev(()=>{const a=reviewedEnough();day().rev=SESSION;return !a&&reviewedEnough()}));
  // level 2 and above: as before
  for(const sp of [2,3,5]){const h=await open({state:at(sp)});
-  const r=await h.ev(()=>{const o={};o.how=gets('easy');o.taught=!!gets('taught');o.gentle=gentle();const e=STORIES.find(x=>x.eps.some(e=>e.steps?.some(s=>s.t==='meet'))).eps.find(e=>e.steps?.some(s=>s.t==='meet')),s=e.steps.find(s=>s.t==='meet');o.step=stepFor(s,e.steps)===s;o.later=/For later/.test(learnPage());o.side=gqSide();o.warn=/Easier once/.test(sideCard()||'');o.places=errandsAt().places.length===PLACES.filter(p=>p.id!=='farm'&&!p.story).length;o.mark=/unchk/.test(unsure({th:'ทดสอบนะ'}));const w=allWords().find(w=>w.exr);o.meet=null;startTalk('p_key');o.screen=screen;o.ez=ez?.how;return o});
+  const r=await h.ev(()=>{const o={};o.how=gets('easy');o.taught=!!gets('taught');o.gentle=gentle();const e=STORIES.find(x=>x.eps.some(e=>e.steps?.some(s=>s.t==='meet'))).eps.find(e=>e.steps?.some(s=>s.t==='meet')),s=e.steps.find(s=>s.t==='meet');o.step=stepFor(s,e.steps)===s;o.later=/Easier once you know/.test(DOORS.map(doorPage).join(''))||/First steps/.test(learnPage())&&spLevel()>2;o.side=gqSide();o.warn=/Easier once/.test(sideCard()||'');o.places=errandsAt().places.length===PLACES.filter(p=>p.id!=='farm'&&!p.story).length;o.mark=/unchk/.test(unsure({th:'ทดสอบนะ'}));const w=allWords().find(w=>w.exr);o.meet=null;startTalk('p_key');o.screen=screen;o.ez=ez?.how;return o});
   ok(`level ${sp} is as it was`,!r.taught&&!r.gentle&&r.step&&!r.later&&r.side===''&&!r.warn&&r.places&&r.mark&&r.screen!=='meet'&&(sp===2?r.ez===2:!r.ez),JSON.stringify(r));await h.p.close()}
  const h=await open({state:at(2)});ok('“Easier” at level 2 gives the short one, words first',await h.ev(()=>{startTalk('p_key');easyStart('p_key',0,1);const was=ez.how===2;bend=-1;easyStart('p_key',1,1);return was&&screen==='meet'&&!!meet.easy}));await h.p.close();
 });

@@ -22,5 +22,5 @@ function wgSheet(){const g=wgSet(),y=screen==='goal'?$('#body').scrollTop:0,old=
  ${g.n?`<h3>What counts as a day</h3><div class="opts one">${Object.entries(WG_WHAT).map(([k,x])=>pick('what',k,x[0],x[1])).join('')}</div>`:''}
  ${old.length?`<h3>Recent weeks</h3><div class="wgold">${old.map(w=>`<div><span>From ${new Date(w[0]+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'})}</span>${wgDots(w)}</div>`).join('')}</div>`:''}
  <button class="go" data-act="practice">Done</button>`);$('#body').scrollTop=y}
-feature({id:'goal',title:'Your week',group:'How it’s going',sub:()=>{const g=wgSet();return g.n===0?'No goal. You can choose one at any time':(wgDots(wgWeek())+(g.n?`Aiming for ${wgDays(g.n)}`:'Choose how many days a week, or none'))},start:wgSheet,
+feature({id:'goal',title:'Your week',group:'My Thai',sub:()=>{const g=wgSet();return g.n===0?'No goal. You can choose one at any time':(wgDots(wgWeek())+(g.n?`Aiming for ${wgDays(g.n)}`:'Choose how many days a week, or none'))},start:wgSheet,
  act:{'goal-pick':b=>{const {k,v}=b.dataset;setKeep('goal.set',{[k]:k==='n'?+v:v});wgSheet();$(`#body [data-k=${k}][data-v="${v}"]`)?.focus({preventScroll:true})}}});
