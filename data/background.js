@@ -5,11 +5,11 @@
 // face: 1 looks right, -1 looks left. talk: the exchanges that person can have. One person in a place has something to say at a time.
 MORE.places={
 cafe:{steam:[[1012,592,.95],[1046,584,.8],[1096,590,.95]],lamp:[[1009,636,22,22,'#ffd76a',1.7],[1057,636,22,22,'#ff9a5a',2.6],[1105,636,22,22,'#ffd76a',3.4]],drip:[[1022,716],[1092,716]],
- sits:[{id:'zchair',x:1498,y:1050,s:1.05,face:1,moves:[1290,1092]},{id:'zchair',x:1822,y:1012,s:1.05,face:-1},{id:'zsit',arm:'zsita',x:1814,y:1012,s:1.05,face:-1,talk:['chair']}],
- walks:{y:1086,s:1.08,from:-160,stops:[[330,7],[1130,6],[640,4]],who:[{id:'zauntie',talk:['cake']},{id:'zboy'},{id:'zmeera'},{id:'zman'}]}},
+ sits:[{id:'zchair',x:1498,y:1050,s:1.05,face:1,moves:[1290,1092]},{id:'zchair',x:1822,y:1052,s:1.02,face:-1},{id:'zsit',arm:'zsita',x:1814,y:1052,s:1.02,face:-1,talk:['chair']}],
+ walks:{y:1114,s:.93,from:-160,stops:[[70,7],[1135,6],[975,4]],who:[{id:'zauntie',talk:['cake']},{id:'zboy'},{id:'zmeera'},{id:'zman'}]}},
 pharm:{lamp:[[1292,138,126,130,'#5dff9a',3.6],[1462,132,476,558,'#d9fbff',5.2]],fan:[760,90,.8],
- sits:[{id:'zauntie',legs:1,arm:'zauntiea',x:1590,y:1012,s:1.05,face:1,reach:1,talk:['shelf']}],
- walks:{y:1086,s:1.08,from:-160,stops:[[260,6],[1090,9],[560,5]],who:[{id:'zman',talk:['queue']},{id:'zmeera'},{id:'zboy'}]}}};
+ sits:[{id:'zauntie',legs:1,arm:'zauntiea',x:1668,y:1012,s:1.05,face:1,reach:1,talk:['shelf']}],
+ walks:{y:1114,s:.93,from:-160,stops:[[58,6],[1285,9]],who:[{id:'zman',talk:['queue']},{id:'zmeera'},{id:'zboy'}]}}};
 // The exchanges. goal: what is going on. say: them ({th,rom,en}) or you ({me:1}, with no: a reply that doesn't fit). ways: different ways it can go, in turn. ask: what to say, in English, when you speak first.
 MORE.exchanges={
 chair:{title:'Borrow a chair',who:'The woman at the table',goal:'Every table is taken, and you need one more chair. There’s an empty one at her table.',
