@@ -1,0 +1,9 @@
+// Paints the Grammar Quest pictures and the people in them: node quests.js && python3 folk.py. The scenes go straight to game/art as q-name.webp
+const {chromium}=require('playwright'),fs=require('fs'),{execFileSync}=require('child_process');const O=__dirname+'/work/live/',W=2000,H=900;fs.mkdirSync(O,{recursive:true});
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:W,height:H}});p.on('pageerror',e=>console.log(e.message));await p.setContent('<style>*{margin:0}svg{display:block}</style><div id=o></div>');
+ for(const f of ['parts','paint','items','items2','items3','items4','items5','items6','items7','paint2','paint3','paint4','paint6','paint8','paint5','paint7','paint9','paint12','paint13'])await p.addScriptTag({path:`${__dirname}/${f}.js`});
+ const spr=await p.evaluate(()=>Object.fromEntries(Object.keys(QF).map(k=>[k,SPR5[k].slice(0,4)])));fs.writeFileSync(O+'folk.json',JSON.stringify(spr));const only=process.argv.slice(2);
+ for(const k in spr){const [w,h]=spr[k];await p.evaluate(({k,w,h})=>{const s=SPR5[k];document.querySelector('#o').innerHTML=`<svg width=${w} height=${h} viewBox="0 0 ${w} ${h}"><defs>${DEFS}</defs><g transform="translate(${s[2]} ${s[3]})">${s[4]()}</g></svg>`},{k,w,h});await p.screenshot({path:O+k+'.png',omitBackground:true,clip:{x:0,y:0,width:w,height:h}})}
+ for(const k of await p.evaluate(()=>Object.keys(QB))){if(only.length&&!only.includes(k))continue;await p.evaluate(({k,W,H})=>{document.querySelector('#o').innerHTML=`<svg width=${W} height=${H} viewBox="0 0 ${W} ${H}"><defs>${DEFS}</defs>${QB[k]()}${paperOn(0)}</svg>`},{k,W,H});await p.screenshot({path:`${O}q-${k}.png`});
+  execFileSync('python3',['-c',`from PIL import Image;Image.open('${O}q-${k}.png').convert('RGB').resize((1200,540),Image.LANCZOS).save('${__dirname}/../game/art/q-${k}.webp',quality=80,method=6)`])}
+ await b.close()})().catch(e=>{console.log('FAIL',e.message);process.exit(1)});
