@@ -29,15 +29,16 @@ MORE.patterns=[
 ถุง|tǔng|Could I have a bag, please?
 ทิชชู่|tíd-chûu|Could I have a tissue, please?
 ใบเสร็จ|bai-sèd|Could I have the receipt, please?`},
-{id:'yuunai',lv:1,th:'…อยู่ไหน',rom:'… yùu nǎi',key:'yùu nǎi',what:'It asks where something is',rule:'Name the thing, then say yùu nǎi to ask where it is.',ex:[L('ตลาดอยู่ไหน','dtà-làad yùu nǎi','Where is the market?'),L('รีโมทอยู่ไหน','ree-môhd yùu nǎi','Where’s the remote?'),L('ห้องน้ำผู้ชายอยู่ไหน','hôhng-náam pûu-chaai yùu nǎi','Where’s the gents’?')],swap:`
-ห้องน้ำ|hôhng-náam|Where’s the toilet?
+// Only words Thai took from English, because the Grammar Quest brings beginners here (see data/grammar-quests.js)
+{id:'yuunai',lv:1,th:'…อยู่ไหน',rom:'… yùu nǎi',key:'yùu nǎi',what:'It asks where something is',rule:'Name the thing, then say yùu nǎi to ask where it is.',ex:[L('คอนโดอยู่ไหน','kohn-doh yùu nǎi','Where’s the condo?'),L('รีโมทอยู่ไหน','ree-môhd yùu nǎi','Where’s the remote?'),L('บาร์อยู่ไหน','baa yùu nǎi','Where’s the bar?')],swap:`
+แท็กซี่|tág-sêe|Where’s the taxi?
 ลิฟต์|líb|Where’s the lift?
-ทางออก|taang-òhg|Where’s the exit?
-กุญแจ|gun-jae|Where’s the key?
-ห้องลอง|hôhng-lohng|Where’s the fitting room?
-สถานี|sà-tǎa-nee|Where’s the station?
-รถเข็น|ród-kěn|Where’s the trolley?
-แมว|maew|Where’s the cat?`},
+เอทีเอ็ม|ay-tee-em|Where’s the ATM?
+คาเฟ่|kaa-fây|Where’s the café?
+มินิมาร์ท|mí-nì-máad|Where’s the minimart?
+คลินิก|klí-nìg|Where’s the clinic?
+ไอศกรีม|ai-sà-greem|Where’s the ice cream?
+กาแฟ|gaa-fae|Where’s the coffee?`},
 {id:'daimai',lv:2,th:'…ได้ไหม',rom:'… dâai mái',key:'dâai mái',what:'It asks if something is possible or allowed',rule:'Say what you want to do, then dâai mái to ask if you can.',ex:[L('แถมได้ไหม','tǎem dâai mái','Could you throw it in for free?'),L('ขอถ่ายรูปใหม่ได้ไหม','kǒh tàai rûub mài dâai mái','Could I have a new photo taken?'),L('ไปวันเสาร์ได้ไหม','bpai wan-sǎo dâai mái','Can you go on Saturday?')],swap:`
 ลอง|lohng|Can I try it on?
 จ่ายด้วยบัตร|jàai dûay bàd|Can I pay by card?
