@@ -15,7 +15,7 @@ AREAS20.house={
   o+=roomWall(1580,206,n?'#6a6690':'#cdc2e6',n?'#4a4670':'#9c8bcb',n,'#fbf4e4',BW)+frame(...BW[0],n)+f('plum',R(1728,330,44,54),{line:G,w:3})+flower(1750,357,.6,'#f8ecd0')+line('M1600 300Q1680 326 1776 300',G,2)+many(8,i=>`<circle cx=${1610+i*22} cy=${304+Math.sin((i+.5)/8*3.14)*11} r=4.4 fill="#ffd76a"/>`);
   o+=f(n?'#1f1c2a':'#4a4456',R(1050,250,140,610),{none:1})+line(many(12,i=>`M1064 ${300+i*46}H1176`),n?'#2f2b3c':'#6a6478',2.4);
   // the lobby, seen through its glass doors
-  o+=f(n?'#a8743c':'#f0cf94',R(1184,620,200,246),{none:1})+many(4,i=>line(`M${1190+i*62} 640V850`,n?'#8a5a2c':'#d9a860',3))+f('woodD',R(1222,770,116,70))+f('wood',R(1214,760,132,14))+T(1330,850,.8,tub(0,0,1))+f('cream',R(1240,676,74,48),{line:G,w:3})+chedi(1277,720,.16,'#e0ae4a')+soft(1281,740,80,60,'#ffe0a0',n?.6:.4);
+  o+=f(n?'#7c5434':'#f0cf94',R(1184,620,200,246),{none:1})+many(4,i=>line(`M${1190+i*62} 640V850`,n?'#5e3c22':'#d9a860',3))+f('woodD',R(1222,770,116,70))+f('wood',R(1214,760,132,14))+T(1330,850,.8,tub(0,0,1))+f('cream',R(1240,676,74,48),{line:G,w:3})+chedi(1277,720,.16,'#e0ae4a')+soft(1281,700,64,40,n?'#e0a860':'#ffe0a0',n?.34:.4);
   return o}},
  block:{k:0,indoors:1,wins:1,gold:[[760,52,80,228,2.4,1]],p:n=>{const P=PAL(n),g=GR(n);let o='';
   // roof garden
