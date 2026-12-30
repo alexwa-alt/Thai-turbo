@@ -3959,6 +3959,7 @@ chǒei-chǒei|เฉยๆ|nothing special; just so-so
 //  hear: people talk, and you listen.   spot: find the part that never changes, then the rule.   pick: which of two sentences fits.
 //  turn: you say something. how: 'build' (word tiles), 'say' (from memory) or 'free' (you decide). want: what to say, in English. me: one good way to say it.
 //   ok: what must be in it, in this order. Each part is the ways to say it, Thai=romanised, with / between them. no: words that show the wrong shape was used, for an action or at the end of an answer. order, miss, wrong: what to tell somebody who swapped the parts, left the last one out, or used a word in no.
+//   tall: 1 if the picture must be seen whole, because what matters is near the top of it.
 //   again: what the other person says if you ask the last question again (that isn't a mistake).   them: what they say back.   then: what happens next.
 {const WHERE=`อยู่ไหน=yùu nǎi/อยู่ที่ไหน=yùu têe-nǎi/อยู่ตรงไหน=yùu dtrong nǎi/อยู่ทางไหน=yùu taang nǎi/อยู่แถวไหน=yùu tǎew nǎi/ไปทางไหน=bpai taang nǎi`, DO=`ที่ไหน=têe-nǎi/ตรงไหน=dtrong nǎi`, CAFE=`คาเฟ่=kaa-fây/คาเฟ่=cafe/ร้านกาแฟ=ráan gaa-fae`, ATM=`เอทีเอ็ม=ay-tee-em/เอทีเอ็ม=atm`, SEVEN=`เซเว่น=say-wên/เซเว่น=seven/เซเว่น=eleven`, MART=`มินิมาร์ท=mí-nì-máad/มินิมาร์ท=minimart/มินิมาร์ท=minimat`, TAXI=`แท็กซี่=tág-sêe/แท็กซี่=taxi`, COFFEE=`ซื้อกาแฟ=súe gaa-fae/กาแฟซื้อ=gaa-fae súe/ซื้อกาแฟ=sue coffee`,
  SHOP=`ไอศกรีม=ai-sà-greem/ไอศกรีม=ice cream/ไอติม=i-dtim`;
@@ -4147,6 +4148,53 @@ saem|แซม|Sam
 dtôn|ต้น|Ton (a name)
 ree-sòhd|รีสอร์ต|resort
 tîaw|เที่ยว|travel or go out for fun`);
+// CONTENT ONLY. Grammar Quest 5: where things are. How a quest is written, and the rule for nouns, is at the top of data/grammar-quests.js.
+// The pictures show the cat in the place each line is about, so the place words are learnt from what can be seen. The cat has an English name, because of the rule for nouns.
+{const SOFA=`โซฟา=soh-faa/โซฟา=sofa`, TV=`ทีวี=tee-wee/ทีวี=tv/โทรทัศน์=toh-rá-tád`, LIFT=`ลิฟต์=líb/ลิฟท์=lift/ลิฟ=lip`, DONUT=`แมว=maew/โดนัท=doh-nád/โดนัท=donut/โดนัต=doughnut`;
+ const P={on:['บน','bon'],under:['ใต้','dtâi'],in:['ใน','nai'],next:['ข้าง','kâang'],front:['หน้า','nâa'],behind:['หลัง','lǎng']};
+ // yùu and the place word count as one part, and the thing as the other. A short answer without yùu is right as well.
+ // In no, the romanised forms include the thing, because yùu nâa would be found inside yùu nai
+ const ways=t=>t.split('/').map(w=>w.split('=')), forms=(k,plain=1)=>{const [t,r]=P[k];return [...plain?[[t,r]]:[],['ข้าง'+t,'kâang-'+r],['ด้าน'+t,'dâan-'+r]]};
+ const at=(k,thing)=>{const T=ways(thing),x=k==='next'?[['ข้าง','kâang'],['ข้างๆ','kâang-kâang'],['ด้านข้าง','dâan-kâang']]:forms(k),not=Object.keys(P).filter(q=>q!==k).flatMap(q=>q==='next'?[['ข้าง','kâang'],['ข้างๆ','kâang-kâang']]:forms(q));
+  return {ans:1,shape:'at',ok:[x.map(([a,b])=>`อยู่${a}=yùu ${b}`).join('/'),thing],also:x.flatMap(([a,b])=>T.map(([c,d])=>`${a}${c}=${b} ${d}`)).join('/'),no:[...not.flatMap(([a,b])=>T.map(([c,d])=>`อยู่${a}${c}=yùu ${b} ${d}`)),'ไม่อยู่=mâi yùu','ไม่ได้อยู่=mâi dâai yùu'].join('/'),
+  wrong:'That’s the word for a different place. Which place word do you need here?',order:'Swap them round. yùu and the place word come first, then the thing.',miss:'You’ve got yùu and the place word. Now name the thing.',first:`You’ve named the thing. Put yùu and the place word, ${P[k][1]}, in front of it.`}};
+ const alone=(k,more='')=>{const x=forms(k,0).map(w=>w.join('=')).join('/')+more;return {ans:1,shape:'alone',ok:['อยู่=yùu',x],also:x,miss:'Say it with no thing after it. Put kâang in front of the place word.'}};
+MORE.quests.push({id:'place',title:'Where’s Donut?',sub:'Learn how to say where things are: in, on, under and more',can:'say that something is in, on, under, next to, in front of or behind something else, and say “inside” and “upstairs” too',pat:'yuubon',face:'zpuean',v:1,
+loan:['soh-faa','tee-wee','líb','doh-nád','ree-môhd','tág-sêe'],frame:['yùu','bon','dtâi','nai','kâang','nâa','lǎng','kâang-nai','kâang-bon'],
+story:'Your friend is away for the weekend, and you’re looking after Donut, who is a cat. You have two jobs: feed him, and don’t lose him. Your friend rings every few minutes to check.',
+shape:{at:['yùu + place word + thing','It’s in, on or under the…'],alone:['yùu + kâang + place word','It’s inside, or upstairs']},
+who:{zpuean:'Your friend',zoffice:'The neighbour',zyaam:'The guard',zman:'The taxi driver'},
+end:'Donut is on the sofa. Your friend never needs to know about the taxi.',
+steps:[
+ {k:'hear',part:1,pic:'cat-on',set:'The neighbour has let you in. She’s already on the phone to your friend. Listen to the question, and then to the answer.',
+  say:[['zpuean',L('โดนัทอยู่ไหน','doh-nád yùu nǎi?','Where’s Donut?')],['zoffice',L('อยู่บนโซฟาค่ะ','yùu bon soh-faa khâ','He’s on the sofa.')]],then:'He’s there in the picture. Her answer has three small parts: yùu, then a word for the place, then the sofa.'},
+ {k:'spot',part:2,pic:'cat-on',ask:'Three more answers to “where is he?” Which part is in all of them?',shape:'at',ex:[L('อยู่บนโซฟา','yùu bon soh-faa','He’s on the sofa.'),L('อยู่ใต้ทีวี','yùu dtâi tee-wee','He’s under the TV.'),L('อยู่ในลิฟต์','yùu nai líb','He’s in the lift.')],opts:['yùu','bon','soh-faa'],
+  rule:'Say yùu, then the place word, then the thing.',more:'English says “is” for everything. To say where something is, Thai has a word of its own, yùu. After that, the order is the same as in English: on, then the sofa.'},
+ {k:'turn',how:'build',part:3,pic:'cat-under',set:'The neighbour goes home. You turn round, and the sofa is empty. Then you see a tail on the rug. Your phone rings.',lead:[['zpuean',L('โดนัทอยู่ไหน','doh-nád yùu nǎi?','Where’s Donut?')]],want:'He’s under the sofa.',...at('under',SOFA),me:L('อยู่ใต้โซฟาครับ','yùu dtâi soh-faa khráb','He’s under the sofa.'),extra:['bon','bpen'],clue:'under: dtâi. sofa: soh-faa',
+  them:[['zpuean',L('หลับเหรอ','làb rǒe?','Is he asleep?')]],then:'He is. This job is easy.'},
+ {k:'turn',how:'build',part:3,pic:'cat-front',set:'There’s a big match on tonight. You sit down to watch it, and all you can see is cat.',lead:[['zpuean',L('โดนัทอยู่ไหน','doh-nád yùu nǎi?','Where’s Donut?')]],want:'He’s in front of the TV.',...at('front',TV),me:L('อยู่หน้าทีวีครับ','yùu nâa tee-wee khráb','He’s in front of the TV.'),extra:['dtâi','lǎng'],clue:'in front of: nâa. TV: tee-wee',
+  them:[['zpuean',L('เขาชอบฟุตบอล','káo chôhb fút-bohn','He likes football.')]],then:'Somebody scores. You hear it, but you don’t see it.'},
+ {k:'pick',part:2,pic:'cat-beside',set:'You ask him nicely, and he moves over a little. Where is he now?',shape:'at',opts:[[L('อยู่ข้างทีวีครับ','yùu kâang tee-wee khráb','He’s next to the TV.'),1],[L('อยู่หลังทีวีครับ','yùu lǎng tee-wee khráb','He’s behind the TV.'),0]],clue:'next to: kâang. behind: lǎng',miss:'That says he’s behind it, and then you couldn’t see all of him.',
+  rule:'Only the place word changes. The rest stays where it is.',more:'You’ve now met all six: bon is on, dtâi is under, nai is in, kâang is next to, nâa is in front of and lǎng is behind. nâa also means “face” and lǎng also means “back”, which may help you remember those two. You’ll also hear kâang-kâang, which means the same as kâang.'},
+ {k:'turn',how:'build',part:3,pic:'cat-behind',set:'It’s half-time, and he’s gone again. No, there he is: two ears and a very serious face.',lead:[['zpuean',L('โดนัทอยู่ไหน','doh-nád yùu nǎi?','Where’s Donut?')]],want:'He’s behind the sofa.',...at('behind',SOFA),me:L('อยู่หลังโซฟาครับ','yùu lǎng soh-faa khráb','He’s behind the sofa.'),extra:['nâa','kâang'],clue:'behind: lǎng. sofa: soh-faa',
+  them:[['zpuean',L('เล่นซ่อนหาอยู่','lên sôhn-hǎa yùu','He’s playing hide and seek.')]],then:'Nobody told you that you were playing.'},
+ {k:'turn',how:'say',part:4,pic:'cat-tele',set:'The second half starts. The picture goes fuzzy, because somebody is sitting between the aerials.',lead:[['zpuean',L('โดนัทอยู่ไหน','doh-nád yùu nǎi?','Where’s Donut?')]],want:'He’s on the TV.',...at('on',TV),me:L('อยู่บนทีวีครับ','yùu bon tee-wee khráb','He’s on the TV.'),extra:['nai','dtâi'],clue:'on: bon. TV: tee-wee',
+  them:[['zpuean',L('อีกแล้วเหรอ','ìig láew rǒe?','Again?')]],then:'You lift him down, and go to the door to pay for your pizza.'},
+ {k:'turn',how:'say',part:4,pic:'cat-lift',set:'You left the door open for about four seconds. The lift is open too, and so are two blue eyes. The neighbour puts her head out.',lead:[['zoffice',L('แมวอยู่ไหนคะ','maew yùu nǎi khá?','Where’s the cat?')]],want:'He’s in the lift.',...at('in',LIFT),me:L('อยู่ในลิฟต์ครับ','yùu nai líb khráb','He’s in the lift.'),extra:['bon','nâa'],clue:'in: nai. lift: líb',
+  them:[['zoffice',L('ตายแล้ว','dtaai láew','Oh no.')]],then:'The doors close. The number over them goes from 3 to 2, and then to 1. You take the stairs.'},
+ {k:'pick',part:2,pic:'cat-taxi',fig:[['zyaam',780,840,1,1]],set:'Outside, the guard is looking hard at a taxi. You both know which taxi he means, so he doesn’t name it. How do you say “he’s inside”, with nothing after it?',shape:'alone',opts:[[L('อยู่ข้างในครับ','yùu kâang-nai khráb','He’s inside.'),1],[L('อยู่ในครับ','yùu nai khráb','He’s in the…'),0]],clue:'in: nai',miss:'That stops half way. nai needs a thing after it: in the what?',
+  rule:'With no thing after it, put kâang in front of the place word.',more:'nai líb is “in the lift”, and kâang-nai is just “inside”. In the same way, kâang-bon is “upstairs”, or “on top”. The word for “downstairs” is kâang-lâang.'},
+ {k:'turn',how:'say',part:5,pic:'cat-taxi',fig:[['zman',780,840,1,1]],set:'The driver comes back with a coffee. The guard has told him that you’re looking for a cat.',lead:[['zman',L('แมวอยู่ไหนครับ','maew yùu nǎi khráb?','Where’s the cat?')]],want:'He’s inside.',...alone('in'),me:L('อยู่ข้างในครับ','yùu kâang-nai khráb','He’s inside.'),extra:['bon','nâa'],clue:'in: nai. There’s no thing after it, so put kâang in front',
+  them:[['zman',L('แมวขับรถเป็นไหมครับ','maew kàb ród bpen mái khráb?','Can the cat drive?')]],then:'He opens the door, laughing. Donut goes past both of you and back into the building.'},
+ {k:'turn',how:'say',part:5,pic:'cat-up',tall:1,fig:[['zyaam',1040,840,1,1]],set:'You look everywhere on the ground floor. Then you see the guard looking up, at a window. The neighbour calls from the door.',lead:[['zoffice',L('แมวอยู่ไหนคะ','maew yùu nǎi khá?','Where’s the cat?')]],want:'He’s upstairs.',...alone('on','/ชั้นบน=chán bon'),me:L('อยู่ข้างบนครับ','yùu kâang-bon khráb','He’s upstairs.'),extra:['nai','dtâi'],clue:'on: bon. There’s no thing after it, so put kâang in front',
+  them:[['zoffice',L('เก่งจัง','gèng jang','Clever cat.')]],then:'He has gone home by himself. When you get there he’s sitting at the door, waiting for you to open it.'},
+ {k:'turn',how:'free',part:6,pic:'cat-beside',set:'You shut the door, and lock it. Your phone rings. You’re out of breath, and you’d like to sound calm.',lead:[['zpuean',L('โดนัทอยู่ไหน','doh-nád yùu nǎi?','Where’s Donut?')]],ask:'What do you say?',want:'He’s next to the TV.',...at('next',TV),me:L('อยู่ข้างทีวีครับ','yùu kâang tee-wee khráb','He’s next to the TV.'),extra:['lǎng','nai'],clue:'next to: kâang. TV: tee-wee',
+  them:[['zpuean',L('ดีมาก','dee mâag','Very good.')]],then:'It’s true, too.'},
+ {k:'turn',how:'free',part:6,pic:'cat-on',set:'You’d like to see the end of the match, but the remote has gone. You look at Donut. A small grey corner is sticking out from under him.',lead:[['zpuean',L('รีโมทอยู่ไหน','ree-môhd yùu nǎi?','Where’s the remote?')]],ask:'Your friend can hear you looking for it. Where is it?',want:'It’s under Donut.',...at('under',DONUT),me:L('อยู่ใต้โดนัทครับ','yùu dtâi doh-nád khráb','It’s under Donut.'),extra:['bon','lǎng'],clue:'under: dtâi. Donut: doh-nád',
+  them:[['zpuean',L('เขาไม่ให้หรอก','káo mâi hâi ròhk','He won’t give it to you.')]],then:'You reach for it. He gives it one push. It drops to the floor and slides under the sofa.'},
+ {k:'turn',how:'free',part:6,pic:'cat-on',fig:[['zpuean',1220,840,1.05,-1]],set:'You’ve crawled right under the sofa to reach the remote when the door opens. Your friend is home early. There’s a cat on the sofa, and nobody else in the room.',lead:[['zpuean',L('อยู่ไหน','yùu nǎi?','Where are you?')]],ask:'What do you say?',want:'I’m under the sofa.',...at('under',SOFA),me:L('อยู่ใต้โซฟาครับ','yùu dtâi soh-faa khráb','I’m under the sofa.'),extra:['bon','nai'],clue:'under: dtâi. sofa: soh-faa',
+  them:[['zpuean',L('เล่นกับโดนัทเหรอ','lên gàb doh-nád rǒe?','Playing with Donut?')]],then:'Nobody needed to be named: yùu is enough. You find the remote. The match finished ten minutes ago.'}],
+check:[{set:'Somebody asks where the cat is. He’s on top of the sofa.',want:'He’s on the sofa.',...at('on',SOFA),me:L('อยู่บนโซฟาครับ','yùu bon soh-faa khráb','He’s on the sofa.'),clue:'on: bon. sofa: soh-faa'},{set:'Somebody asks where the cat is. The TV is hiding all of him.',want:'He’s behind the TV.',...at('behind',TV),me:L('อยู่หลังทีวีครับ','yùu lǎng tee-wee khráb','He’s behind the TV.'),clue:'behind: lǎng. TV: tee-wee'},{set:'You’re both looking at a taxi, and nobody has named it.',want:'He’s inside.',...alone('in'),me:L('อยู่ข้างในครับ','yùu kâang-nai khráb','He’s inside.'),clue:'in: nai'}]});}
 // CONTENT ONLY. Questions for the words in COMMON_JOB (game/common2.js), which do a job more than they name a thing.
 // why: what the word does. which: "Which line means this?", and the first line is right. place: "Where does the word go?", before piece number `at` (counting from 0).
 MORE.jobs={
@@ -4614,6 +4662,15 @@ MORE.patterns=[
 คลินิก|klí-nìg|Where’s the clinic?
 ไอศกรีม|ai-sà-greem|Where’s the ice cream?
 กาแฟ|gaa-fae|Where’s the coffee?`},
+{id:'yuubon',lv:1,th:'อยู่…',rom:'yùu …',key:'yùu',what:'It says where something is',rule:'Say yùu, then the place word, then the thing.',ex:[L('อยู่บนโซฟา','yùu bon soh-faa','It’s on the sofa.'),L('อยู่ใต้โซฟา','yùu dtâi soh-faa','It’s under the sofa.'),L('อยู่ในลิฟต์','yùu nai líb','It’s in the lift.')],swap:`
+บนทีวี|bon tee-wee|It’s on the TV.
+หลังทีวี|lǎng tee-wee|It’s behind the TV.
+หน้าคอนโด|nâa kohn-doh|It’s in front of the condo.
+ในแท็กซี่|nai tág-sêe|It’s in the taxi.
+ข้างคาเฟ่|kâang kaa-fây|It’s next to the café.
+หลังมินิมาร์ท|lǎng mí-nì-máad|It’s behind the minimart.
+หน้าคลินิก|nâa klí-nìg|It’s in front of the clinic.
+ข้างเอทีเอ็ม|kâang ay-tee-em|It’s next to the ATM.`},
 {id:'whatq',lv:1,th:'…อะไร',rom:'… à-rai',key:'à-rai',what:'It asks what something is, or what somebody is doing',rule:'Put à-rai where the answer would go. For people, use krai instead.',ex:[L('นี่อะไร','nêe à-rai','What’s this?'),L('ชื่ออะไร','chûe à-rai','What’s your name?'),L('อยากกินอะไร','yàag gin à-rai','What would you like to eat?')],swap:`
 ทำ|tam|What are you doing?
 กิน|gin|What are you eating?

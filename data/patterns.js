@@ -39,6 +39,15 @@ MORE.patterns=[
 คลินิก|klí-nìg|Where’s the clinic?
 ไอศกรีม|ai-sà-greem|Where’s the ice cream?
 กาแฟ|gaa-fae|Where’s the coffee?`},
+{id:'yuubon',lv:1,th:'อยู่…',rom:'yùu …',key:'yùu',what:'It says where something is',rule:'Say yùu, then the place word, then the thing.',ex:[L('อยู่บนโซฟา','yùu bon soh-faa','It’s on the sofa.'),L('อยู่ใต้โซฟา','yùu dtâi soh-faa','It’s under the sofa.'),L('อยู่ในลิฟต์','yùu nai líb','It’s in the lift.')],swap:`
+บนทีวี|bon tee-wee|It’s on the TV.
+หลังทีวี|lǎng tee-wee|It’s behind the TV.
+หน้าคอนโด|nâa kohn-doh|It’s in front of the condo.
+ในแท็กซี่|nai tág-sêe|It’s in the taxi.
+ข้างคาเฟ่|kâang kaa-fây|It’s next to the café.
+หลังมินิมาร์ท|lǎng mí-nì-máad|It’s behind the minimart.
+หน้าคลินิก|nâa klí-nìg|It’s in front of the clinic.
+ข้างเอทีเอ็ม|kâang ay-tee-em|It’s next to the ATM.`},
 {id:'whatq',lv:1,th:'…อะไร',rom:'… à-rai',key:'à-rai',what:'It asks what something is, or what somebody is doing',rule:'Put à-rai where the answer would go. For people, use krai instead.',ex:[L('นี่อะไร','nêe à-rai','What’s this?'),L('ชื่ออะไร','chûe à-rai','What’s your name?'),L('อยากกินอะไร','yàag gin à-rai','What would you like to eat?')],swap:`
 ทำ|tam|What are you doing?
 กิน|gin|What are you eating?

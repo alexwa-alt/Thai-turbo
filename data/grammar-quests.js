@@ -7,6 +7,7 @@
 //  hear: people talk, and you listen.   spot: find the part that never changes, then the rule.   pick: which of two sentences fits.
 //  turn: you say something. how: 'build' (word tiles), 'say' (from memory) or 'free' (you decide). want: what to say, in English. me: one good way to say it.
 //   ok: what must be in it, in this order. Each part is the ways to say it, Thai=romanised, with / between them. no: words that show the wrong shape was used, for an action or at the end of an answer. order, miss, wrong: what to tell somebody who swapped the parts, left the last one out, or used a word in no.
+//   tall: 1 if the picture must be seen whole, because what matters is near the top of it.
 //   again: what the other person says if you ask the last question again (that isn't a mistake).   them: what they say back.   then: what happens next.
 {const WHERE=`อยู่ไหน=yùu nǎi/อยู่ที่ไหน=yùu têe-nǎi/อยู่ตรงไหน=yùu dtrong nǎi/อยู่ทางไหน=yùu taang nǎi/อยู่แถวไหน=yùu tǎew nǎi/ไปทางไหน=bpai taang nǎi`, DO=`ที่ไหน=têe-nǎi/ตรงไหน=dtrong nǎi`, CAFE=`คาเฟ่=kaa-fây/คาเฟ่=cafe/ร้านกาแฟ=ráan gaa-fae`, ATM=`เอทีเอ็ม=ay-tee-em/เอทีเอ็ม=atm`, SEVEN=`เซเว่น=say-wên/เซเว่น=seven/เซเว่น=eleven`, MART=`มินิมาร์ท=mí-nì-máad/มินิมาร์ท=minimart/มินิมาร์ท=minimat`, TAXI=`แท็กซี่=tág-sêe/แท็กซี่=taxi`, COFFEE=`ซื้อกาแฟ=súe gaa-fae/กาแฟซื้อ=gaa-fae súe/ซื้อกาแฟ=sue coffee`,
  SHOP=`ไอศกรีม=ai-sà-greem/ไอศกรีม=ice cream/ไอติม=i-dtim`;
