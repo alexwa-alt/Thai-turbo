@@ -9,7 +9,7 @@ if 'floats' in src: ids.add('float')
 if 'steam' in src: ids.add('zsteam')
 if any(x in src for x in("village","home")): ids|={'frond%d'%i for i in range(4)}
 ims={k:Image.open(f'{D}/{k}.png') for k in ids};W=2048;x=y=h=0;pos={}
-for k in sorted(ids,key=lambda k:-ims[k].height):
+for k in sorted(ids,key=lambda k:(-ims[k].height,k)):
     i=ims[k]
     if x+i.width+6>W: x=0;y+=h;h=0
     pos[k]=(x+3,y+3);x+=i.width+6;h=max(h,i.height+6)
