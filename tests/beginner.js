@@ -26,7 +26,7 @@ run(async({open,ok})=>{
  // the first day
  await ev(()=>{closeSheet();EXTRA.ears()});ok('the spellings: five tunes',await has('.ears .tn-curve')===5);
  for(let i=0;i<3;i++){await act('ears-pick','[data-ok="0"]');await act('ears-pick','[data-ok="1"]');await act('ears-next')}ok('three pairs to hear',/all three/.test(await g.text()));await act('ears-done');
- await ev(()=>stuck());await act('stuck-done');ok('two phrases for when you’re stuck, kept for reviews',await ev(()=>known('c_kaojai')&&known('c_iig')&&stuckDone()));
+ await ev(()=>stuckPage());await act('day-stuck-done');ok('two phrases for when you’re stuck, kept for reviews',await ev(()=>known('c_kaojai')&&known('c_iig')&&stuckDone()));
  await ev(()=>nums());ok('ten numbers',await has('.nums button')===10);await act('nums-go');await g.drill([2]);ok('a round of them is remembered',await ev(()=>numsDone()));
  await ev(()=>closeSheet());
  ok('nothing sticks out sideways',await ev(()=>document.documentElement.scrollWidth<=innerWidth));

@@ -1,5 +1,7 @@
 // Somebody new: two questions, a coffee ordered in Thai, a short Today page. And every way out of it.
 const {run,seed}=require('./lib');const O=process.env.SHOTS;
+// After the first conversation: how to read the spellings, then two phrases for when you're stuck
+const day1=async({p,ev})=>{await p.click('#sheet [data-act=ears]');await p.waitForSelector('#sheet [data-act=ears-done]');await p.click('#sheet [data-act=ears-done]');await p.click('#sheet [data-act=day-stuck-done]');await p.waitForTimeout(300)};
 run(async({ok,open})=>{
  const blank=()=>{const s=seed();delete s.set.lvl;delete s.set.me;s.set.t=0;return s};
  await Promise.all([['phone ',{phone:true},'1','m'],['laptop ',{},'2','f']].map(async([T,o,lvl,me])=>{
@@ -14,7 +16,7 @@ run(async({ok,open})=>{
   // the friend's is the opposite, and there is no English
   await p.waitForTimeout(100);ok(T+'the friend wants the opposite, and there is no English',/a hot coffee, sweet, without cake/.test(await g.text())&&!/Yes, please|Coffee\?/.test(await p.innerText('#sheet .opts')+await p.innerText('#sheet .them')));await shot('7');await pick(0);await go();await pick(1);ok(T+'a wrong one is explained, not final',/gets you an iced one\. Your friend wants a hot/.test(await g.text()));await shot('8');await pick(0);await go();await pick(0);await go();await pick(0);ok(T+'and cake',/gets you cake as well/.test(await g.text()));await pick(1);await go();await p.waitForTimeout(400);await shot('9');
   ok(T+'coins, and what they can say',await g.ev(()=>coins()===10&&document.querySelectorAll('.wel-list li').length===6&&['c_hot','c_sweet','mai'].every(known))&&await cup()==='Hot coffee, with sugar');
-  await p.click('#sheet .go');await p.waitForTimeout(300);ok(T+'a short Today page',await g.ev(()=>/You can say 6 things in Thai/.test($('#home').textContent)&&!$('.tale')&&document.querySelectorAll('.wel-next').length===1&&$('.wel-next').dataset.id==='cafe'));await shot('10');
+  await day1(g);ok(T+'a short Today page',await g.ev(()=>/You can say 6 things in Thai/.test($('#home').textContent)&&!$('.tale')&&document.querySelectorAll('.wel-next').length===1&&$('.wel-next').dataset.id==='cafe'));await shot('10');
   ok(T+'nothing sticks out sideways',await g.ev(()=>document.documentElement.scrollWidth<=innerWidth));
   await p.reload();await p.waitForTimeout(700);ok(T+'still short next time',await g.ev(()=>!!$('.wel-next')));
   await p.click('.wel-next');await p.waitForTimeout(400);ok(T+'the next step opens there',await g.ev(()=>place==='cafe'&&$('#sheet').open&&/New word 1 of/.test($('#st').textContent)));await g.ev(()=>{closeSheet();goHome()});
@@ -24,7 +26,7 @@ run(async({ok,open})=>{
   const step=async first=>{for(let k=0;k<30;k++){await p.waitForTimeout(320);const go=p.locator('#sheet [data-act=wel-go]');if(await go.count()){await shot((first?'a':'b')+k);await go.click();if(await g.ev(()=>wel.at)!==(first?'mine':'friend'))return;continue}await shot((first?'a':'b')+k);await p.locator('#sheet [data-act=wel-pick]:not([disabled])').first().click()}};
   await step(true);ok(need+': the picture is empty again for the friend',!(await p.getAttribute('.wel-cup','aria-label')).startsWith(pic));await g.ev(()=>{welForFriend(Object.fromEntries(welTalk().turns.map(t=>[t.k,0])));welPaint()});await step(false);await p.waitForTimeout(400);await shot('end');
   const got=await p.getAttribute('.wel-cup','aria-label');ok(need+': the picture shows what was said',got.startsWith(pic),got);ok(need+': the words come back for review',await g.ev(id=>known(id)&&due().length>0,id));ok(need+': nothing sticks out sideways',await g.ev(()=>$('#body').scrollWidth<=$('#body').clientWidth));
-  await p.click('#sheet .go');await p.waitForTimeout(300);ok(need+': then the place that fits',await g.ev(()=>$('.wel-next').dataset.id)===at,await p.innerText('.wel-next strong'));await shot('today');await p.click('.wel-next');await p.waitForTimeout(300);const q=await g.ev(()=>[place,meet.q.map(w=>w.id),WELCOME.first[place].ids]);ok(need+': with its most useful words',q[0]===at&&q[1].length===3&&q[1].every(x=>q[2].includes(x)),q[1].join(' '))}));
+  await day1(g);ok(need+': then the place that fits',await g.ev(()=>$('.wel-next').dataset.id)===at,await p.innerText('.wel-next strong'));await shot('today');await p.click('.wel-next');await p.waitForTimeout(300);const q=await g.ev(()=>[place,meet.q.map(w=>w.id),WELCOME.first[place].ids]);ok(need+': with its most useful words',q[0]===at&&q[1].length===3&&q[1].every(x=>q[2].includes(x)),q[1].join(' '))}));
  // the other ways through
  const g=await open({phone:true,state:blank()});await g.p.waitForTimeout(300);await g.p.click('[data-act=wel-out]');ok('looking round first gives the full page',await g.ev(()=>!!$('.tale')&&!$('.wel')&&spLevel()===1));
  const h=await open({state:blank()});await h.p.waitForTimeout(300);await h.p.click('[data-act=wel-level][data-v="4"]');ok('someone who gets by goes straight to the story and the word check',await h.ev(()=>$('#sheet').open&&/main story/i.test($('#sheet').textContent)&&!keep('welcome').step));await h.ev(()=>closeSheet());ok('and has the full page',await h.ev(()=>!!$('.tale')));

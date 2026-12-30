@@ -1823,7 +1823,7 @@ you|You got on the wrong train, and now the gate won’t let you out. You want t
 ?|ไปสยามไหมครับ|bpai sà-yǎam mái khráb?|Are you going to Siam?
 +|ไปครับ|bpai khráb|Yes, I am.
 -|ไม่ไปครับ|mâi bpai khráb|No, I’m not.
-?|บัตรมีเงินไหมครับ|bàd mee ngoen mái khráb?|Is there money on the card?
+?|ในบัตรมีเงินไหมครับ|nai bàd mee ngoen mái khráb?|Is there money on the card?
 +|ไม่มีครับ|mâi mee khráb|No, there isn’t.
 -|มีครับ|mee khráb|Yes, there is.
 p_leak|2|naam maag bpoed bpid
@@ -1831,7 +1831,7 @@ you|You’re standing in two centimetres of water, and the shower has come off t
 ?|น้ำมากไหมครับ|náam mâag mái khráb?|Is there a lot of water?
 +|มากครับ|mâag khráb|Yes, a lot.
 -|ไม่มากครับ|mâi mâag khráb|No, not much.
-?|เปิดหรือปิดน้ำครับ|bpòed rǔe bpìd náam khráb?|Shall I turn the water on or off?
+?|ให้เปิดหรือปิดน้ำครับ|hâi bpòed rǔe bpìd náam khráb?|Shall I turn the water on or off?
 +|ปิดน้ำครับ|bpìd náam khráb|Turn it off, please.
 -|เปิดน้ำครับ|bpòed náam khráb|Turn it on, please.
 p_pink|2|c_maibpenrai c_sorry c_chohb
@@ -1847,7 +1847,7 @@ you|The cash machine outside kept your card this morning. You need cash for the 
 ?|บัตรหายวันนี้หรือเมื่อวานคะ|bàd hǎai wan-née rǔe mûea-waan khá?|Did you lose the card today or yesterday?
 +|วันนี้ครับ|wan-née khráb|Today.
 -|เมื่อวานครับ|mûea-waan khráb|Yesterday.
-?|เอาเงินสดไหมคะ|ao ngoen-sòd mái khá?|Would you like some cash?
+?|รับเงินสดไหมคะ|ráb ngoen-sòd mái khá?|Would you like some cash?
 +|เอาเงินสดครับ|ao ngoen-sòd khráb|Yes, some cash, please.
 -|ไม่เอาครับ|mâi ao khráb|No, thank you.
 p_chair|2|gaoii c_old_thing c_new sue
@@ -1858,11 +1858,12 @@ you|Your friend Dtây has just sat down on your only chair, and it has broken. I
 ?|ไปซื้อใหม่ไหม|bpai súe mài mái?|Shall we go and buy a new one?
 +|ไปซื้อครับ|bpai súe khráb|Yes, let’s go and buy one.
 -|ไม่ซื้อครับ|mâi súe khráb|No, I’m not buying one.
-hbed|2|c_ill c_yang c_eat c_laewalready
+end|Dtây laughs, and promises to sit down more gently next time. You’ll look for some chairs together, and everyone else can sit on the floor.
+hbed|2|c_ill c_yang c_eat c_laewalready c_dai
 you|You’re ill in bed and haven’t eaten a thing. Your neighbour Auntie Jíab has rung to check on you.
 ?|ป่วยเหรอลูก|bpùay rǒe lûug?|Are you ill, dear?
 +|ป่วยครับ|bpùay khráb|Yes, I’m ill.
--|ไม่ป่วยครับ|mâi bpùay khráb|No, I’m not ill.
+-|ไม่ได้ป่วยครับ|mâi dâai bpùay khráb|No, I’m not ill.
 ?|กินข้าวหรือยังลูก|gin kâaw rǔe yang lûug?|Have you eaten yet, dear?
 +|ยังครับ|yang khráb|Not yet.
 -|กินแล้วครับ|gin láew khráb|Yes, I’ve eaten.
@@ -1887,7 +1888,7 @@ kwaai|3|kwaai rua c_pang c_maibpenrai c_laewalready
 you|You’re the farmer whose vegetables were eaten. You don’t mind that so much, but the fence is broken as well.
 ?|ควายกินผัก ขอโทษนะ|kwaai gin pàg. kǒh-tôhd ná|The buffalo ate your vegetables. Sorry.
 +|ไม่เป็นไรครับลุง|mâi-bpen-rai khráb lung|Never mind, Uncle.
--|รั้วพังครับลุง|rúa pang khráb lung|The fence is broken, Uncle.
+-|รั้วไม่พังครับลุง|rúa mâi pang khráb lung|The fence isn’t broken, Uncle.
 ?|รั้วพังไหม|rúa pang mái?|Is the fence broken?
 +|รั้วพังแล้วครับ|rúa pang láew khráb|Yes, the fence is broken.
 -|รั้วไม่พังครับ|rúa mâi pang khráb|The fence isn’t broken.
@@ -1926,14 +1927,14 @@ you|You’re explaining what happened to the noodle shop’s pickup. It broke do
 +|เปลี่ยนแบตครับ|bplìan bàed khráb|Yes, change the battery, please.
 -|ไม่เปลี่ยนครับ|mâi bplìan khráb|No, don’t change it.
 end|About fifteen hundred baht. He’ll check the tyre and the oil as well, and ring you when it’s ready.
-back|3|c_ache c_leg c_lift c_heavy|หลัง=lǎng=back (of the body)
+back|3|c_ache c_leg c_lift c_heavy c_dai|หลัง=lǎng=back (of the body)
 you|You’re speaking for Uncle Daeng, who is too sore to talk. His back hurts, because he lifted something heavy.
 ?|ลุงปวดหลังหรือปวดขาคะ|lung bpùad lǎng rǔe bpùad kǎa khá?|Is it his back that hurts, or his leg?
 +|ปวดหลังครับ|bpùad lǎng khráb|His back hurts.
 -|ปวดขาครับ|bpùad kǎa khráb|His leg hurts.
-?|ลุงยกของหนักไหมคะ|lung yóg kǒhng nàg mái khá?|Did he lift something heavy?
+?|ลุงไปยกของหนักมาไหมคะ|lung bpai yóg kǒhng nàg maa mái khá?|Did he lift something heavy?
 +|ยกของหนักครับ|yóg kǒhng nàg khráb|Yes, he lifted something heavy.
--|ไม่ยกครับ|mâi yóg khráb|No, he didn’t lift anything.
+-|ไม่ได้ยกครับ|mâi dâai yóg khráb|No, he didn’t lift anything.
 plan|3|waytee c_facefront c_behind dee
 you|You’re helping Grandma set up the temple fair. The lanterns look best in front of the stage, and starting with the drums is a good idea.
 ?|โคมไฟหน้าเวทีหรือหลังเวทีลูก|kohm-fai nâa way-tee rǔe lǎng way-tee lûug?|Lanterns in front of the stage, or behind it?
@@ -1942,23 +1943,23 @@ you|You’re helping Grandma set up the temple fair. The lanterns look best in f
 ?|กลองก่อนดีไหม|glohng gòhn dee mái?|Drums first: is that a good idea?
 +|ดีครับยาย|dee khráb yaai|Yes, that’s good, Grandma.
 -|ไม่ดีครับยาย|mâi dee khráb yaai|No, that’s not good, Grandma.
-storm|3|fon c_fall c_chuay c_dai c_laewalready
+storm|3|fon c_fall c_chuay c_dai c_laewalready c_yang
 you|You’re the farmer next door. The first rain is falling, and you have time to help.
 ?|ฝนตกหรือยัง|fǒn dtòg rǔe yang?|Has the rain started yet?
 +|ฝนตกแล้วครับลุง|fǒn dtòg láew khráb lung|Yes, it’s raining, Uncle.
--|ฝนไม่ตกครับลุง|fǒn mâi dtòg khráb lung|It isn’t raining, Uncle.
+-|ฝนยังไม่ตกครับลุง|fǒn yang mâi dtòg khráb lung|It isn’t raining yet, Uncle.
 ?|ช่วยลุงได้ไหม|chûay lung dâai mái?|Can you help me?
 +|ช่วยได้ครับลุง|chûay dâai khráb lung|Yes, I can help, Uncle.
 -|ช่วยไม่ได้ครับลุง|chûay mâi dâai khráb lung|I can’t help, Uncle.
 end|You bring the rice in together and stack the sandbags. The heavy rain comes just as you finish.
-fair|3|c_fun c_tug c_person c_chuay maag
+fair|3|c_fun c_tug c_person c_chuay maag mee
 you|You’re telling Grandma about the fair and the busy days before it. It’s great fun, and everyone helped.
 ?|งานสนุกไหมลูก|ngaan sà-nùg mái lûug?|Is the fair fun, dear?
 +|สนุกมากครับยาย|sà-nùg mâag khráb yaai|It’s great fun, Grandma.
 -|ไม่สนุกครับยาย|mâi sà-nùg khráb yaai|It isn’t fun, Grandma.
 ?|ใครช่วยลูก|krai chûay lûug?|Who helped, dear?
 +|ทุกคนช่วยครับ|túg khon chûay khráb|Everyone helped.
--|คนไม่ช่วยครับ|khon mâi chûay khráb|People didn’t help.
+-|ไม่มีครับ|mâi mee khráb|Nobody did.
 p_visa|4|c_askfor c_takephoto c_new bpaaggaa mee
 you|Your visa runs out today, and something is wrong with nearly every page. You don’t have another photo, and your pen has run dry.
 ?|รูปใช้ไม่ได้ มีรูปใหม่ไหมครับ|rûub chái mâi dâai. mee rûub mài mái khráb?|I can’t use this photo. Do you have a new one?
@@ -2007,14 +2008,14 @@ you|There’s a man in pyjamas at your door, holding a large box. It’s your pa
 ?|มีปาร์ตี้เหรอครับ|mee bpaa-dtêe rǒe khráb?|Is there a party?
 +|มีครับ เชิญเข้ามาครับ|mee khráb. choen kâo maa khráb|Yes. Please come in.
 -|ไม่มีปาร์ตี้ครับ|mâi mee bpaa-dtêe khráb|There’s no party.
-p_toast|4|c_home c_new c_tug c_person c_chuay
+p_toast|4|c_home c_new c_tug c_person c_chuay mee
 you|The room has gone quiet, and everyone is looking at you. Your new home is a very good one, and everyone helped you.
 ?|บ้านใหม่ดีไหม|bâan mài dee mái?|Is it good, your new home?
 +|บ้านใหม่ดีมากครับ|bâan mài dee mâag khráb|My new home is very good.
 -|บ้านใหม่ไม่ดีครับ|bâan mài mâi dee khráb|My new home isn’t good.
 ?|ใครช่วย|krai chûay?|Who helped you?
 +|ทุกคนช่วยครับ ขอบคุณครับ|túg khon chûay khráb. kòhb-khun khráb|Everyone helped. Thank you.
--|คนไม่ช่วยครับ|khon mâi chûay khráb|People didn’t help.
+-|ไม่มีครับ|mâi mee khráb|Nobody did.
 bts|1|c_yesright mee bad
 you|You’re a passenger who wants to get to the river. You have a train card.
 ?|ไปแม่น้ำใช่ไหมครับ|bpai mâe-náam châi mái khráb?|You’re going to the river, aren’t you?
@@ -2037,7 +2038,7 @@ you|You’re in the chair for a haircut. You don’t want it short.
 ?|ตัดผมไหมคะ|dtàd phǒm mái khá?|Would you like a haircut?
 +|ตัดครับ|dtàd khráb|Yes, please.
 -|ไม่ตัดครับ|mâi dtàd khráb|No, thank you.
-?|สั้นไหมคะ|sân mái khá?|Short?
+?|ตัดสั้นไหมคะ|dtàd sân mái khá?|Shall I cut it short?
 +|ไม่สั้นครับ|mâi sân khráb|Not short.
 -|สั้นครับ|sân khráb|Yes, short.
 end|Pêe Nóg sighs, but she listens. She takes off just the ends, and in the mirror you still look like you.
@@ -2175,7 +2176,7 @@ you|You’re at home, and a delivery rider can’t find your flat. You’re in b
 ?|ตึกหนึ่งหรือตึกสองครับ|dtùeg nùeng rǔe dtùeg sǒng khráb?|Building one or building two?
 +|ตึกหนึ่งครับ|dtùeg nùeng khráb|Building one.
 -|ตึกสองครับ|dtùeg sǒng khráb|Building two.
-?|ฝากข้างล่างได้ไหมครับ|fàag kâang-lâang dâai mái khráb?|Can I leave it downstairs?
+?|ฝากไว้ข้างล่างได้ไหมครับ|fàag wái kâang-lâang dâai mái khráb?|Can I leave it downstairs?
 +|ได้ครับ|dâai khráb|Yes, you can.
 -|ไม่ได้ครับ|mâi dâai khráb|No, you can’t.
 end|Góhf leaves the parcel with security, and sends you a photo of it to be sure.
@@ -2261,7 +2262,7 @@ t_stop|3|dtokrod c_wait c_dai
 you|The van has gone, with your bag and both your friends on it. You’ve missed it, but you can wait.
 ?|ตกรถเหรอคะ|dtòg-ród rǒe khá?|Did you miss the van?
 +|ตกรถครับ|dtòg-ród khráb|Yes, I missed it.
--|ไม่ตกรถครับ|mâi dtòg-ród khráb|No, I didn’t miss it.
+-|ไม่ได้ตกรถครับ|mâi dâai dtòg-ród khráb|No, I didn’t miss it.
 ?|รอได้ไหมคะ|roh dâai mái khá?|Can you wait?
 +|รอได้ครับ|roh dâai khráb|Yes, I can wait.
 -|รอไม่ได้ครับ|roh mâi dâai khráb|No, I can’t wait.
@@ -2273,11 +2274,11 @@ you|Everyone is looking at you, because the van only came back for you. Now it h
 ?|ช่วยลุงได้ไหม|chûay lung dâai mái?|Can you help me?
 +|ช่วยได้ครับลุง|chûay dâai khráb lung|Yes, I can help, Uncle.
 -|ช่วยไม่ได้ครับลุง|chûay mâi dâai khráb lung|I can’t help, Uncle.
-t_lost|3|longtaang c_see kwaai
+t_lost|3|longtaang c_see kwaai c_dai
 you|You’re on top of a hill with one bar of signal and a mechanic’s phone number. You’re lost, and all you can see is a buffalo.
 ?|หลงทางเหรอ|lǒng-taang rǒe?|Are you lost?
 +|หลงทางครับลุง|lǒng-taang khráb lung|Yes, I’m lost, Uncle.
--|ไม่หลงทางครับลุง|mâi lǒng-taang khráb lung|No, I’m not lost, Uncle.
+-|ไม่ได้หลงทางครับลุง|mâi dâai lǒng-taang khráb lung|No, I’m not lost, Uncle.
 ?|เห็นควายไหม|hěn kwaai mái?|Can you see a buffalo?
 +|เห็นควายครับ|hěn kwaai khráb|Yes, I can see a buffalo.
 -|ไม่เห็นควายครับ|mâi hěn kwaai khráb|No, I can’t see a buffalo.
@@ -2311,7 +2312,7 @@ you|The fire is warm, everyone has a sweet potato, and they’re all looking at 
 ?|เที่ยวสนุกไหมลูก|tîaw sà-nùg mái lûug?|Was the trip fun, dear?
 +|สนุกมากครับป้า|sà-nùg mâag khráb bpâa|It was great fun, Auntie.
 -|ไม่สนุกครับป้า|mâi sà-nùg khráb bpâa|It wasn’t fun, Auntie.
-?|ใครใจดี ลุงดำหรือเต้|krai jai-dee? lung dam rǔe Dtây?|Who’s kind? Lung Dam or Dtây?
+?|ใครใจดีที่สุด ลุงดำหรือเต้|krai jai-dee têe-sùd? lung dam rǔe Dtây?|Who was the kindest? Lung Dam or Dtây?
 +|ลุงดำใจดีครับ|lung dam jai-dee khráb|Lung Dam is kind.
 -|เต้ใจดีครับ|Dtây jai-dee khráb|Dtây is kind.
 c_keys|3|c_shop c_pretty c_glaiclose maag
@@ -2327,7 +2328,7 @@ you|You’ve had nine small cups of coffee, and the deal is up to you. The last 
 ?|เปรี้ยวไหม|bprîaw mái?|Is it sour?
 +|ไม่เปรี้ยวครับ|mâi bprîaw khráb|No, it isn’t sour.
 -|เปรี้ยวมากครับ|bprîaw mâag khráb|Yes, it’s very sour.
-?|สามร้อยแปดสิบ แพงไหม|sǎam rói bpàed sìb. paeng mái?|Three hundred and eighty. Is that expensive?
+?|สามร้อยแปดสิบ แพงไหม|sǎam rói bpàed-sìb. paeng mái?|Three hundred and eighty. Is that expensive?
 +|แพงมากครับ|paeng mâag khráb|Yes, it’s very expensive.
 -|ไม่แพงครับ|mâi paeng khráb|No, it isn’t expensive.
 c_permit|3|c_shop c_food c_wait c_dai
@@ -2373,8 +2374,8 @@ you|Pêe Wǎan has lost her voice from nerves, so you’re doing the talking. Th
 -|มีแล้วครับ|mee láew khráb|Yes, we already have one.
 c_opening|3|c_dai c_wait c_noi sagaen
 you|You’re wearing an apron now. Khun Pim from the bank is next, and she has looked at her watch twice. You can make her coffee if she waits a little, and she can scan to pay.
-?|รอกาแฟได้ไหมคะ|roh gaa-fae dâai mái khá?|Can I wait for a coffee?
-+|ได้ครับ รอหน่อยครับ|dâai khráb. roh nòi khráb|Yes, you can. Just a moment, please.
+?|ขอกาแฟได้ไหมคะ|kǒh gaa-fae dâai mái khá?|Could I have a coffee?
++|ได้ครับ รอหน่อยนะครับ|dâai khráb. roh nòi ná khráb|Yes, you can. Just a moment, please.
 -|ไม่ได้ครับ|mâi dâai khráb|No, you can’t.
 ?|สแกนได้ไหมคะ|sà-gaen dâai mái khá?|Can I scan to pay?
 +|สแกนได้ครับ|sà-gaen dâai khráb|Yes, you can scan.
@@ -2437,14 +2438,14 @@ you|You’re on the mat. Khun Yaai has moved closer, to have a proper look at yo
 ?|เจ็บขาไหม|jèb kǎa mái?|Do your legs hurt?
 +|เจ็บนิดหน่อยครับ|jèb níd-nòi khráb|Yes, a little.
 -|ไม่เจ็บครับ|mâi jèb khráb|No, they don’t hurt.
-f_lunch|2|c_aroi c_im c_laewalready
+f_lunch|2|c_aroi c_im c_laewalready c_yang
 you|Your plate was empty for about four seconds. Mâe Ohn is holding the rice spoon. It’s delicious, and you’re full.
 ?|อร่อยไหมลูก|à-ròi mái lûug?|Is it good, dear?
 +|อร่อยครับแม่|à-ròi khráb mâe|It’s delicious, Mum.
 -|ไม่อร่อยครับแม่|mâi à-ròi khráb mâe|It isn’t good, Mum.
 ?|กินอีกไหมลูก|gin ìig mái lûug?|Will you have some more, dear?
 +|อิ่มแล้วครับแม่|ìm láew khráb mâe|I’m full, Mum.
--|ไม่อิ่มครับแม่|mâi ìm khráb mâe|I’m not full, Mum.
+-|ยังไม่อิ่มครับแม่|yang mâi ìm khráb mâe|I’m not full yet, Mum.
 f_album|2|c_knowfact c_cute maag
 you|Bpâa Jǔm has put the album on your knees, so you can’t get up. You don’t know who the child in the photo is, but it’s a very cute one.
 ?|นี่ใคร รู้ไหม|nêe krai? rúu mái?|Who’s this? Do you know?

@@ -37,7 +37,7 @@ function goHome(a='',t=''){hunt=null;place='home';area=AREAS[a]?a:'';tab=area?'e
 EXTRA.tab=b=>goHome('',b.dataset.id);
 // Every place in the game on one sheet, from the ribbon or the Menu. Once a side story is under way its places are here too
 function allPlaces(){sheet('places','All places',`<p class="lead">Go anywhere you like. You’re never too early for a place.</p>${Object.keys(AREAS).map(a=>{const l=placesIn(a);return l.length?`<h3>${AREAS[a].name}</h3><div class="rows allpl">${l.map(p=>`<button data-act="place-go" data-id="${p.id}" ${p.id===place?'aria-current="page"':''}><strong>${p.name}</strong><small>${p.rom}</small></button>`).join('')}</div>`:''}).join('')}`)}
-Object.assign(EXTRA,{'all-places':()=>allPlaces(),'place-go':b=>{closeSheet();goPlace(b.dataset.id)}});
+Object.assign(EXTRA,{'all-places':()=>allPlaces(),'explore-all':()=>goHome('','explore'),'place-go':b=>{closeSheet();goPlace(b.dataset.id)}});
 function goPlace(id){hunt=null;if(S.set.last!==id){S.set={...S.set,last:id};save()}travel(id);const c=$('#places [aria-current]');if(c&&document.activeElement===document.body)c.focus({preventScroll:true});if(c)$('#places').scrollLeft=c.offsetLeft-($('#places').clientWidth+$('.allp').offsetWidth)/2+c.offsetWidth/2;scrollTo({top:0});panFrom()}
 // What you can do in this place. The first thing not yet done today is marked as next.
 function paintVisit(){const el=$('#visit');el.hidden=place==='home'||!!hunt;if(el.hidden)return put(el,'');
