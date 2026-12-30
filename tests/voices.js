@@ -2,7 +2,7 @@
 const {run,seed}=require('./lib.js'),fs=require('fs'),os=require('os'),path=require('path'),{execFileSync,spawnSync}=require('child_process'),R=path.join(__dirname,'..');
 const tmp=fs.mkdtempSync(path.join(process.env.TMPDIR||os.tmpdir(),'voices-'));process.on('exit',()=>fs.rmSync(tmp,{recursive:true,force:true}));
 // A copy of the game in which recordings may be made, so the real one is never touched
-const W=tmp+'/thai';for(const d of ['data','tools','game','src','css'])fs.cpSync(R+'/'+d,W+'/'+d,{recursive:true,filter:f=>!/game\/(art|voices)(\/|$)|\.git$/.test(f)});for(const f of ['build.sh','.gitignore'])fs.copyFileSync(R+'/'+f,W+'/'+f);fs.symlinkSync(R+'/game/art',W+'/game/art');execFileSync('git',['init','-q',W]);
+const W=tmp+'/thai';for(const d of ['data','tools','game','src','css','scenes'])fs.cpSync(R+'/'+d,W+'/'+d,{recursive:true,filter:f=>!/game\/(art|voices)(\/|$)|\.git$/.test(f)});for(const f of ['build.sh','.gitignore'])fs.copyFileSync(R+'/'+f,W+'/'+f);fs.symlinkSync(R+'/game/art',W+'/game/art');execFileSync('git',['init','-q',W]);
 const hum=[];// a line is a tone of its own pitch: careful one long, friend one short, so every clip can be recognised afterwards
 function record(file,lines,{noise=.002,slip=0,split=0,first=0}={}){const parts=[`anoisesrc=d=1:a=${noise}:r=44100`];const add=(hz,d,vol)=>parts.push(`sine=f=${hz}:d=${d}:r=44100,volume=${vol}`),rest=d=>parts.push(`anoisesrc=d=${d}:a=${noise}:r=44100`);
  for(const i of lines){if(i===split){add(300+20*i,.4,.5);rest(.45);add(300+20*i,.5,.5)}else add(300+20*i,1.1,i%3?.5:.12);rest(1.4+i%4*.2);add(300+20*i,.6,i%2?.9:.2);rest(1.7);if(i===slip){add(200,.5,.5);rest(1.6)}}

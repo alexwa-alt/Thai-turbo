@@ -78,7 +78,7 @@ run(async({ok,open})=>{
   const g=await open({...o,state:seed({set:{}})}),keys=await g.ev(()=>Object.keys(MORE.places));
   keys.sort((a,b)=>['cafe','pharm'].includes(b)-['cafe','pharm'].includes(a));
   for(const key of keys){await g.ev(go,key);const r=await g.ev(check,key);
-   ok(`${T} ${key}: nobody in the background covers anything to tap`,r.targets>0&&!r.fails.length,r.fails.length?'\n     '+r.fails.join('\n     '):r.targets?'':'found nothing to tap');
+   ok(`${T} ${key}: nobody in the background covers anything to tap`,r.targets>0&&!r.fails.length,r.fails.length?r.fails.join('; '):r.targets?'':'found nothing to tap');
    // the test itself: a person put squarely on an item, then on the main character, has to be noticed
    if(key!==keys[0])continue;
    for(const [what,t] of [['an item',r.things[0]],['the main character',r.main[0]]]){
