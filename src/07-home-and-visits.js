@@ -6,7 +6,7 @@ const inPlace=(w,p)=>w.isNew&&(w.place===p&&!later(w)||!!ALSO[p]?.includes(w.id)
 const expose=(id,p)=>{const s=S.seen[id]??={};s[p]=(s[p]||0)+1};
 const homeOf=id=>{const p=Object.keys(S.seen[id]||{})[0];return p||(BY[id]?.isNew?BY[id].place:'')}; // where you met it first
 const fromWhere=id=>{const p=homeOf(id);return !S.seen[id]&&gapKnown(id)?'you knew it already':p?`met ${placeAt(p)}`:'one of your starter words'};
-function introduce(w,p){const met=known(w.id);if(!S.intro[w.id]){S.intro[w.id]=now();bump('new')}for(const s of skillsOf(w.id))S.cards[`${w.id}.${s}`]??=fresh(s==='say'?now()+10*MIN:now());expose(w.id,p||w.place);if(w.isNew&&!met)progress('meet',p||w.place)} // a word you had already met never counts as a new one
+function introduce(w,p){const met=known(w.id);if(!S.intro[w.id]){S.intro[w.id]=now();bump('new')}for(const s of skillsOf(w.id))S.cards[`${w.id}.${s}`]??=fresh(s==='say'?now()+10*MIN:now());expose(w.id,p||w.place);if(met)return;if(w.isNew)progress('meet',p||w.place);else{settle();settleTale()}} // a word you had already met never counts as a new one
 const linksOf=id=>LINKS.filter(g=>g.m.some(x=>x.id===id)), knownIn=g=>g.m.filter(x=>known(x.id));
 const linked=w=>linksOf(w.id).some(g=>g.m.some(x=>x.id!==w.id&&known(x.id)));
 const similarAt=p=>LINKS.filter(g=>knownIn(g).length>1&&(!p||g.m.some(x=>known(x.id)&&inPlace(BY[x.id],p))));
