@@ -12,7 +12,7 @@ const REPLY=i=>{const s=typeof i==='string'?i:JSON.stringify(i);const L=(th,rom,
     {line:L('บรรทัดนี้ยาวมากเกินไปนะคะ ร้อนไหม','ban-tád née yaao mâag goen bpai ná khá rórn mái dtoh-née khá?','Far too long'),hear:3,want:'Stop.',say:2},
     {line:L('น้ำร้อนไหมคะ','náam rórn mái khá?','Is the water hot?'),hear:3,want:'You’ve had enough hot water.',say:2}],end:'You leave with short hair and no fringe.'};
   if(/twice please/.test(s)&&!/breaks the rules/.test(s))return {...good,turns:good.turns.slice(3,4)};return good}
- if(/Turn their description into/.test(s))return {who:'chaang',better:/CHARACTER: maa/.test(s)?'chaang':'',title:'A short haircut',you:'You’re having your hair cut.',goal:'Get it short, with no fringe.',check:'',brief:'They want it short at the sides and no fringe.',open:L('ตัดทรงไหนดีคะ','dtàd song nǎi dee khá?','What style would you like?'),idea:'Say you want it short.',words:[L('สั้น','sân','short'),L('หน้าม้า','nâa-máa','fringe'),L('ด้านข้าง','dâan kâang','the sides')]};
+ if(/Turn their description into/.test(s))return {who:'chaang',better:/CHARACTER: saa/.test(s)?'chaang':'',title:'A short haircut',you:'You’re having your hair cut.',goal:'Get it short, with no fringe.',check:'',brief:'They want it short at the sides and no fringe.',open:L('ตัดทรงไหนดีคะ','dtàd song nǎi dee khá?','What style would you like?'),idea:'Say you want it short.',words:[L('สั้น','sân','short'),L('หน้าม้า','nâa-máa','fringe'),L('ด้านข้าง','dâan kâang','the sides')]};
  if(/just finished this role-play/.test(s))return {outcome:'You got the haircut.',fixes:[],words:[]}
  return {th:'ได้ค่ะ',rom:'dâai khâ',en:'Sure',used:['san','o0','o1','o2'],translated:false,done:false}};
 run(async({open,ok})=>{let g,p;const who='A haircut. Short at the sides and no fringe.',S=lv=>({sp:lv,lvl:['','new','new','some','good','good'][lv]});
@@ -65,7 +65,7 @@ run(async({open,ok})=>{let g,p;const who='A haircut. Short at the sides and no f
   await g.ev(()=>{setS('sp',4);setS('lvl','good')});await g.ev(i=>{const t=ownTalk(i);return ownMake({id:i,who:t.who,ask:t.ask})},id);await g.ev(i=>{startTalk(i,1);const t=ownTalk(i);ownMake({id:i,who:t.who,ask:t.ask});startTalk(i,1)},id);await p.waitForTimeout(250);ok(T+'a chat open when its scene changes gives way to the new card',/These will help/.test(await g.text()));
   await g.act('own-edit');ok(T+'can be changed',/no fringe/.test(await p.inputValue('#ownask')));await g.ev(i=>ownCard(i),id);await g.act('own-drop');ok(T+'removing asks first',await g.ev(()=>ownAll().length)===1);await g.act('own-drop');ok(T+'and clears what you wrote',!/no fringe/.test(JSON.stringify((await g.st()).x))&&await g.ev(()=>ownAll().length)===0)}
  // a better person for it
- await g.ev(()=>{setS('sp',4);setS('lvl','good')});await g.ev(()=>ownForm({who:'maa'}));if(await g.ev(()=>!!PEOPLE.maa)){await make();ok('suggests somebody better',/may suit this better/.test(await g.text()));await g.act('own-swap');await p.waitForTimeout(200);ok('and changes to them',await g.ev(()=>ownAll()[0].who)===barber)}
+ await g.ev(()=>{setS('sp',4);setS('lvl','good')});await g.ev(()=>ownForm({who:'saa'}));{await make();ok('suggests somebody better',/may suit this better/.test(await g.text()));await g.act('own-swap');await p.waitForTimeout(200);ok('and changes to them',await g.ev(()=>ownAll()[0].who)===barber)}
  // no Claude
  await g.ev(()=>{sample=null;ownForm({})});ok('says so when Claude isn’t there',/isn’t connected/.test(await g.text()));
 });

@@ -105,7 +105,7 @@ function ownPaint(){const {t}=os,q=os.q[os.i],h=t.hear[q.hear],a=t.say[q.say],na
  <div class="them">${FACE(t.who)}<div><b class="rwho">${name}</b><div class="lines">${spk(q.l.th)}${os.at==='hear'&&!silent()?'<span class="hint">Listen</span>':tapLine(q.l)}</div>${os.at==='hear'?'':`<p>${esc(q.l.en)}</p><p class="kick">You caught <b>${esc(h.rom)}</b>: ${esc(h.en)}</p>${unsure(q.l)}`}</div></div></div><div class="ez-turn">${turn}<div id="after" role="status"></div></div>`);
  $('#body').scrollTop=1e6;if(os.at==='done')$('#sheet .ez-turn .go').focus({preventScroll:true});else if($('#ownline')&&matchMedia('(hover:hover)').matches)$('#ownline').focus({preventScroll:true});steady('.ez-turn button[data-ok]')}
 function ownWrong(b,msg){os.slips++;b.disabled=true;b.classList.add('no');$('#after').innerHTML=`<p class="note">${msg}</p>`;showAfter()}
-function ownHeard(b){const [x,ok]=os.ho[+b.dataset.i],q=os.q[os.i];if(os.at!=='hear')return;if(!ok){ownWrong(b,'Not that one. Listen again.');return void ownSay()}if(!os.slips)os.right++;os.at='say';ownPaint()}
+function ownHeard(b){const [x,ok]=os.ho[+b.dataset.i],q=os.q[os.i];if(os.at!=='hear')return;if(!ok){ownWrong(b,'Not that one. Listen again.');return void ownSay()}if(!os.slips)os.right++;else(os.miss??=[]).push(os.t.hear[q.hear]);os.at='say';ownPaint()}
 function ownSaid(msg=''){os.at='done';os.msg=msg;ownPaint();say(os.t.say[os.q[os.i].say].th)}
 function ownPick(b){const [x,ok]=os.so[+b.dataset.i];if(os.at!=='say')return;if(!ok){say(x.th);return ownWrong(b,`That means “${esc(x.en)}”. Another one fits better here.`)}ownSaid()}
 // A free answer is never marked wrong, because there's more than one good one.
@@ -113,13 +113,13 @@ function ownAnswer(){const v=$('#ownline')?.value.trim();if(!v||os.at!=='say')re
  // “mâi ao” has “ao” in it and means the opposite
  ownSaid(has(a)&&!longer&&(no(v,v)?no(a.th,a.rom):true)?'That’s it.':`You said “${v}”. That may work too. Here’s the answer from this scene.`)}
 function ownNext(){const q=os.q[os.i];os.log=[...os.log,{l:q.l},{me:1,l:os.t.say[q.say]}].slice(-4);if(++os.i<os.q.length)return ownTurn();ownEnd()}
-function ownEnd(){const {t,right,q}=os;os=null;for(const x of [...t.hear,...t.say]){const w=WORDS.find(w=>w.th===x.th);if(w)known(w.id)?expose(w.id,talkAt(t)):introduce(w,talkAt(t))}
+function ownEnd(){const {t,right,q,miss}=os;os=null;repAdd({id:t.id,n:[],...miss&&{miss}});for(const x of [...t.hear,...t.say]){const w=WORDS.find(w=>w.th===x.th);if(w)known(w.id)?expose(w.id,talkAt(t)):introduce(w,talkAt(t))}
  const pay=countTalk({id:t.id,at:-1,msgs:[],used:[],heard:0},t);render();
  sheet('done','How it turned out',`<div class="them">${FACE(t.who)}<div><p>${esc(t.end||'You got what you came for.')}</p></div></div><ul class="tally"><li><strong>${right} of ${q.length}</strong> words caught first time</li><li><strong>${pay}</strong> coins earned</li></ul><h3>Keep these for the real thing</h3>${ownList([...t.hear,...t.say],1)}<button class="go" data-act="own-play" data-id="${t.id}">Go through it again</button>${qFoot()}`)}
 
 function ownPlant(b){const w={th:b.dataset.th,rom:b.dataset.rom,en:b.dataset.en},g=WORDS.find(x=>x.th===w.th);b.disabled=true;b.textContent='Added';if(g){introduce(g);return save()}const id='m'+now()+Math.random().toString(36).slice(2,5);S.mine[id]={...w,t:now()};S.intro[id]=now();S.cards[id+'.hear']=fresh();S.cards[id+'.say']=fresh(now()+10*MIN);save()}
 // Removing one clears what you wrote as well. An empty row stays, so that another device knows it's gone.
-function ownDrop(id){const r=S.x['own.'+id],k=keptChats();if(k[id]){delete k[id];putChats(k)}if(chat?.id===id)chat=null;S.x['own.'+id]={...Object.fromEntries(Object.keys(r).map(k=>[k,''])),gone:1,t:now()};save();ownStart();toast('Removed.')}
+function ownDrop(id){const r=S.x['own.'+id],k=keptChats();if(k[id]){delete k[id];putChats(k)}if(chat?.id===id)chat=null;S.x['own.'+id]={...Object.fromEntries(Object.keys(r).map(k=>[k,''])),gone:1,t:now()};repForget(id);save();ownStart();toast('Removed.')}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.id==='ownline'){e.preventDefault();ownAnswer()}});
 feature({id:'own',title:'Your own situation',group:'Speaking',sub:()=>{const n=ownAll().length;return n?`${n} saved. Describe another, or practise one again`:'Describe something you’ll need to do, and rehearse it'},start:ownStart,
  act:{'own-new':b=>ownForm(owKept&&!owKept.id?owKept:{who:b.dataset.who||''}),'own-open':b=>ownCard(b.dataset.id),'own-make':()=>{const ask=$('#ownask').value.trim(),who=$('#ownwho').value;ow={...ow,ask,who};if(ask.length<8)return void($('#ownerr').textContent='Write a sentence or two first.');ownMake({...ow})},

@@ -357,3 +357,4 @@ fieldset.subs3{border:0;margin:0 0 6px;padding:0}.subs3 legend{padding:0;margin:
 #body .ownask select{min-height:48px;padding:8px 10px;border:1.5px solid var(--line);border-radius:4px;background:var(--paper);color:inherit}
 .own-who{display:flex;gap:12px;align-items:center;margin-bottom:10px}.own-who small{display:block;color:var(--soft)}#ownerr:empty{display:none}
 .ownask:has(select){margin-top:18px}.own-list>div{padding:6px 0}.own-list>div>span>span{margin-left:6px}
+#body #reptext{font:400 15px/1.6 inherit;font-family:inherit;margin:10px 0}.rep p{margin:0 0 4px}.rep{padding:8px 0}
