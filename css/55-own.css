@@ -2,3 +2,5 @@
 #body .ownask select{min-height:48px;padding:8px 10px;border:1.5px solid var(--line);border-radius:4px;background:var(--paper);color:inherit}
 .own-who{display:flex;gap:12px;align-items:center;margin-bottom:10px}.own-who small{display:block;color:var(--soft)}#ownerr:empty{display:none}
 .ownask:has(select){margin-top:18px}.own-list>div{padding:6px 0}.own-list>div>span>span{margin-left:6px}
+.ownpriv{display:flex;gap:12px;align-items:flex-start;margin:4px 0 16px;cursor:pointer}.ownpriv input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--pink)}.ownpriv small{display:block;color:var(--soft);font-size:15px;line-height:1.4}
+#body:has([data-private]) :is([data-act=flag],[data-act=ask-line],[data-act=keep],[data-act=tutor],[data-act=plant],[data-act=own-plant]){display:none}

@@ -73,7 +73,7 @@ async function push(){if(!ref||!remoteRead||saving||!dirty&&!owed)return;saving=
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(dirty||owed)){clearTimeout(timer);push()}});
 async function connect(){
  try{const [d,u]=await Promise.all([service('db'),service('user')]);const id=u&&await u.id();if(!id)return settle1();
-  const was=uid,who=local.who();uid=id;if(was&&was!==id){const kept=local.put(KEY+'.'+was);S=tidy(merge(blank(),local.get(who===id?KEY:KEY+'.'+id)));if(who===id||kept&&local.put())local.who(id);render()}else if(!who)local.who(id); // two people sharing one browser each keep their own progress
+  const was=uid,who=local.who();uid=id;if(was&&was!==id){const kept=local.put(KEY+'.'+was);S=tidy(merge(blank(),local.get(who===id?KEY:KEY+'.'+id)));if(who===id||kept&&local.put())local.who(id);ownSecret=null;render()}else if(!who)local.who(id); // two people sharing one browser each keep their own progress
   if(!d)return settle1();ref=d.doc(`data/users/${id}/state`);let tries=0;
   const off=e=>{syncNote='Couldn’t reach online saving. Progress is kept on this device.';paintSync();settle1();if(e?.code==='unavailable'&&tries++<5)setTimeout(listen,3e4*tries)};
   const listen=()=>ref.onSnapshot(s=>{if(s.metadata?.fromCache||s.metadata?.hasPendingWrites)return;const d=s.exists?s.data():null;if(!d?.z)return take(d);if(flat(d)!==sent)unsqueeze(d.z).then(take).catch(off)},off);
