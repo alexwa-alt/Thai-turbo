@@ -3044,7 +3044,7 @@ const bgPainting=()=>{const u=$('#scene').style.backgroundImage.match(/url\("?([
 // Each swaying piece is that part of the painting laid exactly over itself, under the things you tap. Until the picture has come, the painting behind simply shows.
 function bgSwayFill(me,list){const from=bgPainting();me.under.querySelectorAll('.bg-sway').forEach((e,i)=>{const [x,y,w,h]=list[i];
  Promise.all(from.map(u=>grab(u))).then(()=>{e.innerHTML=from.map(u=>`<img alt="" src="${u}" style="left:${pct(-x/w*100)};top:${pct(-y/h*100)};width:${pct(2e5/w)};height:${pct(112e3/h)}">`).join('')}).catch(()=>{})})}
-const bgThings=d=>['doors','screen','num','glint','spin','hand','ripple','mist','spark'].flatMap(k=>(d[k]||[]).map(BG_THING[k])).join('')+(d.lamp||[]).map(([x,y,w,h,c,s])=>`<i class="lamp ${w>100?'wide':''}" style="left:${pct(x/20)};top:${pct(y/11.2)};width:${pct(w/20)};height:${pct(h/11.2)};background:${c};--d:${s}s"></i>`).join('')+(d.steam||[]).map(([x,y,s],i)=>vapour(x,y,s,i)).join('')+(d.drip||[]).map(([x,y],i)=>`<i class="dripb" style="left:${pct(x/20)};top:${pct(y/11.2)};--w:-${i*.6}s"></i>`).join('')+(d.fan?ceiling(...d.fan):'');
+const bgThings=d=>['doors','screen','num','glint','spin','hand','ripple','mist','spark'].flatMap(k=>(d[k]||[]).map(BG_THING[k])).join('')+(d.lamp||[]).map(([x,y,w,h,c,s])=>`<i class="lamp ${w>100?'wide':''}" style="left:${pct(x/20)};top:${pct(y/11.2)};width:${pct(w/20)};height:${pct(h/11.2)};background:${c};--d:${s}s"></i>`).join('')+(d.steam||[]).map(([x,y,s],i)=>vapour(x,y,s,i)).join('')+(d.drip||[]).map(([x,y,c],i)=>`<i class="dripb" style="${c?`background:${c};`:''}left:${pct(x/20)};top:${pct(y/11.2)};--w:-${i*.6}s"></i>`).join('')+(d.fan?ceiling(...d.fan):'');
 // Who has something to say this time: whichever exchange you've had least
 const bgPick=d=>[...d.sits||[],...d.walks?.who||[]].flatMap(c=>c.talk||[]).sort((a,b)=>bgLog(a).times-bgLog(b).times)[0]||'';
 // The café has people of its own once it has opened
@@ -3094,7 +3094,7 @@ function bgEnd(){const {id,way}=bx,was=bgLog(id),pays=was.d!==today();setKeep('b
 // Back in the scene: the speech mark goes, and a borrowed chair crosses the room
 function bgAfter(){if(!bg?.done)return;for(const b of bg.el.querySelectorAll('button.bg-p')){b.querySelector('.says')?.remove();b.disabled=true;b.setAttribute('aria-hidden','true')}
  if(document.activeElement===document.body||document.activeElement?.matches('.folk *'))$('#places [aria-current]')?.focus({preventScroll:true});
- const c=bg.slid&&MORE.places[bg.key].sits.find(c=>c.moves),e=c&&bg.el.querySelector('.slid');if(e){const [bw,,ox,oy]=BOX,[x,y]=c.moves;e.style.left=pct((x-ox*c.s)/20);e.style.top=pct((y-oy*c.s)/11.2)}}
+ const c=bg.slid&&MORE.places[bg.key].sits?.find(c=>c.moves),e=c&&bg.el.querySelector('.slid');if(e){const [bw,,ox,oy]=BOX,[x,y]=c.moves;e.style.left=pct((x-ox*c.s)/20);e.style.top=pct((y-oy*c.s)/11.2)}}
 $('#sheet').addEventListener('close',()=>{if(bx&&!$('#sheet').open){bx=null;stopMic();setTimeout(bgAfter)}});
 feature({id:'people',title:'People in the background',about:'People and small things moving in the places you visit, and short exchanges with some of them',ready:()=>paintBackground(),
  act:{'bg-talk':b=>bgTalk(b.dataset.id),'bg-pick':bgPickReply,'bg-next':bgNext,'bg-again':()=>{bx.at='say';bgPaint()},'bg-said':()=>{stopMic();bx.said=$('#try')?.value.trim()||'';bx.at='shown';bgPaint();say(bgMine(bgTurn()).th)}}});

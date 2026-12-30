@@ -1,7 +1,7 @@
 // CONTENT ONLY. Background life for the laundry balcony, front door, farm, market, noodle shop, garage, temple and the road trip. See data/background.js.
 Object.assign(MORE.places,{
 // the drum turns over its round window, the trousers drip, the lantern glows; a neighbour sits out on a roof across the way
-hlaundry:{spin:[[184,900,168,'drum']],drip:[[950,596],[1036,596]],lamp:[[1210,92,54,58,'#ffb45a',3.2]],
+hlaundry:{spin:[[184,900,168,'drum']],drip:[[950,596,'#6fb3cc'],[1036,596,'#6fb3cc']],lamp:[[1210,92,54,58,'#ffb45a',3.2]],
  sits:[{id:'zchair',x:1826,y:282,s:.45,face:-1},{id:'zsit',arm:'zsita',x:1826,y:282,s:.45,face:-1,talk:['balcony']}]},
 // the lift opens over the painted doors, the camera and the bell blink; a rider brings a parcel
 hdoor:{doors:[[80,489,201,334,'#c9d3da']],lamp:[[715,167,22,22,'#ff4a3a',1.6],[1125,583,28,28,'#ffb45a',2.4],[393,54,54,58,'#ffc45a',3.3],[1393,54,54,58,'#ffc45a',4.1]],
