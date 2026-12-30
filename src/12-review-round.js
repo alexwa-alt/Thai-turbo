@@ -34,15 +34,15 @@ function revealSay(){stopMic();const [id,skill]=parts(ses.q[ses.i]),v=$('#try').
 function pick(b){const ok=b.dataset.ok==='1',k=ses.q[ses.i],[id,skill]=parts(k);
  if(!ok){ses.tries++;b.disabled=true;b.classList.add('no');if(SYM.has(skill))$('#after').innerHTML=`<p class="note">${esc(LETTERS.find(l=>l.c===id).tip)}</p>`;if(skill==='read'||skill==='lword')$('#after').innerHTML=breakdown(word(id));if(SKILLS[skill]?.miss)$('#after').innerHTML=SKILLS[skill].miss(id);return showAfter()}
  b.classList.add('yes');document.querySelectorAll('.opts button').forEach(x=>x.disabled=true);
- const l=SYM.has(skill)&&LETTERS.find(l=>l.c===id),w=l?null:word(id);if(l)say(l.say);else if(skill==='read'||PSEUDO.has(skill))say(w.th);
+ const l=SYM.has(skill)&&LETTERS.find(l=>l.c===id),w=l?null:SKILLS[skill]?.word?.(id)||word(id);if(l)say(l.say);else if(skill==='read'||PSEUDO.has(skill))say(w.th);
  if($('#peek')){$('#peek').hidden=false;$('[data-act=peek]')?.remove()}
  $('#after').innerHTML=(l?symNote(l):skill==='hear'?exBox(company(w,k)):SKILLS[skill]?SKILLS[skill].after?.(id)||'':skill==='read'||skill==='lword'?`<p class="note"><b>${esc(w.rom)}</b> means ${esc(w.en)}.</p>`:skill==='fit'?`<p class="note">${esc(linksOf(id).filter(g=>knownIn(g).length>1)[0].note)}</p>${cmpRows(knownIn(linksOf(id).filter(g=>knownIn(g).length>1)[0]),id)}`:'')+'<button class="go" data-act="next">Next</button>';$('[data-act=next]').focus();
  score(k,ses.tries?R.Again:R.Good)}
 const breakdown=w=>`<div class="bits">${[...w.th].map(c=>LETTERS.find(l=>l.c===c)).map(l=>`<span><b>${glyph(l)}</b>${esc(l.s)}</span>`).join('')}</div>`;
 // "back" and "fit" have no schedule of their own: a miss makes the word come round sooner, and it doesn't count towards watering.
-const PSEUDO=new Set(['back','fit','lword']);
+const PSEUDO=new Set(['back','fit','lword','plain','plainb']);
 // self: you marked yourself. Those pay for having a go, whatever you say, so there is nothing to gain by being kind to yourself.
-function score(k,r,self){const [id,s]=parts(k);if(!ses.again[k])triedCard(k,r>=R.Good);if(!PSEUDO.has(s))grade(k,r);else if(r<R.Good&&s!=='lword')grade(id+'.hear',r);ses.seen++;if(SYM.has(s))climb(id,s,r>=R.Good);
+function score(k,r,self){const [id,s]=parts(k);if(!ses.again[k])triedCard(k,r>=R.Good);if(!PSEUDO.has(s))grade(k,r);else if(r<R.Good&&s!=='lword'&&!id.startsWith('~'))grade(id+(isJob(id)?'.job':'.hear'),r);ses.seen++;if(SYM.has(s))climb(id,s,r>=R.Good);
  if(self?!ses.again[k]:r>=R.Good){const c=ses.les?1:{lwrite:4,say:3}[s]||2;ses.coins+=c;reward(c)}
  if(r>=R.Good){ses.right++;if(s==='letter'&&!ses.les){const was=knows(id);addOk(id);if(!was&&knows(id))S.gr[id].first=today();if(!was&&knows(id))progress('letter')}}
  else if(!ses.again[k]){ses.again[k]=1;ses.q.push(k)}

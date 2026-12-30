@@ -1,8 +1,10 @@
 /* ---------- search a scene ---------- */
 let hunt=null;
 const FARMTHINGS=['kwaai','rua','gai','bplaa','bpaa','dtalaad'];
+// A beginner looks for words already met, more than once if there are only a few. Where fewer than two have been met, new ones make it up to two, and each of those comes round again.
+const huntFew=(met,rest,n)=>{const l=[...met,...rest.slice(0,Math.max(0,2-met.length))].slice(0,n);return Array.from({length:Math.max(1,n)},(_,i)=>l[i%l.length])};
 function startHunt(p,n,src,only){travel(p);const pool=only||(p==='farm'?FARMTHINGS:thingsIn(p).map(x=>x[0]));const seen=id=>S.intro[id]||S.cards[id+'.hear'];
- const met=shuffle(pool.filter(seen)),rest=shuffle(pool.filter(x=>!seen(x)));hunt={p,ids:[...met,...rest].slice(0,Math.max(1,n)),i:0,miss:0,src,got:0,help:0};if($('#sheet').open)closeSheet();else render();
+ const met=shuffle(pool.filter(seen)),rest=shuffle(pool.filter(x=>!seen(x)));hunt={p,ids:gets('taught')?huntFew(met,rest,n):[...met,...rest].slice(0,Math.max(1,n)),i:0,miss:0,src,got:0,help:0};if($('#sheet').open)closeSheet();else render();
  scrollTo({top:0,behavior:'smooth'});huntSay()}
 const huntLine=()=>{const w=BY[hunt.ids[hunt.i]];return {th:w.th+'อยู่ไหน',rom:w.rom+' yùu nǎi?'}};
 const huntSay=()=>{if(hunt)setTimeout(()=>hunt&&say(huntLine().th).then(noVoice),250)};

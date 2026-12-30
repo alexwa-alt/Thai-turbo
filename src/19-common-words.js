@@ -19,14 +19,22 @@ let jq=null;
 function jwNext(id){const j=MORE.jobs[id],n=S.cards[id+'.job']?.reps||0,place=j.place?.length&&(n%2||!j.which?.length),l=place?j.place:j.which,x=l[(n>>1)%l.length],w=BY[id];
  if(place){const p=jwPieces(x);return {id,place:1,x,...p,line:{th:p.th.toSpliced(x.at,0,w.th).join(''),rom:p.rom.toSpliced(x.at,0,w.rom).join(' '),en:x.en}}}
  const ls=x.lines.map(l=>jwHer(...l));return {id,x,ls,line:{...ls[0],en:x.en}}}
-function jwCard(id,T){const q=jq=jwNext(id),w=BY[id];
+function jwCard(id,T,opts){if(gentle())return SKILLS.plain.card(id,T,opts); // the usual questions use sentences a beginner can't follow yet
+ const q=jq=jwNext(id),w=BY[id];
  if(!q.place)return sheet('ses',T,`<p class="ask">Which line means this?</p><div class="card"><p class="ans">${esc(q.x.en)}</p></div><div class="opts one job-lines">${shuffle(q.ls).map(l=>`<button data-act="pick" data-ok="${l===q.ls[0]?1:0}"><b>${esc(l.rom)}</b></button>`).join('')}</div><div id="after"></div>`);
  const gap=i=>`<button data-act="pick" data-ok="${i===q.x.at?1:0}" aria-label="${i<q.rom.length?`Put it before ${esc(q.rom[i])}`:'Put it at the end'}">+</button>`;
  sheet('ses',T,`<p class="ask">Where does <b>${esc(w.rom)}</b> go?</p><div class="card">${spk(w.th,0,w.rom)}<p class="ans">${esc(q.x.en)}</p></div><div class="opts job-line">${q.rom.map((r,i)=>`${gap(i)}<span>${esc(r)}</span>`).join('')}${gap(q.rom.length)}</div><div id="after"></div>`)}
 const jwLine=l=>`<div class="ex">${spk(l.th)}<div>${tapLine(l)}${esc(l.en)}<br>${unsure(l)}</div></div>`;
-SKILLS.job={feat:'common',live:id=>isJob(id)&&!!MORE.jobs[id]&&!!BY[id],card:jwCard,item:id=>BY[id],miss:id=>`<p class="note">${esc(MORE.jobs[id].why)}</p>`,
- after:id=>{if(jq.place){const b=$('.job-line .yes');b.textContent=BY[id].rom}say(jq.line.th);return `<p class="note">${esc(MORE.jobs[id].why)}</p>${jwLine(jq.line)}`}};
+for(const [k,back] of [['plain',0],['plainb',1]])SKILLS[k]={feat:'plain',live:id=>!!pcWord(id),card:(id,T,opts)=>pcCard(id,T,opts,back),word:id=>pcWord(id),item:id=>pcWord(id),after:id=>pcAfter(id)};
+SKILLS.job={feat:'common',live:id=>isJob(id)&&!!MORE.jobs[id]&&!!BY[id],card:jwCard,item:id=>BY[id],miss:id=>gentle()?'':`<p class="note">${esc(MORE.jobs[id].why)}</p>`,
+ after:id=>{if(gentle())return SKILLS.plain.after(id);if(jq.place){const b=$('.job-line .yes');b.textContent=BY[id].rom}say(jq.line.th);return `<p class="note">${esc(MORE.jobs[id].why)}</p>${jwLine(jq.line)}`}};
 // Meeting one: what it does, then lines that use it.
 function jwMeet(w){const j=MORE.jobs[w.id],l=(j.which||[]).slice(0,2).map(x=>({...jwHer(...x.lines[0]),en:x.en}));
  sheet('meet',`New word ${meet.i+1} of ${meet.q.length}`,`<div class="card"><div class="rom">${hy(w)}</div>${spk(w.th,1)}<p class="note">${esc(j.why)}</p></div>${exBox(w)}${l.filter(x=>x.th!==w.ex).map(jwLine).join('')}<button class="go" data-act="meet-next">${meet.i+1<meet.q.length?'Next word':'Try them out'}</button>`);say(w.th)}
+// The plainest check there is, for a beginner: what does it mean, and which one means this? It covers the words that have no such card of their own.
+// An extra word (one that isn't in the word lists) goes by its spelling, with ~ in front, and nothing is kept about it.
+const pcKey=w=>w.extra?'~'+w.rom:w.id, pcWord=k=>k[0]==='~'?Object.values(MORE.begin).flatMap(b=>b.extra).find(x=>'~'+x.rom===k):plainWord(BY[k]);
+function pcCard(k,T,opts,back){const w=pcWord(k),mates=shuffle([...new Set(ses.q.map(x=>parts(x)[0]))]).map(pcWord).filter(Boolean),more=[...MORE.begin.p_key.extra,...allWords().filter(x=>known(x.id)&&!isJob(x.id)),...['gunjae','naam','ngoen','bad'].map(id=>BY[id]).filter(Boolean)],f=back?x=>x.rom:x=>x.en,l=others(more,f,w,3,mates),show=back?x=>`<span class="pickword">${esc(x.rom)}</span>`:x=>esc(x.en);
+ sheet('ses',T,`<p class="ask">${back?'Which one means this?':'What does this mean?'}</p><div class="card">${back?`<p class="ans">${esc(w.en)}</p>`:`${spk(w.th,1)}<div class="rom" ${silent()?'':'hidden'} id="peek">${esc(w.rom)}</div>${silent()?'':'<button class="soft" data-act="peek">Show the word</button>'}`}</div>${opts(l,show,w)}`);if(!back)say(w.th)}
+const pcAfter=k=>{const w=pcWord(k);return `<p class="note"><b>${esc(w.rom)}</b> means ${esc(w.en)}.</p>`};
 feature({id:'common',title:'Everyday words',group:'Words',sub:()=>{const all=commonAll().length,n=commonAll().filter(w=>known(w.id)).length;return n<all?`${n} of ${all} met`:`All ${all} met`},start:commonStart,act:{'common-go':()=>startMeet('common',COMMON_DAY)}});
