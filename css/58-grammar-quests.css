@@ -12,3 +12,4 @@
 .gqs{margin-top:16px}.gqs h3{color:#f6cf6b;font:700 25px/1.35 Charm,Mali,serif;margin:0;text-align:center}.gqs .secsub{margin-bottom:12px}
 .gq-card{width:100%;display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;text-align:left;padding:10px;background:var(--paper);border-radius:14px;margin-bottom:10px}
 .gq-thumb{align-self:stretch;min-height:92px;border-radius:9px;background:center/cover}.gq-card .tx{display:grid;gap:3px;font-weight:400}.gq-card strong{font-size:18px}.gq-card small{color:var(--pink);font-weight:600}
+.gq-who .bgface{width:84px;height:84px;flex:none;border-radius:20px}

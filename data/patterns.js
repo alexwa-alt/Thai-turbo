@@ -29,6 +29,15 @@ MORE.patterns=[
 ถุง|tǔng|Could I have a bag, please?
 ทิชชู่|tíd-chûu|Could I have a tissue, please?
 ใบเสร็จ|bai-sèd|Could I have the receipt, please?`},
+{id:'peemai',lv:1,th:'พี่…ไหมครับ',rom:'pêe … mái khráb',key:'pêe … mái',what:'It asks somebody a bit older than you a question',rule:'Start with the word for the person, where English has “you”, and finish with mái.',ex:[L('พี่หิวไหมครับ','pêe hǐu mái khráb?','Are you hungry?'),L('พี่เอาเค้กไหมครับ','pêe ao kég mái khráb?','Do you want cake?'),L('พี่ว่างไหมครับ','pêe wâang mái khráb?','Are you free?')],swap:`
+เอากาแฟ|ao gaa-fae|Do you want coffee?
+เอาโกโก้|ao goh-gôh|Do you want cocoa?
+เอาไอศกรีม|ao ai-sà-greem|Do you want ice cream?
+เอาพิซซ่า|ao píd-sâa|Do you want pizza?
+ร้อน|róhn|Are you hot?
+เหนื่อย|nùeay|Are you tired?
+ชอบกาแฟ|chôhb gaa-fae|Do you like coffee?
+มีไฟล์|mee fai|Do you have the file?`},
 // Only words Thai took from English, because the Grammar Quest brings beginners here (see data/grammar-quests.js)
 {id:'yuunai',lv:1,th:'…อยู่ไหน',rom:'… yùu nǎi',key:'yùu nǎi',what:'It asks where something is',rule:'Name the thing, then say yùu nǎi to ask where it is.',ex:[L('คอนโดอยู่ไหน','kohn-doh yùu nǎi','Where’s the condo?'),L('รีโมทอยู่ไหน','ree-môhd yùu nǎi','Where’s the remote?'),L('บาร์อยู่ไหน','baa yùu nǎi','Where’s the bar?')],swap:`
 แท็กซี่|tág-sêe|Where’s the taxi?
@@ -129,6 +138,15 @@ MORE.patterns=[
 รอเพื่อน|roh pûean|I’m late because I was waiting for a friend.
 ไฟดับ|fai-dàb|I’m late because of a power cut.
 ลืมกุญแจ|luem gun-jae|I’m late because I forgot my key.`},
+{id:'robguan',lv:4,th:'รบกวนขอ…หน่อยครับ',rom:'rób-guan kǒh … nòi khráb',key:'rób-guan kǒh … nòi',what:'It asks for something from somebody you look up to',rule:'Put rób-guan in front of kǒh … nòi, as in “sorry to trouble you”.',ex:[L('รบกวนขอปากกาหน่อยครับ','rób-guan kǒh bpàag-gaa nòi khráb','Could I trouble you for a pen, please?'),L('รบกวนขอเบอร์หน่อยครับ','rób-guan kǒh boe nòi khráb','Could I trouble you for your number, please?'),L('รบกวนขอรีโมทหน่อยครับ','rób-guan kǒh ree-môhd nòi khráb','Could I trouble you for the remote, please?')],swap:`
+ไฟล์|fai|Could I trouble you for the file, please?
+กาแฟ|gaa-fae|Could I trouble you for some coffee, please?
+เมนู|may-nuu|Could I trouble you for the menu, please?
+น้ำ|náam|Could I trouble you for some water, please?
+ที่อยู่|têe-yùu|Could I trouble you for the address, please?
+ชื่อ|chûe|Could I trouble you for your name, please?
+เวลา|way-laa|Could I trouble you for some of your time, please?
+ใบเสร็จ|bai-sèd|Could I trouble you for the receipt, please?`},
 {id:'hainoi',lv:4,th:'…ให้หน่อยครับ',rom:'… hâi nòi khráb',key:'hâi nòi',what:'It asks somebody to do something for you',rule:'Say the action first, then hâi nòi to ask for it as a favour.',ex:[L('เปิดแอร์ให้หน่อยครับ','bpòed ae hâi nòi khráb','Could you turn the air con on for me, please?'),L('เก็บโต๊ะให้หน่อยครับ','gèb dtó hâi nòi khráb','Could you clear the table, please?'),L('ส่งรีโมทให้หน่อย','sòng ree-môhd hâi nòi','Could you pass me the remote?')],swap:`
 ปิดไฟ|bpìd fai|Could you turn the light off for me, please?
 ถ่ายรูป|tàai rûub|Could you take a photo for me, please?

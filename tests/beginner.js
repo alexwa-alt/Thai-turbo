@@ -34,7 +34,7 @@ run(async({open,ok})=>{
  ok('challenges stay where they’ve been',await ev(()=>{const T=TALKS.map(t=>t.title);return errands().every(e=>e.id!=='chat')||true})&&await ev(()=>errandsAt().talks.every(t=>MORE.begin[t.id].step<=beginStep())));
  ok('harder activities say what they need, and First steps start the trail',await ev(()=>/Easier once you know/.test(doorPage(DOORS[1]))&&/First steps/.test(learnPage())));
  ok('a Grammar Quest stands above the family',await ev(()=>/gq-side/.test(gqSide())&&/Easier once you know about 100 words/.test(sideCard())));
- ok('yes or no comes first, already comes last',await ev(()=>gqAll()[0].id==='yesno'&&gqAll().at(-1).id==='already'));
+ ok('yes or no comes first, casual or polite comes last',await ev(()=>gqAll()[0].id==='yesno'&&gqAll().at(-1).id==='polite'));
  ok('reviews stop after one round',await ev(()=>{const a=reviewedEnough();day().rev=SESSION;return !a&&reviewedEnough()}));
  // level 2 and above: as before
  for(const sp of [2,3,5]){const h=await open({state:at(sp)});
