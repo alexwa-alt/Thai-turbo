@@ -74,4 +74,4 @@ const near=n=>{const b=n?'#3a2a2c':'#6b4636',lf=n?['#1f4a40','#2f6349']:['#3f7a4
  return br(0,1)+br(1000,-1)+reeds(0,1)+reeds(1000,-1)};
 // A float for the festival: a lotus with a candle in it
 const krathong=()=>lotus(60,78,.62)+f('#f8ecd0','M55 58V34H65V58Z',{w:1.6})+f('#ffd35c','M60 34C51 26 57 18 60 9C64 18 69 26 60 34Z',{line:'#e8843a',w:1.6});
-return {krathong,sky:n=>LAYERS.home[0](n),city:n=>haze(n)+city(n),bank:walk,near}})();
+return {pick,mul,blob,pool,blades,tuft,bush,pot,COLS,wins,tops,win,bld,pixel,stepped,sail,twin,elephant,haze,krathong,sky:n=>LAYERS.home[0](n),city:n=>haze(n)+city(n),bank:walk,near}})();

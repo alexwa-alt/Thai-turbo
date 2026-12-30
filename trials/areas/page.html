@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>{{title}}</title>
+<meta name="claude:search" content="{{search}}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Charm:wght@700&display=swap">
+<style>
+:root{color-scheme:dark;--red:#6f1c17;--deep:#4d110e;--gold:#f0c15a;--cream:#fdf1d8;--ink:#3a120c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--red);color:var(--cream);font:16px/1.6 Mali,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2{font:700 clamp(30px,4.4vw,44px)/1.1 Charm,Georgia,serif;margin:0;color:var(--gold);text-wrap:balance}h2{font-size:clamp(27px,3.4vw,36px)}
+p{margin:8px 0 0;max-width:66ch}
+.in{max-width:1180px;margin:auto;padding-inline:max(4vw,16px)}
+header{padding-block:22px 16px}
+#stage{position:relative;background:#1b1420;border-block:3px solid var(--gold);overflow:hidden}
+canvas{display:block;width:100%;height:clamp(420px,58vw,82vh);touch-action:pan-y;cursor:grab;outline-offset:-6px}canvas:active{cursor:grabbing}
+#wait{position:absolute;inset:0;display:grid;place-items:center;margin:0;max-width:none;text-align:center;padding:20px}
+#old{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+[hidden]{display:none!important}
+#tags{position:absolute;inset:0;pointer-events:none}#tags span{position:absolute;translate:-50% -50%;background:#fdf3dc;color:var(--ink);border:2px solid #b98a2c;border-radius:4px;padding:1px 9px;font-weight:600;font-size:14px;line-height:1.5;white-space:nowrap}
+.panel{background:var(--deep)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;padding-block:16px 6px}
+button{font:600 16px/1.2 Mali,sans-serif;min-height:44px;padding:8px 15px;color:var(--cream);background:var(--deep);border:2px solid var(--gold);border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #fff;outline-offset:2px}canvas:focus-visible{outline-offset:-6px}
+.seg{display:flex}.seg button{border-radius:0}.seg button+button{border-left:0}
+label{display:flex;gap:10px;align-items:center;font-weight:600}input{accent-color:var(--gold);width:170px;height:44px}
+#say{min-height:26px;padding-bottom:16px;margin:4px 0 0}
+section{padding-block:clamp(26px,4vw,48px)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:30px 56px}
+ul{margin:12px 0 0;padding-left:20px}li{margin-top:8px}
+@media(max-width:640px){canvas{height:64vh}.seg{width:100%}.seg button{flex:1;padding-inline:4px;font-size:14px}#tags span{font-size:12px;padding:0 6px}}
+</style></head><body>
+<header><div class="in"><h1>{{title}}</h1><p>{{intro}}</p></div></header>
+<div id="stage"><canvas id="cv" tabindex="0" role="img" aria-label="{{alt}} Use the left and right arrow keys to look around."></canvas><div id="tags" hidden></div><img id="old" alt="The picture in today’s game" hidden><p id="wait">Mixing the paint…</p></div>
+<div class="panel"><div class="in">
+<div class="ctl"><div class="seg" role="group" aria-label="Time of day"><button id="l-morning" data-l="morning">Morning</button><button id="l-jade" data-l="jade">Afternoon</button><button id="l-sunset" data-l="sunset">Sunset</button><button id="l-night" data-l="night">Night</button></div>
+<button id="rain" aria-pressed="false">Rain</button><button id="fest" aria-pressed="false">Festival</button></div>
+<div class="ctl"><button id="names" aria-pressed="false">Show names</button><button id="now" aria-pressed="false">Compare with today’s game</button><button id="pause" aria-pressed="false">Pause</button><label for="depth">Depth <input id="depth" type="range" min="0" max="1.8" step=".1" value="1"></label></div>
+<p id="say" role="status"></p></div></div>
+<section><div class="in two"><div><h2>What’s new here</h2><ul>{{new}}</ul></div><div><h2>Sending me changes</h2><p>Press “Show names” and use those names in your message. For example: {{example}}</p><p>Each area has its own page, so a change here leaves the other three alone. Nothing on this page is in the game yet.</p></div></div></section>
+<script src="stage.js"></script><script src="scene.js"></script>
+<script>{
+const $=i=>document.getElementById(i),cv=$('cv'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,q=new URLSearchParams(location.search);
+const TODAY={morning:'day',jade:'jade',sunset:'sunset',night:'night'},NAMES={morning:'Clear morning',jade:'Jade afternoon',sunset:'Sunset',night:'Night'};
+let S=null;try{S=Stage(cv,AREA,'art/')}catch(e){console.error(e)}
+const say=t=>$('say').textContent=t,press=(b,v)=>b.setAttribute('aria-pressed',v),on=b=>b.getAttribute('aria-pressed')==='true';
+const clock=()=>{const h=(new Date().getUTCHours()+7)%24;return h<6||h>=19?'night':h<13?'morning':h<16?'jade':'sunset'};
+let look='';
+const pick=async(l,first)=>{look=l;for(const b of document.querySelectorAll('[data-l]'))press(b,b.dataset.l===l);$('old').src=on($('now'))?`art/now-${TODAY[l]}.webp`:'';if(!S)return;if(!first)say(`Mixing the colours for ${NAMES[l].toLowerCase()}…`);
+ try{await S.show(l,first);if(look!==l)return;$('wait').hidden=true;say(first?`It’s ${NAMES[l].toLowerCase()} because that’s the time in Bangkok. Drag the picture to look around.`:NAMES[l])}catch(e){console.error(e);$('wait').hidden=false;$('wait').textContent='The paintings didn’t arrive. Check your connection, then reload the page.'}};
+if(!S){$('wait').textContent='This browser can’t draw the moving version, so here is today’s picture instead.';press($('now'),true);$('old').hidden=false}
+else{S.calm=calm;S.still=calm;press($('pause'),calm);S.onload=(a,b)=>{if(!S.ready)$('wait').textContent=`Mixing the paint… ${a} of ${b}`};
+ for(const n of AREA.names){const e=document.createElement('span');e.textContent=n[0];$('tags').append(e)}
+ const toggle=(id,f)=>$(id).onclick=()=>{const v=!on($(id));press($(id),v);f(v)};
+ toggle('rain',v=>{S.rain=+v;say(v?'Rain':'The rain has stopped')});toggle('fest',v=>{S.fest=+v;say(v?AREA.festival:'The festival is over')});
+ toggle('names',v=>{$('tags').hidden=!v;say(v?'The names of the parts':'')});toggle('pause',v=>{S.still=v;$('pause').textContent=v?'Play':'Pause'});$('pause').textContent=calm?'Play':'Pause';
+ toggle('now',v=>{if(v)$('old').src=`art/now-${TODAY[look]}.webp`;$('old').hidden=!v;say(v?'Today’s game, standing still':'The new version')});
+ $('depth').oninput=e=>S.depth=+e.target.value;
+ let drag=null,moved=0;cv.onpointerdown=e=>{drag=[e.clientX,S.cam];moved=0;cv.setPointerCapture(e.pointerId)};
+ cv.onpointermove=e=>{if(drag){const d=e.clientX-drag[0];moved=Math.max(moved,Math.abs(d));S.cam=drag[1]-d/cv.clientWidth*S.span()*1.2}else if(e.pointerType==='mouse'&&!calm){const r=cv.getBoundingClientRect();S.lean=[(e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1]}};
+ cv.onpointerup=e=>{if(drag&&moved<7)S.tap(...S.toScene(e.clientX,e.clientY));drag=null};cv.onpointercancel=()=>drag=null;cv.onpointerleave=()=>{if(!drag)S.lean=[0,0]};
+ cv.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();S.cam+=e.deltaX*1.4}},{passive:false});
+ cv.onkeydown=e=>{const d={ArrowLeft:-90,ArrowRight:90}[e.key];if(d){e.preventDefault();S.cam+=d}};
+ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();$('wait').hidden=false;$('wait').textContent='The picture stopped. Reload the page to bring it back.'});
+ let last=0,seen=true,slow=0,n=0;new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);
+ const tags=()=>{const t=[...$('tags').children],w=cv.clientWidth;AREA.names.forEach((a,i)=>{const [x,y]=S.toScreen(typeof a[1]==='function'?a[1](S.t):a[1],a[2],a[3]);t[i].style.left=x+'px';t[i].style.top=y+'px';t[i].hidden=x<30||x>w-30})};
+ // if the picture can't keep up, it's drawn a little less sharply
+ const loop=t=>{requestAnimationFrame(loop);if(!seen||document.hidden||!$('old').hidden){last=t;return}const dt=Math.min(.05,(t-last)/1000);if(S.ready&&last){slow+=t-last;if(++n===50){const f=slow/n;if(f>30&&S.scale>.45)S.scale*=.82;n=slow=0}}last=t;S.draw(dt);if(!$('tags').hidden)tags()};
+ if(!window.STILLS)requestAnimationFrame(loop);window.S=S;window.tags=tags}
+const first=q.get('look');pick(NAMES[first]?first:clock(),true);for(const b of document.querySelectorAll('[data-l]'))b.onclick=()=>pick(b.dataset.l);
+}</script></body></html>
