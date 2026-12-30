@@ -7,12 +7,15 @@ const gqPut=(id,o)=>setKeep('gq',{by:{...keep('gq').by,[id]:{...gqKept(id),...o,
 const gqSteps=()=>gram.check?gqOf(gram.id).check.map(c=>({k:'turn',how:'say',part:4,...c})):gqOf(gram.id).steps, gqStep=()=>gqSteps()[gram.i], gqMe=s=>({...asHer(s.me),mine:1});
 
 /* checking a sentence on the page. Tone marks, spaces and the many ways people type romanised Thai don't matter */
-const gqBare=s=>{s=String(s).toLowerCase().normalize('NFC');return isThai(s)?s.replace(/[^\u0e00-\u0e7f]/g,''):s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'').replace(/bp|bh|ph/g,'p').replace(/dt|dh|th/g,'t').replace(/kh|gh/g,'k').replace(/aw|or|oh/g,'o').replace(/eu|ue|uu|oo/g,'u').replace(/ee/g,'i').replace(/g/g,'k').replace(/d/g,'t').replace(/b/g,'p').replace(/(.)\1+/g,'$1')};
+const gqBare=s=>{s=String(s).toLowerCase().normalize('NFC');return isThai(s)?s.replace(/ice ?cream|ไอศครีม|ไอศครีม/g,'ไอศกรีม').replace(/[^\u0e00-\u0e7f]/g,''):s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'').replace(/bp|bh|ph/g,'p').replace(/dt|dh|th/g,'t').replace(/kh|gh/g,'k').replace(/ar(?![aeiou])/g,'a').replace(/aw|or(?![aeiou])|oh/g,'o').replace(/eu|ue|uu|oo|ou/g,'u').replace(/ee/g,'i').replace(/g/g,'k').replace(/d/g,'t').replace(/b/g,'p').replace(/(.)\1+/g,'$1')};
 // Where one way of saying a part ends in the text, looking from a place on. -1: it isn't there.
 const gqFind=(text,ways,from=0)=>{let end=-1;for(const w of ways.split('/')){const x=gqBare(w.split('=')[isThai(text)?0:1]),at=text.indexOf(x,from);if(at>=0)end=Math.max(end,at+x.length)}return end};
-// ok, or what is wrong: order, miss (the last part), first (the first part), wrong (a word that belongs to another shape), none
-function gqCheck(t,said){const s=gqBare(said);if(!s)return 'none';if(t.no&&gqFind(s,t.no)>=0&&!(gqFind(s,t.ok[0])>=0&&t.ok[1]===t.no))return 'wrong';
- const a=gqFind(s,t.ok[0]),b=gqFind(s,t.ok[1]);if(a>=0&&gqFind(s,t.ok[1],a)>=0)return 'ok';return a>=0&&b>=0?'order':a>=0?'miss':b>=0?'first':'none'}
+// ok, or what is wrong: order, miss (the last part), first (the first part), wrong (a word that belongs to another shape), none (the page can't tell)
+function gqCheck(t,said){const s=gqBare(said);if(!s)return 'none';const a=gqFind(s,t.ok[0]),b=gqFind(s,t.ok[1]),answer=/^(at|been)$/.test(t.shape);
+ if(answer&&(isThai(said)?/ไม่|จะ/.test(said):/(^|\s)(m[âa]i|j[àa]h?)(\s|$)/i.test(String(said).normalize('NFC'))))return 'none'; // “I’m not at…” and “I’m going to…” need a closer look
+ // typed without tone marks, nǎi (where) and nai (in) look the same, unless it comes last
+ if(t.no&&gqFind(s,t.no)>=0){if(!answer){if(a>=0)return 'wrong'}else return isThai(said)||/nai(krap|ka)?$/.test(s)?'wrong':'none'}
+ if(a>=0&&gqFind(s,t.ok[1],a)>=0)return 'ok';return a>=0&&b>=0?'order':a>=0?'miss':b>=0?'first':'none'}
 
 /* pictures: a scene, the people in it, and a face beside what they say */
 const gqFig=([id,x,y,s,face,arm])=>{const l=id+'l',a=arm||id+'a',parts=[...LSPR[l]?[[l,2,-98,1,'legb'],[l,2,-98,1,'lega']]:[],[id,0,0],...LSPR[a]?[[a,-4,arm?-130:-172,1,arm?'sip':'']]:[]],[bw,bh,ox,oy]=BOX;
@@ -33,7 +36,9 @@ const gqTop=(q,i)=>Math.max(...q.steps.slice(0,i+1).map(s=>s.part));
 function gqGo(i,check){gram={id:gqId,i,check,right:0};gqStart()}
 function gqStart(){const s=gqStep();if(!s)return gram.check?gqChecked():gqEnd();Object.assign(gram,{at:'ask',log:[...s.lead||[]],put:[],slips:0,help:0,text:'',note:'',busy:0,again:0,top:gram.check?4:gqTop(gqOf(gram.id),gram.i)});if(!gram.check)gqPut(gram.id,{i:gram.i});
  if(s.k==='turn'){const words=gqWords(s);gram.bag=shuffle([...words,...(s.extra||[]).slice(0,gets('extra'))]);gram.tiles=s.how==='build'||gets('tiles')===2&&s.how!=='build'}
- gqPaint();const l=s.k==='hear'?s.say[0][1]:s.lead?.[0][1];if(l)say(l.th)}
+ gqPaint();gqPlay(s,(s.k==='hear'?s.say:s.lead||[]).map(x=>x[1]))}
+// One line after another, for as long as you stay on this step
+async function gqPlay(s,l){const me=gram,n=me.i,at=me.at;for(const x of l){if(gram!==me||me.i!==n||me.at!==at||screen!=='gq'||!$('#sheet').open)return;await say(x.th)}}
 const gqWords=s=>gqMe(s).rom.replace(/[.,?]/g,'').split(' ');
 const POLITE=/^(khráb|khâ|khá)$/;
 
@@ -43,8 +48,9 @@ function gqPaint(){const s=gqStep(),done=gram.at==='right',b=$('#body'),L=gram.l
   h=`${s.k==='spot'?`<p class="ask">${esc(s.ask)}</p>${s.ex.map(l=>patLine(asHer(l),l)).join('')}`:''}<div class="opts ${s.k==='pick'?'one':''}">${gram.o.map(([t,ok],i)=>`<button data-act="gq-pick" data-ok="${ok?1:0}" ${done?`disabled class="${ok?'yes':''}"`:''}>${t}</button>`).join('')}</div><div id="after" role="status">${done?`<div class="card gq-rule"><p><b>${esc(s.rule)}</b></p><p class="note">${esc(s.more)}</p></div>${s.k==='pick'?s.opts.map(([l])=>patLine(asHer(l),l)).join(''):''}<button class="go" data-act="gq-next">Now build one</button>`:''}</div>`}
  else if(done)h=`${gqLog(L)}${s.rule?`<div class="card gq-rule"><p><b>${esc(s.rule)}</b></p></div>`:''}${s.then?`<p class="lead">${esc(s.then)}</p>`:''}<button class="go" data-act="gq-next">Carry on</button>`;
  else h=`${gqLog(L)}<p class="ask">${s.how==='free'&&!gram.hint?esc(s.ask):s.how==='build'?'Put the words in order':'Say this in Thai'}</p>${s.how!=='free'||gram.hint?`<p class="ans gq-want">${esc(s.want)}</p>`:''}${gram.hint&&s.clue?`<p class="hint">${tidyClue(s.clue)}</p>`:''}${gram.tiles?gqTiles():`${sayBox()}<button class="go" data-act="gq-said">Check my sentence</button>`}<div id="after" role="status">${gram.note?`<p class="note">${gram.note}</p>`:''}</div>${gqHelp(s)}`;
- const same=gram.shown===gram.i&&!done,y=b.scrollTop;sheet('gq',gram.check?'Quick check':gqOf(gram.id).title,`${gqHead(s)}${gram.check?'':gqPic(s,s.k!=='hear'&&!done)}${gqShape(s)}${s.set&&!done?`<p class="gq-set">${esc(s.set)}</p>`:''}${h}`);gram.shown=gram.i;
- const t=$('#try');if(t){t.value=gram.text;t.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();gqSaid()}}}b.scrollTop=same?y:0;if(done||s.k==='hear'){const g=b.querySelector('.go');steady('.go');g?.focus({preventScroll:true});if(done)g?.scrollIntoView({block:'nearest'})}}
+ const same=gram.shown===gram.i&&!done,typing=document.activeElement?.id==='try',y=b.scrollTop;sheet('gq',gram.check?'Quick check':gqOf(gram.id).title,`${gqHead(s)}${gram.check?'':gqPic(s,s.k!=='hear'&&!done)}${gqShape(s)}${s.set&&!done?`<p class="gq-set">${esc(s.set)}</p>`:''}${h}`);gram.shown=gram.i;
+ const t=$('#try');if(t){t.value=gram.text;t.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&!e.repeat){e.preventDefault();gqSaid()}}}b.scrollTop=same?y:0;if(!same)steady('#body button');
+ if(gram.note&&!done){const f=typing?t:b.querySelector('[data-act=gq-said]:enabled');if(f){f.setAttribute('aria-describedby','after');f.focus({preventScroll:true})}}if(done||s.k==='hear'){const g=b.querySelector('.go');g?.focus({preventScroll:true});if(done)g?.scrollIntoView({block:'nearest'})}}
 const tidyClue=c=>esc(c).replace(/: ([^.]+)/g,': <b>$1</b>');
 // The word tiles: tap one to add it, tap it again to take it back
 const gqTiles=()=>`<div class="gq-line" aria-label="Your sentence">${gram.put.map((n,i)=>`<button data-act="gq-off" data-i="${i}" aria-label="Take back ${esc(gram.bag[n])}">${esc(gram.bag[n])}</button>`).join('')||'<span class="hint">Tap the words below</span>'}</div><div class="gq-bag">${gram.bag.map((w,n)=>`<button data-act="gq-on" data-i="${n}" ${gram.put.includes(n)?'disabled':''}>${esc(w)}</button>`).join('')}</div><button class="go" data-act="gq-said" ${gram.put.length<2?'disabled':''}>Check my sentence</button>`;
@@ -55,16 +61,18 @@ const gqHelp=s=>{const b=[];if(!gram.check){if(s.how!=='build'&&!gram.hint&&(s.c
 async function gqSaid(){const me=gram,s=gqStep();if(!me||me.at!=='ask'||me.busy)return;stopMic();
  if(me.tiles){const got=me.put.map(n=>me.bag[n]),bare=l=>l.filter(w=>!POLITE.test(w)).join(' '),model=gqWords(s);
   if(got.some(w=>POLITE.test(w))&&!POLITE.test(got.at(-1)))return gqWrong(s,`The polite word, ${esc(got.find(w=>POLITE.test(w)))}, goes at the very end.`);
-  if(bare(got)===bare(model))return gqRight(s);const spare=got.find(w=>!model.includes(w)),k=gqCheck(s,got.join(' '));if(k==='ok'&&!spare)return gqRight(s); // leaving out “I” is still right
+  if(bare(got)===bare(model))return gqRight(s);const spare=got.find(w=>!model.includes(w)),k=gqCheck(s,got.join(' '));
+  let n=0;for(const w of model)if(w===got[n])n++; // leaving out “I” is still right, but not another order
+  if(k==='ok'&&!spare)return n===got.length?gqRight(s):gqWrong(s,gqTip(s,'order'));
   return gqWrong(s,spare&&k!=='wrong'?`You don’t need ${esc(spare)} here.`:gqTip(s,k))}
  const text=me.text=$('#try')?.value.trim()||'';if(!text){me.note='Say it or type it first. If you’re stuck, there’s help below.';return gqPaint()}
  const k=gqCheck(s,text);if(k==='ok')return gqRight(s);
  if(s.again&&gqCheck(s.again,text)==='ok'){me.log.push(['me',gqMe(gqStepBefore())],s.again.them);me.note=esc(s.again.note);me.text='';gqPaint();return say(s.again.them[1].th)}
  if(/order|wrong/.test(k)||!sample)return gqWrong(s,gqTip(s,k));
  // the page isn't sure, so Claude has a look before anything is called wrong
- me.busy=1;const b=$('[data-act=gq-said]'),a=$('#after');if(b)b.disabled=true;if(a)a.innerHTML='<p class="note">Having a closer look…</p>';
+ me.busy=1;const at=me.i,box=$('#try');if(box)box.readOnly=true;const b=$('[data-act=gq-said]'),a=$('#after');if(b)b.disabled=true;if(a)a.innerHTML='<p class="note">Having a closer look…</p>';
  let r=null;try{r=await sample.json(gqAsk(s,text),{cache:false,effort:'low'})}catch{}
- if(gram!==me||me.i!==gram.i||gqStep()!==s||me.at!=='ask')return;me.busy=0;if(screen!=='gq'||!$('#sheet').open)return;
+ if(gram!==me||me.i!==at||me.at!=='ask')return;me.busy=0;if(screen!=='gq'||!$('#sheet').open)return;
  r?.ok===true?gqRight(s):gqWrong(s,r&&str(r.tip,160)?esc(str(r.tip,160)):gqTip(s,k))}
 const gqStepBefore=()=>gqSteps()[gram.i-1];
 const gqTip=(s,k)=>esc({order:s.order,miss:s.miss,wrong:s.wrong,first:s.first||'You’ve got the end right. Name the thing or the action first.'}[k]||'That isn’t it yet. Look at the English again.').replace(/yùu nǎi|yùu têe|têe-nǎi|yùu|nǎi|bpai/g,'<b>$&</b>');
@@ -78,7 +86,7 @@ tip: only if ok is false. One short sentence in plain British English on the one
 Reply with only JSON: {"ok":true,"tip":""}`;
 function gqWrong(s,note){gram.slips++;gram.note=note;if(gram.tiles&&gram.slips>1&&!/polite/.test(note))gram.note+=` It starts with <b>${esc(gqWords(s)[0])}</b>.`;gqPaint();showAfter()}
 function gqRight(s,shown){const own=!shown&&!gram.tiles&&!gram.hint,l=gqMe(s);gram.at='right';gram.own=own;if(gram.check){gram.right+=own&&!gram.slips?1:0;gram.i++;return gqStart()}
- if(s.how!=='build')tried(own&&!gram.slips);const k=gqKept(gram.id);if(own&&!k.mine.includes(gram.i))gqPut(gram.id,{mine:[...k.mine,gram.i]});
+ if(s.how!=='build')tried(gets('tiles')===2?!shown&&!gram.hint&&!gram.slips:own&&!gram.slips);const k=gqKept(gram.id);if(own&&!k.mine.includes(gram.i))gqPut(gram.id,{mine:[...k.mine,gram.i]});
  gram.log.push(['me',l],...s.them||[]);gqPaint();const t=s.them?.[0]?.[1];say(l.th).then?.(()=>{if(gram?.at==='right'&&gqStep()===s&&screen==='gq'&&t)say(t.th)})}
 
 function gqChecked(){const all=gram.right===gqSteps().length,q=gqOf(gram.id),i=q.steps.findIndex(s=>s.how==='say');gram=null;sheet('gq','Quick check',all?`<p class="lead">You know how this works, so you can skip to the part where you use it.</p><button class="go" data-act="gq-skip" data-i="${i}">Go to part 4: ${GQPARTS[4]}</button><button class="soft wide" data-act="gq-new">Play it from the start anyway</button>`:`<p class="lead">There’s something here worth learning. It takes about ten minutes.</p><button class="go" data-act="gq-new">Start from the beginning</button>`)}
@@ -93,4 +101,6 @@ feature({id:'gq',title:'Grammar Quests',group:'Building sentences',about:'Short 
   'gq-pick':b=>{if(gram.at!=='ask')return;const s=gqStep();if(b.dataset.ok!=='1'){b.disabled=true;b.classList.add('no');$('#after').innerHTML=`<p class="note">${esc(s.miss||'That’s only in one of them. Look for the part that never changes.')}</p>`;return showAfter()}gram.at='right';gqPaint();say((s.ex?.[0]||s.opts[0][0]).th)},
   'gq-on':b=>{gram.put.push(+b.dataset.i);gram.note='';gqPaint();($(`.gq-bag [data-i="${b.dataset.i}"]:enabled`)||$('.gq-bag :enabled')||$('[data-act=gq-said]'))?.focus({preventScroll:true})},'gq-off':b=>{gram.put.splice(+b.dataset.i,1);gram.note='';gqPaint();$('.gq-bag :enabled')?.focus({preventScroll:true})},
   'gq-said':gqSaid,'gq-hint':()=>{gram.text=$('#try')?.value||'';gram.hint=1;gqPaint()},'gq-tiles':()=>{stopMic();gram.tiles=1;gram.hint=1;gram.note='';gqPaint()},'gq-mine':()=>gqRight(gqStep()),'gq-show':()=>{stopMic();gqRight(gqStep(),1)}}});
+// Holding Enter down must not run through the pages
+$('#sheet').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.repeat&&screen==='gq')e.preventDefault()},true);
 $('#sheet').addEventListener('close',()=>{if(gram&&!$('#sheet').open){gram=null;stopMic();render()}});
