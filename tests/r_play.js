@@ -7,10 +7,13 @@ const reply=i=>typeof i==='string'?{outcome:'It worked out.',fixes:[],words:[]}:
 const helpers=()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),q=s=>document.querySelector(s),hit=s=>{const b=typeof s==='string'?q(s):s;if(!b||b.disabled||b.closest('[hidden]'))return 0;b.dispatchEvent(new MouseEvent('click',{bubbles:true}));return 1},B=(a,x='')=>hit(`#body [data-act="${a}"]${x}`);
  const shut=()=>new Promise(r=>{if(!$('#sheet').open)return r();$('#sheet').addEventListener('close',()=>setTimeout(r),{once:true});closeSheet()});
  // plays whatever is open, the right way, until it's finished
+ const loopWait=310; // taps right after a turn appears don’t count
  const solve=async()=>{for(let n=0;n<400;n++){await w(0);
   if(!$('#sheet').open){if(!hunt)return 'closed';if(hunt.p!==place)return 'STUCK looking for things from '+hunt.p+' in '+place;const id=hunt.ids[hunt.i];if(!hit(`#scene [data-act=item][data-id="${id}"]`))return 'STUCK no '+id+' in '+place;continue}
   if(screen==='done')return 'done';if(screen==='nudge'){B('meet-anyway');continue}
-  if(screen==='before'){B('talk-now');continue}
+  if(screen==='before'){B('talk-now')||B('loop-go');continue}
+  if(screen==='loop'){await w(loopWait);const b=loopNow();if(!(B('loop-next')||B('loop-do')||B('loop-open')||B('loop-had','[data-v="1"]')||B('loop-pick','[data-ok="1"]')||b.tap&&B('loop-tap',`[data-id="${b.tap}"]`)))return 'STUCK in the loop at '+b.k;continue}
+  if(screen==='loop-ready')return 'done';
   if(screen==='chat'){if(!sample){if(!B('talk-skip'))return 'STUCK in a chat';return 'skipped'}if(chat.busy){await w(5);continue}if(chat.done||chat.msgs.length>2)B('debrief');else{$('#line').value='ครับ';B('send')}continue}
   if(screen==='wait'){await w(5);continue}
   if(screen==='order'){if(!ord.done){for(const x of ord.want)for(let k=0;k<x.n;k++)B('more',`[data-id="${x.g.id}"]`);B('order-give');if(!ord.done)return 'STUCK order '+ord.line.rom}B('order-next');continue}

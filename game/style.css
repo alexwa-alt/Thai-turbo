@@ -505,6 +505,7 @@ body:has(#sheet[open]) :is(.folk,.bg-under) *,.unseen :is(.folk,.bg-under) *{ani
 .lp-no{font:700 17px Mali;fill:#5a3522}.lp .lp-floor{font:700 80px Mali;fill:#5a3522}.lp-q .lp-art{height:min(17vh,150px)}.lp .card .lines.mid{margin:4px auto}.lp-q .peeks{margin-top:4px}.lp .look:hover,.lp .look:focus-visible{filter:drop-shadow(0 0 6px #ffe08a) drop-shadow(0 0 3px #f3b62b)}
 .lp-stick{animation:lp-stick .5s 2}.lp-turn{transform-origin:0 0;animation:lp-turn .6s both}
 @keyframes lp-stick{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}@keyframes lp-turn{from{transform:rotate(90deg)}to{transform:none}}
+@media(max-height:900px){.lp-art{max-height:21vh}}
 @media(prefers-reduced-motion:reduce){.lp-stick,.lp-turn{animation:none}.lp-bar i{transition:none}}
 /* Moving water, light and gold (src/62-glow.js). It fades in over the painting. */
 .live .glow{inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}.live .glow.on{opacity:1}

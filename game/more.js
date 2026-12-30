@@ -4747,10 +4747,10 @@ MORE.lessonFile={1:{mb:2.6,trial:1}};
 //  twist: the same words in a new place, with less help. art, q, then the reply that's true and the one that isn't
 MORE.loops={p_key:{who:'naen',place:'condo',art:'stuck',see:'Your new key is stuck in the door. Khun Naen comes over to help.',
  q:L('กุญแจใช้ได้ไหมคะ','gun-jae chái dâai mái khá?','Does the key work?'),
- words:[['gunjae','c_dai','mai'],['gunjae','c_dai','c_use','laeghohng'],['gunjae','bpradtuu','laeghohng','keegaad','lif']],
+ words:[['gunjae','c_dai','mai'],['gunjae','c_dai','mai','c_use','laeghohng'],['gunjae','bpradtuu','laeghohng','keegaad','lif']],
  how:{gunjae:{tap:'gunjae'},bpradtuu:{tap:'bpradtuu'},keegaad:{tap:'keegaad'},lif:{tap:'lif'},
-  c_dai:{art:'open',do:'Try another key',say:L('ใช้ได้','chái dâai','It works.')},
-  mai:{art:'stuck',do:'Turn the key',say:L('ไม่ได้','mâi dâai','It doesn’t. It can’t.')},
+  c_dai:{art:'open',do:'Watch a key that works',say:L('ใช้ได้','chái dâai','It works.')},
+  mai:{art:'stuck',do:'Turn the key',say:L('ไม่ได้','mâi dâai','No, it doesn’t.')},
   c_use:{art:'stuck',do:'Turn the key',say:L('ใช้ไม่ได้','chái mâi dâai','It doesn’t work.')},
   laeghohng:{art:'plate',do:'Look at the door',say:L('แปดหนึ่งแปด','bpàed nùeng bpàed','eight one eight')}},
  join:[[['open',L('ได้ครับ','dâai khráb','Yes, it does.')],['stuck',L('ไม่ได้ครับ','mâi dâai khráb','No, it doesn’t.')]],
@@ -4761,11 +4761,11 @@ MORE.loops={p_key:{who:'naen',place:'condo',art:'stuck',see:'Your new key is stu
   {see:'She’ll want your room number, too.',art:'plate',ask:'Tell her your room number.',l:L('แปดหนึ่งแปดครับ','bpàed nùeng bpàed khráb','Eight one eight.')}],
  twist:{who:'jiab',see:'The right key works. As you carry your suitcases in, Auntie Jíab from next door puts her head out. She’s having trouble with things too, and wonders if it’s only her.',
   t:[{art:'card',q:L('คีย์การ์ดใช้ได้ไหมจ๊ะ','kee-gáad chái dâai mái já?','Does your key card work?'),is:0,look:'Your card opens the door.'},
-   {art:'lift',q:L('ลิฟต์ใช้ได้ไหมจ๊ะ','líb chái dâai mái já?','Is the lift working?'),is:1,look:'You press the button. A red light comes on, and nothing moves.'}],
-  all:{art:'lift',q:L('คีย์การ์ดกับลิฟต์ใช้ได้ไหมจ๊ะ','kee-gáad gàb líb chái dâai mái já?','Are the key card and the lift working?'),look:'Your card opened the door, but the lift isn’t moving.',l:L('คีย์การ์ดใช้ได้ แต่ลิฟต์ใช้ไม่ได้ครับ','kee-gáad chái dâai, dtàe líb chái mâi dâai khráb','The key card works, but the lift doesn’t.')},
+   {art:'lift',q:L('ลิฟต์ใช้ได้ไหมจ๊ะ','líb chái dâai mái já?','Does the lift work?'),is:1,look:'You press the button. A red light comes on, and nothing moves.'}],
+  all:{art:'lift',q:L('คีย์การ์ดกับลิฟต์ใช้ได้ไหมจ๊ะ','kee-gáad gàb líb chái dâai mái já?','Do the key card and the lift work?'),look:'Your card opened the door, but the lift isn’t moving.',l:L('คีย์การ์ดใช้ได้ แต่ลิฟต์ใช้ไม่ได้ครับ','kee-gáad chái dâai, dtàe líb chái mâi dâai khráb','The key card works, but the lift doesn’t.')},
   end:'Auntie Jíab is glad it isn’t only her. She’s off to tell Khun Naen about the lift, and you’re home.'}}};
 // The one meaning a beginner needs for now, for words whose full meaning takes some explaining
-MORE.plain={c_dai:{en:'can; it works'},c_laewalready:{en:'already'},c_duay:{en:'too; as well'}};
+MORE.plain={c_dai:{en:'can; yes, it does'},c_laewalready:{en:'already'},c_duay:{en:'too; as well'}};
 // CONTENT ONLY. "This week's mission": one small thing to do in Thai in real life.
 // id: never change one, the log uses it. do: the mission. say: lines to have ready, written with phǒm and khráb
 MORE.missions=[

@@ -6,6 +6,7 @@ let lp=null; // {id, part, lv: 1 to 3, l: the turns, i, at: ask or shown, art, s
 const LOOPSAY={words:'Find out what’s wrong, and learn the words for it',join:'Say whether it works',twist:'Tell a neighbour what works'};
 const loopOf=id=>self.MORE?.loops?.[id], loopHas=(id,part)=>!!keep('loop.'+id)[part], loopLv=()=>Math.min(3,playLevel()), loopLine=l=>/ค่ะ|คะ|จ๊ะ|จ้ะ/.test(l.th)?l:asHer(l);
 STEPS.loop={text:s=>LOOPSAY[s.part],done:s=>loopHas(s.id,s.part),go:s=>loopOpen(s.id,s.part)};stepVerb.loop='Carry on';
+const loopTalked=id=>chatsHad(S.talks[id])>0; // skipping it isn’t having had it
 const loopNew=id=>loopOf(id).words[Math.min(3,spLevel())-1].filter(w=>!known(w));
 
 /* the picture: the place itself, or a close look at its door, its lift or the number on it */
@@ -30,7 +31,7 @@ function loopWords(L,lv,had){const fresh=L.words[lv-1].filter(w=>!known(w)),all=
 function loopJoin(L,lv){const n=Math.min(lv,2)-1,r=L.reply[n],t=L.then[n],pair=L.join[n],l=[];if(lv<3)for(const i of shuffle([0,1]))l.push({k:'pick',art:pair[i][0],o:pair.map(x=>x[1]),is:i,ask:'Does it work? Choose what to say.'});
  if(lv<3)l.push({k:'gap',art:L.art,...r});const whole={k:'say',l:r.l,ask:r.ask,art:L.art};l.push(whole);if(!t)return l;
  if(t.words){for(const w of t.words)l.push({k:'new',w,art:t.art,tap:w.tap,want:w.tap,note:w===t.words[0]?t.see:''});for(const w of shuffle(t.words))l.push({k:'hear',w,of:t.words,art:t.art,tap:w.tap,want:w.tap});l.push({k:'say',w:L.words[lv-1][0]},{...whole})}
- else l.push({k:'say',l:t.l,ask:t.ask,art:t.art,note:t.see},...lv<3?[{...whole}]:[]);return l}
+ else l.push(...lv<3?[{k:'new',kick:'Your room number',w:loopLine(t.l),art:t.art,note:t.see}]:[],{k:'say',l:t.l,ask:t.ask,art:t.art,note:lv<3?'':t.see},...lv<3?[{...whole}]:[]);return l}
 function loopTwist(L,lv){const t=L.twist,o=L.join[lv<2?0:1].map(x=>x[1]),see={k:'see',l:(lv===3?t.all:t.t[0]).q,who:t.who,art:'room',note:t.see,cold:1};
  if(lv===3)return [{...see,mute:1},{k:'say',l:t.all.l,art:t.all.art,q:t.all.q,who:t.who,ask:'Answer her.',note:t.all.look}];
  return [{...see,art:'room',l:null},...t.t.map(x=>lv===1?{k:'pick',art:x.art,o,is:x.is,q:x.q,who:t.who,note:x.look,ask:'Answer her.'}:{k:'say',l:o[x.is],art:x.art,q:x.q,who:t.who,note:x.look,ask:'Answer her.'})]}
@@ -38,12 +39,13 @@ const LOOPMAKE={words:loopWords,join:loopJoin,twist:loopTwist};
 
 // words and join run on without a stop. go: past the choice of talking first
 function loopOpen(id,part,then,go,asked){const t=talkOf(id);if(!loopOf(id))return bringFirst(t.title,()=>loopOpen(id,part,then,go,asked));const L=loopOf(id),lv=loopLv();travel(L.place);
- if(!S.set.me&&!asked)return sheet('before',t.title,`<div class="ways"><h3>How do you speak?</h3>${wayPick()}</div><button class="go" data-act="loop-go" data-id="${id}" data-part="${part}" data-then="${then||''}" data-asked="1">Carry on</button>`);
- if(lv===3&&part!=='twist'){const un=loopNew(id),had=S.talks[id]?.n;
+ if(!S.set.me&&!asked)return sheet('before',t.title,`<div class="ways"><h3>How do you speak?</h3>${wayPick()}</div><button class="go" data-act="loop-go" data-id="${id}" data-part="${part}" data-then="${then||''}" data-on="${go||''}" data-asked="1">Carry on</button>`);
+ if(lv===3&&part!=='twist'){const un=loopNew(id),had=loopTalked(id);
   if(had&&!un.length){loopMark(id,'words');loopMark(id,'join');save();render();return storyGo()}
-  if(!go&&!had)return sheet('before',t.title,`${lineBox(L.who,L.q,{en:0})}<p class="lead">${esc(L.see)} ${sample?'Have a go at sorting it out. Afterwards you’ll go over only the words you were missing.':'See which of the words you already know. Only the others are taught.'}</p>${sample?`<button class="go" data-act="talk-now" data-id="${id}">Talk to her now</button><button class="soft wide" data-act="loop-go" data-id="${id}" data-part="words" data-on="1">Show me the words first</button>`:`<button class="go" data-act="loop-go" data-id="${id}" data-part="words" data-on="1">Start</button>`}`),say(L.q.th);
+  if(!go&&!had&&!S.talks[id]?.n)return sheet('before',t.title,`${lineBox(L.who,L.q,{en:0})}<p class="lead">${esc(L.see)} ${sample?'Have a go at sorting it out. Afterwards you’ll go over only the words you were missing.':'See which of the words you already know. Only the others are taught.'}</p>${sample?`<button class="go" data-act="talk-now" data-id="${id}">Talk to her now</button><button class="soft wide" data-act="loop-go" data-id="${id}" data-part="words" data-on="1" data-asked="1">Show me the words first</button>`:`<button class="go" data-act="loop-go" data-id="${id}" data-part="words" data-on="1" data-asked="1">Start</button>`}`),say(L.q.th);
   if(had)part='words'}
- const had=lv===3&&S.talks[id]?.n;lp={id,part,lv,l:LOOPMAKE[part](L,lv,had),i:0,at:'ask',slips:0,done:new Set(),then};loopShow()}
+ if(part==='join'&&lv<3&&loopOf(id).words[lv-1].some(w=>!known(w)))part='words'; // the reply is made of these, however you got here
+ const had=lv===3&&loopTalked(id);lp={id,part,lv,l:LOOPMAKE[part](L,lv,had),i:0,at:'ask',slips:0,done:new Set(),then};loopShow()}
 const loopNow=()=>lp.l[lp.i];
 function loopShow(){const b=loopNow();if(!b)return loopNext();lp.at='ask';lp.miss=0;if(b.k==='new'&&!b.w.th){introduce(word(b.w),loopOf(lp.id).place);save()}
  if(b.k==='hear'&&!b.tap)b.o=loopChoices(b);else if(b.k==='pick')b.oo=shuffle(b.o.map((l,i)=>[loopLine(l),i===b.is]));else if(b.k==='gap')b.oo=shuffle([b.gap,...b.not]);
@@ -54,14 +56,14 @@ function loopPaint(){const L=loopOf(lp.id),b=loopNow(),w=b.w&&loopW(b.w),l=b.l&&
  // the question that's being answered. The English is a tap away
  const q=b.q?`${lineBox(b.who,b.q,{en:0})}${open?unsure(b.q):''}`:'';let h='',art=b.art;
  if(b.k==='see')h=b.l?`${note}${lineBox(b.who,b.l,{en:lp.lv===1&&!b.cold})}${unsure(b.l)}${next(lp.part==='twist'?'Look around':'Learn what you need')}`:`${note}<div class="cast"><span>${FACE(b.who)}<small>${name(b.who)}</small></span></div>${next('See what she wants')}`;
- else if(b.k==='new'){const done=open||!b.tap&&!b.do;art=b.tap?b.art:open?b.art:'room';h=`${note}${card(`<p class="kick center">New word</p>${shown(w)}`)}${open&&b.say?`<div class="ex">${spk(b.say.th)}<div>${tapLine(b.say)}${esc(b.say.en)}<br>${unsure(b.say)}</div></div>`:''}${done?next():b.tap?`<p class="ask">Find it in the picture</p>`:`<button class="go" data-act="loop-do">${esc(b.do)}</button>`}`}
+ else if(b.k==='new'){const done=open||!b.tap&&!b.do;art=b.tap||b.kick?b.art:open?b.art:'room';h=`${note}${card(`<p class="kick center">${b.kick||'New word'}</p>${shown(w)}${b.kick?unsure(w):''}`)}${open&&b.say?`<div class="ex">${spk(b.say.th)}<div>${tapLine(b.say)}${esc(b.say.en)}<br>${unsure(b.say)}</div></div>`:''}${done?next():b.tap?`<p class="ask">Find it in the picture</p>`:`<button class="go" data-act="loop-do">${esc(b.do)}</button>`}`}
  else if(b.k==='say'||b.k==='try'){const x=l||w;h=`${note}${q}<p class="ask">${b.ask?esc(b.ask):b.k==='try'?'Do you know this one? Say it out loud.':'Say it in Thai, out loud'}</p>${open?card(shown(x)+mark(x)):card(`${!l&&gets('picture')?wordPic(w.id):''}<p class="ans">${esc(x.en)}</p>`)}${open?`<p class="hint center">Did you have it?</p><div class="row2"><button data-act="loop-had" data-v="0">Not yet</button><button data-act="loop-had" data-v="1">Yes</button></div>`:`<button class="go" data-act="loop-open">I’ve said it</button>`}`}
  else if(b.k==='hear')h=b.tap?`<p class="ask">Which floor is this? Tap it.</p>${card(silent()?`<b class="rom sm">${esc(w.rom)}</b>`:spk(w.th,1))}${open?card(shown(w))+next():''}`:`<p class="ask">What does this mean?</p>${card(silent()||open?`<div class="lines mid">${spk(w.th,1)}<b class="rom sm">${esc(w.rom)}</b></div>`:spk(w.th,1))}<div class="opts trio">${b.o.map(([x,ok])=>`<button data-act="loop-pick" data-ok="${ok}" ${open?'disabled':''} class="${open&&ok?'yes':''}">${esc(x.en)}</button>`).join('')}</div>${open?next():''}`;
  else if(b.k==='pick')h=`${note}${q}<p class="ask">${esc(b.ask)}</p><div class="opts one">${b.oo.map(([x,ok])=>`<button data-act="loop-pick" data-ok="${+ok}" data-en="${esc(x.en)}" data-th="${esc(x.th)}" ${open?'disabled':''} class="${open&&ok?'yes':''}"><b>${esc(x.rom)}</b>${open?`<small>${esc(x.en)}</small>`:''}</button>`).join('')}</div>${open?next():''}`;
  else if(b.k==='gap'){const [a,z]=gapParts(l,b.gap);h=`<p class="ask">Finish your reply</p>${card(open?shown(l)+mark(l):`<p class="ez-gap">${esc(a)}<i>…</i>${esc(z)}</p><p class="ans">${esc(l.en)}</p>`)}${open?next():`<div class="opts trio">${b.oo.map(x=>`<button data-act="loop-pick" data-ok="${+(x===b.gap)}"><b class="ez-w">${esc(x)}</b></button>`).join('')}</div>`}`}
- const talk=lp.part!=='twist'?`<p class="meet-l"><button class="link" data-act="ears">How do I read these spellings?</button>${`<button class="link" data-act="${lp.lv<3?'easy-go':'talk-now'}" data-id="${lp.id}" data-ready="1" data-asked="1">I know these. Start the conversation</button>`}</p>`:'';
- sheet('loop',taleEp()?.title||talkOf(lp.id).title,`<div class="lp ${b.q?'lp-q':''}"><p class="lp-bar" role="img" aria-label="${lp.i+1} of ${lp.l.length}"><i style="width:${lp.i/lp.l.length*100}%"></i></p>${loopArt({...b,art})}<div class="lp-turn-box">${h}<div id="after" role="status"></div></div>${talk}</div>`);
- steady('.lp button:not(.spk,.link), .lp .look');$('.lp-turn-box .go')?.focus({preventScroll:true})}
+ const talk=lp.part!=='twist'?`<p class="meet-l"><button class="link" data-act="ears">How do I read these spellings?</button>${`<button class="link" data-act="${lp.lv<3?'loop-skip':'talk-now'}" data-id="${lp.id}">I know these. Start the conversation</button>`}</p>`:'';
+ sheet('loop',taleEp()?.steps?.some(s=>s.id===lp.id)?taleEp().title:talkOf(lp.id).title,`<div class="lp ${b.q?'lp-q':''}"><p class="lp-bar" role="img" aria-label="${lp.i+1} of ${lp.l.length}"><i style="width:${lp.i/lp.l.length*100}%"></i></p>${loopArt({...b,art})}<div class="lp-turn-box">${h}<div id="after" role="status"></div></div>${talk}</div>`);
+ steady('.lp button:not(.spk,.link), .lp .look');$('.lp-turn-box .go')?.focus({preventScroll:true});if(open)[...document.querySelectorAll('.lp-turn-box .go,.lp-turn-box .row2')].at(-1)?.scrollIntoView({block:'nearest'})}
 const loopKeyFor=(id,s)=>id+(isJob(id)?'.job':'.'+s);
 // The first go at a word in each way counts towards when it next comes up in your reviews.
 function loopScore(b,ok,skill){if(!ok)lp.slips++;const id=b.w&&!b.w.th&&b.w,k=id&&loopKeyFor(id,skill);if(k&&known(id)&&!lp.done.has(k)){lp.done.add(k);grade(k,ok?R.Good:R.Again)}if(!ok&&!b.again)lp.l.splice(Math.min(lp.i+3,lp.l.length),0,{...b,again:1});if(ok&&!lp.miss)reward(1);save()}
@@ -72,11 +74,13 @@ function loopPick(el){const b=loopNow(),ok=el.dataset.ok==='1';if(lp.at!=='ask')
 function loopTap(el){const b=loopNow(),id=el.dataset.id;if(lp.at!=='ask')return;if(id===b.tap){if(b.k==='hear'){tried(!lp.miss);loopScore(b,!lp.miss,'hear')}return loopShown()}
  lp.miss++;$('#after').innerHTML=`<p class="note">${BY[id]?`That’s <b>${esc(BY[id].rom)}</b>, ${esc(BY[id].en)}. `:'Not that one. '}Look for <b>${esc(loopW(b.w).rom)}</b>.</p>`;say(loopW(b.w).th);showAfter()}
 function loopHad(el){const b=loopNow(),ok=el.dataset.v==='1',L=loopOf(lp.id);
- if(b.k==='try'){introduce(word(b.w),L.place);if(ok)loopScore(b,1,'say');else{lp.l.splice(lp.i+1,0,{k:'new',w:b.w,...L.how[b.w]});lp.l.push({k:'say',w:b.w})}save()}else loopScore(b,ok,'say');loopNext()}
+ if(b.k==='try'){if(ok){introduce(word(b.w),L.place);loopScore(b,1,'say')}else{lp.l.splice(lp.i+1,0,{k:'new',w:b.w,...L.how[b.w]});lp.l.push({k:'say',w:b.w})}save()}else loopScore(b,ok,'say');loopNext()}
 function loopNext(){lp.i++;const b=loopNow();if(b?.k==='gap'&&lp.lv===2&&!lp.slips)return loopNext();if(b)return loopShow();
- const {id,part,then,lv,slips}=lp;loopMark(id,part);if(part==='words'&&lv===3&&S.talks[id]?.n){loopMark(id,'join');lp=null;tellTale('loop-done',id,0);render();return sheet('done','That’s all of them',`<p class="lead">These words will come back in your reviews.</p>${qFoot()}`)}if(part==='words'){loopOpen(id,'join',then,1);if(lp)lp.slips=slips;return}
+ const {id,part,then,lv,slips}=lp;loopMark(id,part);if(part==='words'&&lv===3&&loopTalked(id)){loopMark(id,'join');lp=null;tellTale('loop-done',id,0);render();return sheet('done','That’s all of them',`<p class="lead">These words will come back in your reviews.</p>${qFoot()}`)}if(part==='words'){loopOpen(id,'join',then,1,1);if(lp)lp.slips=slips;return}
  lp=null;goalTick('loop');bump('drill');tellTale('loop-done',id,0);render();
  if(part==='join')return sheet('loop-ready','You’re ready',`<p class="lead">You have the words. Now use them with ${esc(PEOPLE[talkOf(id).who].name)}.</p><button class="go" data-act="loop-talk" data-id="${id}">${lv<3?'Answer her':'Talk to her'}</button><button class="soft wide" data-act="close">Later</button>`);
  reward(10);save();sheet('done','Good neighbours',`<div class="them">${FACE(loopOf(id).twist.who)}<div><p>${esc(loopOf(id).twist.end)}</p></div></div><ul class="tally"><li><strong>10</strong> coins earned</li></ul><p class="lead">These words will come back in your reviews.</p>${qFoot()}`)}
 const loopMark=(id,part)=>setKeep('loop.'+id,{[part]:1});
-Object.assign(EXTRA,{'loop-go':b=>loopOpen(b.dataset.id,b.dataset.part,b.dataset.then,b.dataset.on,b.dataset.asked),'loop-do':loopShown,'loop-open':loopShown,'loop-next':()=>loopNext(),'loop-had':loopHad,'loop-pick':loopPick,'loop-tap':loopTap,'loop-talk':b=>startTalk(b.dataset.id)});
+// Past the lesson: it counts as done, so the story doesn’t bring it back
+function loopSkip(b){const id=b.dataset.id,one=lp?.lv===1;loopMark(id,'words');loopMark(id,'join');lp=null;tellTale('loop-done',id,0);save();render();easyStart(id,0,1,one)}
+Object.assign(EXTRA,{'loop-skip':loopSkip,'loop-go':b=>loopOpen(b.dataset.id,b.dataset.part,b.dataset.then,b.dataset.on,b.dataset.asked),'loop-do':loopShown,'loop-open':loopShown,'loop-next':()=>loopNext(),'loop-had':loopHad,'loop-pick':loopPick,'loop-tap':loopTap,'loop-talk':b=>startTalk(b.dataset.id)});
