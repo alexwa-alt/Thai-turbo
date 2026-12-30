@@ -20,6 +20,7 @@ The game runs as a Claude artifact. Conversations and online saving need Claude,
 
 - **Three storylines:** a housewarming that keeps going wrong, a road trip upcountry, then a neighbour’s new café, which opens in three parts a few days apart (or straight away, if you like).
 - **A side quest, whenever you like:** meeting your partner’s family over Saturday lunch. You type your partner’s name and choose a man, a woman or neither, and the story follows.
+- **Nine Grammar Quests:** short stories that each teach one way of building a sentence, such as asking “where” or saying how many. They have a suggested order, and you can open any of them at any time.
 - **31 places** to visit, with words to meet, people to talk to and small jobs to do.
 - **Thai script, one symbol at a time:** 65 symbols, the last eleven only to recognise. Words turn into Thai in the subtitles once you know their symbols.
 - **With friends, if you want:** one weekly goal between you, counted in days, and voice notes to listen to and guess.
