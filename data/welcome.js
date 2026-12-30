@@ -17,7 +17,7 @@ self.WELCOME={needs:{
 talks:{
 coffee:{title:'Order a coffee',page:'Order a coffee in Thai',friend:'And one for a friend',again:'Order another coffee',who:'beem',place:'cafe',end:'You’ve just ordered in Thai.',
  other:'He’s offering you something else.',all:'That’s all he makes. Which will it be?',allTip:'The name and khráb. That’s a whole order.',
- want:w=>`a ${w.hot?'hot':'iced'} coffee, ${w.sweet?'sweet':'not sweet'}, ${w.cake?'with':'without'} cake`,lead:w=>`Now one for your friend: <b>${w}</b>.`,miss:(got,w)=>`That gets you ${got}. Your friend wants ${w}.`,
+ want:w=>`${w.hot?'a hot':'an iced'} coffee, ${w.sweet?'sweet':'not sweet'}, ${w.cake?'with':'without'} cake`,lead:w=>`Now one for your friend: <b>${w}</b>.`,miss:(got,w)=>`That gets you ${got}. Your friend wants ${w}.`,
  offers:[{id:'coffee',ask:L('กาแฟไหมครับ','gaa-fae mái khráb?','Coffee?'),me:L('กาแฟครับ','gaa-fae khráb','Coffee, please.')},
   {id:'tea',ask:L('ชาไหมครับ','chaa mái khráb?','Tea?'),me:L('ชาครับ','chaa khráb','Tea, please.')},
   {id:'cocoa',ask:L('โกโก้ไหมครับ','goh-gôh mái khráb?','Cocoa?'),me:L('โกโก้ครับ','goh-gôh khráb','Cocoa, please.')}],

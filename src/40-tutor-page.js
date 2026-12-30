@@ -34,7 +34,7 @@ function ttWalk(v,c,note){
  for(const k in v)if(k!=='th'&&k!=='rom'&&k!=='gone'&&!(set&&k==='lines')&&(typeof v[k]==='object'||String(v[k]).includes('|')))ttWalk(v[k],{top:c.top,at,en:v.want||'',id:BY[k]?k:c.id},note)}
 const ttWords=v=>Array.isArray(v)&&v.length>0&&v.some(Array.isArray)&&v.every(x=>Array.isArray(x)?isThai(x[0])&&isRom(x[1]):typeof x==='string'&&!/[\p{L}\p{M}]/u.test(x));
 const ttJoin=(l,k)=>l.map(x=>Array.isArray(x)?(k?' ':'')+x[k]:k?x:' ').join('').trim();
-const ttTop=k=>k==='quests'?'Grammar Quests':k==='exchanges'?'People in the background':k==='easy'?'Easy conversations':k==='patternLines'?'How sentences work':k==='chapters'?'Stories to read':k==='ex'?'An example sentence':(FEATS.find(f=>f.id===k)||FEATS.find(f=>k.startsWith(f.id)||f.id.slice(0,5)===k.slice(0,5)))?.title||'Extra practice';
+const ttTop=k=>k==='quests'?'Grammar Quests':k==='exchanges'?'People in the background':k==='easy'||k==='begin'?'Easy conversations':k==='patternLines'?'How sentences work':k==='chapters'?'Stories to read':k==='ex'?'An example sentence':(FEATS.find(f=>f.id===k)||FEATS.find(f=>k.startsWith(f.id)||f.id.slice(0,5)===k.slice(0,5)))?.title||'Extra practice';
 const TT_SKIP=new Set(['checked','fixes','alike','pairCheck','tutorAsk','patterns']);
 const wordAt=w=>w.mine?'A word you saved':w.set?`Everyday words: ${w.set}`:w.isNew?`Words to meet ${placeAt(w.place)}`:'Starter words';
 // Map of Thai -> {th,rom,en,at,say,w,n}. n: 0 marked “Not checked yet” in the game, 1 said by people in the stories, 2 word lists, 3 meanings of tapped words
@@ -53,6 +53,7 @@ function ttSoon(m){const out=new Set(),put=th=>{if(m.has(th))out.add(th)},of={};
  const ep=e=>{if(!e)return;put(e.intro?.th);for(const s of e.steps){if(s.t==='meet')left(s.place,s.n).forEach(w=>wordUp(w));if(s.t==='talk'){const t=talkOf(s.id);put(t.open.th);t.words.forEach(w=>wordUp(BY[w]))}}put(e.outro?.th)};
  for(const t of Object.values(S.tutor))if(!t.gone)put(ttSource(t.th,m)); // what the player asked about
  const pats=hard=>{for(const p of MORE.patternLines||[])if(p.lv>2===hard)p.lines.forEach(l=>put(l.th))};
+ for(const b of Object.values(MORE.begin)){for(const t of b.t)[t.q,t.yes,t.no].forEach(l=>put(l.th));b.extra.forEach(l=>put(l.th))}
  for(const r of Object.values(MORE.easy))[r.a,r.v,r.b].forEach(l=>put(l.th));pats(false); // beginners can't spot a mistake, so what they are taught comes next
  const x=TALE(),e=S.st[x?.id]?.e||0;for(const y of x?.eps.slice(e,e+2)||[])y.village?QUESTS.slice(S.q.q,S.q.q+2).forEach(ep):ep(y);
  const seen={};for(const id in S.seen)for(const p in S.seen[id])seen[p]=1;const spots=[...new Set([S.set.last,...Object.keys(seen)])].filter(p=>PLACES.some(x=>x.id===p)||p==='common');

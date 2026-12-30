@@ -13,7 +13,7 @@ function paintHunt(){const el=$('#hunt');if(!hunt){if(!$('#sheet').open)bend=0;e
 function item(id){const w=BY[id];if(!hunt){say(w.th);return toast(`${w.rom}: ${w.en}`)}
  const t=hunt.ids[hunt.i];if(id!==t){hunt.miss++;say(w.th);return toast(`That’s ${w.rom}: ${w.en}. Keep looking.`)}
  const clean=!hunt.miss&&!hunt.help&&!hunt.heard;tried(clean);if(clean){hunt.got++;reward(2);const k=id+'.hear';if(S.cards[k]&&S.cards[k].due<=now())grade(k,R.Good)}
- toast(`Yes! ${w.rom}: ${w.en}`);if(known(id))expose(id,hunt.p);else if(w.isNew)introduce(w,hunt.p);hunt.i++;hunt.miss=hunt.help=hunt.heard=0;const h=hunt;const end=h.i>=h.ids.length;if(end)hunt=null;progress('hunt',h.p);
+ toast(`Yes! ${w.rom}: ${w.en}`);if(known(id))expose(id,hunt.p);else if(w.isNew&&!gets('taught'))introduce(w,hunt.p);hunt.i++;hunt.miss=hunt.help=hunt.heard=0;const h=hunt;const end=h.i>=h.ids.length;if(end)hunt=null;progress('hunt',h.p);
  if(!end){save();render();return setTimeout(huntSay,500)}
  mark('hunt',h.p);if(h.src==='errand'){day().e_hunt=1;reward(15)}save();render();sheet('done','Found them all',`<ul class="tally"><li><strong>${h.got}/${h.ids.length}</strong> found first time</li><li><strong>${h.got*2+(h.src==='errand'?15:0)}</strong> coins earned</li></ul>${qFoot()}`)}
 
@@ -67,8 +67,13 @@ function giveOrder(){const o=ord,w=Object.fromEntries(o.want.map(x=>[x.g.id,x.n]
 function rota(list,salt){const len=list.length,n=Math.round(Date.parse(today()+'T00:00:00Z')/DAY),turn=Math.floor(n/len);
  const order=t=>{let x=(t*7919+salt*104729+1)>>>0;const rnd=()=>{x=(x+0x6D2B79F5)>>>0;let r=Math.imul(x^x>>>15,1|x);r^=r+Math.imul(r^r>>>7,61|r);return ((r^r>>>14)>>>0)/4294967296},o=list.map((_,i)=>i);for(let i=len-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o};
  const o=order(turn);if(len>2&&o[0]===order(turn-1)[len-1])[o[0],o[1]]=[o[1],o[0]];return list[o[n%len]]} // the first of a new round is never yesterday's
-function errands(){const pick=rota,c=day();
- const who=pick(Object.keys(PEOPLE).filter(p=>SELLS[p]&&p!=='daeng'&&PEOPLE[p].place!=='newcafe'),2),p=pick(PLACES.filter(p=>p.id!=='farm'&&!p.story),5).id,free=TALKS.filter(openTalk),t0=pick(free,8),t=t0.id===qStep()?.id?free[(free.indexOf(t0)+1)%free.length]:t0;
+// For a beginner: places where they know three of the words, or else the first of the places picked for them, and conversations no harder than they're ready for
+const beginStep=()=>{const n=wordsMet();return n<20?1:n<40?2:n<80?3:4};
+function errandsAt(){const l=PLACES.filter(p=>p.id!=='farm'&&!p.story);if(!gentle())return {places:l,talks:TALKS.filter(openTalk),who:()=>true};
+ const met=l.filter(p=>thingsIn(p.id).filter(x=>known(x[0])).length>2),go=l.filter(p=>welNeed().next.includes(p.id)),at=new Set([...met,...go].map(p=>p.id)),B=self.MORE?.begin;
+ return {places:met.length?met:go,talks:TALKS.filter(t=>openTalk(t)&&(B?B[t.id].step<=beginStep()&&(at.has(talkAt(t))||t.story):at.has(talkAt(t)))),who:p=>at.has(PEOPLE[p].place)}}
+function errands(){const pick=rota,c=day(),E=errandsAt();
+ const who=pick((l=>l.some(E.who)?l.filter(E.who):l)(Object.keys(PEOPLE).filter(p=>SELLS[p]&&p!=='daeng'&&PEOPLE[p].place!=='newcafe')),2),p=pick(E.places,5).id,free=E.talks,t0=pick(free,8),t=t0.id===qStep()?.id?free[(free.indexOf(t0)+1)%free.length]:t0;
  return [{k:'order',who,text:`Fill three orders for ${PEOPLE[who].name}${gets('once')?', hearing each one once':''}`,done:c.e_order},{k:'hunt',who:Object.keys(PEOPLE).find(x=>PEOPLE[x].place===p),p,text:`Find ${COUNT[gets('hunt')]} things ${placeAt(p)}`,done:c.e_hunt},{k:'talk',who:t.who,t:t.id,text:`Have a chat: ${t.title}`,done:c.talk}]}
 function errandSheet(){sheet('errands','Daily challenges',`<p class="lead">Each one earns coins. New ones arrive tomorrow.</p><div class="talks">${errands().map((e,i)=>`<button data-act="errand" data-i="${i}" class="${e.done?'yes':''}">${FACE(e.who)}<span><strong>${esc(e.text)}</strong><small>${e.done?'Done today. You can repeat it.':e.k==='talk'?'20 coins or more':'15 coins, plus tips'}</small></span></button>`).join('')}</div>`)}
 function errandGo(i){const e=errands()[i],lv=level(),src=e.done?'extra':'errand';if(e.k==='order')return startOrders(e.who,lv,3,src);if(e.k==='hunt')return startHunt(e.p,gets('hunt'),src);travel(PEOPLE[e.who].place);startTalk(e.t)}

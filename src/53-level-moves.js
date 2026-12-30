@@ -2,7 +2,8 @@
 // The game never changes your level by itself. It keeps the answers you gave at this level, right first time or not, and offers a move.
 // Saved: moves.s3 is speaking level 3, moves.r2 reading level 2: {from: when you started at it, l:[one row per day and device {k, d, r:'1101…'}]}.
 // moves: {at: when you last answered a suggestion, wait: days to leave you alone, no: {'s+':1}}. moves.left: {n: conversations in a row closed early, at: the last one}.
-const MOVE={up:.85,down:.6,enough:40,days:3,last:30,week:7,no:14,left:2};
+// words: how many words somebody should have met before level 2, and before level 3, is suggested
+const MOVE={words:[0,80,250,0,0],up:.85,down:.6,enough:40,days:3,last:30,week:7,no:14,left:2};
 const mvKey=k=>`moves.${k}${k==='s'?spLevel():rdLevel()}`;
 const mvRows=k=>{const x=keep(mvKey(k)),f=(x.from||0).toString(36);return (x.l||[]).filter(r=>r.k.endsWith('.'+f))};
 // ok: right first time. kind: s for speaking and listening, r for reading. Turns made easier or harder don't count.
@@ -14,7 +15,7 @@ function leftEarly(c){if(!c||c.done||c.bend||keep('moves.left').at===c.at)return
 // What to suggest now, or nothing
 function moveFor(){const m=keep('moves');if(!on('moves')||!S.set.lvl||firstOn()||m.at&&now()-m.at<(m.wait||MOVE.week)*DAY)return null;
  for(const k of ['s','r']){if(k==='r'&&!S.set.rd)continue;const lv=k==='s'?spLevel():rdLevel(),rows=mvRows(k),all=rows.map(r=>r.r).join(''),end=all.slice(-MOVE.last),no=m.no||{};
-  const low=k==='r'?2:1,ready=k==='s'||lv===2&&LETTERS.filter(l=>knows(l.c)).length>=24||lv>2&&LETTERS.every(l=>knows(l.c));
+  const low=k==='r'?2:1,ready=k==='s'?wordsMet()>=MOVE.words[lv]:lv===2&&LETTERS.filter(l=>knows(l.c)).length>=24||lv>2&&LETTERS.every(l=>knows(l.c));
   if(lv>low&&!no[k+'-']&&(end.length===MOVE.last&&ratio(end)<MOVE.down||k==='s'&&(keep('moves.left').n||0)>=MOVE.left))return {k,to:lv-1,d:'-'};
   if(lv<5&&(k==='s'||lv>1)&&ready&&!no[k+'+']&&all.length>=MOVE.enough&&new Set(rows.map(r=>r.d)).size>=MOVE.days&&ratio(all)>=MOVE.up)return {k,to:lv+1,d:'+'}}
  return null}

@@ -46,7 +46,7 @@ const DOCK=$('#dock');
 function paintDaily(){const d=due().length,li=nextLetter(),L=LETTERS[li],e=errands(),n=e.filter(x=>x.done).length,slot=place==='home'?$('#home .daily'):$('main');if(!slot)return DOCK.remove();
  if(DOCK.parentNode!==slot)place==='home'?slot.append(DOCK):slot.insertBefore(DOCK,$('#sync'));
  const b=(a,i,t,s,off)=>`<button data-act="${a}" ${off?'disabled':''}>${ICON[i]}<span><strong>${t}</strong><small>${s}</small></span></button>`;
- DOCK.hidden=!!hunt;put(DOCK,`<h3>Every day</h3><div class="days">${b('water','review','Review your words',d&&beenAway()?'Welcome back. One short round is plenty':d>SESSION?`A round of ${SESSION} is ready`:d?`${d} due now`:nextDue(),!d)}${L&&reads('lessons')?b('letter-next','read','Learn to read Thai',`Symbol ${li+1} of ${LETTERS.length}`):''}${b('errands','star','Daily challenges',n===e.length?'All done today':`${n} of ${e.length} done, for coins`)}${place==='home'?tryTile():FEATS.some(f=>f.start&&on(f.id))?b('practice','ear','Extra practice','Listening, reading and small talk'):''}</div>${L&&!reads('script')?'<p class="later"><button class="link" data-act="read-begin">Start learning to read Thai</button></p>':''}`)}
+ DOCK.hidden=!!hunt;put(DOCK,`<h3>Every day</h3><div class="days">${b('water','review','Review your words',gentle()&&reviewedEnough()?'That’s enough for today':d&&beenAway()?'Welcome back. One short round is plenty':d>SESSION?`A round of ${SESSION} is ready`:d?`${d} due now`:nextDue(),!d)}${L&&reads('lessons')?b('letter-next','read','Learn to read Thai',`Symbol ${li+1} of ${LETTERS.length}`):''}${b('errands','star','Daily challenges',n===e.length?'All done today':`${n} of ${e.length} done, for coins`)}${place==='home'?tryTile():FEATS.some(f=>f.start&&on(f.id))?b('practice','ear','Extra practice','Listening, reading and small talk'):''}</div>${L&&!reads('script')?'<p class="later"><button class="link" data-act="read-begin">Start learning to read Thai</button></p>':''}`)}
 // Everything you look up or set up.
 function menu(){const u=unsorted().length,nw=notesNew().length,li=nextLetter(),tl=Object.values(S.tutor).filter(x=>!x.gone).length,met=allWords().filter(w=>known(w.id)).length,sm=similarAt().length;
  const r=(a,t,s,id)=>`<button data-act="${a}"${id?` data-id="${id}"`:''}><strong>${t}</strong><small>${s}</small></button>`;
@@ -64,4 +64,4 @@ const ICON={review:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 1 7.5 4L22 4
 
 
 /* ---------- quests ---------- */
-const quest=()=>QUESTS[S.q.q]||null, qStep=()=>quest()?.steps[S.q.s]||null;
+const quest=()=>QUESTS[S.q.q]||null, qStep=()=>{const l=quest()?.steps;return l&&stepFor(l[S.q.s],l)||null};

@@ -84,6 +84,8 @@ async function connect(){
    if(!first||d)syncNote='Saved to your Claude account';paintSync()};listen()
  }catch{settle1()}}
 const day=()=>S.days[today()]??={};
+// A beginner's day has room for one full round of reviews
+const reviewedEnough=()=>(day().rev||0)>=SESSION;
 const bump=(k,n=1)=>{day()[k]=(day()[k]||0)+n};
 const coins=()=>S.earn-S.spent;
 

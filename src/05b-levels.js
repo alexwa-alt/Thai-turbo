@@ -12,6 +12,7 @@ const GETS={ //    1 2 3 4 5
  starters:        [0,0,1,1,1], // knows the common words kept for reading practice
  sorts:           [0,1,1,1,1], // is asked which starter words are known already
  meet:            [3,4,9,9,9], // new words at a time, at most
+ taught:          [1,0,0,0,0], // conversations ask only for words taught just before, and nothing joins your reviews without being taught (src/52, src/08, src/09)
  picture:         [1,1,0,0,0], // a picture beside a new word, where there is one
  hearFirst:       [1,0,0,0,0], // may hear a word before saying it from memory
  hunt:            [3,4,5,5,5], // things to find in a daily challenge or on a visit
@@ -52,6 +53,8 @@ const usual=n=>GETS.rate[n-1]||.85, voiceRate=()=>bend&&S.set.rate===usual(spLev
 const COUNT=['','one','two','three','four','five'];
 // Extras that are hard going for somebody with no Thai yet. They stay open to everyone, with a word of warning, and aren't suggested.
 const FROM2=new Set(['fast','small','formal','tell','mission','walk','lessons','who','cafe','inlaws','together','gaps','read','friends']);
+// A beginner's page suggests only what fits, whatever the turn in hand is set to.
+const gentle=()=>!!GETS.taught[spLevel()-1], wordsMet=()=>WORDS.filter(w=>known(w.id)).length;
 const tooSoon=id=>spLevel()<2&&FROM2.has(id);
 // Each level: its name, what you would say about yourself, a line you could say at that level, and what Claude is told.
 const SPEAKS=[

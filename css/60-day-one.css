@@ -1,0 +1,6 @@
+/* day one: the spellings, two phrases and the numbers (src/60-day-one.js) */
+.meet-l{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:8px 0 0}
+.ears{list-style:none;padding:0;margin:0 0 14px}.ears li{display:grid;grid-template-columns:auto minmax(84px,1fr) 74px minmax(0,1.6fr);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.ears.two li{grid-template-columns:auto minmax(84px,1fr) minmax(0,2fr)}.ears em{font-style:normal;font-size:15px;line-height:1.35}.ears small,#eartry .opts small{display:block}.ears .tn-curve{height:36px}
+@media (max-width:560px){.ears li{grid-template-columns:auto minmax(0,1fr) 90px}.ears.two li{grid-template-columns:auto minmax(0,1fr)}.ears em{grid-column:2/-1;margin-top:-6px}}
+.ears-q{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 14px}.nums button{display:grid;gap:2px;justify-items:center;padding:10px 4px}.nums b{font-size:26px;line-height:1.1}.nums span{font-size:15px}.nums-big{font-size:64px;font-weight:700;line-height:1.1;text-align:center}

@@ -23,6 +23,12 @@ EXTRA['show-line']=b=>{shownLine=b.dataset.th;b.nextElementSibling.hidden=false;
 let EXS=null;
 function company(w,k){if(!on('mix')||!self.MORE?.ex)return w;if(!EXS){EXS={};for(const r of MORE.ex.flatMap(glossRows))(EXS[r[0]]??=[]).push(r)}
  const l=[...(w.ex?[0]:[]),...(EXS[w.id]||[])],x=l[(S.cards[k]?.reps||0)%l.length];if(!x)return w;let [,ex,exr,exe]=x;if(S.set.me==='f')[ex,exr]=asShe(ex,exr);return {...w,ex,exr,exe,draft:1}}
+// For a beginner, an example short enough to take in: a line from the first conversations with the word in it, if it's shorter than the word's own
+let shorts=null;
+function shortEx(w){const n=x=>x?x.split(' ').filter(r=>!/^kh(ráb|[âá])/.test(r)).length:99;if(!self.MORE?.begin||n(w.exr)<4||w.extra)return w;
+ shorts??=Object.values(MORE.begin).flatMap(b=>b.t.flatMap(t=>[t.yes,t.no,t.q])).filter(l=>n(l.rom)>1);
+ const l=shorts.filter(l=>` ${l.rom.replace(/[.,?]/g,'')} `.normalize('NFC').includes(` ${w.rom.normalize('NFC')} `)&&l.th.includes(w.th)&&n(l.rom)<n(w.exr)).sort((a,b)=>n(a.rom)-n(b.rom))[0];if(!l)return w;
+ const s=/k(hâ|há)\b/.test(l.rom)?l:asHer(l);return {...w,ex:s.th,exr:s.rom,exe:l.en}}
 const exBox=w=>w.ex?`<div class="ex">${spk(w.ex)}<div>${tapLine({th:w.ex,rom:w.exr,en:w.exe})}${esc(w.exe)}${w.draft?`<br>${unsure({th:w.ex,rom:w.exr,en:w.exe})}`:''}</div></div>`:'';
 
 // Plenty waiting for review? Offered once a day, before new words.

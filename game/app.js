@@ -17,7 +17,7 @@ self.WELCOME={needs:{
 talks:{
 coffee:{title:'Order a coffee',page:'Order a coffee in Thai',friend:'And one for a friend',again:'Order another coffee',who:'beem',place:'cafe',end:'You’ve just ordered in Thai.',
  other:'He’s offering you something else.',all:'That’s all he makes. Which will it be?',allTip:'The name and khráb. That’s a whole order.',
- want:w=>`a ${w.hot?'hot':'iced'} coffee, ${w.sweet?'sweet':'not sweet'}, ${w.cake?'with':'without'} cake`,lead:w=>`Now one for your friend: <b>${w}</b>.`,miss:(got,w)=>`That gets you ${got}. Your friend wants ${w}.`,
+ want:w=>`${w.hot?'a hot':'an iced'} coffee, ${w.sweet?'sweet':'not sweet'}, ${w.cake?'with':'without'} cake`,lead:w=>`Now one for your friend: <b>${w}</b>.`,miss:(got,w)=>`That gets you ${got}. Your friend wants ${w}.`,
  offers:[{id:'coffee',ask:L('กาแฟไหมครับ','gaa-fae mái khráb?','Coffee?'),me:L('กาแฟครับ','gaa-fae khráb','Coffee, please.')},
   {id:'tea',ask:L('ชาไหมครับ','chaa mái khráb?','Tea?'),me:L('ชาครับ','chaa khráb','Tea, please.')},
   {id:'cocoa',ask:L('โกโก้ไหมครับ','goh-gôh mái khráb?','Cocoa?'),me:L('โกโก้ครับ','goh-gôh khráb','Cocoa, please.')}],
@@ -191,6 +191,8 @@ async function connect(){
    if(!first||d)syncNote='Saved to your Claude account';paintSync()};listen()
  }catch{settle1()}}
 const day=()=>S.days[today()]??={};
+// A beginner's day has room for one full round of reviews
+const reviewedEnough=()=>(day().rev||0)>=SESSION;
 const bump=(k,n=1)=>{day()[k]=(day()[k]||0)+n};
 const coins=()=>S.earn-S.spent;
 
@@ -287,6 +289,7 @@ const GETS={ //    1 2 3 4 5
  starters:        [0,0,1,1,1], // knows the common words kept for reading practice
  sorts:           [0,1,1,1,1], // is asked which starter words are known already
  meet:            [3,4,9,9,9], // new words at a time, at most
+ taught:          [1,0,0,0,0], // conversations ask only for words taught just before, and nothing joins your reviews without being taught (src/52, src/08, src/09)
  picture:         [1,1,0,0,0], // a picture beside a new word, where there is one
  hearFirst:       [1,0,0,0,0], // may hear a word before saying it from memory
  hunt:            [3,4,5,5,5], // things to find in a daily challenge or on a visit
@@ -327,6 +330,8 @@ const usual=n=>GETS.rate[n-1]||.85, voiceRate=()=>bend&&S.set.rate===usual(spLev
 const COUNT=['','one','two','three','four','five'];
 // Extras that are hard going for somebody with no Thai yet. They stay open to everyone, with a word of warning, and aren't suggested.
 const FROM2=new Set(['fast','small','formal','tell','mission','walk','lessons','who','cafe','inlaws','together','gaps','read','friends']);
+// A beginner's page suggests only what fits, whatever the turn in hand is set to.
+const gentle=()=>!!GETS.taught[spLevel()-1], wordsMet=()=>WORDS.filter(w=>known(w.id)).length;
 const tooSoon=id=>spLevel()<2&&FROM2.has(id);
 // Each level: its name, what you would say about yourself, a line you could say at that level, and what Claude is told.
 const SPEAKS=[
@@ -387,7 +392,7 @@ const DOCK=$('#dock');
 function paintDaily(){const d=due().length,li=nextLetter(),L=LETTERS[li],e=errands(),n=e.filter(x=>x.done).length,slot=place==='home'?$('#home .daily'):$('main');if(!slot)return DOCK.remove();
  if(DOCK.parentNode!==slot)place==='home'?slot.append(DOCK):slot.insertBefore(DOCK,$('#sync'));
  const b=(a,i,t,s,off)=>`<button data-act="${a}" ${off?'disabled':''}>${ICON[i]}<span><strong>${t}</strong><small>${s}</small></span></button>`;
- DOCK.hidden=!!hunt;put(DOCK,`<h3>Every day</h3><div class="days">${b('water','review','Review your words',d&&beenAway()?'Welcome back. One short round is plenty':d>SESSION?`A round of ${SESSION} is ready`:d?`${d} due now`:nextDue(),!d)}${L&&reads('lessons')?b('letter-next','read','Learn to read Thai',`Symbol ${li+1} of ${LETTERS.length}`):''}${b('errands','star','Daily challenges',n===e.length?'All done today':`${n} of ${e.length} done, for coins`)}${place==='home'?tryTile():FEATS.some(f=>f.start&&on(f.id))?b('practice','ear','Extra practice','Listening, reading and small talk'):''}</div>${L&&!reads('script')?'<p class="later"><button class="link" data-act="read-begin">Start learning to read Thai</button></p>':''}`)}
+ DOCK.hidden=!!hunt;put(DOCK,`<h3>Every day</h3><div class="days">${b('water','review','Review your words',gentle()&&reviewedEnough()?'That’s enough for today':d&&beenAway()?'Welcome back. One short round is plenty':d>SESSION?`A round of ${SESSION} is ready`:d?`${d} due now`:nextDue(),!d)}${L&&reads('lessons')?b('letter-next','read','Learn to read Thai',`Symbol ${li+1} of ${LETTERS.length}`):''}${b('errands','star','Daily challenges',n===e.length?'All done today':`${n} of ${e.length} done, for coins`)}${place==='home'?tryTile():FEATS.some(f=>f.start&&on(f.id))?b('practice','ear','Extra practice','Listening, reading and small talk'):''}</div>${L&&!reads('script')?'<p class="later"><button class="link" data-act="read-begin">Start learning to read Thai</button></p>':''}`)}
 // Everything you look up or set up.
 function menu(){const u=unsorted().length,nw=notesNew().length,li=nextLetter(),tl=Object.values(S.tutor).filter(x=>!x.gone).length,met=allWords().filter(w=>known(w.id)).length,sm=similarAt().length;
  const r=(a,t,s,id)=>`<button data-act="${a}"${id?` data-id="${id}"`:''}><strong>${t}</strong><small>${s}</small></button>`;
@@ -405,7 +410,7 @@ const ICON={review:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 1 7.5 4L22 4
 
 
 /* ---------- quests ---------- */
-const quest=()=>QUESTS[S.q.q]||null, qStep=()=>quest()?.steps[S.q.s]||null;
+const quest=()=>QUESTS[S.q.q]||null, qStep=()=>{const l=quest()?.steps;return l&&stepFor(l[S.q.s],l)||null};
 /* ---------- extra activities: each can be switched off alone, and brings its own screens and cards ---------- */
 // To add one, call feature({...}) from a file of its own (src/2x-name.js):
 //   id, title, sub (text or a function), group   how it is listed under Extra practice. Without a group it isn't listed there
@@ -427,7 +432,8 @@ const keep=k=>S.x[k]||{}, setKeep=(k,o)=>{S.x[k]={...S.x[k],...o,t:now()};save()
 // New Thai carries this mark until it is listed in data/checked.js. One tap puts it on the tutor list.
 // A line counts as checked in both ways of speaking, and at once if the tutor has just said so on this device (src/40).
 let okd=null;const checked=th=>{const l=self.MORE?.checked;if(!l)return false;if(okd?.n!==l.length||okd.l!==l)okd={l,n:l.length,s:new Set(l.flatMap(t=>[t,asShe(t,'')[0],asShe(t,'phǒm')[0]]))};return okd.s.has(th)};
-const unsure=l=>!l||checked(l.th)||tutorSays(l.th)==='ok'?'':tutorSays(l.th)==='fix'?'<span class="unchk">Your tutor has a better version</span>':Object.values(S.tutor).some(x=>!x.gone&&x.th===l.th)?'<span class="unchk">On your tutor list</span>':`<button class="unchk" data-act="flag" data-th="${esc(l.th)}" data-rom="${esc(l.rom)}" data-en="${esc(l.en)}">Not checked yet</button>`;
+// A beginner can't judge the Thai, so they're told once that it's a draft (src/59 and src/52) rather than beside every line.
+const unsure=l=>!l||checked(l.th)||tutorSays(l.th)==='ok'?'':tutorSays(l.th)==='fix'?'<span class="unchk">Your tutor has a better version</span>':Object.values(S.tutor).some(x=>!x.gone&&x.th===l.th)?'<span class="unchk">On your tutor list</span>':gentle()?'':`<button class="unchk" data-act="flag" data-th="${esc(l.th)}" data-rom="${esc(l.rom)}" data-en="${esc(l.en)}">Not checked yet</button>`;
 Object.assign(EXTRA,{flag:b=>{addTutor(b.dataset);b.outerHTML='<span class="unchk">On your tutor list</span>'},
  practice:()=>practice(),'visit-more':()=>practice(place),feat:async b=>{const f=FEATS.find(f=>f.id===b.dataset.id),p=b.dataset.p,wait=!self.MORE;try{if(wait)sheet('wait',f.title,'<p class="lead">Fetching it…</p>');await more();if(wait&&screen!=='wait')return;if(f.start)setKeep('try',{[f.id]:now()});p?f.startHere(p):f.start()}catch(e){if(wait&&screen!=='wait')return;sheet('wait',f.title,`<p class="err" role="alert">That didn’t load. Check your connection and try again.</p><button class="go" data-act="feat" data-id="${f.id}"${p?` data-p="${p}"`:''}>Try again</button>`)}},
  try:b=>EXTRA.feat({dataset:{id:b.dataset.f}}),
@@ -486,6 +492,12 @@ EXTRA['show-line']=b=>{shownLine=b.dataset.th;b.nextElementSibling.hidden=false;
 let EXS=null;
 function company(w,k){if(!on('mix')||!self.MORE?.ex)return w;if(!EXS){EXS={};for(const r of MORE.ex.flatMap(glossRows))(EXS[r[0]]??=[]).push(r)}
  const l=[...(w.ex?[0]:[]),...(EXS[w.id]||[])],x=l[(S.cards[k]?.reps||0)%l.length];if(!x)return w;let [,ex,exr,exe]=x;if(S.set.me==='f')[ex,exr]=asShe(ex,exr);return {...w,ex,exr,exe,draft:1}}
+// For a beginner, an example short enough to take in: a line from the first conversations with the word in it, if it's shorter than the word's own
+let shorts=null;
+function shortEx(w){const n=x=>x?x.split(' ').filter(r=>!/^kh(ráb|[âá])/.test(r)).length:99;if(!self.MORE?.begin||n(w.exr)<4||w.extra)return w;
+ shorts??=Object.values(MORE.begin).flatMap(b=>b.t.flatMap(t=>[t.yes,t.no,t.q])).filter(l=>n(l.rom)>1);
+ const l=shorts.filter(l=>` ${l.rom.replace(/[.,?]/g,'')} `.normalize('NFC').includes(` ${w.rom.normalize('NFC')} `)&&l.th.includes(w.th)&&n(l.rom)<n(w.exr)).sort((a,b)=>n(a.rom)-n(b.rom))[0];if(!l)return w;
+ const s=/k(hâ|há)\b/.test(l.rom)?l:asHer(l);return {...w,ex:s.th,exr:s.rom,exe:l.en}}
 const exBox=w=>w.ex?`<div class="ex">${spk(w.ex)}<div>${tapLine({th:w.ex,rom:w.exr,en:w.exe})}${esc(w.exe)}${w.draft?`<br>${unsure({th:w.ex,rom:w.exr,en:w.exe})}`:''}</div></div>`:'';
 
 // Plenty waiting for review? Offered once a day, before new words.
@@ -545,17 +557,23 @@ const level=()=>{const n=WORDS.filter(w=>known(w.id)).length;return S.q.q>6||n>1
 const placeName=id=>id==='farm'?'farm':id==='common'?'everyday words':PLACES.find(p=>p.id===id).name.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase());
 const placeAt=id=>id==='common'?'among the everyday words':PLACES.find(p=>p.id===id).at||(id==='farm'?'on the farm':`at the ${placeName(id)}`);
 const need=s=>s.n||1;
-const stepText=s=>STEPS[s.t]?STEPS[s.t].text(s):s.t==='meet'?`Learn ${s.n} ${s.n===1?'word':'words'} for the ${placeName(s.place).replace(/^your /,'')}`:s.t==='hunt'?`Find ${s.n} things ${placeAt(s.place)}`:s.t==='talk'?`Talk to ${PEOPLE[TALKS.find(t=>t.id===s.id).who].name}: ${TALKS.find(t=>t.id===s.id).goal}`:s.t==='order'?`Fill ${s.n} orders for ${PEOPLE[s.who].name}`:s.t==='letter'?`Learn one Thai symbol${reads('script')?'':' (left out while you aren’t learning script)'}`:s.t==='where'?`Listen, and find lost things ${placeAt(s.place)}`:s.t==='fault'?`Say what’s broken ${placeAt(s.place)}`:s.t==='shop'?'Buy something for your flat':`Review ${s.n} words`;
+// For a beginner, a step that teaches words before a conversation teaches the ones that conversation needs, and nothing else (data/easy_first.js). Until those have been fetched, nothing counts as done.
+const stepFor=(s,all)=>{if(s?.t!=='meet'||!gentle())return s;const t=all.slice(all.indexOf(s)+1).find(x=>x.t==='talk');if(!t)return s;const ids=self.MORE?.begin?.[t.id]?.learn;return ids?{...s,n:ids.length,ids,talk:t.id}:{...s,wait:1}};
+// How far such a step has got. The first words of a place count even where they belong to another place too.
+const metFor=s=>s.wait?0:s.ids?s.ids.filter(known).length:metIn(s.place)+(spLevel()<3?(WELCOME.first[s.place]?.ids||[]).filter(id=>known(id)&&!inPlace(BY[id],s.place)).length:0);
+async function meetStep(s,left){if(s.wait){sheet('wait','New words','<p class="lead">Fetching them…</p>');try{await more();if(screen!=='wait')return;closeSheet();return taleStarted()&&!taleEp().village?storyGo():questGo()}catch{if(screen==='wait')sheet('wait','New words','<p class="err" role="alert">That didn’t load. Check your connection and try again.</p>')}return}
+ if(!s.ids)return startMeet(s.place,left);travel(s.place);const q=s.ids.filter(id=>!known(id)).slice(0,left).map(word);if(!q.length)return;meet={q,i:0,p:s.place,plain:1};meetCard()}
+const stepText=s=>STEPS[s.t]?STEPS[s.t].text(s):s.t==='meet'?`Learn ${s.n} ${s.n===1?'word':'words'} for ${s.talk?`your talk with ${PEOPLE[talkOf(s.talk).who].name}`:`the ${placeName(s.place).replace(/^your /,'')}`}`:s.t==='hunt'?`Find ${s.n} things ${placeAt(s.place)}`:s.t==='talk'?`Talk to ${PEOPLE[TALKS.find(t=>t.id===s.id).who].name}: ${TALKS.find(t=>t.id===s.id).goal}`:s.t==='order'?`Fill ${s.n} orders for ${PEOPLE[s.who].name}`:s.t==='letter'?`Learn one Thai symbol${reads('script')?'':' (left out while you aren’t learning script)'}`:s.t==='where'?`Listen, and find lost things ${placeAt(s.place)}`:s.t==='fault'?`Say what’s broken ${placeAt(s.place)}`:s.t==='shop'?'Buy something for your flat':`Review ${s.n} words`;
 const stepVerb={meet:'Meet the words',hunt:'Start looking',talk:'Start talking',order:'Take the orders',letter:'Learn a symbol',water:'Start reviewing',where:'Start listening',fault:'Take a look',shop:'Go shopping',words:'Meet the words',scene:'Choose what to say',read:'Open the notebook'};
 let qNews='';
 // Done before the quest asked for it? Two people take orders on the farm, so there it has to have been the right one.
 const early=s=>{if(s.t==='talk')return chatsHad(S.talks[s.id])>0;if(s.t==='hunt')return ever('hunt',s.place);if(s.t!=='order')return false;const p=PEOPLE[s.who].place;return ever('o_'+s.who,p)||Object.keys(SELLS).filter(w=>PEOPLE[w].place===p).length===1&&ever('order',p)};
 // Some steps may already be satisfied when you reach them, such as words met earlier.
-function settle(){const s=qStep();if(!s)return;if(s.t==='meet')S.q.n=Math.max(S.q.n,metIn(s.place));if(s.t==='letter'&&(nextLetter()<0||!reads('script'))||early(s))S.q.n=need(s);
+function settle(){const s=qStep();if(!s)return;if(s.wait)return;if(s.t==='meet')S.q.n=s.ids?metFor(s):Math.max(S.q.n,metFor(s));if(s.t==='letter'&&(nextLetter()<0||!reads('script'))||early(s))S.q.n=need(s);
  if(S.q.n>=need(s)){S.q={q:S.q.q,s:S.q.s+1,n:0};qNews='Quest step done.';settle()}}
-function progress(t,id,n=1){goalTick();tellTale(t,id,n);const s=qStep();if(!s||s.t!==t)return;if(t==='talk'?s.id!==id:t==='hunt'||t==='meet'?s.place!==id:t==='order'?s.who!==id:0)return;S.q={...S.q,n:S.q.n+n};settle();save()}
+function progress(t,id,n=1){goalTick();tellTale(t,id,n);const s=qStep();if(!s||s.t!==t)return;if(t==='talk'?s.id!==id:t==='hunt'||t==='meet'?s.place!==id:t==='order'?s.who!==id:0)return;S.q={...S.q,n:s.ids?metFor(s):S.q.n+n};settle();save()}
 const qFoot=()=>{if(firstOn()){qNews=taleNews='';return firstFoot()}const q=quest(),m=taleNews||qNews,tale=taleStarted()&&(taleNews||!qNews&&(CITY.has(place)||place==='home')),c=tale?'soft wide':'go';qNews=taleNews='';return `${m?`<p class="qnews" role="status">${m}</p>`:''}${tale?`<button class="go" data-act="story">Story: ${esc(taleVerb().replace(/^./,c=>c.toLowerCase()))}</button>`:''}${CITY.has(place)||place==='home'?`<button class="${c}" data-act="${place==='home'?'home':'area'}" data-id="${place==='home'?'':areaOf(place)}">Choose where to go next</button>`:q&&!tale?`<button class="go" data-act="quest">${qStep()?`Quest: ${stepVerb[qStep().t].toLowerCase()}`:S.q.s<0?'See the next quest':`Return to ${esc(PEOPLE[q.who].name)}`}</button>`:''}<button class="soft wide" data-act="close">${place==='home'?'Close':'Stay here'}</button>`};
-const steps=(q,at)=>`<ol class="steps">${q.steps.map((s,i)=>`<li class="${i<at||at<0&&(early(s)||s.t==='meet'&&metIn(s.place)>=need(s))?'did':i===at?'at':''}">${esc(stepText(s))}${i===at&&need(s)>1?` <b>${S.q.n}/${need(s)}</b>`:''}</li>`).join('')}</ol>`;
+const steps=(q,at)=>`<ol class="steps">${q.steps.map(s=>stepFor(s,q.steps)).map((s,i)=>`<li class="${i<at||at<0&&(early(s)||s.t==='meet'&&metFor(s)>=need(s))?'did':i===at?'at':''}">${esc(stepText(s))}${i===at&&need(s)>1?` <b>${S.q.n}/${need(s)}</b>`:''}</li>`).join('')}</ol>`;
 function paintQuest(){const q=quest(),el=$('#quest');if(hunt||place==='home'||CITY.has(place)||taleStarted()&&taleEp().village){el.hidden=true;return}el.hidden=false;
  if(!q){put(el,`${FACE('saa')}<div><small>Story complete</small><strong>The temple fair was a success</strong><span>There are new challenges every day.</span></div><button data-act="errands">Daily challenges</button>`);return}
  const s=qStep(),done=S.q.s>=q.steps.length;
@@ -603,7 +621,7 @@ function travel(id){if(hunt&&hunt.p!==id)hunt=null;place=id;render()} // a searc
 function questGo(){const q=quest();if(!q)return errandSheet();settle();qNews='';const s=qStep();
  if(S.q.s<0){travel(PEOPLE[q.who].place);sheet('quest',q.title,`<p class="lead">${esc(q.story)}</p>${lineBox(q.who,q.intro)}<h3>What to do</h3>${steps(q,-1)}<p class="hint">Reward: ${q.coins} coins. Anything you’ve already done is ticked off.</p><button class="go" data-act="quest-start">I’ll help</button>`);say(q.intro.th);return}
  if(!s){travel(PEOPLE[q.who].place);sheet('quest','Quest complete',`<h3 class="big">${esc(q.title)}</h3>${lineBox(q.who,q.outro)}<ul class="tally"><li><strong>${q.coins}</strong> coins</li></ul><button class="go" data-act="quest-end">Collect reward</button>`);say(q.outro.th);return}
- if(s.t==='meet')return startMeet(s.place,Math.max(1,need(s)-S.q.n));
+ if(s.t==='meet')return meetStep(s,Math.max(1,need(s)-S.q.n));
  if(s.t==='hunt')return startHunt(s.place,need(s)-S.q.n,'quest');
  if(s.t==='talk'){travel(PEOPLE[TALKS.find(t=>t.id===s.id).who].place);return startTalk(s.id)}
  if(s.t==='order')return startOrders(s.who,s.lv,need(s)-S.q.n,'quest');
@@ -621,11 +639,12 @@ const AREADO={town:'Shops, taxis, the clinic and more',house:'Cook, clean and fi
 const CANDO={farm:'Look after the animals',market:'Buy fruit and bargain',kitchen:'Cook with Yaai',garage:'Get something mended',temple:'Make merit',bts:'Buy a ticket and find your way',super:'Find what’s on your list',salon:'Get your hair cut',cafe:'Order a drink',food:'Order lunch',condo:'Sort out your flat',taxi:'Give directions',mall:'Try things on',clinic:'See a doctor',pharm:'Ask for medicine',bank:'Open an account',gym:'Join, and work out',massage:'Say where it hurts',immig:'Extend your visa',hospital:'See a specialist',newcafe:'Help the shop open',hbath:'Get the pipes fixed',hkitchen:'Cook with a friend',hliving:'Have somebody round',hbed:'Talk to your neighbour',hlaundry:'Get your clothes washed',hdoor:'Collect a delivery',vans:'Buy a van ticket',roadside:'Get back on the road',guest:'Check in',family:'Meet everyone'};
 // The game's own ways to practise sit in the same groups as the activities
 const learnOwn=g=>{const row=(a,t,s)=>`<button data-act="${a}"><strong>${t}</strong><small>${s}</small></button>`,d=due().length,li=nextLetter(),L=LETTERS[li],sm=similarAt().length;
- return g==='Words'?[['Review your words',d?row('water','Review your words',`${d} due now`):''],['Word book',row('book','Word book','Every word in the game')],['Similar words',sm?row('similar','Similar words',`${sm} ${sm===1?'set':'sets'} to compare`):'']]
-  :g==='Speaking'?[['All conversations',row('talk-menu','All conversations','Pick any person, anywhere')]]
+ return g==='Words'?[['Review your words',d?row('water','Review your words',`${d} due now`):''],['Word book',row('book','Word book','Every word in the game')],['Numbers one to ten',spLevel()<3?row('nums','Numbers one to ten','For prices, floors and times'):''],['Similar words',sm?row('similar','Similar words',`${sm} ${sm===1?'set':'sets'} to compare`):'']]
+  :g==='Speaking'?[['When you’re stuck',spLevel()<3?row('stuck','When you’re stuck','Two phrases that keep a conversation going'):''],['All conversations',row('talk-menu','All conversations','Pick any person, anywhere')]]
+  :g==='Listening'?[['How to read the spellings',spLevel()<3?row('ears','How to read the spellings','The marks over the vowels, and dt and bp'):'']]
   :g==='Reading'?[['Learn to read Thai',L&&reads('lessons')?row('letter-next','Learn to read Thai',`Symbol ${li+1} of ${LETTERS.length}`):L&&!reads('script')?row('read-begin','Learn to read Thai','Start with one symbol'):''],['Thai symbols',row('letters','Thai symbols',`${LETTERS.filter(l=>learnt(l.c)).length} of ${LETTERS.length} learnt`)]]:[]};
-function learnPage(){const l=practiceList(),row=f=>`<button data-act="feat" data-id="${f.id}"><strong>${f.title}</strong><small>${tooSoon(f.id)?'Easier once you know a few phrases. You can still try it':txt(f.sub)}</small></button>`;
- return `<h2 class="pg">Learn</h2><p class="secsub">Pick what you want to get better at.</p>${gqCard()}<div class="learn">${GROUPS.map(g=>{const own=learnOwn(g).filter(x=>x[1]),m=l.filter(f=>f.group===g&&f.id!=='gq').sort((a,b)=>(b.id==='own')-(a.id==='own')),mine=m[0]?.id==='own';return own.length+m.length?`<details class="grp" data-g="${g}"><summary>${g}<small>${[...mine?[m[0].title]:[],...own.map(x=>x[0]),...m.slice(+mine).map(f=>f.title)].join(' · ')}</small></summary><div class="rows duo">${mine?row(m[0]):''}${own.map(x=>x[1]).join('')}${m.slice(+mine).map(row).join('')}</div></details>`:''}).join('')}</div>`}
+function learnPage(){const all=practiceList(),l=gentle()?all.filter(f=>!tooSoon(f.id)):all,after=all.filter(f=>!l.includes(f)),row=f=>`<button data-act="feat" data-id="${f.id}"><strong>${f.title}</strong><small>${tooSoon(f.id)?'Easier once you know a few phrases. You can still try it':txt(f.sub)}</small></button>`;
+ return `<h2 class="pg">Learn</h2><p class="secsub">Pick what you want to get better at.</p>${gqCard()}<div class="learn">${GROUPS.map(g=>{const own=learnOwn(g).filter(x=>x[1]),m=l.filter(f=>f.group===g&&f.id!=='gq').sort((a,b)=>(b.id==='own')-(a.id==='own')),mine=m[0]?.id==='own';return own.length+m.length?`<details class="grp" data-g="${g}"><summary>${g}<small>${[...mine?[m[0].title]:[],...own.map(x=>x[0]),...m.slice(+mine).map(f=>f.title)].join(' · ')}</small></summary><div class="rows duo">${mine?row(m[0]):''}${own.map(x=>x[1]).join('')}${m.slice(+mine).map(row).join('')}</div></details>`:''}).join('')}${after.length?`<details class="grp" data-g="later"><summary>For later<small>${after.length} more, once you know a few phrases. You can try them now if you like</small></summary><div class="rows duo">${after.map(f=>`<button data-act="feat" data-id="${f.id}"><strong>${f.title}</strong><small>${txt(f.sub)}</small></button>`).join('')}</div></details>`:''}</div>`}
 // Which groups are open is remembered on this device. To begin with, only the first is.
 const FOLDS=KEY+'-learn', foldsOpen=()=>{try{const l=JSON.parse(localStorage.getItem(FOLDS));if(Array.isArray(l))return l}catch{}return [GROUPS[0]]};
 function learnFolds(){const o=foldsOpen(),all=[...document.querySelectorAll('.learn .grp')];for(const d of all){d.open=o.includes(d.dataset.g);d.addEventListener('toggle',()=>{try{localStorage.setItem(FOLDS,JSON.stringify(all.filter(x=>x.open).map(x=>x.dataset.g)))}catch{}})}}
@@ -644,7 +663,7 @@ const setReplay=o=>{S.x['tale.again']={...S.x['tale.again'],s:-1,n:0,alt:null,ai
 const toDo=x=>(S.st[x.id]?.e||0)<x.eps.length, TALE=()=>STORIES.find(x=>x.id===replay()?.id)||STORIES.find(x=>x.id===S.set.story&&toDo(x)&&(!x.side||S.st[x.id]))||STORIES.find(x=>!x.side&&toDo(x))||null; // the story you picked in the Menu, or else the first main one not finished
 const epAt=e=>e.at||PEOPLE[e.who].place;
 const taleP=()=>replay()||S.st[TALE()?.id]||null, taleStarted=()=>!!taleP()&&!S.set.storyOff&&!taleWait(), taleEp=()=>TALE()?.eps[taleP()?.e||0]||null;
-const taleStep=()=>{const p=taleP();return p?p.alt||taleEp().steps[p.s]||null:null};
+const taleStep=()=>{const p=taleP();const l=taleEp()?.steps;return p?p.alt||stepFor(l?.[p.s],l)||null:null};
 const stepAt=s=>STEPS[s.t]?s.place||s.in||'newcafe':s.t==='talk'?talkAt(talkOf(s.id)):s.t==='order'?PEOPLE[s.who].place:s.t==='shop'?'hliving':s.place||'';
 const taleWho=()=>{const e=taleEp(),s=taleStep();return e.village?quest()?.who||'saa':s?.t==='talk'?talkOf(s.id).who:s?.t==='order'?s.who:s?.with||e.who};
 const talePlace=()=>{const s=taleStep(),e=taleEp();return e.village?'':s?stepAt(s):epAt(e)};
@@ -652,9 +671,9 @@ const taleHere=()=>taleStarted()&&!taleEp().village&&talePlace()===place;
 const setTale=o=>{const x=TALE(),r=replay();if(r)return setReplay({...r,...o});S.st={...S.st,[x.id]:{...S.st[x.id],...o,t:now()}}};
 const ever=(k,p)=>Object.values(S.days).some(d=>d[p+'.'+k]);
 // Is this step already done, perhaps before the story asked for it?
-const stepDone=s=>s.again?false:STEPS[s.t]?STEPS[s.t].done(s):s.t==='meet'?metIn(s.place)>=Math.min(need(s),placeWords(s.place).length):s.t==='talk'?!!S.talks[s.id]?.n:s.t==='shop'?bought().length>0:s.t==='order'?ever('order',PEOPLE[s.who].place):ever(s.t,s.place);
+const stepDone=s=>s.again?false:STEPS[s.t]?STEPS[s.t].done(s):s.t==='meet'?!s.wait&&metFor(s)>=(s.ids?need(s):Math.min(need(s),placeWords(s.place).length)):s.t==='talk'?!!S.talks[s.id]?.n:s.t==='shop'?bought().length>0:s.t==='order'?ever('order',PEOPLE[s.who].place):ever(s.t,s.place);
 function settleTale(){for(let p=taleP();p;p=taleP()){const e=taleEp(),s=taleStep();
- if(e.village?!quest():false)setTale({e:p.e+1,s:-1,n:0,alt:null});else if(e.village||!s||!(p.alt?p.n>=need(s)||stepDone(e.steps[p.s])||s.t==='meet'&&metIn(s.place)>=placeWords(s.place).length:p.n>=need(s)&&s.t!=='meet'||stepDone(s)))return;else setTale({s:p.s+1,n:0,alt:null,ai:0})}}
+ if(e.village?!quest():false)setTale({e:p.e+1,s:-1,n:0,alt:null});else if(e.village||!s||!(p.alt?p.n>=need(s)||stepDone(stepFor(e.steps[p.s],e.steps))||s.t==='meet'&&metIn(s.place)>=placeWords(s.place).length:p.n>=need(s)&&s.t!=='meet'||stepDone(s)))return;else setTale({s:p.s+1,n:0,alt:null,ai:0})}}
 function tellTale(t,id,n){if(!taleP())return;const p=taleP(),was=p.e+'.'+p.s,s=taleStep();if(s&&s.t===t&&(t==='talk'||STEPS[t]?s.id===id:t==='order'?s.who===id:s.place?s.place===id:true))setTale({n:p.n+n});
  settleTale();const q=taleP();if(taleStarted()&&q&&was!==q.e+'.'+q.s)taleNews='Story step done.';save()}
 // A talk that belongs to a story joins the lists once you have got that far.
@@ -672,16 +691,16 @@ const TALEBOX=document.createElement('section');TALEBOX.id='story';TALEBOX.setAt
 function paintTale(){settleTale();const x=TALE(),slot=place==='home'?x?.side&&$('#home .side')||$('#home .tale'):$('main');if(!slot)return TALEBOX.remove();if(TALEBOX.parentNode!==slot)slot.prepend(TALEBOX);
  TALEBOX.hidden=!x||!!hunt||!!S.set.storyOff;const H=$('#talehead');if(H)H.hidden=H.nextElementSibling.hidden=x?.side?!mainCard():TALEBOX.hidden;if(TALEBOX.hidden)return put(TALEBOX,'');
  const p=taleP(),e=taleEp();if(!p){put(TALEBOX,`${FACE(x.face)}<div class="tx"><small>${esc(x.hook||'Not sure where to start?')}</small><strong>${esc(x.ask)}</strong><span>${esc(x.tease)}</span></div><button class="yes" data-act="story">Start the story</button><div class="tl"><button class="link" data-act="story-off">Not now</button></div>`);return}
- if(taleWait())return put(TALEBOX,waitCard());const s=taleStep(),n=e.village?QUESTS.length:e.steps.length,d=e.village?S.q.q:Math.max(0,p.s),cnt=s&&need(s)>1&&(p.alt||s.t==='meet'||s.t==='order'||s.t==='hunt')?p.alt?p.n:s.t==='meet'?Math.min(need(s),metIn(s.place)):p.n:0;
+ if(taleWait())return put(TALEBOX,waitCard());const s=taleStep(),n=e.village?QUESTS.length:e.steps.length,d=e.village?S.q.q:Math.max(0,p.s),cnt=s&&need(s)>1&&(p.alt||s.t==='meet'||s.t==='order'||s.t==='hunt')?p.alt?p.n:s.t==='meet'?Math.min(need(s),metFor(s)):p.n:0;
  put(TALEBOX,`${FACE(taleWho())}<div class="tx"><small>${esc(x.title)}, ${x.side?`part ${p.e+1} of ${x.eps.length}`:`chapter ${e.ch+1}: ${esc(x.chapters[e.ch].title)}`}</small><strong>${esc(s?.t==='talk'?`Talk to ${PEOPLE[talkOf(s.id).who].name}`:taleLine())}</strong>${s?.t==='talk'?`<span>${esc(talkOf(s.id).goal)}</span>`:''}<span class="pips" aria-label="${d} of ${n} ${e.village?'quests':'steps'} done">${Array.from({length:n},(_,i)=>`<i class="${i<d?'did':''}"></i>`).join('')}${cnt?`<em>${cnt}/${need(s)}</em>`:''}</span></div>${whereWeGot()}<button class="yes" data-act="story">${taleVerb()}</button><div class="tl">${e.village?'<button class="link" data-act="story-skip">Leave this chapter for later</button>':s?'<button class="link" data-act="story-else">Something else instead</button>':''}${replay()?'<button class="link" data-act="story-skip">Leave this chapter</button>':''}<button class="link" data-act="story-log">Story so far</button>${x.side?'<button class="link" data-act="story-main">Leave it for now</button>':'<button class="link" data-act="story-off">Pause</button>'}</div>`)}
-const taleSteps=(e,at,p)=>`<ol class="steps">${e.steps.map((s,i)=>`<li class="${i<at||at<0&&stepDone(s)?'did':i===at?'at':''}">${esc(stepText(i===at&&p?.alt||s))}</li>`).join('')}</ol>`;
+const taleSteps=(e,at,p)=>`<ol class="steps">${e.steps.map(s=>stepFor(s,e.steps)).map((s,i)=>`<li class="${i<at||at<0&&stepDone(s)?'did':i===at?'at':''}">${esc(stepText(i===at&&p?.alt||s))}</li>`).join('')}</ol>`;
 const cast=l=>`<div class="cast">${l.map(w=>`<span>${FACE(w)}<small>${esc(PEOPLE[w].name)}</small></span>`).join('')}</div>`;
 function storyGo(){const x=TALE();if(!x)return storyLog();if(lacks(x))return bringFirst(x.title,storyGo);if(S.set.storyOff)setS('storyOff',false);if(!taleP()){S.st={...S.st,[x.id]:{e:0,s:-1,n:0,alt:null,k:[],t:now()}};save()}
  settleTale();taleNews='';if(!TALE()||TALE()!==x)return storyParty(x.id);const e=taleEp(),p=taleP(),s=taleStep(),c=x.chapters[e.ch];if(e.village)return questGo();if(taleWait())return waitSheet();
  if(p.s<0){travel(epAt(e));sheet('story',e.title,`<p class="kick">${x.side?`${esc(x.title)}, part ${p.e+1} of ${x.eps.length}`:`Chapter ${e.ch+1}: ${esc(c.title)}`}</p><p class="lead">${esc(e.story)}</p>${lineBox(e.who,e.intro)}${e.fresh?unsure(e.intro):''}<h3>What to do</h3>${taleSteps(e,-1)}<p class="hint">Reward: ${e.coins} coins. Anything you’ve already done is ticked off.</p><button class="go" data-act="story-start">Carry on</button>`);return say(e.intro.th)}
  if(!s){travel(epAt(e));const g=x.finale?[]:[...(e.quiet?[]:[e.who]),...(e.also||[])].filter(w=>!guests().includes(w)),last=p.e===x.eps.length-1;sheet('story',last?x.side?'One more thing':'What a night':'It worked out in the end',`<h3 class="big">${esc(e.title)}</h3>${lineBox(e.outWho||e.who,e.outro)}${e.fresh?unsure(e.outro):''}${last?`<p class="lead">${esc(x.end)}</p>`:''}<ul class="tally"><li><strong>${e.coins}</strong> coins</li></ul>${g.length&&!last?`<div class="invite">${cast(g)}<p><b>${g.map(w=>esc(PEOPLE[w].name)).join(' and ')}</b> will come to your party.</p></div>`:''}<button class="go" data-act="story-end">${last?x.finale?.go||'See who came':replay()&&againNext(x,e)<0?'Finish the chapter':'What happens next?'}</button>${last?'':'<button class="soft wide" data-act="story-end" data-stop="1">That’s enough for now</button>'}`);return say(e.outro.th)}
- const left=Math.max(1,need(s)-(s.t==='meet'&&!p.alt?metIn(s.place):p.n));
- if(s.t==='meet')return startMeet(s.place,left);if(s.t==='hunt')return startHunt(s.place,left,'story');if(s.t==='order')return startOrders(s.who,s.lv,left,'story');
+ const left=Math.max(1,need(s)-(s.t==='meet'&&!p.alt?metFor(s):p.n));
+ if(s.t==='meet')return meetStep(s,left);if(s.t==='hunt')return startHunt(s.place,left,'story');if(s.t==='order')return startOrders(s.who,s.lv,left,'story');
  if(s.t==='where')return startWhere(s.place);if(s.t==='fault')return startFaults(s.place);if(s.t==='shop')return shop();if(STEPS[s.t])return STEPS[s.t].go(s);
  if(s.t==='talk'){travel(talkAt(talkOf(s.id)));return startTalk(s.id)}
  const k=[...due(),...Object.keys(S.cards).filter(k=>live(k)&&S.cards[k].due>now()).sort((a,b)=>S.cards[a].due-S.cards[b].due)].slice(0,left);startSession(k)}
@@ -726,7 +745,7 @@ function paintHunt(){const el=$('#hunt');if(!hunt){if(!$('#sheet').open)bend=0;e
 function item(id){const w=BY[id];if(!hunt){say(w.th);return toast(`${w.rom}: ${w.en}`)}
  const t=hunt.ids[hunt.i];if(id!==t){hunt.miss++;say(w.th);return toast(`That’s ${w.rom}: ${w.en}. Keep looking.`)}
  const clean=!hunt.miss&&!hunt.help&&!hunt.heard;tried(clean);if(clean){hunt.got++;reward(2);const k=id+'.hear';if(S.cards[k]&&S.cards[k].due<=now())grade(k,R.Good)}
- toast(`Yes! ${w.rom}: ${w.en}`);if(known(id))expose(id,hunt.p);else if(w.isNew)introduce(w,hunt.p);hunt.i++;hunt.miss=hunt.help=hunt.heard=0;const h=hunt;const end=h.i>=h.ids.length;if(end)hunt=null;progress('hunt',h.p);
+ toast(`Yes! ${w.rom}: ${w.en}`);if(known(id))expose(id,hunt.p);else if(w.isNew&&!gets('taught'))introduce(w,hunt.p);hunt.i++;hunt.miss=hunt.help=hunt.heard=0;const h=hunt;const end=h.i>=h.ids.length;if(end)hunt=null;progress('hunt',h.p);
  if(!end){save();render();return setTimeout(huntSay,500)}
  mark('hunt',h.p);if(h.src==='errand'){day().e_hunt=1;reward(15)}save();render();sheet('done','Found them all',`<ul class="tally"><li><strong>${h.got}/${h.ids.length}</strong> found first time</li><li><strong>${h.got*2+(h.src==='errand'?15:0)}</strong> coins earned</li></ul>${qFoot()}`)}
 
@@ -780,8 +799,13 @@ function giveOrder(){const o=ord,w=Object.fromEntries(o.want.map(x=>[x.g.id,x.n]
 function rota(list,salt){const len=list.length,n=Math.round(Date.parse(today()+'T00:00:00Z')/DAY),turn=Math.floor(n/len);
  const order=t=>{let x=(t*7919+salt*104729+1)>>>0;const rnd=()=>{x=(x+0x6D2B79F5)>>>0;let r=Math.imul(x^x>>>15,1|x);r^=r+Math.imul(r^r>>>7,61|r);return ((r^r>>>14)>>>0)/4294967296},o=list.map((_,i)=>i);for(let i=len-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o};
  const o=order(turn);if(len>2&&o[0]===order(turn-1)[len-1])[o[0],o[1]]=[o[1],o[0]];return list[o[n%len]]} // the first of a new round is never yesterday's
-function errands(){const pick=rota,c=day();
- const who=pick(Object.keys(PEOPLE).filter(p=>SELLS[p]&&p!=='daeng'&&PEOPLE[p].place!=='newcafe'),2),p=pick(PLACES.filter(p=>p.id!=='farm'&&!p.story),5).id,free=TALKS.filter(openTalk),t0=pick(free,8),t=t0.id===qStep()?.id?free[(free.indexOf(t0)+1)%free.length]:t0;
+// For a beginner: places where they know three of the words, or else the first of the places picked for them, and conversations no harder than they're ready for
+const beginStep=()=>{const n=wordsMet();return n<20?1:n<40?2:n<80?3:4};
+function errandsAt(){const l=PLACES.filter(p=>p.id!=='farm'&&!p.story);if(!gentle())return {places:l,talks:TALKS.filter(openTalk),who:()=>true};
+ const met=l.filter(p=>thingsIn(p.id).filter(x=>known(x[0])).length>2),go=l.filter(p=>welNeed().next.includes(p.id)),at=new Set([...met,...go].map(p=>p.id)),B=self.MORE?.begin;
+ return {places:met.length?met:go,talks:TALKS.filter(t=>openTalk(t)&&(B?B[t.id].step<=beginStep()&&(at.has(talkAt(t))||t.story):at.has(talkAt(t)))),who:p=>at.has(PEOPLE[p].place)}}
+function errands(){const pick=rota,c=day(),E=errandsAt();
+ const who=pick((l=>l.some(E.who)?l.filter(E.who):l)(Object.keys(PEOPLE).filter(p=>SELLS[p]&&p!=='daeng'&&PEOPLE[p].place!=='newcafe')),2),p=pick(E.places,5).id,free=E.talks,t0=pick(free,8),t=t0.id===qStep()?.id?free[(free.indexOf(t0)+1)%free.length]:t0;
  return [{k:'order',who,text:`Fill three orders for ${PEOPLE[who].name}${gets('once')?', hearing each one once':''}`,done:c.e_order},{k:'hunt',who:Object.keys(PEOPLE).find(x=>PEOPLE[x].place===p),p,text:`Find ${COUNT[gets('hunt')]} things ${placeAt(p)}`,done:c.e_hunt},{k:'talk',who:t.who,t:t.id,text:`Have a chat: ${t.title}`,done:c.talk}]}
 function errandSheet(){sheet('errands','Daily challenges',`<p class="lead">Each one earns coins. New ones arrive tomorrow.</p><div class="talks">${errands().map((e,i)=>`<button data-act="errand" data-i="${i}" class="${e.done?'yes':''}">${FACE(e.who)}<span><strong>${esc(e.text)}</strong><small>${e.done?'Done today. You can repeat it.':e.k==='talk'?'20 coins or more':'15 coins, plus tips'}</small></span></button>`).join('')}</div>`)}
 function errandGo(i){const e=errands()[i],lv=level(),src=e.done?'extra':'errand';if(e.k==='order')return startOrders(e.who,lv,3,src);if(e.k==='hunt')return startHunt(e.p,gets('hunt'),src);travel(PEOPLE[e.who].place);startTalk(e.t)}
@@ -834,15 +858,17 @@ let meet=null;
 const wordPic=id=>{const b=PIC[id];if(!b)return '';if(SMALL.has(id)||!SPRITE[id])sprites(2).catch(()=>{});return `<svg class="wpic" viewBox="${-b[2]/2-6} ${-b[3]/2-6} ${b[0]/2+12} ${b[1]/2+12}" aria-hidden="true">${pic(id)}</svg>`};
 // Words close to ones you know come first, so the two can be compared while the old one is in mind. A beginner starts with the place's most useful words instead.
 function startMeet(p,k){k=Math.min(k,gets('meet'));if(nudge(p,k))return;const top=spLevel()<3&&WELCOME.first[p]?.ids||[],l=(p==='common'?commonNext():[...new Set([...top.map(word),...placeWords(p)])]).filter(w=>!known(w.id)),q=(p==='common'||top.some(id=>!known(id))?l:gets('rare')?[...l].sort((a,b)=>b.syl.length-a.syl.length):[...l.filter(linked),...l.filter(w=>!linked(w))]).slice(0,k);if(p!=='common')travel(p);if(!q.length)return;meet={q,i:0,p};meetCard()}
+// Under each new word: how to read the spelling, and a way past the words for somebody who knows them
+const meetLinks=()=>`<p class="meet-l"><button class="link" data-act="ears">How do I read these spellings?</button>${meet.easy?`<button class="link" data-act="easy-go" data-id="${meet.then}" data-ready="1" data-asked="1">I know these. Start the conversation</button>`:''}</p>`;
 function meetFor(id){const t=TALKS.find(x=>x.id===id);meet={q:t.words.filter(w=>!known(w)).map(word),i:0,p:talkAt(t),then:id};meetCard()}
-function meetCard(){const w=meet.q[meet.i];if(!w){const q=[...shuffle(meet.q).map(x=>x.id+(isJob(x.id)?'.job':'.hear')),...shuffle(meet.q.filter(x=>!isJob(x.id))).map(x=>x.id+'.back')]; // Thai to English, then English to Thai
-  const fit=meet.q.filter(linked).flatMap(w=>{const g=linksOf(w.id).find(g=>knownIn(g).length>1),o=shuffle(knownIn(g).filter(x=>x.id!==w.id))[0];return [w.id+'.fit',o.id+'.fit']});
-  const then=meet.then;mark('meet',meet.p);save();startSession([...q,...shuffle([...new Set(fit)]).slice(0,6)],'New words: quick check',1);ses.then=then;return}
- if(isJob(w.id))return jwMeet(w);
+function meetCard(){const w=meet.q[meet.i];if(!w){const all=meet.easy||meet.plain?meet.q.filter(x=>!x.extra&&!isJob(x.id)):meet.q,q=[...shuffle(all).map(x=>x.id+(isJob(x.id)?'.job':'.hear')),...shuffle(all.filter(x=>!isJob(x.id))).map(x=>x.id+'.back')]; // Thai to English, then English to Thai
+  const fit=all.filter(linked).flatMap(w=>{const g=linksOf(w.id).find(g=>knownIn(g).length>1),o=shuffle(knownIn(g).filter(x=>x.id!==w.id))[0];return [w.id+'.fit',o.id+'.fit']});
+  const {then,easy,plain}=meet;mark('meet',meet.p);save();if(easy&&!q.length)return easyStart(then,0,1,1);if(plain&&!q.length){render();return sheet('done','New words met',`<p class="lead">You’re ready for the next step.</p>${qFoot()}`)}startSession([...q,...easy||plain?[]:shuffle([...new Set(fit)]).slice(0,6)],'New words: quick check',1);ses.then=then;ses.easy=easy;return}
+ if(isJob(w.id)&&!meet.easy&&!meet.plain)return jwMeet(w);
  const near=linksOf(w.id).filter(g=>g.m.some(x=>x.id!==w.id&&known(x.id)));
- sheet('meet',`New word ${meet.i+1} of ${meet.q.length}`,`<div class="card">${gets('picture')?wordPic(w.id):''}<div class="rom">${hy(w)}</div>${spk(w.th,1)}<p class="ans">${esc(w.en)}</p>${w.cl?`<p class="note">Count them with <b>${esc(w.cl)}</b></p>`:''}${w.note?`<p class="note">${esc(w.note)}</p>`:''}</div>
- ${exBox(w)}${near.map(g=>`<div class="near"><h3>Close to words you know</h3><p class="note">${esc(g.note)}</p>${cmpRows(g.m.filter(x=>x.id===w.id||known(x.id)),w.id)}</div>`).join('')}<button class="go" data-act="meet-next">${meet.i+1<meet.q.length?'Next word':'Try them out'}</button>`);say(w.th)}
-function meetNext(){const w=meet.q[meet.i];introduce(w,meet.p);save();meet.i++;meetCard()}
+ sheet('meet',`${meet.easy?'Before you talk: word':'New word'} ${meet.i+1} of ${meet.q.length}`,`<div class="card">${gets('picture')?wordPic(w.id):''}<div class="rom">${w.syl?hy(w):esc(w.rom)}</div>${spk(w.th,1)}<p class="ans">${esc(w.en)}</p>${w.cl?`<p class="note">Count them with <b>${esc(w.cl)}</b></p>`:''}${w.note?`<p class="note">${esc(w.note)}</p>`:''}</div>
+ ${exBox(gets('taught')?shortEx(w):w)}${near.map(g=>`<div class="near"><h3>Close to words you know</h3><p class="note">${esc(g.note)}</p>${cmpRows(g.m.filter(x=>x.id===w.id||known(x.id)),w.id)}</div>`).join('')}<button class="go" data-act="meet-next">${meet.i+1<meet.q.length?'Next word':meet.easy&&meet.q.every(x=>x.extra||isJob(x.id))?'Start the conversation':'Try them out'}</button>${meetLinks()}`);say(w.th)}
+function meetNext(){const w=meet.q[meet.i];if(!w.extra)introduce(w,meet.p);save();meet.i++;meetCard()}
 
 /* ---------- 3. watering session ---------- */
 let ses=null;
@@ -893,7 +919,7 @@ function score(k,r,self){const [id,s]=parts(k);if(!ses.again[k])triedCard(k,r>=R
  if(r>=R.Good){ses.right++;if(s==='letter'&&!ses.les){const was=knows(id);addOk(id);if(!was&&knows(id))S.gr[id].first=today();if(!was&&knows(id))progress('letter')}}
  else if(!ses.again[k]){ses.again[k]=1;ses.q.push(k)}
  if(!PSEUDO.has(s)&&!ses.les){bump('rev');progress('water')}save()}
-function sesDone(){const s=ses;if(s.les)return letterDone();save();render();sheet('done',s.title==='Review'?'Review finished':'Check finished',`<ul class="tally"><li><strong>${s.right}</strong> right first time or recalled</li><li><strong>${s.coins}</strong> coins earned</li></ul><p class="lead">${due().length?due().length>SESSION?'More are ready whenever you are. There’s no rush, and a round a day is plenty.':`${due().length} more are due.`:'Words you missed will come back sooner; easy ones will wait longer.'}</p>${s.then?`<button class="go" data-act="talk-now" data-id="${s.then}">Start the conversation</button>`:`${due().length?'<button class="soft wide" data-act="water">Keep reviewing</button>':''}${qFoot()}`}`)}
+function sesDone(){const s=ses;if(s.les)return letterDone();save();render();sheet('done',s.title==='Review'?'Review finished':'Check finished',`<ul class="tally"><li><strong>${s.right}</strong> right first time or recalled</li><li><strong>${s.coins}</strong> coins earned</li></ul><p class="lead">${gentle()&&s.title==='Review'&&due().length&&reviewedEnough()?'That’s enough for today. The rest will keep until tomorrow, and new words will do you more good now.':due().length?due().length>SESSION?'More are ready whenever you are. There’s no rush, and a round a day is plenty.':`${due().length} more ${due().length===1?"is":"are"} due.`:'Words you missed will come back sooner; easy ones will wait longer.'}</p>${s.then?`<button class="go" data-act="${s.easy?'easy-go':'talk-now'}" ${s.easy?'data-ready="1" data-asked="1" ':''}data-id="${s.then}">Start the conversation</button>`:`${due().length&&!(gentle()&&reviewedEnough())?'<button class="soft wide" data-act="water">Keep reviewing</button>':''}${qFoot()}`}`)}
 
 EXTRA['hear-first']=b=>{const w=word(parts(ses.q[ses.i])[0]);b.outerHTML=`<div class="ex">${spk(w.th)}<div><span class="rom sm">${hy(w)}</span><br><span class="hint">Listen, look away, then say it.</span></div></div>`;say(w.th)};
 /* ---------- 4. letters ---------- */
@@ -1763,7 +1789,7 @@ function ttWalk(v,c,note){
  for(const k in v)if(k!=='th'&&k!=='rom'&&k!=='gone'&&!(set&&k==='lines')&&(typeof v[k]==='object'||String(v[k]).includes('|')))ttWalk(v[k],{top:c.top,at,en:v.want||'',id:BY[k]?k:c.id},note)}
 const ttWords=v=>Array.isArray(v)&&v.length>0&&v.some(Array.isArray)&&v.every(x=>Array.isArray(x)?isThai(x[0])&&isRom(x[1]):typeof x==='string'&&!/[\p{L}\p{M}]/u.test(x));
 const ttJoin=(l,k)=>l.map(x=>Array.isArray(x)?(k?' ':'')+x[k]:k?x:' ').join('').trim();
-const ttTop=k=>k==='quests'?'Grammar Quests':k==='exchanges'?'People in the background':k==='easy'?'Easy conversations':k==='patternLines'?'How sentences work':k==='chapters'?'Stories to read':k==='ex'?'An example sentence':(FEATS.find(f=>f.id===k)||FEATS.find(f=>k.startsWith(f.id)||f.id.slice(0,5)===k.slice(0,5)))?.title||'Extra practice';
+const ttTop=k=>k==='quests'?'Grammar Quests':k==='exchanges'?'People in the background':k==='easy'||k==='begin'?'Easy conversations':k==='patternLines'?'How sentences work':k==='chapters'?'Stories to read':k==='ex'?'An example sentence':(FEATS.find(f=>f.id===k)||FEATS.find(f=>k.startsWith(f.id)||f.id.slice(0,5)===k.slice(0,5)))?.title||'Extra practice';
 const TT_SKIP=new Set(['checked','fixes','alike','pairCheck','tutorAsk','patterns']);
 const wordAt=w=>w.mine?'A word you saved':w.set?`Everyday words: ${w.set}`:w.isNew?`Words to meet ${placeAt(w.place)}`:'Starter words';
 // Map of Thai -> {th,rom,en,at,say,w,n}. n: 0 marked “Not checked yet” in the game, 1 said by people in the stories, 2 word lists, 3 meanings of tapped words
@@ -1782,6 +1808,7 @@ function ttSoon(m){const out=new Set(),put=th=>{if(m.has(th))out.add(th)},of={};
  const ep=e=>{if(!e)return;put(e.intro?.th);for(const s of e.steps){if(s.t==='meet')left(s.place,s.n).forEach(w=>wordUp(w));if(s.t==='talk'){const t=talkOf(s.id);put(t.open.th);t.words.forEach(w=>wordUp(BY[w]))}}put(e.outro?.th)};
  for(const t of Object.values(S.tutor))if(!t.gone)put(ttSource(t.th,m)); // what the player asked about
  const pats=hard=>{for(const p of MORE.patternLines||[])if(p.lv>2===hard)p.lines.forEach(l=>put(l.th))};
+ for(const b of Object.values(MORE.begin)){for(const t of b.t)[t.q,t.yes,t.no].forEach(l=>put(l.th));b.extra.forEach(l=>put(l.th))}
  for(const r of Object.values(MORE.easy))[r.a,r.v,r.b].forEach(l=>put(l.th));pats(false); // beginners can't spot a mistake, so what they are taught comes next
  const x=TALE(),e=S.st[x?.id]?.e||0;for(const y of x?.eps.slice(e,e+2)||[])y.village?QUESTS.slice(S.q.q,S.q.q+2).forEach(ep):ep(y);
  const seen={};for(const id in S.seen)for(const p in S.seen[id])seen[p]=1;const spots=[...new Set([S.set.last,...Object.keys(seen)])].filter(p=>PLACES.some(x=>x.id===p)||p==='common');
@@ -2794,7 +2821,11 @@ const homeCard=(face,title,text,a,id,verb)=>`<div class="sidecard">${FACE(face)}
 const onSide=()=>!!TALE()?.side&&!S.set.storyOff;
 function mainCard(){const m=onSide()&&!S.set.mainOff&&(STORIES.find(y=>y.id===S.set.main&&!y.side&&toDo(y))||STORIES.find(y=>!y.side&&toDo(y)));return m?homeCard(m.face,m.title,'It’s where you left it.','story-main',m.id,'Go back to it'):''}
 function sideCard(){const x=FAMILY;if(onSide())return '';
- return famDone()?homeCard(x.face,x.title,'Finished. You can still drop in on them.','story-log',x.id,'Story so far'):S.st[x.id]?homeCard(x.face,x.title,`${taleStatus(x)}. It’s where you left it.`,'story-on',x.id,'Carry on'):homeCard(x.face,x.ask,x.tease,'story-on',x.id,'Start this one')}
+ return famDone()?homeCard(x.face,x.title,'Finished. You can still drop in on them.','story-log',x.id,'Story so far'):S.st[x.id]?homeCard(x.face,x.title,`${taleStatus(x)}. It’s where you left it.`,'story-on',x.id,'Carry on'):gqSide()+homeCard(x.face,x.ask,gentle()&&wordsMet()<FAMILY_FROM?`${x.tease} Easier once you know about ${FAMILY_FROM} words.`:x.tease,'story-on',x.id,'Start this one')}
+// For a beginner a Grammar Quest stands above it, because it's the easier of the two to start with. Its details are here so that it can be shown before the quests have arrived.
+const FAMILY_FROM=100, GQFIRST={id:'yesno',title:'Nothing Too Spicy',sub:'Learn how to ask yes or no questions, and answer them'};
+const gqSide=()=>{if(!gentle()||!on('gq')||wordsMet()>=FAMILY_FROM)return '';const q=self.MORE?gqNext():gqKept(GQFIRST.id).d?null:GQFIRST;return q?homeCard('ohi',q.title,q.sub,'gq-side',q.id,gqKept(q.id).i?'Carry on':'Start this one'):''};
+EXTRA['gq-side']=async b=>{await EXTRA.feat({dataset:{id:'gq'}})};
 // Leaving the side story, or finishing it, puts the main story back as it was: the same one, and paused if you had paused it.
 function mainAgain(){setReplay({on:0});S.set={...S.set,story:S.set.main||'',storyOff:!!S.set.mainOff,t:now()};save()}
 function toMain(){mainAgain();if($('#sheet').open)closeSheet();else render();toast('Back to the main story. Meeting the family is where you left it.')}
@@ -2818,41 +2849,48 @@ feature({id:'inlaws',can:()=>famPlayed().length>0,title:'Family scenes',group:'C
   for(const e of FAMILY.eps)Object.assign(e,C.eps[e.id],{fresh:1});famScan([FAMILY_TALKS.map(t=>[t,ROLES[t.id]]),FAMILY.eps,C.scenes]);famFill(1)},
  act:{'partner-is':partnerIs,'partner-save':partnerSave,'partner-edit':()=>partnerSheet('log'),'story-main':toMain}});
 /* ---------- easy chats: what the two beginner levels do in place of a free conversation. Two exchanges, no Claude ---------- */
-// The lines are in data/easy.js and data/easy_more.js. Every conversation has some.
-// Level 1 picks a reply, then says it from the English. Level 2 fills in the missing word, then says the whole reply.
+// The lines are in data/easy.js and data/easy_more.js, and level 1's own are in data/easy_first.js. Every conversation has some.
+// Level 1 is taught the words first, then picks one of two short answers by the Thai alone, and says it from the English. Level 2 fills in the missing word, then says the whole reply.
 let ez=null; // ez: the chat being played. k: which of your two replies. at: pick, say or shown
 const easyFor=()=>gets('easy');
-const ezMine=l=>({...asHer(l),mine:1}), ezRow=()=>MORE.easy[ez.id], ezWant=()=>ezMine(ezRow()[ez.k?'b':'a']);
-function easyStart(id,again,asked){const t=talkOf(id);if(!S.set.me&&!asked)return sheet('before',t.title,`<div class="ways"><h3>How do you speak?</h3>${wayPick()}</div><button class="go" data-act="easy-go" data-id="${id}" data-asked="1">Start the conversation</button>`);if(!self.MORE?.easy)return easyFetch(t);if(!again)travel(talkAt(t));chat=null;if(!gets('easy'))bend=2-spLevel();ez={id,k:0,at:'pick',how:gets('easy'),log:[{who:t.who,l:t.open}],right:0,slips:0};easyDeal();easyPaint();say(t.open.th)}
+const ezMine=l=>({...asHer(l),mine:1}), ezRow=()=>ez.how===1?beginRow(ez.id):MORE.easy[ez.id], ezWant=()=>ezMine(ezRow()[ez.k?'b':'a']);
+const DRAFT='<p class="hint">A Thai speaker hasn’t checked these lines yet, so one or two may be a little off.</p>';
+const beginRow=id=>{const b=MORE.begin[id],[p,q]=b.t;return {...b,a:p.yes,b:q.yes,v:q.q,no:[p.no,q.no],open:p.q,end:b.end||MORE.easy[id].end,p:''}};
+// What to notice in a question, for somebody who has met only a few
+const askTip=r=>/rǔe yang/.test(r)?'<b>rǔe yang?</b> at the end asks whether it has happened yet.':/ rǔe /.test(r)?'<b>rǔe</b> means “or”. Your answer is on one side of it.':/châi mái/.test(r)?'<b>châi mái?</b> checks something they already think. It means “is that right?”':/ mái/.test(r)?'<b>mái?</b> at the end makes it a yes or no question.':/ rǒe/.test(r)?'<b>rǒe?</b> at the end means “really?” or “is that so?”':'';
+// The words both answers need, taught just before. Any you've met are left out, and extra ones have no card of their own, so they come round only here.
+function beginTeach(id){const b=MORE.begin[id],q=[...b.learn.filter(w=>!known(w)).map(word),...S.talks[id]?.n?[]:b.extra.map(l=>({...l,extra:1,syl:null}))];if(!q.length)return false;meet={q,i:0,p:talkAt(talkOf(id)),then:id,easy:1};travel(meet.p);meetCard();return true}
+function easyStart(id,again,asked,ready){const t=talkOf(id);if(!S.set.me&&!asked)return sheet('before',t.title,`<div class="ways"><h3>How do you speak?</h3>${wayPick()}</div><button class="go" data-act="easy-go" data-id="${id}" data-asked="1">Start the conversation</button>`);if(!self.MORE?.easy)return easyFetch(t);if(!gets('easy'))bend=2-spLevel();if(gets('easy')===1&&!ready&&!(again&&ez?.id===id&&ez.how===1)&&beginTeach(id))return;if(!again)travel(talkAt(t));chat=null;const how=gets('easy'),open=how===1?beginRow(id).open:t.open;ez={id,k:0,at:'pick',how,log:[{who:t.who,l:open,new:how===1}],right:0,slips:0};easyDeal();easyPaint();say(open.th)}
 async function easyFetch(t){sheet('wait',t.title,'<p class="lead">Fetching it…</p>');try{await more();if(screen==='wait')easyStart(t.id,0,1)}catch{if(screen==='wait')sheet('wait',t.title,`<p class="err" role="alert">That didn’t load. Check your connection and try again.</p><button class="go" data-act="easy-go" data-id="${t.id}">Try again</button>`)}}
 const gapParts=(l,g)=>{const r=l.rom.normalize('NFC'),w=g.normalize('NFC'),i=(' '+r+' ').search(new RegExp(`[ ]${w}(?=[ .,?!])`));return [r.slice(0,i),r.slice(i+w.length)]};
-// The choices for this turn. Wrong replies were picked by hand. Wrong words come from other chats: the English of the whole reply is on screen, so only one word can be right.
+// The choices for this turn. At level 1 the wrong answer is the other half of the question. At level 2 the wrong words come from other chats: the English of the whole reply is on screen, so only one word can be right.
 function easyDeal(){const r=ezRow(),b=ez.k?'b':'a';ez.slips=0;
- if(ez.how===1){const [id,k]=r['n'+b].split('.');ez.o=shuffle([[ezWant(),1],[ezMine(MORE.easy[id][k]),0]])}
+ if(ez.how===1)ez.o=shuffle([[ezWant(),1],[ezMine(r.no[ez.k]),0]]);
  else{const g=r['g'+b],all=[...new Set(Object.values(MORE.easy).flatMap(x=>[x.ga,x.gb]))].filter(x=>x!==g&&!` ${r[b].rom} `.includes(` ${x} `));ez.o=shuffle([[g,1],...shuffle(all).slice(0,2).map(x=>[x,0])])}}
 function easyPaint(){const t=talkOf(ez.id),l=ezWant(),name=esc(PEOPLE[t.who].name),[a,z]=ez.how===2?gapParts(l,ezRow()[ez.k?'gb':'ga']):[];
- const turn=ez.at==='pick'?ez.how===1?`<p class="ask">What do you say back?</p><div class="opts one">${ez.o.map(([x,ok],i)=>`<button data-act="easy-pick" data-i="${i}" data-ok="${ok}"><b>${esc(x.rom)}</b><small>${esc(x.en)}</small></button>`).join('')}</div>`
+ const turn=ez.at==='pick'?ez.how===1?`<p class="ask">Which is true for you?</p>${!ez.k&&!Object.keys(S.talks).length&&!welKept().said?DRAFT:''}${(x=>x?`<p class="hint">${x}</p>`:'')(askTip(ez.log.at(-1).l.rom))}<div class="opts one">${ez.o.map(([x,ok],i)=>`<button data-act="easy-pick" data-i="${i}" data-ok="${ok}"><b>${esc(x.rom)}</b></button>`).join('')}</div>`
    :`<p class="ask">Finish your reply</p><div class="card"><p class="ez-gap">${esc(a)}<i>…</i>${esc(z)}</p><p class="ans">${esc(l.en)}</p></div><div class="opts trio">${ez.o.map(([x,ok],i)=>`<button data-act="easy-pick" data-i="${i}" data-ok="${ok}"><b class="ez-w">${esc(x)}</b></button>`).join('')}</div>`
   :ez.at==='hear'?`<p class="ask">That’s it. Listen, and say it with the voice.</p><div class="card"><div class="lines mid">${spk(l.th)}${tapLine(l)}</div><p>${esc(l.en)}</p>${unsure(ezRow()[ez.k?'b':'a'])}</div><button class="go" data-act="easy-hide">Now say it from memory</button>`
   :ez.at==='say'?`<p class="ask">Say this to ${name}, out loud</p><div class="card"><p class="ans">${esc(l.en)}</p></div><button class="go" data-act="easy-show">I’ve said it</button><button class="soft wide" data-act="easy-back">Let me see it again</button>`
   :`<p class="ask">Was it like this?</p><div class="card"><div class="lines mid">${spk(l.th)}${tapLine(l)}</div><p>${esc(l.en)}</p></div><button class="go" data-act="easy-next">Yes, carry on</button><button class="soft wide" data-act="easy-hide">Say it again</button>`;
- sheet('easy',t.title,`<p class="goal">${esc(ROLES[t.id].you)}</p><div class="log">${ez.log.map(x=>x.who==='me'?`<div class="me sc-me"><div class="lines">${spk(x.l.th)}${tapLine(x.l)}</div><small>${esc(x.l.en)}</small></div>`:`<div class="them">${FACE(x.who)}<div><b class="rwho">${name}</b><div class="lines">${spk(x.l.th)}${tapLine(x.l)}</div><p>${esc(x.l.en)}</p>${x.new?unsure(x.l):''}</div></div>`).join('')}</div><div class="ez-turn">${turn}<div id="after" role="status"></div>${bendLinks('easy')}</div>`);
+ sheet('easy',t.title,`<p class="goal">${esc(ez.how===1&&ezRow().you||ROLES[t.id].you)}</p><div class="log">${ez.log.map(x=>x.who==='me'?`<div class="me sc-me"><div class="lines">${spk(x.l.th)}${tapLine(x.l)}</div><small>${esc(x.l.en)}</small></div>`:`<div class="them">${FACE(x.who)}<div><b class="rwho">${name}</b><div class="lines">${spk(x.l.th)}${tapLine(x.l)}</div><p>${esc(x.l.en)}</p>${x.new?unsure(x.l):''}</div></div>`).join('')}</div><div class="ez-turn">${turn}<div id="after" role="status"></div>${bendLinks('easy')}</div>`);
  const b=$('#body');b.scrollTop=1e6;if(ez.at==='pick')steady('[data-act=easy-pick]');else{steady('.ez-turn>button');b.querySelector('.go').focus({preventScroll:true})}}
 function easyPick(b){const [x,ok]=ez.o[+b.dataset.i];if(ez.at!=='pick')return;
- if(!ok){ez.slips++;b.disabled=true;b.classList.add('no');if(x.th)say(x.th);$('#after').innerHTML=`<p class="note">${ez.how===1?`That means “${esc(x.en)}” It doesn’t fit here.`:`Not that one. Look at the English again.`}</p>`;return showAfter()}
+ if(!ok){ez.slips++;b.disabled=true;b.classList.add('no');if(x.th)say(x.th);$('#after').innerHTML=`<p class="note">${ez.how===1?`That means “${esc(x.en)}” Read what’s true for you again, at the top.`:`Not that one. Look at the English again.`}</p>`;return showAfter()}
  tried(!ez.slips);if(!ez.slips)ez.right++;ez.at='hear';easyPaint();say(ezWant().th)}
 function easyNext(){ez.log.push({who:'me',l:ezWant()});if(ez.k)return easyEnd();const r=ezRow();ez.log.push({who:talkOf(ez.id).who,l:r.v,new:1});ez.k=1;ez.at='pick';easyDeal();easyPaint();say(r.v.th)}
 // Counts as the conversation, for the story, the challenges and your coins. The chat's own words that were in your replies count as met.
-function easyEnd(){const t=talkOf(ez.id),r=ezRow(),used=t.words.filter(w=>(r.a.th+r.b.th).includes(BY[w].th));for(const w of used)if(!known(w))introduce(BY[w],talkAt(t));else expose(w,talkAt(t));
+function easyEnd(){const t=talkOf(ez.id),r=ezRow(),used=ez.how===1?[]:t.words.filter(w=>(r.a.th+r.b.th).includes(BY[w].th));for(const w of ez.how===1?r.learn.filter(known):[])expose(w,talkAt(t));for(const w of used)if(!known(w))introduce(BY[w],talkAt(t));else expose(w,talkAt(t));
  const pay=countTalk({id:t.id,at:-1,msgs:[],used,heard:0},t),e=ez;ez=null;render();
  sheet('done','How it turned out',`<div class="them">${FACE(t.who)}<div><p>${esc(r.end)}</p></div></div><ul class="tally"><li><strong>${e.right} of 2</strong> right first time</li><li><strong>${pay}</strong> coins earned</li></ul>${patOffer(r.p,[r.a,r.b])}${qFoot()}<button class="link ez-more" data-act="easy-go" data-id="${t.id}">Do this one again</button>${sample?` <button class="link ez-more" data-act="easy-free" data-id="${t.id}">Try it as a free chat</button>`:''}`)}
-Object.assign(EXTRA,{'easy-go':b=>easyStart(b.dataset.id,0,b.dataset.asked),'easy-pick':easyPick,'easy-hide':()=>{ez.at='say';easyPaint();hush()},'easy-back':()=>{ez.at='hear';easyPaint();say(ezWant().th)},'easy-show':()=>{ez.at='shown';easyPaint();say(ezWant().th)},'easy-next':easyNext,
+Object.assign(EXTRA,{'easy-go':b=>easyStart(b.dataset.id,0,b.dataset.asked,b.dataset.ready),'easy-pick':easyPick,'easy-hide':()=>{ez.at='say';easyPaint();hush()},'easy-back':()=>{ez.at='hear';easyPaint();say(ezWant().th)},'easy-show':()=>{ez.at='shown';easyPaint();say(ezWant().th)},'easy-next':easyNext,
  'easy-free':b=>startTalk(b.dataset.id,0,1)});
 /* ---------- moving between levels: how you are getting on, one suggestion at a time, and Easier or Harder for just this turn ---------- */
 // The game never changes your level by itself. It keeps the answers you gave at this level, right first time or not, and offers a move.
 // Saved: moves.s3 is speaking level 3, moves.r2 reading level 2: {from: when you started at it, l:[one row per day and device {k, d, r:'1101…'}]}.
 // moves: {at: when you last answered a suggestion, wait: days to leave you alone, no: {'s+':1}}. moves.left: {n: conversations in a row closed early, at: the last one}.
-const MOVE={up:.85,down:.6,enough:40,days:3,last:30,week:7,no:14,left:2};
+// words: how many words somebody should have met before level 2, and before level 3, is suggested
+const MOVE={words:[0,80,250,0,0],up:.85,down:.6,enough:40,days:3,last:30,week:7,no:14,left:2};
 const mvKey=k=>`moves.${k}${k==='s'?spLevel():rdLevel()}`;
 const mvRows=k=>{const x=keep(mvKey(k)),f=(x.from||0).toString(36);return (x.l||[]).filter(r=>r.k.endsWith('.'+f))};
 // ok: right first time. kind: s for speaking and listening, r for reading. Turns made easier or harder don't count.
@@ -2864,7 +2902,7 @@ function leftEarly(c){if(!c||c.done||c.bend||keep('moves.left').at===c.at)return
 // What to suggest now, or nothing
 function moveFor(){const m=keep('moves');if(!on('moves')||!S.set.lvl||firstOn()||m.at&&now()-m.at<(m.wait||MOVE.week)*DAY)return null;
  for(const k of ['s','r']){if(k==='r'&&!S.set.rd)continue;const lv=k==='s'?spLevel():rdLevel(),rows=mvRows(k),all=rows.map(r=>r.r).join(''),end=all.slice(-MOVE.last),no=m.no||{};
-  const low=k==='r'?2:1,ready=k==='s'||lv===2&&LETTERS.filter(l=>knows(l.c)).length>=24||lv>2&&LETTERS.every(l=>knows(l.c));
+  const low=k==='r'?2:1,ready=k==='s'?wordsMet()>=MOVE.words[lv]:lv===2&&LETTERS.filter(l=>knows(l.c)).length>=24||lv>2&&LETTERS.every(l=>knows(l.c));
   if(lv>low&&!no[k+'-']&&(end.length===MOVE.last&&ratio(end)<MOVE.down||k==='s'&&(keep('moves.left').n||0)>=MOVE.left))return {k,to:lv-1,d:'-'};
   if(lv<5&&(k==='s'||lv>1)&&ready&&!no[k+'+']&&all.length>=MOVE.enough&&new Set(rows.map(r=>r.d)).size>=MOVE.days&&ratio(all)>=MOVE.up)return {k,to:lv+1,d:'+'}}
  return null}
@@ -3401,9 +3439,11 @@ function gqEnd(){const q=gqOf(gram.id),k=gqKept(q.id),first=!k.d,pay=first?30:10
 
 /* on the Learn page */
 // The one you're in the middle of, or the first you haven't finished
-const gqNext=()=>MORE.quests.find(q=>gqKept(q.id).i)||MORE.quests.find(q=>!gqKept(q.id).d);
-const gqCard=()=>{if(!on('gq')||!self.MORE)return '';return `<section class="gqs"><h3>Grammar Quests</h3><p class="secsub">Each one teaches you one thing about building Thai sentences.</p>${MORE.quests.map(q=>{const k=gqKept(q.id);return `<button class="gq-card" data-act="gq-open" data-id="${q.id}"><span class="gq-thumb" style="background-image:url(art/q-${q.steps[0].pic}.webp)"></span><span class="tx"><strong>${esc(q.title)}</strong><span>${esc(q.sub)}</span><small>${k.i?`Part ${gqTop(q,k.i)} of 6. Carry on`:k.d?'Finished. Play it again':'About ten minutes'}</small></span></button>`}).join('')}</section>`};
-feature({id:'gq',title:'Grammar Quests',group:'Building sentences',about:'Short stories that each teach one way of building a sentence',can:()=>!!self.MORE&&MORE.quests.some(q=>!gqKept(q.id).d),sub:()=>self.MORE&&(gqNext()||MORE.quests[0]).sub||'Learn to build sentences',start:()=>gqOpen((gqNext()||MORE.quests[0]).id),
+// The order they are best played in. It differs from the order they were written in.
+const GQORDER=['yesno','who','where','already'], GQHARD=new Set(['already']), gqAll=()=>[...MORE.quests].sort((a,b)=>GQORDER.indexOf(a.id)-GQORDER.indexOf(b.id));
+const gqNext=()=>gqAll().find(q=>gqKept(q.id).i)||gqAll().find(q=>!gqKept(q.id).d);
+const gqCard=()=>{if(!on('gq')||!self.MORE)return '';return `<section class="gqs"><h3>Grammar Quests</h3><p class="secsub">Each one teaches you one thing about building Thai sentences.</p>${gqAll().map(q=>{const k=gqKept(q.id);return `<button class="gq-card" data-act="gq-open" data-id="${q.id}"><span class="gq-thumb" style="background-image:url(art/q-${q.steps[0].pic}.webp)"></span><span class="tx"><strong>${esc(q.title)}</strong><span>${esc(q.sub)}</span><small>${k.i?`Part ${gqTop(q,k.i)} of 6. Carry on`:k.d?'Finished. Play it again':`About ten minutes${GQHARD.has(q.id)?'. A bit harder than the others':''}`}</small></span></button>`}).join('')}</section>`};
+feature({id:'gq',title:'Grammar Quests',group:'Building sentences',about:'Short stories that each teach one way of building a sentence',can:()=>!!self.MORE&&MORE.quests.some(q=>!gqKept(q.id).d),sub:()=>self.MORE&&(gqNext()||gqAll()[0]).sub||'Learn to build sentences',start:()=>gqOpen((gqNext()||gqAll()[0]).id),
  act:{'gq-open':b=>gqOpen(b.dataset.id),'gq-go':()=>gqGo(gqKept(gqId).i),'gq-new':()=>gqGo(0),'gq-check':()=>gqGo(0,1),'gq-skip':b=>gqGo(+b.dataset.i),'gq-next':()=>{if(gram.at==='ask'&&gqStep().k!=='hear')return;gram.i++;gram.o=gram.hint=null;gqStart()},
   'gq-pick':b=>{if(gram.at!=='ask')return;const s=gqStep();if(b.dataset.ok!=='1'){b.disabled=true;b.classList.add('no');$('#after').innerHTML=`<p class="note">${esc(s.miss||'That’s only in one of them. Look for the part that never changes.')}</p>`;return showAfter()}gram.at='right';gqPaint();say((s.ex?.[0]||s.opts[0][0]).th)},
   'gq-on':b=>{gram.put.push(+b.dataset.i);gram.note='';gqPaint();($(`.gq-bag [data-i="${b.dataset.i}"]:enabled`)||$('.gq-bag :enabled')||$('[data-act=gq-said]'))?.focus({preventScroll:true})},'gq-off':b=>{gram.put.splice(+b.dataset.i,1);gram.note='';gqPaint();$('.gq-bag :enabled')?.focus({preventScroll:true})},
@@ -3431,14 +3471,17 @@ const welOut='<button class="soft wide" data-act="wel-out">Just let me look arou
 const welRow=(a,v,t,s,on)=>`<button data-act="${a}" data-v="${v}" ${on===undefined?'':`aria-pressed="${on}"`}><strong>${t}</strong>${s?`<small>${s}</small>`:''}</button>`;
 function welPage(){const k=welKept().step;
  if(k==='need')return `<div class="wel"><h2 class="pg">What would help most?</h2><p class="secsub">Your first conversation and your first words will be about this.</p><div class="rows">${Object.entries(WELCOME.needs).map(([v,n])=>welRow('wel-need',v,n.name)).join('')}</div>${welOut}</div>`;
- if(k==='coffee')return `<div class="wel"><h2 class="pg">${welTalk().page}</h2><img class="wel-pic" src="${thumbOf(welTalk().place)}" width="400" height="224" alt=""><p class="secsub">You’re asked simple questions, and you choose one of two answers. It takes about three minutes, with no typing and no Thai script.</p>${S.set.me?'':`<h3>How do you speak?</h3>${wayPick()}`}<button class="go" data-act="wel-coffee">Start</button>${welOut}</div>`;
+ if(k==='coffee')return `<div class="wel"><h2 class="pg">${welTalk().page}</h2><img class="wel-pic" src="${thumbOf(welTalk().place)}" width="400" height="224" alt=""><p class="secsub">You’re asked simple questions, and you choose one of two answers. It takes about three minutes, with no typing and no Thai script.</p>${DRAFT}${S.set.me?'':`<h3>How do you speak?</h3>${wayPick()}`}<button class="go" data-act="wel-coffee">Start</button>${welOut}</div>`;
  return greet()}
 const welNew=p=>WELCOME.first[p].ids.filter(id=>!known(id)), welNext=()=>welNeed().next.find(p=>welNew(p).length);
 function welMeet(p){const q=welNew(p).slice(0,Math.min(WEL_FEW,gets('meet'))).map(word);goPlace(p);if(!q.length)return;meet={q,i:0,p};meetCard()}
 // Today for the first few days: what you can say, one next step, one short repeat
-function welToday(){const p=welNext(),n=welSay(),d=due().length,few=p&&Math.min(WEL_FEW,gets('meet'),welNew(p).length);
- return `<div class="wel"><h2 class="wel-n">${n?`You can say <b>${n}</b> ${n===1?'thing':'things'} in Thai.`:'Today'}</h2>${firstCard()||(p?`<button class="wel-next" data-act="wel-next" data-id="${p}"><img src="${thumbOf(p)}" width="400" height="224" alt=""><span><small>Your next small step</small><strong>${['','One word','Two words','Three words','Four words','Five words'][few]} for ${WELCOME.first[p].for}</strong><em>About three minutes</em></span></button>`:'')}
- <div class="rows">${d?`<button data-act="water"><strong>Repeat what you’ve learnt</strong><small>About a minute</small></button>`:welKept().said?`<button data-act="wel-again"><strong>${welTalk().again}</strong><small>About a minute</small></button>`:''}</div><button class="soft wide" data-act="wel-all">Show me everything</button></div>`}
+// When the first words run out: the first Grammar Quest, then the main story
+const welAfter=()=>{const q=GQFIRST,k=gqKept(q.id);return on('gq')&&!k.d?`<button class="wel-next" data-act="gq-side"><img src="${thumbOf('food')}" width="400" height="224" alt=""><span><small>Your next small step</small><strong>${esc(q.title)}</strong><em>${esc(q.sub)}. ${k.i?'Carry on where you left off':'About ten minutes'}</em></span></button>`
+ :`<button class="wel-next" data-act="story"><img src="${thumbOf('condo')}" width="400" height="224" alt=""><span><small>Your next small step</small><strong>Begin the main story</strong><em>It teaches you each word before you need it</em></span></button>`};
+function welToday(){const p=welNext(),n=welSay(),m=wordsMet(),d=reviewedEnough()?0:due().length,few=p&&Math.min(WEL_FEW,gets('meet'),welNew(p).length);
+ return `<div class="wel"><h2 class="wel-n">${n?`You can say <b>${n}</b> ${n===1?'thing':'things'} in Thai${m>n?`, and you know <b>${m}</b> words`:''}.`:'Today'}</h2>${firstCard()||(p?`<button class="wel-next" data-act="wel-next" data-id="${p}"><img src="${thumbOf(p)}" width="400" height="224" alt=""><span><small>Your next small step</small><strong>${['','One word','Two words','Three words','Four words','Five words'][few]} for ${WELCOME.first[p].for}</strong><em>About three minutes</em></span></button>`:welAfter())}
+ <div class="rows">${stuckDone()?'':'<button data-act="stuck"><strong>What to say when you’re stuck</strong><small>Two phrases, about a minute</small></button>'}${d?`<button data-act="water"><strong>Repeat what you’ve learnt</strong><small>About a minute</small></button>`:welKept().said?`<button data-act="wel-again"><strong>${welTalk().again}</strong><small>About a minute</small></button>`:''}${numsDone()?'':'<button data-act="nums"><strong>Numbers one to ten</strong><small>About two minutes</small></button>'}</div><button class="soft wide" data-act="wel-all">Show me everything</button></div>`}
 
 /* the conversation: they ask, you choose. The first is yours, so any answer is right. The second is for a friend, with what they'd like to go by and no English */
 function welStart(at='mine'){wel={at,i:0,no:0,cup:{},said:null};if(at==='friend')welForFriend(welKept().cup||{});welPaint()}
@@ -3474,7 +3517,7 @@ const welTip=x=>esc(x).replace(/\*(.+?)\*/g,'<b>$1</b>').replace(/khráb/g,()=>`
 const welMe=(l,en)=>{const s=asHer(l);return `<div class="me sc-me"><div class="lines">${spk(s.th)}${tapLine(s)}</div>${en?`<small>${esc(s.en)}</small>`:''}${unsure(l)}</div>`};
 function welPaint(){const K=welTalk(),T=K.turns,mine=wel.at==='mine',end=wel.at==='end',t=T[wel.i],q=welAsk(),said=wel.said&&asHer(wel.said[0]),far=end?1:(wel.i+(mine?0:T.length))/(2*T.length);
  const ans=(l,i)=>`<button data-act="wel-pick" data-i="${i}"><b>${esc(asHer(l).rom)}</b>${mine?`<small>${esc(l.en)}</small>`:''}</button>`;
- const body=end?`${lineBox(K.who,K.done,{en:true,open:true})}${welMe(K.thanks,1)}${welCup()}<p class="lead">${K.end}</p><p class="ask">What you can say now</p><ul class="wel-list">${K.words.map(x=>(l=>`<li>${spk(l.th)}<b>${esc(l.rom)}</b> ${esc(x.en)}</li>`)(asHer(x))).join('')}</ul>${wel.paid?`<p class="hint">${wel.paid} coins earned. You can spend them in the shop.</p>`:''}<button class="go" data-act="close">Carry on</button>`
+ const body=end?`${lineBox(K.who,K.done,{en:true,open:true})}${welMe(K.thanks,1)}${welCup()}<p class="lead">${K.end}</p><p class="ask">What you can say now</p><ul class="wel-list">${K.words.map(x=>(l=>`<li>${spk(l.th)}<b>${esc(l.rom)}</b> ${esc(x.en)}</li>`)(asHer(x))).join('')}</ul>${wel.paid?`<p class="hint">${wel.paid} coins earned. You can spend them in the shop.</p>`:''}<button class="go" data-act="${wel.paid?'ears':'close'}" ${wel.paid?'data-first="1"':''}>Carry on</button>`
   :`${mine?'':`<p class="lead">${K.lead(welWant())}</p>`}${welCup()}${q?lineBox(K.who,q,{en:mine,open:true}):`<p class="ask">${K.all}</p>`}${said
    ?`${welMe(wel.said[0],mine)}${mine?`<p class="note">${welTip(wel.said[1])}</p>`:''}<p class="hint">Say it out loud too, then carry on.</p><button class="go" data-act="wel-go">Carry on</button>`
    :`${mine&&q?`<p class="hint">${welTip(wel.no&&!wel.i?K.other:t.tip)}</p>`:''}<div class="opts wel-two">${(q?t.two.map(x=>x[0]):K.offers.map(d=>d.me)).map(ans).join('')}</div>`}`;
@@ -3496,6 +3539,40 @@ Object.assign(EXTRA,{'wel-level':welLevel,'wel-need':b=>{welPut({need:b.dataset.
  'wel-out':b=>{if(welHolds(b))return;if(isNewHere()){hi={sp:1,rd:1};helloSave()}welPut({step:'',quiet:0});render();scrollTo({top:0})},
  'wel-all':()=>{welPut({quiet:0});render();scrollTo({top:0})},'wel-coffee':()=>S.set.me?welStart():toast('First choose how you speak.'),'wel-again':()=>welStart('friend'),'wel-go':welGo,'wel-pick':welPick,
  'wel-next':b=>welMeet(b.dataset.id),'wel-begin':()=>{closeSheet();goHome();welPut({step:'need'});render();welTop()}});
+/* ---------- day one: how to read the spellings and hear the tones, what to say when you're stuck, and the numbers one to ten ---------- */
+// All three stay open to everyone. The spellings are linked from every new word, and the other two are on the Learn page.
+// Saved: keep('dayone') {stuck: 1 once the two phrases have been met, nums: 1 once a round of the numbers is finished}.
+const dayOne=()=>keep('dayone'), stuckDone=()=>!!dayOne().stuck, numsDone=()=>!!dayOne().nums;
+const EARS=[['m',L('มา','maa','come'),'No mark. The voice stays level.'],['l',L('ไก่','gài','chicken'),'It starts low and sinks a little.'],['f',L('ข้าว','kâaw','rice'),'It starts high and drops.'],['h',L('น้ำ','náam','water'),'It drifts up and ends high.'],['r',L('หมา','mǎa','dog'),'It dips, then climbs.']];
+const EARS_AS=[['dt','between a d and a t',L('ตา','dtaa','eye')],['bp','between a b and a p',L('ไป','bpai','go')],['ng','as in “sing”, even at the start of a word',L('เงิน','ngoen','money')],['aa','two letters the same, so hold it longer',L('ยา','yaa','medicine')]];
+// Pairs that differ only in the tone, or nearly
+const EARS_TRY=[[L('ไกล','glai','far'),L('ใกล้','glâi','near')],[L('มา','maa','come'),L('หมา','mǎa','dog')],[L('ข้าว','kâaw','rice'),L('ขาว','kǎaw','white')]];
+let ear=null; // {from: where to go back to, i: which pair, n: which of the two is played}
+async function ears(b){const first=!!b?.dataset.first,from=screen==='meet'&&meet?'meet':first?'first':'';if(!self.MORE){sheet('wait','How to read the spellings','<p class="lead">Fetching it…</p>');try{await more()}catch{}if(screen!=='wait')return;if(!self.MORE)return sheet('wait','How to read the spellings','<p class="err" role="alert">That didn’t load. Check your connection and try again.</p>')}
+ ear={from,i:0,n:Math.random()<.5?0:1};const row=(l,extra)=>`<li>${spk(l.th)}<span><b class="rom sm">${esc(l.rom)}</b> <small>${esc(l.en)}</small></span>${extra}</li>`;
+ sheet('ears','How to read the spellings',`<p class="lead">In Thai the tune of a word is part of the word. The mark over a vowel tells you the tune. Tap each one and copy it.</p>
+ <ul class="ears">${EARS.map(([t,l,s])=>row(l,`<i>${tnCurve(t)}</i><em>${s}</em>`)).join('')}</ul>
+ <h3>Four sounds that English spells differently</h3><ul class="ears two">${EARS_AS.map(([k,s,l])=>`<li>${spk(l.th)}<span><b class="rom sm">${esc(l.rom)}</b> <small>${esc(l.en)}</small></span><em><b>${k}</b>: ${s}</em></li>`).join('')}</ul>
+ ${silent()?'':'<h3>Can you hear the difference?</h3><div id="eartry"></div>'}
+ <p class="hint">Nobody gets these right on the first day. People will usually understand you from the rest of the sentence.</p><button class="go" data-act="ears-done">${from==='meet'?'Back to the new word':from==='first'?'Carry on':'Done'}</button>`);earTry()}
+function earTry(){const el=$('#eartry');if(!el)return;const p=EARS_TRY[ear.i];el.innerHTML=p?`<p class="ears-q">${spk(p[ear.n].th,1)}<span>Tap to hear one of these. Which is it?</span></p><div class="opts">${p.map((l,i)=>`<button data-act="ears-pick" data-ok="${i===ear.n?1:0}"><b class="ez-w">${esc(l.rom)}</b><small>${esc(l.en)}</small></button>`).join('')}</div><div id="after" role="status"></div>`:'<p class="note">That’s all three. Hearing the difference comes first, and saying it follows.</p>'}
+function earPick(b){const p=EARS_TRY[ear.i],ok=b.dataset.ok==='1';if(!ok){b.disabled=true;b.classList.add('no');$('#after').innerHTML='<p class="note">Not that one. Play it again and listen for where the voice goes.</p>';return say(p[ear.n].th)}
+ for(const x of document.querySelectorAll('#eartry .opts button'))x.disabled=true;b.classList.add('yes');$('#after').innerHTML=`<p class="note">Yes, that was <b>${esc(p[ear.n].rom)}</b>, ${esc(p[ear.n].en)}.</p><button class="soft wide" data-act="ears-next">${ear.i<EARS_TRY.length-1?'Another pair':'Finish'}</button>`;$('#after button').focus({preventScroll:true})}
+const earsDone=()=>{const f=ear?.from;ear=null;f==='meet'&&meet?meetCard():f==='first'&&!stuckDone()?stuck():closeSheet()};
+
+/* what to say when you're stuck */
+const STUCK=[[L('ไม่เข้าใจครับ','mâi kâo-jai khráb','I don’t understand.'),'c_kaojai'],[L('อีกทีได้ไหมครับ','ìig tee dâai mái khráb?','Could you say that again?'),'c_iig']];
+function stuck(){sheet('stuck','When you’re stuck',`<p class="lead">You’ll need these two before anything else. Tap each one, and say it with the voice.</p>${STUCK.map(([l])=>{const s=asHer(l);return `<div class="ex">${spk(s.th,1)}<div>${tapLine(s)}${esc(l.en)}</div></div>`}).join('')}<p class="note">With either of these, a conversation carries on in Thai. It doesn’t have to stop and switch to English.</p><button class="go" data-act="stuck-done">I can say them</button>`);say(asHer(STUCK[0][0]).th)}
+function stuckEnd(){const had=stuckDone();if(!had){for(const [,id] of STUCK)introduce(word(id));reward(5)}setKeep('dayone',{...dayOne(),stuck:1});save();render();closeSheet();if(!had)toast('5 coins. They’ll come back in your reviews.')}
+
+/* one to ten: look and listen, then ten quick questions */
+const TEN=[...NUM.map(([th,rom],i)=>({th,rom,en:String(i+1),n:i+1})),{th:'สิบ',rom:'sìb',en:'10',n:10}];
+const nums=()=>sheet('nums','Numbers one to ten',`<p class="lead">Prices, floors, times and phone numbers are all made of these. Tap them in order, then try them mixed up.</p><div class="nums">${TEN.map(x=>`<button data-act="nums-say" data-n="${x.n}"><b>${x.n}</b><span>${esc(x.rom)}</span></button>`).join('')}</div><button class="go" data-act="nums-go">Try them</button>`);
+// The first half by ear, the second the other way round
+function numsGo(){const l=shuffle(TEN),items=[...l.slice(0,5).map(x=>({x,ear:1})),...shuffle(TEN).slice(0,5).map(x=>({x}))],near=(x,n=3)=>shuffle(TEN.filter(y=>y!==x)).slice(0,n);
+ drill({id:'nums',title:'Numbers one to ten',items,again:numsGo,card:({x,ear})=>({ask:ear?'Which number is it?':'How do you say this?',body:`<div class="card">${ear?spk(x.th,1)+(silent()?`<div class="rom">${esc(x.rom)}</div>`:''):`<div class="nums-big">${x.n}</div>`}</div>`,opts:[[ear?x.n:esc(x.rom),1],...near(x).map(y=>[ear?y.n:esc(y.rom),0])]}),
+  say:({x,ear})=>ear?x.th:'',miss:()=>'<p class="note">Not that one.</p>',after:({x})=>{say(x.th);return `<p class="note"><b>${x.n}</b> is <b>${esc(x.rom)}</b>.</p>`},done:()=>{setKeep('dayone',{...dayOne(),nums:1});render();return ''}})}
+Object.assign(EXTRA,{ears,'ears-pick':earPick,'ears-next':()=>{ear.i++;ear.n=Math.random()<.5?0:1;earTry();const q=$('#eartry .spk');if(q){q.focus({preventScroll:true});say(EARS_TRY[ear.i][ear.n].th)}},'ears-done':earsDone,stuck,'stuck-done':stuckEnd,nums,'nums-go':numsGo,'nums-say':b=>say(TEN[b.dataset.n-1].th)});
 /* ---------- events ---------- */
 const setS=(k,v)=>{S.set={...S.set,[k]:v,t:now()};save()};
 const ACT={close:closeSheet,speak:b=>say(b.dataset.t),say:b=>item(b.dataset.id),reveal:b=>{b.hidden=true;$('.ans').hidden=false},

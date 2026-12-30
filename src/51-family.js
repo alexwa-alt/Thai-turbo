@@ -28,7 +28,11 @@ const homeCard=(face,title,text,a,id,verb)=>`<div class="sidecard">${FACE(face)}
 const onSide=()=>!!TALE()?.side&&!S.set.storyOff;
 function mainCard(){const m=onSide()&&!S.set.mainOff&&(STORIES.find(y=>y.id===S.set.main&&!y.side&&toDo(y))||STORIES.find(y=>!y.side&&toDo(y)));return m?homeCard(m.face,m.title,'It’s where you left it.','story-main',m.id,'Go back to it'):''}
 function sideCard(){const x=FAMILY;if(onSide())return '';
- return famDone()?homeCard(x.face,x.title,'Finished. You can still drop in on them.','story-log',x.id,'Story so far'):S.st[x.id]?homeCard(x.face,x.title,`${taleStatus(x)}. It’s where you left it.`,'story-on',x.id,'Carry on'):homeCard(x.face,x.ask,x.tease,'story-on',x.id,'Start this one')}
+ return famDone()?homeCard(x.face,x.title,'Finished. You can still drop in on them.','story-log',x.id,'Story so far'):S.st[x.id]?homeCard(x.face,x.title,`${taleStatus(x)}. It’s where you left it.`,'story-on',x.id,'Carry on'):gqSide()+homeCard(x.face,x.ask,gentle()&&wordsMet()<FAMILY_FROM?`${x.tease} Easier once you know about ${FAMILY_FROM} words.`:x.tease,'story-on',x.id,'Start this one')}
+// For a beginner a Grammar Quest stands above it, because it's the easier of the two to start with. Its details are here so that it can be shown before the quests have arrived.
+const FAMILY_FROM=100, GQFIRST={id:'yesno',title:'Nothing Too Spicy',sub:'Learn how to ask yes or no questions, and answer them'};
+const gqSide=()=>{if(!gentle()||!on('gq')||wordsMet()>=FAMILY_FROM)return '';const q=self.MORE?gqNext():gqKept(GQFIRST.id).d?null:GQFIRST;return q?homeCard('ohi',q.title,q.sub,'gq-side',q.id,gqKept(q.id).i?'Carry on':'Start this one'):''};
+EXTRA['gq-side']=async b=>{await EXTRA.feat({dataset:{id:'gq'}})};
 // Leaving the side story, or finishing it, puts the main story back as it was: the same one, and paused if you had paused it.
 function mainAgain(){setReplay({on:0});S.set={...S.set,story:S.set.main||'',storyOff:!!S.set.mainOff,t:now()};save()}
 function toMain(){mainAgain();if($('#sheet').open)closeSheet();else render();toast('Back to the main story. Meeting the family is where you left it.')}
