@@ -1,6 +1,7 @@
 // The four area pictures (src/64-areas.js, scenes/): drawn by the graphics chip where there is one, and a finished still picture everywhere else.
 const {chromium}=require('playwright'),L=require('./lib.js'),fs=require('fs'),was=chromium.launch.bind(chromium);
 chromium.launch=o=>was({...o,args:[...(o?.args||[]),'--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}); // this machine has no graphics chip, so imitate one
+const pick=async(g,...l)=>{await g.p.click('header .menu');for(const q of l)await g.p.click('#skybar '+q);await g.p.keyboard.press('Escape')};
 const S=still=>L.seed({set:{sp:4,lvl:'good',me:'m',still}}),ALL=['town','house','village','upcountry'];
 const PART=process.argv[2];if(PART&&!['laptop','phone','rest'].includes(PART))throw new Error('no such part: '+PART); // laptop, phone or rest, so they can run side by side. None: all three
 L.run(async({open,ok})=>{
@@ -19,8 +20,8 @@ L.run(async({open,ok})=>{
   await g.p.focus('.stagecv');for(let i=0;i<9;i++)await g.p.keyboard.press('ArrowLeft');await g.p.waitForTimeout(150);ok(n+'so do the arrow keys',await cam()<c1);
   await g.p.mouse.click(...mid);ok(n+'a tap makes a ripple',await g.ev(()=>areaKit.cv.isConnected));
   // Time of day, rain and festival
-  await g.p.click('#skybar [data-k=rain]');await g.p.click('#skybar [data-k=fest]');ok(n+'rain and the festival reach it',await g.ev(()=>areaKit.rain===1&&areaKit.fest===1&&!document.querySelector('.hero .sky')));
-  await g.ev(()=>{window.C=areaKit.cv});await g.p.click('#skybar [data-k=time]');ok(n+'the time of day changes in the same picture',await g.p.waitForFunction(()=>document.documentElement.dataset.look==='jade'&&document.querySelector('.poster').src.includes('town-jade'),null,{timeout:20000}).then(()=>1,()=>0)&&await g.ev(()=>C.isConnected&&areaKit.look==='jade'));
+  await pick(g,'[data-k=rain]','[data-k=fest]');ok(n+'rain and the festival reach it',await g.ev(()=>areaKit.rain===1&&areaKit.fest===1&&!document.querySelector('.hero .sky')));
+  await g.ev(()=>{window.C=areaKit.cv});await pick(g,'[data-look=jade]');ok(n+'the time of day changes in the same picture',await g.p.waitForFunction(()=>document.documentElement.dataset.look==='jade'&&document.querySelector('.poster').src.includes('town-jade'),null,{timeout:20000}).then(()=>1,()=>0)&&await g.ev(()=>C.isConnected&&areaKit.look==='jade'));
   // Settings
   await g.ev(()=>soundCheck());await g.p.waitForTimeout(150);const t0=await g.ev(()=>areaKit.t);await g.p.waitForTimeout(400);ok(n+'it rests behind an open sheet',await g.ev(()=>areaKit.t)===t0);
   await g.p.click('#glow');ok(n+'switched off: the still picture, with rain and lanterns over it',await shown(g,a,0)&&await g.ev(()=>!!document.querySelector('.hero .live img.full')?.src.includes('t-town-jade')&&!!document.querySelector('.hero .drops')&&document.querySelectorAll('.hero .lant').length>8));

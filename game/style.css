@@ -480,10 +480,11 @@ body:has(#sheet[open]) :is(.folk,.bg-under) *,.unseen :is(.folk,.bg-under) *{ani
 /* Moving water, light and gold (src/62-glow.js). It fades in over the painting. */
 .live .glow{inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}.live .glow.on{opacity:1}
 /* Day or night, rain and the festival (src/63-sky.js) */
-#home{--skytop:46px}#home .up{z-index:2}#upbox{z-index:2}#skybar{position:relative;z-index:2;width:max-content;height:46px;margin:0 max(12px,2vw) -46px auto;top:var(--skytop);display:flex;border:1px solid transparent;border-image:var(--plain) 13 fill/13px stretch;padding:0 5px}#home.plain #skybar{display:none}
-#skybar button{width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center;position:relative}#skybar svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;position:relative}
-#skybar [aria-pressed=true]::before{content:'';position:absolute;inset:5px;background:#e8b44a;border-radius:50%}#skybar [aria-pressed=true]{color:#3b1512}#skybar [aria-busy]{opacity:.5}
-@media(max-width:700px){#home{--skytop:36px}}
+#home{--skytop:46px}#home .up{z-index:2}#upbox{z-index:2}
+#skybar{display:grid;gap:8px}#skybar>div{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#skybar button{min-height:64px;padding:6px 2px;display:grid;justify-items:center;align-content:center;gap:2px;font:600 15px/1.2 inherit;font-family:inherit;color:inherit;background:none;border:2px solid #d9a33688;border-radius:0}#skybar svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#skybar [aria-pressed=true]{background:#e8b44a;border-color:#a8741a;color:#3b1512}
+@media(max-width:700px){#home{--skytop:36px}#skybar button{font-size:14px}#skybar>div{gap:6px;grid-template-columns:.95fr 1.18fr .9fr .9fr}#skybar>div+div{grid-template-columns:1fr 1fr}}
 .live .sky{inset:0;opacity:1;transition:opacity .9s;overflow:hidden}:root:not(.alive) .live .sky{transition:none}.live .sky.out{opacity:0}.live .sky>*{position:absolute;display:block}@starting-style{.live .sky{opacity:0}}
 .live .drops{background:#4a5f7a1f}.live .drops canvas{width:100%;height:100%}.live .drops.n{background:#0d182633}.live .clouds{background:#6f879985}.live .clouds.n{background:#141c2a80}.live .clouds img{filter:brightness(.74) saturate(.45)}.live .clouds.n img{filter:none}
 .live .lant{bottom:0;aspect-ratio:76/82;translate:0 calc(var(--y)*-1)}.live .lant img{inset:0;width:100%}.live :is(.lant,.flo) img:first-child{inset:-75%;width:250%;opacity:.45}.live .n :is(.lant,.flo) img:first-child{opacity:1}

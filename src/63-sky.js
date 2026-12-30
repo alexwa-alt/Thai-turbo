@@ -1,5 +1,5 @@
 // The time of day, rain and the festival, in the pictures. The time of day is the time in Bangkok, and the whole page is dark at night.
-// Three small buttons at the top right of the home and area pictures change them. The choices belong to this device, not to your progress, so they are kept under their own name.
+// Buttons at the top of the Menu change them, so that nothing covers the pictures. The choices belong to this device, not to your progress, so they are kept under their own name.
 const SKYKEY='naa-dee-sky',ROOT=document.documentElement,TIMESOFDAY={day:'Morning',jade:'Afternoon',sunset:'Sunset',night:'Night'};let sky={};try{sky=JSON.parse(localStorage.getItem(SKYKEY))||{}}catch{}
 const keepSky=()=>{try{localStorage.setItem(SKYKEY,JSON.stringify(sky))}catch{}};
 // A time of day you chose yourself (sky.look) lasts until the next one begins in Bangkok.
@@ -13,14 +13,14 @@ new MutationObserver(()=>{if((ROOT.dataset.theme==='dark')!==isNight())wearSky()
 
 /* ---------- the buttons ---------- */
 const SKYICON={day:'<circle cx="12" cy="12" r="4.500"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',jade:'<circle cx="9.500" cy="9.500" r="3.800"/><path d="M9.500 1.500v2M1.500 9.500h2M3.800 3.800l1.500 1.500M15.200 3.800l-1.500 1.500M9 20.500a3.200 3.200 0 0 1 .5-6.300 4.500 4.500 0 0 1 8.300 1.300 2.600 2.600 0 0 1 0 5z"/>',sunset:'<path d="M2 17h20M6 21h12M6.500 17a5.500 5.500 0 0 1 11 0M12 5v3M3.500 10l2 1.500M20.500 10l-2 1.500"/>',night:'<path d="M19 14.500A8 8 0 0 1 9.500 5a8 8 0 1 0 9.500 9.500z"/>',rain:'<path d="M7 14a4 4 0 0 1 .3-8A5 5 0 0 1 17 7.500a3.300 3.300 0 0 1 0 6.500zM8 17.500l-1 3M12.500 17.500l-1 3M17 17.500l-1 3"/>',fest:'<path d="M9 4.500h6M9 17.500h6M12 2v2.500M12 17.500V22M8.500 5C5 8 5 14 8.500 17h7c3.500-3 3.500-9 0-12zM12 5v12"/>'};
-const SKYBAR=document.createElement('div');SKYBAR.id='skybar';SKYBAR.role='group';SKYBAR.ariaLabel='Change the picture';$('#upbox').after(SKYBAR);
-const nextLook=l=>{const k=Object.keys(TIMESOFDAY);return k[(k.indexOf(l)+1)%k.length]};
-const skyButton=(k,icon,name,more)=>`<button data-act="sky" data-k="${k}" aria-label="${name}" title="${name}" ${more}><svg viewBox="0 0 24 24" aria-hidden="true">${SKYICON[icon]}</svg></button>`;
-function paintSkyBar(){const l=turning||lookNow(),h=skyButton('time',l,`${TIMESOFDAY[l]}. Change to ${TIMESOFDAY[nextLook(l)].toLowerCase()}`,turning?'aria-busy="true"':'')+skyButton('rain','rain','Rain',`aria-pressed="${!!sky.rain}"`)+skyButton('fest','fest','Festival',`aria-pressed="${!!sky.fest}"`);if(SKYBAR.dataset.h===h)return;SKYBAR.dataset.h=h;const k=SKYBAR.contains(document.activeElement)&&document.activeElement.dataset.k;SKYBAR.innerHTML=h;if(k)SKYBAR.querySelector(`[data-k=${k}]`).focus({preventScroll:true})}
+const skyButton=(k,icon,name,more,look)=>`<button data-act="sky" data-k="${k}"${look?` data-look="${look}"`:''} ${more}><svg viewBox="0 0 24 24" aria-hidden="true">${SKYICON[icon]}</svg>${name}</button>`;
+const skyButtons=()=>{const l=turning||lookNow();return `<div role="group" aria-label="Time of day">${Object.keys(TIMESOFDAY).map(k=>skyButton('time',k,TIMESOFDAY[k],`aria-pressed="${k===l}"`,k)).join('')}</div><div role="group" aria-label="Weather and festival">${skyButton('rain','rain','Rain',`aria-pressed="${!!sky.rain}"`)}${skyButton('fest','fest','Festival',`aria-pressed="${!!sky.fest}"`)}</div>`};
+const skyMenu=()=>`<h3>Time and weather</h3><div id="skybar">${skyButtons()}</div><p class="note">The pictures follow the time in Bangkok. If you pick another, it lasts until the next one begins.</p>`;
+function paintSkyBar(){const b=$('#skybar'),h=skyButtons();if(!b||b.dataset.h===h)return;b.dataset.h=h;const f=b.contains(document.activeElement)&&document.activeElement.dataset;b.innerHTML=h;if(f)b.querySelector(`[data-k=${f.k}]${f.look?`[data-look=${f.look}]`:''}`).focus({preventScroll:true})}
 const heroLive=()=>document.querySelector('.hero .live');
 const partsOf=(p,look)=>AREAS[p]?[areaPic(p,look)]:[...new Set([...liveHTML(p,look==='night',()=>true,look).matchAll(/src="(art\/[^"]+)"/g)].map(m=>m[1])),'art/v-wash.webp'];
 self.skySet=o=>{Object.assign(sky,o);if('look' in o){sky.was=partOfDay();if(sky.look===sky.was)delete sky.look;if(!sky.look)delete sky.was}keepSky();paintSkyBar();dressSky(heroLive(),area||'home',isNight());if('look' in o)turnTo(lookWanted())};
-EXTRA.sky=b=>{const k=b.dataset.k;skySet(k==='time'?{look:nextLook(turning||lookNow())}:{[k]:sky[k]?0:1})};
+EXTRA.sky=b=>{const k=b.dataset.k;skySet(k==='time'?{look:b.dataset.look}:{[k]:sky[k]?0:1})};
 wearSky();
 
 /* ---------- rain and the festival ---------- */
