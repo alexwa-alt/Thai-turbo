@@ -392,8 +392,51 @@ fieldset.subs3{border:0;margin:0 0 6px;padding:0}.subs3 legend{padding:0;margin:
 .alive .folk .says{animation:bob 2.4s ease-in-out infinite}.alive .folk .lamp{animation:lampglow var(--d) ease-in-out infinite}@keyframes lampglow{50%{opacity:.85}}.alive .folk .lamp.wide{animation-name:coldglow}@keyframes coldglow{50%{opacity:.2}}
 .alive .folk .dripb{animation:drip 1.3s ease-in var(--w) infinite}
 .folk .slid{transition:left 1.1s ease-in-out,top 1.1s ease-in-out}
+/* The things that move. Each looks right standing still, and only transform and opacity ever change. Brown #5a2c1c and gold #d9a336 are the painting's own lines. */
+.folk .bg-t b,.folk .bg-t u{position:absolute;display:block;text-decoration:none}
+#scene .bg-t svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.folk .bg-num{overflow:hidden;border:.1cqw solid #5a2c1c;border-radius:.3cqw;box-shadow:0 0 0 .12cqw #d9a336;line-height:1;font-weight:700}
+.folk .bg-num b{left:0;top:0;width:100%;display:grid;grid-auto-rows:1fr;opacity:.92}.folk .bg-num span{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.folk .bg-num::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 .35cqw #2a150c88}
+.folk .bg-doors{overflow:hidden;background:#e9c883;border:.14cqw solid #5a2c1c;border-radius:.25cqw .25cqw 0 0;box-shadow:0 0 0 .16cqw #d9a336cc}
+.folk .bg-doors::before{content:'';position:absolute;left:10%;right:10%;top:56%;height:2.500%;background:#8a5a2c;box-shadow:0 0 0 .08cqw #5a2c1c66}
+.folk .bg-doors::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 .9cqw #5a2c1c99;pointer-events:none}
+.folk .bg-doors b{top:0;bottom:0;width:50%;background:var(--c);box-shadow:inset 0 0 .8cqw #3b231d66,inset 0 0 0 .07cqw #5a2c1ccc,inset 0 0 0 .32cqw #fff6df26}
+.folk .bg-doors b+b{left:50%}
+.folk .bg-doors b::after{content:'';position:absolute;inset:7% 16%;border-radius:.15cqw;box-shadow:inset 0 0 0 .07cqw #5a2c1c66,inset .12cqw .12cqw .2cqw #3b231d44,0 0 0 .07cqw #fff6df55}
+.folk .bg-mist b{width:40%;height:46%;border-radius:50%;background:#eef4f2;box-shadow:0 0 1.3cqw .8cqw #eef4f2;opacity:.2}
+.folk .bg-spark{filter:drop-shadow(0 0 .3cqw #f0a23c)}.folk .bg-spark svg{opacity:0}
+.folk .bg-screen{overflow:hidden;background:#24312f;border:.14cqw solid #5a2c1c;border-radius:.35cqw;box-shadow:0 0 0 .1cqw #d9a33699}
+.folk .bg-screen::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 .6cqw #1d0f08aa,inset .5cqw .4cqw .9cqw -.4cqw #fff6df66}
+.folk .bg-screen.tv svg+svg{opacity:0}.folk .bg-screen.tv :is(path,circle){stroke:#5a2c1c;stroke-width:.6;stroke-opacity:.7}
+.folk .bg-screen.beat{background:#1d3a34}#scene .bg-screen.beat svg{width:200%;right:auto}.folk .bg-screen.beat path{fill:none;stroke:#9fd8a8;stroke-width:.14cqw;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.folk .bg-screen.text{background:#e9ddbf}.folk .bg-screen.text b{left:9%;right:9%;top:0;height:200%;display:grid;grid-auto-rows:1fr;align-items:center}.folk .bg-screen.text u{position:static;height:28%;min-height:1px;border-radius:9px;background:#5a2c1c;opacity:.55}
+.folk .bg-screen.phone{overflow:visible;background:#d6e8ee;border:0;border-radius:30%;box-shadow:0 0 1.1cqw .6cqw #bfdcf0;opacity:.3}.folk .bg-screen.phone::after{content:none}
+.folk .bg-glint{overflow:hidden}.folk .bg-glint b{left:-55%;top:-20%;width:22%;height:140%;background:#fff6df;box-shadow:0 0 .9cqw .45cqw #fff6df;opacity:.26;transform:skewX(-18deg)}
+.folk .bg-hand b{left:-.09cqw;width:.18cqw;border-radius:9px;background:var(--c);transform-origin:50% 80%}
+.folk .bg-hand u{left:-.25cqw;top:-.25cqw;width:.5cqw;height:.5cqw;border-radius:50%;background:#d9a336;box-shadow:0 0 0 .08cqw #5a2c1c}
+.folk .bg-spin.spokes{opacity:.85}
+.folk .bg-ripple b{inset:0;border-radius:50%;border:.14cqw solid #f6f3e4;border-bottom-width:.24cqw;box-shadow:0 .14cqw .12cqw #2f5b5a88;opacity:0}.folk .bg-ripple b:first-child{opacity:.45;scale:.55}
+.bg-under .bg-sway{overflow:hidden;transform-origin:50% 0;mask-image:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000),linear-gradient(#000 84%,#0000);mask-composite:intersect}
+/* at night whatever doesn't give its own light is darker, like the painting round it */
+.folk.night .bg-doors b,.folk.night .bg-hand b,.folk.night .bg-spin svg{filter:brightness(.86) saturate(.9)}.folk.night .bg-doors{background:#f2cf80}
+.folk.night .bg-glint b{opacity:.13}.folk.night .bg-mist b{background:#a9bcc8;box-shadow:0 0 1.3cqw .8cqw #a9bcc8;opacity:.14}.folk.night .bg-ripple b{border-color:#b9cbd6}
+.folk.night .bg-screen{box-shadow:0 0 .9cqw .15cqw #bfdcd655}.folk.night .bg-screen.phone{box-shadow:0 0 1.3cqw .7cqw #bfdcf0;opacity:.45}.folk.night .bg-num{filter:brightness(.92)}
+.alive .folk .bg-num b{animation:bg-roll var(--d) steps(var(--n)) infinite}@keyframes bg-roll{to{translate:0 -100%}}
+.alive .folk .bg-doors b{animation:bg-doors 15s ease-in-out infinite}.alive .folk .bg-doors b+b{animation-name:bg-doors2}@keyframes bg-doors{0%,58%,94%,100%{translate:0}68%,84%{translate:-90% 0}}@keyframes bg-doors2{0%,58%,94%,100%{translate:0}68%,84%{translate:90% 0}}
+.alive .folk .bg-mist b{animation:bg-mist 11s linear var(--w) infinite}@keyframes bg-mist{0%{translate:-45% 8%;opacity:0}30%,65%{opacity:.34}100%{translate:65% -12%;opacity:0}}.alive .folk.night .bg-mist b{animation-name:bg-mist2}@keyframes bg-mist2{0%{translate:-45% 8%;opacity:0}30%,65%{opacity:.22}100%{translate:65% -12%;opacity:0}}
+.alive .folk .bg-spark svg{animation:bg-spark 4.3s steps(1) infinite}.alive .folk .bg-spark svg+svg{animation-name:bg-spark2}@keyframes bg-spark{0%{opacity:1}4%{opacity:0}8%{opacity:1}12%{opacity:0}16%{opacity:1}20%,100%{opacity:0}}@keyframes bg-spark2{4%{opacity:1}8%{opacity:0}12%{opacity:1}16%{opacity:0}20%{opacity:.7}23%,100%{opacity:0}}
+.alive .folk .bg-screen.tv svg+svg{animation:bg-tv 14s ease-in-out infinite}.alive .folk .bg-screen.tv svg+svg+svg{animation-name:bg-tv2}@keyframes bg-tv{0%,28%{opacity:0}34%,62%{opacity:1}68%,100%{opacity:0}}@keyframes bg-tv2{0%,62%{opacity:0}68%,94%{opacity:1}100%{opacity:0}}
+.alive .folk .bg-screen.beat svg{animation:bg-left 2.4s linear infinite}@keyframes bg-left{to{translate:-50% 0}}
+.alive .folk .bg-screen.text b{animation:bg-up 9s linear infinite}@keyframes bg-up{to{translate:0 -50%}}
+.alive .folk .bg-screen.phone{animation:bg-phone 4s ease-in-out infinite}@keyframes bg-phone{50%{opacity:.6}}
+.alive .folk .bg-glint b{animation:bg-glint 7s ease-in-out infinite}@keyframes bg-glint{0%,55%{translate:0}85%,100%{translate:900% 0}}
+.alive .folk .bg-hand b{animation:bg-turn var(--d) steps(60) infinite}@keyframes bg-turn{to{rotate:360deg}}
+.alive .folk .bg-spin.spokes svg{animation:bg-turn 4s linear infinite}.alive .folk .bg-spin.drum svg:not(.glass){animation:bg-drum 7s ease-in-out infinite}@keyframes bg-drum{45%{rotate:720deg}55%{rotate:720deg}}
+.alive .folk .bg-ripple b{animation:bg-ripple 4.5s ease-out infinite}.alive .folk .bg-ripple b+b{animation-delay:-1.5s}.alive .folk .bg-ripple b+b+b{animation-delay:-3s}@keyframes bg-ripple{0%{scale:.1;opacity:0}20%{opacity:.9}100%{scale:1;opacity:0}}
+.alive .bg-under .bg-sway{animation:bg-sway var(--d) ease-in-out infinite alternate}@keyframes bg-sway{from{rotate:calc(var(--a)*-1)}to{rotate:var(--a)}}
 /* everything in the background waits while a sheet is open or the scene is out of sight */
-body:has(#sheet[open]) .folk *,.unseen .folk *{animation-play-state:paused!important}
+body:has(#sheet[open]) :is(.folk,.bg-under) *,.unseen :is(.folk,.bg-under) *{animation-play-state:paused!important}
 .bgface{width:46px;height:46px;border-radius:50%;flex:none;background:#d98d63}.bgyou{font-size:15px}
 /* Grammar Quests (src/58-grammar-quests.js) */
 .gq-pic{position:relative;overflow:hidden;border-radius:14px;border:3px solid #d9a336;aspect-ratio:20/9;background:#d98d63 bottom/100%;margin:0 0 12px}.gq-pic .live{position:absolute;inset:auto 0 0;height:auto;aspect-ratio:20/9}.gq-pic .in{position:absolute;inset:0 0 auto;aspect-ratio:2000/1120}
