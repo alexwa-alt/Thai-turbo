@@ -34,4 +34,36 @@ ${tap('rua',v,pic(v.broken?'fence0':'fence',6,536))}${tap('kwaai',v,'<ellipse cx
 ${o.kite?`<g pointer-events="none">${pic('kite',636,128)}</g>`:''}${v.mood==='storm'?'<image href="art/storm.webp" width="1000" height="560" pointer-events="none"/>':''}</svg>`}
 const HEADS={daeng:'34 4 124 137',noi:'36 18 94 103',mai:'70 86 112 124',nit:'80 58 128 142',dtom:'68 82 116 128',ploi:'70 86 112 124',saa:'66 68 120 132',mana:'92 100 116 128',nog:'94 106 112 124',chai:'94 106 112 124',fon:'70 106 112 124',beem:'70 106 112 124',ohi:'70 106 112 124',mint:'70 106 112 124',naen:'66 84 120 132',joi:'66 84 120 132',lek:'66 84 120 132',aem:'70 106 112 124',pim:'94 106 112 124',gong:'94 106 112 124',wichai:'94 106 112 124',eg:'94 100 112 124',bee:'94 106 112 124',dtay:'94 100 112 124',jiab:'78 104 144 159',gohf:'78 104 144 159',dtim:'94 100 112 124',som:'94 106 112 124',dam:'80 92 140 155',kaeo:'90 88 120 133',wan:'90 88 120 133',leng:'92 94 116 128',suda:'90 90 120 133',nuan:'88 90 124 137',mug:'92 96 116 128',ohn:'90 88 120 133',pohw:'90 90 120 133',yaaip:'90 88 120 133',jum:'86 82 128 142',faen:'90 90 120 133',faen_m:'90 90 120 133',faen_f:'90 90 120 133'};
 const TALK={mai:[-40,-138],nit:[42,-156],dtom:[-42,-140],ploi:[40,-140],saa:[42,-144],mana:[42,-150],nog:[42,-146],chai:[42,-146],naen:[42,-156],fon:[-42,-146],beem:[-42,-146],ohi:[-42,-146],mint:[-42,-146],aem:[-42,-146],pim:[42,-146],gong:[42,-146],wichai:[42,-146],joi:[-42,-152],lek:[42,-156],eg:[42,-150],bee:[42,-146],dtay:[42,-150],jiab:[46,-210],gohf:[46,-210],dtim:[42,-150],som:[30,-152],dam:[48,-152],kaeo:[42,-152],wan:[44,-154],leng:[42,-150],suda:[42,-152],nuan:[46,-152],mug:[42,-150],ohn:[44,-152],pohw:[42,-152],yaaip:[42,-140],jum:[46,-154],faen:[42,-150]}; // where each speech bubble sits
-const FACE=id=>{return `<svg viewBox="${HEADS[id]}" class="face" aria-hidden="true"><rect width="300" height="300" fill="#d98d63"/><image href="${artOf(id)}" width="${PIC[id][0]}" height="${PIC[id][1]}"/></svg>`};
+// A face with a mood ('glad', 'puzzled', 'cross' or 'shocked') is the same painting, with patches of the person's own skin over what changes and new lines drawn on top.
+// The lines are drawn where Khun Pim's features are, then moved and sized for anybody whose face sits elsewhere. FACEFIT[id] = [where, five skin tones: left and right brow, left and right eye, mouth].
+// Anybody who isn't listed, or an unknown mood, gets the plain face.
+const FACEAT={u:[150,179,1],n:[126,179,1],p:[126,159,1],big:[150,180.5,1.45]}; // [middle of the face, height of the eyes, size]
+const FACEFIT={naen:['n','e7c19e e7ba99 e9bf9b e7bd9a e7ba97',{glasses:1}],gohf:['big','cb9e7b be977d c69571 c7956d c59470',{hat:174.5}],mana:['u','dbb287 d7a47e dbb182 ddae7e d8a97c',{hat:174.5}],eg:['u','c7976c bd9671 c29c6b c99670 c68f68',{hat:175.5,tache:1}],
+ dtim:['u','d9ad87 d3a981 dbab82 daad81 d6a881',{lift:.8}],pim:['u','e7c19c e5bb99 e5c199 e1c39b e9bd98'],dtay:['u','d8af88 d8ab7f d7b084 dba885 d1a985',{lift:.7}],jiab:['big','e4c297 e7ba90 e7c099 e5be94 e5be96',{glasses:1,lift:.75}],
+ aem:['n','e7c19c eab899 e5c398 e4c098 e6bd94',{glasses:1}],ploi:['p','e4c199 e1b999 e5be94 e5be96 e6b996'],beem:['n','deb185 d8a57d dbb084 daae7d d9a67f',{glasses:1,lift:.6}],
+ nog:['u','e6bda0 e0bb93 e5be94 e6bd94 e8ba93'],bee:['u','e7c19e e4c098 e7c099 e7c097 e1c296'],wan:['u','e6c39d e2bf98 e7bf9b e7bd9a e2c29b'],ohn:['u','dfbc96 ddbb8e e1ba93 e1ba91 e4b591'],kaeo:['u','ddad86 daaa7d d9b37b d8b17e d4a883'],fon:['n','e7bf9d e4c096 e7c29a e5c09b e5c09b'],mint:['n','e4c0a3 e6bf96 e3c39a e5c199 ecbb98'],ohi:['n','e5c199 ebb68f e5be94 e5be96 e5bc95'],joi:['n','e4bf9a e0ba99 e4c096 e3be96 e5bb97'],lek:['n','d8af88 d4ab80 d6b081 d7ae85 d5aa7e'],mai:['p','e7c29a e4bc99 e7c29a e6bf98 e3bd9c'],faen:['u','e7c19e e5c197 e6bf98 e4bf9c ebbc98']};
+// Brows are [from, bend, to] for the left and the right; eyes: dots, frown or wide (none: the painted happy eyes stay); mouth: its drawing
+const FACEMOOD={glad:{brow:[[133,169.5,139.5,164,146.5,168],[154,168,160.5,164,167,169.5]],mouth:'grin'},
+ puzzled:{brow:[[133,173,139.5,171.5,146.5,173.5],[154,167,161,161.5,167.5,167]],eyes:'dots',mouth:'wry'},
+ cross:{brow:[[132.5,167.5,140,169,148,175.5],[168,167.5,160.5,169,152.5,175.5]],eyes:'frown',mouth:'down'},
+ shocked:{brow:[[133,167.5,139,160.5,146.5,165.5],[154,165.5,161,160.5,167.5,167.5]],eyes:'wide',mouth:'oh'}};
+let faceN=0;
+const faceLine=(d,w,c='#3a211b')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" transform="translate(.5 .5)" fill="none" stroke="${c}" stroke-width="${w*.6}" stroke-linecap="round"/>`;
+function faceDrawn(id,mood){const [at,skin,o={}]=FACEFIT[id],[cx,ey,s]=FACEAT[at],m=FACEMOOD[mood],tone=skin.split(' '),n=++faceN,lip='#8c2a17';
+ const patch=(i,x,y,rx,ry)=>`<radialGradient id="fm${n}-${i}"><stop offset=".72" stop-color="#${tone[i]}"/><stop offset="1" stop-color="#${tone[i]}" stop-opacity="0"/></radialGradient><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#fm${n}-${i})"/>`;
+ let h='';
+ // under a hat there are no painted brows, and little room: they sit just above the eyes and move less
+ if(!o.hat)h+=patch(0,139.7,171,11,o.glasses?4.8:5.4)+patch(1,160.5,171,11,o.glasses?4.8:5.4);
+ const by=y=>o.hat?o.hat+(y-169)*.4:171+(y-171)*(y<171?o.lift||1:1);
+ if(m.eyes&&!o.glasses){const low=o.hat?1.5:0;h+=patch(2,139.7,179.5,10.5,5.8)+patch(3,160.5,179,10.5,5.8);
+  for(const [x,y,d] of [[140.3,179.5+low,1],[160.3,179+low,-1]])h+=m.eyes==='wide'?`<ellipse cx="${x}" cy="${y}" rx="5.4" ry="${o.hat?4.4:5.4}" fill="#fdf3e2" stroke="#3a211b" stroke-width="2.4"/><circle cx="${x}" cy="${y+.3}" r="2.5" fill="#3a211b"/>`
+   :m.eyes==='dots'?`<ellipse cx="${x+1}" cy="${y}" rx="3.2" ry="3.7" fill="#3a211b"/><circle cx="${x+2}" cy="${y-1.4}" r="1" fill="#fdf3e2"/>`
+   :`<circle cx="${x+d*.8}" cy="${y+1}" r="3" fill="#3a211b"/>${o.hat?'':faceLine(`M${x-d*6} ${y-3}L${x+d*5.5} ${y-.6}`,2.8)}`}
+ h+=m.brow.map(([a,b,c,d,e,f])=>faceLine(`M${a} ${by(b)}Q${c} ${by(d)} ${e} ${by(f)}`,o.glasses?3.2:3.5)).join('');
+ h+=patch(4,151.5,o.tache?202.5:201.5,15.5,o.tache?7:o.glasses?7:8);
+ h+=m.mouth==='grin'?`<path d="M141 198Q151.5 201.5 162.5 197.5Q161 207.5 152 208Q143.500 208 141 198Z" fill="#6e1f14" stroke="${lip}" stroke-width="3.2" stroke-linejoin="round"/><path d="M143.500 200Q151.500 202.500 160 199.600L158.500 202.600Q151.500 204.600 145 202.800Z" fill="#fbeedc"/>`+(o.glasses?'':'<g fill="#d4563f" opacity=".3"><ellipse cx="133" cy="192.5" rx="5.500" ry="3.200"/><ellipse cx="170" cy="191.500" rx="4.500" ry="3.200"/></g>')
+  :m.mouth==='wry'?faceLine('M144.5 203.500Q148.500 200 152.500 202.500Q156.500 204.500 161 199.500',3.8,lip)
+  :m.mouth==='down'?faceLine('M143.500 205Q151.500 196.500 160.500 204.500',4.200,lip)
+  :`<ellipse cx="151.5" cy="202.5" rx="5.200" ry="5.400" fill="#5c1a12" stroke="${lip}" stroke-width="3.200"/>`;
+ return `<g transform="translate(${cx-150*s} ${ey-179*s}) scale(${s})">${h}</g>`}
+const FACE=(id,mood)=>{const m=FACEMOOD.hasOwnProperty(mood)&&FACEFIT.hasOwnProperty(id);return `<svg viewBox="${HEADS[id]}" class="face${m?` mood-${mood}${still()?'':' face-in'}`:''}" aria-hidden="true"><rect width="300" height="300" fill="#d98d63"/><image href="${artOf(id)}" width="${PIC[id][0]}" height="${PIC[id][1]}"/>${m?faceDrawn(id,mood):''}</svg>`};

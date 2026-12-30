@@ -1,0 +1,29 @@
+// Faces with moods, and the picture of where you are at the top of a conversation.
+const {run,seed}=require('./lib.js');const ELEVEN=['naen','gohf','mana','eg','dtim','pim','dtay','jiab','aem','ploi','beem'],MOODS=['glad','puzzled','cross','shocked'];
+run(async({open,ok})=>{const me=()=>seed({set:{sp:2,lvl:'new',me:'m'}});
+ {const g=await open({phone:true,state:me()}),p=g.p;await g.ev(()=>sprites(2));
+  ok('the plain face is what it always was',await g.ev(()=>Object.keys(HEADS).every(id=>{const was=`<svg viewBox="${HEADS[id]}" class="face" aria-hidden="true"><rect width="300" height="300" fill="#d98d63"/><image href="${artOf(id)}" width="${PIC[id][0]}" height="${PIC[id][1]}"/></svg>`;return [FACE(id),FACE(id,''),FACE(id,undefined),FACE(id,'sleepy'),FACE(id,3),FACE(id,'toString')].every(x=>x===was)})));
+  const bad=await g.ev((l,m)=>l.flatMap(id=>{const all=m.map(x=>FACE(id,x).replace(/fm\d+-/g,'fm-'));return [...m.filter((x,i)=>!all[i].includes('mood-'+x)||!all[i].includes('<g transform')||/undefined|NaN/.test(all[i])).map(x=>id+' '+x),...new Set(all).size<m.length?[id+' two alike']:[]]}),ELEVEN,MOODS);
+  ok('each of the eleven has every mood',!bad.length,bad.join());
+  ok('two faces never share a patch',await g.ev(()=>{const x=(FACE('pim','glad')+FACE('pim','glad')).match(/id="[^"]+"/g);return new Set(x).size===x.length}));
+  ok('glasses stay: the eyes are left alone',await g.ev(()=>(FACE('naen','shocked').match(/<radialGradient/g)||[]).length===3&&(FACE('pim','shocked').match(/<radialGradient/g)||[]).length===5));
+  ok('somebody with no mood drawn keeps the plain face',await g.ev(()=>FACE('daeng','glad')===FACE('daeng')));
+  ok('no movement when you have asked for none',await g.ev(()=>!FACE('pim','glad').includes('face-in')));
+  ok('and a bounce when you have not',await g.ev(()=>{stillSet=false;const x=FACE('pim','glad').includes('face-in');stillSet=undefined;return x}));
+  await g.ev((l,m)=>{const d=document.createElement('div');d.id='allfaces';d.innerHTML=l.flatMap(id=>m.map(x=>FACE(id,x))).join('');document.body.append(d)},ELEVEN,MOODS);ok('and they all draw',await p.evaluate(()=>[...document.querySelectorAll('#allfaces svg')].every(s=>s.querySelector('g').getBBox().width>10)));await p.close()}
+ for(const phone of [true,false]){const T=phone?'phone':'laptop',g=await open({phone,state:me()}),p=g.p;
+  const face=()=>p.evaluate(()=>[...document.querySelectorAll('#body .them .face')].map(f=>f.getAttribute('class').replace('face','').trim()||'plain').join()),wide=()=>p.evaluate(()=>{const b=document.querySelector('#body');return b.scrollWidth>b.clientWidth||document.documentElement.scrollWidth>innerWidth}),
+   onScreen=s=>p.evaluate(s=>{const l=[...document.querySelectorAll(s)];return l.length&&l.every(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight})},s),
+   strip=()=>p.evaluate(()=>{const s=document.querySelector('#body>.talkpic');return s&&getComputedStyle(s).display!=='none'?s.getBoundingClientRect().height/innerHeight:0}),settle=()=>p.waitForTimeout(350);
+  await g.ev(()=>{sprites(2);startTalk('p_key')});await p.waitForSelector('#sheet [data-act=easy-pick]');await settle();
+  const h=await strip();ok(T+' the place is at the top, and slim',h>0&&h<=.17,h);ok(T+' with the person in it',await p.locator('#body .talkpic[aria-label="Khun Naen at the condo"] .talkwho image').count()===1||await p.getAttribute('#body .talkpic','aria-label'));
+  ok(T+' the answers are on the screen',await onScreen('.ez-turn .opts button'));ok(T+' a plain face to start',await face()==='plain');ok(T+' nothing sticks out',!await wide());
+  await p.click('#sheet [data-act=easy-pick][data-ok="0"]');await settle();ok(T+' puzzled after a wrong pick',await face()==='mood-puzzled',await face());ok(T+' in the picture too',await p.locator('#body .talkwho radialGradient').count()>0);await g.shot('faces-wrong-'+T);
+  await p.click('#sheet [data-act=easy-pick][data-ok="1"]');await settle();ok(T+' glad after a right one',await face()==='mood-glad',await face());ok(T+' and the face can be seen',await onScreen('#body .them .face'));
+  await g.act('easy-hide');await g.act('easy-show');await g.act('easy-next');await settle();ok(T+' the new line has a plain face',await face()==='plain,plain',await face());ok(T+' the answers are still on the screen',await onScreen('.ez-turn .opts button'));ok(T+' and the face that is speaking',await p.evaluate(()=>{const f=[...document.querySelectorAll('#body .them .face')].at(-1).getBoundingClientRect(),s=document.querySelector('#body .talkpic').getBoundingClientRect();return f.top>=s.bottom-8&&f.bottom<=innerHeight}));
+  await p.click('#sheet [data-act=easy-pick][data-ok="1"]');await g.act('easy-hide');await g.act('easy-show');await g.act('easy-next');await settle();ok(T+' glad at the end',await face()==='mood-glad',await face());ok(T+' nothing sticks out at the end',!await wide());
+  await g.ev(()=>{closeSheet();S.set.sp=4;S.set.lvl='good';startTalk('p_key',1)});await p.waitForSelector('#line');await settle();ok(T+' a free chat has the place too',await strip()>0&&await face()==='plain');ok(T+' and you can answer',await onScreen('#line'));ok(T+' nothing sticks out there',!await wide());
+  await g.ev(()=>{chat.msgs.push({who:'me',text:'ครับ'},{who:'v',th:'อะไรนะคะ',rom:'à-rai ná khá',en:'Sorry?'});paintChat()});ok(T+' plain while they follow you',await face()==='plain,plain',await face());
+  await g.ev(()=>{chat.hinted={n:chat.msgs.length,hint:'x'};paintChat()});await settle();ok(T+' puzzled only when they didn’t',await face()==='plain,mood-puzzled',await face());await g.shot('faces-free-'+T);
+  if(phone){await p.tap('#line');await settle();ok(T+' the picture gives way to the keyboard',await strip()===0);ok(T+' and you can still see what you type',await onScreen('#line'))}
+  await p.close()}});
