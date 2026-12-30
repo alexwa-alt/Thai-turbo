@@ -1666,13 +1666,15 @@ function ttLines(){const m=new Map(),add=(l,n)=>{const th=String(l.th).trim();if
 function ttSoon(m){const out=new Set(),put=th=>{if(m.has(th))out.add(th)},of={};for(const l of m.values())if(l.w)(of[l.w]??=[]).push(l.th);
  const wordUp=(w,all)=>{if(!w)return;put(w.own?.[0]||w.ex||w.th);if(all)(of[w.id]||[]).forEach(th=>th!==w.th&&put(th))}, left=(p,n)=>placeWords(p).filter(w=>!known(w.id)).slice(0,n);
  const ep=e=>{if(!e)return;put(e.intro?.th);for(const s of e.steps){if(s.t==='meet')left(s.place,s.n).forEach(w=>wordUp(w));if(s.t==='talk'){const t=talkOf(s.id);put(t.open.th);t.words.forEach(w=>wordUp(BY[w]))}}put(e.outro?.th)};
- for(const r of Object.values(MORE.easy))[r.a,r.v,r.b].forEach(l=>put(l.th));for(const p of MORE.patternLines||[])p.lines.forEach(l=>put(l.th)); // beginners can't spot a mistake, so what they are taught comes first
+ for(const t of Object.values(S.tutor))if(!t.gone)put(ttSource(t.th,m)); // what the player asked about
+ const pats=hard=>{for(const p of MORE.patternLines||[])if(p.lv>2===hard)p.lines.forEach(l=>put(l.th))};
+ for(const r of Object.values(MORE.easy))[r.a,r.v,r.b].forEach(l=>put(l.th));pats(false); // beginners can't spot a mistake, so what they are taught comes next
  const x=TALE(),e=S.st[x?.id]?.e||0;for(const y of x?.eps.slice(e,e+2)||[])y.village?QUESTS.slice(S.q.q,S.q.q+2).forEach(ep):ep(y);
  const seen={};for(const id in S.seen)for(const p in S.seen[id])seen[p]=1;const spots=[...new Set([S.set.last,...Object.keys(seen)])].filter(p=>PLACES.some(x=>x.id===p)||p==='common');
  for(const p of spots)left(p,5).forEach(w=>wordUp(w));
  const item=(k,all)=>{const [id,s]=parts(k);if(s==='fix')return put(S.fixes[id]?.th);if(SYM.has(s))return;if(SKILLS[s])return put(SKILLS[s].item?.(id)?.th);const w=word(id);if(w){put(company(w,k).ex);wordUp(w,all)}};
  due().slice(0,SESSION).forEach(k=>item(k));
- for(const t of Object.values(S.tutor))if(!t.gone)put(ttSource(t.th,m));for(const t of MORE.tutorAsk||[])put(t.th);
+ for(const t of MORE.tutorAsk||[])put(t.th);pats(true);
  for(const p of spots)left(p,99).forEach(w=>wordUp(w));
  Object.keys(S.cards).filter(live).sort((a,b)=>S.cards[a].due-S.cards[b].due).forEach(k=>item(k,1));
  return out}
@@ -2713,7 +2715,7 @@ const patNow=id=>{const p=patOf(id),sw=patSwaps(p);return patFill(p,sw[(S.cards[
 function patCard(id,T,opts){const p=patOf(id),sw=patSwaps(p),n=S.cards[id+'.pat']?.reps||0,x=sw[n%sw.length],o=shuffle(MORE.patterns.filter(q=>q.id!==id&&(patDone(q.id)||q.lv<=p.lv)))[0];
  sheet('ses',T,`<p class="ask">Which one means this?</p><div class="card"><p class="ans">${esc(x.en)}</p></div>${opts([patFill(p,sw[(n+3)%sw.length]),patFill(o,patSwaps(o)[n%8])].map(asHer),y=>`<b class="ez-w">${esc(y.rom)}</b>`,asHer(patNow(id))).replace('class="opts"','class="opts one"')}`)}
 feature({id:'pat',title:'How sentences work',group:'Words',about:'Short sentence patterns you can use with any word.',sub:()=>self.MORE?`${MORE.patterns.filter(p=>patDone(p.id)).length} of ${MORE.patterns.length} patterns done`:'Short patterns you can use with any word',start:patList,
- ready:()=>{MORE.patternLines=MORE.patterns.map(p=>({title:p.what,lines:[...p.ex,...patSwaps(p).map(x=>patFill(p,x))]}))}, // whole sentences, for the tutor page
+ ready:()=>{MORE.patternLines=MORE.patterns.map(p=>({title:p.what,lv:p.lv,lines:[...p.ex,...patSwaps(p).map(x=>patFill(p,x))]}))}, // whole sentences, for the tutor page
  act:{'pat-open':b=>patOpen(b.dataset.id),'pat-meet':b=>patOpen(b.dataset.id,1),'pat-run':patRun},
  skills:{pat:{live:id=>!!patOf(id)&&patDone(id),card:patCard,item:id=>patOf(id)&&asHer(patNow(id)),after:id=>patLine(asHer(patNow(id)),patNow(id)),miss:id=>`<p class="note">${esc(patOf(id).rule)}</p>`}}});
 /* ---------- events ---------- */

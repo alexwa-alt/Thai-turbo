@@ -51,13 +51,15 @@ function ttLines(){const m=new Map(),add=(l,n)=>{const th=String(l.th).trim();if
 function ttSoon(m){const out=new Set(),put=th=>{if(m.has(th))out.add(th)},of={};for(const l of m.values())if(l.w)(of[l.w]??=[]).push(l.th);
  const wordUp=(w,all)=>{if(!w)return;put(w.own?.[0]||w.ex||w.th);if(all)(of[w.id]||[]).forEach(th=>th!==w.th&&put(th))}, left=(p,n)=>placeWords(p).filter(w=>!known(w.id)).slice(0,n);
  const ep=e=>{if(!e)return;put(e.intro?.th);for(const s of e.steps){if(s.t==='meet')left(s.place,s.n).forEach(w=>wordUp(w));if(s.t==='talk'){const t=talkOf(s.id);put(t.open.th);t.words.forEach(w=>wordUp(BY[w]))}}put(e.outro?.th)};
- for(const r of Object.values(MORE.easy))[r.a,r.v,r.b].forEach(l=>put(l.th));for(const p of MORE.patternLines||[])p.lines.forEach(l=>put(l.th)); // beginners can't spot a mistake, so what they are taught comes first
+ for(const t of Object.values(S.tutor))if(!t.gone)put(ttSource(t.th,m)); // what the player asked about
+ const pats=hard=>{for(const p of MORE.patternLines||[])if(p.lv>2===hard)p.lines.forEach(l=>put(l.th))};
+ for(const r of Object.values(MORE.easy))[r.a,r.v,r.b].forEach(l=>put(l.th));pats(false); // beginners can't spot a mistake, so what they are taught comes next
  const x=TALE(),e=S.st[x?.id]?.e||0;for(const y of x?.eps.slice(e,e+2)||[])y.village?QUESTS.slice(S.q.q,S.q.q+2).forEach(ep):ep(y);
  const seen={};for(const id in S.seen)for(const p in S.seen[id])seen[p]=1;const spots=[...new Set([S.set.last,...Object.keys(seen)])].filter(p=>PLACES.some(x=>x.id===p)||p==='common');
  for(const p of spots)left(p,5).forEach(w=>wordUp(w));
  const item=(k,all)=>{const [id,s]=parts(k);if(s==='fix')return put(S.fixes[id]?.th);if(SYM.has(s))return;if(SKILLS[s])return put(SKILLS[s].item?.(id)?.th);const w=word(id);if(w){put(company(w,k).ex);wordUp(w,all)}};
  due().slice(0,SESSION).forEach(k=>item(k));
- for(const t of Object.values(S.tutor))if(!t.gone)put(ttSource(t.th,m));for(const t of MORE.tutorAsk||[])put(t.th);
+ for(const t of MORE.tutorAsk||[])put(t.th);pats(true);
  for(const p of spots)left(p,99).forEach(w=>wordUp(w));
  Object.keys(S.cards).filter(live).sort((a,b)=>S.cards[a].due-S.cards[b].due).forEach(k=>item(k,1));
  return out}

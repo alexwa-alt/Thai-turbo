@@ -7,7 +7,7 @@ run(async({open,ok})=>{await Promise.all([true,false].map(async phone=>{const T=
  for(let i=0;i<3;i++){await g.act('meet-next');await p.waitForTimeout(60)}ok(T+' then a quick check',/quick check/.test(await p.innerText('#st')));await quiz();await wide('finish');await g.shot('fs2-'+T);
  ok(T+' the next part is offered',/Next: learn two more/.test(await g.text()));await g.act('close');await p.evaluate(()=>window.scrollTo(0,0));await g.ev(()=>goHome());ok(T+' it can be picked up from the home screen',/Step 2 of 5/.test(await p.innerText('.hello')));await g.shot('fs3-'+T);await p.click('.hello [data-act=first]');
  for(let i=0;i<2;i++){await g.act('meet-next');await p.waitForTimeout(60)}await quiz();await g.act('first');
- ok(T+' the hunt shows the English',(await p.innerText('#hunt')).includes(await g.ev(()=>BY[hunt.ids[0]].en)));await p.waitForTimeout(300);await g.shot('fs4-'+T);
+ await p.waitForSelector('#hunt:not([hidden])');ok(T+' the hunt shows the English',(await p.innerText('#hunt')).includes(await g.ev(()=>BY[hunt.ids[0]].en)));await p.waitForTimeout(300);await g.shot('fs4-'+T);
  const hid=await g.ev(()=>hunt.ids.slice());ok(T+' all five to find',hid.length===5&&hid.includes('kanombpang'),hid+await p.innerText('#hunt'));for(let i=0;i<5;i++){await g.ev(()=>item(hunt.ids[hunt.i]));await p.waitForTimeout(80)}
  await g.act('first');for(let i=0;i<2;i++){ok(T+' one kind, five at most',await g.ev(()=>ord.want.length===1&&ord.want[0].n<6));if(!i){ok(T+' numbers to look at',/sǎam/.test(await p.innerText('.nums')));await g.shot('fs5-'+T);await wide('order')}
   const w=await g.ev(()=>[ord.want[0].g.id,ord.want[0].n]);for(let k=0;k<w[1];k++)await g.act('more',`[data-id=${w[0]}]`);await g.act('order-give');await g.act('order-next')}

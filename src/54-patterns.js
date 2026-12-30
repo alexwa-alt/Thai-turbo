@@ -41,6 +41,6 @@ const patNow=id=>{const p=patOf(id),sw=patSwaps(p);return patFill(p,sw[(S.cards[
 function patCard(id,T,opts){const p=patOf(id),sw=patSwaps(p),n=S.cards[id+'.pat']?.reps||0,x=sw[n%sw.length],o=shuffle(MORE.patterns.filter(q=>q.id!==id&&(patDone(q.id)||q.lv<=p.lv)))[0];
  sheet('ses',T,`<p class="ask">Which one means this?</p><div class="card"><p class="ans">${esc(x.en)}</p></div>${opts([patFill(p,sw[(n+3)%sw.length]),patFill(o,patSwaps(o)[n%8])].map(asHer),y=>`<b class="ez-w">${esc(y.rom)}</b>`,asHer(patNow(id))).replace('class="opts"','class="opts one"')}`)}
 feature({id:'pat',title:'How sentences work',group:'Words',about:'Short sentence patterns you can use with any word.',sub:()=>self.MORE?`${MORE.patterns.filter(p=>patDone(p.id)).length} of ${MORE.patterns.length} patterns done`:'Short patterns you can use with any word',start:patList,
- ready:()=>{MORE.patternLines=MORE.patterns.map(p=>({title:p.what,lines:[...p.ex,...patSwaps(p).map(x=>patFill(p,x))]}))}, // whole sentences, for the tutor page
+ ready:()=>{MORE.patternLines=MORE.patterns.map(p=>({title:p.what,lv:p.lv,lines:[...p.ex,...patSwaps(p).map(x=>patFill(p,x))]}))}, // whole sentences, for the tutor page
  act:{'pat-open':b=>patOpen(b.dataset.id),'pat-meet':b=>patOpen(b.dataset.id,1),'pat-run':patRun},
  skills:{pat:{live:id=>!!patOf(id)&&patDone(id),card:patCard,item:id=>patOf(id)&&asHer(patNow(id)),after:id=>patLine(asHer(patNow(id)),patNow(id)),miss:id=>`<p class="note">${esc(patOf(id).rule)}</p>`}}});
