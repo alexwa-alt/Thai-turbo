@@ -39,6 +39,15 @@ MORE.patterns=[
 คลินิก|klí-nìg|Where’s the clinic?
 ไอศกรีม|ai-sà-greem|Where’s the ice cream?
 กาแฟ|gaa-fae|Where’s the coffee?`},
+{id:'whatq',lv:1,th:'…อะไร',rom:'… à-rai',key:'à-rai',what:'It asks what something is, or what somebody is doing',rule:'Put à-rai where the answer would go. For people, use krai instead.',ex:[L('นี่อะไร','nêe à-rai','What’s this?'),L('ชื่ออะไร','chûe à-rai','What’s your name?'),L('อยากกินอะไร','yàag gin à-rai','What would you like to eat?')],swap:`
+ทำ|tam|What are you doing?
+กิน|gin|What are you eating?
+ซื้อ|súe|What are you buying?
+ดู|duu|What are you watching?
+หา|hǎa|What are you looking for?
+อ่าน|àan|What are you reading?
+รอ|roh|What are you waiting for?
+พูด|pûud|What are you saying?`},
 {id:'daimai',lv:2,th:'…ได้ไหม',rom:'… dâai mái',key:'dâai mái',what:'It asks if something is possible or allowed',rule:'Say what you want to do, then dâai mái to ask if you can.',ex:[L('แถมได้ไหม','tǎem dâai mái','Could you throw it in for free?'),L('ขอถ่ายรูปใหม่ได้ไหม','kǒh tàai rûub mài dâai mái','Could I have a new photo taken?'),L('ไปวันเสาร์ได้ไหม','bpai wan-sǎo dâai mái','Can you go on Saturday?')],swap:`
 ลอง|lohng|Can I try it on?
 จ่ายด้วยบัตร|jàai dûay bàd|Can I pay by card?

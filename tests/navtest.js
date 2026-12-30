@@ -1,3 +1,4 @@
+require('./hier.js'); // it begins as somebody new, and expects the full pages
 const fs=require('fs');let s=fs.readFileSync(__dirname+'/story.js','utf8');s=s.slice(0,s.indexOf(" const p=await mk({viewport:{width:1100"));
 s+=` const one=async(o,tag)=>{const p=await mk(o,1);const h=()=>p.innerText('#home h2');const say=(...a)=>log(tag,...a);
  const N={};for(const a of ['town','house','village']){await p.click('#home [data-act=area][data-id='+a+']');const ids=await p.evaluate(()=>[...document.querySelectorAll('#home .cards [data-act=go]')].map(b=>b.dataset.id));N[a]=ids;
