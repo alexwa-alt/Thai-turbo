@@ -7,3 +7,9 @@
 .nb:has(.rth){display:inline-block;vertical-align:top}.rth{display:block;font-size:.78em;line-height:1.5;color:var(--soft);font-weight:400}.rth b{color:var(--pink);font-weight:700}
 .signview.gone .signboard{visibility:hidden}
 #dock .later{margin:.3rem 0 0;text-align:center}#dock .later .link{color:#f6cf6b}.go+.lets{margin-top:18px}
+/* where you are: a slim picture that stays at the top of a conversation */
+.talkpic{display:block;position:sticky;top:-14px;z-index:3;width:calc(100% + 40px);height:min(15vh,132px);margin:-14px -20px 12px;background:#8a7a6a;border-bottom:2px solid #d9a336;pointer-events:none}
+.talkpic.loose{position:relative;top:0}.talkpic.away{display:none}@media(max-width:560px){.talkpic{top:-12px;width:calc(100% + 24px);margin:-12px -12px 10px}}@media(max-height:620px){.talkpic{display:none}}
+#body:has(>.talkpic){scroll-padding-top:min(15vh,132px)}
+/* a face that has just changed */
+.face.face-in{animation:face-in .5s ease-out}@keyframes face-in{30%{transform:rotate(-7deg) translateY(-3px) scale(1.08)}65%{transform:rotate(3deg)}}
