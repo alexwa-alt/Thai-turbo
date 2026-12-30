@@ -11,3 +11,6 @@
 .learn .grp summary small{min-width:0}.learn .grp summary:focus-visible{outline:3px solid var(--pink);outline-offset:-4px}
 .learn .grp .rows{padding:2px 12px 14px;margin:0}
 .where .lastspot{margin-top:18px}
+/* the ribbon of places: the way to the full list stays in reach at the left, however far it is scrolled */
+#places button.allp{position:sticky;left:0;z-index:1;border:2px solid #d9a336;border-image:none;border-radius:10px;background:#7a2118;color:#fff6df;box-shadow:7px 0 0 var(--paper),-44px 0 0 var(--paper)}#places .allp small{color:#fbe3b4}#places .allp:focus-visible{outline-offset:-4px}
+#body .allpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}#body .allpl [aria-current]{border:3px solid var(--pink);border-image:none;border-radius:8px;background:var(--paper)}#body .allpl [aria-current] small::after{content:' · you’re here'}
