@@ -4,20 +4,23 @@
 // (no graphics chip, a slow one, a lost connection to it) just takes the canvas away.
 // Positions are in the picture's own units, 2000 by 1120. top: the painted layer the canvas goes over. water: where the water starts.
 // road: where wet-looking light starts on the ground. flood: buildings lit from below at night. fire: a camp fire. free: a band to leave alone, because a train passes behind.
-const GLOW={home:{top:2,water:880,flood:[[395,215,822],[1637,235,822]],free:[470,628]},town:{top:1,road:786},house:{top:1},
- village:{top:1,water:896,flood:[[270,190,800],[935,110,790]]},upcountry:{top:2,fire:[410,975],flood:[[1546,60,770]]}};
+// gold: the few special things that shimmer, a temple or a chedi, each as middle, half width, top and bottom, then how fast it
+// widens from its point: the first number is where it is full width (2 is half way down), the second how hollow the curve is. No other gold edge moves.
+const GLOW={home:{top:2,water:880,gold:[[400,135,430,830,1,2],[1640,225,470,830,2,1.1]],flood:[[395,215,822],[1637,235,822]],free:[470,628]},town:{top:1,road:786},house:{top:1,gold:[[760,52,80,228,2.4,1]]},
+ village:{top:1,water:896,gold:[[268,210,410,760,1.8,1.1],[928,104,305,572,1.45,1.7]],flood:[[270,190,800],[935,110,790]]},upcountry:{top:2,gold:[[1556,62,445,608,1.45,1.7]],fire:[410,975],flood:[[1546,60,770]]}};
 let glowJob=0,glowSlow=false,glowKit=null,glowLost=0;
 const glowOn=()=>S.set.glow!==false&&!still()&&!glowSlow;
 const GLOW_HEAD=`#version 300 es
-precision highp float;uniform sampler2D uBase,uFront,uMap,uB1,uB2,uNoise;uniform vec4 uFree,uWet,uFloodA,uFloodB;uniform vec3 uOrb,uFire;uniform float uT,uNight,uFirst;uniform vec2 uStep;uniform vec4 uTap[5];in vec2 v;out vec4 o;
+precision highp float;uniform sampler2D uBase,uFront,uMap,uB1,uB2,uNoise;uniform vec4 uFree,uWet,uFloodA,uFloodB,uGoldA,uGoldB,uGoldS;uniform vec3 uOrb,uFire;uniform float uT,uNight,uFirst;uniform vec2 uStep;uniform vec4 uTap[5];in vec2 v;out vec4 o;
 float ns(vec2 p){return texture(uNoise,p/256.).r;}float lum(vec3 c){return dot(c,vec3(.3,.59,.11));}
 vec3 at(vec2 p){return textureLod(uBase,clamp(p/vec2(2000,1120),.001,.999),0.).rgb;}`;
 const GLOW_FS={
- // Worked out once for each picture: r is fine gold lines, g is lamplight in windows and shops, b is lit walls.
- map:`float leaf(vec3 c){float r=c.r+.001;return smoothstep(.42,.62,c.r)*smoothstep(.5,.62,c.g/r)*(1.-smoothstep(.8,.9,c.g/r))*(1.-smoothstep(.36,.56,c.b/r));}
+ // Worked out once for each picture: r is gold leaf, g is lamplight in windows and shops, b is lit walls.
+ map:`float in1(vec4 g,vec2 k,vec2 p){float w=4.+g.y*pow(clamp((p.y-g.z)/(g.w-g.z)*k.x,0.,1.),k.y);return step(1.,g.y)*smoothstep(w+6.,w,abs(p.x-g.x))*smoothstep(g.z,g.z+10.,p.y)*smoothstep(g.w,g.w-10.,p.y);}
+float leaf(vec3 c){float r=c.r+.001;return smoothstep(.42,.62,c.r)*smoothstep(.6,.7,c.g/r)*(1.-smoothstep(.8,.9,c.g/r))*(1.-smoothstep(.36,.56,c.b/r));}
 void main(){vec2 p=v*vec2(2000,1120);vec3 c=at(p),l=at(p-vec2(9,0)),r=at(p+vec2(9,0)),u=at(p-vec2(0,9)),d=at(p+vec2(0,9));float q=lum(c);
  float near=max(max(abs(q-lum(l)),abs(q-lum(r))),max(abs(q-lum(u)),abs(q-lum(d))));
- float g=leaf(c)*(1.-min(min(leaf(l),leaf(r)),min(leaf(u),leaf(d))))*smoothstep(.05,.13,near);
+ float g=leaf(c)*max(in1(uGoldA,uGoldS.xy,p),in1(uGoldB,uGoldS.zw,p))*mix(.55,1.,(1.-min(min(leaf(l),leaf(r)),min(leaf(u),leaf(d))))*smoothstep(.05,.13,near)); // broad gold is gilded more softly than a fine line
  float w=smoothstep(.5,.72,c.r)*smoothstep(.17,.34,c.r-c.b)*smoothstep(.5,.66,c.g/(c.r+.001))*(1.-leaf(c)*.5)*uNight*smoothstep(uOrb.z+26.,uOrb.z+60.,distance(p,uOrb.xy));
  float f=max(smoothstep(uFloodA.y,uFloodA.y*.2,abs(p.x-uFloodA.x))*step(p.y,uFloodA.z)*smoothstep(uFloodA.z-420.,uFloodA.z,p.y),smoothstep(uFloodB.y,uFloodB.y*.2,abs(p.x-uFloodB.x))*step(p.y,uFloodB.z)*smoothstep(uFloodB.z-420.,uFloodB.z,p.y))*smoothstep(.32,.7,q)*uNight;
  float keep=1.-step(uFree.x,p.y)*step(p.y,uFree.y)*(1.-textureLod(uFront,v,0.).a);o=vec4(g*keep,w*keep,f,1);}`,
@@ -59,7 +62,7 @@ function glowSetup(){const cv=document.createElement('canvas');cv.className='glo
   for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,wrap?gl.REPEAT:gl.CLAMP_TO_EDGE);for(const k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR);return t};
  {const g=Array.from({length:65536},(_,i)=>chance(i*1.37+.11)),N=new Uint8Array(262144),at=(x,y)=>g[((y+256)%256)*256+(x+256)%256];for(let y=0;y<256;y++)for(let x=0;x<256;x++){let s=0;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++)s+=at(x+i,y+j)*(2-Math.abs(i))*(2-Math.abs(j));const k=(y*256+x)*4;N[k]=N[k+1]=N[k+2]=Math.max(0,Math.min(255,(s/16-.5)*1.9*255+128));N[k+3]=255}tex('uNoise',N,256,256,1)}
  const F={};const into=(n,w,h)=>{if(!F[n]){const t=tex(n,null,w,h);F[n]=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,F[n]);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0)}gl.bindFramebuffer(gl.FRAMEBUFFER,F[n]);gl.viewport(0,0,w,h)};
- const set=(P,flip)=>{P();gl.uniform1f(P('uFlip'),flip);for(const n of ['uBase','uFront','uMap','uB1','uB2','uNoise'])gl.uniform1i(P(n),UNIT[n]);const c=K.c||{},f=(c.flood||[]);gl.uniform4f(P('uFree'),...(c.free||[-2,-1]),0,0);gl.uniform4f(P('uWet'),c.water||0,c.road||0,K.lean,0);gl.uniform4f(P('uFloodA'),...(f[0]||[0,1,-1]),0);gl.uniform4f(P('uFloodB'),...(f[1]||[0,1,-1]),0);
+ const set=(P,flip)=>{P();gl.uniform1f(P('uFlip'),flip);for(const n of ['uBase','uFront','uMap','uB1','uB2','uNoise'])gl.uniform1i(P(n),UNIT[n]);const c=K.c||{},f=(c.flood||[]);gl.uniform4f(P('uFree'),...(c.free||[-2,-1]),0,0);gl.uniform4f(P('uWet'),c.water||0,c.road||0,K.lean,0);const [A,B]=[0,1].map(i=>c.gold?.[i]||[0,0,0,1,1,1]);gl.uniform4f(P('uGoldA'),...A.slice(0,4));gl.uniform4f(P('uGoldB'),...B.slice(0,4));gl.uniform4f(P('uGoldS'),...A.slice(4),...B.slice(4));gl.uniform4f(P('uFloodA'),...(f[0]||[0,1,-1]),0);gl.uniform4f(P('uFloodB'),...(f[1]||[0,1,-1]),0);
   gl.uniform3f(P('uOrb'),...(K.orb||[0,0,0]));gl.uniform3f(P('uFire'),...(c.fire||[0,0]),c.fire?1:0);gl.uniform1f(P('uNight'),K.night?1:0);gl.uniform1f(P('uT'),K.t)};
  // A new picture: work out its gold and its lamps, and soften the lamplight.
  K.load=(p,night,all,front)=>{K.c=GLOW[p];K.orb=LIVE[p].orb;K.night=night;tex('uBase',all);tex('uFront',front);gl.disable(gl.SCISSOR_TEST);
