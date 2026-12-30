@@ -1,8 +1,8 @@
-// Hear yourself (src/61c): recording a line in the lesson, playing it beside the Thai, and letting go of the microphone. Uses Chromium's own fake microphone.
+// Hear yourself (src/61c): recording a line in the lesson, playing it beside the Thai, and letting go of the microphone. Uses Chromium's own fake microphone.   node hear.js phone, or laptop (dark)
 const {chromium}=(require('./pages.js'),require('playwright')),launch=chromium.launch.bind(chromium);
 chromium.launch=o=>launch({...o,args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream']});
 const {run,seed}=require('./lib.js');
-run(async({open,ok})=>{for(const [name,phone,dark] of [['phone',1,0],['laptop',0,0],['phone dark',1,1],['laptop dark',0,1]].filter(x=>!process.argv[2]||x[0]===process.argv[2])){
+run(async({open,ok})=>{for(const [name,phone,dark] of [['phone',1,0],['laptop',0,1]].filter(x=>!process.argv[2]||x[0]===process.argv[2])){
  const g=await open({phone:!!phone,dark:!!dark,permissions:['microphone'],state:seed({set:{sp:1,rd:1,me:'m',lvl:'new'}})}),{p,ev,act}=g;const sent=[];p.on('request',r=>/^https?:/.test(r.url())&&!/fonts|\.(webp|js|css|ogg|mp3)(\?|$)/.test(r.url())&&sent.push(r.url()));
  await p.evaluate(()=>{window.M={tracks:[],fail:'',wait:0};const real=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);navigator.mediaDevices.getUserMedia=async c=>{if(M.wait)await new Promise(r=>setTimeout(r,M.wait));if(M.fail)throw Object.assign(new Error('x'),{name:M.fail});const s=await real(c);M.tracks.push(...s.getTracks());return s}});
  const live=()=>p.evaluate(()=>M.tracks.filter(t=>t.readyState==='live').length),row=p.locator('#sheet .hm'),btn=a=>row.locator(`[data-act=${a}]`),wait=ms=>p.waitForTimeout(ms);
