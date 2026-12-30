@@ -1,0 +1,7 @@
+// Paints the pets in paint15.js: node pets.js, then look at work/pets/. sheet.png shows them all.
+const {chromium}=require('playwright'),fs=require('fs');const O=__dirname+'/work/pets/';fs.mkdirSync(O,{recursive:true});
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1360,height:640}});p.on('pageerror',e=>console.log(e.message));await p.setContent('<style>*{margin:0}svg{display:block}</style><div id=o></div>');
+ for(const f of ['parts.js','paint.js','items.js','items2.js','items3.js','items4.js','items5.js','items6.js','items7.js','paint2.js','paint3.js','paint4.js','paint5.js','paint6.js','paint7.js','paint15.js'])await p.addScriptTag({path:__dirname+'/'+f});
+ const ks=await p.evaluate(()=>Object.keys(PETS)),W=300,H=260,draw=l=>p.evaluate(({l,W,H})=>{const n=Math.min(4,l.length);document.querySelector('#o').innerHTML=`<svg width=${n*W} height=${Math.ceil(l.length/n)*H}><defs>${DEFS}</defs>${l.length>1?'<rect width="100%" height="100%" fill="#f6e6c4"/>':''}${l.map((k,i)=>`<g transform="translate(${i%n*W+140} ${(i/n|0)*H+236})">${PETS[k]()}</g>`).join('')}</svg>`},{l,W,H});
+ for(const k of ks){await draw([k]);await p.screenshot({path:O+k+'.png',omitBackground:true,clip:{x:0,y:0,width:W,height:H}})}
+ await draw(ks);await p.screenshot({path:O+'sheet.png',clip:{x:0,y:0,width:4*W,height:2*H}});await b.close()})().catch(e=>{console.log('FAIL',e.message);process.exit(1)});

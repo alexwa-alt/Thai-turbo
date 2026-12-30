@@ -5,7 +5,7 @@ const BG_PAY=5;
 let bg=null; // the place on show: {place, el, id: the exchange on offer, done, slid}
 let bx=null; // the exchange being had: {id, way, i, log, o: the replies to choose from, at:'pick'|'say'|'shown', said}
 const bgLog=id=>keep('bg.log').by?.[id]||{times:0}, bgWay=id=>{const w=MORE.exchanges[id].ways;return w[bgLog(id).times%w.length]};
-const bgHeld=()=>document.hidden||$('#sheet').open||!!$('.stage.unseen')||!!hunt;
+const bgHeld=()=>document.hidden||$('#sheet').open||!!$('.stage.unseen')||!!hunt||!!document.activeElement?.closest('.folk .bg-w'); // whoever has the keyboard on them waits
 // Counts only the time you could be watching. false once the place has been left.
 const bgWait=async(me,s)=>{for(let t=0;t<s*5;){if(bg!==me)return false;await pause(200);if(!bgHeld())t++}return bg===me};
 const bgSpeech='<span class="says"><svg viewBox="0 0 46 34" aria-hidden="true"><path d="M12 2H34Q44 2 44 13T34 24H22L13 33L15 24H12Q2 24 2 13T12 2Z" fill="#fffaf0" stroke="#d9a336" stroke-width="2.6"/><g fill="#b93a2a"><circle cx="13" cy="13" r="2.8"/><circle cx="23" cy="13" r="2.8"/><circle cx="33" cy="13" r="2.8"/></g></svg></span>';
@@ -16,7 +16,7 @@ function bgFigure(c,o){const w=c.id,sit=/^z(sit|sitm|chair)$/.test(w),parts=c.st
  const [bw,bh,ox,oy]=BOX,s=o.s,at=`left:${pct((o.x-ox*s)/20)};top:${pct((o.y-oy*s)/11.2)};width:${pct(bw*s/20)};aspect-ratio:${bw}/${bh}`,talk=o.talk,tag=talk?'button':'div';
  return `<${tag} class="bg-p ${o.cls||''}" style="${at}" ${talk?`data-act="bg-talk" data-id="${talk}" aria-label="Talk to ${esc(MORE.exchanges[talk].who.replace(/^[AT]/,m=>m.toLowerCase()))}: ${esc(MORE.exchanges[talk].title)}"`:'aria-hidden="true"'}><span class="bg-in"><i class="shade"></i><span class="bg-in ${o.face<0?'flip':''}">${parts.map(bgPart).join('')}</span></span>${talk?bgSpeech.replace('class="says"',`class="says" style="top:${/^zsitm?$/.test(w)?1:-13}%"`):''}</${tag}>`}
 // The things that move (x and y on the 2000 by 1120 picture). Sizes inside them are in cqw: 1cqw is 20 of the picture. css/57-background.css moves them.
-const bgU=n=>+(n/20).toFixed(3)+'cqw', bgAt=(k,x,y,w,h,css='',html='')=>`<i class="bg-t bg-${k}" style="left:${pct(x/20)};top:${pct(y/11.2)};width:${pct(w/20)};height:${pct(h/11.2)};${css}">${html}</i>`;
+const bgU=n=>+(n/20).toFixed(3)+'cqw', bgAt=(k,x,y,w,h,css='',html='')=>`<i aria-hidden="true" class="bg-t bg-${k}" style="left:${pct(x/20)};top:${pct(y/11.2)};width:${pct(w/20)};height:${pct(h/11.2)};${css}">${html}</i>`;
 const bgSvg=(v,html,c='')=>`<svg class="${c}" viewBox="${v}" preserveAspectRatio="none" aria-hidden="true">${html}</svg>`;
 const BG_BEAT='M0 26H22L27 22L32 26H40L44 30L50 6L56 36L61 26H72Q79 17 86 26H100';
 const BG_TV=['<path fill="#8fb2b8" d="M0 0H40V30H0z"/><circle cx="30" cy="8" r="4" fill="#f1d58a"/><path fill="#6f8a5c" d="M0 19Q10 9 21 18T40 15V30H0z"/>','<path fill="#d9a878" d="M0 0H40V30H0z"/><path fill="#8c4a37" d="M10 30Q10 17 20 17T30 30z"/><circle cx="20" cy="12" r="5.500" fill="#f0cfa6"/>','<path fill="#5d6f8a" d="M0 0H40V30H0z"/><path fill="#c9785a" d="M0 17H40V22H0z"/><path fill="#3f5a52" d="M0 22H40V30H0z"/>'];
@@ -38,7 +38,7 @@ const bgPainting=()=>{const u=$('#scene').style.backgroundImage.match(/url\("?([
 // Each swaying piece is that part of the painting laid exactly over itself, under the things you tap. Until the picture has come, the painting behind simply shows.
 function bgSwayFill(me,list){const from=bgPainting();me.under.querySelectorAll('.bg-sway').forEach((e,i)=>{const [x,y,w,h]=list[i];
  Promise.all(from.map(u=>grab(u))).then(()=>{e.innerHTML=from.map(u=>`<img alt="" src="${u}" style="left:${pct(-x/w*100)};top:${pct(-y/h*100)};width:${pct(2e5/w)};height:${pct(112e3/h)}">`).join('')}).catch(()=>{})})}
-const bgThings=d=>['doors','screen','num','glint','spin','hand','ripple','mist','spark'].flatMap(k=>(d[k]||[]).map(BG_THING[k])).join('')+(d.lamp||[]).map(([x,y,w,h,c,s])=>`<i class="lamp ${w>100?'wide':''}" style="left:${pct(x/20)};top:${pct(y/11.2)};width:${pct(w/20)};height:${pct(h/11.2)};background:${c};--d:${s}s"></i>`).join('')+(d.steam||[]).map(([x,y,s],i)=>vapour(x,y,s,i)).join('')+(d.drip||[]).map(([x,y],i)=>`<i class="dripb" style="left:${pct(x/20)};top:${pct(y/11.2)};--w:-${i*.6}s"></i>`).join('')+(d.fan?ceiling(...d.fan):'');
+const bgThings=d=>['doors','screen','num','glint','spin','hand','ripple','mist','spark'].flatMap(k=>(d[k]||[]).map(BG_THING[k])).join('')+(d.lamp||[]).map(([x,y,w,h,c,s])=>`<i class="lamp ${w>100?'wide':''}" style="left:${pct(x/20)};top:${pct(y/11.2)};width:${pct(w/20)};height:${pct(h/11.2)};background:${c};--d:${s}s"></i>`).join('')+(d.steam||[]).map(([x,y,s],i)=>vapour(x,y,s,i)).join('')+(d.drip||[]).map(([x,y,c],i)=>`<i class="dripb" style="${c?`background:${c};`:''}left:${pct(x/20)};top:${pct(y/11.2)};--w:-${i*.6}s"></i>`).join('')+(d.fan?ceiling(...d.fan):'');
 // Who has something to say this time: whichever exchange you've had least
 const bgPick=d=>[...d.sits||[],...d.walks?.who||[]].flatMap(c=>c.talk||[]).sort((a,b)=>bgLog(a).times-bgLog(b).times)[0]||'';
 // The café has people of its own once it has opened
@@ -83,12 +83,12 @@ function bgPickReply(b){if(bx.at!=='pick')return;const [o,ok]=bx.o[+b.dataset.i]
  tried(!bx.slip);bx.slip=0;bx.said=null;bx.at='shown';bgPaint();say(o.th)}
 function bgNext(){bx.log.push({...bgMine(bgTurn()),mine:1});bx.i++;bgOn()}
 function bgEnd(){const {id,way}=bx,was=bgLog(id),pays=was.d!==today();setKeep('bg.log',{by:{...keep('bg.log').by,[id]:{times:was.times+1,d:today()}}});bump('people');if(pays)reward(BG_PAY);save();
- if(bg){bg.done=1;if(way.moves)bg.slid=1}
+ if(bg?.id===id){bg.done=1;if(way.moves)bg.slid=1}
  sheet('people',MORE.exchanges[id].title,`<div class="log">${bgLines()}</div><p class="lead">${esc(way.end)}</p>${pays?`<p class="hint">${BG_PAY} coins earned.</p>`:''}<button class="go" data-act="close">Done</button>`);steady('#body>.go');$('#body').scrollTop=1e6;$('#body .go').focus({preventScroll:true})}
 // Back in the scene: the speech mark goes, and a borrowed chair crosses the room
 function bgAfter(){if(!bg?.done)return;for(const b of bg.el.querySelectorAll('button.bg-p')){b.querySelector('.says')?.remove();b.disabled=true;b.setAttribute('aria-hidden','true')}
  if(document.activeElement===document.body||document.activeElement?.matches('.folk *'))$('#places [aria-current]')?.focus({preventScroll:true});
- const c=bg.slid&&MORE.places[bg.key].sits.find(c=>c.moves),e=c&&bg.el.querySelector('.slid');if(e){const [bw,,ox,oy]=BOX,[x,y]=c.moves;e.style.left=pct((x-ox*c.s)/20);e.style.top=pct((y-oy*c.s)/11.2)}}
+ const c=bg.slid&&MORE.places[bg.key].sits?.find(c=>c.moves),e=c&&bg.el.querySelector('.slid');if(e){const [bw,,ox,oy]=BOX,[x,y]=c.moves;e.style.left=pct((x-ox*c.s)/20);e.style.top=pct((y-oy*c.s)/11.2)}}
 $('#sheet').addEventListener('close',()=>{if(bx&&!$('#sheet').open){bx=null;stopMic();setTimeout(bgAfter)}});
 feature({id:'people',title:'People in the background',about:'People and small things moving in the places you visit, and short exchanges with some of them',ready:()=>paintBackground(),
  act:{'bg-talk':b=>bgTalk(b.dataset.id),'bg-pick':bgPickReply,'bg-next':bgNext,'bg-again':()=>{bx.at='say';bgPaint()},'bg-said':()=>{stopMic();bx.said=$('#try')?.value.trim()||'';bx.at='shown';bgPaint();say(bgMine(bgTurn()).th)}}});

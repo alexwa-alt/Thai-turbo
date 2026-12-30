@@ -301,7 +301,7 @@ function paintName(){const k=c=>reads('script')&&knows(c),go=k('ไ')&&k('ป')?
 const put=(el,h)=>{if(el.was!==h){el.was=h;el.innerHTML=h}};
 function render(){stillSet=S.set.still;speakAs();famFill();unlockReads();jwMove();const home=place==='home';document.body.classList.remove('booting');if(!home)sprites(2).catch(()=>{});$('#home').hidden=!home;$('#places').hidden=$('.pan').hidden=$('.trim').hidden=home;paintHome();
  if(!home){const sv=sceneView();put($('#scene .fg'),place==='farm'?farmSVG(sv):placeSVG(place,sv,bought(place).map(h=>[h.id,...h.at])));paintLive($('#scene .live'),LIVE[place]||PANES[place]?place:'',isNight()||sv.mood==='fair'&&place==='temple');arrive(place);$('#scene').className=(place==='farm'?isNight()?'farm night':'farm':'')+(hunt?' hunting':'');$('#scene').style.backgroundImage=backdropOf(place,sv.mood)}else{lastPlace='home';paintLive($('#scene .live'),'')}
- put($('#places'),home?'':`<button data-act="area" data-id="${areaOf(place)}" class="back"><b>${AREAS[areaOf(place)].name}</b><small>${AREAS[areaOf(place)].rom}</small></button>`+placesIn(areaOf(place)).map(p=>`<button data-act="go" data-id="${p.id}" ${p.id===place?'aria-current="page"':''}><b>${p.name}</b><small>${p.rom}</small></button>`).join(''));
+ put($('#places'),home?'':`<button data-act="all-places" class="allp"><b>All places</b><small>Full list</small></button><button data-act="area" data-id="${areaOf(place)}" class="back"><b>${AREAS[areaOf(place)].name}</b><small>${AREAS[areaOf(place)].rom}</small></button>`+placesIn(areaOf(place)).map(p=>`<button data-act="go" data-id="${p.id}" ${p.id===place?'aria-current="page"':''}><b>${p.name}</b><small>${p.rom}</small></button>`).join(''));
  paintHunt();paintVisit();paintQuest();paintTale();paintBackground();
  $('#coins').textContent=coins();paintName();
  paintDaily();
@@ -315,8 +315,8 @@ function paintDaily(){const d=due().length,li=nextLetter(),L=LETTERS[li],e=erran
 // Everything you look up or set up.
 function menu(){const u=unsorted().length,nw=notesNew().length,li=nextLetter(),tl=Object.values(S.tutor).filter(x=>!x.gone).length,met=allWords().filter(w=>known(w.id)).length,sm=similarAt().length;
  const r=(a,t,s,id)=>`<button data-act="${a}"${id?` data-id="${id}"`:''}><strong>${t}</strong><small>${s}</small></button>`;
- sheet('menu','Menu',`<h3>Look something up</h3><div class="rows">${r('book','Word book',`Every word in the game. You${gapLast()?' know':'’ve met'} ${met}`)}${r('similar','Similar words',sm?`${sm} ${sm===1?'set':'sets'} to compare`:'Fills up as you meet words')}${r('letters','Thai symbols',`${LETTERS.filter(l=>learnt(l.c)).length} of ${LETTERS.length} learnt`)}</div>
- <h3>Practise</h3><div class="rows">${r('practice','Extra practice','Words, listening, reading, speaking and more')}${r('talk-menu','All conversations','Pick any person, anywhere')}${u?r('sort','Check what you already know',`Tell the game which words are new. ${u} left`):nw?r('meet-notes','New starter words',`${nw} to meet`):''}</div>
+ sheet('menu','Menu',`<div class="rows">${r('all-places','All places','Everywhere you can go, in one list')}</div><h3>Look something up</h3><div class="rows">${r('book','Word book',`Every word in the game. You${gapLast()?' know':'’ve met'} ${met}`)}${r('similar','Similar words',sm?`${sm} ${sm===1?'set':'sets'} to compare`:'Fills up as you meet words')}${r('letters','Thai symbols',`${LETTERS.filter(l=>learnt(l.c)).length} of ${LETTERS.length} learnt`)}</div>
+ <h3>Practise</h3><div class="rows">${r('practice','Extra practice','Words, listening, reading, speaking and more')}${r('talk-menu','All conversations','Pick any person, anywhere')}${on('gq')?r('feat','Grammar Quests','Learn how to build Thai sentences','gq'):''}${on('own')?r('feat','Your own situation','Describe anything, and practise it','own'):''}${u?r('sort','Check what you already know',`Tell the game which words are new. ${u} left`):nw?r('meet-notes','New starter words',`${nw} to meet`):''}</div>
  <h3>Stories</h3><div class="rows">${STORIES.map(x=>`<button data-act="story-log" data-id="${x.id}"><strong>${x.title}</strong><small>${taleStatus(x)}</small></button>`).join('')}${r('quest-log','The farm story',quest()?`Quest ${S.q.q+1} of ${QUESTS.length}`:'Finished')}</div>
  <h3>For a Thai friend or tutor</h3><div class="rows">${on('report')?r('rep-open','Report for your teacher','What to practise, from your own chats, in Thai'):''}${on('tutor')?r('feat','Check the Thai','For a Thai speaker to go through with you','tutor'):''}${r('tutor-list','Questions for your tutor',tl?`${tl} saved`:'Nothing saved yet')}${r('voice-page','Record your voice for the game','Thirty short lines for a Thai friend to read')}</div>
  <h3>Your home</h3><div class="rows">${r('shop','Things for your home',`Spend your ${coins()} coins. You own ${bought().length} of ${HOMEWARE.length}`)}</div>
@@ -454,7 +454,10 @@ function paintHome(){if(place!=='home')return;const A=AREAS[area],line=A?A.line:
  if(h!==homeHtml){homeHtml=h;$('#home .where').innerHTML=h;if(tab==='learn')learnFolds()}paintLive($('#home .live'),area||'home',isNight())} // the picture is separate, so new progress never restarts it
 function goHome(a='',t=''){hunt=null;place='home';area=AREAS[a]?a:'';tab=area?'explore':t||'today';if($('#sheet').open)closeSheet();else render();scrollTo({top:0});$('#home h2').tabIndex=-1;$('#home h2').focus({preventScroll:true})}
 EXTRA.tab=b=>goHome('',b.dataset.id);
-function goPlace(id){hunt=null;if(S.set.last!==id){S.set={...S.set,last:id};save()}travel(id);const c=$('#places [aria-current]');if(c&&document.activeElement===document.body)c.focus({preventScroll:true});if(c)$('#places').scrollLeft=c.offsetLeft-$('#places').clientWidth/2+c.offsetWidth/2;scrollTo({top:0});panFrom()}
+// Every place in the game on one sheet, from the ribbon or the Menu. Once a side story is under way its places are here too
+function allPlaces(){sheet('places','All places',`<p class="lead">Go anywhere you like. You’re never too early for a place.</p>${Object.keys(AREAS).map(a=>{const l=placesIn(a);return l.length?`<h3>${AREAS[a].name}</h3><div class="rows allpl">${l.map(p=>`<button data-act="place-go" data-id="${p.id}" ${p.id===place?'aria-current="page"':''}><strong>${p.name}</strong><small>${p.rom}</small></button>`).join('')}</div>`:''}).join('')}`)}
+Object.assign(EXTRA,{'all-places':()=>allPlaces(),'place-go':b=>{closeSheet();goPlace(b.dataset.id)}});
+function goPlace(id){hunt=null;if(S.set.last!==id){S.set={...S.set,last:id};save()}travel(id);const c=$('#places [aria-current]');if(c&&document.activeElement===document.body)c.focus({preventScroll:true});if(c)$('#places').scrollLeft=c.offsetLeft-($('#places').clientWidth+$('.allp').offsetWidth)/2+c.offsetWidth/2;scrollTo({top:0});panFrom()}
 // What you can do in this place. The first thing not yet done today is marked as next.
 function paintVisit(){const el=$('#visit');el.hidden=place==='home'||!!hunt;if(el.hidden)return put(el,'');
  const who=hostOf(place),all=placeWords(place).length,n=metIn(place),left=all-n,sim=similarAt(place).length,old=placeWords(place).filter(w=>known(w.id)&&homeOf(w.id)!==place),hosts=[...new Set(TALKS.filter(t=>openTalk(t)&&(!t.at||t.at===place)).map(t=>t.who))].filter(x=>PEOPLE[x].place===place),around=PLACES.find(p=>p.id===place).story||!hosts.length?PLACED[place].who.map(w=>w[0]):hosts;
@@ -3011,7 +3014,7 @@ const BG_PAY=5;
 let bg=null; // the place on show: {place, el, id: the exchange on offer, done, slid}
 let bx=null; // the exchange being had: {id, way, i, log, o: the replies to choose from, at:'pick'|'say'|'shown', said}
 const bgLog=id=>keep('bg.log').by?.[id]||{times:0}, bgWay=id=>{const w=MORE.exchanges[id].ways;return w[bgLog(id).times%w.length]};
-const bgHeld=()=>document.hidden||$('#sheet').open||!!$('.stage.unseen')||!!hunt;
+const bgHeld=()=>document.hidden||$('#sheet').open||!!$('.stage.unseen')||!!hunt||!!document.activeElement?.closest('.folk .bg-w'); // whoever has the keyboard on them waits
 // Counts only the time you could be watching. false once the place has been left.
 const bgWait=async(me,s)=>{for(let t=0;t<s*5;){if(bg!==me)return false;await pause(200);if(!bgHeld())t++}return bg===me};
 const bgSpeech='<span class="says"><svg viewBox="0 0 46 34" aria-hidden="true"><path d="M12 2H34Q44 2 44 13T34 24H22L13 33L15 24H12Q2 24 2 13T12 2Z" fill="#fffaf0" stroke="#d9a336" stroke-width="2.6"/><g fill="#b93a2a"><circle cx="13" cy="13" r="2.8"/><circle cx="23" cy="13" r="2.8"/><circle cx="33" cy="13" r="2.8"/></g></svg></span>';
@@ -3022,7 +3025,7 @@ function bgFigure(c,o){const w=c.id,sit=/^z(sit|sitm|chair)$/.test(w),parts=c.st
  const [bw,bh,ox,oy]=BOX,s=o.s,at=`left:${pct((o.x-ox*s)/20)};top:${pct((o.y-oy*s)/11.2)};width:${pct(bw*s/20)};aspect-ratio:${bw}/${bh}`,talk=o.talk,tag=talk?'button':'div';
  return `<${tag} class="bg-p ${o.cls||''}" style="${at}" ${talk?`data-act="bg-talk" data-id="${talk}" aria-label="Talk to ${esc(MORE.exchanges[talk].who.replace(/^[AT]/,m=>m.toLowerCase()))}: ${esc(MORE.exchanges[talk].title)}"`:'aria-hidden="true"'}><span class="bg-in"><i class="shade"></i><span class="bg-in ${o.face<0?'flip':''}">${parts.map(bgPart).join('')}</span></span>${talk?bgSpeech.replace('class="says"',`class="says" style="top:${/^zsitm?$/.test(w)?1:-13}%"`):''}</${tag}>`}
 // The things that move (x and y on the 2000 by 1120 picture). Sizes inside them are in cqw: 1cqw is 20 of the picture. css/57-background.css moves them.
-const bgU=n=>+(n/20).toFixed(3)+'cqw', bgAt=(k,x,y,w,h,css='',html='')=>`<i class="bg-t bg-${k}" style="left:${pct(x/20)};top:${pct(y/11.2)};width:${pct(w/20)};height:${pct(h/11.2)};${css}">${html}</i>`;
+const bgU=n=>+(n/20).toFixed(3)+'cqw', bgAt=(k,x,y,w,h,css='',html='')=>`<i aria-hidden="true" class="bg-t bg-${k}" style="left:${pct(x/20)};top:${pct(y/11.2)};width:${pct(w/20)};height:${pct(h/11.2)};${css}">${html}</i>`;
 const bgSvg=(v,html,c='')=>`<svg class="${c}" viewBox="${v}" preserveAspectRatio="none" aria-hidden="true">${html}</svg>`;
 const BG_BEAT='M0 26H22L27 22L32 26H40L44 30L50 6L56 36L61 26H72Q79 17 86 26H100';
 const BG_TV=['<path fill="#8fb2b8" d="M0 0H40V30H0z"/><circle cx="30" cy="8" r="4" fill="#f1d58a"/><path fill="#6f8a5c" d="M0 19Q10 9 21 18T40 15V30H0z"/>','<path fill="#d9a878" d="M0 0H40V30H0z"/><path fill="#8c4a37" d="M10 30Q10 17 20 17T30 30z"/><circle cx="20" cy="12" r="5.500" fill="#f0cfa6"/>','<path fill="#5d6f8a" d="M0 0H40V30H0z"/><path fill="#c9785a" d="M0 17H40V22H0z"/><path fill="#3f5a52" d="M0 22H40V30H0z"/>'];
@@ -3044,7 +3047,7 @@ const bgPainting=()=>{const u=$('#scene').style.backgroundImage.match(/url\("?([
 // Each swaying piece is that part of the painting laid exactly over itself, under the things you tap. Until the picture has come, the painting behind simply shows.
 function bgSwayFill(me,list){const from=bgPainting();me.under.querySelectorAll('.bg-sway').forEach((e,i)=>{const [x,y,w,h]=list[i];
  Promise.all(from.map(u=>grab(u))).then(()=>{e.innerHTML=from.map(u=>`<img alt="" src="${u}" style="left:${pct(-x/w*100)};top:${pct(-y/h*100)};width:${pct(2e5/w)};height:${pct(112e3/h)}">`).join('')}).catch(()=>{})})}
-const bgThings=d=>['doors','screen','num','glint','spin','hand','ripple','mist','spark'].flatMap(k=>(d[k]||[]).map(BG_THING[k])).join('')+(d.lamp||[]).map(([x,y,w,h,c,s])=>`<i class="lamp ${w>100?'wide':''}" style="left:${pct(x/20)};top:${pct(y/11.2)};width:${pct(w/20)};height:${pct(h/11.2)};background:${c};--d:${s}s"></i>`).join('')+(d.steam||[]).map(([x,y,s],i)=>vapour(x,y,s,i)).join('')+(d.drip||[]).map(([x,y],i)=>`<i class="dripb" style="left:${pct(x/20)};top:${pct(y/11.2)};--w:-${i*.6}s"></i>`).join('')+(d.fan?ceiling(...d.fan):'');
+const bgThings=d=>['doors','screen','num','glint','spin','hand','ripple','mist','spark'].flatMap(k=>(d[k]||[]).map(BG_THING[k])).join('')+(d.lamp||[]).map(([x,y,w,h,c,s])=>`<i class="lamp ${w>100?'wide':''}" style="left:${pct(x/20)};top:${pct(y/11.2)};width:${pct(w/20)};height:${pct(h/11.2)};background:${c};--d:${s}s"></i>`).join('')+(d.steam||[]).map(([x,y,s],i)=>vapour(x,y,s,i)).join('')+(d.drip||[]).map(([x,y,c],i)=>`<i class="dripb" style="${c?`background:${c};`:''}left:${pct(x/20)};top:${pct(y/11.2)};--w:-${i*.6}s"></i>`).join('')+(d.fan?ceiling(...d.fan):'');
 // Who has something to say this time: whichever exchange you've had least
 const bgPick=d=>[...d.sits||[],...d.walks?.who||[]].flatMap(c=>c.talk||[]).sort((a,b)=>bgLog(a).times-bgLog(b).times)[0]||'';
 // The café has people of its own once it has opened
@@ -3089,12 +3092,12 @@ function bgPickReply(b){if(bx.at!=='pick')return;const [o,ok]=bx.o[+b.dataset.i]
  tried(!bx.slip);bx.slip=0;bx.said=null;bx.at='shown';bgPaint();say(o.th)}
 function bgNext(){bx.log.push({...bgMine(bgTurn()),mine:1});bx.i++;bgOn()}
 function bgEnd(){const {id,way}=bx,was=bgLog(id),pays=was.d!==today();setKeep('bg.log',{by:{...keep('bg.log').by,[id]:{times:was.times+1,d:today()}}});bump('people');if(pays)reward(BG_PAY);save();
- if(bg){bg.done=1;if(way.moves)bg.slid=1}
+ if(bg?.id===id){bg.done=1;if(way.moves)bg.slid=1}
  sheet('people',MORE.exchanges[id].title,`<div class="log">${bgLines()}</div><p class="lead">${esc(way.end)}</p>${pays?`<p class="hint">${BG_PAY} coins earned.</p>`:''}<button class="go" data-act="close">Done</button>`);steady('#body>.go');$('#body').scrollTop=1e6;$('#body .go').focus({preventScroll:true})}
 // Back in the scene: the speech mark goes, and a borrowed chair crosses the room
 function bgAfter(){if(!bg?.done)return;for(const b of bg.el.querySelectorAll('button.bg-p')){b.querySelector('.says')?.remove();b.disabled=true;b.setAttribute('aria-hidden','true')}
  if(document.activeElement===document.body||document.activeElement?.matches('.folk *'))$('#places [aria-current]')?.focus({preventScroll:true});
- const c=bg.slid&&MORE.places[bg.key].sits.find(c=>c.moves),e=c&&bg.el.querySelector('.slid');if(e){const [bw,,ox,oy]=BOX,[x,y]=c.moves;e.style.left=pct((x-ox*c.s)/20);e.style.top=pct((y-oy*c.s)/11.2)}}
+ const c=bg.slid&&MORE.places[bg.key].sits?.find(c=>c.moves),e=c&&bg.el.querySelector('.slid');if(e){const [bw,,ox,oy]=BOX,[x,y]=c.moves;e.style.left=pct((x-ox*c.s)/20);e.style.top=pct((y-oy*c.s)/11.2)}}
 $('#sheet').addEventListener('close',()=>{if(bx&&!$('#sheet').open){bx=null;stopMic();setTimeout(bgAfter)}});
 feature({id:'people',title:'People in the background',about:'People and small things moving in the places you visit, and short exchanges with some of them',ready:()=>paintBackground(),
  act:{'bg-talk':b=>bgTalk(b.dataset.id),'bg-pick':bgPickReply,'bg-next':bgNext,'bg-again':()=>{bx.at='say';bgPaint()},'bg-said':()=>{stopMic();bx.said=$('#try')?.value.trim()||'';bx.at='shown';bgPaint();say(bgMine(bgTurn()).th)}}});
@@ -3228,7 +3231,7 @@ document.addEventListener('keydown',e=>{const b=e.target.closest?.('g[data-act]'
  if(e.key==='Enter'&&!e.isComposing){if(e.target.id==='line')send();if(e.target.id==='try'){const r=$('[data-act=reveal-say]');if(r){if(!r.hidden)revealSay()}else{const s=$('[data-act=scene-said],[data-act=bg-said]');if(s){e.preventDefault();s.click()}}}}});
 document.addEventListener('input',e=>{if(e.target.id==='find')book(e.target.value);if(e.target.id==='line'&&chat)chat.draft=e.target.value});
 document.addEventListener('change',e=>{if(e.target.id==='rate')setS('rate',+e.target.value);if(e.target.id==='signs')setS('signs',e.target.checked);if(e.target.id==='still'){setS('still',e.target.checked);render()}if(e.target.name==='subs')setS('subs',{on:true,hard:'hard'}[e.target.value]||false)});
-const repaint=()=>render();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',repaint);new MutationObserver(repaint).observe(document.documentElement,{attributeFilter:['data-theme']});
+const repaint=()=>render();for(const q of ['(prefers-color-scheme:dark)','(prefers-reduced-motion:reduce)'])matchMedia(q).addEventListener('change',repaint);new MutationObserver(repaint).observe(document.documentElement,{attributeFilter:['data-theme']});
 $('#sheet').addEventListener('close',()=>{if($('#sheet').open)return render();if(screen==='chat'&&keepChat(chat)&&(leftEarly(chat),1))toast('This chat is saved on this device for a day. Open it again to carry on.');stopMic();hush();screen='';render()}); // the news comes a moment late: another sheet may be open by then
 setInterval(()=>{if(!$('#sheet').open&&!document.hidden&&!$('#scene').contains(document.activeElement))render()},60000);
 

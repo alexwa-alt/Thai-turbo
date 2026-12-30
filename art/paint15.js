@@ -1,0 +1,23 @@
+// The pets: a cat and a dog, each sitting, hungry, asleep and pleased. Bottom middle is 0 0. Needs paint7.js. Run: node pets.js
+const CATC='#f3e3c3',CATP='#6b4a3a',DOGC='#d39a58',DOGD='#a9703a',DOGL='#f4dfb8';
+const bell=(x,y)=>f('gold',`M${x-7} ${y}a7 7 0 1 0 14 0a7 7 0 1 0-14 0Z`,{w:1.6})+line(`M${x-4} ${y+2}H${x+4}`,K,1.6);
+const eyes=(l,r,y,c,open)=>open?[l,r].map(x=>`<ellipse cx=${x} cy=${y} rx=7.500 ry=8.500 fill="${c}" stroke="${K}" stroke-width=1.800 /><ellipse cx=${x} cy=${y} rx=3.600 ry=6 fill="#2a1c18"/><circle cx=${x+2} cy=${y-3} r=1.900 fill="#fff"/>`).join(''):line([l,r].map(x=>`M${x-8} ${y}q8 7 16 0`).join(''),K,3);
+// a cream cat with a dark face, ears, paws and tail
+const catHead=(x,y,open=1,mouth='')=>T(x,y,1,f(CATP,'M-40-14L-42-62Q-22-54-10-38ZM40-14L42-62Q22-54 10-38Z')+f('#d79a92','M-33-28L-35-49Q-26-44-20-36ZM33-28L35-49Q26-44 20-36Z',{none:1})+f(CATC,'M-46 0C-48-32-26-44 0-44C26-44 48-32 46 0C44 26 22 34 0 34C-22 34-44 26-46 0Z')+f(CATP,'M-20 4C-20-14-8-22 0-22C8-22 20-14 20 4C20 24 10 29 0 29C-10 29-20 24-20 4Z',{none:1})+eyes(-22,22,-6,'#6fb0d0',open)+f('#d08a86','M-6 6H6L0 13Z',{w:1.4})+(mouth||line('M0 13V17M-9 18Q-4 23 0 17Q4 23 9 18',K,2.2))+line('M-26 12L-54 7M-26 17L-53 20M26 12L54 7M26 17L53 20','#8a6a56',1.6));
+const collar=(d,x,y)=>line(d,'#b93a2a',8)+bell(x,y);
+const catBody=()=>f(CATP,'M34-8C74-2 92-30 80-58C76-70 60-66 64-54C70-34 58-24 38-28Z')+f(CATC,'M-46 0C-60-44-40-104 0-112C40-104 60-44 46 0Z')+f('#fbf0d8','M-16-84Q0-96 16-84Q20-44 10-26H-10Q-20-44-16-84Z',{none:1})+line('M-34-6Q-40-34-22-44M34-6Q40-34 22-44',K,2.2)+f(CATP,'M-24 2C-28-14-20-20-12-20C-4-20 0-12-1 2ZM24 2C28-14 20-20 12-20C4-20 0-12 1 2Z')+line('M-15-20V-52M15-20V-52',K,2.2);
+const petBowl=(x,c,food)=>T(x,0,1,(food?f('#a8643a','M-26-20Q-14-34 0-30Q16-36 26-20Z',{w:1.8}):f('dark','M-30-22a30 7 0 1 0 60 0a30 7 0 1 0-60 0Z',{w:1.6}))+f(c,'M-32-22Q0-12 32-22L26 2H-26Z')+line('M-28-10Q0-2 28-10',G,2.6));
+const zz=(x,y)=>line(`M${x} ${y}h14l-14 16h14M${x+22} ${y-26}h18l-18 20h18`,'#6f8fa0',4);
+const heart=(x,y,s)=>T(x,y,s,f('#d0564a','M0 14C-22 0-20-18-8-18C-2-18 0-12 0-9C0-12 2-18 8-18C20-18 22 0 0 14Z',{w:2}));
+// a brown dog with a pale muzzle and chest
+const dogHead=(x,y,open=1,tongue)=>T(x,y,1,f(DOGC,'M-44 4C-50-34-26-48 0-48C26-48 50-34 44 4C40 26 24 40 0 40C-24 40-40 26-44 4Z')+f(DOGD,'M-34-40C-60-50-72-20-62 14C-52 18-42-4-38-20ZM34-40C60-50 72-20 62 14C52 18 42-4 38-20Z')+f(DOGL,'M-7-44Q0-48 7-44Q8-20 16-6C30 6 26 36 0 38C-26 36-30 6-16-6Q-8-20-7-44Z',{none:1})+eyes(-22,22,-9,'#7a4a26',open)+f('dark','M-12 0Q0-7 12 0Q10 12 0 14Q-10 12-12 0Z',{w:1.6})+(tongue?f('#e08a86','M-8 22H8V38Q0 48-8 38Z',{w:1.8}):'')+line('M0 13V19M-16 18Q-8 27 0 19Q8 27 16 18',K,2.6));
+const dogBody=()=>f(DOGC,'M36-14C70-16 86-44 84-70C82-82 70-80 70-68C68-48 56-38 38-40Z')+f(DOGC,'M-50 0C-64-46-40-112 0-122C40-112 64-46 50 0Z')+f(DOGL,'M-20-100Q0-112 20-100Q26-60 10-36H-10Q-26-60-20-100Z',{none:1})+line('M-36-6Q-46-38-24-50M36-6Q46-38 24-50',K,2.4)+f(DOGL,'M-28 2C-32-16-22-20-14-20C-5-20-1-12-2 2ZM28 2C32-16 22-20 14-20C5-20 1-12 2 2Z')+line('M-16-20V-60M16-20V-60',K,2.4);
+const PETS={
+ cat:()=>shade(6,2,74)+catBody()+collar('M-30-106Q0-92 30-106',0,-94)+catHead(0,-136),
+ cathungry:()=>shade(30,2,104)+catBody()+collar('M-30-106Q0-92 30-106',0,-94)+catHead(0,-136,1,f('#8a3a34','M-8 16H8Q8 28 0 28Q-8 28-8 16Z',{w:2}))+petBowl(98,'#27695f'),
+ catsleep:()=>shade(0,2,98)+f(CATC,'M-88-6C-98-52-52-84 4-80C64-78 98-46 88-8Q80 4 0 4Q-80 4-88-6Z')+line('M44-66Q26-44 40-18',K,2.2)+f(CATP,'M86-22C94 4 40 12-14 6C-28 4-26-10-12-10C24-6 58-10 66-30Z')+T(-46,-32,1,`<g transform="rotate(-9)">${catHead(0,0,0)}</g>`)+zz(8,-116),
+ cathappy:()=>shade(6,2,74)+catBody()+collar('M-30-106Q0-92 30-106',0,-94)+`<g transform="rotate(7 0 -110)">${catHead(0,-136,0)}</g>`+heart(66,-176,1.1)+heart(92,-138,.7),
+ dog:()=>shade(6,2,80)+dogBody()+collar('M-32-116Q0-100 32-116',0,-102)+dogHead(0,-152),
+ doghungry:()=>shade(30,2,108)+dogBody()+collar('M-32-116Q0-100 32-116',0,-102)+`<g transform="rotate(-9 0 -120)">${dogHead(0,-152)}</g>`+petBowl(104,'#3f6f8f'),
+ dogsleep:()=>shade(0,2,112)+f(DOGC,'M80-20C112-22 120-44 112-58C106-64 100-58 102-50C102-40 92-36 78-38Z')+f(DOGC,'M-60-4C-66-58-20-82 30-76C78-72 100-40 92-4Q86 4 0 4Q-54 4-60-4Z')+line('M48-58Q26-40 40-8M40-8H76',K,2.4)+f(DOGL,'M-112 4C-116-12-104-16-90-14L-34-12V4ZM24 4C22-10 34-14 48-12H84V4Z')+T(-62,-40,1,dogHead(0,0,0))+zz(0,-126),
+ doghappy:()=>shade(6,2,80)+dogBody()+line('M96-84q12-4 14-16M100-66q14-2 20-12',K,3)+collar('M-32-116Q0-100 32-116',0,-102)+dogHead(0,-152,0,1)+heart(-74,-190,1.1)+heart(-98,-152,.7)};
