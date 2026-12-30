@@ -81,7 +81,7 @@ clinic:{lamp:[[1553,232,204,196,'#8dffc0',3.2]],sway:[[72,122,90,362,.8,4.2],[60
 // the heart monitor beats, the ambulance and the A&E sign flash, and a nurse or a visitor comes by the desk
 hospital:{screen:[[1185,691,98,60,'beat']],
  lamp:[[288,770,56,32,'#4db8ff',1.1],[222,108,50,54,'#ff6a4a',1.5],[978,52,60,60,'#ffd76a',3.5],[1530,52,60,60,'#ffd76a',4.4]],
- walks:{y:1108,s:.92,from:-160,stops:[[1508,10]],who:[{id:'znurse',talk:['findlift']},{id:'zman'},{id:'zoffice'}]}},
+ walks:{y:1108,s:.92,from:-160,stops:[[1494,10]],who:[{id:'znurse',talk:['findlift']},{id:'zman'},{id:'zoffice'}]}},
 // the queue number has a board of its own, and counts on slowly, the cash machine's screen runs, and customers wait
 bank:{num:[[560,150,166,130,['44','45','46','47','48','49'],12,'#397060','#f3ead6']],screen:[[150,700,124,78,'text']],
  lamp:[[268,52,60,60,'#ffd76a',3.2],[1490,52,60,60,'#ffd76a',4.3]],
