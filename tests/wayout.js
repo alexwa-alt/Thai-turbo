@@ -8,8 +8,8 @@ run(async({ok,open})=>{await Promise.all([[true,false],[false,true]].map(async([
    // how much of it can really be tapped, once people and things are standing in front
    await g.ev(()=>$('#scene .wayout').scrollIntoView({block:'center',inline:'center'}));await p.waitForTimeout(150); // the arrow at the edge of the picture goes once you reach the end
    const spot=await g.ev(()=>{const w=$('#scene .wayout');const r=w.getBoundingClientRect(),hits=[];for(let y=1;y<24;y++)for(let x=1;x<12;x++){const X=r.left+r.width*x/12,Y=r.top+r.height*y/24;if(document.elementFromPoint(X,Y)?.closest('.wayout,.waysign'))hits.push([X,Y])}
-    const s=$('#scene .waysign text').getBoundingClientRect(),read=[.1,.3,.5,.7,.9].filter(k=>document.elementFromPoint(s.left+s.width*k,s.top+s.height/2)?.closest('.wayout,.waysign')).length;return {n:hits.length,at:hits[hits.length>>1],read}});
-   if(spot.n<30)bad.push(`${id} only ${spot.n} of 253`);if(spot.read<5)bad.push(id+' sign covered '+spot.read);if(!spot.at)continue;
+    const s=$('#scene .waysign text').getBoundingClientRect(),read=[.1,.3,.5,.7,.9].filter(k=>document.elementFromPoint(s.left+s.width*k,s.top+s.height/2)?.closest('.wayout,.waysign')).length;const b=$('#scene .waysign rect').getBoundingClientRect(),pic=$('#scene').getBoundingClientRect(),whole=$('#scene .waysign text').textContent==='taang-òhg'&&b.left>=pic.left-2&&b.right<=pic.right+2;return {whole,n:hits.length,at:hits[hits.length>>1],read}});
+   if(spot.n<30)bad.push(`${id} only ${spot.n} of 253`);if(!spot.whole)bad.push(id+' sign cut off');if(spot.read<5)bad.push(id+' sign covered '+spot.read);if(!spot.at)continue;
    await p.mouse.click(...spot.at);await p.waitForTimeout(60);const r=await g.ev(()=>[place,area]);if(r[0]!=='home'||r[1]!==area)bad.push(id+' went to '+r)}
   ok(`${T}: all ${all.length} places have one, and it leads to the right page`,!bad.length,bad.join('; '));
   await g.ev(()=>goPlace('cafe'));await p.focus('#scene .wayout');await p.keyboard.press('Enter');ok(T+': works from the keyboard',await g.ev(()=>place==='home'&&area==='town'));
