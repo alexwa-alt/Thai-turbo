@@ -16,17 +16,17 @@ chair:{title:'Borrow a chair',who:'The woman at the table',goal:'Every table is 
  ways:[{say:[
    {me:1,...L('ขอโทษครับ เก้าอี้ตัวนี้ว่างไหมครับ','kǒh-tôhd khráb. gâo-êe dtua née wâang mái khráb?','Excuse me. Is this chair free?'),no:L('ขอโทษครับ โต๊ะตัวนี้เท่าไหร่ครับ','kǒh-tôhd khráb. dtó dtua née tâo-rài khráb?','Excuse me. How much is this table?')},
    L('ว่างค่ะ','wâang khâ','Yes, it’s free.'),
-   {me:1,...L('ขอยืมได้ไหมครับ','kǒh yuem dâai mái khráb?','May I borrow it?'),no:L('ขอลองได้ไหมครับ','kǒh lohng dâai mái khráb?','May I try it on?')},
+   {me:1,...L('ขอยืมได้ไหมครับ','kǒh yuem dâai mái khráb?','May I borrow it?'),no:L('ขอเพิ่มน้ำแข็งได้ไหมครับ','kǒh pôem nám-kǎeng dâai mái khráb?','May I have more ice?')},
    L('ได้ค่ะ เอาไปเลยค่ะ','dâai khâ. ao bpai loei khâ','Of course. Take it.'),
    {me:1,...L('ขอบคุณครับ','kòhb-khun khráb','Thank you.'),no:L('ไม่ต้องครับ','mâi dtông khráb','There’s no need.')}],end:'You carry the chair to your table.',moves:1},
   {say:[
-   {me:1,...L('ขอโทษครับ ตรงนี้มีคนนั่งไหมครับ','kǒh-tôhd khráb. dtrong-née mee khon nâng mái khráb?','Excuse me. Is anyone sitting here?'),no:L('ขอโทษครับ ตรงนี้มีห้องน้ำไหมครับ','kǒh-tôhd khráb. dtrong-née mee hôhng-náam mái khráb?','Excuse me. Is there a toilet here?')},
+   {me:1,...L('ขอโทษครับ ตรงนี้มีคนนั่งไหมครับ','kǒh-tôhd khráb. dtrong-née mee khon nâng mái khráb?','Excuse me. Is anyone sitting here?'),no:L('ขอโทษครับ วันนี้วันอะไรครับ','kǒh-tôhd khráb. wan-née wan à-rai khráb?','Excuse me. What day is it today?')},
    L('มีค่ะ รอเพื่อนอยู่','mee khâ. roh pûean yùu','Yes. I’m waiting for a friend.'),
-   {me:1,...L('ไม่เป็นไรครับ ขอบคุณครับ','mâi-bpen-rai khráb. kòhb-khun khráb','That’s all right. Thank you.'),no:L('เอาไปเลยครับ','ao bpai loei khráb','Just take it.')}],end:'You stand at the counter with your coffee instead. It isn’t so bad.'}]},
+   {me:1,...L('ไม่เป็นไรครับ ขอบคุณครับ','mâi-bpen-rai khráb. kòhb-khun khráb','That’s all right. Thank you.'),no:L('ฝันดีนะครับ','fǎn dee ná khráb','Good night.')}],end:'You stand at the counter with your coffee instead. It isn’t so bad.'}]},
 cake:{title:'Which cake?',who:'A customer',goal:'A customer is looking at the cake, and turns to you.',
  ways:[{say:[
    L('ขอโทษนะคะ เค้กอร่อยไหมคะ','kǒh-tôhd ná khá. kég à-ròi mái khá?','Excuse me. Is the cake nice?'),
-   {me:1,...L('อร่อยครับ แต่หวานมาก','à-ròi khráb, dtàe wǎan mâag','It is, but it’s very sweet.'),no:L('ผมอิ่มแล้วครับ','phǒm ìm láew khráb','I’m full.')},
+   {me:1,...L('อร่อยครับ แต่หวานมาก','à-ròi khráb. dtàe wǎan mâag','It is, but it’s very sweet.'),no:L('ผมอิ่มแล้วครับ','phǒm ìm láew khráb','I’m full.')},
    L('แล้วกาแฟล่ะคะ','láew gaa-fae lâ khá?','And the coffee?'),
    {me:1,...L('กาแฟก็อร่อยครับ','gaa-fae gôh à-ròi khráb','The coffee’s good too.'),no:L('ผมไม่ว่างครับ','phǒm mâi wâang khráb','I’m not free.')},
    L('งั้นเอาทั้งสองอย่างเลย','ngán ao táng sǒng yàang loei','Then I’ll have both.')],end:'She orders both, and seems very pleased about it.'}]},
@@ -40,7 +40,7 @@ shelf:{title:'Out of reach',who:'A customer',goal:'A customer can’t reach some
 queue:{title:'Is this the queue?',who:'A customer',goal:'You’re standing near the counter, and a man isn’t sure whether you’re waiting.',
  ways:[{say:[
    L('ต่อคิวอยู่หรือเปล่าครับ','dtòh-kiw yùu rǔe bplào khráb?','Are you in the queue?'),
-   {me:1,...L('เปล่าครับ เชิญก่อนเลยครับ','bplào khráb. choen gòhn loei khráb','No. Please go ahead.'),no:L('ยังครับ ยังไม่กินข้าว','yang khráb. yang mâi gin kâaw','Not yet. I haven’t eaten.')},
+   {me:1,...L('เปล่าครับ เชิญก่อนเลยครับ','bplào khráb. choen gòhn loei khráb','No. Please go ahead.'),no:L('ยังครับ ยังไม่ได้กินข้าว','yang khráb. yang mâi dâai gin kâaw','Not yet. I haven’t eaten.')},
    L('ขอบคุณครับ ผมซื้อยานิดเดียว','kòhb-khun khráb. phǒm súe yaa níd-diaw','Thank you. I’m only buying a little medicine.'),
    {me:1,...L('ไม่เป็นไรครับ ผมไม่รีบ','mâi-bpen-rai khráb. phǒm mâi rêeb','That’s all right. I’m not in a hurry.'),no:L('ไม่เป็นไรครับ ผมไม่มีรถ','mâi-bpen-rai khráb. phǒm mâi mee ród','That’s all right. I haven’t got a car.')}],end:'He nods, buys his medicine and is gone in a minute.'}]}};
 (MORE.gloss??=[]).push(`yìb|หยิบ|pick up; reach for`);

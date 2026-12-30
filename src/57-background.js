@@ -1,10 +1,10 @@
 /* ---------- people in the background, small things that move, and the short exchanges you can have with some of them ---------- */
 // What is in each place, and what people say, is in data/background.js. Nobody here is one of the PEOPLE, and nothing they say comes from Claude.
-// Saved: keep('bg.log') {by:{exchange:{n: times finished, d: the day it last paid coins}}}.
+// Saved: keep('bg.log') {by:{exchange:{times: times finished, d: the day it last paid coins}}}.
 const BG_PAY=5;
 let bg=null; // the place on show: {place, el, id: the exchange on offer, done, slid}
 let bx=null; // the exchange being had: {id, way, i, log, o: the replies to choose from, at:'pick'|'say'|'shown', said}
-const bgLog=id=>keep('bg.log').by?.[id]||{n:0}, bgWay=id=>{const w=MORE.exchanges[id].ways;return w[bgLog(id).n%w.length]};
+const bgLog=id=>keep('bg.log').by?.[id]||{times:0}, bgWay=id=>{const w=MORE.exchanges[id].ways;return w[bgLog(id).times%w.length]};
 const bgHeld=()=>document.hidden||$('#sheet').open||!!$('.stage.unseen')||!!hunt;
 // Counts only the time you could be watching. false once the place has been left.
 const bgWait=async(me,s)=>{for(let t=0;t<s*5;){if(bg!==me)return false;await pause(200);if(!bgHeld())t++}return bg===me};
@@ -16,7 +16,7 @@ function bgFigure(c,o){const w=c.id,sit=/^z(sit|chair)$/.test(w),parts=[...sit?[
  return `<${tag} class="bg-p ${o.cls||''}" style="${at}" ${talk?`data-act="bg-talk" data-id="${talk}" aria-label="Talk to ${esc(MORE.exchanges[talk].who.replace(/^[AT]/,m=>m.toLowerCase()))}: ${esc(MORE.exchanges[talk].title)}"`:'aria-hidden="true"'}><span class="bg-in"><i class="shade"></i><span class="bg-in ${o.face<0?'flip':''}">${parts.map(bgPart).join('')}</span></span>${talk?bgSpeech.replace('class="says"',`class="says" style="top:${w==='zsit'?1:-13}%"`):''}</${tag}>`}
 const bgThings=d=>(d.lamp||[]).map(([x,y,w,h,c,s])=>`<i class="lamp ${w>100?'wide':''}" style="left:${pct(x/20)};top:${pct(y/11.2)};width:${pct(w/20)};height:${pct(h/11.2)};background:${c};--d:${s}s"></i>`).join('')+(d.steam||[]).map(([x,y,s],i)=>vapour(x,y,s,i)).join('')+(d.drip||[]).map(([x,y],i)=>`<i class="dripb" style="left:${pct(x/20)};top:${pct(y/11.2)};--w:-${i*.6}s"></i>`).join('')+(d.fan?ceiling(...d.fan):'');
 // Who has something to say this time: whichever exchange you've had least
-const bgPick=d=>[...d.sits||[],...d.walks?.who||[]].flatMap(c=>c.talk||[]).sort((a,b)=>bgLog(a).n-bgLog(b).n)[0]||'';
+const bgPick=d=>[...d.sits||[],...d.walks?.who||[]].flatMap(c=>c.talk||[]).sort((a,b)=>bgLog(a).times-bgLog(b).times)[0]||'';
 function paintBackground(){const d=on('people')&&place!=='home'&&self.MORE?.places?.[place];
  if(!d){if(bg){bg.el.remove();bg=null}return}
  if(bg?.place===place&&bg.still===still())return;
@@ -46,17 +46,18 @@ function bgPaint(){const x=MORE.exchanges[bx.id],l=bgTurn(),mine=l&&bgMine(l),wh
   :bx.at==='say'?`<p class="ask">Say this in Thai</p><div class="card"><p class="ans">${esc(l.en)}</p></div>${sayBox()}<button class="go" data-act="bg-said">I’ve said it</button>`
   :`<p class="ask">${bx.said?'Yours, and one way to say it':'One way to say it'}</p>${bx.said?`<p class="hint">You said: ${esc(bx.said)}</p>`:''}<div class="card"><div class="lines mid">${spk(mine.th)}${tapLine(mine)}</div><p>${esc(mine.en)}</p>${unsure(l)}</div><button class="go" data-act="bg-next">Carry on</button>${bx.said===null?'':'<button class="soft wide" data-act="bg-again">Say it again</button>'}`;
  sheet('people',x.title,`<p class="goal">${esc(x.goal)}</p><div class="log">${bgLines()}</div><div class="ez-turn">${turn}<div id="after" role="status"></div></div>`);
- const b=$('#body');b.scrollTop=bx.log.length?1e6:0;if(bx.at==='pick')steady('[data-act=bg-pick]');else if(bx.at!=='say'){steady('.ez-turn>button');b.querySelector('.go').focus({preventScroll:true})}}
+ const b=$('#body');b.scrollTop=bx.log.length?1e6:0;if(bx.at==='pick')steady('[data-act=bg-pick]');else if(bx.at==='say')steady('[data-act=bg-said]');else{steady('.ez-turn>button');b.querySelector('.go').focus({preventScroll:true})}}
 const bgLines=()=>bx.log.map(l=>l.mine?`<div class="me sc-me"><div class="lines">${spk(l.th)}${tapLine(l)}</div><small>${esc(l.en)}</small></div>`:`<div class="them">${bgFace(bx.id)}<div><b class="rwho">${esc(MORE.exchanges[bx.id].who)}</b><div class="lines">${spk(l.th)}${tapLine(l)}</div>${gets('en')||silent()?`<p>${esc(l.en)}</p>`:`<details class="bgen"><summary>In English</summary><p>${esc(l.en)}</p></details>`}${unsure(l)}</div></div>`).join('');
 function bgPickReply(b){if(bx.at!=='pick')return;const [o,ok]=bx.o[+b.dataset.i];if(!ok){b.disabled=true;b.classList.add('no');bx.slip=1;$('#after').innerHTML=`<p class="note">That means “${esc(o.en)}” It doesn’t fit here.</p>`;return showAfter()}
  tried(!bx.slip);bx.slip=0;bx.said=null;bx.at='shown';bgPaint();say(o.th)}
 function bgNext(){bx.log.push({...bgMine(bgTurn()),mine:1});bx.i++;bgOn()}
-function bgEnd(){const {id,way}=bx,was=bgLog(id),pays=was.d!==today();setKeep('bg.log',{by:{...keep('bg.log').by,[id]:{n:was.n+1,d:today()}}});bump('people');if(pays)reward(BG_PAY);save();
+function bgEnd(){const {id,way}=bx,was=bgLog(id),pays=was.d!==today();setKeep('bg.log',{by:{...keep('bg.log').by,[id]:{times:was.times+1,d:today()}}});bump('people');if(pays)reward(BG_PAY);save();
  if(bg){bg.done=1;if(way.moves)bg.slid=1}
- sheet('people',MORE.exchanges[id].title,`<div class="log">${bgLines()}</div><p class="lead">${esc(way.end)}</p>${pays?`<p class="hint">${BG_PAY} coins earned.</p>`:''}<button class="go" data-act="close">Done</button>`);$('#body').scrollTop=1e6;$('#body .go').focus({preventScroll:true})}
+ sheet('people',MORE.exchanges[id].title,`<div class="log">${bgLines()}</div><p class="lead">${esc(way.end)}</p>${pays?`<p class="hint">${BG_PAY} coins earned.</p>`:''}<button class="go" data-act="close">Done</button>`);steady('#body>.go');$('#body').scrollTop=1e6;$('#body .go').focus({preventScroll:true})}
 // Back in the scene: the speech mark goes, and a borrowed chair crosses the room
 function bgAfter(){if(!bg?.done)return;for(const b of bg.el.querySelectorAll('button.bg-p')){b.querySelector('.says')?.remove();b.disabled=true;b.setAttribute('aria-hidden','true')}
+ if(document.activeElement===document.body||document.activeElement?.matches('.folk *'))$('#places [aria-current]')?.focus({preventScroll:true});
  const c=bg.slid&&MORE.places[bg.place].sits.find(c=>c.moves),e=c&&bg.el.querySelector('.slid');if(e){const [bw,,ox,oy]=BOX,[x,y]=c.moves;e.style.left=pct((x-ox*c.s)/20);e.style.top=pct((y-oy*c.s)/11.2)}}
-$('#sheet').addEventListener('close',()=>{if(bx&&!$('#sheet').open){bx=null;stopMic();bgAfter()}});
+$('#sheet').addEventListener('close',()=>{if(bx&&!$('#sheet').open){bx=null;stopMic();setTimeout(bgAfter)}});
 feature({id:'people',title:'People in the background',about:'Passers-by in the coffee shop and the pharmacy, and short exchanges with some of them',ready:()=>paintBackground(),
  act:{'bg-talk':b=>bgTalk(b.dataset.id),'bg-pick':bgPickReply,'bg-next':bgNext,'bg-again':()=>{bx.at='say';bgPaint()},'bg-said':()=>{stopMic();bx.said=$('#try')?.value.trim()||'';bx.at='shown';bgPaint();say(bgMine(bgTurn()).th)}}});

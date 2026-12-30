@@ -3,7 +3,7 @@ const blank=()=>({v:1,cards:{},sort:{},intro:{},gr:{},own:{},days:{},fixes:{},tu
 let S=blank(), uid=null, had=null, ref=null, remoteRead=false, saving=false, dirty=false, owed=false, timer=0, syncNote='Saving on this device only';
 const KEY='naa-dee-v1';
 // Two copies of what an activity keeps for itself: the newer one wins item by item, and nothing finished on either device is dropped.
-function mergeX(x,y){if(!x||!y)return x||y;const [old,nu]=(y.t||0)>(x.t||0)?[x,y]:[y,x],o={...old,...nu};if(old.by&&nu.by)o.by={...old.by,...nu.by};
+function mergeX(x,y){if(!x||!y)return x||y;const [old,nu]=(y.t||0)>(x.t||0)?[x,y]:[y,x],o={...old,...nu};if(old.by&&nu.by){o.by={...old.by,...nu.by};for(const k in nu.by)if(old.by[k]?.times>nu.by[k]?.times)o.by[k]=old.by[k]} // times only ever grows
  if(Array.isArray(old.l)&&Array.isArray(nu.l)){const id=r=>r.k||flat(r),has=new Set(nu.l.map(id)),was=new Map(old.l.map(r=>[id(r),r])),at=r=>r.w||r.d||'';o.l=[...old.l.filter(r=>!has.has(id(r))),...nu.l.map(r=>({...was.get(id(r)),...r}))];if(o.l.length>nu.l.length)o.l.sort((a,b)=>at(a)<at(b)?-1:at(a)>at(b)?1:0)}return o}
 // A situation of your own (src/55) is taken whole from one copy. Once removed it stays removed, so what you wrote can’t come back from another device.
 const wholeRow=(x,y)=>!x||!y?x||y:x.gone?x:y.gone?y:(y.t||0)>(x.t||0)?y:x;
