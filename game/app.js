@@ -3714,7 +3714,7 @@ function loopOpen(id,part,then,go,asked){const t=talkOf(id);if(!loopOf(id))retur
  if(!S.set.me&&!asked)return sheet('before',t.title,`<div class="ways"><h3>How do you speak?</h3>${wayPick()}</div><button class="go" data-act="loop-go" data-id="${id}" data-part="${part}" data-then="${then||''}" data-on="${go||''}" data-asked="1">Carry on</button>`);
  if(lv===3&&part!=='twist'){const un=loopNew(id),had=loopTalked(id);
   if(had&&!un.length){loopMark(id,'words');part='join'}
-  if(!go&&!had&&!S.talks[id]?.n)return sheet('before',t.title,`${lineBox(L.who,loopAt(L.q,2),{})}<p class="lead">${esc(L.see)} ${sample?'Have a go at sorting it out. Afterwards you’ll go over only the words you were missing.':'See which of the words you already know. Only the others are taught.'}</p>${sample?`<button class="go" data-act="talk-now" data-id="${id}">Talk to ${esc(PEOPLE[L.who].name)} now</button><button class="soft wide" data-act="loop-go" data-id="${id}" data-part="words" data-on="1" data-asked="1">Show me the words first</button>`:`<button class="go" data-act="loop-go" data-id="${id}" data-part="words" data-on="1" data-asked="1">Start</button>`}`),say(loopAt(L.q,2).th);
+  if(!go&&!had&&!S.talks[id]?.n)return sheet('before',t.title,`${lineBox(L.who,loopAt(L.q,2),{})}<p class="lead">${esc(L.see)} ${sample?'Have a go at sorting it out. Afterwards you’ll go over only the words you were missing.':'See which of the words you already know. Only the others are taught.'}</p>${sample?`<button class="go" data-act="talk-now" data-id="${id}">${L.go?L.go[0]:`Talk to ${esc(PEOPLE[talkOf(id).who].name)}`} now</button><button class="soft wide" data-act="loop-go" data-id="${id}" data-part="words" data-on="1" data-asked="1">Show me the words first</button>`:`<button class="go" data-act="loop-go" data-id="${id}" data-part="words" data-on="1" data-asked="1">Start</button>`}`),say(loopAt(L.q,2).th);
   if(had&&un.length)part='words'}
  if(part==='join'&&lv<3&&loopOf(id).words[lv-1].some(w=>!loopKnown(w)))part='words'; // the reply is made of these, however you got here
  const had=lv===3&&loopTalked(id);const main=loopAround(LOOPMAKE[part](L,lv,had),L,part,lv);lp={id,part,lv,l:part==='words'?main:[...loopSecond(),...main],i:0,at:'ask',slips:0,done:new Set(),then};loopShow()}
@@ -3777,7 +3777,8 @@ function loopNext(){lp.i++;const b=loopNow();if(b?.k==='gap'&&lp.lv===2&&!lp.sli
  if(part==='join'&&lv===3&&loopTalked(id))return sheet('done','That’s all of them',`<p class="lead">Most of these words will come back in your reviews.</p>${qFoot()}`);
  if(part==='join')return loopReady(id,lv);
  reward(10);save();sheet('done','That’s this part done',`<div class="them">${FACE(loopOf(id).twist.who)}<div><p>${esc(loopOf(id).twist.end)}</p></div></div><ul class="tally"><li><strong>10</strong> coins earned</li></ul><p class="lead">Most of these words will come back in your reviews.</p>${qFoot()}`)}
-const loopReady=(id,lv,fast)=>{const n=esc(PEOPLE[talkOf(id).who].name);sheet('loop-ready','You’re ready',`<p class="lead">You have the words. Now use them with ${n}.</p><button class="go" data-act="loop-talk" data-id="${id}" ${fast?`data-fast="${lv}"`:''}>${lv<3?'Answer':'Talk to'} ${n}</button><button class="soft wide" data-act="close">Later</button>`)};
+// L.go: what the button says, and where, when a name would give away who it is
+const loopReady=(id,lv,fast)=>{const n=esc(PEOPLE[talkOf(id).who].name),g=MORE.loops[id].go;sheet('loop-ready','You’re ready',`<p class="lead">You have the words. Now use them ${g?g[1]:`with ${n}`}.</p><button class="go" data-act="loop-talk" data-id="${id}" ${fast?`data-fast="${lv}"`:''}>${g?g[0]:`${lv<3?'Answer':'Talk to'} ${n}`}</button><button class="soft wide" data-act="close">Later</button>`)};
 // Leaves out the rest of the activity, wherever its turns are
 function loopPast(){lp.l=lp.l.filter((t,i)=>i<=lp.i||!t.p);loopNext()}
 // Leaves out the words, and keeps the activity
@@ -4158,7 +4159,7 @@ HDKIND.stamp={ask:'Hold the stamp on the box, or tap the box',say:()=>'A form an
  drop(b,c){clearInterval(c.t);if(c.done)return;if(!c.dragged&&c.box&&Date.now()-c.t0<300)return HDKIND.stamp.tap(b,c.box);const early=c.box&&b.s.v>0;b.s.v=0;hdPaint();if(early)hdTell('Keep holding until the ink takes.')}};
 
 /* snip: a stroke across the fringe, and the hair falls */
-const HDLEN={long:180,mid:172,short:164}, HDCUT={little:30,lot:74}, HDLOCKS=[...Array(14)].map((_,i)=>104+i*12);
+const HDLEN={long:180,mid:172,short:142}, HDCUT={little:30,lot:74}, HDLOCKS=[...Array(14)].map((_,i)=>104+i*12);
 const hdLen=(b,cut)=>(HDLEN[b.from]||180)-(HDCUT[cut]||0);
 const hdLock=(x,i,len,cut)=>`M${x-8} 62H${x+8}${cut?`V${len}H${x-8}Z`:`L${x+7} ${len-10}Q${x+2} ${len+(i%3)*4-4} ${x-4} ${len-6+(i%2)*5}Z`}`;
 const hdBitsOf=(x,i)=>lpTurn(62+(x-104)*1.5,232+(i%3)*5,(i*47)%80-40,`<path d="M-12-3Q0-9 12-2Q0 6-12-3Z" fill="#3a241c" ${lpInk}/>`);
