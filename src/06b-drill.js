@@ -14,4 +14,4 @@ function drillPick(b){const x=dr.items[dr.i],ok=b.dataset.ok==='1';if(!ok){dr.sl
  $('#after').innerHTML=(dr.after?.(x)||'')+'<button class="go" data-act="drill-next">Next</button>';const n=$('#after .go');n.focus({preventScroll:true});n.scrollIntoView({block:'nearest'})}
 function drillDone(){const d=dr,pay=d.items.length+d.right;reward(pay);bump('drill');goalTick('drill');save();render();
  sheet('drill',`${d.title}: finished`,`<ul class="tally"><li><strong>${d.right} of ${d.items.length}</strong> right first time</li><li><strong>${pay}</strong> coins earned</li></ul>${d.done?.({right:d.right,of:d.items.length})||''}${d.again?'<button class="go" data-act="drill-again">Another round</button>':''}<button class="soft wide" data-act="practice">More practice</button><button class="soft wide" data-act="close">Finish</button>`)}
-Object.assign(EXTRA,{'drill-pick':drillPick,'drill-next':()=>{dr.i++;drillCard()},'drill-again':()=>dr.again()});
+Object.assign(EXTRA,{'drill-pick':drillPick,'drill-next':()=>{hush();dr.i++;drillCard()},'drill-again':()=>dr.again()});

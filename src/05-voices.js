@@ -5,9 +5,17 @@ loadVoices();try{speechSynthesis.addEventListener('voiceschanged',()=>{loadVoice
 function deviceSay(t,rate){return new Promise((ok,no)=>{if(!voices.length)return no({code:'no_voice'});speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voices[0];u.lang='th-TH';u.rate=rate;u.onend=()=>ok();u.onerror=e=>/cancel|interrupt/.test(e.error)?ok():no({code:e.error});speechSynthesis.speak(u)})}
 const claudeSay=(t,rate)=>tts?tts.speak(t,{language:'th',rate:Math.max(.7,rate)}):Promise.reject({code:'no_voice'});
 const canSpeak=()=>S.set.voice==='claude'?!!tts:S.set.voice==='device'?voices.length>0:voices.length>0||!!tts;
-async function say(t){stopMic();vcStop();leFile?.pause();const r=voiceRate(), dev=S.set.voice==='device'||(S.set.voice==='auto'&&voices.length>0);
- try{await (dev?deviceSay(t,r):claudeSay(t,r));audioFailed=false}catch(e){if(e?.code!=='stopped'){audioFailed=true;if(e?.code==='no_gesture')toast('Tap the speaker to hear it.');else if(!noVoiceTold){noVoiceTold=true;toast('No Thai voice is working here yet. Choose one in the Menu, under Sound and voices.')}}}}
-const hush=()=>{vcStop();try{speechSynthesis.cancel()}catch{}try{tts?.stop().catch(()=>{})}catch{}};
+// Only the newest line asked for is ever said. A voice can be slow to start, and one asked for a new line may say the old one first,
+// so whatever is under way is stopped, and given a moment to let go, before the next begins
+let sayN=0,sayBusy=null,sayQuiet=null;
+async function say(t){const n=++sayN;stopMic();vcStop();leFile?.pause();const r=voiceRate(), dev=S.set.voice==='device'||(S.set.voice==='auto'&&voices.length>0);
+ if(sayBusy){sayBusy.old=1;sayBusy=null;try{speechSynthesis.cancel()}catch{}
+  const q=sayQuiet=Promise.race([Promise.resolve().then(()=>tts?.stop()).catch(()=>{}),new Promise(r=>setTimeout(r,400))]).then(()=>new Promise(r=>setTimeout(r,60))).then(()=>{if(sayQuiet===q)sayQuiet=null})}
+ if(sayQuiet)await sayQuiet;
+ if(n!==sayN)return;const me=sayBusy={};
+ try{await (dev?deviceSay(t,r):claudeSay(t,r));if(!me.old)audioFailed=false}catch(e){if(e?.code!=='stopped'&&!me.old){audioFailed=true;if(e?.code==='no_gesture')toast('Tap the speaker to hear it.');else if(!noVoiceTold){noVoiceTold=true;toast('No Thai voice is working here yet. Choose one in the Menu, under Sound and voices.')}}}
+ if(sayBusy===me)sayBusy=null}
+const hush=()=>{sayN++;vcStop();try{speechSynthesis.cancel()}catch{}try{tts?.stop().catch(()=>{})}catch{}};
 
 /* ---------- voice in ---------- */
 const SR=self.SpeechRecognition||self.webkitSpeechRecognition;let mic={on:false};
