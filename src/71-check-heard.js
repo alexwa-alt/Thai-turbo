@@ -1,4 +1,4 @@
-/* ---------- "Can it hear your Thai?" (Sound and voices): compares what the microphone wrote with the line you were asked to say, and says what to change ---------- */
+/* ---------- "Can it hear your Thai?" (Learn, Speak, and Sound and voices): compares what the microphone wrote with the line you were asked to say, and says what to change ---------- */
 // The listening guesses real words, so a wrong tone shows up only when it was wrong enough to sound like another word. The words on screen say so.
 // Each word: how it is written and said, then one tip for each part that can go wrong. start and vowel can hold a tip for one particular mistake, by what was heard.
 const HC_LINE=[
@@ -47,3 +47,9 @@ async function hcCheck(){const box=$('#heard');if(!box)return;if(mic.on){stopMic
  hcShow(box.value.trim()?hcHtml(box.value):'<p>Press a microphone and say the three words first.</p>');$('#heardsay').scrollIntoView({block:'nearest'})}
 EXTRA['heard-check']=hcCheck;
 $('#body').addEventListener('input',e=>{if(e.target.id==='heard')hcShow('')}); // new words: the old advice no longer fits
+// The check itself. It's under Sound and voices, and has a page of its own under Learn, Speak
+const heardBox=()=>`<p>Press a microphone, say <b>gài dee mâag</b>, then press again to stop. It should write ไก่ดีมาก. Press Check to compare them.</p>
+ <div class="say"><input id="heard" readonly aria-label="What was heard" placeholder="What was heard">${dict?'<button data-act="mic" data-for="heard" data-e="claude" aria-pressed="false">Claude</button>':''}${SR?'<button data-act="mic" data-for="heard" data-e="device" aria-pressed="false">Browser</button>':''}</div>${canListen()?'<button class="go" data-act="heard-check">Check</button><div id="heardsay" role="status"></div><p class="hint">It guesses the word you meant, so it can miss a wrong tone.</p>':'<p class="hint">Speech input isn’t offered here. Try Chrome on a computer, or type.</p>'}`;
+feature({id:'heard',able:canListen,title:'Can it hear your Thai?',group:'Speak',sub:'Say three words, and find out which ones come across',about:'Listens to three words and says what to change.',
+ start:()=>sheet('heard','Can it hear your Thai?',heardBox())});
+feature({id:'mirror',able:pmCan,title:'See your tones',group:'Speak',sub:'Your voice as a line, beside the shape it should have',about:'Draws the rise and fall of your voice.',start:pmOpen});

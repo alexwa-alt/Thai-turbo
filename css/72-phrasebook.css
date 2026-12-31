@@ -1,0 +1,7 @@
+/* the phrasebook, Words by topic, and the lists you can print */
+.phrs{display:grid;gap:4px;margin:14px 0}.phrs .ex{align-items:flex-start}.phen{margin:2px 0}.takeaway{margin-top:18px}
+.topicw{margin-top:14px}.tpic{flex:none;width:52px;height:52px;display:grid;place-items:center}.tpic svg,.tpic img{max-width:100%;max-height:100%}
+#takesay textarea{width:100%;margin-top:8px}.repoffer{margin-top:18px}
+#printout{display:none}
+@media print{body:has(#printout)>:not(#printout){display:none!important}body:has(#printout){background:#fff}
+#printout{display:block;color:#000;font:12pt/1.5 sans-serif}#printout h1{font-size:18pt}#printout table{width:100%;border-collapse:collapse}#printout td{padding:6pt 8pt 6pt 0;border-bottom:1px solid #999;vertical-align:top}#printout tr{break-inside:avoid}}

@@ -554,6 +554,16 @@ body:has(#sheet[open]) :is(.folk,.bg-under) *,.unseen :is(.folk,.bg-under) *{ani
 @media(prefers-reduced-motion:reduce){.hd-thump,.hd-swing,.hd-roll,.hd-bob,.hd-raise{animation:none}}
 /* Moving water, light and gold (src/62-glow.js). It fades in over the painting. */
 .live .glow{inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}.live .glow.on{opacity:1}
+/* the fisherman on the home picture. 1 of the picture's own units is .05cqw */
+.live .rower{left:0;top:86.6%;width:0;height:0;translate:113cqw}.rower *{position:absolute}.rclip{left:-10cqw;top:-13cqw;width:21cqw;height:13.7cqw;overflow:hidden}
+.rower .rb,.rower .rm{top:2.75cqw;height:12.5cqw;background:url(art/v-rower.webp) 0 0/27cqw 12.5cqw no-repeat}.rower .rb{left:1cqw;width:18cqw}.rower .rm{left:10.8cqw;width:9cqw;background-position:-18cqw 0;transform-origin:4.35cqw 5.85cqw}
+.rflip{transform:scaleY(-.5);transform-origin:50% 100%;opacity:.2}.rower.n .rclip i{filter:brightness(.74) saturate(.9)}
+.rwake{left:-7cqw;top:.55cqw;width:15.5cqw;height:.55cqw;border-radius:50%;border-bottom:.12cqw solid #eaf6ee;opacity:.45}.rwake.b{left:4cqw;top:1cqw;width:9cqw;opacity:.25}
+.rlamp{left:-10.2cqw;top:-7.6cqw;width:8cqw;height:8cqw;border-radius:50%;background:radial-gradient(closest-side,#ffd98acc,#ffb84a44 45%,transparent)}
+.alive .rower .rm{animation:rowing 3.8s ease-in-out infinite}@keyframes rowing{0%,100%{transform:translateY(-.2cqw) rotate(4deg)}14%{transform:translateY(.2cqw) rotate(4deg)}56%{transform:translateY(.2cqw) rotate(-8deg)}70%{transform:translateY(-.2cqw) rotate(-8deg)}}
+.alive .rsurge{animation:rsurge 3.8s ease-in-out infinite}@keyframes rsurge{0%,14%,100%{translate:.35cqw;rotate:-.5deg}56%{translate:-.35cqw;rotate:.5deg}}
+.alive .rwake{animation:rwake 3.8s ease-in-out infinite}@keyframes rwake{50%{scale:1.06 1.2}}
+.alive .rlamp{animation:rlamp 2.6s ease-in-out infinite}@keyframes rlamp{50%{opacity:.82}}
 /* Day or night, rain and the festival (src/63-sky.js) */
 #home{--skytop:46px}#home .up{z-index:2}#upbox{z-index:2}
 #skybar{display:grid;gap:8px}#skybar>div{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -644,3 +654,10 @@ body:has(#sheet[open]) :is(.folk,.bg-under) *,.unseen :is(.folk,.bg-under) *{ani
 @media(prefers-reduced-motion:reduce){.dc-lit{animation:none}}
 /* the shades have to be in view with the wall they change */
 .dc:has(.dc-shades) .dc-room{max-height:25vh;background:none}
+/* the phrasebook, Words by topic, and the lists you can print */
+.phrs{display:grid;gap:4px;margin:14px 0}.phrs .ex{align-items:flex-start}.phen{margin:2px 0}.takeaway{margin-top:18px}
+.topicw{margin-top:14px}.tpic{flex:none;width:52px;height:52px;display:grid;place-items:center}.tpic svg,.tpic img{max-width:100%;max-height:100%}
+#takesay textarea{width:100%;margin-top:8px}.repoffer{margin-top:18px}
+#printout{display:none}
+@media print{body:has(#printout)>:not(#printout){display:none!important}body:has(#printout){background:#fff}
+#printout{display:block;color:#000;font:12pt/1.5 sans-serif}#printout h1{font-size:18pt}#printout table{width:100%;border-collapse:collapse}#printout td{padding:6pt 8pt 6pt 0;border-bottom:1px solid #999;vertical-align:top}#printout tr{break-inside:avoid}}

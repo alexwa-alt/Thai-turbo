@@ -1,0 +1,13 @@
+/* ---------- words by topic: every word in the game, under the place or the subject it belongs to ---------- */
+// A topic is a set of everyday words (COMMON_SETS) or a place. Its id is s:<name of the set> or p:<place>
+const tpWords=id=>id[0]==='s'?WORDS.filter(w=>w.set===id.slice(2)):placeWords(id.slice(2)), tpName=id=>id[0]==='s'?id.slice(2):PLACES.find(p=>p.id===id.slice(2)).name;
+const tpGroups=()=>[['Everyday words',Object.keys(COMMON_SETS).map(t=>'s:'+t)],...Object.keys(AREAS).map(a=>[AREAS[a].name,placesIn(a).map(p=>'p:'+p.id)])].map(([t,l])=>[t,l.filter(id=>tpWords(id).length)]).filter(x=>x[1].length);
+let tpAt='Everyday words';
+function tpList(){sheet('topics','Words by topic',`<p class="lead">Look through the words for one place or subject, hear them, and take the list with you.</p>${tpGroups().map(([t,l])=>`<details class="grp" ${t===tpAt?'open':''}><summary>${esc(t)}<small>${l.length} topics</small></summary><div class="rows duo">${l.map(id=>{const w=tpWords(id);return `<button data-act="topic" data-id="${esc(id)}"><strong>${esc(tpName(id))}</strong><small>${w.filter(x=>known(x.id)).length} of ${w.length} met</small></button>`}).join('')}</div></details>`).join('')}`)}
+const tpHas=id=>HOMEWARE.some(h=>h.id===id);
+function tpOpen(id){const l=tpWords(id),n=l.filter(w=>!known(w.id)).length,k=Math.min(5,gets('meet'),n),p=id[0]==='p'&&id.slice(2);tpAt=tpGroups().find(g=>g[1].includes(id))[0];
+ sheet('topic',tpName(id),`${p?`<img class="wel-pic" src="${thumbOf(p)}" width="400" height="224" alt="">`:''}${k?`<button class="go" data-act="topic-learn" data-id="${esc(id)}">Learn ${k===1?'one new word':`${k} new words`} from this list</button>`:'<p class="lead">You’ve met every word here.</p>'}
+ <div class="wlist topicw">${l.map(w=>`<div>${spk(w.th)}${tpHas(w.id)?`<i class="tpic" aria-hidden="true">${thumb(w.id)}</i>`:''}<span><span class="rom sm">${hy(w)}</span><br>${esc(w.en)}</span><small>${known(w.id)?'Met':''}</small></div>`).join('')}</div>${listOut(tpName(id),l)}<button class="soft wide" data-act="topics">All topics</button>`)}
+// The next few from this list, taught in the usual way
+function tpLearn(id){if(id[0]==='p')return startMeet(id.slice(2),5);const q=tpWords(id).filter(w=>!known(w.id)).slice(0,Math.min(5,gets('meet')));if(!q.length)return tpOpen(id);meet={q,i:0,p:'common'};meetCard()}
+feature({id:'topics',title:'Words by topic',group:'Words',about:'Every word in the game, in lists you can copy or print.',sub:()=>`${tpGroups().reduce((n,g)=>n+g[1].length,0)} lists to look through, copy or print`,start:tpList,act:{topics:tpList,topic:b=>tpOpen(b.dataset.id),'topic-learn':b=>tpLearn(b.dataset.id)}});

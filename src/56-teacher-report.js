@@ -104,7 +104,7 @@ function repShow(both=keep('rep.last').both){const r=keep('rep.last');if(!r.to)r
 // Stays where you were on the page when a line goes out or comes back
 const repStay=(f,sel)=>{const y=$('#body').scrollTop;f();$('#body').scrollTop=y;$(sel)?.focus({preventScroll:true})};
 // Under the feedback after a chat, now and then
-const repOffer=()=>on('report')&&repNew()>4&&sample?`<p class="hint">Your last ${repNew()} chats are ready to turn into a report. <button class="link" data-act="rep-open">Report for your teacher</button></p>`:'';
+const repOffer=()=>on('report')&&repNew()>2&&sample?`<div class="card repoffer"><p><b>Got a Thai teacher or a Thai friend?</b></p><p>Your last ${repNew()} chats can become a short note to them, in Thai, saying what to practise with you.</p><button class="soft" data-act="rep-open">Report for your teacher</button></div>`:'';
 feature({id:'report',title:'Report for your teacher',about:'Keeps notes on your chats and turns them into a summary for a teacher.',
  act:{'rep-open':()=>repOpen(),'rep-show':()=>repShow(),'rep-make':b=>repMake(b.dataset.all),'rep-off':b=>{const k=b.dataset.k,l=keep('rep.last').off||[];setKeep('rep.last',{off:l.includes(k)?l.filter(x=>x!==k):[...l,k]});repStay(()=>repShow(),`#sheet [data-act=rep-off][data-k="${k}"]`)},
   'rep-lang':b=>{setKeep('rep.last',{both:b.dataset.v?1:0});repStay(()=>repShow(),`#sheet [data-act=rep-lang][data-v="${b.dataset.v}"]`)},

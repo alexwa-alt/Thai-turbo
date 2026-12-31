@@ -65,6 +65,10 @@ A Thai friend can read thirty lines aloud, and Fast ears then plays them instead
 - **In the game, for one device:** Menu, then "Add a recording". The player chooses the sound file, says that the reader has agreed, then listens to each line and keeps the good ones. The sound stays in that browser (IndexedDB, a store for bigger things) and is never sent anywhere. The full recording is deleted at the end, and a person can be deleted at any time. See `src/47b-add-recording.js`.
 - **For everybody who plays:** `tools/voices.py` cuts recordings up and puts them in `game/voices/`, which is never part of the public code.
 
+## The phrasebook
+
+`data/phrases.js` lists the everyday situations. It holds no Thai of its own: each entry points at a line that is already in a lesson or a conversation, so correcting that line corrects the phrasebook too.
+
 ## Checking a change
 
 You need Node.js and Playwright. This joins the pieces, then runs every test, four at a time. It ends with an error if any fail:
@@ -97,6 +101,8 @@ Review timing uses [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) 
 The fonts come from Google Fonts when the page opens: Mali, Charm and Kanit by Cadson Demak, and Noto Sans Thai Looped and Noto Serif Thai by the Noto Project, all under the SIL Open Font License 1.1.
 
 The pictures are drawn by the scripts in `art/`. `days.js`, `days.py` and `riverside.js` paint the outdoor ones for each time of day. The light in the rooms (`src/65-rooms.js`) works from each room’s daytime painting and an outline of its furniture and windows: after repainting a room, run `node split.js <folder> && python3 roomcut.py <folder>`. The area pictures are painted in layers by `art/areas/`: `render.js` paints, `togame.py` packs them into the game and `posters.js` makes the still versions. A Claude artifact holds at most 512 files, so small pictures travel together in the `sprites` files (`art/bundle.py`). The reading figures in `trials/` were counted from the Thai National Corpus word list.
+
+The fisherman who rows down the river on the home picture is painted by `rower.js`. He moves from right to left because the river does (`src/62b-fisherman.js`).
 
 ### The trial lesson recording
 
