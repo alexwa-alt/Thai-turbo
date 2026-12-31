@@ -9,7 +9,7 @@ go(){ if [ "$1" = --list ];then cat;exit;fi;xargs -P ${SLOTS:-4} -d '\n' -I{} ba
 # LIST=lines runs exactly those, in that order: how GitHub shares them between machines (tools/plan.js, .github/workflows/tests.yml).
 if [ -n "$LIST" ];then L="$LIST";unset LIST;printf '%s\n' "$L"|go;else
 { for n in 0 1 2 3;do echo "env PART=$n node -r ./hier.js mk.js";done
- for n in laptop phone rest;do echo "node areas.js $n";echo "node litrooms.js $n";done;echo "node litrooms.js out";for n in laptop phone;do echo "node areas.js doors-$n";done
+ for n in laptop phone rest;do echo "node areas.js $n";echo "node litrooms.js $n";done;echo "node litrooms.js out";for n in ink paper sun;do echo "node inkpaper.js $n";done;for n in laptop phone;do echo "node areas.js doors-$n";done
  for t in 'r_play.js shortest' 'r_play.js skipping' 'r_play.js swapping' 'r_play.js odd' 'r_core.js 1' 'r_core.js 2' 'party.js d' 'party.js m' 'shoptest4.js 0' 'shoptest4.js 1' 'shoptest4.js 2' 'shoptest4.js 3' ladder.js playr.js play2.js live.js playh.js win.js house.js house2.js fo.js pan.js party2.js link.js enough.js nav.js home.js ways.js short.js ask.js role.js play.js;do echo "node -r ./hier.js $t";done
  for t in all play look;do echo "node again.js $t";done
  for t in story taps quiz old phone2;do echo "node -r ./start.js $t.js";done

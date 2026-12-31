@@ -9,6 +9,8 @@ L.run(async({open,ok})=>{
  const go=(g,a)=>g.ev(a=>{place='home';area=a;render()},a),shown=(g,a,drawn=1)=>g.p.waitForFunction(([a,d])=>{const l=document.querySelector('.hero .live');return l.dataset.shown===a&&!l.matches('.wait')&&l.matches('.drawn')===!!d},[a,drawn],{timeout:90000}).then(()=>1,()=>0);
  // Read straight after drawing: how bright, how many different colours, and a number that changes if anything does
  const look=(g,dt=0)=>g.ev(dt=>{const K=areaKit;K.draw(dt);const gl=K.cv.getContext('webgl2'),w=K.cv.width,h=K.cv.height,p=new Uint8Array(w*h*4);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,p);let sum=0,hash=0;const c=new Set();for(let i=0;i<p.length;i+=28){sum+=p[i]+p[i+1]+p[i+2];hash=(hash*31+p[i]+p[i+1]*3)|0;c.add((p[i]>>4)*256+(p[i+1]>>4)*16+(p[i+2]>>4))}return {light:Math.round(sum/(p.length/28)/3),colours:c.size,hash,err:gl.getError()}},dt);
+ // The place changes a moment after the tap, once the ink is ready to spread
+ const went=(g,id)=>g.ev(async id=>{for(let i=0;i<100&&(place!==id||document.documentElement.matches('.blooming'));i++)await new Promise(r=>setTimeout(r,60));return place},id);
  const on=g=>g.ev(()=>{self.glowAnyway=1;Object.defineProperty(self,'devicePixelRatio',{configurable:true,value:.4});areaSlow=glowSlow=false});
  for(const phone of [false,true]){if(PART&&PART!==(phone?'phone':'laptop'))continue;const n=phone?'phone: ':'laptop: ',g=await open({phone,state:S(false)});await on(g);
   for(const a of phone?['house','town']:ALL){await go(g,a);ok(n+a+' is drawn',await shown(g,a));const v=await look(g);ok(n+a+' has a picture in it',v.light>50&&v.colours>150&&!v.err,JSON.stringify(v))}
@@ -37,10 +39,10 @@ L.run(async({open,ok})=>{
    const places=await g.ev(()=>Object.fromEntries(Object.keys(AREAS).map(a=>[a,[...new Set(PLACES.map(p=>p.id))]])));
    const want={town:['pharm','cafe','massage','kitchen','mall','salon','food','bank','gym','bts'],house:['hlaundry','hbath','hkitchen','hdoor','hliving','hbed','condo'],village:['temple','market','kitchen','farm'],upcountry:['guest']};
    for(const a of phone?['town','house']:ALL){for(const id of want[a]){if(!places[a].includes(id))bad.push(id+' is not a place');await go(g,a);if(!await shown(g,a)){bad.push(a+' not drawn');continue}const q=await at(a,id);if(!q){bad.push(a+' '+id+' can’t be reached');continue}
-     await g.p.mouse.click(...q);if(await g.ev(()=>place)!==id)bad.push(a+' '+id+' went to '+await g.ev(()=>place));await g.ev(()=>{if(areaKit)areaKit.still=0})}}
+     await g.p.mouse.click(...q);if(await went(g,id)!==id)bad.push(a+' '+id+' went to '+await g.ev(()=>place));await g.ev(()=>{if(areaKit)areaKit.still=0})}}
    ok(n+'tapping a shop, a room or a stop goes there',!bad.length,bad);
    await go(g,'town');await shown(g,'town');const taxi=await g.ev(()=>{const K=areaKit;K.still=1;for(let t=0;t<44;t+=.25){const d=STAGE.AREAS.town.doors[0](t);if(d[1]>400&&d[3]<1500){K.t=t;K.cam=(d[1]+d[3])/2;K.jump();K.draw(0);const [x,y]=K.toScreen((d[1]+d[3])/2,(d[2]+d[4])/2,0),r=K.cv.getBoundingClientRect();return [r.left+x,r.top+y]}}});
-   await g.p.mouse.click(...taxi);ok(n+'the taxi goes to the taxi stand',await g.ev(()=>place)==='taxi');
+   await g.p.mouse.click(...taxi);ok(n+'the taxi goes to the taxi stand',await went(g,'taxi')==='taxi');
    await g.ev(()=>{areaKit.still=0});await go(g,'town');await shown(g,'town');const box=await g.ev(()=>{const r=areaKit.cv.getBoundingClientRect();return [r.left,r.top,r.width,r.height]});const X=box[0]+box[2]/2,Y=box[1]+box[3]*.9;
    for(const [side,d] of [['left',1],['right',-1]]){await g.ev(d=>{areaKit.cam=1000-d*2000},d);await g.p.waitForTimeout(900);await g.p.mouse.move(X,Y);await g.p.mouse.down();for(let i=0;i<6;i++)await g.p.mouse.move(X+d*box[2]*.45*(i+1)/6,Y);await g.p.waitForTimeout(500);
     const edge=()=>g.ev(d=>{const K=areaKit,r=K.cv.getBoundingClientRect();return K.toScene(d>0?r.left:r.right,r.top)[0]},d),far=await edge();await g.p.mouse.up();const end=d>0?-172:2110;for(let i=0;i<400&&Math.abs(await edge()-end)>3;i++)await g.p.waitForTimeout(150); // a machine without a graphics card may draw a picture only every second or so

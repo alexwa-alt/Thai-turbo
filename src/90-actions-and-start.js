@@ -17,7 +17,7 @@ const ACT={close:closeSheet,speak:b=>say(b.dataset.t),say:b=>item(b.dataset.id),
  mic:b=>listen($('#'+b.dataset.for),b,b.dataset.e)};
 const busyLooking=b=>{if(!hunt||!/^(plot|letter|talk-menu|bg-talk)$/.test(b.dataset.act)||!b.closest('#scene'))return false;toast('Keep looking, or press Stop.');return true};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled){if(busyLooking(b)||e.detail>1&&b.dataset.act==='meet-next')return; // a double click on Next would pass over a new word unseen
- (ACT[b.dataset.act]||EXTRA[b.dataset.act])?.(b)}});
+ const f=ACT[b.dataset.act]||EXTRA[b.dataset.act];if(f)bloom(bloomTo(b.dataset.act,b.dataset.id),()=>f(b))}});
 document.addEventListener('keydown',e=>{const b=e.target.closest?.('g[data-act]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(!busyLooking(b))(ACT[b.dataset.act]||EXTRA[b.dataset.act])?.(b)}
  if(e.key==='Enter'&&!e.isComposing){if(e.target.id==='line')send();if(e.target.id==='try'){const r=$('[data-act=reveal-say]');if(r){if(!r.hidden)revealSay()}else{const s=$('[data-act=scene-said],[data-act=bg-said]');if(s){e.preventDefault();s.click()}}}}});
 document.addEventListener('input',e=>{if(e.target.id==='find')book(e.target.value);if(e.target.id==='line'&&chat)chat.draft=e.target.value});

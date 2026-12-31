@@ -654,6 +654,19 @@ body:has(#sheet[open]) :is(.folk,.bg-under) *,.unseen :is(.folk,.bg-under) *{ani
 @media(prefers-reduced-motion:reduce){.dc-lit{animation:none}}
 /* the shades have to be in view with the wall they change */
 .dc:has(.dc-shades) .dc-room{max-height:25vh;background:none}
+/* Ink that spreads when you go somewhere, the sheet of paper over the pictures, and the small visitors (src/70-ink-and-paper.js) */
+#home .hero,.stage{position:relative;isolation:isolate}
+/* No z-index on the layer itself: that would cut the paper off from the picture it has to mix with. What must stay readable sits above it. */
+.fxlayer{position:absolute;inset:0;pointer-events:none;overflow:hidden}.fxlayer>*{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.fxpaper{mix-blend-mode:multiply;opacity:.62;background-size:320px 320px}[data-theme=dark] .fxpaper{mix-blend-mode:soft-light;opacity:1}
+#home .hero :is(button,.lookhint),.doortag,.stage .aim{z-index:4}
+/* The page itself isn't part of the change, so it can be used all the while */
+:root{view-transition-name:none}::view-transition{pointer-events:none}
+::view-transition-group(fxpic){animation-duration:1ms;overflow:hidden}
+::view-transition-old(fxpic),::view-transition-new(fxpic){animation:none;mix-blend-mode:normal;width:100%;height:100%;object-fit:cover}
+/* what overlaps the picture stays in front of it */
+.blooming #upbox .up{view-transition-name:fxup}.blooming #home:not(.plain) .where>.q{view-transition-name:fxsign}
+::view-transition-group(fxup),::view-transition-group(fxsign){animation-duration:1ms}::view-transition-old(fxup),::view-transition-old(fxsign){display:none}::view-transition-new(fxup),::view-transition-new(fxsign){animation:none}
 /* the phrasebook, Words by topic, and the lists you can print */
 .phrs{display:grid;gap:4px;margin:14px 0}.phrs .ex{align-items:flex-start}.phen{margin:2px 0}.takeaway{margin-top:18px}
 .topicw{margin-top:14px}.tpic{flex:none;width:52px;height:52px;display:grid;place-items:center}.tpic svg,.tpic img{max-width:100%;max-height:100%}

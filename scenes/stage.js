@@ -110,7 +110,8 @@ function Stage(cv,area,from){
  R.tap=(x,y)=>{taps[tapN++%6]=[x,y,0,1]};
  R.jump=()=>{fit();for(const k of ['rain','fest','depth'])now[k]=R[k];now.cam=aim;now.lean=[...R.lean];now.mix=1};
  // how far a layer slides: k is 1 for the sky, 0 for the ground you look at, below 0 for things nearer than that
- const shift=k=>R.fx?[((now.cam-1000)*k+now.lean[0]*k*-34)*now.depth,now.lean[1]*k*-12*now.depth]:[0,0];
+ // The sky, and the sun in it, stays where it is however you look around: it only cancels the camera, and doesn't lean with the mouse
+ const shift=k=>k===1?[now.cam-1000,0]:R.fx?[((now.cam-1000)*k+now.lean[0]*k*-34)*now.depth,now.lean[1]*k*-12*now.depth]:[0,0];
  const ID=[1,0,0,0,1,0,0,0,1];let P=null,K=0;
  const use=(p,box,k=0,M=ID)=>{P=p;gl.useProgram(p.P);const u=p.u;gl.uniform4f(u('uBox'),...box);gl.uniform4f(u('uView'),...view);gl.uniformMatrix3fv(u('uM'),false,M);const s=shift(k);gl.uniform2f(u('uShift'),s[0],s[1]);
   gl.uniform1i(u('uNoise'),0);gl.uniform1f(u('uT'),R.t);gl.uniform1f(u('uFx'),R.fx);gl.uniform1f(u('uMix'),now.mix);gl.uniform1f(u('uNA'),LOOKS[A].night);gl.uniform1f(u('uNB'),LOOKS[B].night);return u};

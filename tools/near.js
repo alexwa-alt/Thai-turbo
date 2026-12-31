@@ -9,7 +9,7 @@ const diff=execFileSync('git',['diff','-U1',base,'--','src','css','data','tests'
 const pick=(f,n)=>all.forEach(t=>f(t)&&add(t,n));
 for(const h of diff.split(/^diff --git /m).slice(1)){file=/ b\/(\S+)/.exec(h)[1];const name=path.basename(file,'.js');
  if(file.startsWith('tests/')){pick(t=>new RegExp(`(^| )${name}\\.js`).test(t),99);continue}
- if(file.startsWith('scenes/')){pick(t=>/areas\.js/.test(t),9);continue}
+ if(file.startsWith('scenes/')){pick(t=>/areas\.js|inkpaper/.test(t),9);continue}
  if(file.startsWith('css/')||/html$/.test(file)){pick(t=>/navtest|r_look|framework|glow|sky|threepages|areas\.js/.test(t),1);continue}
  for(const l of h.split('\n'))if(/^[- ]/.test(l)&&l.length>9){const k=M.lines[md5(l.slice(1))];if(k===0){if(l[0]==='-')wide.push(file)}else if(k)k.forEach(i=>add(clean(M.tests[i]),(l[0]==='-'?3:1)/k.length))}
  if(file.startsWith('data/')||file.startsWith('src/')){const stem=name.replace(/^\d+\w?-/,'').split('-')[0];if(stem.length>3)pick(t=>t.includes(stem),2)}}

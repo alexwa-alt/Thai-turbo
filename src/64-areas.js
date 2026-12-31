@@ -18,7 +18,7 @@ function areaSetup(){const cv=document.createElement('canvas');cv.className='sta
  const hinted=()=>{cv.parentNode?.querySelector('.lookhint')?.remove();try{localStorage.setItem('naa-dee-looked',2)}catch{}},pan=d=>{K.cam+=d;K.dirty=1;hinted()};
  let drag=null,moved=0;cv.onpointerdown=e=>{drag=[e.clientX,K.cam];moved=0;K.held=1;doorTag();cv.setPointerCapture(e.pointerId)},drop=()=>{drag=null;K.held=0;K.dirty=1};
  cv.onpointermove=e=>{if(drag){const d=e.clientX-drag[0];moved=Math.max(moved,Math.abs(d));if(moved>6){K.cam=drag[1]-d/cv.clientWidth*K.span()*1.2;K.dirty=1;hinted()}return}if(e.pointerType!=='mouse')return;doorTag(cv,K.door(e.clientX,e.clientY),(x,y,k)=>K.toScreen(x,y,k));if(!still()){const r=cv.getBoundingClientRect();K.lean=[(e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1]}};
- cv.onpointerup=e=>{const tap=drag&&moved<7,d=tap&&K.door(e.clientX,e.clientY);drop();if(d&&doorTo(d[0])){hinted();goPlace(d[0])}else if(tap&&!still())K.tap(...K.toScene(e.clientX,e.clientY))};cv.onpointercancel=drop;cv.onpointerleave=()=>{doorTag();if(!drag)K.lean=[0,0]};
+ cv.onpointerup=e=>{const tap=drag&&moved<7,d=tap&&K.door(e.clientX,e.clientY);drop();if(d&&doorTo(d[0])){hinted();bloom(d[0],()=>goPlace(d[0]))}else if(tap&&!still())K.tap(...K.toScene(e.clientX,e.clientY))};cv.onpointercancel=drop;cv.onpointerleave=()=>{doorTag();if(!drag)K.lean=[0,0]};
  cv.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();pan(e.deltaX*1.4)}},{passive:false});
  cv.onkeydown=e=>{const d={ArrowLeft:-90,ArrowRight:90}[e.key];if(d){e.preventDefault();pan(d)}};
  cv.addEventListener('webglcontextlost',()=>{if(areaKit!==K)return;areaKit=null;if(++areaLost>2)areaSlow=true;areaAgain()}); // a phone may drop it in the background
@@ -31,7 +31,7 @@ function doorTag(cv,d,at){const box=cv?.parentNode,p=d&&doorTo(d[0]);let t=$('.d
  const [x,y]=at((d[1]+d[3])/2,d[2],d[5]||0),w=t.offsetWidth/2+8;t.style.left=Math.max(w,Math.min(box.clientWidth-w,x))+'px';t.style.top=Math.max(t.offsetHeight+6,y)+'px'}
 // The still picture is the same painting seen straight on, 2000 by 1120
 document.addEventListener('click',async e=>{const i=e.target.closest?.('.hero')?.querySelector('.live:not(.drawn) img.full');if(place!=='home'||!AREAS[area]||!i)return;const r=i.getBoundingClientRect(),X=(e.clientX-r.left)/r.width*2000,Y=(e.clientY-r.top)/r.height*1120,a=area;
- try{await areaCode()}catch{return}const d=(STAGE.AREAS[a].doors||[]).filter(Array.isArray).find(d=>X>=d[1]&&X<=d[3]&&Y>=d[2]&&Y<=d[4]);if(d&&area===a&&place==='home'&&doorTo(d[0]))goPlace(d[0])});
+ try{await areaCode()}catch{return}const d=(STAGE.AREAS[a].doors||[]).filter(Array.isArray).find(d=>X>=d[1]&&X<=d[3]&&Y>=d[2]&&Y<=d[4]);if(d&&area===a&&place==='home'&&doorTo(d[0]))bloom(d[0],()=>goPlace(d[0]))});
 const areaAgain=()=>{const el=heroLive();if(place==='home'&&area&&el){el.dataset.key='';delete el.dataset.shown;paintLive(el,area,isNight())}};
 const areaSky=now=>{const K=areaKit;if(!K)return;K.rain=sky.rain?1:0;K.fest=sky.fest?1:0;K.dirty=1;if(now||still())K.jump()};
 // Called by showHero in motion.js when the picture at the top is one of the four.
