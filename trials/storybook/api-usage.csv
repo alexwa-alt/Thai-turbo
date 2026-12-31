@@ -13,3 +13,18 @@ time_utc,piece,model,aspect,size,reference_images,prompt_characters,input_tokens
 ,mud-pool retry (rejected: old scenery),gemini-3-pro-image,16:9,2K,1,,,,,,image (not counted at the time),
 ,grass-tufts retry,gemini-3-pro-image,16:9,2K,1,,,,,,image (not counted at the time),
 ,mud-pool text only (no reference),gemini-3-pro-image,16:9,2K,0,,,,,,image (not counted at the time),
+2026-12-31T13:33:41Z,plate-pond,gemini-3-pro-image,16:9,2K,1,307,325,1120,131,154,image,15
+2026-12-31T13:33:41Z,plate-road,gemini-3-pro-image,16:9,2K,1,272,313,1120,117,131,image,15
+2026-12-31T13:33:41Z,plate-evening,gemini-3-pro-image,16:9,2K,1,258,315,1120,138,162,image,16
+2026-12-31T13:33:41Z,plate-dusk,gemini-3-pro-image,16:9,2K,1,309,327,1120,152,187,image,16
+2026-12-31T13:33:42Z,calf-lie,gemini-3-pro-image,1:1,2K,1,846,441,1120,188,171,image,16
+2026-12-31T13:33:56Z,calf-mud,gemini-3-pro-image,1:1,2K,1,876,450,1120,184,217,image,15
+2026-12-31T13:33:56Z,mum-happy,gemini-3-pro-image,1:1,2K,1,789,429,1120,171,189,image,15
+2026-12-31T13:33:57Z,duck,gemini-3-pro-image,1:1,2K,1,650,399,1120,156,227,image,15
+2026-12-31T13:33:57Z,calf-call,gemini-3-pro-image,1:1,2K,1,816,435,1120,169,182,image,16
+2026-12-31T13:33:58Z,calf-walk,gemini-3-pro-image,1:1,2K,1,839,444,1120,170,205,image,16
+2026-12-31T13:34:09Z,house,gemini-3.1-flash-image,1:1,2K,1,673,401,1680,359,,image,11
+2026-12-31T13:34:12Z,frog,gemini-3-pro-image,1:1,2K,1,629,394,1120,172,175,image,15
+2026-12-31T13:34:12Z,dog,gemini-3-pro-image,1:1,2K,1,657,400,1120,194,175,image,15
+2026-12-31T13:34:12Z,hen,gemini-3-pro-image,1:1,2K,1,636,397,1120,189,177,image,15
+2026-12-31T13:34:14Z,calf-walk2,gemini-3-pro-image,1:1,2K,1,275,315,1120,124,163,image,16
