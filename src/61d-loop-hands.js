@@ -4,11 +4,16 @@
 // Everything that can be dragged can also be pressed: the thing and then the place, or only the place. Those are real buttons, so the keyboard and a screen reader get them too.
 // b.s is how far you've got: {at: where things are now, slip: the last wrong move, still to be seen in the picture}
 const hdOf=L=>Object.keys(MORE.loops).find(k=>MORE.loops[k]===L);
-const loopHand=(L,lv)=>{const H=MORE.hands?.[hdOf(L)];if(!H)return [];if(MORE.handAlso){Object.assign(MORE.also,MORE.handAlso);delete MORE.handAlso}
+const loopHand=(L,lv)=>{const H=MORE.hands?.[hdOf(L)];if(!H)return [];hdWords();
  return loopAt(H.at,lv).map((r,i)=>({see:'',...r,k:'hand',p:H,h:H.kind,set:H.set,who:H.who,i}))};
 
 // Called once with all the turns of a part. From level 3 the activity comes in the second part, so what follows it does too
-const loopAround=(l,L,part,lv)=>part==='join'&&lv===3?[...l,...loopHand(L,lv)]:l;
+function loopAround(l,L,part,lv){if(part==='join'&&lv===3)return [...l,...loopHand(L,lv)];const id=hdOf(L),C=MORE.scenes?.[id],i=l.findIndex(t=>t.k==='see');if(part!=='words'||!C)return l;
+ const t=loopScene(L,lv),had=keep('loop.did')[t.at(-1).mem],w=t.find(t=>t.miss).miss,play=!had&&!loopHas(id,'words')&&i>=0;if(!had&&!play)return l;
+ for(const x of l)if((x.k==='new'||x.k==='try')&&loopW(x.w).rom===w)x.note=C.got;if(!play)return l;l[i].note=C.see;return [...l.slice(0,i),...t,...l.slice(i)]}
+// A scene is played once, before the problem that starts a lesson. It comes from MORE.scenes
+const loopScene=(L,lv)=>{const C=MORE.scenes?.[hdOf(L)];hdWords();return C?loopAt(C.at,lv).map(t=>({...t,...t.lines&&{q:t.lines[0],i:1}})):[]};
+const hdWords=()=>{if(MORE.handAlso){Object.assign(MORE.also,MORE.handAlso);delete MORE.handAlso}};
 
 /* drawing */
 // A button inside a picture. w and h are the part you can press: 56 is about 44 pixels on a phone
@@ -111,11 +116,10 @@ HDKIND.pour={ask:'Hold the jug, or tap a glass on the right',set:b=>{b.s={v:0}},
  drop(b,c){clearInterval(c.t);const v=b.s.v;if(v<.07){b.s.v=0;hdPaint();return hdTell('Keep holding it down.')}const to=v>=HDFULL.over?'over':v<.3?'low':v<.72?'half':'full';b.s.v=Math.min(v,1);hdTry(to)}};
 
 /* scrape: push what mustn't be eaten off the plate with a knife, and keep the rest */
-const HDSHRIMP=`<path d="M22-8Q14-24-6-20Q-26-14-22 8Q-18 22-2 20Q2 14-3 11Q-10 8-8 1Q-4-8 8-4Q18 0 22-8Z" fill="#ef8a62" ${lpInk}/><path d="M-3-20Q-2-12-5-6M-15-15Q-11-9-8-3M-22-2Q-15 0-9 2M-20 11Q-13 9-7 7" fill="none" stroke="#a8412a" stroke-width="2"/><path d="M-3 18L10 13L7 21L11 27Z" fill="#ef8a62" ${lpInk}/><circle cx="13" cy="-11" r="2.200" fill="#2b1c18"/><path d="M21-9Q30-14 27-24M21-8Q32-8 34-16" fill="none" stroke="#a8412a" stroke-width="1.800"/>`;
 const HDBITS=[[142,84],[232,72],[180,148],[268,140],[106,142],[222,196]];
 HDKIND.scrape={ask:'Push it off with the knife, or tap it',say:()=>'A plate of supper',set:b=>{b.s={bits:HDBITS.map(([x,y],i)=>({id:b.bits[i%2],x,y,n:i}))}},
  draw(b,open){const s=b.s;return `${hdFloor(-200,'#c9a77a')}<ellipse cx="188" cy="140" rx="160" ry="106" fill="#fffaf0" ${lpInk}/><ellipse cx="188" cy="138" rx="136" ry="86" fill="none" stroke="#3f8f8a" stroke-width="4"/><path d="M88 128Q118 74 188 82T292 122Q300 176 206 196T88 128Z" fill="#fffdf4" stroke="#d8cbae" stroke-width="2"/>
-  ${s.bits.map(p=>{const [x,y]=p.off?[p.off==='x'?378:372+p.n%2*26,34+p.n*36]:[p.x,p.y];return hdB(!open&&!p.off,'b'+p.n,p.id==='gung'?`Shrimp ${(p.n>>1)+1}`:`Egg ${(p.n>>1)+1}`,x,y,62,62,p.id==='gung'?HDSHRIMP:`<ellipse rx="27" ry="21" fill="#fffef8" ${lpInk}/><circle cx="2" cy="-1" r="10" fill="#f2b233" stroke="#b9791a" stroke-width="2"/>${p.off&&s.slip?'<circle cx="-2" cy="-4" r="1.800" fill="#2b1c18"/><circle cx="6" cy="-4" r="1.800" fill="#2b1c18"/>':''}`)}).join('')}${open?'':`<g class="hd-knife" transform="translate(${s.knife||[352,214]})"><path d="M-8-10Q-22-70-4-96Q10-70 8-10Z" fill="#dfe5e6" ${lpInk}/><rect x="-9" y="-12" width="18" height="70" rx="8" fill="#5a3522" ${lpInk}/></g>`}`},
+  ${s.bits.map(p=>{const [x,y]=p.off?[p.off==='x'?378:372+p.n%2*26,34+p.n*36]:[p.x,p.y];return hdB(!open&&!p.off,'b'+p.n,p.id==='gung'?`Shrimp ${(p.n>>1)+1}`:`Egg ${(p.n>>1)+1}`,x,y,62,62,p.id==='gung'?lpShrimp:`<ellipse rx="27" ry="21" fill="#fffef8" ${lpInk}/><circle cx="2" cy="-1" r="10" fill="#f2b233" stroke="#b9791a" stroke-width="2"/>${p.off&&s.slip?'<circle cx="-2" cy="-4" r="1.800" fill="#2b1c18"/><circle cx="6" cy="-4" r="1.800" fill="#2b1c18"/>':''}`)}).join('')}${open?'':`<g class="hd-knife" transform="translate(${s.knife||[352,214]})"><path d="M-8-10Q-22-70-4-96Q10-70 8-10Z" fill="#dfe5e6" ${lpInk}/><rect x="-9" y="-12" width="18" height="70" rx="8" fill="#5a3522" ${lpInk}/></g>`}`},
  tap(b,id){const p=b.s.bits[+id.slice(1)];if(!p)return;HDKIND.scrape.back(b);p.off=1;HDKIND.scrape.look(b)},
  back(b){for(const p of b.s.bits)if(p.off&&p.id!==b.is){p.off=0;[p.x,p.y]=HDBITS[p.n]}b.s.slip=''},
  look(b){const l=b.s.bits,bad=l.find(p=>p.off&&p.id!==b.is);if(bad)return hdTry(bad.id);const left=l.filter(p=>p.id===b.is&&!p.off).length;if(!left)return hdTry(b.is);hdPaint();hdTell(left===1?'One more.':`${left} more.`)},
@@ -123,6 +127,19 @@ HDKIND.scrape={ask:'Push it off with the knife, or tap it',say:()=>'A plate of s
  move(b,c,p){const dx=p.x-c.p.x,dy=p.y-c.p.y;c.p=p;if(!c.on){c.on=1;for(const q of b.s.bits)if(q.off&&q.id!==b.is){HDKIND.scrape.back(b);const g=$(`#hand .hd[data-id="b${q.n}"]`);g?.setAttribute('transform',`translate(${q.x} ${q.y})`)}}$('#hand .hd-knife').setAttribute('transform',`translate(${p.x} ${p.y+60})`);
   for(const q of b.s.bits)if(!q.off&&Math.hypot(q.x-p.x,q.y-p.y)<30){q.x+=dx;q.y+=dy;if(((q.x-188)/160)**2+((q.y-140)/106)**2>1)q.off=1;$(`#hand .hd[data-id="b${q.n}"]`).setAttribute('transform',`translate(${q.x} ${q.y})`)}},
  drop(b){b.s.bits.some(p=>p.off)?HDKIND.scrape.look(b):hdPaint()}};
+
+/* ladle: out of the pan and into your bowl, for as long as you like. She has something to say about each one */
+HDKIND.ladle={ask:b=>b.s.n?'Drag it again, or tap your bowl to stop':'Drag the ladle, or tap the pan',say:()=>'A pan of porridge, and a bowl',set:b=>{b.s={n:0}},
+ draw(b,open){const n=open?3:b.s.n,on=!open;return `${lpTable(196)}${lpAt(362,54,.42,'<g>'+lpEgg(0,0,1)+'</g>')}${lpAt(238,54,.5,lpFish(0,0,1))}${hdB(on,'pan','Ladle some porridge into the bowl',118,150,196,150,lpPan(0,0,1))}${hdB(on&&b.s.n,'bowl','Stop there',312,166,150,104,lpPorridge(0,0,1,n))}${open?'':`<g class="hd-ladle" transform="translate(${HDLADLE})"><path d="M0 0L34-98" stroke="#2b1c18" stroke-width="13" stroke-linecap="round"/><path d="M0 0L34-98" stroke="#c9ced1" stroke-width="7" stroke-linecap="round"/><path d="M-32-6H32Q28 24 0 24T-32-6Z" fill="#c9ced1" ${lpInk}/><ellipse cy="-6" rx="32" ry="9" fill="#fffaf0" ${lpInk}/></g>`}`},
+ tap(b,id){if(id==='bowl')return HDKIND.ladle.end(b);b.s.n++;b.q=b.lines[b.s.n];if(b.s.n===3)return HDKIND.ladle.end(b);b.also=null;b.see='';loopPaint();$('#hand [data-id=pan]').focus({preventScroll:true});say(b.q.th)},
+ end(b){b.ok=b.any[b.s.n-1];hdTry(1);if(b.s.n===3)say(b.q.th)},
+ grab:(b,p)=>p.x<230?{p}:null,
+ move(b,c,p){c.x=p.x;$('#hand .hd-ladle').setAttribute('transform',`translate(${p.x} ${p.y})`)},
+ drop(b,c){c.x>236?HDKIND.ladle.tap(b,'pan'):hdPaint()}};
+const HDLADLE=[112,112];
+// Something said to you with a last word you don't catch. The rest can be tapped for its meaning; that word can't, and nor can the whole line. None of the lesson's own words have been taught yet
+LOOPDO.aside={say:b=>b.q,paint(b,open,{next}){b.also??=loopAlso({...loopOf(lp.id),words:[[],[],[]]},b.q,null,lp.lv);const l={th:b.q.th,rom:b.q.rom,dash:w=>w===b.miss?`<i class="hd-lost">${esc(w)}</i>`:''};
+  return `<p class="lead lp-note">${esc(b.see)}</p><div class="them">${FACE(b.who)}<div><div class="lines">${spk(l.th)}${tapLine(l)}</div></div></div>${alsoLine(b.also)}<p class="note lp-ok">${esc(b.lost)}</p>${next()}`}};
 
 /* a go */
 const hdBox=(b,open)=>HDKIND[b.h].html?.(b,open)||`<svg class="hd-stage" id="hand" viewBox="0 0 420 252" role="group" aria-label="${esc(HDKIND[b.h].say(b))}">${`<rect class="lp-wall" x="-400" y="-200" width="1220" height="700"/>`+HDKIND[b.h].draw(b,open)}</svg>`;
@@ -134,7 +151,7 @@ LOOPDO.hand={art:1,say:b=>b.q,paint(b,open,{next}){if(!b.s)HDKIND[b.h].set(b);b.
 function hdPaint(){const b=loopNow(),box=$('#hand'),f=box.contains(document.activeElement)&&document.activeElement.dataset.id,t=document.createElement('div');t.innerHTML=hdBox(b,false);box.innerHTML=t.firstElementChild.innerHTML;if(f)(box.querySelector(`[data-act][data-id="${f}"]`)||box.querySelector('[data-act]'))?.focus({preventScroll:true})}
 // ans is what your hands said. thing: what was moved, when that's what went wrong
 function hdTry(ans,thing){const b=loopNow(),k=thing||ans;if(ans===1||ans===b.is){b.s.slip='';tried(!lp.miss);loopScore({...b,k:'play'},!lp.miss);return loopShown()}
- b.s.slip=k;hdPaint();const t=(b.no?.[k]??b.p.no?.[k]??b.no?._??b.p.no?._??(b.h==='pad'?'“Number {n},” says the machine. Nobody gets up. There’s nobody here.':'Listen again.')).replace('{n}',b.s.n);hdTell(esc(t));$('#body .hd-note').classList.add('note');lp.miss++;loopFace(b.who,'puzzled');say(b.q.th)}
+ b.s.slip=k;hdPaint();const t=(b.no?.[k]??b.p?.no?.[k]??b.no?._??b.p?.no?._??(b.h==='pad'?'“Number {n},” says the machine. Nobody gets up. There’s nobody here.':'Listen again.')).replace('{n}',b.s.n);hdTell(esc(t));$('#body .hd-note').classList.add('note');lp.miss++;loopFace(b.who,'puzzled');say(b.q.th)}
 
 /* fingers and the mouse */
 // The listeners for moving are on the window: the thing under the finger may be drawn again before it's let go

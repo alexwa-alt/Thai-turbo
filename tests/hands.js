@@ -1,6 +1,6 @@
-// Something to do with your hands in each lesson of the loop (src/61d-loop-hands.js): every one at levels 1, 2 and 4, a wrong move first and then the right one.   node hands.js [tap, drag, keys or rest]
+// Something to do with your hands in each lesson of the loop (src/61d-loop-hands.js): every one at levels 1, 2 and 4, a wrong move first and then the right one.   node hands.js [tap, drag, keys, rest or scene]
 // Other tests borrow right(g, how), which does what the go on the screen asks for.
-const plan=b=>b.h==='place'?Object.entries(b.is):b.h==='scrape'?b.s.bits.filter(q=>q.id===b.is).map(q=>['b'+q.n]):[[b.is]];
+const plan=b=>b.h==='ladle'?[['pan'],['pan'],['pan']]:b.h==='place'?Object.entries(b.is):b.h==='scrape'?b.s.bits.filter(q=>q.id===b.is).map(q=>['b'+q.n]):[[b.is]];
 const now=g=>g.ev(()=>{const b=loopNow();return {h:b.h,set:b.set,is:b.is,from:b.from,tags:b.tags,s:b.h==='scrape'?b.s:null}});
 const press=async(g,id,how)=>{const l=g.p.locator(`#hand [data-act=hand][data-id="${id}"]`);if(how==='keys'){await l.focus();await g.p.keyboard.press(g.n=!g.n?'Enter':' ')}else if(how==='tap')await l.click({position:await l.evaluate(e=>{const r=e.getBoundingClientRect();return {x:r.width/2,y:r.height/2}}),force:true});else await l.dispatchEvent('click')};
 // A finger on a phone, the mouse on a laptop. Points are in the picture's own numbers
@@ -9,7 +9,7 @@ const path=async(g,pts,wait)=>{const at=await g.ev(l=>{const m=$('#hand').getScr
  for(let i=1;i<at.length;i++)for(let k=1;k<=5;k++){const p=[0,1].map(n=>at[i-1][n]+(at[i][n]-at[i-1][n])*k/5);c?await t('touchMove',p):await m.move(...p)}
  if(wait)await wait();if(c)await t('touchEnd');else await m.up();await g.p.waitForTimeout(100)};
 const pour=(g,v)=>path(g,[[134,130]],()=>g.p.waitForFunction(v=>__ev('loopNow().s.v')>=v||__ev('lp.at')!=='ask'||!__ev('hdIn'),v,{polling:15}));
-const drag=async(g,b,id,to)=>{if(b.h==='turn')await path(g,await g.ev(id=>{const b=loopNow(),T=HDTURN[b.set],a=T.go[b.s.at][0],z=T.go[id][0];return [0,1,2,3,4,5,6].map(i=>hdOn({...T,r:60},a+(z-a)*i/6))},id));
+const drag=async(g,b,id,to)=>{if(b.h==='ladle')return path(g,[[112,112],[200,90],[310,150]]);if(b.h==='turn')await path(g,await g.ev(id=>{const b=loopNow(),T=HDTURN[b.set],a=T.go[b.s.at][0],z=T.go[id][0];return [0,1,2,3,4,5,6].map(i=>hdOn({...T,r:60},a+(z-a)*i/6))},id));
  else if(b.h==='rub'){const x=await g.ev(id=>HDKIND.rub.x(loopNow(),loopNow().tags.indexOf(id)),id);await path(g,[-28,-10,8,28].flatMap((y,i)=>i%2?[[x+56,140+y],[x-56,140+y]]:[[x-56,140+y],[x+56,140+y]]));await press(g,id,'tap')}
  else if(b.h==='pull')await path(g,await g.ev(id=>{const b=loopNow(),P=HDPULL[b.set],[x,y]=P.at(b,id);return [[x,y],[x+P.way[0]*P.far,y+P.way[1]*P.far]]},id));
  else if(b.h==='place')await path(g,await g.ev((id,to)=>{const b=loopNow();return [HDKIND.place.where(b,id),HDPLACE[b.set].places[to].slice(0,2)]},id,to));
@@ -20,7 +20,7 @@ const act=async(g,b,[id,to],how)=>{if(b.h==='pad'){if(how==='keys')await g.p.key
 exports.right=async(g,how='quick')=>{const b=await now(g);for(const x of plan(b))await act(g,b,x,how)};
 if(require.main===module){const {run,seed}=require('./lib.js'),part=process.argv[2],HOWS=['tap','drag','keys'];
 const at=(sp,more={})=>seed({st:{},...more,set:{sp,rd:1,lvl:['','new','new','some','good','good'][sp],me:'m'}});
-const start=(g,id,lv)=>g.ev((id,lv)=>{closeSheet();loopOpen(id,lv>2?'join':'words','',1,1);const all=lp.l,h=all.filter(b=>b.k==='hand'),last=all.at(-1);lp.l=h;lp.i=0;loopShow();return {n:h.length,last:last.k,p:h.every(b=>b.p)}},id,lv);
+const start=(g,id,lv)=>g.ev((id,lv)=>{closeSheet();loopOpen(id,lv>2?'join':'words','',1,1);const all=lp.l,h=all.filter(b=>b.k==='hand'&&b.h!=='ladle'),last=all.at(-1);lp.l=h;lp.i=0;loopShow();return {n:h.length,last:last.k,p:h.every(b=>b.p)}},id,lv);
 run(async({open,ok})=>{
  const wrong=b=>b.h==='turn'?[{key:['lock','open'],tap:['off','full','low']}[b.set].find(k=>k!==b.is&&(b.set==='key'||k!==b.from))]:b.h==='rub'?[b.tags.find(t=>t!==b.is)]:b.h==='pad'?['81']:b.h==='pour'?[b.is==='full'?'low':'full']:b.h==='scrape'?['b'+b.s.bits.find(q=>q.id!==b.is).n]:null;
  const go=async(how,lv)=>{const phone=lv!==4,g=await open({phone,state:at(lv)}),{p,ev}=g;g.phone=phone;const ids=await ev(()=>Object.keys(MORE.loops));
@@ -45,5 +45,17 @@ run(async({open,ok})=>{
   await path(g,[[210,204],[210,160]]);ok('let go of in the wrong place, it goes back',await ev(()=>!lp.miss&&!loopNow().s.at.shirt));
   await start(g,'hbed',1);await p.waitForTimeout(310);await pour(g,9);ok('too long, and it goes over',/slipper/.test(await p.innerText('.hd-note')));await path(g,[[134,130]]);ok('a quick press isn’t an answer',await ev(()=>lp.miss===1)&&/Keep holding/.test(await p.innerText('.hd-note')));
   await ev(()=>{closeSheet();loopOpen('p_key','words')});ok('they come after the activity',await ev(()=>{const k=lp.l.map(b=>b.k);return k.indexOf('hand')>k.lastIndexOf('play')}));
-  await start(g,'p_key',1);ok('silence shows the line',await ev(()=>$('#body .lines').innerText.includes('gun-jae')));await p.close()}});
+  await start(g,'p_key',1);ok('silence shows the line',await ev(()=>$('#body .lines').innerText.includes('gun-jae')));await p.close()}
+ if(!part||part==='scene')await Promise.all([1,2,4].map(async lv=>{const g=await open({phone:lv!==4,state:at(lv)}),{p,ev,act:hit}=g,bad=[];g.phone=lv!==4;const want={1:'gûng',2:'gûng-hâeng',4:'gûng-hâeng'}[lv];
+  const from=async()=>{await ev(()=>{closeSheet();loopOpen('p_rash','words')});await p.waitForTimeout(310);if(await p.locator('#sheet [data-act=loop-go]').count())await hit('loop-go')};
+  const pick=async i=>{if(await p.locator('#sheet [data-act=loop-said]').count()){await p.waitForTimeout(310);await hit('loop-said')}await p.waitForTimeout(310);await hit('loop-pick',`[data-i="${i}"]`);return (await p.innerText('#sheet .lp-ok')).trim()};
+  const run=async(i,stop)=>{await from();const said=[await ev(()=>lp.l.slice(0,6).map(t=>t.k).join())];said.push(await pick(i));await p.waitForTimeout(310);await hit('loop-next');
+   for(const w of await p.locator('#sheet .taps .w').all())await w.click();const t=await p.innerText('#sheet'),btn=await p.locator('#sheet .taps .w').allInnerTexts(),html=await p.locator('#body').innerHTML();
+   if(!t.includes(want)||btn.some(x=>/gûng/.test(x)))bad.push('the lost word can be tapped');if(/shrimp/i.test(html)||/Whole line/.test(t))bad.push('it’s given away');if(!/don’t catch that last word/.test(t))bad.push('it isn’t marked');
+   await p.waitForTimeout(310);await hit('loop-next');await p.waitForTimeout(310);if(stop){await press(g,'pan','tap');await p.waitForTimeout(310);await press(g,'bowl','tap')}else for(let k=0;k<3;k++){await p.waitForTimeout(k?310:0);await (k===1?drag(g,{h:'ladle'}):press(g,'pan',k?'keys':'tap'))}
+   said.push(await p.innerText('#sheet .lp-ok'));for(let k=0;k<2;k++){await p.waitForTimeout(310);await hit('loop-next');said.push(await pick(i))}return said};
+  const a=await run(0,1);await ev(()=>{S.x['loop.did']={}});const b=await run(1,0);ok(lv+': five turns, and then what’s wrong',a[0]==='play,aside,hand,play,play,see'&&b[0]===a[0],a[0]);ok(lv+': every choice has its own result',a.slice(1).every((x,i)=>x.length>15&&x!==b[i+1]),JSON.stringify([a,b]));
+  ok(lv+': the last word stays a mystery',!bad.length,bad.join());await p.waitForTimeout(310);await hit('loop-next');ok(lv+': the lesson doesn’t tell it again',/an hour ago/.test(await g.text())&&!/delicious/.test(await g.text()));
+  ok(lv+': and it’s explained when it’s taught',await ev(w=>/didn’t catch/.test(lp.l.find(t=>(t.k==='new'||t.k==='try')&&loopW(t.w).rom===w).note),want));
+  await from();ok(lv+': it’s played once',await ev(()=>lp.l[0].k==='see'&&!lp.l.some(t=>t.k==='aside')));await p.close()}))});
 }
