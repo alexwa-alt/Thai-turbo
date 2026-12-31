@@ -1,0 +1,62 @@
+---
+name: new-storybook
+description: Make a new illustrated, animated Thai read-aloud storybook for Yak Rian, from story brief to a finished artifact. Use when the owner asks for a new story or storybook, the next story, or changes to how stories are made.
+---
+
+# Make a new storybook
+
+The standard to match is story 1A2, "Little buffalo looks for Mum" (`trials/storybook/play.html`), which the owner called perfect. Match its **quality**, not its look: every story should feel like its own book.
+
+## Read first
+
+1. `docs/story-briefs.md`: the story and the writing rules. Its META section binds.
+2. `docs/story-register.md`: the styles, transitions and devices already used.
+3. `story-assets/README.md`: the shared picture library and its rules.
+4. [lessons.md](lessons.md): what has worked and what has failed with this owner and these tools.
+5. [pictures.md](pictures.md) before making any picture; [motion.md](motion.md) before writing any animation.
+6. The art document, fresh each time because the owner keeps improving it: https://claude.ai/artifact/Hw1ENWq9jAJUhJ3TCd7599 (ask for the link if it will not open).
+
+## Talking to the owner
+
+A Physics teacher, new to web development: explain each technical term the first time. Report what was not tested (real phone, sound, Thai) in plain words.
+
+## Always declare reuse
+
+The owner judges whether a reused picture suits the story, so never slip one in. Whenever any picture is not newly generated for this story (from the library or another story's folder):
+
+- **Before using it:** show it on a contact sheet beside this story's approved anchor, and list each one with its id, the story it came from, the pages it would appear on, and any change (flip, resize, recolour). Ask for a yes or no on each; a no means generate a new one.
+- **In every delivery** (first page and whole book): repeat the list of reused pictures, or say that everything is new.
+
+A swap or a new reuse made later, to fix something, needs declaring too.
+
+## Stages
+
+Each stage ends with the owner's yes before the next starts. Small, visible steps are what worked.
+
+1. **Ask.** Which story (or propose one from the register), and anything the brief leaves open: page count, sound, anything special.
+2. **Design.** Propose, in a short table: the look as feature codes (`W -W6 TK2`), a palette, the signature transition, how pages and characters arrive, and one device that belongs to this story's plot. Run `python3 story-assets/assets.py find <family>` and say which library pictures could be reused. Check each against the register: the look differs from every story sharing its family (W, M, P, N) in at least the sub-style, palette and composition; the signature transition and arrival are new. Say what you are borrowing and from where, and open the reference pictures before claiming a likeness.
+3. **Words.** Page by page: romanised Thai (SPELLING in `game/words.js`), Thai script, English, and what the picture shows. Tier controls vocabulary and grammar. Flag every line as unchecked until a Thai speaker has read it.
+4. **Anchors.** Generate only the main characters and one full scene, with the best model. Offer two options if the style is unproven. Once approved, do not restyle it.
+5. **Cost.** List every picture. **Search the library first** (`assets.py find <family> <word> --sheet …`), compare candidates side by side with the approved anchor, and never cross families. Mark reused and new, and give a price for the new ones before generating.
+6. **One page.** Build page 1 with its arrival and idle movement. Publish it. Tune until the owner is happy: this is the standard for the rest.
+7. **The book.** Generate the rest, check each on a contact sheet, build all pages and transitions.
+8. **Check.** Screenshot every page and the middle of every transition, at 844×390. Look at them all.
+9. **Deliver.** A private artifact, the cost, what to judge, what is untested.
+10. **Record.** Add new reusable pictures to the library (`assets.py add`), note reuses (`assets.py used`), run `assets.py check`. Update `docs/story-register.md`, add to lessons.md whatever surprised you, commit and push.
+
+If stories ever change what the game itself teaches, update `docs/grammar-checklist.md` (see CLAUDE.md).
+
+## Code to start from (`trials/storybook/`)
+
+| File | Does |
+|---|---|
+| `gem.py` | one Gemini picture; logs model, tokens and result to `api-usage.csv`. Prefix output names with the story id (`2A2-elephant`) |
+| `gen.py`, `cheap.py`, `prompts/` | the 1A2 requests, as worked examples |
+| `cut.py`, `cut_page1.py` | cut the magenta away, make outlines and painting order |
+| `play.js`, `play.html`, `story.js` | the player |
+
+`play.js` is written around 1A2. **Before the second story**, split it into a shared player (painting, drawing, words, taps, rotation) and a per-story file (pages, positions, transitions), and check 1A2 still looks the same. Put each new story in its own folder.
+
+## Parked
+
+Trial cheaper picture models against 1A2 (`cheap.py` is ready, unrun). Raise it when there is credit and before making many stories. Detail: `trials/storybook/api-usage.md`.

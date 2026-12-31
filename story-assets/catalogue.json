@@ -1,0 +1,318 @@
+{
+ "sets": {
+  "W-softwash": {
+   "family": "W",
+   "look": "Soft hand-painted watercolour, firm broken brown outline, cream paper with ragged margin, pale greens, blues and straw.",
+   "closest_codes": "W1 W2 W4 W6 W9 TK9",
+   "reference": "story-assets/W-softwash/_reference.jpg",
+   "model": "gemini-3-pro-image",
+   "first_story": "1A2"
+  }
+ },
+ "assets": [
+  {
+   "id": "W-softwash/grass-tuft-flower",
+   "set": "W-softwash",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "grass clump with one coral flower",
+   "tags": [
+    "grass",
+    "plant",
+    "foreground"
+   ],
+   "files": [
+    "grass-tuft-flower.webp"
+   ],
+   "used_in": [
+    "1A2"
+   ]
+  },
+  {
+   "id": "W-softwash/grass-tuft-a",
+   "set": "W-softwash",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "grass clump",
+   "tags": [
+    "grass",
+    "plant",
+    "foreground"
+   ],
+   "files": [
+    "grass-tuft-a.webp"
+   ],
+   "used_in": [
+    "1A2"
+   ]
+  },
+  {
+   "id": "W-softwash/grass-tuft-two-flowers",
+   "set": "W-softwash",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "grass clump with coral and yellow flowers",
+   "tags": [
+    "grass",
+    "plant",
+    "foreground"
+   ],
+   "files": [
+    "grass-tuft-two-flowers.webp"
+   ],
+   "used_in": [
+    "1A2"
+   ]
+  },
+  {
+   "id": "W-softwash/grass-tuft-b",
+   "set": "W-softwash",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "grass clump",
+   "tags": [
+    "grass",
+    "plant",
+    "foreground"
+   ],
+   "files": [
+    "grass-tuft-b.webp"
+   ],
+   "used_in": [
+    "1A2"
+   ]
+  },
+  {
+   "id": "W-softwash/sugar-palm",
+   "set": "W-softwash",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "tall sugar palm, whole tree",
+   "tags": [
+    "tree",
+    "farm",
+    "countryside"
+   ],
+   "files": [
+    "sugar-palm.webp"
+   ],
+   "used_in": [
+    "1A2"
+   ]
+  },
+  {
+   "id": "W-softwash/mud-pool",
+   "set": "W-softwash",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "shallow muddy wallow, low view, no animals",
+   "tags": [
+    "water",
+    "mud",
+    "farm"
+   ],
+   "files": [
+    "mud-pool.webp"
+   ],
+   "used_in": [
+    "1A2"
+   ]
+  },
+  {
+   "id": "W-softwash/stilt-house",
+   "set": "W-softwash",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "Thai wooden house on stilts with stairs",
+   "tags": [
+    "building",
+    "village",
+    "home"
+   ],
+   "files": [
+    "stilt-house.webp",
+    "stilt-house-line.webp"
+   ],
+   "used_in": [
+    "1A2"
+   ]
+  },
+  {
+   "id": "W-softwash/duck",
+   "set": "W-softwash",
+   "kind": "animal",
+   "reuse": "extra",
+   "time": "any",
+   "description": "white farm duck floating, faces right",
+   "tags": [
+    "bird",
+    "pond",
+    "farm"
+   ],
+   "files": [
+    "duck.webp",
+    "duck-line.webp"
+   ],
+   "used_in": [
+    "1A2"
+   ]
+  },
+  {
+   "id": "W-softwash/frog-lilypad",
+   "set": "W-softwash",
+   "kind": "animal",
+   "reuse": "extra",
+   "time": "any",
+   "description": "green frog on a lily pad, faces viewer",
+   "tags": [
+    "pond"
+   ],
+   "files": [
+    "frog-lilypad.webp",
+    "frog-lilypad-line.webp"
+   ],
+   "used_in": [
+    "1A2"
+   ]
+  },
+  {
+   "id": "W-softwash/village-dog",
+   "set": "W-softwash",
+   "kind": "animal",
+   "reuse": "extra",
+   "time": "any",
+   "description": "tan dog lying down, faces left",
+   "tags": [
+    "pet",
+    "village"
+   ],
+   "files": [
+    "village-dog.webp",
+    "village-dog-line.webp"
+   ],
+   "used_in": [
+    "1A2"
+   ]
+  },
+  {
+   "id": "W-softwash/hen-chicks",
+   "set": "W-softwash",
+   "kind": "animal",
+   "reuse": "extra",
+   "time": "any",
+   "description": "brown hen with three chicks, faces left",
+   "tags": [
+    "bird",
+    "farm"
+   ],
+   "files": [
+    "hen-chicks.webp",
+    "hen-chicks-line.webp"
+   ],
+   "used_in": [
+    "1A2"
+   ]
+  },
+  {
+   "id": "W-softwash/paddy-hills-morning",
+   "set": "W-softwash",
+   "kind": "background",
+   "reuse": "sparing",
+   "time": "day",
+   "description": "rice fields and blue hills, morning",
+   "tags": [
+    "countryside",
+    "landscape"
+   ],
+   "files": [
+    "paddy-hills-morning.webp"
+   ],
+   "used_in": [
+    "1A2"
+   ]
+  },
+  {
+   "id": "W-softwash/paddy-pond-day",
+   "set": "W-softwash",
+   "kind": "background",
+   "reuse": "sparing",
+   "time": "day",
+   "description": "rice fields with a pond on the left",
+   "tags": [
+    "countryside",
+    "water",
+    "landscape"
+   ],
+   "files": [
+    "paddy-pond-day.webp"
+   ],
+   "used_in": [
+    "1A2"
+   ]
+  },
+  {
+   "id": "W-softwash/paddy-path-day",
+   "set": "W-softwash",
+   "kind": "background",
+   "reuse": "sparing",
+   "time": "day",
+   "description": "rice fields with a winding earth path",
+   "tags": [
+    "countryside",
+    "road",
+    "landscape"
+   ],
+   "files": [
+    "paddy-path-day.webp"
+   ],
+   "used_in": [
+    "1A2"
+   ]
+  },
+  {
+   "id": "W-softwash/paddy-hills-dusk",
+   "set": "W-softwash",
+   "kind": "background",
+   "reuse": "sparing",
+   "time": "dusk",
+   "description": "rice fields at violet and coral dusk",
+   "tags": [
+    "countryside",
+    "landscape",
+    "evening"
+   ],
+   "files": [
+    "paddy-hills-dusk.webp"
+   ],
+   "used_in": [
+    "1A2"
+   ]
+  },
+  {
+   "id": "W-softwash/paddy-hills-sunset",
+   "set": "W-softwash",
+   "kind": "background",
+   "reuse": "sparing",
+   "time": "sunset",
+   "description": "rice fields at golden sunset",
+   "tags": [
+    "countryside",
+    "landscape",
+    "evening"
+   ],
+   "files": [
+    "paddy-hills-sunset.webp"
+   ],
+   "used_in": [
+    "1A2"
+   ]
+  }
+ ]
+}
