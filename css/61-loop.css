@@ -6,3 +6,5 @@
 @keyframes lp-stick{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}@keyframes lp-turn{from{transform:rotate(90deg)}to{transform:none}}
 @media(max-height:900px){.lp-art{max-height:21vh}}
 @media(prefers-reduced-motion:reduce){.lp-stick,.lp-turn,.lp-flow,.lp-steam,.lp-blink{animation:none}.lp-bar i{transition:none}}
+/* Something to find gets a bigger picture. The strips either side of a drawing are the colour of its wall */
+.lp-art.lp-find{max-height:min(38vh,330px)}.lp-art.lp-plain{background:#eadfc4}
