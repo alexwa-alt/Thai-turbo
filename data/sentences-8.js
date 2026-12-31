@@ -1,5 +1,15 @@
 // CONTENT ONLY. Two more sentences for each word in game/common2.js, so a review shows the word in new company. Row: word|Thai|romanised|English.
 (MORE.ex??=[]).push(`
+c_floor|นั่งพื้นก็ได้ครับ|nâng púen gôh-dâai khráb|I’m fine sitting on the floor.
+c_floor|กุญแจตกอยู่ที่พื้น|gun-jae dtòg yùu têe púen|The key’s on the floor.
+c_painter|ช่างทาสีจะมากี่โมง|châang-taa-sěe jà maa gèe mohng|What time’s the painter coming?
+c_painter|หาช่างทาสีอยู่ครับ|hǎa châang-taa-sěe yùu khráb|I’m looking for a painter.
+c_brown|หมาสีน้ำตาลตัวนั้นของใคร|mǎa sěe-nám-dtaan dtua nán kǒhng krai|Whose is that brown dog?
+c_brown|ผมอยากได้กระเป๋าสีน้ำตาล|phǒm yàag dâai grà-bpǎo sěe-nám-dtaan|I’d like a brown bag.
+c_palecolour|เอาสีอ่อนกว่านี้ครับ|ao sěe òhn gwàa née khráb|I’d like a lighter colour than this.
+c_palecolour|เสื้อสีชมพูอ่อน|sûea sěe-chom-puu òhn|a pale pink shirt
+c_darkcolour|สีนี้เข้มไปครับ|sěe née kêm bpai khráb|This colour’s too dark.
+c_darkcolour|กาแฟเข้มๆ แก้วหนึ่งครับ|gaa-fae kêm-kêm gâew nùeng khráb|A strong coffee, please.
 c_ordinary|รถติดแบบนี้เรื่องธรรมดา|ród-dtìd bàeb-née rûeang tam-má-daa|Traffic like this is perfectly normal.
 c_ordinary|วันธรรมดาคนไม่เยอะ|wan tam-má-daa khon mâi yóe|It isn’t busy on weekdays.
 c_special|เอาพิเศษชามหนึ่งครับ|ao pí-sàyd chaam nùeng khráb|One large bowl, please.

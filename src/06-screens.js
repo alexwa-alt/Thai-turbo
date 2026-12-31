@@ -27,7 +27,7 @@ const unsorted=()=>WORDS.filter(w=>!w.isNew&&(!S.sort[w.id]&&!gapKnown(w.id)||S.
 let place='home';
 const CITY=new Set(PLACES.filter(p=>p.at).map(p=>p.id)), TOWN=new Set([...CITY,'clinic'].filter(p=>!HOUSE.has(p))); // TOWN: listed under Bangkok. CITY: also has no part in the farm story
 const label=id=>`${BY[id].rom}`;
-const sceneView=()=>{const q=quest(),st=q&&qStep(),a=areaOf(place);return {more:self.pencils?.(place)||'',out:!hunt&&{id:a,name:AREAS[a].name},plots:plots(),letters:LETTERS.map((l,i)=>({c:l,state:knows(l.c)?'grown':i===nextLetter()?'next':'wait'})),own:S.own,sign,label:id=>hunt?'Something to look at':label(id),mark:taleHere()&&PEOPLE[taleWho()].place===place?taleWho():q?(st?.t==='order'?st.who:q.who):'',
+const sceneView=()=>{const q=quest(),st=q&&qStep(),a=areaOf(place);return {more:(self.pencils?.(place)||'')+(self.paintPot?.(place)||''),out:!hunt&&{id:a,name:AREAS[a].name},plots:plots(),letters:LETTERS.map((l,i)=>({c:l,state:knows(l.c)?'grown':i===nextLetter()?'next':'wait'})),own:S.own,sign,label:id=>hunt?'Something to look at':label(id),mark:taleHere()&&PEOPLE[taleWho()].place===place?taleWho():q?(st?.t==='order'?st.who:q.who):'',
  broken:q?.id==='fence',mood:q?.id==='storm'?'storm':q?.id==='fair'||!q?'fair':'',
  tag:id=>{const w=BY[id];if(hunt||!(S.intro[id]||S.cards[id+'.hear']))return null;return {html:sign(id),w:Math.max(44,tokens(w).reduce((n,x)=>n+[...x.t.normalize('NFC')].reduce((k,c)=>k+(/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/.test(c)?0:/[\u0e00-\u0e7f]/.test(c)?13.8:10.5),0),0)+16)}}}};
 // The game's name turns into Thai as you learn its symbols: Bai Nai, then ปai or นai, then ไปไหน.

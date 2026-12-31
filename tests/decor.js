@@ -1,0 +1,31 @@
+// Redecorate your home (src/69-decor.js, data/decor.js): all four parts played through, the colours reaching the room, and ringing the painter again.
+const {run,seed}=require('./lib.js');
+run(async({open,ok})=>{const only=process.argv[2],S=process.env.SHOTS;
+ for(const [phone,lvl,me,dark] of [[true,'new','m',0],[false,'talk','f',1]]){if(only&&only!==(phone?'phone':'laptop'))continue;const T=phone?'phone ':'laptop ',g=await open({phone,dark:!!dark,state:seed({earn:200,set:{me,lvl:phone?'new':'good'}})}),{p}=g;
+  await g.ev(n=>{S.set={...S.set,sp:n,lvl:OLDLVL[n]};save();render()},phone?1:3);const lv=await g.ev(()=>loopLv());ok(T+'level',lv===(phone?1:3),lv);
+  const look=async n=>{const w=await g.ev(()=>{const b=$('#body');return b.scrollWidth<=b.clientWidth+1&&!/undefined|\{[pc]\}|null/.test(b.innerText)});ok(T+n+' fits',w);if(S)await g.shot('dc-'+(phone?'p':'l')+'-'+n)};
+  ok(T+'its card is under Side Quests',await p.locator('#home .side [data-act=decor]').count()===1);if(S){await p.locator('#home .side').scrollIntoViewIfNeeded();await g.shot('dc-'+(phone?'p':'l')+'-card')}
+  await p.click('#home .side [data-act=decor]');await look('home');await g.act('decor-go');
+  const seen=new Set(),bad=[];let room='hbed',steps=0;const heard=[];
+  for(;steps<170;steps++){const s=await g.ev(()=>({scr:screen,k:dc&&dc.l[dc.i].k,i:dc?.i,e:dc?.e,open:dc?.open,at:dc?.s?.at,q:dc?.s?.q,now:dc?.s?.now,got:dc?.s?.got,n:dc?.s?.n}));if(s.scr==='done'){await look('done'+(await g.st()).x['decor.at'].e);if(await p.locator('#sheet [data-act=decor-go]').count()){await g.act('decor-go');continue}break}
+   const id=`e${s.e}-${s.i}-${s.k}${s.open?'o':''}${s.at?'-'+s.at:''}${s.now?'-now':s.q?'-q':''}`;if(!seen.has(id)){seen.add(id);await look(id)}
+   const has=a=>p.locator(`#sheet [data-act="${a}"]`).count();
+   if(s.k==='dial'&&s.n<3){if(!s.got&&!s.n){await g.act('dc-key','[data-d="9"]');if(!/You pressed 9/.test(await g.text()))bad.push('a wrong key says nothing')}for(const d of await g.ev(()=>MORE.decor.number[dc.s.n][0]))await g.act('dc-key',`[data-d="${d}"]`);continue}
+   if(s.k==='room'){await g.act('dc-room',`[data-id=${room}]`);continue}
+   if(s.k==='point'&&!s.open){const [a,b]=await g.ev(()=>{const t=dc.l[dc.i].p;return [DCPARTS.find(k=>k!==t),t]});if(s.i===4){await p.click(`#sheet .dc-ring[data-part=${a}]`);if(!/That’s/.test(await g.text()))bad.push('a wrong part says nothing')}
+    if(b==='wall'){const r=await p.locator('.dc-room').boundingBox();await p.mouse.click(r.x+r.width*.3,r.y+r.height*.45);await p.waitForFunction(()=>__ev('dc.open'))}else await p.click(`#sheet .dc-ring[data-part=${b}]`);continue}
+   if(s.k==='cans'){if(s.now)await g.act('dc-can-ok');else if(s.q)s.open?await g.act('dc-can-next'):await g.act('dc-can-tap',`[data-w=${s.q}]`);else if(s.got.length<3)await g.act('dc-can',`[data-w=${['c_skyblue','c_yellow','c_white'][s.got.length]}]`);else await g.act('dc-next');continue}
+   if(s.k==='order'){if(s.at==='free'){await p.fill('#try','yaak hai');await g.act('dc-tell');if(!/didn’t catch/.test(await g.text()))bad.push('nothing heard');const n=await g.ev(()=>Object.keys(dc.d.want).length);await p.fill('#try',['yàag hâi pà-nǎng bpen sěe-fáa','อยากให้เพดานเป็นสีเหลืองครับ'][n]);await g.act('dc-tell');continue}
+    const n=await g.ev(()=>Object.keys(dc.d.want).length);if(s.at==='part')await g.act('dc-say-part',`[data-part=${['wall','ceil'][n]}]`);else if(s.at==='col')await g.act('dc-say-col',`[data-w=${['c_skyblue','c_yellow'][n]}]`);else if(s.at==='say')await g.act('dc-said-order');else if(s.at==='shade'){await g.act('dc-shade','[data-i="2"]');await g.act('dc-shade-ok')}else await g.act(n<2?'dc-more':'dc-enough');continue}
+   if(await has('dc-pick')&&!s.open){if(await p.locator('#sheet [data-act=dc-pick][data-ok="0"]').count()&&s.i%2===0){await p.locator('#sheet [data-act=dc-pick][data-ok="0"]').first().click({delay:0});if((await p.innerText('#after')).length<12)bad.push('no reason given '+id)}await p.waitForTimeout(320);await p.click('#sheet [data-act=dc-pick][data-ok="1"]');continue}
+   const go=p.locator('#sheet .dc .go');if(!await go.count()){bad.push('stuck '+id);break}await go.first().click()}
+  ok(T+'played to the end',!bad.length&&steps<170,bad.join(' | ')||steps+' steps');const st=await g.st(),r=st.x['paint.room-hbed'];ok(T+'the room has its colours',/^#/.test(r?.wall)&&/^#/.test(r?.ceil)&&!r?.floor,JSON.stringify(r));ok(T+'the words are met',['c_painter','k_panang','c_floor','k_pehdaan','c_skyblue','c_yellow'].every(w=>st.intro[w]));
+  if(me==='f'){const said=await g.ev(()=>T.said.filter(t=>/ครับ/.test(t)));ok('nobody says khráb for a woman',!said.length,said.join())}
+  await g.act('decor-see');await p.waitForFunction(()=>/data:image/.test(document.querySelector('#scene').style.backgroundImage));ok(T+'and so does the place',true);if(S)await g.shot('dc-'+(phone?'p':'l')+'-room');
+  // again, for coins
+  await g.ev(()=>EXTRA['decor-room']({dataset:{id:'hbed'}}));await look('again');await g.act('decor-again');if(lv===3)await g.act('dc-words');await g.act('dc-say-part','[data-part=floor]');await g.act('dc-colours');await look('colours');await g.act('dc-say-col','[data-w=c_brown]');await g.act('dc-said-order');await p.locator('#dcany').fill('#334455');await p.waitForTimeout(400);await g.act('dc-shade-ok');await g.act('dc-enough');await look('pay');const c=await g.ev(()=>coins());await g.act('dc-pay');await p.waitForTimeout(100);
+  const s2=await g.st();ok(T+'paid once, and only the floor changed',await g.ev(()=>coins())===c-20&&s2.x['paint.room-hbed'].floor==='#334455'&&s2.x['paint.room-hbed'].wall===r.wall);
+  await g.ev(()=>EXTRA['decor-room']({dataset:{id:'hbed'}}));await g.act('decor-undo');ok(T+'and back how it was',await g.ev(()=>!dcHas(dcRow('hbed'))&&!/data:/.test($('#scene').style.backgroundImage)));
+  const pots=await g.ev(()=>{const o=[];for(const p of HOUSE){goPlace(p);const e=document.querySelector('#scene .dcpot');if(!e){o.push(p+' none');continue}const a=e.getBoundingClientRect(),x=document.elementFromPoint(a.x+a.width/2,a.y+a.height*.7);if(innerWidth>900&&!x?.closest('.dcpot'))o.push(p+' covered')}return o});ok(T+'a pot in every room',!pots.length,pots.join());
+  await g.ev(()=>{dcStart(3,1)});ok(T+'a part can be played again',await g.ev(()=>dc.had===1&&dc.i===0));await g.p.close()}
+});

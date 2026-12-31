@@ -27,8 +27,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.ta
 const homeCard=(face,title,text,a,id,verb)=>`<div class="sidecard">${FACE(face)}<div class="tx"><strong>${esc(title)}</strong><span>${esc(text)}</span></div><button class="yes" data-act="${a}" data-id="${id}">${verb}</button></div>`;
 const onSide=()=>!!TALE()?.side&&!S.set.storyOff;
 function mainCard(){const m=onSide()&&!S.set.mainOff&&(STORIES.find(y=>y.id===S.set.main&&!y.side&&toDo(y))||STORIES.find(y=>!y.side&&toDo(y)));return m?homeCard(m.face,m.title,'It’s where you left it.','story-main',m.id,'Go back to it'):''}
-function sideCard(){const x=FAMILY;if(onSide())return '';
- return famDone()?homeCard(x.face,x.title,'Finished. You can still drop in on them.','story-log',x.id,'Story so far'):S.st[x.id]?homeCard(x.face,x.title,`${taleStatus(x)}. It’s where you left it.`,'story-on',x.id,'Carry on'):gqSide()+homeCard(x.face,x.ask,gentle()&&wordsMet()<FAMILY_FROM?`${x.tease} Easier once you know about ${FAMILY_FROM} words.`:x.tease,'story-on',x.id,'Start this one')}
+function sideCard(){const x=FAMILY;if(onSide())return dcCard();
+ const [first,own]=[gqSide(),dcCard()];return famDone()?homeCard(x.face,x.title,'Finished. You can still drop in on them.','story-log',x.id,'Story so far')+own:S.st[x.id]?homeCard(x.face,x.title,`${taleStatus(x)}. It’s where you left it.`,'story-on',x.id,'Carry on')+own:first+(gentle()?own:'')+homeCard(x.face,x.ask,gentle()&&wordsMet()<FAMILY_FROM?`${x.tease} Easier once you know about ${FAMILY_FROM} words.`:x.tease,'story-on',x.id,'Start this one')+(gentle()?'':own)}
 // For a beginner a Grammar Quest stands above it, because it's the easier of the two to start with. Its details are here so that it can be shown before the quests have arrived.
 const FAMILY_FROM=100, GQFIRST={id:'yesno',title:'Nothing Too Spicy',sub:'Learn how to ask yes or no questions, and answer them'};
 const gqSide=()=>{if(!gentle()||!on('gq')||wordsMet()>=FAMILY_FROM)return '';const q=self.MORE?gqNext():gqKept(GQFIRST.id).d?null:GQFIRST;return q?homeCard('ohi',q.title,q.sub,'gq-side',q.id,gqKept(q.id).i?'Carry on':'Start this one'):''};
