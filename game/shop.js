@@ -3,7 +3,7 @@ const HOMEWARE=`gaewgaafae|cafe|hkitchen|50|556,440,556,452|ใบ bai,ตัว
 puangmaalai|market|hdoor|60|498,212,392,216|พวง puang,ตัว dtua,เล่ม lêm
 gaprao|market|hlaundry|75|716,372,716,376|ต้น dtôn,ผืน pǔen,ตัว dtua
 tianhohm|cafe|hbath|95|356,378,300,314|เล่ม lêm,ใบ bai,ตัว dtua
-buarodnaam|super|hlaundry|110|424,528,454,534|อัน an,ต้น dtôn,คน khon
+buarodnaam|super|hlaundry|110|432,530,465,536|อัน an,ต้น dtôn,คน khon
 maigrataang|market|hkitchen|120|690,222,690,234|ต้น dtôn,ผืน pǔen,เล่ม lêm
 maidtiiyung|super|hlaundry|130|218,166,218,22|อัน an,คน khon,ต้น dtôn
 promched|super|hbath|135|612,552,560,522|ผืน pǔen,ใบ bai,ตัว dtua
