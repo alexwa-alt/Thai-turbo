@@ -1,6 +1,6 @@
 # Grammar checklist
 
-Every topic in the contents pages of *Thai Reference Grammar*, and whether Bai Nai teaches it yet. This file is the master copy: update it here, in the same commit as the change to the game.
+Every topic in the contents pages of *Thai Reference Grammar*, and whether Yak Rian teaches it yet. This file is the master copy: update it here, in the same commit as the change to the game.
 
 On 31 December 2026: **61 covered, 160 partly, 24 not yet**, out of 245.
 
