@@ -1,4 +1,4 @@
 /* pencil outlines and the paint button in the rooms at home: src/68-room-touches.js */
-.pencil image{opacity:.8}.pencil:is(:hover,:focus-visible) image{opacity:1}
+.pencil image{opacity:.92}.pencil:is(:hover,:focus-visible) image{opacity:1}
 .pcbrush text{font:700 20px Mali;fill:#3a2413}.pcbrush:hover{filter:brightness(1.05)}
 .wares .pointed{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink)}

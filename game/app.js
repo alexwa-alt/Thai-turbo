@@ -4705,10 +4705,24 @@ async function ptInk(to, id) {
   for (let i = 0; i < on.length; i++) if (on[i]) { w.data[i * 4] = 255; w.data[i * 4 + 1] = 253; w.data[i * 4 + 2] = 246; w.data[i * 4 + 3] = 255; } t.putImageData(w, x, y); t.drawImage(c, x, y);
 }
 
-// Only the lines, with a faint wash inside them so they show against anything, as a picture to put in a room
-async function ptLines(id, ink, wash) {
-  const [c, x, d] = await cut(id), p = d.data; for (let i = 0; i < p.length; i += 4) { const a = p[i + 1] / 255 * .72, f = p[i] > 2 ? wash[3] : 0, all = a + f * (1 - a), k = all ? a / all : 0; for (let j = 0; j < 3; j++) p[i + j] = ink[j] * k + wash[j] * (1 - k); p[i + 3] = all * 255; }
-  x.putImageData(d, 0, 0); const u = c.toDataURL(); c.width = c.height = 0; return u;
+// The edge of a shape as closed loops of points, going round each piece and each hole
+function edges(on, w, h) {
+  const at = (x, y) => x >= 0 && y >= 0 && x < w && y < h && on[y * w + x], next = new Map(), add = (x, y, X, Y) => { const k = y * (w + 1) + x; (next.get(k) || next.set(k, []).get(k)).push(Y * (w + 1) + X); };
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (at(x, y)) { if (!at(x, y - 1)) add(x, y, x + 1, y); if (!at(x + 1, y)) add(x + 1, y, x + 1, y + 1); if (!at(x, y + 1)) add(x + 1, y + 1, x, y + 1); if (!at(x - 1, y)) add(x, y + 1, x, y); }
+  const loops = []; for (const [k] of next) while (next.get(k)?.length) { const l = []; let n = k; do { l.push([n % (w + 1), n / (w + 1) | 0]); n = next.get(n).pop(); } while (n !== k && next.get(n)?.length); loops.push(l); }
+  return loops;
+}
+// Something you don't have yet: dashes round its edge, and only a trace of the lines inside. unit: how many of its dots make one step of the room, which is 1000 across
+async function ptLines(id, ink, wash, width) {
+  const [c, x, d] = await cut(id), p = d.data, w = c.width, h = c.height, unit = w / width, on = new Uint8Array(w * h);
+  for (let i = 0; i < on.length; i++) { const j = i * 4, a = p[j + 1] / 255 * .3; on[i] = p[j] > 2 || p[j + 1] > 110; const f = p[j] > 2 ? wash[3] : 0, all = a + f * (1 - a), k = all ? a / all : 0; for (let n = 0; n < 3; n++) p[j + n] = ink[n] * k + wash[n] * (1 - k); p[j + 3] = all * 255; }
+  x.putImageData(d, 0, 0); x.lineCap = 'round'; x.lineJoin = 'round';
+  const r = Math.max(2, Math.round(unit * 1.5)), sets = [];
+  for (const l of edges(on, w, h)) { if (l.length < unit * 40) continue; const n = l.length, path = new Path2D(); let sx = 0, sy = 0, long = 0, was; for (let i = -r; i <= r; i++) { sx += l[(i + n) % n][0]; sy += l[(i + n) % n][1]; }
+    for (let i = 0; i < n; i += 2) { const q = [Math.max(unit * 2, Math.min(w - unit * 2, sx / (2 * r + 1))), Math.max(unit * 2, Math.min(h - unit * 2, sy / (2 * r + 1)))]; if (was) { path.lineTo(...q); long += Math.hypot(q[0] - was[0], q[1] - was[1]); } else path.moveTo(...q); was = q; for (let s = 0; s < 2; s++) { const a = l[(i + s - r + n) % n], b = l[(i + s + r + 1) % n]; sx += b[0] - a[0]; sy += b[1] - a[1]; } }
+    path.closePath(); const step = long / Math.max(3, Math.round(long / unit / 17)); sets.push([path, step]); }
+  for (const [rgb, wide] of [[wash, 6.5], [ink, 3.6]]) for (const [path, step] of sets) { x.strokeStyle = `rgb(${rgb.slice(0, 3)})`; x.lineWidth = wide * unit; x.setLineDash([step * .46, step * .54]); x.stroke(path); }
+  const u = c.toDataURL(); c.width = c.height = 0; return u;
 }
 
 /* The list as text, to be saved. Each action ends in ; and a dot along a stroke takes five characters: two for across, two for down, one for how hard. */
@@ -4860,7 +4874,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&ptOn?.chan
 // At most two outlines in a room: what you're saving for, then the cheapest things you don't have yet
 const pcNext=p=>{const g=goal(),l=toBuy().filter(h=>h.room===p).sort((a,b)=>(b===g)-(a===g)||a.price-b.price);return l.slice(0,2)};
 const pcDrawn={},pcBusy=new Set(),pcFrame=h=>{const [w,H,ax,ay]=PIC[h.id];return [h.at[0]-ax/2,h.at[1]-ay/2,w/2,H/2]};
-async function pcDraw(h){const k=h.id+isNight();if(pcBusy.has(k))return;pcBusy.add(k);try{await more();pcDrawn[k]=await ptLines(h.id===PTFRAME?'pic-sail':h.id,...isNight()?[[250,238,205],[24,20,30,.5]]:[[70,44,34],[255,251,238,.5]]);if(place===h.room)render()}catch{}} // without a connection there is simply no outline
+async function pcDraw(h){const k=h.id+isNight();if(pcBusy.has(k))return;pcBusy.add(k);try{await more();pcDrawn[k]=await ptLines(h.id===PTFRAME?'pic-sail':h.id,...isNight()?[[255,240,200],[24,20,30,.3]]:[[70,44,34],[255,251,238,.26]],pcFrame(h)[2]);if(place===h.room)render()}catch{}} // without a connection there is simply no outline
 self.pencils=p=>{if(hunt||!HOUSE.has(p))return '';return pcNext(p).map(h=>{const u=pcDrawn[h.id+isNight()];if(!u){pcDraw(h);return ''}const [x,y,w,H]=pcFrame(h),pad=Math.max(0,(56-Math.min(w,H))/2),t=`Room here for a ${esc(wareName(h.id))}. See it in the shop`;
  return `<g class="hit pencil" role="button" tabindex="0" data-act="pencil" data-id="${h.id}" aria-label="${t}"><title>${t}</title><rect x="${x-pad}" y="${y-pad}" width="${w+pad*2}" height="${H+pad*2}" fill="transparent"/><image href="${u}" x="${x}" y="${y}" width="${w}" height="${H}"/></g>`}).join('')};
 EXTRA.pencil=b=>{const id=b.dataset.id;shop();const li=$(`#body [data-ware="${id}"]`);li.classList.add('pointed');li.scrollIntoView({block:'center'});li.querySelector('button:enabled')?.focus({preventScroll:true})};
