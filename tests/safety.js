@@ -1,11 +1,11 @@
 // The questions that come first, and the pages behind them (src/74-safety.js), in both versions of the game.
 //   node safety.js page first | page chat | page data | app first | app chat | app data | app menu
-// "app" makes the app version in a folder of its own and plays that. SHOTS=1 keeps pictures.
+// "app" makes the app version in a folder of its own and plays that. SHOTS=1 keeps pictures, and DPR=2 with it makes them sharper.
 const fs=require('fs'),os=require('os'),path=require('path'),cp=require('child_process');const [,,V='page',PART='first']=process.argv,APP=V==='app';
 if(APP){process.env.D=fs.mkdtempSync(path.join(os.tmpdir(),'yakapp-'));cp.execFileSync('node',[__dirname+'/../tools/app-version.js','app',process.env.D]);process.on('exit',()=>fs.rmSync(process.env.D,{recursive:true,force:true}))}
 const {run,seed}=require('./lib.js');const phone=true,AI={sample:1,tts:0,report:0};
 const words=['nam','khaaw','kaafae'],done={x:{'ok.age':{a:1,t:1}}},both={x:{'ok.age':{a:1,t:1},'ok.ai':{a:1,t:1}}};
-run(async({open,ok,errs})=>{const at=(g,s)=>g.p.locator(s).first(),shot=async(g,n)=>process.env.SHOTS&&g.p.screenshot({path:`${__dirname}/s-${V}-${n}.png`});
+run(async({open,ok,errs})=>{const at=(g,s)=>g.p.locator(s).first(),shot=async(g,n)=>process.env.SHOTS&&(await g.p.addStyleTag({content:'#toast{display:none!important}'}),1)&&g.p.screenshot({path:`${__dirname}/s-${V}-${n}.png`});
  const gate=g=>g.p.evaluate(()=>document.querySelector('#gate').open?document.querySelector('#gate').innerText:''),hit=(g,a)=>g.p.click(`#gate [data-act="${a}"]`),asked=g=>g.p.evaluate(()=>T.prompts.length);
  const saved=g=>g.p.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('naa-dee')));
  const wide=g=>g.p.evaluate(()=>{const d=document.querySelector('#gate[open]')||document.querySelector('#sheet[open]')||document.body,b=d.querySelector('#gbody,#body')||d;return Math.max(b.scrollWidth-b.clientWidth,document.documentElement.scrollWidth-innerWidth)});
@@ -29,7 +29,7 @@ run(async({open,ok,errs})=>{const at=(g,s)=>g.p.locator(s).first(),shot=async(g,
  }
  if(PART==='chat'){
   const id=await (async()=>{const g=await open({phone,ask:true,state:seed({words,set:{lvl:'good'},...done}),app:AI});const id=await g.ev(()=>{const t=TALKS.find(t=>openTalk(t)&&!easyFor());startTalk(t.id);return t.id});
-   await g.act('talk-now');await g.p.waitForSelector('#gate[open]');const t=await gate(g);ok('starting a chat asks first',/May the game use AI/.test(t));ok('it names what is sent, and Anthropic',/What you write/.test(t)&&/Anthropic/.test(t));ok('nothing sticks out',await wide(g)<=0);await shot(g,'consent');ok('nothing has been sent',await asked(g)===0);
+   await g.act('talk-now');await g.p.waitForSelector('#gate[open]');const t=await gate(g);ok('starting a chat asks first',/May the game use AI/.test(t));ok('it names what is sent, and Anthropic',/What you write/.test(t)&&/Anthropic/.test(t));ok('nothing sticks out',await wide(g)<=0);await shot(g,'consent');const box=await g.p.evaluate(()=>['ai-yes','ai-no'].map(a=>{const r=document.querySelector(`#gate [data-act=${a}]`).getBoundingClientRect();return [r.top,r.bottom,r.width]}));ok('both answers are in sight, and the same size',box.every(r=>r[0]>0&&r[1]<844)&&Math.abs(box[0][2]-box[1][2])<2,box.join());ok('nothing has been sent',await asked(g)===0);
    await hit(g,'ai-no');await g.p.waitForSelector('#sheet .ai-note');const s=await g.text();ok('Not now: the chat opens, with a note instead of a box',/aren’t sent anywhere until you agree/.test(s)&&!await g.p.locator('#line').count());ok('the chat can still be left',await g.p.locator('#sheet [data-act="ai-on"]').count()===1);await shot(g,'declined');ok('still nothing sent',await asked(g)===0);
    // every other way in
    const tried=await g.ev(async()=>{const o={};const no=async(n,f)=>{let p;try{p=f();await new Promise(r=>setTimeout(r,30));o[n]=document.querySelector('#gate').open?'asked':'quiet';document.querySelector('#gate [data-act=ai-no]')?.click();await p}catch(e){o[n]+=' '+(e?.code||e?.message)}};
