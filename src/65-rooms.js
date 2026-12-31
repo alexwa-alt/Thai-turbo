@@ -17,7 +17,7 @@ const LITROOM={
  gym:{polish:.7,glow:[[470,240,430,.75,.9,1,.02,.35,0]]},mall:{polish:1,glow:[[1700,560,260,1,.5,.4,.02,.4,0],[460,200,420,1,.86,.66,0,.5,0]]},immig:{polish:1,glow:[[830,190,200,.4,1,.7,.03,.5,0],[1130,200,240,1,.5,.4,.02,.35,0]]},condo:{polish:.9,glow:[[220,300,300,1,.8,.5,0,.4,0]]},
  cafe:{polish:.5,glow:[[1010,560,260,1,.6,.3,.02,.5,0]]},cafeopen:{polish:.6,glow:[[1540,560,260,1,.6,.3,.02,.5,0]]},newcafe:{polish:.15},salon:{polish:.7,glow:[[340,420,320,1,.86,.7,.03,.5,0]]},food:{polish:.45,glow:[[470,660,300,1,.55,.25,.02,.4,4.3]]},kitchen:{polish:.4,glow:[[940,650,280,1,.5,.2,.02,.5,5.1]]},garage:{polish:.25,glow:[[900,330,380,1,.86,.62,0,.45,0]]},family:{polish:.4},
  hbath:{polish:1,glow:[[1190,150,300,1,.9,.72,.03,.5,0]]},hkitchen:{polish:.5},hliving:{polish:.45,glow:[[1310,200,420,1,.76,.44,.03,1,0],[276,730,300,.5,.8,1,.02,.55,2.3]]},hbed:{polish:.35,glow:[[424,330,220,1,.8,.5,0,.3,0]]},hlaundry:{polish:.35},hdoor:{polish:.6}};
-const litSwitch=()=>S.set.glow!==false&&!still()&&!litSlow&&!thin(), litCan=p=>!!ROOMCUT[artAs(p)]&&litSwitch();
+const litSwitch=()=>S.set.glow!==false&&!still()&&!litSlow&&!thin(), litCan=p=>(!!ROOMCUT[artAs(p)]||!!LITOUT[p])&&litSwitch();
 let litKit=null,litSlow=false,litLost=0,litJob=0,litNone=false;
 const LIT_VS=`#version 300 es
 in vec2 a;uniform vec4 uV;out vec2 p;void main(){p=uV.xy+vec2(a.x*.5+.5,.5-a.y*.5)*uV.zw;gl_Position=vec4(a,0,1);}`;
@@ -58,15 +58,19 @@ void main(){vec3 L=uAmb,c;float sh=1.,fl=0.,side=0.;vec2 q=p;float ex=p.x<0.?-p.
    for(int i=0;i<2;i++){vec2 g=p/(52.+34.*float(i))+vec2(uT*(.05+.03*float(i))+sin(uT*.13+float(i))*.4,uT*-.045+float(i)*9.),id=floor(g),f=fract(g)-.5;f-=(vec2(h1(id),h1(id+3.7))-.5)*.7;col+=uSun*b*smoothstep(.055,0.,length(f))*(.5+.5*sin(uT*.7+h1(id+9.)*40.))*3.4*(1.-uRain);}}}
  o=vec4(max(col,0.),1);}`;
 function litSetup(){const cv=document.createElement('canvas');cv.className='litcv';const gl=cv.getContext('webgl2',{alpha:true,antialias:false,preserveDrawingBuffer:!!self.glowAnyway,failIfMajorPerformanceCaveat:!self.glowAnyway});if(!gl||!self.glowAnyway&&glowFake(gl))return null;
- const pr=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,LIT_VS],[gl.FRAGMENT_SHADER,LIT_FS]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(h));gl.attachShader(pr,h)}
- gl.bindAttribLocation(pr,0,'a');gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
- const at={},U=n=>at[n]??=gl.getUniformLocation(pr,n),K={cv,gl,U,t:20,scale:1};gl.uniform1i(U('uPic'),0);gl.uniform1i(U('uCut'),1);gl.uniform4fv(U('uV'),LITVIEW);
- K.tex=(slot,src)=>{gl.activeTexture(gl.TEXTURE0+slot);if(K['x'+slot])gl.deleteTexture(K['x'+slot]);gl.bindTexture(gl.TEXTURE_2D,K['x'+slot]=gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);for(const w of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE)};
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+ const K={cv,gl,t:20,scale:1},made={};
+ // Each kind of picture has its own drawing instructions (a shader), made the first time it is needed. Gives back a way to find its settings by name.
+ K.use=k=>{const {pr,U}=made[k]??=(()=>{const pr=gl.createProgram(),at={},U=n=>at[n]??=gl.getUniformLocation(pr,n);for(const [t,s] of [[gl.VERTEX_SHADER,LIT_VS],[gl.FRAGMENT_SHADER,k==='room'?LIT_FS:LITOUT_FS]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw new Error('shader '+gl.getShaderInfoLog(h));gl.attachShader(pr,h)}
+  gl.bindAttribLocation(pr,0,'a');gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error('shader '+gl.getProgramInfoLog(pr));gl.useProgram(pr);gl.uniform1i(U('uPic'),0);gl.uniform1i(U('uCut'),1);gl.uniform4fv(U('uV'),k==='room'?LITVIEW:[0,0,2000,1120]);return {pr,U}})();gl.useProgram(pr);return U};
+ K.size=()=>{const d=Math.min(devicePixelRatio||1,1.5)*K.scale,W=Math.round(cv.clientWidth*d),H=Math.round(cv.clientHeight*d);if(!W)return false;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;gl.viewport(0,0,W,H)}return true};
+ K.paint=()=>{gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3)};
+ K.tex=(slot,src)=>{gl.activeTexture(gl.TEXTURE0+slot);if(K['x'+slot])gl.deleteTexture(K['x'+slot]);gl.bindTexture(gl.TEXTURE_2D,K['x'+slot]=gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);for(const w of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE)};
  cv.addEventListener('webglcontextlost',()=>{if(litKit!==K)return;litOff();litKit=null;if(++litLost>2)litSlow=true;else setTimeout(()=>litRoom(place),1500)});return K}
 const litMix=(a,b,f)=>Array.isArray(a)?a.map((x,i)=>litMix(x,b[i],f)):a+(b-a)*f;
 // Where the things you can tap stand or lie, for their shadows: below 0 for one on a shelf or the wall
 const litFeet=p=>[...PLACED[p].list.map(([id,x,y])=>[x*2,y*2,(SIZE(id)?.[0]||90)*.42*(y>420?1:-1)]),...PLACED[p].who.map(([,x,y])=>[x*2,y*2,58])].sort((a,b)=>b[2]-a[2]).slice(0,16);
-function litDraw(K,dt,now){const {gl,U,cv,room}=K,R=ROOMCUT[room],X=LITROOM[room]||{},d=Math.min(devicePixelRatio||1,1.5)*K.scale,W=Math.round(cv.clientWidth*d),H=Math.round(cv.clientHeight*d);if(!W)return;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;gl.viewport(0,0,W,H)}
+function litDraw(K,dt,now){if(K.out)return litOutDraw(K,dt,now);const {gl,room}=K,R=ROOMCUT[room],X=LITROOM[room]||{};if(!K.size())return;const U=K.use('room');
  K.t+=dt;const q=now?1:Math.min(1,dt*3),to=LITLOOK[lookNow()]||LITLOOK.day;K.L=K.L&&!now?Object.fromEntries(Object.keys(to).map(k=>[k,litMix(K.L[k],to[k],q)])):structuredClone(to);K.rain=litMix(K.rain||0,sky.rain?1:0,q);
  const L=K.L,n=L.night,r=K.rain,low=X.dim?.6*n:0;gl.uniform3fv(U('uAmb'),L.amb.map((c,i)=>c*(1-low*[1,1,.65][i])*(1-r*[.17,.1,.03][i])));gl.uniform3fv(U('uSun'),L.sun.map(c=>c*(1-.9*r)));
  for(const [k,v] of [['uT',K.t%3600],['uNight',n],['uLean',L.lean],['uRain',r],['uPolish',X.polish??.5],['uSunny',R.win.length?1:0],['uCeil',HOUSE.has(room)?1:0],['uSwing',.016]])gl.uniform1f(U(k),v);
@@ -76,16 +80,20 @@ function litDraw(K,dt,now){const {gl,U,cv,room}=K,R=ROOMCUT[room],X=LITROOM[room
  for(const [x,y,s,a,b,e,day,night,f] of X.glow||[]){l.push(x,y,s,(day*(1-n)+night*n)*(f?.9+.1*Math.sin(K.t*f+x)+.07*Math.sin(K.t*f*2.7+y):1));c.push(a,b,e)}
  while(l.length<56){l.push(0,0,1,0);c.push(0,0,0)}gl.uniform4fv(U('uL'),l.slice(0,56));gl.uniform3fv(U('uLC'),c.slice(0,42));
  const m=R.lamp.flatMap(([x,y,s])=>[x,y,s]);while(m.length<18)m.push(0,0,0);gl.uniform3fv(U('uLamp'),m.slice(0,18));const f=litFeet(place).flat();while(f.length<48)f.push(0,0,0);gl.uniform3fv(U('uFeet'),f);
- gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3)}
-const litOff=()=>{litJob++;$('#scene').classList.remove('roomlit');litKit?.cv.remove();if(litKit)litKit.key=''};
+ K.paint()}
+const litOff=()=>{litJob++;$('#scene').classList.remove('roomlit','outlit');litKit?.cv.remove();if(litKit)litKit.key=''};
 // Called each time a place is drawn. Does nothing if the room is already lit with the same painting.
-async function litRoom(p){const el=$('#scene');if(p==='home'||!litCan(p)||litNone){if(el.classList.contains('roomlit'))litOff();return}
- const room=artAs(p),row=HOUSE.has(p)&&dcRow(p),key=room+(dcHas(row)?dcKey(p,row,false):'');el.classList.add('roomlit');
+async function litRoom(p){const el=$('#scene');if(p==='home'||!litCan(p)||litNone){if(el.matches('.roomlit,.outlit'))litOff();return}
+ const out=!!LITOUT[p],cls=out?'outlit':'roomlit';el.classList.remove(out?'roomlit':'outlit');
+ const room=artAs(p),row=HOUSE.has(p)&&dcRow(p),key=out?p+' '+lookNow():room+(dcHas(row)?dcKey(p,row,false):'');el.classList.add(cls);
  if(litKit?.key===key){if(!litKit.cv.isConnected)el.querySelector('.live').after(litKit.cv);return}
- const me=++litJob,mine=()=>me===litJob&&place===p&&el.classList.contains('roomlit');if(litKit)litKit.key=key;let K;
- try{const [sheet,x,y]=ROOMCUT[room].at,src=dcHas(row)?await dcPic(p,row,false):`art/${room}-day.webp`,[pic,cut]=await Promise.all([src.startsWith('art/')?grab(src,1):litImage(src),grab(`art/roomcut-${sheet}.webp`,1)]);if(!mine())return;
-  if(!litKit){litKit=litSetup();if(!litKit){litNone=true;litOff();return}litKit.key=key}K=litKit;const c=Object.assign(document.createElement('canvas'),{width:1000,height:560});c.getContext('2d').drawImage(cut,x,y,1000,560,0,0,1000,560);
-  K.cv.classList.remove('on');K.tex(0,pic);K.tex(1,c);K.room=room;K.L=null;el.querySelector('.live').after(K.cv);litDraw(K,0,true);if(!mine())return;K.cv.classList.add('on');litRun(K,me)}
+ const me=++litJob,mine=()=>me===litJob&&place===p&&el.classList.contains(cls);if(litKit)litKit.key=key;let K;
+ try{let pic,c;
+  if(out){const t=lookNow(),two=!PLACE_ART[p],[a,b]=await Promise.all(['',...two?['-1']:[]].map(k=>grab(`art/l-${p}-${t}${k}.webp`,1)));if(!mine())return;pic=Object.assign(document.createElement('canvas'),{width:1000,height:560});const x=pic.getContext('2d');x.drawImage(a,0,0,1000,560);if(b)x.drawImage(b,0,0,1000,560);
+   c=Object.assign(document.createElement('canvas'),{width:1000,height:560});if(b)c.getContext('2d').drawImage(b,0,0,1000,560)}
+  else{const [sheet,x,y]=ROOMCUT[room].at,src=dcHas(row)?await dcPic(p,row,false):`art/${room}-day.webp`,[a,cut]=await Promise.all([src.startsWith('art/')?grab(src,1):litImage(src),grab(`art/roomcut-${sheet}.webp`,1)]);if(!mine())return;pic=a;c=Object.assign(document.createElement('canvas'),{width:1000,height:560});c.getContext('2d').drawImage(cut,x,y,1000,560,0,0,1000,560)}
+  if(!litKit){litKit=litSetup();if(!litKit){litNone=true;litOff();return}litKit.key=key}K=litKit;
+  K.cv.classList.remove('on');K.tex(0,pic);K.tex(1,c);K.room=room;K.out=out;K.L=null;el.querySelector('.live').after(K.cv);litDraw(K,0,true);if(!mine())return;K.cv.classList.add('on');litRun(K,me)}
  catch(e){if(me===litJob){litOff();if(K||/shader|ERROR/i.test(e.message)){litNone=true;console.warn(e)}else setTimeout(()=>{if(place===p)litRoom(p)},12000)}}}
 const litImage=async u=>{const i=new Image();i.src=u;await i.decode();return i};
 function litRun(K,me){let last=0,sum=0,n=0;const seen=()=>!document.hidden&&!$('#sheet').open&&!$('.pan').hidden;const loop=t=>{if(me!==litJob||!K.cv.isConnected)return;requestAnimationFrame(loop);if(!seen()){last=0;return}if(last&&t-last<30)return;const gap=last?t-last:33;last=t;litDraw(K,Math.min(.1,gap/1000));

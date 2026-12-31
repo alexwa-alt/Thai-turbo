@@ -9,7 +9,7 @@ one(){ o=$(TIMEFORMAT='TOOK %R %U %S';{ time timeout 900 ./slot.sh $1; } 2>&1);c
 PARTOF=$SHARD;unset SHARD # not for a test that runs this script itself
 go(){ if [ "$1" = --list ];then cat;exit;fi;if [ -n "$PARTOF" ];then awk -v i=${PARTOF%/*} -v n=${PARTOF#*/} 'NR%n==i%n';else cat;fi|xargs -P ${SLOTS:-4} -d '\n' -I{} bash -c 'one "$1"' _ {} | tee "$OUT"; }
 { for n in 0 1 2 3;do echo "env PART=$n node -r ./hier.js mk.js";done
- for n in laptop phone rest;do echo "node areas.js $n";echo "node litrooms.js $n";done
+ for n in laptop phone rest;do echo "node areas.js $n";echo "node litrooms.js $n";done;echo "node litrooms.js out"
  for t in 'r_play.js shortest' 'r_play.js skipping' 'r_play.js swapping' 'r_play.js odd' 'r_core.js 1' 'r_core.js 2' 'party.js d' 'party.js m' 'shoptest4.js 0' 'shoptest4.js 1' 'shoptest4.js 2' 'shoptest4.js 3' ladder.js playr.js play2.js live.js playh.js win.js house.js house2.js fo.js pan.js party2.js link.js enough.js nav.js home.js ways.js short.js ask.js role.js play.js;do echo "node -r ./hier.js $t";done
  for t in all play look;do echo "node again.js $t";done
  for t in story taps quiz old phone2;do echo "node -r ./start.js $t.js";done
