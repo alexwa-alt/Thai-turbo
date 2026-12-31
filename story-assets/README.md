@@ -11,7 +11,8 @@ Pictures that other stories may reuse. One folder per **style set** (pictures th
    - `extra`: animals. A background or minor part only, never another story's lead.
    - `sparing`: backgrounds. Readers recognise them; prefer a new one, or reuse for a deliberate link between stories.
 4. Lead characters are not kept here (1A2's calf and Mum stay with their story). A sequel can take them from that story's folder.
-5. A story copies what it uses into its own folder, so changing the library never changes a finished book.
+5. **Tell the owner about every reuse**, shown beside the new story's anchor, and wait for their yes. See the skill's "Always declare reuse".
+6. A story copies what it uses into its own folder, so changing the library never changes a finished book.
 
 ## Use
 

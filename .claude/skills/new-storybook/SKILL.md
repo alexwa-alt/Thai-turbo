@@ -20,6 +20,15 @@ The standard to match is story 1A2, "Little buffalo looks for Mum" (`trials/stor
 
 A Physics teacher, new to web development: explain each technical term the first time. Report what was not tested (real phone, sound, Thai) in plain words.
 
+## Always declare reuse
+
+The owner judges whether a reused picture suits the story, so never slip one in. Whenever any picture is not newly generated for this story (from the library or another story's folder):
+
+- **Before using it:** show it on a contact sheet beside this story's approved anchor, and list each one with its id, the story it came from, the pages it would appear on, and any change (flip, resize, recolour). Ask for a yes or no on each; a no means generate a new one.
+- **In every delivery** (first page and whole book): repeat the list of reused pictures, or say that everything is new.
+
+A swap or a new reuse made later, to fix something, needs declaring too.
+
 ## Stages
 
 Each stage ends with the owner's yes before the next starts. Small, visible steps are what worked.
