@@ -51,7 +51,7 @@ function loopOpen(id,part,then,go,asked){const t=talkOf(id);if(!loopOf(id))retur
   if(!go&&!had&&!S.talks[id]?.n)return sheet('before',t.title,`${lineBox(L.who,loopAt(L.q,2),{})}<p class="lead">${esc(L.see)} ${sample?'Have a go at sorting it out. Afterwards you’ll go over only the words you were missing.':'See which of the words you already know. Only the others are taught.'}</p>${sample?`<button class="go" data-act="talk-now" data-id="${id}">Talk to ${esc(PEOPLE[L.who].name)} now</button><button class="soft wide" data-act="loop-go" data-id="${id}" data-part="words" data-on="1" data-asked="1">Show me the words first</button>`:`<button class="go" data-act="loop-go" data-id="${id}" data-part="words" data-on="1" data-asked="1">Start</button>`}`),say(loopAt(L.q,2).th);
   if(had&&un.length)part='words'}
  if(part==='join'&&lv<3&&loopOf(id).words[lv-1].some(w=>!loopKnown(w)))part='words'; // the reply is made of these, however you got here
- const had=lv===3&&loopTalked(id);const main=LOOPMAKE[part](L,lv,had);lp={id,part,lv,l:part==='words'?main:[...loopSecond(),...main],i:0,at:'ask',slips:0,done:new Set(),then};loopShow()}
+ const had=lv===3&&loopTalked(id);const main=loopAround(LOOPMAKE[part](L,lv,had),L,part,lv);lp={id,part,lv,l:part==='words'?main:[...loopSecond(),...main],i:0,at:'ask',slips:0,done:new Set(),then};loopShow()}
 const loopNow=()=>lp.l[lp.i];
 // Words in this turn that haven't been taught yet, with what they mean here
 // At most three, in the order they come up. The rest have their meaning a tap away, like any word.
