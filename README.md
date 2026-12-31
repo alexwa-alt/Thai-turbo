@@ -102,7 +102,12 @@ While you work, this is quicker. It runs only the tests your change touches, goi
 ./build.sh && tools/near.sh
 ```
 
-The full set also runs on GitHub, shared between ten machines. Push to a branch whose name starts with `check/`, then look on the Actions page.
+Both also run on GitHub, on up to ten machines at once. Push to a branch with one of these names, then look on the Actions page:
+
+- `quick/anything` runs only what your change touches.
+- `check/anything` runs every test. Do this before the live game is updated. If something fails, fix it and push again: as long as the game itself is the same, only what failed or changed is repeated.
+
+`tools/plan.js` does the choosing. It shares the work out by how long each test takes (`tests/times.txt`).
 
 [CONTRIBUTING.md](CONTRIBUTING.md) explains how to add an activity or new Thai.
 
