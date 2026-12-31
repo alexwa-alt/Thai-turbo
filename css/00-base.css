@@ -1,6 +1,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#1f544b,#10231f);--paper:light-dark(#fffaf0,#16332a);--ink:light-dark(#2b2118,#f6efdf);--soft:light-dark(#6a5a48,#c2cdbd);--line:light-dark(#e7d9bf,#2f5446);--tint:light-dark(#fbeed4,#1f4236);--pink:light-dark(#b5362a,#f29a80);--onpink:light-dark(#fff,#3a120b);--thai:light-dark(#a8281d,#f7ab94);--yes:light-dark(#1f7a3f,#7fdc9a);--yesbg:light-dark(#dff3dc,#1d4e35);--no:light-dark(#a8321f,#ffb0a0);
 --roof:light-dark(#d9562f,#a03f2a);--gold:light-dark(#f3b62b,#e0a62f);--board:light-dark(#fff3d6,#f3e2b8);}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* !important: the page this one sits in can set color-scheme on it directly, which turned the writing pale on daytime cards */
+:root[data-theme=light]{color-scheme:light!important}:root[data-theme=dark]{color-scheme:dark!important}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Mali,"Noto Sans Thai Looped",sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;border-radius:14px;background:var(--tint);min-height:44px;padding:8px 16px;font-weight:600}
