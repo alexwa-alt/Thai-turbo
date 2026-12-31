@@ -9,7 +9,7 @@ const welKept=()=>keep('welcome'), welPut=o=>setKeep('welcome',{...welKept(),...
 const welMeeting=()=>nothingYet()||!!welKept().step;
 greet.busy=()=>welMeeting()||!!wel; // nothing else is fetched meanwhile
 // Until we know whether there is progress saved online, a choice waits. If there is some, it is dropped, because they aren't new
-const welHolds=b=>!settled&&nothingYet()&&(greet.hold(b),true);
+const welHolds=b=>(!settled||!ageOk())&&nothingYet()&&(greet.hold(b),true);
 function welHeld(){const t=greet.tap;greet.tap=null;if(t&&isNewHere())document.querySelector(`.wel.hello [data-act="${t[0]}"]${t[1]?`[data-v="${t[1]}"]`:''}`)?.click()}
 const welQuiet=()=>!!welKept().quiet&&!taleStarted()&&!S.q.q&&WORDS.filter(w=>known(w.id)).length<WEL_FULL;
 // Things they have said aloud: the first conversation's, and any word they have tried to say since

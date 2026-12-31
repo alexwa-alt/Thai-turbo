@@ -17,9 +17,9 @@ Tap to go on; a tap while arriving finishes the page; tap a character to replay 
 
 The signature page-to-page transition, the way characters arrive, and the plot device. Check the register.
 
-## Ideas not yet used
+## Ideas
 
-Ink bloom from the tap point; sinthao (zigzag) band wipe; shadow puppets on a lit screen; lantern light that reveals what it falls on; colour flooding back into a drained scene; kranok (Thai flame curl) clouds and water; gold-leaf stamp; a gust of wind crossing the picture; frame of leaves passing in front; a long scroll the reader travels along; rain that washes one scene into the next; pages of a notebook or letters unfolding.
+Choose from [motion-catalogue.md](motion-catalogue.md), then check the register so nothing repeats.
 
 ## Traps already met
 

@@ -13,7 +13,7 @@ function tidyPitch(raw){const v=raw.filter(p=>p.f);if(v.length<8)return null;con
 
 const pmAudio=()=>self.AudioContext||self.webkitAudioContext;let pmOff=false; // pmOff: the page's host has said there is no microphone to be had
 const pmCan=()=>{if(pmOff||!navigator.mediaDevices?.getUserMedia||!pmAudio())return false;try{const p=document.permissionsPolicy||document.featurePolicy;return p?.allowsFeature?p.allowsFeature('microphone'):true}catch{return true}};
-self.claude?.use?.('permissions')?.then(async p=>{if(await p?.state?.('microphone')==='unavailable')pmOff=true}).catch(()=>{});
+if(hosted())outside('permissions').then(async p=>{if(await p?.state?.('microphone')==='unavailable')pmOff=true}).catch(()=>{});
 let pmWord='',pmMine=null,pmHist=[],pm=null; // pm: listening now. pmHist: recent heights, kept only until the page closes, so a deep voice and a high one are both drawn in the middle
 function pmStop(){const m=pm;pm=null;if(!m)return;clearInterval(m.id);m.s?.getTracks().forEach(x=>x.stop());m.c?.close().catch(()=>{});pmPaint()}
 function pmOpen(){if(!pmCan())return tnHome();const l=MORE.tones.mirror;pmWord=pmWord||l[0];pmMine=null;
@@ -24,7 +24,7 @@ function pmPlot(){const W=600,H=220,c=[...pmHist].sort((a,b)=>a-b)[pmHist.length
 function pmPaint(){if(!$('#mirror'))return;const w=tnWord(pmWord),b=$('[data-act=pitch-rec]');$('#pmh').textContent=`${w.rom}: ${tnName(w.t).toLowerCase()}. It ${tnDoes(w.t)}.`;$('#plot').innerHTML=pmPlot();document.querySelectorAll('.tn-pick button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.th===pmWord));
  b.textContent=pm?pm.id?'Listening. Say it now':'Starting…':'Say it';b.classList.toggle('rec',!!pm?.id);b.setAttribute('aria-pressed',!!pm?.id);$('[data-act=pitch-hear]').hidden=!tnPass(tnVoice())}
 const pmSay=t=>{const e=$('#pms');if(e)e.textContent=t};
-const PM_WHY={NotFoundError:'No microphone was found on this device. You can still listen and compare the shapes.',NotReadableError:'Another app may be using the microphone. Close it, then press Say it again.',NotAllowedError:'The microphone isn’t allowed on this page, so there’s nothing to draw. If you change your mind, allow it in your browser’s settings for this page. If you’ve just allowed it, press Say it again.'};
+const PM_WHY={NotFoundError:'No microphone was found on this device. You can still listen and compare the shapes.',NotReadableError:'Another app may be using the microphone. Close it, then press Say it again.',NotAllowedError:wd('The microphone isn’t allowed on this page, so there’s nothing to draw. If you change your mind, allow it in your browser’s settings for this page. If you’ve just allowed it, press Say it again.','The microphone is off for this app, so there’s nothing to draw. You can turn it on in your phone’s settings, then press Say it again.')};
 async function pmRec(){if(pm)return pm.done?.()??pmStop();hush();pmSay('');pmMine=null;const m=pm={};pmPaint();
  try{const c=m.c=new (pmAudio())();c.resume().catch(()=>{});const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
   if(pm!==m){s.getTracks().forEach(x=>x.stop());return} // the screen was closed while the browser was asking

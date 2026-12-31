@@ -28,12 +28,13 @@ setInterval(()=>{if(!$('#sheet').open&&!document.hidden&&!$('#scene').contains(d
 
 /* ---------- start ---------- */
 S=tidy(merge(blank(),local.get()));uid=local.who();
-const boot=d=>{render();if(d?.chat&&talkOf(d.chat.id)){chat=d.chat;chat.busy=false;if(chat.help?.busy)chat.help=null;if(chat.msgs.at(-1)?.who==='me')chat.err='The page was updated. Your chat is still here.';const t=talkOf(chat.id);t.open?paintChat():bringFirst(t.title,()=>paintChat())}};
+const boot=d=>{render();if(d?.chat&&talkOf(d.chat.id))afterAge(()=>{chat=d.chat;chat.busy=false;if(chat.help?.busy)chat.help=null;if(chat.msgs.at(-1)?.who==='me')chat.err='The page was updated. Your chat is still here.';const t=talkOf(chat.id);t.open?paintChat():bringFirst(t.title,()=>paintChat())})};
 const hot=self.claude?.hot;hot?.snapshot?.(()=>({chat:chat&&screen==='chat'&&ownSecret?.id!==chat.id?chat:null}));
 render();if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 if(FEATS.length)setTimeout(()=>more().catch(()=>{}),welMeeting()?0:2500);
 setTimeout(settle1,hosted()?6000:0);
-if(hosted()){connect();
+ageGate();
+if(hosted()||APP_VERSION){if(hosted())connect();
  const got=(n,f)=>service(n).then(x=>{if(x){f(x);if(screen==='sound')soundCheck();if(n==='sample'&&screen==='talks')talkMenu(...menuFor);if(n==='sample'&&screen==='chat')paintChat()}}).catch(()=>{});
  got('sample',x=>sample={json:async(...a)=>tidyReply(structuredClone(await x.json(...a)))});got('tts',x=>tts=x);got('dictation',x=>dict=x)}
 }
