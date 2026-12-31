@@ -79,21 +79,25 @@ The questions change. Apple added social media in July 2026, and shared location
 
 ## Google Play: Data safety
 
-Google's own help page couldn't be opened while this was written, so the names of the types below come from general knowledge and a search summary. Check them against the form.
+The names of the types come from [Google's own page](https://support.google.com/googleplay/android-developer/answer/10787469), read on 31 December 2026.
+
+Google has no need of an answer for anything that never leaves the phone. **Something sent off the phone and kept only in memory while it's being answered must still go in the form**, though it isn't then shown to people on the app's page. A company that handles data only on your behalf, a *service provider*, doesn't count as sharing.
 
 | Question | Draft answer |
 |---|---|
 | Does your app collect or share any of the required user data types? | Yes |
 | Is all of the user data collected by your app encrypted in transit? | Yes, **once your server accepts only HTTPS** |
 | Can people create an account? | No |
-| Do you provide a way for people to ask for their data to be deleted? | Yes: Delete my data in the Menu for the phone, and your contact address for the server. **Only answer Yes if you can really find and delete it.** With no accounts, that may be hard |
+| Do you provide a way for people to ask for their data to be deleted? | Yes: Delete my data in the Menu for the phone, and your contact address for the server. **Only answer Yes if you can really find and delete it.** With no accounts, that may be hard. Google also accepts Yes if everything collected is deleted automatically within 90 days, which would be simpler here |
 
 | Data type | Collected | Shared | Kept only while answering | Needed or optional | Purpose |
 |---|---|---|---|---|---|
-| **App activity: Other user-generated content** (what people write to the AI, and reports) | Yes | No, if Anthropic works only on your instructions as a service provider. **Check your agreement.** Otherwise Yes | No, unless neither your server nor Anthropic keeps anything | Optional: the app works without agreeing to AI | App functionality |
+| **Messages: Other in-app messages** (conversations with the characters: Google's example is “chat content”) | Yes | No, if Anthropic works only on your instructions as a service provider. **Check your agreement.** Otherwise Yes | No, unless neither your server nor Anthropic keeps anything | Optional: the app works without agreeing to AI | App functionality |
+| **App activity: Other user-generated content** (own situations, Tell it again, notes, and reports) | Yes | As above | As above | Optional | App functionality |
+| **App activity: Other actions** (levels, words known and earlier corrections, which go with a request. Google's examples include gameplay) | Yes, to be cautious | As above | As above | Optional | App functionality |
 | **Personal info: Name** (the partner's first name, if typed) | Yes, to be cautious | As above | As above | Optional | App functionality |
 | **Audio: Voice or sound recordings** | No. It never leaves the phone | | | | |
-| **App info and performance, Device or other IDs, Location, Financial info, Health, Messages, Photos, Files, Contacts, Web browsing** | No. **Check what Expo adds** | | | | |
+| **App info and performance, Device or other IDs, Location, Financial info, Health, Emails, SMS, Photos, Files, Contacts, Web browsing** | No. **Check what Expo adds** | | | | |
 
 ## Google Play: content rating (IARC) and audience
 
@@ -116,7 +120,7 @@ IARC is the shared questionnaire that gives an app its age ratings in each count
 - **Target audience:** 18 and over only. If Play offers to keep people under 18 from installing it, turn that on.
 - **Adverts:** No.
 - **Health apps:** not one. It teaches phrases for a clinic, and gives no advice.
-- **AI-generated content:** Google's policy asks for [a way to report offensive content without leaving the app](https://support.google.com/googleplay/android-developer/answer/14094294). The buttons are there, but **a report must really be sent somewhere before you submit.** At present it can only be copied.
+- **AI-generated content:** Google's policy says that apps like this one “must contain in-app user reporting or flagging features that allow users to report or flag offensive content to developers without needing to exit the app” ([AI-Generated Content](https://support.google.com/googleplay/android-developer/answer/13985936)). It also asks developers to use those reports to improve their filtering. The buttons are there, but **a report must really be sent somewhere before you submit.** At present it can only be copied.
 
 ## What a reviewer may still ask about
 
