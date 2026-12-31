@@ -438,7 +438,7 @@ function paintDaily(){const d=due().length,li=nextLetter(),L=LETTERS[li],e=erran
 // Everything you look up or set up.
 function menu(){const met=metWords();
  const r=(a,t,s,id)=>`<button data-act="${a}"${id?` data-id="${id}"`:''}><strong>${t}</strong><small>${s}</small></button>`;
- sheet('menu','Menu',`<div class="rows">${r('all-places','All places','Everywhere you can go, in one list')}</div>${skyMenu()}<h3>Go to</h3><div class="rows">${r('tab','Learn','Grammar Quests, and practice of every kind','learn')}${r('tab','My Thai',wd('Your progress, Thai symbols, friends and teacher','Your progress, Thai symbols and teacher'),'mine')}${r('book','Word book',`Every word in the game. You${gapLast()?' know':'’ve met'} ${met}`)}</div>
+ sheet('menu','Menu',`<div class="rows">${r('all-places','All places','Everywhere you can go, in one list')}</div>${skyMenu()}<h3>Go to</h3><div class="rows">${r('tab','Learn','Grammar Quests, and practice of every kind','learn')}${r('tab','Tales','Picture stories to read aloud','tales')}${r('tab','My Thai',wd('Your progress, Thai symbols, friends and teacher','Your progress, Thai symbols and teacher'),'mine')}${r('book','Word book',`Every word in the game. You${gapLast()?' know':'’ve met'} ${met}`)}</div>
  <h3>Stories</h3><div class="rows">${STORIES.map(x=>`<button data-act="story-log" data-id="${x.id}"><strong>${x.title}</strong><small>${taleStatus(x)}</small></button>`).join('')}${r('quest-log','The farm story',quest()?`Quest ${S.q.q+1} of ${QUESTS.length}`:'Finished')}</div>
  <h3>My home</h3><div class="rows">${r('shop','Shop for your home',`Spend your ${coins()} coins. You own ${bought().length} of ${HOMEWARE.length}`)}</div>
  <h3>Settings</h3><div class="rows">${r('how-speak','How you speak',`With ${me().i} and ${me().end}`)}${r('sound','Sound and voices','Choose a voice and its speed')}${r('hello','Your level',S.set.lvl?`Speaking: ${LEVEL().n.toLowerCase()}. Reading: ${READS5[rdLevel()-1][0].toLowerCase()}`:'Sets how people talk to you')}${r('pace','How often you review',S.set.light?'Lighter':'Standard')}${FEATS.length&&!APP_VERSION?r('switches','Turn activities on or off',`${FEATS.filter(f=>on(f.id)).length} of ${FEATS.filter(f=>!DOWN.has(f.id)).length} on`):''}${r('backup','Back up or move your progress',wd('Copy it to another browser or device','Copy it to another phone'))}</div>
@@ -576,13 +576,16 @@ const areaCard=a=>{const l=placesIn(a),w=WORDS.filter(x=>l.some(p=>inPlace(x,p.i
 const myHome=()=>{const l=placesIn('house'),w=WORDS.filter(x=>l.some(p=>inPlace(x,p.id))),n=bought().length;return `<div class="myhome"><button data-act="area" data-id="house"><b class="pv"><img src="${thumbOf('house')}" width="800" height="448" alt=""></b><span><strong>${AREAS.house.name}</strong><small>${AREAS.house.rom} · ${l.length} ${AREAS.house.unit}</small>${soFar(w.filter(x=>known(x.id)).length,w.length,AREADO.house)}</span></button>
  <div class="mythings">${n?`<div class="shelf" aria-hidden="true">${bought().slice(-6).map(h=>thumb(h.id)).join('')}</div>`:''}<p>${n===HOMEWARE.length?'Everything here is yours':n?`${n} of ${HOMEWARE.length} things are yours`:'Choose things for it, and paint them your way'}</p><button class="yes" data-act="shop">${n===HOMEWARE.length?'Repaint something':'Shop for your home'}</button></div></div>`};
 const lastSpot=()=>{const p=PLACES.find(x=>x.id===S.set.last);return p&&openPlace(p)?`<button class="lastspot" data-act="go" data-id="${p.id}"><img src="${thumbOf(p.id)}" width="64" height="36" alt=""><span><small>Carry on where you left off</small><strong>${p.name}</strong></span></button>`:''};
+// On a narrow screen the row of tabs slides: keep the page you're on in view
+let tabWas='';function tabShow(){const t=$('#tabs'),c=t.querySelector('[aria-current]');if(!c||tabWas===tab||!t.clientWidth)return;tabWas=tab;t.scrollLeft=c.offsetLeft-(t.clientWidth-c.offsetWidth)/2}
 function paintHome(){if(place!=='home')return;const A=AREAS[area],line=A?A.line:HOME_LINE,plain=!A&&(tab!=='today'||welKept().step==='coffee');
  for(const b of document.querySelectorAll('#tabs button'))b.dataset.id===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
+ tabShow();
  $('#home .hero').hidden=plain;$('#home').classList.toggle('plain',plain);$('#home').classList.toggle('inarea',!!A);
  const up=A?'<button class="up" data-act="tab" data-id="explore">All areas</button>':'';if($('#upbox').innerHTML!==up)$('#upbox').innerHTML=up;$('#home .hero').setAttribute('aria-label',A?A.alt:HOME_ALT);
  const q=`<div class="q"><h2>${A?A.head:'What do you want to learn today?'}</h2><div class="lines">${spk(line.th)}${tapLine(line)}</div></div>`;
  const h=A?`${q}<h3>${A.name}</h3>${area==='house'?goalLine():''}<div class="cards">${placesIn(area).map(placeCard).join('')}</div>`
-  :tab==='learn'?learnPage():tab==='mine'?minePage():tab==='explore'?`<h2 class="pg">Explore Thailand</h2><p class="secsub">Go anywhere you like, in any order.</p>${myHome()}<div class="cards areas">${Object.keys(AREAS).filter(a=>a!=='house'&&placesIn(a).length).map(areaCard).join('')}</div><div class="rows duo talkto">${pgRow('talk-menu','Talk to somebody','Pick any person, anywhere')}${pgRow('all-places','All places','Everywhere you can go, in one list')}</div>`
+  :tab==='learn'?learnPage():tab==='tales'?talesPage():tab==='mine'?minePage():tab==='explore'?`<h2 class="pg">Explore Thailand</h2><p class="secsub">Go anywhere you like, in any order.</p>${myHome()}<div class="cards areas">${Object.keys(AREAS).filter(a=>a!=='house'&&placesIn(a).length).map(areaCard).join('')}</div><div class="rows duo talkto">${pgRow('talk-menu','Talk to somebody','Pick any person, anywhere')}${pgRow('all-places','All places','Everywhere you can go, in one list')}</div>`
   :welMeeting()?welPage():welQuiet()?welToday():`${q}${firstCard()+moveCard()}<h3 class="sec" id="talehead">Main story</h3><div class="tale">${mainCard()}</div><h3 class="sec" id="sidehead">Side Quests</h3><div class="side">${sideCard()}</div>${nestCard()}${lastSpot()}<div class="daily"></div>`;
  if(h!==homeHtml){homeHtml=h;$('#home .where').innerHTML=h;if(tab==='learn')learnReady()}paintLive($('#home .live'),area||'home',isNight())} // the picture is separate, so new progress never restarts it
 function goHome(a='',t='',s=''){hunt=null;place='home';area=AREAS[a]?a:'';tab=area?'explore':t||'today';sub=tab==='learn'?s:'';if($('#sheet').open)closeSheet();else render();scrollTo({top:0});$('#home h2').tabIndex=-1;$('#home h2').focus({preventScroll:true})}
@@ -661,11 +664,12 @@ async function gloss(b){const box=b.closest('.taps'),out=box.querySelector('.gl'
  put('…looking it up');try{await lookUp(d);m=meaning(k,d.th);put(m||spare||'didn’t come back with a meaning. Try the whole line instead.',!!m)}catch(e){put(spare||(/^(rate_limited|not_granted|no_consent)$/.test(e?.code)?whyAI(e):'couldn’t be looked up just now. Tap it twice to try again.'))}}
 // A tapped word can go straight into your reviews, with the line you met it in. Names and little words like ná have no English to practise from.
 const tapped=(k,th)=>RW.find(w=>wkey(w.rom)===k&&th.includes(w.th))||(DICT[k]||[]).find(x=>th.includes(x.th)&&!/^\(|name\)$|surprise|emphasis/.test(x.en));
-function keepWord(b){const d={...b.closest('.taps').dataset},el=b.closest('.taps').querySelector('.w[aria-expanded=true]'),x=el&&tapped(wkey(wordOf(el)),d.th);if(!x)return;
- const w=x.id?x:allWords().find(m=>m.th===x.th),soon=id=>{for(const s of skillsOf(id)){const k=id+'.'+s,c=S.cards[k];S.cards[k]=c?{...c,due:Math.min(c.due,now()),t:now()}:fresh()}};let t='It will come up in your next review.';
+function keepWord(b){const d={...b.closest('.taps').dataset},el=b.closest('.taps').querySelector('.w[aria-expanded=true]'),x=el&&tapped(wkey(wordOf(el)),d.th);if(x)b.outerHTML=`<span class="hint">${addToReviews(x,wordOf(el),d)}</span>`}
+// x: what tapped() found. rom: the word. d: the line it was met in. Saves it, and says when it will come up
+function addToReviews(x,rom,d){const w=x.id?x:allWords().find(m=>m.th===x.th),soon=id=>{for(const s of skillsOf(id)){const k=id+'.'+s,c=S.cards[k];S.cards[k]=c?{...c,due:Math.min(c.due,now()),t:now()}:fresh()}};let t='It will come up in your next review.';
  if(w&&known(w.id)){soon(w.id);t='You’ve met this one, so it will come round again soon.'}else if(w)introduce(w,place==='home'?w.place:place);
- else{const id='m'+now();S.mine[id]={th:x.th,rom:wordOf(el),en:x.en,ex:d.th,exr:d.rom,exe:d.en,t:now()};S.intro[id]=now();S.cards[id+'.hear']=fresh();S.cards[id+'.say']=fresh(now()+10*MIN)}
- save();b.outerHTML=`<span class="hint">${t}</span>`}
+ else{const id='m'+now();S.mine[id]={th:x.th,rom,en:x.en,ex:d.th,exr:d.rom,exe:d.en,t:now()};S.intro[id]=now();S.cards[id+'.hear']=fresh();S.cards[id+'.say']=fresh(now()+10*MIN)}
+ save();return t}
 function askLine(b){const d=b.closest('.taps').dataset;if(!Object.values(S.tutor).some(x=>!x.gone&&x.th===d.th))addTutor(d);b.outerHTML='<span class="hint">On your tutor list, in the menu.</span>'}
 // The line a word came from, with the word left out. It helps for the first few goes, then you're on your own.
 const gapLine=w=>w.mine&&w.exr&&(S.cards[w.id+'.say']?.reps||0)<3?`<p class="note"><b>${w.exr.split(/(\s+)/).map(t=>wkey(t.replace(/[^\p{L}\p{M}'’-]/gu,''))===wkey(w.rom)?'____':esc(t)).join('')}</b><br>${esc(w.exe)}</p>`:'';
@@ -1537,14 +1541,15 @@ function tidyPitch(raw){const v=raw.filter(p=>p.f);if(v.length<8)return null;con
 const pmAudio=()=>self.AudioContext||self.webkitAudioContext;let pmOff=false; // pmOff: the page's host has said there is no microphone to be had
 const pmCan=()=>{if(pmOff||!navigator.mediaDevices?.getUserMedia||!pmAudio())return false;try{const p=document.permissionsPolicy||document.featurePolicy;return p?.allowsFeature?p.allowsFeature('microphone'):true}catch{return true}};
 if(hosted())outside('permissions').then(async p=>{if(await p?.state?.('microphone')==='unavailable')pmOff=true}).catch(()=>{});
-let pmWord='',pmMine=null,pmHist=[],pm=null; // pm: listening now. pmHist: recent heights, kept only until the page closes, so a deep voice and a high one are both drawn in the middle
+let pmWord='',pmMine=null,pmHist=[],pm=null,pmSet=null; // pmSet: words from somewhere else, such as a storybook line: {words:[{th,rom,en,t}], first, back} // pm: listening now. pmHist: recent heights, kept only until the page closes, so a deep voice and a high one are both drawn in the middle
 function pmStop(){const m=pm;pm=null;if(!m)return;clearInterval(m.id);m.s?.getTracks().forEach(x=>x.stop());m.c?.close().catch(()=>{});pmPaint()}
-function pmOpen(){if(!pmCan())return tnHome();const l=MORE.tones.mirror;pmWord=pmWord||l[0];pmMine=null;
- sheet('pitch','See your own voice',`<div id="mirror"><p class="lead">Pick a word, say it, and see the line your voice makes beside the usual shape of its tone. It’s a mirror, not a test, so there are no marks.</p><p class="hint">The microphone is on only while the button is red. Your voice isn’t recorded, saved or sent anywhere: it’s turned into a line on this device, then forgotten.</p><div class="tn-pick">${l.map(th=>{const w=tnWord(th);return `<button data-act="pitch-word" data-th="${esc(th)}">${esc(w.rom)}<small>${esc(w.en)}</small></button>`}).join('')}</div><h3 id="pmh"></h3><div id="plot"></div><p class="tn-key"><span class="a">Usual shape</span><span class="b">You</span></p><div class="row2"><button data-act="pitch-hear">Hear it</button><button data-act="pitch-rec"></button></div><p id="pms" role="status"></p><details><summary>How to read this</summary><p>Your voice vibrates many times a second. The faster it goes, the higher it sounds, and the higher the line. The picture is centred on your own voice, so deep and high voices look alike.</p><p>Mid, low and high tones are partly about how high a word is beside its neighbours, which one word can’t show. For those, look at the shape and trust your ear for the height.</p><p>Hold the word a little longer than usual, close to the microphone, somewhere quiet.</p></details></div><button class="soft wide" data-act="tones">Back</button>`);pmPaint()}
+const pmW=th=>pmSet?.words.find(w=>w.th===th)||tnWord(th);
+function pmOpen(set){if(!pmCan())return tnHome();pmSet=set?.words?.length?set:null;const l=pmSet?pmSet.words.map(w=>w.th):MORE.tones.mirror;pmWord=pmSet?pmSet.first||l[0]:l.includes(pmWord)?pmWord:l[0];pmMine=null;
+ sheet('pitch','See your own voice',`<div id="mirror"><p class="lead">Pick a word, say it, and see the line your voice makes beside the usual shape of its tone. It’s a mirror, not a test, so there are no marks.</p><p class="hint">The microphone is on only while the button is red. Your voice isn’t recorded, saved or sent anywhere: it’s turned into a line on this device, then forgotten.</p><div class="tn-pick">${l.map(th=>{const w=pmW(th);return `<button data-act="pitch-word" data-th="${esc(th)}">${esc(w.rom)}<small>${esc(w.en)}</small></button>`}).join('')}</div><h3 id="pmh"></h3><div id="plot"></div><p class="tn-key"><span class="a">Usual shape</span><span class="b">You</span></p><div class="row2"><button data-act="pitch-hear">Hear it</button><button data-act="pitch-rec"></button></div><p id="pms" role="status"></p><details><summary>How to read this</summary><p>Your voice vibrates many times a second. The faster it goes, the higher it sounds, and the higher the line. The picture is centred on your own voice, so deep and high voices look alike.</p><p>Mid, low and high tones are partly about how high a word is beside its neighbours, which one word can’t show. For those, look at the shape and trust your ear for the height.</p><p>Hold the word a little longer than usual, close to the microphone, somewhere quiet.</p></details></div><button class="soft wide" data-act="${pmSet?.back||'tones'}">Back</button>`);pmPaint()}
 function pmPlot(){const W=600,H=220,c=[...pmHist].sort((a,b)=>a-b)[pmHist.length>>1];let me='';
  if(pmMine){const own=pmMine.reduce((a,p)=>a+p.y,0)/pmMine.length,mid=Math.abs(own-c)>5?own:c;me=`<path class="mine" d="M${pmMine.map(p=>`${(50+p.x*500).toFixed(1)},${Math.max(8,Math.min(H-8,H/2-(p.y-mid)*15)).toFixed(1)}`).join('L')}"/>`}
- const w=tnWord(pmWord);return `<svg class="tn-mirror" viewBox="0 0 ${W} ${H}" role="img" aria-label="The shape of the ${tnName(w.t).toLowerCase()} tone${me?', with the line of your voice':''}"><path class="model" transform="translate(42 17)" d="${tnPath(w.t,516,186)}"/>${me}<text x="10" y="24">higher</text><text x="10" y="${H-10}">lower</text></svg>`}
-function pmPaint(){if(!$('#mirror'))return;const w=tnWord(pmWord),b=$('[data-act=pitch-rec]');$('#pmh').textContent=`${w.rom}: ${tnName(w.t).toLowerCase()}. It ${tnDoes(w.t)}.`;$('#plot').innerHTML=pmPlot();document.querySelectorAll('.tn-pick button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.th===pmWord));
+ const w=pmW(pmWord);return `<svg class="tn-mirror" viewBox="0 0 ${W} ${H}" role="img" aria-label="The shape of the ${tnName(w.t).toLowerCase()} tone${me?', with the line of your voice':''}"><path class="model" transform="translate(42 17)" d="${tnPath(w.t,516,186)}"/>${me}<text x="10" y="24">higher</text><text x="10" y="${H-10}">lower</text></svg>`}
+function pmPaint(){if(!$('#mirror'))return;const w=pmW(pmWord),b=$('[data-act=pitch-rec]');$('#pmh').textContent=`${w.rom}: ${tnName(w.t).toLowerCase()}. It ${tnDoes(w.t)}.`;$('#plot').innerHTML=pmPlot();document.querySelectorAll('.tn-pick button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.th===pmWord));
  b.textContent=pm?pm.id?'Listening. Say it now':'Starting…':'Say it';b.classList.toggle('rec',!!pm?.id);b.setAttribute('aria-pressed',!!pm?.id);$('[data-act=pitch-hear]').hidden=!tnPass(tnVoice())}
 const pmSay=t=>{const e=$('#pms');if(e)e.textContent=t};
 const PM_WHY={NotFoundError:'No microphone was found on this device. You can still listen and compare the shapes.',NotReadableError:'Another app may be using the microphone. Close it, then press Say it again.',NotAllowedError:wd('The microphone isn’t allowed on this page, so there’s nothing to draw. If you change your mind, allow it in your browser’s settings for this page. If you’ve just allowed it, press Say it again.','The microphone is off for this app, so there’s nothing to draw. You can turn it on in your phone’s settings, then press Say it again.')};
@@ -1938,11 +1943,12 @@ function ttWalk(v,c,note){
 const ttWords=v=>Array.isArray(v)&&v.length>0&&v.some(Array.isArray)&&v.every(x=>Array.isArray(x)?isThai(x[0])&&isRom(x[1]):typeof x==='string'&&!/[\p{L}\p{M}]/u.test(x));
 const ttJoin=(l,k)=>l.map(x=>Array.isArray(x)?(k?' ':'')+x[k]:k?x:' ').join('').trim();
 const ttTop=k=>k==='quests'?'Grammar Quests':k==='exchanges'?'People in the background':k==='easy'||k==='begin'?'Easy conversations':k==='patternLines'?'How sentences work':k==='chapters'?'Stories to read':k==='ex'?'An example sentence':(FEATS.find(f=>f.id===k)||FEATS.find(f=>k.startsWith(f.id)||f.id.slice(0,5)===k.slice(0,5)))?.title||'Extra practice';
-const TT_SKIP=new Set(['checked','fixes','alike','pairCheck','tutorAsk','patterns']);
+const TT_SKIP=new Set(['checked','fixes','alike','pairCheck','tutorAsk','patterns','tales']);
 const wordAt=w=>w.mine?'A word you saved':w.set?`Everyday words: ${w.set}`:w.isNew?`Words to meet ${placeAt(w.place)}`:'Starter words';
 // Map of Thai -> {th,rom,en,at,say,w,n}. n: 0 marked “Not checked yet” in the game, 1 said by people in the stories, 2 word lists, 3 meanings of tapped words
 function ttLines(){const m=new Map(),add=(l,n)=>{const th=String(l.th).trim();if(!th||checked(th))return;const o=m.get(th);if(!o)m.set(th,{...l,th,n});else if(n<o.n)m.set(th,{...l,th,n,w:o.w??l.w,say:l.say??o.say});else{o.w??=l.w;o.say??=l.say}};
  for(const x of MORE.tutorAsk||[])add({at:'A question from the people making the game',...x},0);
+ for(const b of Object.values(MORE.tales?.books||{}))for(const l of [b.title,...b.pages.flat()])add({th:l[0],rom:l[1],en:l[2],at:`Tales: ${b.title[2]}`},0);
  for(const k of new Set(['easy','begin',...Object.keys(MORE)]))if(!TT_SKIP.has(k)&&MORE[k])ttWalk(MORE[k],{top:ttTop(k),at:ttTop(k)},(l,s)=>add(l,s?3:0));
  const core={TALKS,QUESTS,STORIES,AREAS,HOME_LINE,FAULTS,SPOTS,LOST,HAGGLE,THINK};
  for(const k of TT_CORE){const top={TALKS:'Conversation',QUESTS:'Farm story',STORIES:'Story',HAGGLE:'Shopping',THINK:'Shopping',FAULTS:'What’s broken?',SPOTS:'Where is it?',LOST:'Where is it?'}[k]||'Home screen';ttWalk(core[k],{top,at:top},l=>add(l,1))}
@@ -5590,7 +5596,7 @@ Object.assign(EXTRA,{'gate-policy':gateRead,'gate-back':()=>gateBack?.(),'age-ye
 const POLICY=(app,o)=>app?[
  ['The short version',['Your progress stays on your phone. There is no account and no sign-in.','Some parts of the app use AI. What you write in them is sent away, but only after you agree.','There are no adverts, and nothing counts or follows what you do.','You can delete everything on your phone from the Menu.']],
  ['Who runs this app',`Yak Rian is run by ${o.name}. For anything about your privacy, write to ${o.contact}. This policy starts on ${o.date}.`],
- ['What is kept on your phone',['Your progress: words and symbols you’ve met, when to review them, coins, stories, quests and the days you practised.','Your settings: your speaking and reading levels, whether you speak as a man or a woman does in Thai, the voice and its speed, and how the pictures look.','What you write: your own situations, your partner’s name in the family story if you give one, notes about your weekly mission, and questions you save for your tutor.','What comes out of your conversations: corrections, words you add, and notes for the report for your teacher. A conversation you haven’t finished is kept for a day.','The things you paint for your home.','Your answers about your age and about using AI.'],'None of this is sent to us. Your phone’s own backup, such as iCloud or Google, may include it. That is between you and Apple or Google.','A situation marked “Don’t save this one” is never stored. It’s gone when you close the app.'],
+ ['What is kept on your phone',['Your progress: words and symbols you’ve met, when to review them, coins, stories, quests, your place in each storybook and the days you practised.','Your settings: your speaking and reading levels, whether you speak as a man or a woman does in Thai, the voice and its speed, and how the pictures look.','What you write: your own situations, your partner’s name in the family story if you give one, notes about your weekly mission, and questions you save for your tutor.','What comes out of your conversations: corrections, words you add, and notes for the report for your teacher. A conversation you haven’t finished is kept for a day.','The things you paint for your home.','Your answers about your age and about using AI.'],'None of this is sent to us. Your phone’s own backup, such as iCloud or Google, may include it. That is between you and Apple or Google.','A situation marked “Don’t save this one” is never stored. It’s gone when you close the app.'],
  ['What is sent to the AI','These parts of the app use AI: conversations with the characters, help and feedback on them, your own situations, suggestions in Tell it again, the report for your teacher, the meaning of some words you tap, and a second look at some answers in Grammar Quests.','Before the first one, the app asks you to agree. If you choose Not now, nothing is sent. If you agree, this is sent when you use one of them:',['what you write in that activity, and the conversation so far','your speaking and reading levels, and whether you speak as a man or a woman does','words you know or are learning, and corrections you’ve had before','your partner’s name, in conversations in the family story, if you gave one','notes on your earlier conversations, when you ask for a report for your teacher'],'The app never asks for your own name, your email address, your phone number or where you are, and doesn’t send them. Please don’t write private details, such as card numbers or ID numbers.'],
  ['Where it goes',`It goes over the internet, encrypted, to our server at ${o.host}, in ${o.where}. Our server passes it to Anthropic, the company in the United States whose AI writes the reply. The reply comes back the same way. As with any request on the internet, our server also sees your internet address (IP address).`,'Nothing you write is sold, or shared with anybody for advertising.'],
  ['How long it is kept',[`On your phone: until you delete it, or delete the app.`,`On our server: ${o.keepServer}.`,`At Anthropic: ${o.keepAI}.`,`Reports you send about a reply: ${o.keepReports}.`]],
@@ -5603,9 +5609,9 @@ const POLICY=(app,o)=>app?[
 ]:[
  ['The short version',['Your progress is kept in this browser, and with your Claude account if online saving works for you.','Some parts of the game use Claude, an AI made by Anthropic. What you write in them is sent, but only after you agree.','There are no adverts, and nothing counts or follows what you do.','You can delete it all from the Menu.']],
  ['Who runs this game','This version is a personal project, shared as a page on claude.ai. For anything about it, ask the person who sent you the link. Claude.ai itself is run by Anthropic, and its own privacy policy applies to your account.'],
- ['What is kept',['Your progress: words and symbols you’ve met, when to review them, coins, stories, quests and the days you practised.','Your settings: your speaking and reading levels, whether you speak as a man or a woman does in Thai, the voice and its speed, and how the pictures look.','What you write: your own situations, your partner’s name in the family story if you give one, notes about your weekly mission, and questions you save for your tutor.','What comes out of your conversations: corrections, words you add, and notes for the report for your teacher. A conversation you haven’t finished is kept for a day.','The things you paint for your home, and any recording you add of a friend reading.','Your answers about your age and about using AI.'],'It’s kept in this browser. If you’re signed in and online saving works, a copy is also kept with your account, so that you can carry on elsewhere. Unfinished conversations, notes about missions and recordings you add are never in that copy.','A situation marked “Don’t save this one” is never stored. It’s gone when you close the game.'],
+ ['What is kept',['Your progress: words and symbols you’ve met, when to review them, coins, stories, quests, your place in each storybook and the days you practised.','Your settings: your speaking and reading levels, whether you speak as a man or a woman does in Thai, the voice and its speed, and how the pictures look.','What you write: your own situations, your partner’s name in the family story if you give one, notes about your weekly mission, and questions you save for your tutor.','What comes out of your conversations: corrections, words you add, and notes for the report for your teacher. A conversation you haven’t finished is kept for a day.','The things you paint for your home, and any recording you add of a friend reading.','Your answers about your age and about using AI.'],'It’s kept in this browser. If you’re signed in and online saving works, a copy is also kept with your account, so that you can carry on elsewhere. Unfinished conversations, notes about missions and recordings you add are never in that copy.','A situation marked “Don’t save this one” is never stored. It’s gone when you close the game.'],
  ['What is sent to Claude','These parts of the game use Claude: conversations with the characters, help and feedback on them, your own situations, suggestions in Tell it again, the report for your teacher, the meaning of some words you tap, and a second look at some answers in Grammar Quests.','Before the first one, the game asks you to agree. If you choose Not now, nothing is sent. If you agree, this is sent when you use one of them:',['what you write or say in that activity, and the conversation so far','your speaking and reading levels, and whether you speak as a man or a woman does','words you know or are learning, and corrections you’ve had before','your partner’s name, in conversations in the family story, if you gave one','notes on your earlier conversations, when you ask for a report for your teacher'],'It goes to Anthropic through your own Claude account, and counts towards your use of it. How long Anthropic keeps it depends on your account and its settings. The game can’t see or change that. Please don’t write private details, such as card numbers or ID numbers.'],
- ['Voices and the microphone','Thai is read aloud by your device’s voice or by Claude’s voice. Claude’s voice receives the Thai line it has to say. Some devices’ voices work over the internet too, so their makers may receive the line.','When you speak to write an answer, the sound goes to Claude’s listening, after you’ve agreed to use the AI, or to the listening in your browser, which may send it to the browser’s maker. You can always type instead.','Seeing your tones and hearing yourself happen on your device. That sound isn’t saved and isn’t sent anywhere.'],
+ ['Voices and the microphone','Thai is read aloud by your device’s voice or by Claude’s voice. Claude’s voice receives the Thai line it has to say. Some devices’ voices work over the internet too, so their makers may receive the line.','When you speak to write an answer, or to check which words come through, the sound goes to Claude’s listening, after you’ve agreed to use the AI, or to the listening in your browser, which may send it to the browser’s maker. You can always type instead.','Seeing your tones and hearing yourself happen on your device. That sound isn’t saved and isn’t sent anywhere.'],
  ['What friends can see','If you join a shared week, the number of days you practised is saved for everybody who can open this game. If you share a voice note, everybody who can open this game can hear it. It’s hidden after 14 days, and the recording is deleted the next time you open your voice notes. You can leave, or take a note down, at any time. Nothing else is shared with other players.'],
  ['When you report a reply','There is nowhere to send a report from this page. “Report this reply” lets you copy it, and the game sends nothing.'],
  ['How to delete your data',['Open the Menu, then Delete my data. It removes what is kept in this browser, the copy with your account, your place in a shared week and your voice note.','If you’ve played on another device, delete it there as well, or its copy will be saved again.','What was sent to Claude is deleted by Anthropic under its own rules, not from here.','To stop anything more being sent: open the Menu, then Use of AI, and turn it off.']],
@@ -5613,6 +5619,333 @@ const POLICY=(app,o)=>app?[
  ['Changes','If the game starts to send something new to Claude, it will ask you again first.']
 ];
 const policyHtml=(app,o,h='h3')=>POLICY(app,o).map(([t,...l])=>`<${h}>${esc(t)}</${h}>${l.map(x=>Array.isArray(x)?`<ul>${x.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:`<p>${esc(x)}</p>`).join('')}`).join('');
+/* ---------- the Tales tab: a shelf of read-aloud storybooks, and the book that opens from it (src/77 plays it, src/78 is the practice panel) ---------- */
+// The list of stories and their words are in data/tales.js. Saved: keep('tales'), with at_<id> (the page reached) and done_<id> (read to the end).
+let tl=null; // the book that is open: {id, book, player}
+
+/* drawings for the stories still to come: simple shapes, 160 × 90, shown greyed */
+const tlR=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`, tlC=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,
+ tlE=(x,y,rx,ry,f)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}"/>`, tlP=(d,f)=>`<path d="${d}" fill="${f}"/>`, tlL=(d,c,w=2)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const tlSky=(f,g,gy=66)=>tlR(0,0,160,90,f)+tlR(0,gy,160,90-gy,g), tlWater=y=>tlR(0,y,160,90-y,'#3f8fb0')+tlL(`M10 ${y+8}q6-4 12 0t12 0M96 ${y+14}q6-4 12 0t12 0`,'#cfeaf2'),
+ tlMoon=(x,y)=>tlC(x,y,11,'#fbeeb4'), tlStars=()=>[[18,14],[42,8],[70,20],[98,10],[140,30],[30,32]].map(([x,y])=>tlC(x,y,1.3,'#fff6d0')).join(''),
+ tlBody=(x,y,f,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${tlC(0,-22,6,f)+tlP('M-8 0q0-17 8-17t8 17z',f)}</g>`,
+ tlPalm=(x,y)=>tlL(`M${x} ${y}q3-18-1-32`,'#7a5a34',4)+tlL(`M${x-1} ${y-32}q-14-6-20 6M${x-1} ${y-32}q14-8 22 4M${x-1} ${y-32}q-8-14-18-8M${x-1} ${y-32}q8-14 18-6`,'#3f7d45',4),
+ tlHouse=(x,y,f='#8a5a36')=>tlL(`M${x+4} ${y}v-14M${x+36} ${y}v-14`,'#5c3d24',3)+tlR(x,y-34,40,20,f)+tlP(`M${x-6} ${y-32}L${x+20} ${y-52}L${x+46} ${y-32}z`,'#a8432f')+tlR(x+15,y-28,10,14,'#f4d98a'),
+ tlFish=(x,y,f,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${tlE(0,0,18,9,f)+tlP('M14 0l14-10v20z',f)+tlC(-9,-2,1.8,'#222')}</g>`,
+ tlLamp=(x,y,f='#f0a53a')=>tlC(x,y,14,'#ffe9a855')+tlR(x-6,y-9,12,18,f,5)+tlR(x-4,y-12,8,3,'#7a3d22'),
+ tlCloud=(x,y,f='#f3f1ee')=>tlE(x,y,20,9,f)+tlC(x-6,y-6,9,f)+tlC(x+8,y-4,7,f), tlWave=(y,f)=>tlP(`M0 ${y}q20-12 40 0t40 0t40 0t40 0V90H0z`,f),
+ tlTemple=(x,y)=>tlR(x-22,y-16,44,16,'#e9c56a')+tlP(`M${x-30} ${y-14}L${x} ${y-40}L${x+30} ${y-14}z`,'#b3432c')+tlL(`M${x} ${y-40}v-14`,'#e9a92f',3);
+const TL_ART={
+ '1A3':()=>tlSky('#2b3763','#2f4a38')+tlStars()+tlMoon(130,20)+tlHouse(44,76),
+ '1B1':()=>tlSky('#9fd3e0','#7fae55',60)+tlP('M50 66a30 26 0 0 1 60 0z','#7a4f2c')+tlE(80,70,15,10,'#4f9a4a')+tlC(73,60,5,'#4f9a4a')+tlC(87,60,5,'#4f9a4a')+tlC(73,59,2,'#222')+tlC(87,59,2,'#222'),
+ '1B3':()=>tlSky('#f6dfae','#a87d4a')+tlBody(52,76,'#7d4a6a',1.6)+[0,1,2,3].map(i=>tlL(`M${90+i*16} 76v-18`,'#3f7d45',3)+tlE(90+i*16,56,6,4,'#6aa84f')).join(''),
+ '1C3':()=>tlSky('#231f33','#3a2f2a')+[[10,44],[122,36]].map(([x,y])=>tlR(x,y,28,66-y,'#14111f')).join('')+tlC(80,58,22,'#f0a53a55')+tlR(77,60,6,14,'#efe6cf')+tlE(80,56,3,5,'#ffcf4a')+tlBody(52,78,'#0f0c16')+tlBody(110,78,'#0f0c16'),
+ '2A2':()=>tlSky('#f4c99a','#6f9c50',56)+tlWater(66)+tlE(62,50,24,18,'#8d93a3')+tlC(88,42,14,'#8d93a3')+tlL('M98 46q14 4 12 22','#8d93a3',7)+tlE(84,44,6,10,'#a9aebc')+tlC(94,38,1.8,'#222')+tlR(46,60,8,12,'#8d93a3')+tlR(70,60,8,12,'#8d93a3'),
+ '2A3':()=>tlSky('#2e2a55','#24402f')+tlStars()+tlLamp(96,30)+tlLamp(126,48,'#e2683c')+tlBody(48,78,'#c9556a',1.3)+tlL('M56 56L90 34','#e8d9b0',1),
+ '2B1':()=>tlSky('#bfe3ee','#d9bd82',58)+tlWater(70)+tlFish(82,62,'#7aa3b8',1.4)+tlBody(32,70,'#7a4a2c')+tlBody(134,70,'#2f6b63'),
+ '2B2':()=>tlSky('#4a4a7a','#4a4a7a')+tlCloud(36,66)+tlCloud(118,70)+tlBody(46,62,'#e9c56a',1.3)+tlC(62,30,6,'#bff3ff')+tlBody(118,66,'#3f7d5a',1.6)+tlL('M106 30l-12 14h10l-12 16','#ffe34d',3),
+ '2B3':()=>tlSky('#9aa9b8','#8a6a3e',62)+tlCloud(40,22,'#c9d1da')+tlE(84,66,28,18,'#7d8f3f')+tlC(72,48,7,'#7d8f3f')+tlC(96,48,7,'#7d8f3f')+tlC(72,47,2.5,'#222')+tlC(96,47,2.5,'#222')+tlP('M74 38l4-10 6 7 6-7 4 10z','#e9b92f')+tlL('M122 14l-4 10M134 20l-4 10M20 40l-4 10','#4d86b8'),
+ '2C2':()=>tlSky('#252f55','#3a3f47')+tlStars()+tlR(30,30,104,38,'#d8603c',8)+[0,1,2,3].map(i=>tlR(38+i*23,38,17,14,'#f8e7a6',2)).join('')+tlC(52,70,8,'#151515')+tlC(112,70,8,'#151515')+tlR(136,58,16,16,'#3d7a5c',3),
+ '2C3':()=>tlSky('#f2d7a0','#8c5a3a')+tlTemple(116,66)+tlR(20,50,54,24,'#a8432f')+tlP('M14 52L47 34L80 52z','#e9a92f')+tlP('M48 62q10-16 20-6-10 16-20 6z','#f6cf3a'),
+ '3A1':()=>tlSky('#a9d8e8','#4f8fa8',62)+tlWave(70,'#3f7f9a')+tlP('M36 68q8-30 34-24l10-22 22 4-6 12-12-2-4 14q26 0 30 20-22-6-40 4-18 8-34-6z','#8a3d6a')+tlC(92,28,2,'#fff'),
+ '3A3':()=>tlSky('#1f2547','#232c3a')+tlStars()+tlMoon(26,22)+['#e2574c','#f0a53a','#f3d34a','#5aa85a','#4d86b8','#8a5aa8'].map((c,i)=>tlL(`M${34+i*4} 84Q90 ${8+i*8} ${152-i*4} 66`,c,4)).join(''),
+ '3B2':()=>tlSky('#c6e3d0','#3f7f6a',48)+tlWater(58)+tlP('M26 66q30-18 74-6l44 2-40 10q-44 12-78-6z','#4a7a3a')+tlL('M100 63l6 5 6-5 6 5 6-5 6 4','#fff',2)+tlC(52,56,4,'#4a7a3a')+tlC(52,55,1.6,'#222'),
+ '3C1':()=>tlSky('#f7e0b0','#b98a5a')+[18,92].map((x,i)=>tlR(x,44,50,30,'#8a5a36')+tlP(`M${x-4} 46l29-18 29 18z`,i?'#2f7d6b':'#c4452f')+[0,1,2].map(j=>tlE(x+12+j*13,44,6,4.5,'#f3c13a')).join('')).join(''),
+ '3C3':()=>tlSky('#f6cf8a','#d9a83a',52)+tlC(128,30,11,'#f08a3a')+tlPalm(26,58)+[0,1,2,3,4,5,6,7,8].map(i=>tlL(`M${14+i*16} 86q2-14 8-18`,'#8a6a1e',2.5)).join('')+tlBody(80,76,'#3d5a7a',1.2),
+ '4A1':()=>tlSky('#4a5a80','#2f4f66',54)+tlWave(62,'#2f5f7a')+tlP('M40 66h56l-10 12H52z','#7a4a2c')+tlL('M68 66V36','#5c3d24',3)+tlP('M70 38l22 20H70z','#f2e6c8')+tlBody(128,70,'#6a2f5a',2.2),
+ '4A3':()=>tlSky('#f3c9b0','#3f7a8a',56)+[104,124,142].map((x,i)=>tlR(x,30+i*6,14,30-i*6,'#6a6f8a')).join('')+tlL('M10 78q14-30 30-6t32-6q6-26 22-32','#3f9a6a',10)+tlP('M88 36l18-10-6 16z','#e9b92f')+tlC(96,34,2,'#222'),
+ '4B1':()=>tlSky('#1c2238','#1f3a3a',60)+tlMoon(128,20)+tlWater(70)+tlHouse(20,70,'#5a4434')+tlP('M104 70q-4-34 8-34t10 34z','#dfe6ee')+tlC(112,36,6,'#dfe6ee')+tlP('M105 36q7-12 14 0l2 16-5-12h-8l-5 12z','#14141c'),
+ '4B3':()=>tlSky('#f4dcae','#a8432f',64)+tlBody(58,70,'#2f6b63',1.8)+tlBody(116,66,'#e9a92f',1.5)+tlC(116,30,4,'#e9a92f')+tlC(34,22,7,'#fff')+tlL('M31 21q3 3 6 0','#333',1.5),
+ '4C1':()=>tlSky('#f3c6a6','#4d86a0',54)+tlWater(62)+tlP('M26 64h72l-10 12H38z','#8a3d2f')+tlR(42,50,38,14,'#e9d9b0',3)+tlR(108,24,36,24,'#fffaf0',2)+tlL('M108 25l18 14 18-14','#b3432c',1.6)+tlP('M126 42q-7-5-3-8t3 1q0-4 3-1t-3 8z','#d2455a'),
+ '4C3':()=>tlSky('#efd9bd','#9a6a44',62)+tlE(80,66,46,12,'#7a4a2c')+[56,80,104].map(x=>tlE(x,63,9,3.5,'#fff')+tlE(x,61,5,2.5,'#e2913a')).join('')+tlBody(24,72,'#3d5a7a',1.5)+tlBody(136,72,'#7d4a6a',1.5)+tlBody(80,52,'#2f6b63'),
+ '5A1':()=>tlSky('#f0a860','#5a3320',70)+tlP('M20 70V20q20 14 0 50M140 70V20q-20 14 0 50','#7a2118')+tlR(52,44,56,30,'#fff6e0',3)+tlL('M80 46v26M58 52h16M58 58h16M86 52h16','#7a5a3a',1.5)+tlL('M96 40q10-20 22-12t-2 16','#222',2),
+ '5A3':()=>tlSky('#cfe3c8','#7a9a5a',64)+tlP('M0 64L40 24 66 52 100 16 160 64z','#8fa9c0')+tlE(78,62,22,14,'#d8603c')+tlC(102,46,11,'#e9b92f')+tlL('M58 60q-18-4-14-28','#3f9a6a',6)+tlP('M68 54l-14-22 26 14z','#8a5aa8')+tlL('M70 74v8M90 74v8','#d8603c',4)+tlC(105,44,2,'#222'),
+ '5B1':()=>tlSky('#e9c98a','#8c5a3a',66)+tlTemple(80,66)+tlBody(32,76,'#2f4f7a',1.4)+tlBody(128,76,'#8a2f2a',1.4)+tlBody(80,80,'#d2455a',1.2)+tlL('M22 60l-10-24M138 60l10-24','#ddd',2.5),
+ '5B2':()=>tlSky('#d9885a','#3a2620',68)+tlC(80,38,30,'#f6cf8a')+tlBody(80,76,'#1f1412',2.2)+tlP('M58 76q22-20 44 0z','#1f1412')+[[28,50],[36,62],[132,44],[122,60]].map(([x,y])=>tlC(x,y,4,'#fff3e0')).join(''),
+ '5C1':()=>tlSky('#3a3252','#5a3d2a',62)+tlMoon(128,22)+tlR(36,56,56,20,'#fffaf0',2)+tlL('M64 58v16M42 62h16M42 68h16M70 62h16','#7a5a3a',1.5)+tlL('M96 70l20-30','#8a3d2f',3)+tlLamp(24,48),
+ '5C2':()=>tlSky('#181d33','#2a2d36',60)+tlStars()+[[8,26],[36,38],[126,22]].map(([x,y])=>tlR(x,y,24,60-y,'#2c3354')+tlR(x+6,y+8,5,5,'#f3d34a')).join('')+tlP('M48 70v-10l14-4 8-12h30l10 12 12 4v10z','#d9579a')+tlC(66,72,7,'#111')+tlC(108,72,7,'#111')+tlC(120,62,3,'#fff1b0')};
+
+const tlArt=id=>`<svg viewBox="0 0 160 90" aria-hidden="true">${TL_ART[id]?.()||tlSky('#ddd','#bbb')}</svg>`;
+const tlStatus=id=>{const k=keep('tales'),at=k['at_'+id]||0;return at?`Carry on at page ${at}`:k['done_'+id]?'Read. Open it again':'Ready to read'};
+function talesPage(){const head='<h2 class="pg">Tales</h2><p class="secsub">Picture stories to read aloud, for your pronunciation and fluency.</p>';
+ if(!self.MORE){more().catch(()=>toast('The stories didn’t load. Check your connection.'));return `${head}<p class="secsub">Fetching the books…</p>`}
+ const {shelf,books}=MORE.tales,card=([id,,title])=>{const b=books[id];return b?`<li><button data-act="tale-open" data-id="${id}"><span class="tale-pic"><img src="${b.art}cover.webp" width="800" height="450" alt=""></span><strong>${esc(title)}</strong><small>${tlStatus(id)}</small></button></li>`
+  :`<li class="soon"><div><span class="tale-pic">${tlArt(id)}<em>Coming soon</em></span><strong>${esc(title)}</strong></div></li>`};
+ return head+SPEAKS.map((s,i)=>{const l=shelf.filter(x=>x[1]===i+1);return l.length?`<h3 class="pgh">${s.n}${spLevel()===i+1?' <small class="tale-you">your level</small>':''}</h3><ul class="tales">${l.map(card).join('')}</ul>`:''}).join('')}
+
+/* the open book: a full-screen dialog of its own, so the practice panel can open over it */
+function tlOpen(id){const book=MORE.tales.books[id];if(!book||tl)return;hush();
+ const d=document.createElement('dialog');d.id='tale';d.setAttribute('aria-label',book.title[2]);
+ d.innerHTML=`<div class="tale-view" tabindex="-1"><canvas role="img"></canvas><p class="tale-wait" role="status">Mixing the paints…</p>
+  <div class="tale-bar"><button data-tale="prev" aria-label="Previous page">‹</button><button data-tale="next" aria-label="Next page">›</button><button data-tale="en">English</button><button data-tale="again">Replay page</button></div>
+  <button class="tale-help" data-tale="help" data-act="tale-help" hidden>Practise</button><button class="tale-x" data-act="tale-close" aria-label="Close the story">✕</button></div>`;
+ document.body.append(d);d.showModal();d.querySelector('.tale-view').focus({preventScroll:true});
+ const me=tl={id,book,d},saved=keep('tales')['at_'+id]||0;
+ me.player=tlPlayer(d,book,saved,i=>{const last=book.pages.length,at=i===last?0:i,k=keep('tales');
+  if((k['at_'+id]||0)!==at||i===last&&!k['done_'+id])setKeep('tales',{['at_'+id]:at,...i===last&&{['done_'+id]:1}})});
+ me.player.job.then(()=>d.querySelector('.tale-wait')?.remove()).catch(()=>{const w=d.querySelector('.tale-wait');if(w)w.innerHTML='A picture didn’t load. <button class="go" data-act="tale-again">Try again</button>'});
+ d.addEventListener('close',()=>{if(tl!==me)return;tl=null;me.player.stop();d.remove();hush();
+  try{window.screen.orientation?.unlock?.();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch{}render();$(`[data-act="tale-open"][data-id="${id}"]`)?.focus({preventScroll:true})})}
+Object.assign(EXTRA,{'tale-open':b=>tlOpen(b.dataset.id),'tale-close':()=>tl?.d.close(),'tale-again':()=>{const id=tl.id;tl.d.close();setTimeout(()=>tlOpen(id),50)}});
+// A line as the reader sees it: Thai letters for each word they can read (the same rule as Stories to read), romanised otherwise. Thai puts no space between the words of a phrase.
+function tlShown(l){const th=l[3].split(' ');let i=0;
+ return l[1].split(/(\p{L}[\p{L}\p{M}-]*)/u).map((p,n,a)=>{if(n%2){const w=th[i++];return inThai(w)?w:p}
+  // Thai uses no commas or full stops, and puts no space between the words of a phrase: between two words both in Thai, only the Thai line's own space is kept
+  if(i&&inThai(th[i-1])){if(i<th.length&&inThai(th[i]))return tlSpaced(l[0],th,i)?' ':'';return p.replace(/^[.,]/,'')}return p}).join('')}
+// Is there a space in the Thai line before its i-th word?
+function tlSpaced(line,th,i){let at=0;for(let k=0;k<i;k++)at=line.indexOf(th[k],at)+th[k].length;return line.indexOf(th[i],at)>at}
+/* ---------- the Tales player: a storybook painted on a canvas. Ported from trials/storybook/play.js, whose look was approved: don't restyle it ---------- */
+/* Positions are in the background pictures' own pixels (2200 × 1228); x = centre, b = foot, h = height. Each page paints itself, then lives.
+   Pages are joined by: a trot (the world slides past), dusk washing over, a push into the mud, a splash. The pages' staging below belongs to story 1A2;
+   a second story will need its own, so move PAGES, PIECES and LINED beside its words then. */
+const tlSideways=matchMedia('(orientation:portrait) and (max-width:700px)');
+const tlFull=el=>{try{if(!document.fullscreenElement)el.requestFullscreen?.().then(()=>window.screen.orientation?.lock?.('landscape')).catch(()=>{})}catch{}};
+// The order each outlined picture paints itself in comes with the pictures, and is fetched with them
+let tlSeedJob;const tlSeeds=art=>tlSeedJob??=new Promise((ok,no)=>{const s=document.createElement('script');s.src=art+'seeds.js';s.onload=ok;s.onerror=()=>{tlSeedJob=null;s.remove();no(new Error('seeds'))};document.head.append(s)});
+/* root: the dialog. book: MORE.tales.books[id]. at: the page to open on. onPage(i): told whenever the page changes */
+function tlPlayer(root,book,at,onPage){
+const view=root.querySelector('.tale-view'),c=view.querySelector('canvas'),x=c.getContext('2d'),bar=view.querySelector('.tale-bar'),btn=n=>view.querySelector(`[data-tale="${n}"]`);
+const W=2200,H=1228,PAPER='#faf1e8',INK='#33251c',FONT='Mali, cursive',A={},still=matchMedia('(prefers-reduced-motion:reduce)').matches||!!S.set.still;
+const PIECES=['plate-morning','plate-pond','plate-road','plate-dusk','plate-evening','calf','calf-blink','calf-lie','calf-call','calf-mud','calf-walk','calf-walk2','mother-in-mud','mum-happy','mud-pool','palm','grass1','grass2','grass3','grass4','duck','frog','dog','hen','house'];
+const LINED=['calf','mother-in-mud','duck','frog','dog','hen','house','mum-happy'];
+const made=[],make=(w,h)=>{const e=document.createElement('canvas');e.width=Math.round(w);e.height=Math.round(h);made.push(e);return e};
+const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>{v=clamp(v);return v*v*(3-2*v)},lerp=(a,b,u)=>a+(b-a)*u,now=()=>performance.now()/1000;
+let rand=7;const R=()=>(rand=(rand*16807)%2147483647)/2147483647;
+
+/* ---------- the pages ---------- */
+/* mum: where she hides. calf: where the calf ends up. who: the animal (sketched, then coloured). */
+const PAGES=[
+ {cover:true,plate:'morning',palms:1,time:'day'},
+ {plate:'morning',palms:1,time:'day',mum:{x:540,b:822,w:290},calf:{p:'calf',x:1485,b:1100,h:560},draw:['mum','calf'],at:[8.3,9.3]},
+ {plate:'pond',time:'day',mum:{x:1760,b:730,w:150},calf:{p:'calf',x:1690,b:1105,h:500},who:{n:'duck',x:720,b:1045,h:360,float:1},at:[.3,2.7,3.9],enter:'trot'},
+ {plate:'pond',time:'day',mum:{x:1230,b:725,w:150},calf:{p:'calf',x:1610,b:1110,h:500},house:{x:1850,b:780,h:300},who:{n:'frog',x:620,b:1085,h:370},at:[.3,2.7,3.9],enter:'trot'},
+ {plate:'morning',palms:1,time:'day',mum:{x:1230,b:725,w:150},calf:{p:'calf',x:1690,b:1115,h:520},house:{x:700,b:1045,h:590,sketch:1},who:{n:'dog',x:760,b:1110,h:300},at:[.3,2.7,3.9],enter:'trot'},
+ {plate:'road',palms:1,time:'day',mum:{x:420,b:735,w:150},calf:{p:'calf',x:1660,b:1115,h:520},who:{n:'hen',x:660,b:1105,h:500},at:[.3,2.7,3.9],enter:'trot'},
+ {plate:'dusk',palms:1,time:'dusk',mum:{x:560,b:822,w:250},calf:{p:'calf-lie',x:1420,b:1115,h:440},at:[2.6,4.2],enter:'wash'},
+ {plate:'dusk',palms:1,time:'dusk',mum:{x:560,b:822,w:250},calf:{p:'calf-call',x:1480,b:1110,h:560},call:1,at:[.8,3.4],enter:'hop'},
+ {plate:'evening',palms:1,time:'eve',mum:{x:760,b:955,w:720,happy:1},calf:{p:'calf-call',x:1660,b:1115,h:540},at:[2,4.2],enter:'push'},
+ {plate:'evening',palms:1,time:'eve',mum:{x:720,b:1010,w:720,happy:1},calf:{p:'calf-mud',x:1450,b:1045,h:560},roll:1,at:[1.6],enter:'splash'}];
+const LINES=i=>i?book.pages[i-1]:[book.title];
+const TINT={day:null,dusk:'rgba(45,45,105,.34)',eve:'rgba(235,130,50,.17)'};
+
+/* ---------- pictures, tinted to the time of day ---------- */
+const tints={};
+function pic(n,time){const i=A[n];if(!TINT[time])return i;const k=n+time;if(!tints[k]){const o=make(i.width,i.height),g=o.getContext('2d');g.drawImage(i,0,0);g.globalCompositeOperation='source-atop';g.fillStyle=TINT[time];g.fillRect(0,0,o.width,o.height);tints[k]=o}return tints[k]}
+
+/* ---------- appearing dab by dab ---------- */
+function dab(g,px,py,r,a){g.fillStyle=`rgba(0,0,0,${a})`;g.beginPath();for(let i=0;i<=11;i++){const an=i/11*6.283,q=r*(.72+R()*.56);i?g.lineTo(px+Math.cos(an)*q,py+Math.sin(an)*q):g.moveTo(px+q,py)}g.fill()}
+function painted(w,h,points,radius,from,dur){return{w,h,points,radius,from,dur,done:0,mask:make(w,h),out:make(w,h)}}
+function show(p,img,t){if(t<p.from)return null;if(t>p.from+p.dur+.7)return img;
+ const m=p.mask.getContext('2d'),g=p.out.getContext('2d'),n=p.points.length,upto=Math.ceil(clamp((t-p.from)/p.dur)*n);
+ for(let i=Math.max(0,p.done-14);i<upto;i++){const [px,py]=p.points[i];dab(m,px*p.w,py*p.h,p.radius*p.w*(.7+R()*.5),i<p.done?.07:.34)}p.done=upto;
+ if(t>p.from+p.dur){m.fillStyle='rgba(0,0,0,.12)';m.fillRect(0,0,p.w,p.h)}
+ g.clearRect(0,0,p.w,p.h);g.drawImage(img,0,0,p.w,p.h);g.globalCompositeOperation='destination-in';g.drawImage(p.mask,0,0);g.globalCompositeOperation='source-over';return p.out}
+const sketchOf=(n,from,dur,line)=>{const i=A[n],sd=SEEDS[n];return painted(i.width,i.height,sd.p,sd.r*(line?.8:1.25),from,dur)};
+function sweeps(y0,y1,step){const p=[];for(let y=y0,row=0;y<y1;y+=step,row++)for(let i=0;i<=16;i++){const u=row%2?1-i/16:i/16;p.push([(u*W+(R()-.5)*110)/W,(y+Math.sin(u*5+row)*30+(R()-.5)*40)/H])}return p}
+const slices={};
+function slice(plate,top){const k=plate+top;if(!slices[k]){const o=make(W,H),g=o.getContext('2d');g.drawImage(A['plate-'+plate],0,0,W,H);if(top){const f=g.createLinearGradient(0,top,0,top+90);f.addColorStop(0,'rgba(0,0,0,0)');f.addColorStop(1,'#000');g.globalCompositeOperation='destination-in';g.fillStyle=f;g.fillRect(0,0,W,H)}slices[k]=o}return slices[k]}
+
+/* ---------- the state of the page on screen ---------- */
+let page=0,start=0,entry='first',from=null,english=false,paint={},blinkAt=2,blinkUntil=0,hop=-9,act=-9,splashAt=-9;
+const SETTLED=20;
+/* how long the way in takes before the page's own clock starts */
+const LEAD={trot:2.6,wash:0,hop:0,push:1.1,splash:.9,fade:.5,first:0};
+function setup(i){rand=7+i;const P=PAGES[i];paint={};
+ if(i===0){const pl=(f,d,a,b,s,r)=>painted(W,H,sweeps(a,b,s),r,f,d);paint={sky:pl(0,.9,60,600,120,.075),hills:pl(.55,.8,470,780,110,.06),meadow:pl(1,.8,760,1220,120,.075)}}
+ if(entry==='wash')paint.wash=painted(W/2,H/2,sweeps(40,1220,130),.085,0,2.2);
+ if(i===1){paint.mumLine=sketchOf('mother-in-mud',.2,.9,true);paint.mum=sketchOf('mother-in-mud',.9,1.1);paint.calfLine=sketchOf('calf',2,2.2,true);paint.calf=sketchOf('calf',3.8,2.6)}
+ if(P.who){paint.whoLine=sketchOf(P.who.n,0,1.2,true);paint.who=sketchOf(P.who.n,.9,1.3)}
+ if(P.house&&P.house.sketch){paint.houseLine=sketchOf('house',0,.9,true);paint.house=sketchOf('house',.5,1.2)}}
+function go(i,how){i=Math.max(0,Math.min(PAGES.length-1,i));if(i===page&&how!=='first')return;
+ const P=PAGES[i];how=how||(i===page+1?P.enter||'fade':'fade');if(still&&how!=='first')how='fade';
+ if(how==='fade-in'){from=make(W,H);renderPage(from.getContext('2d'),0,SETTLED,now());entry='hop';page=i;start=now();act=hop=-9;blinkAt=7;setup(i);}
+ else if(how!=='first'){from=make(W,H);renderPage(from.getContext('2d'),page,SETTLED,now(),{noCalf:how==='trot'||how==='hop'});from.calf=PAGES[page].calf;from.index=page}
+ if(how!=='fade-in'){page=i;entry=how;start=now()+LEAD[how];hop=act=splashAt=-9;blinkAt=(i===1?7:2);blinkUntil=0;setup(i)}
+ if(how==='fade')start=now()-SETTLED;
+ if(how==='splash')splashAt=now()+LEAD.splash;
+ c.setAttribute('aria-label',LINES(i).map(tlShown).join('. '));btn('prev').disabled=!i;btn('next').disabled=i===PAGES.length-1;btn('help').hidden=!i;view.dataset.page=i;onPage(i)}
+
+/* ---------- drawing ---------- */
+/* a picture standing on (cx, base); lean bends the top and leaves the foot where it is */
+function put(g,img,cx,base,h,{lean=0,sy=1,sx=1,flip=false,a=1}={}){if(!img||a<=0)return;const w=h*img.width/img.height;g.save();g.globalAlpha*=a;g.translate(cx,base);g.transform(flip?-sx:sx,0,lean,sy,0,0);g.drawImage(img,-w/2,-h,w,h);g.restore()}
+/* a clump is three tufts overlapped, so it reads as growing there */
+function grass(g,k,cx,base,h,T,time,flip,grow=1){if(!grow)return;h*=.25+.75*grow;for(const [dk,dx,dh,dy] of [[1,-.28,.72,-.05],[2,.3,.8,-.03],[0,0,1,0]]){const px=cx+dx*h;put(g,pic('grass'+((k-1+dk)%4+1),time),px,base+dy*h,h*dh,{lean:Math.sin(T*1.5+px*.011)*.05+Math.sin(T*.55+px*.004)*.035,flip:dk===1?!flip:flip,a:clamp(grow*2.5)})}}
+const FRONT=[[3,150,1195,260],[2,330,1210,190,true],[4,2060,1195,250],[3,1920,1205,170,true],[1,860,1215,100],[2,1150,1222,90]];
+function glow(g,px,py,r,rgb,a){const f=g.createRadialGradient(px,py,0,px,py,r);f.addColorStop(0,`rgba(${rgb},${a})`);f.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=f;g.fillRect(px-r,py-r,r*2,r*2)}
+/* sketch first, colour over it, then the lines fade into the finished picture */
+function drawn(g,key,name,time,t,cx,base,h,o){const line=paint[key+'Line'],col=paint[key];if(!col){put(g,pic(name,time),cx,base,h,o);return true}
+ const l=show(line,A[name+'-line'],t),k=show(col,pic(name,time),t),end=col.from+col.dur;
+ if(l&&t<end+.7)put(g,l,cx,base,h,{...o,a:1-clamp((t-end+.1)/.7)});put(g,k,cx,base,h,o);return t>end}
+
+function renderPage(s,i,t,T,o={}){const P=PAGES[i],time=P.time,mine=i===page&&t<SETTLED;
+ s.save();s.fillStyle=PAPER;s.fillRect(0,0,W,H);
+ /* camera: a slow push towards the ground; nearer things grow more */
+ let cam=still?0:ease(t/11)*.045;
+ const depth=(z,fn)=>{const k=1+cam*z;s.save();s.translate(1150,900);s.scale(k,k);s.translate(-1150,-900);fn();s.restore()};
+ const wash=(k,z,top)=>{const img=slice(P.plate,top),o=i===0&&paint[k]&&mine?show(paint[k],img,t):img;if(o)depth(z,()=>s.drawImage(o,0,0))};
+ const up=d=>i===0&&mine?ease((t-d)/1.1):1;
+ wash('sky',0,0);
+ depth(.1,()=>{if(time==='day'){const u=up(.7),y=300+(1-u)*90,p=1+Math.sin(T*.9)*.07;s.globalAlpha=u;glow(s,1580,y,190*p,'255,214,140',.65);s.fillStyle='rgba(244,170,100,.82)';s.beginPath();s.arc(1580,y,44,0,7);s.fill();s.globalAlpha=1}
+  if(time==='dusk'){glow(s,1780,240,150,'255,244,200',.6);s.fillStyle='#fbf1d2';s.beginPath();s.arc(1780,240,40,0,7);s.fill()}
+  if(time==='eve')glow(s,1500,430,420+Math.sin(T*.8)*20,'255,205,120',.6)});
+ wash('hills',.3,430);
+ if(P.palms)depth(.4,()=>{for(const [cx,b,h,k] of [[255,665,290,0],[1885,685,370,2],[2000,690,400,4]]){const u=up(1.4+k*.12);if(u)put(s,pic('palm',time),cx,b,h*(.3+.7*u),{lean:Math.sin(T*.7+k)*.018,a:clamp(u*2)})}});
+ wash('meadow',.7,700);
+ /* Mum, low in her mud */
+ if(P.mum)depth(P.mum.happy?.9:.55,()=>{const M=P.mum,name=M.happy?'mum-happy':'mother-in-mud',w=M.w,img=A[name],h=w*img.height/img.width,
+   rise=i===8&&mine?(1-ease((t-.2)/1.6))*h*.55:0,breathe=Math.sin(T*1.1)*3,pw=w*(M.happy?1.75:2.05),ph=pw*A['mud-pool'].height/A['mud-pool'].width;
+  if(!P.roll){s.globalAlpha=.9;s.drawImage(pic('mud-pool',time),M.x-pw/2,M.b-ph*.56,pw,ph);s.globalAlpha=1}
+  s.save();s.beginPath();s.rect(0,0,W,M.b+(M.happy?h*.02:0));s.clip();drawn(s,'mum',name,time,t,M.x,M.b+h*.07+rise+breathe,h);s.restore();
+  s.strokeStyle='rgba(255,246,228,.6)';s.lineWidth=3;s.lineCap='round';
+  if(!P.roll&&!(i===1&&mine&&t<2))for(let k=0;k<3;k++){const q=(T*.22+k/3)%1;s.globalAlpha=1-q;s.beginPath();s.ellipse(M.x+w*.08,M.b+4,w*(.4+q*.48),w*(.03+q*.085),0,.1,3.04);s.stroke()}s.globalAlpha=1;
+  if(!M.happy){grass(s,2,M.x-w*.38,M.b+w*.1,w*.46,T,time);grass(s,1,M.x+w*.7,M.b+w*.13,w*.33,T,time);if(w>200)grass(s,4,M.x-w*.7,M.b+w*.09,w*.34,T,time)}
+  else if(!o.noCalf){grass(s,2,M.x-w*.62,M.b+40,170,T,time)}});
+ if(P.house)depth(.6,()=>drawn(s,'house','house',time,t,P.house.x,P.house.b,P.house.h));
+ /* the animal */
+ if(P.who&&!o.noWho)depth(.85,()=>{const q=P.who,a=i===page?T-act:9,j=a<.9&&a>0?Math.abs(Math.sin(a/.9*Math.PI*2))*55:0,bob=q.float?Math.sin(T*1.7)*7:0;
+  if(q.float){s.strokeStyle='rgba(255,255,255,.8)';s.lineWidth=4;for(let k=0;k<2;k++){const u=(T*.35+k/2)%1;s.globalAlpha=(1-u)*clamp(t-2);s.beginPath();s.ellipse(q.x,q.b-18,180+u*140,20+u*22,0,0,7);s.stroke()}s.globalAlpha=1}
+  else{s.fillStyle=`rgba(80,70,40,${.16*clamp(t-1)})`;s.beginPath();s.ellipse(q.x,q.b-8,q.h*.45,18,0,0,7);s.fill()}
+  drawn(s,'who',q.n,time,t,q.x,q.b-j+bob,q.h,{sy:1+Math.sin(T*2.3)*.008-(j?0:a>.9&&a<1.1?.04:0)})});
+ /* the calf */
+ if(P.calf&&!o.noCalf)depth(1,()=>{const K=P.calf,mineT=i===page;let n=K.p;
+  const k=mineT?T-hop:9,copy=mineT?T-act-.9:9,j=(k<.6&&k>0?Math.sin(k/.6*Math.PI)*45:0)+(copy<.8&&copy>0?Math.abs(Math.sin(copy/.8*Math.PI*2))*48:0);
+  s.fillStyle=`rgba(70,70,40,${i===1&&mine?.18*ease((t-3.8)/2):.18})`;s.beginPath();s.ellipse(K.x+15,K.b-12,K.h*.45-j,22,0,0,7);s.fill();
+  if(n==='calf'&&mineT){if(T-start>blinkAt){blinkUntil=T+.16;blinkAt=T-start+2.4+R()*3}if(T<blinkUntil&&(i!==1||t>6.6))n='calf-blink'}
+  const sy=1+(still?0:Math.sin(T*1.9)*.008),wiggle=P.roll?Math.sin(T*3.1)*.07:0;
+  drawn(s,'calf',n,time,t,K.x,K.b-j+(P.roll?Math.sin(T*6.2)*6:0),K.h,{sy,lean:wiggle})});
+ if(P.roll){depth(1,()=>{s.drawImage(pic('mud-pool',time),190,P.calf.b-135,1840,330)});
+  drops(s,P.calf.x,P.calf.b-60,(T*.9)%1.7,11,Math.floor(T*.9/1.7));drops(s,P.mum.x+260,P.mum.b-30,(T*.9+.85)%1.7,8,5+Math.floor((T*.9+.85)/1.7));if(i===page)drops(s,P.calf.x,P.calf.b-200,T-splashAt,26,99)}
+ depth(1.5,()=>{for(const [k,cx,b,h,f] of FRONT)grass(s,k,cx,b,h,T,time,f,up(1.8+(cx%97)/160))});
+ /* sound, light and weather */
+ if(P.call){const M=P.mum;for(let k=0;k<4;k++){const u=(T*.55+k/4)%1;s.strokeStyle=`rgba(255,240,195,${(1-u)*.9*clamp(t)})`;s.lineWidth=7;s.lineCap='round';s.beginPath();s.arc(M.x+20,M.b-90,120+u*520,-.75,.35);s.stroke()}}
+ if(time==='dusk')for(let k=0;k<34;k++){const px=200+((k*587)%1800)+Math.sin(T*.5+k)*40,py=620+((k*263)%480)+Math.cos(T*.7+k*2)*26,a=(.35+.65*Math.abs(Math.sin(T*1.3+k*1.7)))*ease((t-(entry==='wash'?1.5:0)-k*.04)/.8);if(a>0){glow(s,px,py,28,'255,232,130',.6*a);s.fillStyle=`rgba(255,248,200,${a})`;s.beginPath();s.arc(px,py,4,0,7);s.fill()}}
+ s.restore()}
+/* flying mud */
+function drops(s,cx,cy,age,n,seed){if(age<0||age>1.1)return;for(let k=0;k<n;k++){const a=(k*.618+seed*.37)%1,b=(k*.381+seed*.71)%1,vx=(a-.5)*900,vy=-320-b*520,px=cx+vx*age,py=cy+vy*age+900*age*age,r=6+((k*7+seed)%11);
+  s.fillStyle=k%3?'rgba(118,82,52,.9)':'rgba(150,113,76,.85)';s.globalAlpha=1-clamp((age-.8)/.3);s.beginPath();s.ellipse(px,py,r,r*1.25,Math.atan2(vy+1800*age,vx)+1.57,0,7);s.fill()}s.globalAlpha=1}
+
+/* ---------- words ---------- */
+const appear=(i,t)=>{const at=i===0?[1.8]:PAGES[i].at;return LINES(i).map((_,k)=>ease((t-(at[k]??at[at.length-1]))/.6))};
+function words(s,i,t){const al=appear(i,t),ls=LINES(i);s.textBaseline='alphabetic';
+ if(i===0){const a=al[0];if(!a)return;s.globalAlpha=a;s.textAlign='center';halo(s,800,230,760,210,a);s.fillStyle=INK;s.font=`700 124px ${FONT}`;s.fillText(tlShown(ls[0]),800,235);s.font=`400 40px ${FONT}`;s.fillText(ls[0][2]+' · tap to start',800,320);s.textAlign='left';s.globalAlpha=1;return}
+ let y=190;s.font=`600 58px ${FONT}`;const shown=ls.map(tlShown),widest=Math.max(...shown.map(l=>s.measureText(l).width)),step=english?118:88,left=PAGES[i].textX||190;
+ if(al[0])halo(s,left+widest/2,y+(ls.length-1)*step/2-10,widest/2+150,ls.length*step/2+80,al[0]);
+ ls.forEach((l,k)=>{s.globalAlpha=al[k];s.fillStyle=INK;s.font=`600 58px ${FONT}`;s.fillText(shown[k],left,y+(1-al[k])*14);if(english){s.font=`400 34px ${FONT}`;s.fillStyle='#5b473a';s.fillText(l[2],left,y+46)}y+=step});s.globalAlpha=1}
+function halo(s,cx,cy,rx,ry,a){s.save();s.globalAlpha=a;s.translate(cx,cy);s.scale(rx,ry);const f=s.createRadialGradient(0,0,0,0,0,1);f.addColorStop(0,'rgba(253,248,238,.93)');f.addColorStop(.62,'rgba(253,248,238,.82)');f.addColorStop(1,'rgba(253,248,238,0)');s.fillStyle=f;s.fillRect(-1,-1,2,2);s.restore()}
+
+/* ---------- transitions ---------- */
+const scene=make(W,H),s=scene.getContext('2d'),other=make(W,H),o2=other.getContext('2d');
+function trotting(s,u,T){const a=from.calf||PAGES[page].calf,b=PAGES[page].calf,time=PAGES[page].time;
+ /* run out to the middle, stay there while the world goes by, then slow to a stop */
+ const mid=1180,px=u<.25?lerp(a.x,mid,ease(u/.25)):u>.75?lerp(mid,b.x,ease((u-.75)/.25)):mid,base=lerp(a.b,b.b,u)-Math.abs(Math.sin(T*11))*26,right=u<.8||b.x>mid;
+ s.fillStyle='rgba(70,70,40,.18)';s.beginPath();s.ellipse(px,lerp(a.b,b.b,u)-12,220,22,0,0,7);s.fill();
+ put(s,pic(Math.floor(T*7)%2?'calf-walk2':'calf-walk',time),px,base,lerp(a.h,b.h,u)*.92,{flip:right})}
+function compose(T){const t=T-start,lead=LEAD[entry],u=lead?clamp(1-(start-T)/lead):1;
+ if(t>=0&&entry!=='wash'&&entry!=='hop'){renderPage(s,page,t,T);return}
+ if(entry==='trot'){const L=480,e=ease((u-.12)/.76),dx=e*(W-L);renderPage(o2,page,0,T,{noCalf:true});
+  const f=o2.createLinearGradient(0,0,L,0);f.addColorStop(0,'rgba(0,0,0,0)');f.addColorStop(1,'#000');o2.globalCompositeOperation='destination-in';o2.fillStyle=f;o2.fillRect(0,0,W,H);o2.globalCompositeOperation='source-over';
+  s.fillStyle=PAPER;s.fillRect(0,0,W,H);s.drawImage(from,-dx,0);s.drawImage(other,W-L-dx,0);
+  /* near grass rushes past faster than the far fields */
+  for(let k=0;k<7;k++){const gx=((k*610+180-e*W*2.3)%(W+700)+W+700)%(W+700)-350;grass(s,k%4+1,gx,1240,250+(k%3)*40,T,'day',k%2)}
+  trotting(s,u,T);return}
+ if(entry==='wash'){renderPage(o2,page,t,T);const k=show(paint.wash,other,t);s.drawImage(from,0,0);if(k)s.drawImage(k,0,0,W,H);return}
+ if(entry==='hop'){renderPage(o2,page,t,T);s.drawImage(other,0,0);const q=clamp(t/.6);if(q<1){s.globalAlpha=1-q;s.drawImage(from,0,0);s.globalAlpha=1}return}
+ if(entry==='push'){const e=ease(u),k=1+e*1.6,M=PAGES[from.index].mum;s.fillStyle=PAPER;s.fillRect(0,0,W,H);s.save();s.translate(lerp(M.x,W/2,e),lerp(M.b-60,H/2,e));s.scale(k,k);s.translate(-M.x,-(M.b-60));s.drawImage(from,0,0);s.restore();
+  if(u>.55){renderPage(o2,page,0,T);s.globalAlpha=ease((u-.55)/.45);s.drawImage(other,0,0);s.globalAlpha=1}return}
+ if(entry==='splash'){s.drawImage(from,0,0);return}
+ s.drawImage(from,0,0);renderPage(o2,page,Math.max(0,t),T);s.globalAlpha=u;s.drawImage(other,0,0);s.globalAlpha=1}
+/* a face-full of mud: blobs burst over the picture, then slide off to show the next one */
+let mudPaint;
+function mudWipe(s,T){const u=T-(start-LEAD.splash);if(entry!=='splash'||u<0||u>2.3)return;
+ if(!mudPaint){const o=make(W/2,H/2),g=o.getContext('2d');g.fillStyle='#836044';g.fillRect(0,0,o.width,o.height);
+  for(let k=0;k<700;k++){g.fillStyle=['rgba(70,45,28,.16)','rgba(165,128,92,.14)','rgba(110,78,52,.18)','rgba(215,186,150,.08)'][k%4];const px=R()*o.width,py=R()*o.height,r=18+R()*75;g.beginPath();g.ellipse(px,py,r,r*(.45+R()*.5),R()*3.1,0,7);g.fill()}
+  mudPaint=s.createPattern(o,'no-repeat');mudPaint.setTransform(new DOMMatrix([2.6,0,0,2.6,-200,-150]))}
+ for(let k=0;k<90;k++){const px=((k*0.6180339)%1)*W,py=((k*0.7548777)%1)*H,d=Math.hypot(px-1450,py-900)/2400,grow=ease((u-d*.6)/.35),slide=Math.max(0,u-1.05-((k*.37)%1)*.5);if(!grow)continue;
+  const r=(150+(k%5)*38)*grow;const Y=py+slide*slide*900,pts=[];for(let i=0;i<14;i++){const an=i/14*6.283,q=r*(.8+((k*7+i*13)%10)/25);pts.push([px+Math.cos(an)*q,Y+Math.sin(an)*q*(1+slide*1.5)])}
+  s.globalAlpha=1-clamp(slide/.6);s.fillStyle=mudPaint;s.beginPath();pts.forEach((p,i)=>{const n=pts[(i+1)%14],m=[(p[0]+n[0])/2,(p[1]+n[1])/2];if(!i){const l=pts[13];s.moveTo((l[0]+p[0])/2,(l[1]+p[1])/2)}s.quadraticCurveTo(p[0],p[1],m[0],m[1])});s.fill();
+  s.strokeStyle='rgba(70,45,28,.35)';s.lineWidth=5;s.stroke();
+  for(let d=0;d<3;d++){const an=k+d*2.1,q=r*(1.25+d*.12);s.beginPath();s.arc(px+Math.cos(an)*q,Y+Math.sin(an)*q,r*.09+d*3,0,7);s.fill()}}s.globalAlpha=1}
+
+let raf=0,dead=false;
+function frame(){if(dead)return;const T=now(),dpr=Math.min(2,devicePixelRatio||1),vw=c.clientWidth,vh=c.clientHeight;
+ if(c.width!==Math.round(vw*dpr)||c.height!==Math.round(vh*dpr)){c.width=Math.round(vw*dpr);c.height=Math.round(vh*dpr)}
+ compose(T);mudWipe(s,T);words(s,page,T-start);
+ const k=Math.min(c.width/W,c.height/H);x.fillStyle=PAPER;x.fillRect(0,0,c.width,c.height);x.drawImage(scene,(c.width-W*k)/2,(c.height-H*k)/2,W*k,H*k);
+ raf=requestAnimationFrame(frame)}
+
+/* reading: tap to go on; a tap while a page is still arriving finishes it */
+let hide;const wake=()=>{bar.classList.remove('away');clearTimeout(hide);hide=setTimeout(()=>{bar.classList.add('away');if(bar.contains(document.activeElement))view.focus({preventScroll:true})},2500)};
+const doneAt=i=>i===0?2.6:Math.max(...PAGES[i].at)+.7;
+const finish=()=>{entry='fade';from=scene;start=now()-SETTLED};
+function sound(){hop=-9;act=now();if(PAGES[page].roll)splashAt=now();else if(!PAGES[page].who)hop=now()}
+let soundDue=true;const beat=setInterval(()=>{const t=now()-start,P=PAGES[page];if(P.who){if(t<1)soundDue=true;else if(soundDue&&t>P.at[2]&&t<SETTLED){soundDue=false;act=now()}}},100);
+const forward=()=>page?go(page+1):go(1,'fade-in');
+let down;c.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
+c.addEventListener('pointerup',e=>{if(!down||!ready)return;const r=tlSideways.matches,dx=r?e.clientY-down[1]:e.clientX-down[0],at=r?e.clientY/innerHeight:e.clientX/innerWidth,py=r?1-e.clientX/innerWidth:e.clientY/innerHeight;down=null;wake();
+ tlFull(view);
+ if(Math.abs(dx)>40){go(page+(dx<0?1:-1));return}
+ if(!page){go(1,'fade-in');return}
+ const t=now()-start;if(t<doneAt(page)){finish();return}
+ if(at<.22){go(page-1);return}
+ /* the lower middle of the picture belongs to the characters: tap them to see them do it again */
+ if(py>.55&&at<.8){sound();return}go(page+1)});
+btn('prev').onclick=()=>{wake();go(page-1)};
+btn('next').onclick=()=>{wake();forward()};
+btn('again').onclick=()=>{wake();if(page===0){go(0,'first');return}entry='first';start=now();act=hop=-9;setup(page);soundDue=true};
+btn('en').onclick=e=>{wake();english=!english;e.currentTarget.setAttribute('aria-pressed',english)};
+btn('en').setAttribute('aria-pressed',false);
+const key=e=>{if(!ready)return;if(e.key==='ArrowRight'){e.preventDefault();wake();forward()}if(e.key==='ArrowLeft'){e.preventDefault();wake();go(page-1)}};
+root.addEventListener('keydown',key);root.addEventListener('pointermove',wake);
+LEAD['fade-in']=0;
+let ready=false;
+const load=n=>new Promise((ok,no)=>{const i=new Image;i.onload=ok;i.onerror=()=>no(new Error(n));i.src=`${book.art}${n}.webp`;A[n]=i});
+const job=Promise.all([tlSeeds(book.art),...PIECES.concat(LINED.map(n=>n+'-line')).map(load)]).then(()=>Promise.all([600,700].map(w=>document.fonts.load(`${w} 58px Mali`,'aก'))).catch(()=>{}))
+.then(()=>{if(dead)return;ready=true;page=Math.min(at,PAGES.length-1);go(page,'first');if(still)start=now()-SETTLED;wake();view.dataset.ready=1;raf=requestAnimationFrame(frame)});
+/* everything stops and the big canvases are given back, which matters on older iPhones */
+function stop(){dead=true;cancelAnimationFrame(raf);clearInterval(beat);clearTimeout(hide);root.removeEventListener('keydown',key);root.removeEventListener('pointermove',wake);
+ for(const e of made.concat(c))e.width=e.height=0;made.length=0;for(const k in A)delete A[k]}
+return {job,stop,page:()=>page}}
+/* ---------- the practice panel for a page of a storybook: one line at a time, to hear, look up, record, check and see the tones of ---------- */
+let tp=null; // {id, page, n (the line)}
+const tlLine=()=>{const l=tl.book.pages[tp.page-1][tp.n];return {th:l[0],rom:l[1],en:l[2],words:l[3].split(' '),roms:l[1].match(/\p{L}[\p{L}\p{M}-]*/gu)}};
+// Which of a line's words are in what the microphone wrote: the most words that can be found in order, none overlapping
+function tlMatch(text,words){let s=text.replace(/[^\u0e01-\u0e3a\u0e40-\u0e4e]/g,'');
+ for(const w of words)s=s.replaceAll(w+'ๆ',w+w); // a word said twice may be written once with ๆ
+ const memo=new Map(),best=(i,from)=>{if(i===words.length)return {n:0,got:[]};const k=i+' '+from;if(memo.has(k))return memo.get(k);
+  const skip=best(i+1,from),at=s.indexOf(words[i],from);let b={n:skip.n,got:[false,...skip.got]};
+  if(at>=0){const next=best(i+1,at+words[i].length);if(next.n+1>b.n)b={n:next.n+1,got:[true,...next.got]}}
+  memo.set(k,b);return b};
+ return best(0,0).got}
+// The tone a romanised syllable is written with
+const tlTone=rom=>{const m=rom.normalize('NFD').match(/[\u0300\u0301\u0302\u030c]/)?.[0];return {'\u0300':'l','\u0301':'h','\u0302':'f','\u030c':'r'}[m]||'m'};
+// Words of one syllable, each once: the tone line draws one shape at a time
+const tlToneWords=l=>l.words.map((th,i)=>({th,rom:wkey(l.roms[i])})).filter((w,i,a)=>!w.rom.includes('-')&&a.findIndex(x=>x.th===w.th)===i).map(w=>({...w,en:meaning(w.rom,w.th),t:tlTone(w.rom)}));
+function tlHelp(n=0){const page=tl.player.page();if(!page)return;tp={id:tl.id,page,n:Math.min(n,tl.book.pages[page-1].length-1)};tlPaint()}
+function tlPaint(){const L=tl.book.pages[tp.page-1],l=tlLine(),shown=tlShown(L[tp.n]),tones=pmCan()?tlToneWords(l):[];
+ sheet('tale-help','Practise this page',`${L.length>1?`<div class="tale-lines">${L.map((x,i)=>`<button data-act="tale-line" data-n="${i}" aria-pressed="${i===tp.n}">Line ${i+1}</button>`).join('')}</div>`:''}
+  <div class="ex">${spk(l.th)}<div class="tale-line">${tapLine(l)}</div></div><p class="hint">Tap a word for its meaning.</p>
+  <p><button class="link" data-act="flip" data-t="${esc(l.en)}">Show the English</button></p>${checked(l.th)?'':`<p class="hint">No Thai speaker has checked this story yet. ${unsure(l)}</p>`}
+  <h3>Say it, then listen back</h3>${hearMine(l,Math.min(20,Math.max(6,Math.ceil(2+.5*l.roms.length))))||'<p class="hint">Recording needs a microphone and a Thai voice on this device.</p>'}
+  ${canListen()?`<h3>Which words come through?</h3><p class="hint">Press a microphone, say the line, then press it again. Speech-to-text guesses, so it can miss a word you said well, or accept a wrong tone.</p>
+  <div class="say"><input id="tale-heard" readonly aria-label="What was heard" placeholder="What was heard">${dict?'<button data-act="mic" data-for="tale-heard" data-e="claude" aria-pressed="false">Claude</button>':''}${SR?'<button data-act="mic" data-for="tale-heard" data-e="device" aria-pressed="false">Browser</button>':''}</div><button class="go" data-act="tale-check">Check</button><div id="tale-result" role="status"></div>`:''}
+  ${tones.length?`<h3>See your tones</h3><div class="tn-pick">${tones.map(w=>`<button data-act="tale-tone" data-th="${esc(w.th)}">${esc(w.rom)}<small>${esc(w.en)}</small></button>`).join('')}</div>`:''}
+  <button class="soft wide" data-act="close">Back to the story</button>`);
+ $('#sheet').classList.add('tale-side')}
+async function tlCheck(){const box=$('#tale-heard');if(!box)return;if(mic.on){stopMic();for(let i=0;i<25&&mic.on;i++)await new Promise(r=>setTimeout(r,100))}if(!box.isConnected)return;
+ const out=$('#tale-result'),l=tlLine();
+ if(!box.value.trim())return void(out.innerHTML='<p>Press a microphone and say the line first.</p>');
+ if(!/[\u0e01-\u0e2e]/.test(box.value))return void(out.innerHTML='<p>That didn’t come out as Thai. Try again, a little slower and close to the microphone.</p>');
+ const got=tlMatch(box.value,l.words),n=got.filter(Boolean).length,missed=l.words.map((th,i)=>({th,rom:wkey(l.roms[i])})).filter((w,i)=>!got[i]).filter((w,i,a)=>a.findIndex(x=>x.th===w.th)===i);
+ out.innerHTML=n===l.words.length?'<p><b>All the words came through.</b></p>'
+  :`<p><b>${n} of ${l.words.length} words came through.</b> Listen to these and try again.</p>${missed.map(w=>`<div class="ex">${spk(w.th)}<div><b>${esc(w.rom)}</b> <small>${esc(meaning(w.rom,w.th))}</small>${tapped(w.rom,w.th)?`<br><button class="link" data-act="tale-keep" data-th="${esc(w.th)}" data-rom="${esc(w.rom)}">Practise this word</button>`:''}</div></div>`).join('')}`;
+ out.scrollIntoView({block:'nearest'})}
+function tlKeep(b){const l=tlLine(),x=tapped(b.dataset.rom,b.dataset.th);if(x)b.outerHTML=`<span class="hint">${addToReviews(x,b.dataset.rom,l)}</span>`}
+Object.assign(EXTRA,{'tale-help':()=>tlHelp(),'tale-line':b=>{tp.n=+b.dataset.n;tlPaint();$('#sheet .tale-lines [aria-pressed=true]')?.focus({preventScroll:true})},'tale-check':tlCheck,'tale-keep':tlKeep,
+ 'tale-tone':b=>pmOpen({words:tlToneWords(tlLine()),first:b.dataset.th,back:'tale-back'}),'tale-back':()=>tlPaint()});
+// The panel turns with the book on a phone held upright, and stands up again once it's closed
+$('#sheet').addEventListener('close',()=>{if(!$('#sheet').open)$('#sheet').classList.remove('tale-side')});
+// New words in the box: the old result no longer fits
+$('#body').addEventListener('input',e=>{if(e.target.id==='tale-heard')$('#tale-result').innerHTML=''});
 /* ---------- events ---------- */
 const setS=(k,v)=>{S.set={...S.set,[k]:v,t:now()};save()};
 const ACT={close:closeSheet,speak:b=>say(b.dataset.t),say:b=>item(b.dataset.id),reveal:b=>{b.hidden=true;$('.ans').hidden=false},

@@ -2,6 +2,8 @@
 
 Draft of 31 December 2026. The story briefs are in [story-briefs.md](story-briefs.md).
 
+**Since this draft:** story 1A2 is in the game, on the Tales tab (`src/76-tales.js` to `src/78-tale-practice.js`). The word check compares what was heard with the line on the device, without asking Claude.
+
 ## What it is
 
 A shelf of illustrated storybooks, matched to the reader's speaking level. The reader reads each page aloud, either to themselves or to a Thai friend beside them. Inside a book there is only the picture, the words and, when tapped, a few small buttons.

@@ -4,7 +4,7 @@ What each finished story used, so the next one can be different. Update it when 
 
 ## Finished stories
 
-### 1A2 · Little buffalo looks for Mum · trial, awaiting Thai check
+### 1A2 · Little buffalo looks for Mum · in the app (Tales tab), awaiting Thai check
 
 - **Look:** W family, soft Takahata-like watercolour. Made before the art document had codes; closest are W1 W2 W4 W6 W9 TK9, but the outlines came out firmer and more continuous than W4 or TK1.
 - **Palette:** cream paper, sage and straw greens, pale blue sky, slate-violet calf; violet and coral dusk; apricot sunset.

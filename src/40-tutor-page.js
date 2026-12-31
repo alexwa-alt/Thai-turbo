@@ -35,11 +35,12 @@ function ttWalk(v,c,note){
 const ttWords=v=>Array.isArray(v)&&v.length>0&&v.some(Array.isArray)&&v.every(x=>Array.isArray(x)?isThai(x[0])&&isRom(x[1]):typeof x==='string'&&!/[\p{L}\p{M}]/u.test(x));
 const ttJoin=(l,k)=>l.map(x=>Array.isArray(x)?(k?' ':'')+x[k]:k?x:' ').join('').trim();
 const ttTop=k=>k==='quests'?'Grammar Quests':k==='exchanges'?'People in the background':k==='easy'||k==='begin'?'Easy conversations':k==='patternLines'?'How sentences work':k==='chapters'?'Stories to read':k==='ex'?'An example sentence':(FEATS.find(f=>f.id===k)||FEATS.find(f=>k.startsWith(f.id)||f.id.slice(0,5)===k.slice(0,5)))?.title||'Extra practice';
-const TT_SKIP=new Set(['checked','fixes','alike','pairCheck','tutorAsk','patterns']);
+const TT_SKIP=new Set(['checked','fixes','alike','pairCheck','tutorAsk','patterns','tales']);
 const wordAt=w=>w.mine?'A word you saved':w.set?`Everyday words: ${w.set}`:w.isNew?`Words to meet ${placeAt(w.place)}`:'Starter words';
 // Map of Thai -> {th,rom,en,at,say,w,n}. n: 0 marked “Not checked yet” in the game, 1 said by people in the stories, 2 word lists, 3 meanings of tapped words
 function ttLines(){const m=new Map(),add=(l,n)=>{const th=String(l.th).trim();if(!th||checked(th))return;const o=m.get(th);if(!o)m.set(th,{...l,th,n});else if(n<o.n)m.set(th,{...l,th,n,w:o.w??l.w,say:l.say??o.say});else{o.w??=l.w;o.say??=l.say}};
  for(const x of MORE.tutorAsk||[])add({at:'A question from the people making the game',...x},0);
+ for(const b of Object.values(MORE.tales?.books||{}))for(const l of [b.title,...b.pages.flat()])add({th:l[0],rom:l[1],en:l[2],at:`Tales: ${b.title[2]}`},0);
  for(const k of new Set(['easy','begin',...Object.keys(MORE)]))if(!TT_SKIP.has(k)&&MORE[k])ttWalk(MORE[k],{top:ttTop(k),at:ttTop(k)},(l,s)=>add(l,s?3:0));
  const core={TALKS,QUESTS,STORIES,AREAS,HOME_LINE,FAULTS,SPOTS,LOST,HAGGLE,THINK};
  for(const k of TT_CORE){const top={TALKS:'Conversation',QUESTS:'Farm story',STORIES:'Story',HAGGLE:'Shopping',THINK:'Shopping',FAULTS:'What’s broken?',SPOTS:'Where is it?',LOST:'Where is it?'}[k]||'Home screen';ttWalk(core[k],{top,at:top},l=>add(l,1))}

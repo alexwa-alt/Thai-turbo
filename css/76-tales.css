@@ -1,0 +1,26 @@
+/* the Tales shelf */
+.tales{list-style:none;margin:10px auto 0;padding:0;max-width:860px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tales li{display:flex}.tales button,.tales li>div{display:flex;flex-direction:column;gap:6px;width:100%;margin:0;padding:14px 14px 20px;text-align:left;font-weight:400;border:1px solid transparent;border-radius:0;background:none;border-image:var(--frame) 30 fill/30px round;color:var(--ink)}
+.tale-pic{display:block;position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden}.tale-pic img,.tale-pic svg{display:block;width:100%;height:100%;object-fit:cover}
+.tales strong{font-size:16px;line-height:1.25}.tales small{font-size:14px;line-height:1.3}
+.tales .soon svg{filter:grayscale(1);opacity:.45}.tales .soon strong{opacity:.75}
+.tale-pic em{position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap;background:var(--paper);color:var(--ink);border:2px solid currentColor;border-radius:20px;padding:2px 10px;font-style:normal;font-size:14px;font-weight:600}
+.where .tale-you{display:inline-block;margin-left:8px;font:600 14px/1.3 Mali,cursive;border:2px solid currentColor;border-radius:20px;padding:1px 10px;vertical-align:middle}
+@media(max-width:420px){.tales{grid-template-columns:1fr 1fr}.tales button,.tales li>div{padding:11px 11px 18px}}
+/* the open book: one full-screen picture on its own paper colour. These are the trial page's styles, kept as approved */
+dialog#tale{position:fixed;inset:0;margin:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;border-radius:0;background:#faf1e8;color:#4a372b;color-scheme:light;overflow:hidden}
+.tale-view{position:absolute;inset:0;background:#faf1e8;touch-action:none;user-select:none;-webkit-user-select:none;outline:0}.tale-view canvas{display:block;width:100%;height:100%}
+.tale-wait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;margin:0;text-align:center;pointer-events:none}.tale-wait button{pointer-events:auto;margin-top:10px}
+.tale-bar{position:absolute;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));display:flex;gap:6px;transition:opacity .5s}.tale-bar.away:not(:focus-within){opacity:0;pointer-events:none}
+.tale-view button:not(.go){font:600 14px Mali,cursive;min-width:44px;min-height:44px;padding:0 14px;border:0;border-image:none;border-radius:22px;background:#000a;color:#fff;cursor:pointer}
+.tale-view button:focus-visible{outline:3px solid #e0a52e}.tale-view button[aria-pressed=true]{outline:2px solid #fff;outline-offset:-4px}
+.tale-view .tale-help{position:absolute;left:max(8px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom))}.tale-view .tale-help[hidden]{display:none}
+.tale-view .tale-x{position:absolute;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));padding:0;background:#0007}
+@media(orientation:portrait) and (max-width:700px){.tale-view{inset:auto;left:0;top:0;width:100vh;width:100dvh;height:100vw;height:100dvw;transform-origin:top left;transform:rotate(90deg) translateY(-100%)}
+ dialog#sheet.tale-side{position:fixed;inset:auto;left:50%;top:50%;margin:0;width:min(600px,100dvh - 16px);max-width:none;max-height:calc(100dvw - 12px);transform:translate(-50%,-50%) rotate(90deg)}}
+/* the practice panel */
+.tale-lines{display:flex;gap:8px;margin-bottom:8px}.tale-lines button{flex:1;min-height:44px}.tale-lines [aria-pressed=true]{border:3px solid var(--pink);border-image:none;border-radius:8px}
+.tale-line{flex:1;min-width:0;text-align:left}
+/* the app's pop-up roof, frame and garlands stay off the storybook, and the panel over it keeps its room for the line */
+dialog#tale::before,dialog#tale::after{display:none}
+dialog#sheet.tale-side::after,dialog#sheet.tale-side .garland{display:none}
