@@ -35,3 +35,5 @@ time_utc,piece,model,aspect,size,reference_images,prompt_characters,input_tokens
 2026-12-31T13:47:26Z,duck,gemini-3.1-flash-lite-image,1:1,1K,1,650,,,,,error 402,0
 2026-12-31T13:47:26Z,plate-morning,gemini-3.1-flash-lite-image,16:9,2K,1,822,,,,,error 402,0
 2026-12-31T13:47:34Z,dot,gemini-nano-banana-2.1,1:1,1K,0,36,,,,,error 402,0
+2026-12-31T14:31:39Z,dot-gemini-nano-banana-2.1,gemini-nano-banana-2.1,1:1,1K,0,44,,,,,error 429 (GEMINI_API_KEY2),0
+2026-12-31T14:31:39Z,dot-gemini-3.1-flash-lite-image,gemini-3.1-flash-lite-image,1:1,1K,0,44,,,,,error 429 (GEMINI_API_KEY2),0
