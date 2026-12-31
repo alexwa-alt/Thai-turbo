@@ -376,7 +376,7 @@ const unsorted=()=>WORDS.filter(w=>!w.isNew&&(!S.sort[w.id]&&!gapKnown(w.id)||S.
 let place='home';
 const CITY=new Set(PLACES.filter(p=>p.at).map(p=>p.id)), TOWN=new Set([...CITY,'clinic'].filter(p=>!HOUSE.has(p))); // TOWN: listed under Bangkok. CITY: also has no part in the farm story
 const label=id=>`${BY[id].rom}`;
-const sceneView=()=>{const q=quest(),st=q&&qStep(),a=areaOf(place);return {out:!hunt&&{id:a,name:AREAS[a].name},plots:plots(),letters:LETTERS.map((l,i)=>({c:l,state:knows(l.c)?'grown':i===nextLetter()?'next':'wait'})),own:S.own,sign,label:id=>hunt?'Something to look at':label(id),mark:taleHere()&&PEOPLE[taleWho()].place===place?taleWho():q?(st?.t==='order'?st.who:q.who):'',
+const sceneView=()=>{const q=quest(),st=q&&qStep(),a=areaOf(place);return {more:self.pencils?.(place)||'',out:!hunt&&{id:a,name:AREAS[a].name},plots:plots(),letters:LETTERS.map((l,i)=>({c:l,state:knows(l.c)?'grown':i===nextLetter()?'next':'wait'})),own:S.own,sign,label:id=>hunt?'Something to look at':label(id),mark:taleHere()&&PEOPLE[taleWho()].place===place?taleWho():q?(st?.t==='order'?st.who:q.who):'',
  broken:q?.id==='fence',mood:q?.id==='storm'?'storm':q?.id==='fair'||!q?'fair':'',
  tag:id=>{const w=BY[id];if(hunt||!(S.intro[id]||S.cards[id+'.hear']))return null;return {html:sign(id),w:Math.max(44,tokens(w).reduce((n,x)=>n+[...x.t.normalize('NFC')].reduce((k,c)=>k+(/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/.test(c)?0:/[\u0e00-\u0e7f]/.test(c)?13.8:10.5),0),0)+16)}}}};
 // The game's name turns into Thai as you learn its symbols: Bai Nai, then ปai or นai, then ไปไหน.
@@ -804,7 +804,7 @@ const huntSay=()=>{if(hunt)setTimeout(()=>hunt&&say(huntLine().th).then(noVoice)
 const noVoice=()=>{if(!audioFailed||!gets('once'))return;if(hunt)paintHunt();if(ord&&screen==='order'&&!ord.done)paintOrder()};
 function paintHunt(){const el=$('#hunt');if(!hunt){if(!$('#sheet').open)bend=0;el.hidden=true;return}el.hidden=false;const l=huntLine(),w=BY[hunt.ids[hunt.i]],once=gets('once')&&known(w.id)&&!hunt.help&&!silent();
  put(el,`${once?'<button data-act="hear-again" data-k="hunt">Hear it again</button>':spk(l.th)}<div><small>Find it in the picture: ${hunt.i+1} of ${hunt.ids.length}</small>${once?'':listenFirst(l,hunt.help||gets('meaning')||!known(w.id))}${hunt.help||known(w.id)&&gets('meaning')?`<span>${esc(w.en)}</span>`:known(w.id)?'':`<span>New word: ${esc(w.en)}</span>`}</div>${hunt.help||gets('meaning')||!known(w.id)?'':'<button data-act="hunt-help">What’s that?</button>'}<button data-act="hunt-stop">Stop</button>${bendLinks('hunt')}`)}
-function item(id){const w=BY[id];if(!hunt){say(w.th);return toast(`${w.rom}: ${w.en}`)}
+function item(id){const w=BY[id];if(!hunt){self.pcTouch?.(id);say(w.th);return toast(`${w.rom}: ${w.en}`)}
  const t=hunt.ids[hunt.i];if(id!==t){hunt.miss++;say(w.th);return toast(`That’s ${w.rom}: ${w.en}. Keep looking.`)}
  const clean=!hunt.miss&&!hunt.help&&!hunt.heard;tried(clean);if(clean){hunt.got++;reward(2);const k=id+'.hear';if(S.cards[k]&&S.cards[k].due<=now())grade(k,R.Good)}
  toast(`Yes! ${w.rom}: ${w.en}`);if(known(id))expose(id,hunt.p);else if(w.isNew&&!gets('taught'))introduce(w,hunt.p);hunt.i++;hunt.miss=hunt.help=hunt.heard=0;const h=hunt;const end=h.i>=h.ids.length;if(end)hunt=null;progress('hunt',h.p);
@@ -1219,7 +1219,7 @@ function coinNote(name){const t=[...$('#body').querySelectorAll('.tally,.hint')]
 // Your home, on the first screen: how much of it is furnished, and the next thing you could have
 const nestCard=()=>{const h=nextBuy(),own=bought().length,n=h&&h.price-coins();return !own&&!coins()?'':`<h3 class="sec">My home</h3><div class="sidecard nest"><button class="nestpic" data-act="shop" aria-label="Shop for your home"><img src="art/t-hliving-${isNight()?'night':'day'}.webp" width="112" height="63" alt=""></button><div class="tx"><strong>${!h?'Your home is complete':n>0?`${n} coins until the ${esc(wareName(h.id))}`:`You can buy the ${esc(wareName(h.id))}`}</strong><span>${own?`You have ${own} of ${HOMEWARE.length} things.`:'Your coins are for furnishing it.'} You buy each one in Thai.</span>${h&&n>0?bar(coins(),h.price):''}</div>${h&&n<=0?`<button class="yes" data-act="buy-it" data-id="${h.id}">Go and buy it</button>`:'<button class="yes" data-act="shop">See the shop</button>'}</div>`};
 const ROOMS=['hkitchen','hliving','hbed','hbath','hdoor','hlaundry'];
-function shop(){const g=goal(),mine=coins(),card=h=>{const own=S.own[h.id],ok=mine>=h.price;return `<li class="${own?'own':''}">${thumb(h.id)}<b>${esc(wareName(h.id))}</b><small>${own?'Yours':`${h.price} coins`}</small>${g===h&&!ok?bar(mine,h.price):''}${own?`<span class="mine"><button data-act="see-it" data-id="${h.id}">See it</button><button data-act="pt-open" data-id="${h.id}">${ptDone(h.id)?'Repaint':'Paint'}</button></span>`:ok?`<button class="yes" data-act="buy-it" data-id="${h.id}">Buy it</button>`:g===h?'<button disabled>Saving</button>':`<button data-act="save-for" data-id="${h.id}">Save for it</button>`}</li>`};
+function shop(){const g=goal(),mine=coins(),card=h=>{const own=S.own[h.id],ok=mine>=h.price;return `<li class="${own?'own':''}" data-ware="${h.id}">${thumb(h.id)}<b>${esc(wareName(h.id))}</b><small>${own?'Yours':`${h.price} coins`}</small>${g===h&&!ok?bar(mine,h.price):''}${own?`<span class="mine"><button data-act="see-it" data-id="${h.id}">See it</button><button data-act="pt-open" data-id="${h.id}">${ptDone(h.id)?'Repaint':'Paint'}</button></span>`:ok?`<button class="yes" data-act="buy-it" data-id="${h.id}">Buy it</button>`:g===h?'<button disabled>Saving</button>':`<button data-act="save-for" data-id="${h.id}">Save for it</button>`}</li>`};
  sheet('shop','Shop for your home',`<p class="purseline"><i></i><b>${mine}</b> coins</p><p class="lead">You earn coins by learning, and spend them on your home, in Thai. Nothing else in the game costs anything. Paint anything you own, as often as you like.</p>${ROOMS.map(r=>{const l=HOMEWARE.filter(h=>h.room===r),n=bought(r).length;return `<h3>${esc(PLACES.find(p=>p.id===r).name)} <small>${n} of ${l.length}</small></h3><ul class="wares">${l.map(card).join('')}</ul>`}).join('')}
  <details class="how"><summary>How to earn coins</summary><ul class="earn"><li><b>2</b> a right answer in a review or activity</li><li><b>3</b> trying to say a word yourself in a review, however it goes</li><li><b>4</b> writing a Thai symbol from memory</li><li><b>15 or more</b> a daily challenge or a conversation</li><li><b>40 or more</b> a part of a story</li></ul></details>`)}
 let buy=null;
@@ -4569,7 +4569,7 @@ function areaRun(me,K){K.job=me;let last=0,n=0,sum=0,seen=true,size='';const eye
 //   ['b',part or 0,colour,strength,width,[x,y,press,...]]  a brush stroke, kept inside one part if there is a number. press: 0 barely touching to 100
 //   ['c'] everything cleared   ['o'] the colours it comes in
 // A colour of '' is clean water: it takes paint away. Easel, easelFor and the two that turn the list into text and back are all that leaves this block.
-const {easelFor,ptText,ptRead,ptThin,ptInk}=(()=>{
+const {easelFor,ptText,ptRead,ptThin,ptInk,ptLines}=(()=>{
 const mk = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
 const INK = '#3b231d', PAPER = '#fffdf6';
 
@@ -4705,6 +4705,12 @@ async function ptInk(to, id) {
   for (let i = 0; i < on.length; i++) if (on[i]) { w.data[i * 4] = 255; w.data[i * 4 + 1] = 253; w.data[i * 4 + 2] = 246; w.data[i * 4 + 3] = 255; } t.putImageData(w, x, y); t.drawImage(c, x, y);
 }
 
+// Only the lines, with a faint wash inside them so they show against anything, as a picture to put in a room
+async function ptLines(id, ink, wash) {
+  const [c, x, d] = await cut(id), p = d.data; for (let i = 0; i < p.length; i += 4) { const a = p[i + 1] / 255 * .72, f = p[i] > 2 ? wash[3] : 0, all = a + f * (1 - a), k = all ? a / all : 0; for (let j = 0; j < 3; j++) p[i + j] = ink[j] * k + wash[j] * (1 - k); p[i + 3] = all * 255; }
+  x.putImageData(d, 0, 0); const u = c.toDataURL(); c.width = c.height = 0; return u;
+}
+
 /* The list as text, to be saved. Each action ends in ; and a dot along a stroke takes five characters: two for across, two for down, one for how hard. */
 const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', two = n => { n = Math.max(0, Math.min(4095, Math.round(n))); return ABC[n >> 6] + ABC[n & 63]; };
 const ptText = ops => ops.map(o => { const [k, part, col, st, w, p] = o; if (k === 'c' || k === 'o') return k; let s = `${k}${part},${col.slice(1)},${Math.round(st * 100)}`; if (k === 'b') { s += `,${+w.toFixed(1)},`; for (let i = 0; i < p.length; i += 3) s += two(p[i]) + two(p[i + 1]) + ABC[Math.round(p[i + 2] * .63)]; } return s; }).join(';');
@@ -4721,7 +4727,7 @@ function ptThin(p, width) {
     if (at) { keep[at] = 1; todo.push([a, at], [at, b]); } }
   const out = []; for (let i = 0; i < n; i++) if (keep[i]) out.push(p[i * 3], p[i * 3 + 1], p[i * 3 + 2]); return out;
 }
-return {easelFor,ptText,ptRead,ptThin,ptInk};
+return {easelFor,ptText,ptRead,ptThin,ptInk,ptLines};
 })();
 /* ---------- painting the things you buy ---------- */
 // S.x['paint.<outline>'] = {t, p}: p is what you painted, as text (ptText in src/66); '' means the colours it comes in.
@@ -4850,6 +4856,19 @@ Object.assign(EXTRA,{'pt-open':b=>ptOpen(b.dataset.id),
  'pt-finish':()=>{if(!ptOn)return;const {h}=ptOn;ptLeave();ptHung(h)}});
 $('#sheet').addEventListener('close',()=>{if($('#sheet').open)return;ptLeave();ptGot=null});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&ptOn?.changed)ptWrite(1)});
+/* ---------- in the rooms at home: pencil outlines of what could go there, and a way to paint what is yours ---------- */
+// At most two outlines in a room: what you're saving for, then the cheapest things you don't have yet
+const pcNext=p=>{const g=goal(),l=toBuy().filter(h=>h.room===p).sort((a,b)=>(b===g)-(a===g)||a.price-b.price);return l.slice(0,2)};
+const pcDrawn={},pcBusy=new Set(),pcFrame=h=>{const [w,H,ax,ay]=PIC[h.id];return [h.at[0]-ax/2,h.at[1]-ay/2,w/2,H/2]};
+async function pcDraw(h){const k=h.id+isNight();if(pcBusy.has(k))return;pcBusy.add(k);try{await more();pcDrawn[k]=await ptLines(h.id===PTFRAME?'pic-sail':h.id,...isNight()?[[250,238,205],[24,20,30,.5]]:[[70,44,34],[255,251,238,.5]]);if(place===h.room)render()}catch{}} // without a connection there is simply no outline
+self.pencils=p=>{if(hunt||!HOUSE.has(p))return '';return pcNext(p).map(h=>{const u=pcDrawn[h.id+isNight()];if(!u){pcDraw(h);return ''}const [x,y,w,H]=pcFrame(h),pad=Math.max(0,(56-Math.min(w,H))/2),t=`Room here for a ${esc(wareName(h.id))}. See it in the shop`;
+ return `<g class="hit pencil" role="button" tabindex="0" data-act="pencil" data-id="${h.id}" aria-label="${t}"><title>${t}</title><rect x="${x-pad}" y="${y-pad}" width="${w+pad*2}" height="${H+pad*2}" fill="transparent"/><image href="${u}" x="${x}" y="${y}" width="${w}" height="${H}"/></g>`}).join('')};
+EXTRA.pencil=b=>{const id=b.dataset.id;shop();const li=$(`#body [data-ware="${id}"]`);li.classList.add('pointed');li.scrollIntoView({block:'center'});li.querySelector('button:enabled')?.focus({preventScroll:true})};
+// Tap something of yours and, as well as hearing its name, you can paint it. The button goes when you tap anything else.
+self.pcTouch=id=>{pcGone();const h=S.own[id]&&ptWare(id),svg=$('#scene .fg svg');if(!h||h.room!==place||!svg)return;const [x,y,w]=pcFrame(h),t=ptDone(id)?'Repaint':'Paint',W=t==='Paint'?112:136,X=Math.max(W/2+6,Math.min(994-W/2,x+w/2)),Y=Math.max(34,y-34);
+ svg.insertAdjacentHTML('beforeend',`<g class="hit pcbrush" role="button" tabindex="0" data-act="pt-open" data-id="${id}" aria-label="${t} your ${esc(ptName(h))}" transform="translate(${X} ${Y})"><rect x="${-W/2-4}" y="-30" width="${W+8}" height="60" fill="transparent"/><rect x="${-W/2}" y="-22" width="${W}" height="44" rx="22" fill="#fff8e6" stroke="#b9822a" stroke-width="3"/><g transform="translate(${-W/2+27} 0)"><path d="M11-13L-1 1l4 4L15-9q1-4-4-4z" fill="#d9a336" stroke="#3b231d" stroke-width="2" stroke-linejoin="round"/><path d="M-2 2q-6 0-6 6 0 3-4 4 8 3 12-1 3-3 1-6z" fill="#b93a2a" stroke="#3b231d" stroke-width="2" stroke-linejoin="round"/></g><text x="17" y="7" text-anchor="middle">${t}</text></g>`)};
+const pcGone=()=>$('#scene .pcbrush')?.remove();
+document.addEventListener('click',e=>{if(!e.target.closest?.('.pcbrush,.thing'))pcGone()});
 /* ---------- events ---------- */
 const setS=(k,v)=>{S.set={...S.set,[k]:v,t:now()};save()};
 const ACT={close:closeSheet,speak:b=>say(b.dataset.t),say:b=>item(b.dataset.id),reveal:b=>{b.hidden=true;$('.ans').hidden=false},

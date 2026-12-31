@@ -4,7 +4,7 @@
 //   ['b',part or 0,colour,strength,width,[x,y,press,...]]  a brush stroke, kept inside one part if there is a number. press: 0 barely touching to 100
 //   ['c'] everything cleared   ['o'] the colours it comes in
 // A colour of '' is clean water: it takes paint away. Easel, easelFor and the two that turn the list into text and back are all that leaves this block.
-const {easelFor,ptText,ptRead,ptThin,ptInk}=(()=>{
+const {easelFor,ptText,ptRead,ptThin,ptInk,ptLines}=(()=>{
 const mk = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
 const INK = '#3b231d', PAPER = '#fffdf6';
 
@@ -140,6 +140,12 @@ async function ptInk(to, id) {
   for (let i = 0; i < on.length; i++) if (on[i]) { w.data[i * 4] = 255; w.data[i * 4 + 1] = 253; w.data[i * 4 + 2] = 246; w.data[i * 4 + 3] = 255; } t.putImageData(w, x, y); t.drawImage(c, x, y);
 }
 
+// Only the lines, with a faint wash inside them so they show against anything, as a picture to put in a room
+async function ptLines(id, ink, wash) {
+  const [c, x, d] = await cut(id), p = d.data; for (let i = 0; i < p.length; i += 4) { const a = p[i + 1] / 255 * .72, f = p[i] > 2 ? wash[3] : 0, all = a + f * (1 - a), k = all ? a / all : 0; for (let j = 0; j < 3; j++) p[i + j] = ink[j] * k + wash[j] * (1 - k); p[i + 3] = all * 255; }
+  x.putImageData(d, 0, 0); const u = c.toDataURL(); c.width = c.height = 0; return u;
+}
+
 /* The list as text, to be saved. Each action ends in ; and a dot along a stroke takes five characters: two for across, two for down, one for how hard. */
 const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', two = n => { n = Math.max(0, Math.min(4095, Math.round(n))); return ABC[n >> 6] + ABC[n & 63]; };
 const ptText = ops => ops.map(o => { const [k, part, col, st, w, p] = o; if (k === 'c' || k === 'o') return k; let s = `${k}${part},${col.slice(1)},${Math.round(st * 100)}`; if (k === 'b') { s += `,${+w.toFixed(1)},`; for (let i = 0; i < p.length; i += 3) s += two(p[i]) + two(p[i + 1]) + ABC[Math.round(p[i + 2] * .63)]; } return s; }).join(';');
@@ -156,5 +162,5 @@ function ptThin(p, width) {
     if (at) { keep[at] = 1; todo.push([a, at], [at, b]); } }
   const out = []; for (let i = 0; i < n; i++) if (keep[i]) out.push(p[i * 3], p[i * 3 + 1], p[i * 3 + 2]); return out;
 }
-return {easelFor,ptText,ptRead,ptThin,ptInk};
+return {easelFor,ptText,ptRead,ptThin,ptInk,ptLines};
 })();

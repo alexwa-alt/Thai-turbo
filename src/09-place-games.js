@@ -12,7 +12,7 @@ const huntSay=()=>{if(hunt)setTimeout(()=>hunt&&say(huntLine().th).then(noVoice)
 const noVoice=()=>{if(!audioFailed||!gets('once'))return;if(hunt)paintHunt();if(ord&&screen==='order'&&!ord.done)paintOrder()};
 function paintHunt(){const el=$('#hunt');if(!hunt){if(!$('#sheet').open)bend=0;el.hidden=true;return}el.hidden=false;const l=huntLine(),w=BY[hunt.ids[hunt.i]],once=gets('once')&&known(w.id)&&!hunt.help&&!silent();
  put(el,`${once?'<button data-act="hear-again" data-k="hunt">Hear it again</button>':spk(l.th)}<div><small>Find it in the picture: ${hunt.i+1} of ${hunt.ids.length}</small>${once?'':listenFirst(l,hunt.help||gets('meaning')||!known(w.id))}${hunt.help||known(w.id)&&gets('meaning')?`<span>${esc(w.en)}</span>`:known(w.id)?'':`<span>New word: ${esc(w.en)}</span>`}</div>${hunt.help||gets('meaning')||!known(w.id)?'':'<button data-act="hunt-help">What’s that?</button>'}<button data-act="hunt-stop">Stop</button>${bendLinks('hunt')}`)}
-function item(id){const w=BY[id];if(!hunt){say(w.th);return toast(`${w.rom}: ${w.en}`)}
+function item(id){const w=BY[id];if(!hunt){self.pcTouch?.(id);say(w.th);return toast(`${w.rom}: ${w.en}`)}
  const t=hunt.ids[hunt.i];if(id!==t){hunt.miss++;say(w.th);return toast(`That’s ${w.rom}: ${w.en}. Keep looking.`)}
  const clean=!hunt.miss&&!hunt.help&&!hunt.heard;tried(clean);if(clean){hunt.got++;reward(2);const k=id+'.hear';if(S.cards[k]&&S.cards[k].due<=now())grade(k,R.Good)}
  toast(`Yes! ${w.rom}: ${w.en}`);if(known(id))expose(id,hunt.p);else if(w.isNew&&!gets('taught'))introduce(w,hunt.p);hunt.i++;hunt.miss=hunt.help=hunt.heard=0;const h=hunt;const end=h.i>=h.ids.length;if(end)hunt=null;progress('hunt',h.p);
