@@ -13,7 +13,7 @@ const toDo=x=>(S.st[x.id]?.e||0)<x.eps.length, TALE=()=>STORIES.find(x=>x.id===r
 const epAt=e=>e.at||PEOPLE[e.who].place;
 const taleP=()=>replay()||S.st[TALE()?.id]||null, taleStarted=()=>!!taleP()&&!S.set.storyOff&&!taleWait(), taleEp=()=>TALE()?.eps[taleP()?.e||0]||null;
 const taleStep=()=>{const p=taleP();const l=taleEp()?.steps;return p?p.alt||stepFor(l?.[p.s],l)||null:null};
-const stepAt=s=>STEPS[s.t]?s.place||s.in||'newcafe':s.t==='talk'?talkAt(talkOf(s.id)):s.t==='order'?PEOPLE[s.who].place:s.t==='shop'?'hliving':s.place||'';
+const stepAt=s=>STEPS[s.t]?s.place||s.in||'newcafe':s.t==='talk'?talkAt(talkOf(s.id)):s.t==='order'?PEOPLE[s.who].place:s.t==='shop'?HOMEWARE.find(h=>h.id===s.id)?.shop||'hliving':s.place||'';
 const taleWho=()=>{const e=taleEp(),s=taleStep();return e.village?quest()?.who||'saa':s?.t==='talk'?talkOf(s.id).who:s?.t==='order'?s.who:s?.with||e.who};
 const talePlace=()=>{const s=taleStep(),e=taleEp();return e.village?'':s?stepAt(s):epAt(e)};
 const taleHere=()=>taleStarted()&&!taleEp().village&&talePlace()===place;
@@ -22,7 +22,7 @@ const ever=(k,p)=>Object.values(S.days).some(d=>d[p+'.'+k]);
 // Is this step already done, perhaps before the story asked for it?
 // Played again, a part goes back over everything except what only makes sense the first time: meeting words, and buying something
 const ONCE=new Set(['meet','words','shop']);
-const stepDone=s=>s.again?false:replay()?.had&&!ONCE.has(s.t)?s.t==='loop'&&!!replay().did?.[s.id+'.'+s.part]:STEPS[s.t]?STEPS[s.t].done(s):s.t==='meet'?!s.wait&&metFor(s)>=(s.ids?need(s):Math.min(need(s),placeWords(s.place).length)):s.t==='talk'?!!S.talks[s.id]?.n:s.t==='shop'?bought().length>0:s.t==='order'?ever('order',PEOPLE[s.who].place):ever(s.t,s.place);
+const stepDone=s=>s.again?false:replay()?.had&&!ONCE.has(s.t)?s.t==='loop'&&!!replay().did?.[s.id+'.'+s.part]:STEPS[s.t]?STEPS[s.t].done(s):s.t==='meet'?!s.wait&&metFor(s)>=(s.ids?need(s):Math.min(need(s),placeWords(s.place).length)):s.t==='talk'?!!S.talks[s.id]?.n:s.t==='shop'?bought().length>=(s.own||1):s.t==='order'?ever('order',PEOPLE[s.who].place):ever(s.t,s.place);
 function settleTale(){for(let p=taleP();p;p=taleP()){const e=taleEp(),s=taleStep();
  if(e.village?!quest():false)setTale({e:p.e+1,s:-1,n:0,alt:null});else if(e.village||!s||!(p.alt?p.n>=need(s)||stepDone(stepFor(e.steps[p.s],e.steps))||s.t==='meet'&&metIn(s.place)>=placeWords(s.place).length:p.n>=need(s)&&s.t!=='meet'||stepDone(s)))return;else setTale({s:p.s+1,n:0,alt:null,ai:0})}}
 function tellTale(t,id,n){if(!taleP())return;const p=taleP(),was=p.e+'.'+p.s,s=taleStep();if(s&&s.t===t&&(t==='talk'||STEPS[t]?s.id===id:t==='order'?s.who===id:s.place?s.place===id:true))setTale({n:p.n+n});
@@ -52,7 +52,7 @@ function storyGo(){const x=TALE();if(!x)return storyLog();if(lacks(x))return bri
  if(!s){travel(epAt(e));const g=x.finale?[]:[...(e.quiet?[]:[e.who]),...(e.also||[])].filter(w=>!guests().includes(w)),last=p.e===x.eps.length-1;sheet('story',last?x.side?'One more thing':'What a night':'It worked out in the end',`<h3 class="big">${esc(e.title)}</h3>${lineBox(e.outWho||e.who,e.outro,{en:spLevel()===1})}${e.fresh?unsure(e.outro):''}${last?`<p class="lead">${esc(x.end)}</p>`:''}${replay()?.had?'':`<ul class="tally"><li><strong>${e.coins}</strong> coins</li></ul>`}${g.length&&!last?`<div class="invite">${cast(g)}<p><b>${g.map(w=>esc(PEOPLE[w].name)).join(' and ')}</b> will come to your party.</p></div>`:''}<button class="go" data-act="story-end">${replay()?.had?'Finish this part':last?x.finale?.go||'See who came':replay()&&againNext(x,e)<0?'Finish the chapter':'What happens next?'}</button>${last||replay()?.had?'':'<button class="soft wide" data-act="story-end" data-stop="1">That’s enough for now</button>'}`);return say(e.outro.th)}
  const left=Math.max(1,need(s)-(s.t==='meet'&&!p.alt?metFor(s):p.n));
  if(s.t==='meet')return meetStep(s,left);if(s.t==='hunt')return startHunt(s.place,left,'story');if(s.t==='order')return startOrders(s.who,s.lv,left,'story');
- if(s.t==='where')return startWhere(s.place);if(s.t==='fault')return startFaults(s.place);if(s.t==='shop')return shop();if(STEPS[s.t])return STEPS[s.t].go(s);
+ if(s.t==='where')return startWhere(s.place);if(s.t==='fault')return startFaults(s.place);if(s.t==='shop')return s.id?buyIt(s.id):shop();if(STEPS[s.t])return STEPS[s.t].go(s);
  if(s.t==='talk'){travel(talkAt(talkOf(s.id)));return startTalk(s.id)}
  const k=[...due(),...Object.keys(S.cards).filter(k=>live(k)&&S.cards[k].due>now()).sort((a,b)=>S.cards[a].due-S.cards[b].due)].slice(0,left);startSession(k)}
 function storyStart(){if(!taleP()||taleP().s>=0)return storyGo();setTale({s:0,n:0,alt:null,ai:0});settleTale();save();render();storyGo()}

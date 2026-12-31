@@ -84,7 +84,7 @@ const STORIES=[{id:'party',title:'The housewarming',face:'dtay',ask:'Moving in? 
   {id:'train',who:'mana',title:'The wrong train',coins:40,so:'You took the Skytrain the wrong way and couldn’t get out of the station.',
    story:'You set off to buy a few things for the flat. The stations have names you’ve never heard, and the towers are getting smaller.',
    intro:L('คุณครับ ขึ้นรถผิดทางแล้วครับ ต้องกลับไปสยามนะครับ','khun khráb, kûen ród pìd taang láew khráb. dtông glàb bpai sà-yǎam ná khráb','Excuse me, you’ve come the wrong way. You need to go back to Siam.'),
-   steps:[{t:'loop',id:'p_train',part:'words',place:'bts'},{t:'loop',id:'p_train',part:'join',place:'bts'},{t:'talk',id:'p_train'},{t:'loop',id:'p_train',part:'twist',place:'bts'}],
+   steps:[{t:'loop',id:'p_train',part:'words',place:'bts'},{t:'loop',id:'p_train',part:'join',place:'bts'},{t:'talk',id:'p_train'},{t:'loop',id:'p_train',part:'twist',place:'bts'},{t:'shop',id:'gaewgaafae'}],
    outro:L('ถึงสยามแล้วใช่ไหมครับ โชคดีครับ','tǔeng sà-yǎam láew châi mái khráb? chôhg-dee khráb','You’ve reached Siam, have you? Good luck.')}]},
  {title:'Making it home',eps:[
   {id:'leak',who:'eg',title:'Rain in the bathroom',coins:50,so:'The shower burst and flooded the bathroom.',
@@ -105,7 +105,7 @@ const STORIES=[{id:'party',title:'The housewarming',face:'dtay',ask:'Moving in? 
   {id:'chair',who:'dtay',title:'Somewhere to sit',coins:50,so:'Dtây sat on your only chair and broke it.',
    story:'Dtây comes round to see the flat. The sofa came with it, but there’s only one chair.',
    intro:L('ห้องสวยนะ แต่โล่งไปหน่อย ซื้ออะไรมาแต่งห้องสิ','hôhng sǔay ná, dtàe lôhng bpai nòi. súe à-rai maa dtàeng hôhng sì','It’s a nice flat, but a bit bare. Buy something to brighten it up!'),
-   steps:[{t:'loop',id:'p_chair',part:'words',place:'hliving'},{t:'loop',id:'p_chair',part:'join',place:'hliving'},{t:'talk',id:'p_chair'},{t:'loop',id:'p_chair',part:'twist',place:'hliving'},{t:'shop'}],
+   steps:[{t:'loop',id:'p_chair',part:'words',place:'hliving'},{t:'loop',id:'p_chair',part:'join',place:'hliving'},{t:'talk',id:'p_chair'},{t:'loop',id:'p_chair',part:'twist',place:'hliving'},{t:'shop',own:2}],
    outro:L('วันงาน เดี๋ยวเราเอาเก้าอี้มาให้สิบตัวเลย','wan-ngaan, dǐaw rao ao gâo-êe maa hâi sìb dtua loei','On the day of the party, I’ll bring you ten chairs!')}]},
  {title:'A bad week',eps:[
   {id:'ill',who:'jiab',title:'Not feeling well',coins:60,so:'You fell ill, and Auntie Jíab from next door looked after you.',

@@ -1,0 +1,9 @@
+/* the shop, and everything that points to it: the purse, the note under coins you have earned, and your home on the first screen */
+.purse b{font-size:16px}
+.coinnote{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:10px 14px;border:2px solid #d9a336;border-radius:16px;background:var(--paper);text-align:left}.coinnote p{flex:1;margin:0;line-height:1.35}.coinnote .thumb{width:52px;height:48px}
+@media(max-width:560px){.coinnote{flex-wrap:wrap}.coinnote p{flex:1 1 60%}.coinnote button{flex:1 1 100%;min-height:44px}}
+.nestpic{padding:0;border:0;border-image:none;background:none;line-height:0;min-width:0}.nestpic img{border-radius:12px;display:block}.nest .bar{margin-top:8px}
+.purseline{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 6px;font-size:20px}.purseline i{width:22px;height:22px;border-radius:50%;background:#f4b51e;border:4px double #a8700a}
+.wares{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+.wares li{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 10px 10px;border:2px solid var(--line);border-radius:18px;background:var(--paper);text-align:center;line-height:1.25}.wares .thumb{width:100%;height:104px;margin-bottom:6px}.wares small{color:var(--soft)}.wares button{margin-top:auto;width:100%;min-height:44px}.wares li>small{margin-bottom:8px}.wares .bar{width:100%;margin:0 0 8px}.wares .own{border-color:#d9a336}
+#body h3>small{font-weight:400;color:var(--soft)}

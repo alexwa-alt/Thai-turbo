@@ -291,6 +291,7 @@ dtueg|ตึก|{dt:ต}ùe{g:ก}|building|dtùeg ตึก|ตึกเอห�
 haamaijoe|หา/ไม่/เจอ|{h:ห}ǎa-{m:ม}âi-joe|can’t find it||หาห้องไม่เจอครับ|hǎa hôhng mâi joe khráb|I can’t find the room.|hǎa (look for) + mâi (not) + joe (find). The thing you’re looking for goes after hǎa.
 faag|ฝาก|fàa{g:ก}|leave (something with someone)||ฝากไว้กับรปภ.ได้ไหม|fàag wái gàb roh-bpoh-poh dâai mái|Could you leave it with security?|`});
 PLACE_WORDS.market+=`
+gaewgaafae|แก้ว/กา/แฟ|{g:ก}âew-{g:ก}aa-fae|coffee cup; mug|bai ใบ|แก้วกาแฟใบนี้ของผม|gâew-gaa-fae bai née kǒhng phǒm|This coffee cup is mine.|gâew (cup or glass) + gaa-fae (coffee). People often just say gâew.
 maigrataang|ไม้/กระ/ถาง|{m:ม}ái-{g:ก}{r:ร}à-tǎa{ng:ง}|pot plant|dtôn ต้น|รดน้ำไม้กระถางหรือยัง|ród-náam mái-grà-tǎang rǔe yang|Have you watered the pot plant yet?|mái (plant) + grà-tǎang (pot).
 gluaymai|กล้วย/ไม้|{g:ก}{l:ล}ûay-{m:ม}ái|orchid|dtôn ต้น|กล้วยไม้ต้นนี้สวยมาก|glûay-mái dtôn née sǔay mâag|This orchid is beautiful.|glûay on its own is a banana.
 giitaa|กี/ตาร์|{g:ก}ee-{dt:ต}âa|guitar|dtua ตัว|เล่นกีตาร์เป็นไหม|lên gee-dtâa bpen mái|Can you play the guitar?|From English.

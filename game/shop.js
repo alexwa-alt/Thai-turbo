@@ -1,5 +1,6 @@
 // CONTENT ONLY. Things for your home: id | shop | room | price in baht (1 coin = 1 baht) | x,y in the room, then the label's x,y | counting word first, then two that don't fit
-const HOMEWARE=`puangmaalai|market|hdoor|60|498,212,392,216|พวง puang,ตัว dtua,เล่ม lêm
+const HOMEWARE=`gaewgaafae|cafe|hkitchen|50|556,440,556,452|ใบ bai,ตัว dtua,เล่ม lêm
+puangmaalai|market|hdoor|60|498,212,392,216|พวง puang,ตัว dtua,เล่ม lêm
 gaprao|market|hlaundry|75|716,372,716,376|ต้น dtôn,ผืน pǔen,ตัว dtua
 tianhohm|cafe|hbath|95|356,378,300,314|เล่ม lêm,ใบ bai,ตัว dtua
 buarodnaam|super|hlaundry|110|424,528,454,534|อัน an,ต้น dtôn,คน khon

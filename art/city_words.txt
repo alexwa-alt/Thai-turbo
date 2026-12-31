@@ -291,6 +291,7 @@ tianhohm|เทียน/หอม|tian-hǒhm|scented candle|lêm เล่ม|�
 maewgwag|แมว/กวัก|maew-gwàg|lucky beckoning cat|dtua ตัว|แมวกวักเรียกลูกค้า|maew-gwàg rîag lûug-káa|The beckoning cat calls customers in.|maew (cat) + gwàg (beckon). You see them by the till in Thai shops.
 kohmhua|โคม/ไฟ/หัว/เตียง|kohm-fai-hǔa-dtiang|bedside lamp|duang ดวง|เปิดโคมไฟหัวเตียงอ่านหนังสือ|bpòed kohm-fai-hǔa-dtiang àan nǎng-sǔe|Turn on the bedside lamp to read.|Lamps and lights are counted with duang, the same as stars.
 @+market
+gaewgaafae|แก้ว/กา/แฟ|gâew-gaa-fae|coffee cup; mug|bai ใบ|แก้วกาแฟใบนี้ของผม|gâew-gaa-fae bai née kǒhng phǒm|This coffee cup is mine.|gâew (cup or glass) + gaa-fae (coffee). People often just say gâew.
 maigrataang|ไม้/กระ/ถาง|mái-grà-tǎang|pot plant|dtôn ต้น|รดน้ำไม้กระถางหรือยัง|ród-náam mái-grà-tǎang rǔe yang|Have you watered the pot plant yet?|mái (plant) + grà-tǎang (pot).
 gluaymai|กล้วย/ไม้|glûay-mái|orchid|dtôn ต้น|กล้วยไม้ต้นนี้สวยมาก|glûay-mái dtôn née sǔay mâag|This orchid is beautiful.|glûay on its own is a banana.
 giitaa|กี/ตาร์|gee-dtâa|guitar|dtua ตัว|เล่นกีตาร์เป็นไหม|lên gee-dtâa bpen mái|Can you play the guitar?|From English.

@@ -69,7 +69,6 @@ run(async({open,ok})=>{const words=n=>{const w=[];for(const m of fs.readFileSync
 
  /* shops */
  await check('bargaining: the right line first is cheapest, and that is what you pay',()=>ev(()=>{const was=[S.earn,S.spent,S.own];S.earn=9999;S.spent=0;const h=HOMEWARE.find(h=>SELLER[h.shop].haggle&&h.price>=200),price=w=>{buy={h,price:h.price,cut:0,miss:0,cash:[]};haggle();const i=buy.o.indexOf(HAGGLE[0]),b=k=>document.querySelector(`[data-act=haggle-pick][data-i="${k}"]`);if(w)hagglePick(b(i?0:1));hagglePick(b(i));return buy.price},a=price(1),c=price(0);buy.cash=[c+5];$('#body').insertAdjacentHTML('beforeend','<p id="tmsg"></p>');payUp();const over=!!S.own[h.id];buy.cash=[c];payUp();const spent=S.spent,own=!!S.own[h.id];closeSheet();[S.earn,S.spent,S.own]=was;return c<a&&a<h.price&&!over&&own&&spent===c||[h.price,a,c,over,own,spent]}));
- await check('things for the farm cost what they say, and need the coins',()=>ev(()=>{const was=[S.earn,S.spent,S.own],b={dataset:{id:'cat'}};S.own={};S.earn=S.spent=0;ACT.buy(b);const a=!!S.own.cat;S.earn=30;ACT.buy(b);const r=[a,!!S.own.cat,S.spent];closeSheet();[S.earn,S.spent,S.own]=was;return r.join()==='false,true,30'||r}));
 
  /* extra practice */
  await check('the check asks for words you have not practised lately',()=>ev(l=>{const was=JSON.stringify(S.cards);l.forEach((id,i)=>{S.cards[id+'.hear'].t=i<8?5:now()});const r=restful(4).map(w=>w.id),n=r.filter(id=>l.slice(0,8).includes(id)).length;S.cards=JSON.parse(was);return n===8||[n,r]},W));

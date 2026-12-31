@@ -6063,6 +6063,8 @@ taem|แถมให้หน่อยได้ไหม|tǎem hâi nòi dâai m
 taem|ป้าแถมมะนาวให้สองลูก|bpâa tǎem má-naao hâi sǒng lûug|Auntie threw in two limes for free.
 mao|มีเท่าไหร่ เหมาหมดเลย|mee tâo-rài, mǎo mòd loei|However many you’ve got, I’ll take the lot.
 mao|เมื่อวานมีคนเหมาไปแล้ว|mûea-waan mee khon mǎo bpai láew|Someone bought the lot yesterday.
+gaewgaafae|แก้วกาแฟอยู่บนโต๊ะ|gâew-gaa-fae yùu bon dtó|The coffee cup is on the table.
+gaewgaafae|มีแก้วกาแฟใหม่ไหม|mee gâew-gaa-fae mài mái|Have you got a new coffee cup?
 maigrataang|ยกไม้กระถางเข้ามาหน่อย|yóg mái-grà-tǎang kâo maa nòi|Bring the pot plants in, would you?
 maigrataang|ไม้กระถางล้มเพราะลม|mái-grà-tǎang lóm próh lom|The wind knocked the pot plant over.
 gluaymai|กล้วยไม้ไม่ชอบแดดแรง|glûay-mái mâi chôhb dàed raeng|Orchids don’t like strong sun.
