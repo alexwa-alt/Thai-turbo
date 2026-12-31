@@ -1,0 +1,9 @@
+/* The fonts travel with the game (game/fonts/, made by tools/fonts.py), so opening it asks nobody else for anything. Until one has arrived, the words show in the device's own font. */
+@font-face{font-family:Mali;font-weight:400;font-display:swap;src:url(fonts/mali-400.woff2) format("woff2")}
+@font-face{font-family:Mali;font-weight:600;font-display:swap;src:url(fonts/mali-600.woff2) format("woff2")}
+@font-face{font-family:Mali;font-weight:700;font-display:swap;src:url(fonts/mali-700.woff2) format("woff2")}
+@font-face{font-family:Charm;font-weight:700;font-display:swap;src:url(fonts/charm-700.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Thai Looped";font-weight:400;font-display:swap;src:url(fonts/noto-sans-thai-looped-400.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Thai Looped";font-weight:600;font-display:swap;src:url(fonts/noto-sans-thai-looped-600.woff2) format("woff2")}
+@font-face{font-family:Kanit;font-weight:500;font-display:swap;src:url(fonts/kanit-500.woff2) format("woff2")}
+@font-face{font-family:"Noto Serif Thai";font-weight:500;font-display:swap;src:url(fonts/noto-serif-thai-500.woff2) format("woff2")}

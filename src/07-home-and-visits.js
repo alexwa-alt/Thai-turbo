@@ -106,10 +106,10 @@ async function gloss(b){const box=b.closest('.taps'),out=box.querySelector('.gl'
  box.querySelectorAll('.w').forEach(x=>x.setAttribute('aria-expanded',x===b&&!was));out.hidden=was;box.querySelector('.gx')?.remove();wholeNow(box,d.th);if(was)return;
  if(!S.set.tapped){S.set.tapped=1;save();document.querySelectorAll('.tip').forEach(x=>x.remove())}
  if(hunt&&box.closest('#hunt')&&!/^(yùu|nǎi)$/.test(k))hunt.help=1; // same as pressing "What's that?"
- const put=t=>{if(b.getAttribute('aria-expanded')!=='true')return;out.innerHTML=`<b>${esc(wordOf(b))}</b> ${esc(t)}`;if(!box.closest('#hunt')&&!box.querySelector('.gx'))out.insertAdjacentHTML('afterend',`<p class="gx">${tapped(k,d.th)?'<button class="link" data-act="keep">Practise this word</button>':''}${savePhrase(d)}<button class="link" data-act="ask-line">Ask my tutor</button></p>`);(box.querySelector('.gx')||out).scrollIntoView?.({block:'nearest'})};
- let m=meaning(k,d.th);if(m)return put(m);
- const spare=(DICT[k]||[]).map(x=>x.en).join(' / ');if(!sample)return put(spare||'isn’t in the dictionary yet.');
- put('…looking it up');try{await lookUp(d);put(meaning(k,d.th)||spare||'didn’t come back with a meaning. Try the whole line instead.')}catch(e){put(spare||(e?.code==='rate_limited'||e?.code==='not_granted'?whyAI(e):'couldn’t be looked up just now. Tap it twice to try again.'))}}
+ const put=(t,fromAI)=>{if(b.getAttribute('aria-expanded')!=='true')return;out.innerHTML=`<b>${esc(wordOf(b))}</b> ${esc(t)}`;if(!box.closest('#hunt')&&!box.querySelector('.gx'))out.insertAdjacentHTML('afterend',`<p class="gx">${tapped(k,d.th)?'<button class="link" data-act="keep">Practise this word</button>':''}${savePhrase(d)}<button class="link" data-act="ask-line">Ask my tutor</button>${fromAI?flagBtn('The meaning of a word',`${d.th}\n${wordOf(b)}: ${t}`):''}</p>`);(box.querySelector('.gx')||out).scrollIntoView?.({block:'nearest'})};
+ let m=meaning(k,d.th);if(m)return put(m,asked[d.th]?.[k]===m);
+ const spare=(DICT[k]||[]).map(x=>x.en).join(' / ');if(!sample||aiNo())return put(spare||'isn’t in the dictionary yet.');
+ put('…looking it up');try{await lookUp(d);m=meaning(k,d.th);put(m||spare||'didn’t come back with a meaning. Try the whole line instead.',!!m)}catch(e){put(spare||(/^(rate_limited|not_granted|no_consent)$/.test(e?.code)?whyAI(e):'couldn’t be looked up just now. Tap it twice to try again.'))}}
 // A tapped word can go straight into your reviews, with the line you met it in. Names and little words like ná have no English to practise from.
 const tapped=(k,th)=>RW.find(w=>wkey(w.rom)===k&&th.includes(w.th))||(DICT[k]||[]).find(x=>th.includes(x.th)&&!/^\(|name\)$|surprise|emphasis/.test(x.en));
 function keepWord(b){const d={...b.closest('.taps').dataset},el=b.closest('.taps').querySelector('.w[aria-expanded=true]'),x=el&&tapped(wkey(wordOf(el)),d.th);if(!x)return;

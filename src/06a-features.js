@@ -8,7 +8,7 @@
 //   act            its buttons, {name: button=>...}, as in ACT
 //   skills         its review cards, {skill:{live:id=>bool, card:(id,title,opts)=>..., item:id=>({th,rom}), after:id=>html, miss:id=>html}}
 const FEATS=[], SKILLS={}, EXTRA={};
-const DOWN=new Set([]); // put an id here to switch a faulty activity off for everybody
+const DOWN=new Set(APP_VERSION?['tutor','friends','friendnotes']:[]); // put an id here to switch a faulty activity off for everybody. The app has no friends online, and no page for checking the Thai
 const on=id=>!DOWN.has(id)&&!S.set['off_'+id];
 function feature(f){FEATS.push(f);Object.assign(EXTRA,f.act);for(const k in f.skills)SKILLS[k]={...f.skills[k],feat:f.id}}
 // more.js holds the content. A file in data/ can add meanings for its own lines: (MORE.gloss??=[]).push(`romanised|Thai|meaning`). It arrives after the home screen, or when something first needs it.

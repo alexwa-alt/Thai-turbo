@@ -3,7 +3,7 @@
 // The recording is held in memory only. It's never saved or sent, it's dropped when the sheet changes or closes, and the microphone's tracks are stopped as soon as it ends.
 // Saved: keep('hear').told, once the line about that has been shown beside a working microphone.
 const HM_MAX=6, HM_GAP=600, HM_PRIVATE='It stays on this screen, and it’s gone when you move on.';
-const HM_WHY={NotFoundError:'No microphone was found on this device.',NotReadableError:'Another app may be using the microphone. Close it, then try again.',NotAllowedError:'The microphone isn’t allowed on this page. If you’ve just allowed it, try again.'};
+const HM_WHY={NotFoundError:'No microphone was found on this device.',NotReadableError:'Another app may be using the microphone. Close it, then try again.',NotAllowedError:wd('The microphone isn’t allowed on this page. If you’ve just allowed it, try again.','The microphone is off for this app. You can turn it on in your phone’s settings, then try again.')};
 let hm=null; // the one row in use: {row, at: ask, on or done, st, mr, id, parts, url, el, playing: '', both or mine, run}
 const hmCan=()=>fnCan()&&!silent();
 const hmMax=h=>+h?.row.dataset.max||HM_MAX;

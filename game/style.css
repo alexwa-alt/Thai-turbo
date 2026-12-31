@@ -155,6 +155,15 @@ header h1 button{all:unset;cursor:pointer;font:inherit;color:inherit}header h1 b
 .help .wlist{margin:8px 0}.help .ex{margin:10px 0 4px}.help .soft{margin-top:8px}.fix summary{cursor:pointer;padding:8px 0;font-weight:600}
 #body textarea{width:100%;box-sizing:border-box;font:13px/1.4 monospace;padding:10px;border:1.5px solid var(--edge,#999);border-radius:4px;background:var(--paper);color:inherit;resize:vertical;overflow-wrap:anywhere}
 .alive .flick{animation:flick .9s ease-in-out var(--w,0s) infinite alternate}@keyframes flick{0%{scale:1 1;rotate:-2deg}30%{scale:.93 1.09;rotate:2deg}60%{scale:1.05 .94;rotate:-1deg}100%{scale:.96 1.05;rotate:3deg}}.alive .spin.slow{animation-duration:2.6s}
+/* The fonts travel with the game (game/fonts/, made by tools/fonts.py), so opening it asks nobody else for anything. Until one has arrived, the words show in the device's own font. */
+@font-face{font-family:Mali;font-weight:400;font-display:swap;src:url(fonts/mali-400.woff2) format("woff2")}
+@font-face{font-family:Mali;font-weight:600;font-display:swap;src:url(fonts/mali-600.woff2) format("woff2")}
+@font-face{font-family:Mali;font-weight:700;font-display:swap;src:url(fonts/mali-700.woff2) format("woff2")}
+@font-face{font-family:Charm;font-weight:700;font-display:swap;src:url(fonts/charm-700.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Thai Looped";font-weight:400;font-display:swap;src:url(fonts/noto-sans-thai-looped-400.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Thai Looped";font-weight:600;font-display:swap;src:url(fonts/noto-sans-thai-looped-600.woff2) format("woff2")}
+@font-face{font-family:Kanit;font-weight:500;font-display:swap;src:url(fonts/kanit-500.woff2) format("woff2")}
+@font-face{font-family:"Noto Serif Thai";font-weight:500;font-display:swap;src:url(fonts/noto-serif-thai-500.woff2) format("woff2")}
 /* extra activities */
 .unchk{display:inline-block;font:400 12.5px/1.3 inherit;font-size:12.5px;color:inherit;opacity:.8;background:none;border:0;border-bottom:1.5px dotted currentColor;border-radius:0;padding:3px 0;margin:2px 0 4px;min-height:0;box-shadow:none;cursor:pointer;position:relative}button.unchk::after{content:"";position:absolute;inset:-4px -6px -10px}
 span.unchk{border:0;cursor:auto}
@@ -661,3 +670,20 @@ body:has(#sheet[open]) :is(.folk,.bg-under) *,.unseen :is(.folk,.bg-under) *{ani
 #printout{display:none}
 @media print{body:has(#printout)>:not(#printout){display:none!important}body:has(#printout){background:#fff}
 #printout{display:block;color:#000;font:12pt/1.5 sans-serif}#printout h1{font-size:18pt}#printout table{width:100%;border-collapse:collapse}#printout td{padding:6pt 8pt 6pt 0;border-bottom:1px solid #999;vertical-align:top}#printout tr{break-inside:avoid}}
+/* the questions that come before everything else (src/74-safety.js), and the pages behind them in the Menu */
+#gate h2{font:700 28px/1.25 Charm,Mali,serif;color:var(--thai)}#gbody{overflow-y:auto;margin:0 8px 9px;padding:14px 20px 20px}#gbody:focus{outline:none}
+#gate::backdrop{background:#0b1f1bd9}:is(#gbody,#body) .center{text-align:center}:is(#gbody,#body)>ul,.policy ul{margin:8px 0 14px;padding-left:22px}:is(#gbody,#body)>ul li,.policy li{margin:5px 0}
+.policy h3{margin:22px 0 6px}.policy p{margin:0 0 10px;overflow-wrap:anywhere}.policy li{overflow-wrap:anywhere}
+.ai-note{margin:12px 0;padding:9px 12px;border:1.5px dashed var(--line);border-radius:8px;font-size:15px;line-height:1.4;color:var(--soft)}
+#gate .link,.flagit{min-height:44px}.flagq{margin:0 0 6px;padding:10px 14px;background:var(--tint);border-radius:8px;white-space:pre-line;max-height:180px;overflow-y:auto;overflow-wrap:anywhere}#flagmsg:empty,#wipemsg:empty{display:none}
+#gbody textarea{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;font-size:17px}.licence{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,monospace;max-height:300px;overflow-y:auto;background:var(--tint);padding:12px;border-radius:8px}
+@media(max-width:560px){#gate h2{font-size:25px}#gbody{padding:12px 12px 16px;margin-inline:9px}}
+
+/* Phones with a notch, rounded corners or a bar along the bottom. On a page that doesn't reach under them, these are all nought. */
+:root{--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px)}
+/* claude.ai lays a bar of its own over the bottom of the page. The app has none, only the phone's. */
+:root[data-app]{--ask:calc(8px + var(--sb))}
+body{padding-left:var(--sl);padding-right:var(--sr)}:root header{padding-top:calc(4px + var(--st))}
+:root #tabs{top:calc(var(--st) - 22px);box-shadow:0 calc(-1*var(--st)) 0 light-dark(#7a2118,#4c150e)}:root #hunt{top:var(--st);box-shadow:0 calc(-1*var(--st)) 0 #8f281d}
+:root dialog{inset:calc(var(--rf) + var(--st)) var(--sr) var(--ask) var(--sl);width:min(600px,100vw - 20px - var(--sl) - var(--sr));max-height:min(780px,100dvh - var(--rf) - var(--st) - var(--ask) - 4px)}
+:root #sheet:has(.ptbox){width:min(1080px,100vw - 20px - var(--sl) - var(--sr));max-height:min(860px,100dvh - 10px - var(--st) - var(--ask))}

@@ -1,0 +1,10 @@
+{
+  "name": "[YOUR NAME OR COMPANY]",
+  "contact": "[CONTACT EMAIL ADDRESS]",
+  "host": "[SERVER HOST, SUCH AS api.example.com]",
+  "where": "[COUNTRY WHERE THE SERVER IS]",
+  "keepServer": "[HOW LONG YOUR SERVER KEEPS REQUESTS]",
+  "keepAI": "[HOW LONG ANTHROPIC KEEPS REQUESTS UNDER YOUR AGREEMENT]",
+  "keepReports": "[HOW LONG YOU KEEP REPORTS]",
+  "date": "[DATE THIS POLICY STARTS]"
+}

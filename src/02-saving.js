@@ -1,6 +1,6 @@
 /* ---------- saved state ---------- */
 const blank=()=>({v:1,cards:{},sort:{},intro:{},gr:{},own:{},days:{},fixes:{},tutor:{},mine:{},talks:{},x:{},seen:{},q:{q:0,s:-1,n:0},st:{},earn:0,spent:0,set:{subs:true,voice:'auto',rate:.85,signs:false,t:0}});
-let S=blank(), uid=null, had=null, ref=null, remoteRead=false, saving=false, dirty=false, owed=false, timer=0, syncNote='Saving on this device only';
+let wiped=false, S=blank(), uid=null, had=null, ref=null, remoteRead=false, saving=false, dirty=false, owed=false, timer=0, syncNote='Saving on this device only';
 const KEY='naa-dee-v1';
 // Two copies of what an activity keeps for itself: the newer one wins item by item, and nothing finished on either device is dropped.
 function mergeX(x,y){if(!x||!y)return x||y;const [old,nu]=(y.t||0)>(x.t||0)?[x,y]:[y,x],o={...old,...nu};if(old.by&&nu.by){o.by={...old.by,...nu.by};for(const k in nu.by){const p=old.by[k],q=nu.by[k];if(p?.times>q?.times)o.by[k]=p;if(p?.mine&&q?.mine)o.by[k]={...o.by[k],mine:[...new Set([...p.mine,...q.mine])]}}} // times only ever grows
@@ -65,8 +65,8 @@ const fitting=async s=>{let w=await squeeze(s);const l=Object.keys(s.x).filter(k
 const flat=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.entries(x).sort(([a],[b])=>a<b?-1:a>b?1:0)):x);
 let sent='', wait=15000;
 const saveIn=ms=>{clearTimeout(timer);timer=setTimeout(push,ms)};
-function save(){if(!putLocal()&&!remoteRead){syncNote='This browser isn’t letting the game save. Copy your progress from the Menu before you close it.';paintSync()}dirty=true;saveIn(1200)}
-async function push(){if(!ref||!remoteRead||saving||!dirty&&!owed)return;saving=true;dirty=owed=false;let again=0;
+function save(){if(wiped)return;if(!putLocal()&&!remoteRead){syncNote=wd('This browser isn’t letting the game save. Copy your progress from the Menu before you close it.','This phone isn’t letting the game save. Copy your progress from the Menu before you close it.');paintSync()}dirty=true;saveIn(1200)}
+async function push(){if(wiped||!ref||!remoteRead||saving||!dirty&&!owed)return;saving=true;dirty=owed=false;let again=0;
  try{const w=await fitting(wire(S));sent=flat(w);await ref.set(w);syncNote='Saved to your Claude account';wait=15000;again=300}
  catch(e){dirty=true;if(/^(invalid_argument|quota_exceeded|revoked|not_granted|capability_)/.test(e?.code))syncNote='Your progress is saved in this browser only. This account can’t save online here.'; // trying again by itself wouldn't help
   else{syncNote='Couldn’t save online just now. Your progress is safe on this device.';again=wait;wait=Math.min(wait*2,3e5)}}
