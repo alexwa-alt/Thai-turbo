@@ -17,6 +17,8 @@ const LITROOM={
  gym:{polish:.7,glow:[[470,240,430,.75,.9,1,.02,.35,0]]},mall:{polish:1,glow:[[1700,560,260,1,.5,.4,.02,.4,0],[460,200,420,1,.86,.66,0,.5,0]]},immig:{polish:1,glow:[[830,190,200,.4,1,.7,.03,.5,0],[1130,200,240,1,.5,.4,.02,.35,0]]},condo:{polish:.9,glow:[[220,300,300,1,.8,.5,0,.4,0]]},
  cafe:{polish:.5,glow:[[1010,560,260,1,.6,.3,.02,.5,0]]},cafeopen:{polish:.6,glow:[[1540,560,260,1,.6,.3,.02,.5,0]]},newcafe:{polish:.15},salon:{polish:.7,glow:[[340,420,320,1,.86,.7,.03,.5,0]]},food:{polish:.45,glow:[[470,660,300,1,.55,.25,.02,.4,4.3]]},kitchen:{polish:.4,glow:[[940,650,280,1,.5,.2,.02,.5,5.1]]},garage:{polish:.25,glow:[[900,330,380,1,.86,.62,0,.45,0]]},family:{polish:.4},
  hbath:{polish:1,glow:[[1190,150,300,1,.9,.72,.03,.5,0]]},hkitchen:{polish:.5},hliving:{polish:.45,glow:[[1310,200,420,1,.76,.44,.03,1,0],[276,730,300,.5,.8,1,.02,.55,2.3]]},hbed:{polish:.35,glow:[[424,330,220,1,.8,.5,0,.3,0]]},hlaundry:{polish:.35},hdoor:{polish:.6}};
+// The time of day in the painting itself: at the temple's festival it is always night.
+const litLook=()=>$('#scene .live').dataset.key?.match(/ (day|jade|sunset|night)/)?.[1]||lookNow();
 const litSwitch=()=>S.set.glow!==false&&!still()&&!litSlow&&!thin(), litCan=p=>(!!ROOMCUT[artAs(p)]||!!LITOUT[p])&&litSwitch();
 let litKit=null,litSlow=false,litLost=0,litJob=0,litNone=false;
 const LIT_VS=`#version 300 es
@@ -85,16 +87,16 @@ const litOff=()=>{litJob++;$('#scene').classList.remove('roomlit','outlit');litK
 // Called each time a place is drawn. Does nothing if the room is already lit with the same painting.
 async function litRoom(p){const el=$('#scene');if(p==='home'||!litCan(p)||litNone){if(el.matches('.roomlit,.outlit'))litOff();return}
  const out=!!LITOUT[p],cls=out?'outlit':'roomlit';el.classList.remove(out?'roomlit':'outlit');
- const room=artAs(p),row=HOUSE.has(p)&&dcRow(p),key=out?p+' '+lookNow():room+(dcHas(row)?dcKey(p,row,false):'');el.classList.add(cls);
- if(litKit?.key===key){if(!litKit.cv.isConnected)el.querySelector('.live').after(litKit.cv);return}
+ const room=artAs(p),row=HOUSE.has(p)&&dcRow(p),key=out?p+' '+litLook():room+(dcHas(row)?dcKey(p,row,false):'');el.classList.add(cls);
+ if(litKit?.key===key){if(!litKit.cv.isConnected)el.querySelector('.fg').before(litKit.cv);return}
  const me=++litJob,mine=()=>me===litJob&&place===p&&el.classList.contains(cls);if(litKit)litKit.key=key;let K;
  try{let pic,c;
-  if(out){const t=lookNow(),two=!PLACE_ART[p],[a,b]=await Promise.all(['',...two?['-1']:[]].map(k=>grab(`art/l-${p}-${t}${k}.webp`,1)));if(!mine())return;pic=Object.assign(document.createElement('canvas'),{width:1000,height:560});const x=pic.getContext('2d');x.drawImage(a,0,0,1000,560);if(b)x.drawImage(b,0,0,1000,560);
+  if(out){const t=litLook(),two=!PLACE_ART[p],[a,b]=await Promise.all(['',...two?['-1']:[]].map(k=>grab(`art/l-${p}-${t}${k}.webp`,1)));if(!mine())return;pic=Object.assign(document.createElement('canvas'),{width:1000,height:560});const x=pic.getContext('2d');x.drawImage(a,0,0,1000,560);if(b)x.drawImage(b,0,0,1000,560);
    c=Object.assign(document.createElement('canvas'),{width:1000,height:560});if(b)c.getContext('2d').drawImage(b,0,0,1000,560)}
   else{const [sheet,x,y]=ROOMCUT[room].at,src=dcHas(row)?await dcPic(p,row,false):`art/${room}-day.webp`,[a,cut]=await Promise.all([src.startsWith('art/')?grab(src,1):litImage(src),grab(`art/roomcut-${sheet}.webp`,1)]);if(!mine())return;pic=a;c=Object.assign(document.createElement('canvas'),{width:1000,height:560});c.getContext('2d').drawImage(cut,x,y,1000,560,0,0,1000,560)}
   if(!litKit){litKit=litSetup();if(!litKit){litNone=true;litOff();return}litKit.key=key}K=litKit;
-  K.cv.classList.remove('on');K.tex(0,pic);K.tex(1,c);K.room=room;K.out=out;K.L=null;el.querySelector('.live').after(K.cv);litDraw(K,0,true);if(!mine())return;K.cv.classList.add('on');litRun(K,me)}
+  K.cv.classList.remove('on');K.tex(0,pic);K.tex(1,c);K.room=room;K.out=out;K.L=null;el.querySelector('.fg').before(K.cv);litDraw(K,0,true);if(!mine())return;K.cv.classList.add('on');litRun(K,me)}
  catch(e){if(me===litJob){litOff();if(K||/shader|ERROR/i.test(e.message)){litNone=true;console.warn(e)}else setTimeout(()=>{if(place===p)litRoom(p)},12000)}}}
 const litImage=async u=>{const i=new Image();i.src=u;await i.decode();return i};
-function litRun(K,me){let last=0,sum=0,n=0;const seen=()=>!document.hidden&&!$('#sheet').open&&!$('.pan').hidden;const loop=t=>{if(me!==litJob||!K.cv.isConnected)return;requestAnimationFrame(loop);if(!seen()){last=0;return}if(last&&t-last<30)return;const gap=last?t-last:33;last=t;litDraw(K,Math.min(.1,gap/1000));
+function litRun(K,me){let last=0,sum=0,n=0;const seen=()=>!document.hidden&&!$('.stage.unseen')&&!$('#sheet').open&&!$('.pan').hidden;const loop=t=>{if(me!==litJob||!K.cv.isConnected)return;requestAnimationFrame(loop);if(!seen()){last=0;return}if(last&&t-last<30)return;const gap=last?t-last:33;last=t;litDraw(K,Math.min(.1,gap/1000));
   if(!self.glowAnyway){if(gap<400)sum+=gap,n++;if(n===40){const f=sum/n;if(f>55&&K.scale>.6)K.scale*=.8;else if(f>95){litSlow=true;litOff()}sum=n=0}}};requestAnimationFrame(loop)}

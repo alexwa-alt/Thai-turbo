@@ -52,7 +52,7 @@ function paintBackground(){const key=bgKey(),d=on('people')&&place!=='home'&&sel
  const kept=bg?.key===key?bg:null;drop();const el=document.createElement('div');el.className=night?'live folk night':'live folk';$('#scene').append(el);
  const me=bg={place,key,night,art,el,still:still(),id:kept?kept.id:bgPick(d),done:kept?.done,slid:kept?.slid};
  el.innerHTML=bgThings(d)+(d.sits||[]).map((c,i)=>{const [x,y]=me.slid&&c.moves||[c.x,c.y];return bgFigure(c,{...c,x,y,cls:c.moves?'slid':'',talk:!me.done&&c.talk?.includes(me.id)&&me.id})}).join('')+'<div class="bg-walk"></div>';
- sprites(2).catch(()=>{});if(d.sway){me.under=document.createElement('div');me.under.className='live bg-under';me.under.innerHTML=d.sway.map(BG_THING.sway).join('');$('#scene .fg').before(me.under);bgSwayFill(me,d.sway)}if(d.walks)bgStroll(me,d.walks)}
+ sprites(2).catch(()=>{});if(d.sway){me.under=document.createElement('div');me.under.className='live bg-under';me.under.innerHTML=d.sway.map(BG_THING.sway).join('');($('#scene .litcv')||$('#scene .fg')).before(me.under);bgSwayFill(me,d.sway)}if(d.walks)bgStroll(me,d.walks)}
 // One person at a time comes in, looks round and leaves. The one with something to say comes first. With movement off, that person just stands there.
 async function bgStroll(me,w){const put=(c,x,face)=>{const h=me.el.querySelector('.bg-walk');h.innerHTML=bgFigure(c,{...w,x,face,cls:'bg-w',talk:!me.done&&c.talk?.includes(me.id)&&me.id});return h.firstChild};
  const list=[...w.who].sort((a,b)=>!!b.talk?.includes(me.id)-!!a.talk?.includes(me.id));
