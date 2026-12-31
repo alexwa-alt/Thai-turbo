@@ -1,6 +1,6 @@
 // Three effects on the big pictures: ink that spreads from your tap when you go somewhere, one sheet of paper over the whole painting, and a small animal that visits when nobody is tapping.
 // The first and the last are movement, so “Keep the pictures still” (or a device that asks for less movement) turns them off. The paper doesn't move, so it stays.
-const {bloom,bloomTo,bloomEnd,FXBOX,fxGround,fxGuests}=(()=>{
+const {bloom,bloomTo,bloomEnd,FXBOX,fxGround,fxCat,fxGuests}=(()=>{
 const rnd=(a,b)=>a+Math.random()*(b-a),make=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h}),box=()=>$(place==='home'?'#home .hero':'.stage');
 
 /* ---------- ink bloom ---------- */
@@ -32,24 +32,28 @@ function bloom(to,change){bloomEnd();if(!to||to===here()||still()||document.hidd
 
 /* ---------- one sheet of paper ---------- */
 const FXBOX=['#home .hero','.stage'].map(q=>{const d=document.createElement('div');d.className='fxlayer';d.ariaHidden='true';d.innerHTML='<div class="fxpaper"></div>';$(q).append(d);return d});
-{const n=320,c=make(n,n),x=c.getContext('2d'),im=x.createImageData(n,n),d=im.data;for(let i=0;i<d.length;i+=4){const v=255-Math.random()**2*70;d[i]=v;d[i+1]=v-2;d[i+2]=v-7;d[i+3]=255}x.putImageData(im,0,0);
+// Drawn at twice the size it is shown (css/70-ink-and-paper.css), so the grain stays fine on a sharp screen
+{const n=512,c=make(n,n),x=c.getContext('2d'),im=x.createImageData(n,n),d=im.data;for(let i=0;i<d.length;i+=4){const v=255-Math.random()**2*52;d[i]=v;d[i+1]=v-2;d[i+2]=v-7;d[i+3]=255}x.putImageData(im,0,0);
  // whatever crosses an edge is drawn again on the other side, so the tile has no seams
  const wrap=(p,r)=>[-n,0,n].filter(o=>p+o+r>0&&p+o-r<n).map(o=>p+o),dab=(r,a,col)=>{const px=rnd(0,n),py=rnd(0,n);for(const X of wrap(px,r))for(const Y of wrap(py,r)){const g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(X-r,Y-r,2*r,2*r)}};
- for(let i=0;i<46;i++)dab(rnd(14,52),rnd(.08,.2),'140,118,90');for(let i=0;i<900;i++)dab(rnd(.8,2.2),rnd(.2,.55),'90,66,50');
- x.lineWidth=.6;for(let i=0;i<260;i++){x.strokeStyle=`rgba(120,100,70,${rnd(.1,.3)})`;const a=rnd(0,n),b=rnd(0,n);x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(a+rnd(-8,8),b+rnd(-8,8),a+rnd(-14,14),b+rnd(-14,14));x.stroke()}
+ for(let i=0;i<40;i++)dab(rnd(30,90),rnd(.03,.08),'140,118,90');for(let i=0;i<500;i++)dab(rnd(.8,2),rnd(.1,.28),'90,66,50');
+ x.lineWidth=.8;for(let i=0;i<300;i++){x.strokeStyle=`rgba(120,100,70,${rnd(.1,.3)})`;const a=rnd(0,n),b=rnd(0,n);x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(a+rnd(-8,8),b+rnd(-8,8),a+rnd(-14,14),b+rnd(-14,14));x.stroke()}
  const u=`url(${c.toDataURL()})`;for(const l of FXBOX)l.firstChild.style.backgroundImage=u}
 
 /* ---------- quiet moments ---------- */
-const INK='#4a2a14',LASTS={cat:9,gecko:8,dragonfly:7};let idle=0,turn=0,visit=null;
+const INK='#4a2a14',LASTS={cat:13,gecko:8,dragonfly:7};let idle=0,turn=0,visit=null;
 for(const k of ['pointerdown','keydown','wheel'])addEventListener(k,()=>idle=0,{passive:true});
 function shape(x,path,fill,line=INK){x.beginPath();path();x.fillStyle=fill;x.fill();x.strokeStyle=line;x.lineWidth=1;x.stroke()}
 // a limb or a tail: an outline, then the colour inside it
 const limb=(x,w,col,path)=>{for(const [c,l] of [[INK,w+2.5],[col,w]]){x.strokeStyle=c;x.lineWidth=l;x.beginPath();path();x.stroke()}};
 // The cat walks near the bottom of the picture. Where that is water, it keeps to the bank: how far down the painting (0 to 1120) its feet go
-const BANK={home:882,village:896,house:944};
-const ground=H=>{const y=place==='home'&&BANK[area||'home'],l=$('#home .live');if(!y)return H*.91;if(l.matches('.drawn')&&areaKit){const r=areaKit.cv.getBoundingClientRect();return areaKit.toScreen(0,y,0)[1]*H/(r.height||H)}const a=l.getBoundingClientRect(),b=l.parentNode.getBoundingClientRect();return a.top-b.top+y/1120*a.height};
+const CAT=.95,BANK={home:882,village:896,house:944};
+const down=(y,H)=>{const l=$('#home .live');if(l.matches('.drawn')&&areaKit){const r=areaKit.cv.getBoundingClientRect();return areaKit.toScreen(0,y,0)[1]*H/(r.height||H)}const a=l.getBoundingClientRect(),b=l.parentNode.getBoundingClientRect();return a.top-b.top+y/1120*a.height};
+const ground=H=>{const y=place==='home'&&BANK[area||'home'];return y?down(y,H):H*.91};
+// Its size goes by the painting, not the window: beside the tuk-tuk it is a cat. Rooms are drawn closer, so it is a little bigger there
+const catSize=(W,H)=>place==='home'?Math.max(.26,(down(1000,H)-down(0,H))/1000*CAT):Math.max(.4,Math.min(.7,W/1700));
 const DRAW={
- cat(x,t,len,W,H,at){const s=Math.max(.8,Math.min(1.5,W/800)),walk=t<2.6,leave=t>len-2.4,stretch=t>3.4&&t<6,sit=!walk&&!leave,fur='#e8a04a',X=walk?-60+(at*W+60)*(t/2.6):leave?at*W+(W*(1-at)+80)*((t-len+2.4)/2.4):at*W,k=stretch?Math.sin((t-3.4)/2.6*Math.PI):0,step=sit?0:Math.sin(t*13)*5;
+ cat(x,t,len,W,H,at){const s=catSize(W,H),walk=t<4,leave=t>len-4,stretch=t>4.8&&t<7.4,sit=!walk&&!leave,fur='#e8a04a',X=walk?-60+(at*W+60)*(t/4):leave?at*W+(W*(1-at)+80)*((t-len+4)/4):at*W,k=stretch?Math.sin((t-4.8)/2.6*Math.PI):0,step=sit?0:Math.sin(t*13)*5;
   x.translate(X,ground(H));x.scale(s,s);limb(x,6.5,fur,()=>{x.moveTo(-22,-20-k*14);x.quadraticCurveTo(-42,-28-k*20,-36+Math.sin(t*3)*5,-48-k*20)});
   for(const [l,f] of [[-16,1],[-8,-1],[14,-1],[22,1]])limb(x,4.5,fur,()=>{x.moveTo(l,-16+(l>0?k*10:-k*10));x.lineTo(l+step*f+(l>0?k*20:0),0)});
   x.save();x.translate(0,-20);x.rotate(k*.38);shape(x,()=>x.ellipse(0,0,27,13,0,0,7),fur);x.strokeStyle='#b8661f';x.lineWidth=3;for(const i of [-10,0,10]){x.beginPath();x.moveTo(i,-12);x.quadraticCurveTo(i+4,-5,i,0);x.stroke()}x.restore();
@@ -73,4 +77,4 @@ function call(){const l=guests(),kind=l[turn++%l.length],cv=make(1,1);cv.classNa
   const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(devicePixelRatio||1,1.5),w=Math.round(W*d),h=Math.round(H*d),x=cv.getContext('2d');if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
   x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);x.save();x.lineCap='round';DRAW[kind](x,v.t,v.len,W,H,v.at);x.restore()};requestAnimationFrame(step)}
 setInterval(()=>{if(!quiet())return;idle+=.5;if(!visit&&idle>=5){call();idle=-6}},500);
-return {bloom,bloomTo,bloomEnd,FXBOX,fxGround:ground,fxGuests:guests}})();
+return {bloom,bloomTo,bloomEnd,FXBOX,fxGround:ground,fxCat:catSize,fxGuests:guests}})();

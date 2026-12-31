@@ -23,13 +23,15 @@ L.run(async({open,ok})=>{
   await g.ev(()=>{S.set={...S.set,still:false};render();document.startViewTransition=undefined});await tap('#places [data-id=farm]');ok(n+'a browser that can’t: it changes at once',await at(g)==='farm/')}
  if(!PART||PART==='paper')for(const phone of [false,true]){const n=phone?'phone: ':'laptop: ',g=await open({phone,state:S(false)});
   const paper=q=>g.ev(q=>{const e=document.querySelector(q+' .fxpaper'),c=getComputedStyle(e),b=document.querySelector(q).getBoundingClientRect(),r=e.getBoundingClientRect();return [c.mixBlendMode,+c.opacity,/^url\("data:image\/png/.test(c.backgroundImage),Math.abs(r.width-b.width)<2&&Math.abs(r.height-b.height)<2,getComputedStyle(e.parentNode).zIndex].join()},q),shut=()=>g.ev(()=>document.querySelectorAll('.fxvisit').length);
-  await g.ev(()=>skySet({look:'day'}));await g.p.waitForFunction(()=>document.documentElement.dataset.theme==='light');ok(n+'paper over the home picture',await paper('#home .hero')==='multiply,0.62,true,true,auto',await paper('#home .hero'));
-  await g.ev(()=>goPlace('market'));ok(n+'paper over a room',await paper('.stage')==='multiply,0.62,true,true,auto',await paper('.stage'));
-  await g.ev(()=>skySet({look:'night'}));await g.p.waitForFunction(()=>document.documentElement.dataset.theme==='dark');ok(n+'softer in the dark',await paper('.stage')==='soft-light,1,true,true,auto',await paper('.stage'));
+  await g.ev(()=>skySet({look:'day'}));await g.p.waitForFunction(()=>document.documentElement.dataset.theme==='light');ok(n+'paper over the home picture',await paper('#home .hero')==='multiply,0.4,true,true,auto',await paper('#home .hero'));
+  await g.ev(()=>goPlace('market'));ok(n+'paper over a room',await paper('.stage')==='multiply,0.4,true,true,auto',await paper('.stage'));
+  await g.ev(()=>skySet({look:'night'}));await g.p.waitForFunction(()=>document.documentElement.dataset.theme==='dark');ok(n+'softer in the dark',await paper('.stage')==='soft-light,0.6,true,true,auto',await paper('.stage'));
   // Visitors
   const wait=k=>g.p.waitForFunction(()=>document.querySelector('.fxvisit'),null,{timeout:k}).then(()=>1,()=>0),drawn=()=>g.ev(()=>{const c=document.querySelector('.fxvisit');if(!c?.width)return 0;const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i])n++;return n});
   // The cat walks on the ground, not on the river
   await g.ev(()=>goHome());await g.p.waitForFunction(()=>document.querySelector('.hero .live').dataset.shown==='home',null,{timeout:20000});const bank=await g.ev(()=>{const h=document.querySelector('#home .hero').getBoundingClientRect(),l=document.querySelector('#home .live').getBoundingClientRect();return [fxGround(h.height),(892/1120*l.height)+l.top-h.top,h.height]});ok(n+'the cat keeps off the water',bank[0]<bank[1]&&bank[0]>bank[2]*.5,bank);
+  // Tail to nose the cat is about 82 of its own units; the tuk-tuk is about 200 of the painting's 1120
+  const cat=await g.ev(()=>{const h=document.querySelector('#home .hero').getBoundingClientRect(),l=document.querySelector('#home .live').getBoundingClientRect();return [82*fxCat(h.width,h.height),200*l.height/1120]});ok(n+'the cat is under half the tuk-tuk',cat[0]<cat[1]*.5,cat);
   ok(n+'geckos come indoors only',await g.ev(()=>['farm','market','temple','taxi','roadside','guest'].every(p=>(place=p,!fxGuests().includes('gecko')))&&['cafe','mall','hbed'].every(p=>(place=p,fxGuests().includes('gecko')))));
   await g.ev(()=>goPlace('mall'));await g.p.mouse.click(5,5);const t0=Date.now();ok(n+'after about five quiet seconds, a visitor',await wait(12000)&&Date.now()-t0>4000,Date.now()-t0);
   await g.p.waitForTimeout(1800);const px=await drawn();ok(n+'it is drawn',px>200,px);
