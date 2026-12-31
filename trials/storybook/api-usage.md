@@ -29,3 +29,10 @@ The `model` column records which one made each picture. To trial another without
     GEMINI_IMAGE_MODEL=gemini-3.1-flash-image python3 gem.py OUTNAME PROMPTFILE [references]
 
 A fair trial reuses the same prompt and references, so keep both with each piece.
+
+## Parked: cheaper-model trial (revisit later)
+Not run: the owner chose to leave it for now. `cheap.py` rebuilds the 1A2 pictures with another model from the same starting references:
+
+    MODEL=gemini-nano-banana-2.1 RAW=somewhere python3 cheap.py plate-morning calf duck calf-walk
+
+Plan: trial gemini-nano-banana-2.1 and gemini-3.1-flash-lite-image on those four (both listed near US$0.034 per 1K picture by third-party sites), then the whole book, then "Mix B": the best model only for the master calf, Mum and first background, the cheap one for the rest (about US$1.10 a book instead of US$2.95, before retries). Needs credit on the paid key.

@@ -1,0 +1,31 @@
+# Lessons from building 1A2
+
+## Worked
+
+- Asking before starting, then one exemplar story rather than a general system.
+- Offering art styles to choose between before writing the whole story.
+- The owner trying a detailed prompt in the Gemini app first: it showed the quality gap at once.
+- Splitting every scene into separate pictures, cut out in code.
+- One page first, tuned with the owner, then the rest. "Feel free to take creative licence" after that produced transitions the owner called perfect.
+- Character references cropped tight: all 15 later pictures were right first time (the first batch needed 6 redos).
+- Contact sheets and screenshots at every step: they caught the frown on a happy page, the straight edges, the tiles.
+- Logging every request with its model and cost.
+
+## Did not work
+
+- **Code-drawn art**: charming but simple. Generated art was "clearly better". Use code for movement, Gemini for pictures.
+- **Redrawing a look the owner liked.** A repaint of the watercolour was rejected in favour of the earlier version. Change only what was asked.
+- **Claiming influence from a document's text alone.** The first mock-ups had not looked at its pictures, and the owner asked which artists they referenced.
+- A first set of flat pictures could not be animated. Plan the layers before prompting.
+- The first paint-in (a plain brush wipe).
+- Ways of holding the key: a network secret accepted the key but could not return pictures; the free tier allows no pictures; prepaid credit ran out mid-trial. Test the key with one request before planning a session round it.
+- Words like "hear it again" with no sound installed led the owner to ask where the sounds were.
+- Work kept only in the temporary folder. Scripts and prompts now go in the repository; raw full-size pictures are still not kept.
+
+## Cost of 1A2
+
+29 pictures, about US$3.90, plus a few early requests that may have been billed. 22 are in the book. See `trials/storybook/api-usage.md`.
+
+## Not yet verified
+
+A real phone; the Thai (native speaker); sound; reading aloud and recording (the original aim of the feature, not built).
