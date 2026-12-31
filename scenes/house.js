@@ -1,8 +1,8 @@
-// In the home
+// My home
 const TT={lift:{D:22,t0:5,at:[[0,852],[4,852],[8,590],[13,590],[17,852],[22,852]]},rider:{D:34,t0:9,at:[[0,-300,1],[6,1010,1],[18,1010,1],[24,2300,1],[34,2300,1]]},w1:{D:64,t0:12,at:[[0,-100,1],[40,2100,1],[64,2100,1]]},swim:{D:52,t0:9,at:[[0,340,1],[22,1360,1],[24,1360,1],[24.01,1360,-1],[48,340,-1],[52,340,-1]]},flock:{D:40,t0:12,at:[[0,-300,1],[24,2100,1],[40,2100,1]]}};
 // front crawl: each arm swings over from behind the shoulder, then slides through the water unseen
 const arm=o=>{const q=(AREA.t/1.7+o)%1;return q<.6?{r:-70+q/.6*130,op:Math.min(1,q*9,(.6-q)*9)}:{op:0}};
-const AREA={name:'In the home',stars:440,orb:[1840,188,101],line:956,pool:1,foot:1116,dry:[412,262,1790,620],
+const AREA={name:'My home',stars:440,orb:[1840,188,101],line:956,pool:1,foot:1116,dry:[412,262,1790,620],
  names:[['City skyline',40,560,.2],['Roof garden',392,120,0],['Spirit house',760,110,0],['Laundry balcony',310,430,0],['Bathroom',560,440,.02],['Kitchen',880,440,.02],['Lift',1118,560,.02],['Living room',1380,440,.02],['Bedroom',1684,440,.02],['Neighbours’ balconies',520,745,0],['Front door',1281,700,0],['Swimming pool',800,1010,0],['Loungers and parasol',690,880,-.07],['Big leaves at the front',30,1080,-.42]],
  draw(g){const t=this.t=g.t,S=Math.sin;
   g.sky(this.orb);g.clouds([[260,110,.9,1,6],[1240,130,.8,2,5],[2000,230,.8,1,7]],.8);g.lanterns(9,620,-60,2060,.16,.2);

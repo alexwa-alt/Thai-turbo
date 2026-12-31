@@ -2,7 +2,7 @@
 // Then everything that moves in the road trip's places. Pictures are 2000 by 1120.
 const AREAS={
  town:{name:'Around Bangkok',rom:'nai grung-tâyb',head:'Where in Bangkok?',unit:'places',line:L('จะไปไหนในกรุงเทพ','jà bpai nǎi nai grung-tâyb?','Where are you going in Bangkok?'),alt:'A painted view of Sukhumvit Road: the Skytrain passes overhead, a fruit seller pushes her cart, and traffic goes by a row of shops'},
- house:{name:'In the home',rom:'têe bâan',head:'Which room?',unit:'rooms',line:L('จะเข้าห้องไหน','jà kâo hôhng nǎi?','Which room are you going into?'),alt:'A painted condo with its front wall taken away, showing the laundry balcony, bathroom, kitchen, living room and bedroom, with a pool in front'},
+ house:{name:'My home',rom:'têe bâan',head:'Which room?',unit:'rooms',line:L('จะเข้าห้องไหน','jà kâo hôhng nǎi?','Which room are you going into?'),alt:'A painted condo with its front wall taken away, showing the laundry balcony, bathroom, kitchen, living room and bedroom, with a pool in front'},
  village:{name:'Out in the village',rom:'nai mùu-bâan',head:'Where in the village?',unit:'places',line:L('จะไปไหนในหมู่บ้าน','jà bpai nǎi nai mùu-bâan?','Where are you going in the village?'),alt:'A painted Thai village: a temple, rice fields and market stalls beside a canal, with a buffalo, a kite and a boat'},
  upcountry:{name:'Upcountry',rom:'dtàang-jang-wàd',head:'Where upcountry?',unit:'places',line:L('จะไปไหนดี','jà bpai nǎi dee?','Where shall we go?'),alt:'Painted hills in the mist: a small van climbs a winding road to the pass, and below, friends sit by a fire beside a wooden terrace'}};
 const UPCOUNTRY=new Set(['vans','roadside','guest']); // the places listed there

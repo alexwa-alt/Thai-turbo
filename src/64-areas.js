@@ -1,4 +1,4 @@
-// The four area pictures: Around Bangkok, In the home, Out in the village and Upcountry. The graphics chip draws them (WebGL2) from painted layers
+// The four area pictures: Around Bangkok, My home, Out in the village and Upcountry. The graphics chip draws them (WebGL2) from painted layers
 // that slide past each other. game/areas.js holds what draws them, made from scenes/ by build.sh, and art/p-<area>-<time of day>.json the layers.
 // A finished still picture shows first and stays wherever the chip can't be used: none in this device, too slow, a lost or very slow connection, or switched off in the settings.
 let areaKit=null,areaJob=0,areaSlow=false,areaLost=0,areaScript;

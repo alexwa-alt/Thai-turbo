@@ -8,7 +8,7 @@ A game for learning everyday Thai: visit places around Bangkok, a village, a hom
 |---|---|
 | `game/` | The live game: plain HTML, CSS and JavaScript |
 | `src/`, `css/`, `data/` | The pieces that `build.sh` joins into the game: behaviour, look, and content for the extra activities |
-| `scenes/` | The four area pictures (Around Bangkok, In the home, Out in the village, Upcountry): what is in each, and what draws and moves it. `build.sh` joins them into `game/areas.js` |
+| `scenes/` | The four area pictures (Around Bangkok, My home, Out in the village, Upcountry): what is in each, and what draws and moves it. `build.sh` joins them into `game/areas.js` |
 | `trials/` | Trial versions of bigger ideas, separate from the game |
 | `art/` | The scripts and word list that generate the pictures and the generated files listed below |
 | `tests/` | Automatic play-throughs on phone and laptop sizes |

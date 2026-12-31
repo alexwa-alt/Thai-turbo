@@ -32,7 +32,7 @@ button:is(.yes,.no):not(.w,.link,#story>*){border-image:var(--bi) 15 fill/15px r
 button.yes:not([aria-pressed],.w,.link,:is(.opts,.todo,.days,.rows,.talks,.grid,.lets,.row2,.row3) *,#story>*){--bi:var(--lacg);background:none;border-image:var(--bi) 18 fill/18px stretch;color:var(--cream);padding-inline:20px}
 
 /* gilded paper panels */
-.q,#story,#visit,#quest,.cards button{border:1px solid transparent;border-radius:0;outline:0;background:linear-gradient(var(--pf) 0 0) center/calc(100% - 6px) calc(100% - 56px) no-repeat,linear-gradient(var(--pf) 0 0) center/calc(100% - 56px) calc(100% - 6px) no-repeat;border-image:var(--frame) 30 fill/30px round}
+.q,#story,#visit,#quest,.myhome,.cards button{border:1px solid transparent;border-radius:0;outline:0;background:linear-gradient(var(--pf) 0 0) center/calc(100% - 6px) calc(100% - 56px) no-repeat,linear-gradient(var(--pf) 0 0) center/calc(100% - 56px) calc(100% - 6px) no-repeat;border-image:var(--frame) 30 fill/30px round}
 #story,#visit,#quest{padding:22px 26px 16px}#visit{padding-bottom:24px}
 .q{padding:20px 28px;margin-top:-20px}.q::before{content:'';position:absolute;left:50%;bottom:calc(100% - 5px);translate:-50% 0;width:min(330px,72%);aspect-ratio:330/112;background:var(--roof) center/100% 100%;pointer-events:none}
 .cards button{position:relative;padding:12px;overflow:visible}.cards img,.areas .pv img{border:0}.cards button>img,.cards .pv{border:0;overflow:hidden}
