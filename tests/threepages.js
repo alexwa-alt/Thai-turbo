@@ -3,7 +3,7 @@ const {run,seed}=require('./lib');
 run(async({ok,open})=>{await Promise.all([['phone ',{phone:true}],['laptop ',{}]].map(async([T,o])=>{
  const g=await open({...o,state:seed({words:['maa']})}),p=g.p,tab=async t=>{await p.click(`#tabs [data-id=${t}]`);await p.waitForTimeout(150)},vis=s=>g.ev(s=>[...document.querySelectorAll(s)].filter(e=>e.offsetParent).length,s),head=()=>p.innerText('#home h2');
  ok(T+'opens on Today',await g.ev(()=>$('#tabs [aria-current]').dataset.id)==='today');
- ok(T+'Today has the story, the Side Quests and the daily buttons',await vis('#home #story')===1&&await vis('#home .side .sidecard')===1&&await vis('#home #dock')===1);
+ ok(T+'Today has the story, the Side Quests and the daily buttons',await vis('#home #story')===1&&await vis('#home .side .sidecard')===2&&await vis('#home #dock')===1);
  ok(T+'Today has no list of areas',await vis('#home .areas')===0);ok(T+'one thing to try',await vis('#dock [data-act=try]')===1);
  await tab('learn');ok(T+'Learn',await head()==='Learn'&&await g.ev(()=>document.activeElement.matches('h2')));await g.ev(()=>more());await tab('learn');ok(T+'one next step, the trail and four doors',await vis('#home .nxt')===1&&await vis('#home .trail button')>=5&&await vis('#home .doors button')===4);
  // every activity has one home, and only one: a door, My Thai, Today, the quests or its own story

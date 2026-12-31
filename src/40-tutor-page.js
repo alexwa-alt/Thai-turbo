@@ -40,7 +40,7 @@ const wordAt=w=>w.mine?'A word you saved':w.set?`Everyday words: ${w.set}`:w.isN
 // Map of Thai -> {th,rom,en,at,say,w,n}. n: 0 marked “Not checked yet” in the game, 1 said by people in the stories, 2 word lists, 3 meanings of tapped words
 function ttLines(){const m=new Map(),add=(l,n)=>{const th=String(l.th).trim();if(!th||checked(th))return;const o=m.get(th);if(!o)m.set(th,{...l,th,n});else if(n<o.n)m.set(th,{...l,th,n,w:o.w??l.w,say:l.say??o.say});else{o.w??=l.w;o.say??=l.say}};
  for(const x of MORE.tutorAsk||[])add({at:'A question from the people making the game',...x},0);
- for(const k in MORE)if(!TT_SKIP.has(k))ttWalk(MORE[k],{top:ttTop(k),at:ttTop(k)},(l,s)=>add(l,s?3:0));
+ for(const k of new Set(['easy','begin',...Object.keys(MORE)]))if(!TT_SKIP.has(k)&&MORE[k])ttWalk(MORE[k],{top:ttTop(k),at:ttTop(k)},(l,s)=>add(l,s?3:0));
  const core={TALKS,QUESTS,STORIES,AREAS,HOME_LINE,FAULTS,SPOTS,LOST,HAGGLE,THINK};
  for(const k of TT_CORE){const top={TALKS:'Conversation',QUESTS:'Farm story',STORIES:'Story',HAGGLE:'Shopping',THINK:'Shopping',FAULTS:'What’s broken?',SPOTS:'Where is it?',LOST:'Where is it?'}[k]||'Home screen';ttWalk(core[k],{top,at:top},l=>add(l,1))}
  for(const w of RW){const [ex,exr]=w.own||[w.ex,w.exr];if(ex&&exr)add({th:ex,rom:exr,en:w.exe,at:`Example for ${w.rom} (${w.en})`,w:w.id},w.draft?0:2);add({th:w.th,rom:w.rom,en:w.en,at:wordAt(w),w:w.id},2)}

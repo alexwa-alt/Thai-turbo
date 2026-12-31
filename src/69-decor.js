@@ -24,7 +24,7 @@ function dcPic(p,want,night){if(!dcHas(want))return Promise.resolve(`art/${p}-${
 ownRoom=(p,night)=>{const r=HOUSE.has(p)&&dcRow(p);if(!dcHas(r))return '';const have=dcUrl[dcKey(p,r,night)];if(have?.url)return have.url;if(!have)dcPic(p,r,night).then(()=>{if(place===p)render()}).catch(()=>{});return ''};
 
 /* the pot of paint in each room: the way into the quest, and afterwards the way back to the painter */
-const DCPOT={hbath:[738,528],hkitchen:[690,546],hliving:[738,546],hbed:[196,548],hlaundry:[160,548],hdoor:[770,546]};
+const DCPOT={hbath:[738,528],hkitchen:[690,546],hliving:[738,546],hbed:[196,548],hlaundry:[172,502],hdoor:[549,522]};
 self.paintPot=p=>{if(hunt||!DCPOT[p]||S.set.off_decor)return '';const [x,y]=DCPOT[p],c=dcRow(p)?.wall||'#5fb0d6',t=dcDone()?`Have the ${esc(dcRoom(p).name.toLowerCase().replace(/^your /,''))} repainted`:'Redecorate your home';
  return `<g class="hit dcpot" role="button" tabindex="0" data-act="decor-room" data-id="${p}" aria-label="${t}" transform="translate(${x} ${y})"><title>${t}</title><rect x="-32" y="-66" width="64" height="72" fill="transparent"/>${dcCan(c)}<path d="M-6-44L22-62" stroke="#8a5630" stroke-width="5" stroke-linecap="round"/><path d="M-20-40l12-9 5 7-11 9q-6 1-6-7z" fill="${c}" stroke="#3b231d" stroke-width="2" stroke-linejoin="round"/></g>`};
 const dcCan=c=>`<ellipse cy="1" rx="24" ry="5" fill="#3b231d40"/><path d="M-20-32L-17-3Q0 4 17-3L20-32Z" fill="#e9e4da" stroke="#3b231d" stroke-width="2.200" stroke-linejoin="round"/><path d="M-20-32L-19-21q5 5 8 0 3 9 8 1 4 6 8-1 4 7 8 1 3 3 6-2L20-32Z" fill="${c}"/><ellipse cy="-32" rx="20" ry="6" fill="${c}" stroke="#3b231d" stroke-width="2.200"/>`;
@@ -161,6 +161,7 @@ feature({id:'decor',can:()=>true,title:'Redecorate your home',start:()=>dcHome()
  'dc-can-tap':b=>{const s=dc.s;if(dc.open||!s.q)return;if(b.dataset.w!==s.q){b.classList.add('gone');return dcSlip(`That’s <b>${dcCol(b.dataset.w).rom}</b>, ${esc(dcCol(b.dataset.w).en)}. Listen again.`,dcCol(s.q).th)}dcRight();dc.open=1;dcPaint()},
  'dc-say-part':b=>{const s=dc.s;s.part=b.dataset.part;s.at='col';dcPaint();say(MORE.decor.parts[s.part].th)},'dc-say-col':b=>{const s=dc.s;s.col=b.dataset.w;s.hex=dcCol(s.col).s[3];introduce(dcWord(s.col),'hliving');save();s.at='say';dcRepaint()},
  'dc-colours':()=>{dc.s.show=1;dcPaint()},'dc-back':()=>{const s=dc.s;if(s.at==='col'||s.free){dcAsk()}else{s.at='col';s.hex=null}dcPaint()},'dc-words':()=>{stopMic();dc.s.free=0;dc.s.at='part';dcPaint()},'dc-tell':dcTell,'dc-said-order':dcTold,
+ 'dc-tap':()=>{}, // the listener below needs to know where on the picture the finger was
  'dc-shade':b=>{dcTry(b.dataset.h);const i=+b.dataset.i;say(i<3?dcSay('light').th:i>3?dcSay('dark').th:dcCol(dc.s.col).th)},'dc-shade-ok':()=>{const s=dc.s;dc.d.want={...dc.d.want,[s.part]:s.hex};if(s.part==='wall')dc.d.name=s.col;s.part=s.hex=null;s.at='more';dcSave();dcRepaint()},'dc-more':()=>{dcAsk();dcPaint()},'dc-enough':()=>dcEnough(),'dc-pay':dcPay}});
 const pick1=l=>l[Math.random()*l.length|0];
 const dcCanNext=()=>{const s=dc.s;dc.open=dc.miss=0;s.q=s.l.shift()||null;dcPaint();if(s.q)say(dcCol(s.q).th)};
