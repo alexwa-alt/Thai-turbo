@@ -15,6 +15,7 @@
 
 - The first pass of six ideas moved correctly but was judged flat and crude. The second added light, depth, texture, particles, a camera, the subject's reaction and a wonder moment felt by the viewer: "stunningly beautiful". Go straight to that standard ([wonder.md](wonder.md)).
 - The owner's one example ("eyes adjusting to the light") was a model for all six, not a fix for one.
+- A fresh agent, given only these files, built a good lightning transition (2B2). It was slowed by figures, a clash between flat mural style and painted lighting, and hidden slow moments; wonder.md now covers these.
 - Code drawing lost to Gemini for still illustration, but with light and atmosphere it carries transitions well.
 
 ## Did not work

@@ -31,6 +31,8 @@ A swap or a new reuse made later, to fix something, needs declaring too.
 
 ## Stages
 
+Asked only for a transition or animation demo? These stages do not apply: see the top of [wonder.md](wonder.md).
+
 Each stage ends with the owner's yes before the next starts. Small, visible steps are what worked.
 
 1. **Ask.** Which story (or propose one from the register), and anything the brief leaves open: page count, sound, anything special.

@@ -351,9 +351,10 @@ const D=[
  ['Rising flood','4A3 The young naga goes to town. The water climbs, splashes over our eyes, and the naga looks back.',floodT,12],
  ['Folding letter','4C1 Love letters on the ferry. The page folds, is sealed, turns over, and a memory draws itself in ink and colour.',letterT,12],
  ['Canal underneath','5C2 Last fare of the night. The passenger points, the city lights lift away and the old canal spreads out.',canalT,13]];
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
 let cur=0,start=performance.now(),held=null;
 const nav=document.getElementById('nav'),cap=document.getElementById('cap');
-function pick(i){cur=i;start=performance.now();held=null;cap.textContent=D[i][1];[...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j))}
+function pick(i){cur=i;start=performance.now();held=null;if(calm.matches){held=D[i][3];requestAnimationFrame(()=>render(held))}cap.textContent=D[i][1];[...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j))}
 D.forEach((d,i)=>{const b=document.createElement('button');b.textContent=d[0];b.onclick=()=>pick(i);nav.append(b)});
 cv.onclick=()=>{start=performance.now();held=null};
 function render(T){X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.globalCompositeOperation='source-over';D[cur][2](T)}

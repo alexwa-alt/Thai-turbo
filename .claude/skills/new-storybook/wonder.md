@@ -8,6 +8,14 @@ See it: `trials/storybook/transitions/index.html` (published privately as "Story
 
 A transition is a short scene with a feeling in it, not a change of picture. Aim for the reader to *experience* what the character does: dazzled, underwater, remembering. The owner asked for "that storybook sense of wonder" and "a bit more sparkle". Do not show a first pass that only moves shapes correctly.
 
+## Just a transition demo?
+
+If asked only for a transition or animation demo, not a story: skip the story stages and owner approvals in SKILL.md, spend nothing on pictures, and follow this file. Read the brief and check `docs/story-register.md` so the idea is new. Build a page beside a copy of `fx.js`, look at it, then deliver it privately.
+
+## When the art style says "flat"
+
+The story's art style decides **how things are drawn**; this file decides **what happens**. A mural, shadow puppet or woodcut keeps its flat shapes, its outlines and its lack of shading. Do not add side lighting, soft shadows or depth blur to it. Get the wonder from events that suit the medium: the lightning turns the whole mural into gold-on-black lacquer for a few seconds; a shadow theatre's lamp moves. The reader's own experience (dazzle, blink), particles, camera and the subject's reaction work in any style. The table below is for painted looks.
+
 ## Method, in order
 
 1. **Name the feeling and the one wonder moment** in a sentence. "He has never seen daylight: we are blinded, then the world comes into focus."
@@ -51,6 +59,30 @@ Function names are in `transitions/index.html`. Copy the technique, not the scen
 
 **Canal underneath** (`canalT`, 5C2). Both cities are full of life before they meet (neon, headlights, wet reflections). The pointing hand sends rings; an irregular, breathing circle opens on the old canal, edged by three widths of additive light, outer echo rings and sparks. The old window lights **lift off as fireflies**, so the new world is made from the old one.
 
+## People, faces and patterns
+
+Most of the time goes here, and the library has little help. What has worked:
+
+- A limb is one smooth tapered outline through shoulder, elbow and wrist points, not separate ovals.
+- A hand is a single closed shape with the fingers drawn into its edge; turn and mirror it as needed.
+- Patterned cloth: clip to the garment's outline, then repeat a small motif.
+- A face needs eyes that can widen, shut and look. One highlight dot in each eye.
+- Draw each figure as a function with options (`dazzled`, `smile`), so reactions are a number that changes.
+- Check figures on a full-size picture, not the thumbnails.
+
+## Flashing and reduced motion
+
+- **Never more than three flashes in any one second**, and prefer one. Ramp a white-out up over at least 0.1 s and fade it slowly. Flashing can trigger seizures; tell the owner when a story has a bright flash.
+- If the device asks for reduced motion (`matchMedia('(prefers-reduced-motion:reduce)')`), show a still of the finished scene and play only when tapped.
+
+## The kit (`fx.js`)
+
+The page needs `<canvas id="c" width="1280" height="600">` before `<script src="fx.js">`. Colours for light are `'r,g,b'` strings; other colours are ordinary CSS. `X` is the screen; `g` is any canvas. Each function is listed at the top of the file. When you publish the page as an artifact, publish `fx.js` with it.
+
+## Speed
+
+Aim for under 25 ms a frame on the build machine, **including the worst moment**. Costly: hundreds of `dabs`, `leaf` or `palm` calls, full-screen gradients, several full-screen blends, redrawing figures' patterns. Paint anything that holds still once with `make()` (palms included; to sway one, draw its picture tilted). Cheap: `light()`, `drawImage` of a prepared layer.
+
 ## Traps
 
 - `ctx.filter` (built-in blur) is not reliable on iPhones. Use `blurred()`.
@@ -59,7 +91,7 @@ Function names are in `transitions/index.html`. Copy the technique, not the scen
 - `light()` adds light; on a pale picture it washes out. Pass `'source-over'` for mist and cloud.
 - Effects drawn in the wrong order leak across the change (lamp smoke over the night sky). Fade each old effect out before the peak.
 - Make every frame depend only on the time `T` (seeded `rnd`, never `Math.random`). Then replay, screenshots and `seek` all work.
-- Paint still layers once with `make()`; per frame only move and add. 15–25 ms a frame on the build machine with no graphics chip. Real phones are untested: say so.
+- Paint still layers once with `make()`; per frame only move and add. Real phones are untested: say so.
 
 ## Skeleton
 
@@ -74,7 +106,7 @@ function scene(T){                       // T = seconds since the start
 window.seek=(i,t)=>...; window.render=t=>...;   // needed by shots.js; copy the player from index.html
 ```
 
-Check with:
+Check with (`full` as a fourth word saves each moment at full size too):
 
     NODE_PATH=$(npm root -g) node trials/storybook/transitions/shots.js page.html '[[0,[1,4,5.5,7,11]]]' /tmp/shots
 

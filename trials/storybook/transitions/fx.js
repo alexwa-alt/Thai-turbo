@@ -1,6 +1,15 @@
 /* Storybook effects kit: light, paint, water, particles and camera for 1280x600 canvas transitions.
    Load before the page script; the page needs <canvas id="c" width="1280" height="600">.
-   How to use it well: .claude/skills/new-storybook/wonder.md */
+   How to use it well: .claude/skills/new-storybook/wonder.md
+   'rgb' below means a string such as '255,200,100'. p is a list of [x,y] points. g is a canvas context; X is the screen.
+   Time:    clamp(v,a,b) ease(v) lerp(a,b,t) span(T,from,to) = 0..1 eased; pulse(T,in0,in1,out0,out1) = up then down; rnd(seed) = repeatable random
+   Canvas:  make(g=>{...},w,h) = picture painted once; path fill(g,p,colour) line(g,p,colour,width) rect(g,x,y,w,h,c) oval(g,x,y,rx,ry,c,angle)
+            lin(g,x0,y0,x1,y1,...colours) rad(g,x,y,r0,r1,...colours) rgba(rgb,alpha)
+   Light:   light(x,y,r,rgb,alpha,g,mode) sparkle(x,y,r,alpha,rgb) fireflies(T,n,seed,x0,y0,w,h,alpha,rgb) stars(T,n,seed,height,alpha) moon(x,y,r,alpha)
+   Paint:   wash(g,p,style,seed,wobble,edge) dabs(g,x,y,rx,ry,colours,n,size,seed,alpha,angle) blob(x,y,rx,ry) ridge(x0,x1,y,amplitude,seed,base)
+            leaf(g,x,y,length,width,angle,colour,vein) palm(g,x,y,height,c,c2,sway) (slow: cache it) chedi(g,x,y,height,colour)
+   Screen:  cam(zoom,focusX,focusY) between X.save/restore; blurred(canvas) = small blurred copy; bloom(alpha,canvas); finish(vignette,rgb) last
+   Water:   mirror(picture,waterlineInPicture,y,height,T,alpha,ripple) */
 const W=1280,H=600,cv=document.getElementById('c'),X=cv.getContext('2d');
 const TAU=Math.PI*2,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=v=>(v=clamp(v),v*v*v*(v*(v*6-15)+10)),lerp=(a,b,t)=>a+(b-a)*t,span=(T,a,b)=>ease((T-a)/(b-a)),pulse=(T,a,b,c,d)=>span(T,a,b)*(1-span(T,c,d));
 const rnd=s=>{s=(s*7919+17)%2147483647||1;return()=>(s=(s*16807)%2147483647)/2147483647};
