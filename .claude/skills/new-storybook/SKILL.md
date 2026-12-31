@@ -11,9 +11,10 @@ The standard to match is story 1A2, "Little buffalo looks for Mum" (`trials/stor
 
 1. `docs/story-briefs.md`: the story and the writing rules. Its META section binds.
 2. `docs/story-register.md`: the styles, transitions and devices already used.
-3. [lessons.md](lessons.md): what has worked and what has failed with this owner and these tools.
-4. [pictures.md](pictures.md) before making any picture; [motion.md](motion.md) before writing any animation.
-5. The art document, fresh each time because the owner keeps improving it: https://claude.ai/artifact/Hw1ENWq9jAJUhJ3TCd7599 (ask for the link if it will not open).
+3. `story-assets/README.md`: the shared picture library and its rules.
+4. [lessons.md](lessons.md): what has worked and what has failed with this owner and these tools.
+5. [pictures.md](pictures.md) before making any picture; [motion.md](motion.md) before writing any animation.
+6. The art document, fresh each time because the owner keeps improving it: https://claude.ai/artifact/Hw1ENWq9jAJUhJ3TCd7599 (ask for the link if it will not open).
 
 ## Talking to the owner
 
@@ -24,15 +25,15 @@ A Physics teacher, new to web development: explain each technical term the first
 Each stage ends with the owner's yes before the next starts. Small, visible steps are what worked.
 
 1. **Ask.** Which story (or propose one from the register), and anything the brief leaves open: page count, sound, anything special.
-2. **Design.** Propose, in a short table: the look as feature codes (`W -W6 TK2`), a palette, the signature transition, how pages and characters arrive, and one device that belongs to this story's plot. Check each against the register: the look differs from every story sharing its family (W, M, P, N) in at least the sub-style, palette and composition; the signature transition and arrival are new. Say what you are borrowing and from where, and open the reference pictures before claiming a likeness.
+2. **Design.** Propose, in a short table: the look as feature codes (`W -W6 TK2`), a palette, the signature transition, how pages and characters arrive, and one device that belongs to this story's plot. Run `python3 story-assets/assets.py find <family>` and say which library pictures could be reused. Check each against the register: the look differs from every story sharing its family (W, M, P, N) in at least the sub-style, palette and composition; the signature transition and arrival are new. Say what you are borrowing and from where, and open the reference pictures before claiming a likeness.
 3. **Words.** Page by page: romanised Thai (SPELLING in `game/words.js`), Thai script, English, and what the picture shows. Tier controls vocabulary and grammar. Flag every line as unchecked until a Thai speaker has read it.
 4. **Anchors.** Generate only the main characters and one full scene, with the best model. Offer two options if the style is unproven. Once approved, do not restyle it.
-5. **Cost.** List every picture, mark which are reused from earlier stories, and give a price before generating.
+5. **Cost.** List every picture. **Search the library first** (`assets.py find <family> <word> --sheet …`), compare candidates side by side with the approved anchor, and never cross families. Mark reused and new, and give a price for the new ones before generating.
 6. **One page.** Build page 1 with its arrival and idle movement. Publish it. Tune until the owner is happy: this is the standard for the rest.
 7. **The book.** Generate the rest, check each on a contact sheet, build all pages and transitions.
 8. **Check.** Screenshot every page and the middle of every transition, at 844×390. Look at them all.
 9. **Deliver.** A private artifact, the cost, what to judge, what is untested.
-10. **Record.** Update `docs/story-register.md`, add to lessons.md whatever surprised you, commit and push.
+10. **Record.** Add new reusable pictures to the library (`assets.py add`), note reuses (`assets.py used`), run `assets.py check`. Update `docs/story-register.md`, add to lessons.md whatever surprised you, commit and push.
 
 If stories ever change what the game itself teaches, update `docs/grammar-checklist.md` (see CLAUDE.md).
 

@@ -13,6 +13,7 @@ What each finished story used, so the next one can be different. Update it when 
 - **Arrival:** background washes; palms, pool and grass grow up; characters drawn as outline, then colour from the face; cover paints its own landscape.
 - **Plot devices:** hidden Mum to spot; calf copies each animal's movement; Mum rises from the mud.
 - **Small movement:** breathing, blinking, swaying grass, slow push with depth, ripples, glowing sun, fireflies, call rings, flying mud.
+- **Library set:** `W-softwash` (see `story-assets/`).
 - **Sound:** none.
 
 ## Transition and device checklist

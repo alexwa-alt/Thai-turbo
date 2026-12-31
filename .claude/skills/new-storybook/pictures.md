@@ -15,6 +15,10 @@ It prints the STYLE and DO NOT INCLUDE blocks from the owner's feature codes. A 
 - Errors: 402 means prepaid credit has run out; 429 with `limit: 0` means a free-tier key, which makes no pictures. Neither is fixed by waiting.
 - 1A2 used gemini-3-pro-image (about US$0.134 per 1K or 2K picture). Check current prices; `ai.google.dev` was not reachable from the environment, so prices came from web search.
 
+## Look in the library before generating
+
+`story-assets/` holds reusable pictures tagged by style (see its README). Reuse costs nothing. Never take one from another family, and check even a same-family picture against the story's anchor. When a set is reused, use its `_reference.jpg` as the style reference for new props, so they match it. A new look gets a new set folder and catalogue entry.
+
 ## One picture per moving thing
 
 Gemini returns flat pictures, never layers.
