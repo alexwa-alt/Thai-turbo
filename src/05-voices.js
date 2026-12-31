@@ -15,7 +15,8 @@ const canListen=()=>!!dict||!!SR;
 function stopMic(){if(!mic.on)return;try{mic.stop()}catch{}}
 function listen(into,btn,engine){ // must run straight from a click
  if(mic.on){stopMic();return}
- hush();const base=into.value?into.value.trim()+' ':'';let done='';const use=engine||(dict?'claude':'device');
+ hush();if(into.readOnly&&into.value){into.value='';into.dispatchEvent(new Event('input',{bubbles:true}))} // a box you can't type in starts afresh each time
+ const base=into.value?into.value.trim()+' ':'';let done='';const use=engine||(dict?'claude':'device');
  const end=msg=>{if(!mic.on)return;mic.on=false;mic.off?.forEach(f=>f());btn.classList.remove('rec');btn.setAttribute('aria-pressed','false');if(msg)toast(msg)};
  const show=t=>{into.value=(base+t).trim();into.dispatchEvent(new Event('input',{bubbles:true}))};
  mic={on:true};btn.classList.add('rec');btn.setAttribute('aria-pressed','true');
