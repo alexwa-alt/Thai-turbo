@@ -501,6 +501,9 @@ body:has(#sheet[open]) :is(.folk,.bg-under) *,.unseen :is(.folk,.bg-under) *{ani
 .wel-wait{margin:0;text-align:center;min-height:1.5em}.wel [data-held]{outline:3px solid #f6cf6b;outline-offset:2px}
 .way-why{margin:6px 0 10px;font-size:16px;line-height:1.5}.wel h3{margin:4px 0 -6px}
 .where :is(.way-why,.wel-wait){color:#f6ead0}
+/* the coffee cup: a small card while they save, then the next step */
+.wel-save{display:flex;align-items:center;gap:14px;text-align:left;padding:10px 16px}.wel-save>span{flex:1;display:grid;gap:3px}.wel-save .bar{margin:5px 0 0;display:block}
+.wel-buy .thumb{display:block;width:100%;height:132px;padding:14px 0 0}
 /* day one: the spellings, two phrases and the numbers (src/60-day-one.js) */
 .meet-l{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:8px 0 0}
 .ears{list-style:none;padding:0;margin:0 0 14px}.ears li{display:grid;grid-template-columns:auto minmax(84px,1fr) 74px minmax(0,1.6fr);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.ears.two li{grid-template-columns:auto minmax(84px,1fr) minmax(0,2fr)}.ears em{font-style:normal;font-size:15px;line-height:1.35}.ears small,#eartry .opts small{display:block}.ears .tn-curve{height:36px}

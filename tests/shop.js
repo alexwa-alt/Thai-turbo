@@ -9,8 +9,8 @@ run(async({open,ok})=>{for(const phone of [true,false]){
  ok(n+': nothing for the farm',!/farm/i.test(await g.p.innerText('#body')));
  ok(n+': it fits across',await g.ev(()=>$('#body').scrollWidth<=$('#body').clientWidth+1));
  await g.p.click('#body [data-id=gaewgaafae][data-act=buy-it]');ok(n+': buying starts by asking the price',/tâo-rài/.test(await g.p.innerText('#body')));
- await g.ev(()=>{closeSheet();S.own.gaewgaafae=1;S.spent=50;save();goHome();sheet('done','Round finished','<ul class="tally"><li><strong>5</strong> words</li><li><strong>5</strong> coins earned</li></ul>')});
- ok(n+': coins earned say what is next',/50 more for the jasmine garland/.test(await g.p.innerText('.coinnote')));await g.shot('shop-note-'+n);
+ await g.ev(()=>{closeSheet();S.own.gaewgaafae=1;S.spent=20;save();goHome();sheet('done','Round finished','<ul class="tally"><li><strong>5</strong> words</li><li><strong>5</strong> coins earned</li></ul>')});
+ ok(n+': coins earned say what is next',/20 more for the jasmine garland/.test(await g.p.innerText('.coinnote')));await g.shot('shop-note-'+n);
  await g.ev(()=>{closeSheet();goPlace('hkitchen')});await g.p.waitForTimeout(900);await g.shot('shop-kitchen-'+n);
  ok(n+': the cup is in the kitchen',await g.p.locator('#scene [data-id=gaewgaafae]').count()>0);
  if(phone){await g.ev(()=>{closeSheet();const i=STORIES[0].eps.findIndex(e=>e.id==='train');S.own={};S.earn=90;S.spent=0;S.set.tale='party';S.st={party:{e:i,s:STORIES[0].eps[i].steps.length-1,n:0}};save();render()});
