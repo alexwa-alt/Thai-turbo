@@ -1,8 +1,9 @@
 // Light in the rooms (src/65-rooms.js): every indoor place is lit at each time of day, lines up with its words, and goes back to the plain painting when it should.
+// The pictures are drawn small (devicePixelRatio .4): without a graphics card a full-size one takes about nine times as long.
 const L=require('./lib.js'),{run,seed}=L;
 run(async({open,ok})=>{const state=(x={},set={})=>seed({...x,set:{sp:4,lvl:'good',me:'m',still:false,...set}}),only=process.argv[2];
  const lit=(g,on=true)=>g.p.waitForFunction(on=>!!document.querySelector('#scene.roomlit .litcv.on')===on,on,{timeout:15000}).then(()=>true,()=>false);
- const real=g=>g.ev(()=>{self.glowAnyway=1;litSlow=litNone=false});
+ const real=g=>g.ev(()=>{self.glowAnyway=1;Object.defineProperty(self,'devicePixelRatio',{configurable:true,value:.4});litSlow=litNone=false});
  // How bright the middle of the picture is, and how much of it is the same colour
  const seen=g=>g.ev(()=>{litDraw(litKit,.03,true);const c=document.createElement('canvas');c.width=60;c.height=32;const x=c.getContext('2d');x.drawImage(litKit.cv,0,0,60,32);const d=x.getImageData(0,0,60,32).data;let s=0;const k=new Set();for(let i=0;i<d.length;i+=4){s+=d[i]+d[i+1]+d[i+2];k.add((d[i]>>4)+','+(d[i+1]>>4)+','+(d[i+2]>>4))}return [s/d.length/.75|0,k.size]});
  const off=g=>g.ev(()=>{const a=document.querySelector('#scene .fg svg').getBoundingClientRect(),c=document.querySelector('#scene .litcv').getBoundingClientRect(),l=document.querySelector('#scene>.live').getBoundingClientRect(),b=l.width?l:a;return Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y),Math.abs(a.width-b.width),Math.abs(c.x+c.width*105/2210-a.x),Math.abs(c.bottom-a.bottom),Math.abs(c.width*2000/2210-a.width))});
