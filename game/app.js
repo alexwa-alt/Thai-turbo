@@ -4893,10 +4893,15 @@ const dcAt=()=>keep('decor.at'), dcDone=()=>(dcAt().e||0)>=4, dcRoom=p=>PLACES.f
 /* new paint on the old picture: each dot takes the new colour, as light or as dark as the old paint was there */
 const dcUrl={};let dcLine=Promise.resolve();
 const dcRgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+// By night a wall keeps its hue: the colour is dimmed and made a little richer, then takes only its light and shade from the painting
+const dcLum=(d,i)=>d[i]*.3+d[i+1]*.59+d[i+2]*.11;
+function dcDusk(d,a,want){DCPARTS.forEach((part,c)=>{if(!want[part])return;let sum=0,n=0;for(let i=0;i<d.length;i+=16)if(a[i+c]>235){sum+=dcLum(d,i);n++}
+ const mean=n?sum/n:40,rgb=dcRgb(want[part]),grey=dcLum(rgb,0),k=rgb.map((v,j)=>Math.max(4,(grey+(v-grey)*1.35)*.34+[4,4,12][j]));
+ for(let i=0;i<d.length;i+=4){const w=a[i+c];if(w<10)continue;const t=w>235?1:w/255,l=dcLum(d,i)/mean;for(let j=0;j<3;j++)d[i+j]+=(Math.min(255,k[j]*l)-d[i+j])*t}})}
 async function dcMix(p,want,night){const [img,masks]=await Promise.all([grab(`art/${p}-${night?'night':'day'}.webp`,1),grab('art/roommasks.webp',1)]),n=DCROOMS_AT.indexOf(p),mk=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h}).getContext('2d',{willReadFrequently:true});
  const g=mk(DCW,DCH),m=mk(DCW,DCH);g.drawImage(img,0,0,DCW,DCH);m.imageSmoothingQuality='high';m.drawImage(masks,n%2*1000,(n>>1)*560,1000,560,0,0,DCW,DCH);
  const D=g.getImageData(0,0,DCW,DCH),d=D.data,a=m.getImageData(0,0,DCW,DCH).data,base=MORE.decor.base[p],on=DCPARTS.map((k,c)=>want[k]&&{c,k:dcRgb(want[k]).map((v,i)=>v/base[k][i])}).filter(Boolean);
- for(let i=0;i<d.length;i+=4)for(const {c,k} of on){const w=a[i+c];if(w<10)continue;const t=w>235?1:w/255;for(let j=0;j<3;j++){const v=d[i+j]*k[j];d[i+j]+=((v>255?255:v)-d[i+j])*t}}
+ if(night)dcDusk(d,a,want);else for(let i=0;i<d.length;i+=4)for(const {c,k} of on){const w=a[i+c];if(w<10)continue;const t=w>235?1:w/255;for(let j=0;j<3;j++){const v=d[i+j]*k[j];d[i+j]+=((v>255?255:v)-d[i+j])*t}}
  g.putImageData(D,0,0);const u=g.canvas.toDataURL('image/jpeg',.88);g.canvas.width=m.canvas.width=0;return u}
 const DCROOMS_AT=['hbath','hkitchen','hliving','hbed','hlaundry','hdoor']; // the order they come in in roommasks.webp
 // The picture of a room in these colours. One is mixed at a time, and each is kept while the game is open.
