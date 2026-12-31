@@ -67,11 +67,11 @@ beats: 1 girl makes lantern with father. 2 wind takes it. 3 she follows. 4-6 lan
 language: where is your house, this way, left/right, near/far.
 
 ### 2B1 | Ta In and Ta Na share a fish | tier2 | WATERCOLOUR | TRAD
-SRC: ตาอินกับตานา (dtaa in gàp dtaa naa). NOT VERIFIED (pages blocked by bot checks): said to come from school reader แบบเรียนเร็ว เล่ม 1 by Prince Damrong Rajanubhab, 1889/90, lesson 143 https://www.silpa-mag.com/culture/article_113091 ; https://www.gotoknow.org/posts/249415 . Story beats also unverified: open these in a browser first. Verified parallel only: Dabbhapuppha Jataka no.400 https://ancient-buddhist-texts.net/English-Texts/Jataka/400.htm
-cast: Ta In, Ta Na (old fishermen, friends), Ta Yu (passer-by).
-beats: 1 both catch little alone; 2 agree to fish and share; 3 big fish lands; 4 Ta Na wants head, offers tail; 5 quarrel grows; 6 Ta Yu offers to judge if both promise to obey; 7 cuts in three: head to Na, tail to In, keeps middle (belly); 8 walks off whistling; 9 two friends with scraps, regret, maybe laugh and fish again.
-note: do not specify fish species.
-language: head/tail/middle, mine/yours, give/take.
+SRC: ตาอินกับตานา / ตานากับตาอิน (read, as PDFs supplied by owner): school reader แบบเรียนเร็ว สำหรับเรียนหนังสือไทย เล่ม 1, Prince Damrong Rajanubhab, first printed ร.ศ.108 (1889/90), สอนอ่านบทที่ 143. Full text quoted in วิภา จิรภาไพศาล, ศิลปวัฒนธรรม https://www.silpa-mag.com/culture/article_113091 (quotes 9th printing, ร.ศ.118, บำรุงนุกูลกิจ) and https://www.gotoknow.org/posts/249415 . Later Suntaraporn song of the same name (do not reuse lyrics). Parallel, not proven source: Dabbhapuppha Jataka no.400 https://ancient-buddhist-texts.net/English-Texts/Jataka/400.htm
+cast: ตานา, ตาอิน (friends living by the sea), ตาอยู่ (passer-by, on his way back from buying paper to make kites to sell).
+beats: 1 they always fish together along the shore, catch too little. 2 Ta Na proposes going separate ways and sharing the catch; Ta In agrees. 3 Ta In tries shallows, beach, canal; Ta Na goes to deep water, scoops up a big shark (ฉลาม). 4 Ta In comes home empty-handed; Ta Na teases him. 5 Ta Na offers half: head end for himself as catcher, tail for Ta In. 6 Ta In objects: that was not the deal. 7 Ta Yu walks by carrying paper; they take him for a judge and invite him up. 8 he pretends to be weary from court work and reluctant; agrees only if they obey everything. 9 cuts fish in three: head to Na, tail to In, middle (with the fatty belly) to himself. 10 they regret calling an outsider; from then on they share without quarrelling.
+adaptation: original calls Ta Yu แขนคอก (crooked arm); omit.
+language: head/tail/middle, mine/yours, give/take, promise.
 
 ### 2B2 | Mekhala and Ramasun | tier2 | MURAL | TRAD
 SRC: weather myth นางเมขลา / รามสูร (naang mêek-kà-lǎa, raam-má-sǔun). Beats (read): https://www.finearts.go.th/museumstorage/view/42638-นางเมขลาล่อแก้ว ; https://culturio.sac.or.th/content/1838 ; Rama I Ramakien, สมุดไทยเล่มที่ ๕, on vajirayana.org (บทละครเรื่องรามเกียรติ์; includes Arjuna episode). Book (catalogue only): เสฐียรโกเศศ และ นาคะประทีป, เมขลา-รามสูร, การพิมพ์พาณิชย์, 2507 https://www.finearts.go.th/chiangmailibrary/view/18064-เมขลา---รามสูร
@@ -216,7 +216,6 @@ language: directions, used to be, taxi talk, idiom.
 NOTE: 5C3 (tree and new road) was NOT selected.
 
 ## OPEN_ITEMS
-- 2B1: Thai sources and beats unverified (silpa-mag, gotoknow bot checks).
 - 1B3: Wat Pho painting claim unverified (removed).
 - 3B2: thailitdir meta_id=27 could not be opened (removed from SRC). 
 - 3A1: film director attribution not re-checked.
