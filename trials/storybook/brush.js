@@ -36,3 +36,8 @@ function glow(x,y,r,color,op='source-over'){add(c=>{const g=c.createRadialGradie
 let GRAIN;
 function grain(strength){if(!GRAIN){const g=rng(7);GRAIN=document.createElement('canvas');GRAIN.width=GRAIN.height=512;const x=GRAIN.getContext('2d'),im=x.createImageData(512,512);for(let i=0;i<im.data.length;i+=4){const v=255-Math.pow(g(),2)*90;im.data[i]=v;im.data[i+1]=v-2;im.data[i+2]=v-8;im.data[i+3]=255}x.putImageData(im,0,0);for(let k=0;k<900;k++){x.strokeStyle='rgba(120,100,70,.10)';x.beginPath();const px=g()*512,py=g()*512;x.moveTo(px,py);x.lineTo(px+g()*14-7,py+g()*14-7);x.stroke()}}
  add(c=>{c.globalCompositeOperation='multiply';c.globalAlpha=strength;c.fillStyle=c.createPattern(GRAIN,'repeat');c.fillRect(0,0,W,H);c.globalAlpha=1;c.globalCompositeOperation='source-over'})}
+/* one touch of a loaded brush: ragged, see-through, darker at the rim */
+function dab(x,y,rx,ry,ang,color,a=.4,op='multiply'){const c0=Math.cos(ang),s0=Math.sin(ang),p=deform(ell(0,0,rx,ry,9).map(q=>[x+q[0]*c0-q[1]*s0,y+q[0]*s0+q[1]*c0]),.16,3);
+ add(c=>{c.globalCompositeOperation=op;c.globalAlpha=a;c.fillStyle=color;path(c,p);c.fill();c.globalAlpha=a*.45;c.strokeStyle=color;c.lineWidth=1.5;c.stroke();c.globalAlpha=1;c.globalCompositeOperation='source-over'})}
+/* many dabs gathered into a clump: leaves, bushes, water, sky */
+function clump(cx,cy,rx,ry,cols,n,size,{a=.32,ang=0,spin=1,flat=.55,op,even=false}={}){for(let i=0;i<n;i++){const r=size*rnd(.5,1.3);dab(cx+(even?R()*1.6-.8:gauss())*rx,cy+(even?R()*1.6-.8:gauss())*ry,r,r*flat*rnd(.7,1.2),ang+gauss()*spin,cols[R()*cols.length|0],a*rnd(.6,1.3),op)}}

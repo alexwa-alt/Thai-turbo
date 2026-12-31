@@ -27,6 +27,14 @@ A shelf of illustrated storybooks, matched to the reader's speaking level. The r
 6. **Test on real phones,** with a Thai friend and, if possible, a child listener.
 7. **Look back** and turn the process into a reusable guide or skill (a saved set of instructions Claude follows) for the next stories.
 
+## Art references
+
+The mock-ups take techniques, not pictures, from [Watercolour in motion](https://claude.ai/artifact/Hw1ENWq9jAJUhJ3TCd7599):
+
+- **Watercolour:** The Tale of the Princess Kaguya, Dordogne and Te Wei’s ink-wash films.
+- **Temple mural:** the Wat Phumin murals in Nan and Hem Vejakorn.
+- **Shadow puppet:** Lotte Reiniger and nang yai (described in words only there), with layered depth from Wolfwalkers and Child of Light.
+
 ## The reading screen
 
 - One page fills the screen. Swipe or tap the edge to go on, so no arrows are needed.

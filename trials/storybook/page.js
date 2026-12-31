@@ -1,6 +1,6 @@
-const STYLES=[['watercolour',WC,'A. Watercolour','Soft and quiet, with lots of bare paper. Animation: washes bleed outwards, lines are drawn by a brush, pages dissolve like wet paint. The closest match to the suggestion in the story brief.'],
- ['mural',MU,'B. Temple mural','Flat colour, fine outlines and gold leaf. Animation: the picture unrolls along the wall, gold presses on, and the zigzag band sweeps between scenes. The most distinctly Thai.'],
- ['puppet',PU,'C. Shadow puppet','Black cut-outs on lamp-lit cloth. Animation: jointed legs and heads move like puppets, the lamp flickers, shadows slide on and off. Gives the most movement for the least drawing.']];
+const STYLES=[['watercolour',WC,'A. Watercolour','Mostly white paper, a thin pencil line and many small brush dabs, after the Kaguya, Dordogne and ink-wash pictures. Animation: washes bleed outwards, lines are drawn by a brush, pages dissolve like wet paint. The closest match to the suggestion in the story brief.'],
+ ['mural',MU,'B. Temple mural','Aged temple plaster, rock ridges and white-trunked trees from the Nan murals, with Vejakorn’s gold arch and dense leaves. Animation: the picture unrolls along the wall, gold presses on, and the zigzag band sweeps between scenes. The most distinctly Thai.'],
+ ['puppet',PU,'C. Shadow puppet','Black cut-outs in layers of lamp-lit mist, framed by trees. Animation: jointed legs and heads move like puppets, the lamp flickers, shadows slide on and off. Gives the most movement for the least drawing.']];
 const SCENES=[['morning','Lûug kwaai dtùen láew','mâe yùu nǎi','The little buffalo wakes up. Where is Mum?'],
  ['duck','“Pêe bpèd, hěn mâe nǔu mái”','“Mâi hěn jâ, lohng bpai duu nai náam sì”','“Duck, have you seen my mum?” “No. Try looking in the water.”'],
  ['dusk','Yen láew','nǔu kít-tǔeng mâe','It’s evening. I miss Mum.']];
