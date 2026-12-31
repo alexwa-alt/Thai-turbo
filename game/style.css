@@ -530,6 +530,19 @@ body:has(#sheet[open]) :is(.folk,.bg-under) *,.unseen :is(.folk,.bg-under) *{ani
 .hd-keys{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:8px;touch-action:manipulation}.hd-keys button{grid-column:span 2;min-height:46px;padding:4px;font-size:21px}.hd-keys button:nth-last-child(-n+2){grid-column:span 5}
 @keyframes hd-fall{from{transform:translateY(-46px)}}
 @media(prefers-reduced-motion:reduce){.hd-fall{animation:none}}
+/* the party lessons (src/61e-hands-party.js): each thing moves in its own way, and nothing does under reduced motion */
+.hd[data-id=trolley],.hd[data-id=glass]{cursor:grab}.hd[data-id=egg] .hd-hit{rx:14px}
+.hd-thump{animation:hd-thump .22s ease-in}@keyframes hd-thump{from{transform:scale(1.9);opacity:0}}
+.hd-swing{animation:hd-swing .9s ease-out}.hd-back{animation-name:hd-swing-back}
+@keyframes hd-swing{0%{transform:rotate(14deg)}30%{transform:rotate(-9deg)}55%{transform:rotate(5deg)}80%{transform:rotate(-2deg)}}
+@keyframes hd-swing-back{0%{transform:rotate(-14deg)}30%{transform:rotate(9deg)}55%{transform:rotate(-5deg)}80%{transform:rotate(2deg)}}
+.hd-roll{animation:hd-roll .5s ease-out}@keyframes hd-roll{from{transform:translate(12px,40px) rotate(9deg)}60%{transform:translate(-9px,6px) rotate(-8deg)}}
+.hd-bob{animation:hd-bob 1.2s ease-in-out infinite alternate}@keyframes hd-bob{to{transform:translateY(-10px)}}
+.hd-raise{animation:hd-raise .45s ease-out}@keyframes hd-raise{from{transform:translateY(80px)}}
+/* who's there, and the things you collect on a dash (src/61-loop.js) */
+.lp-tray{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:-6px 0 10px;padding:0;list-style:none}.lp-tray li{margin:0}.lp-tray svg{display:block;width:32px;height:32px;border-radius:8px;background:#fffaf0;border:2px solid var(--line)}
+.lp.lp-has-tray .lp-art{height:min(14vh,120px)}
+@media(prefers-reduced-motion:reduce){.hd-thump,.hd-swing,.hd-roll,.hd-bob,.hd-raise{animation:none}}
 /* Moving water, light and gold (src/62-glow.js). It fades in over the painting. */
 .live .glow{inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}.live .glow.on{opacity:1}
 /* Day or night, rain and the festival (src/63-sky.js) */
