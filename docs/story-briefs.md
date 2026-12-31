@@ -15,7 +15,7 @@ styles (suggested, not owner-mandated; owner said style varies per story):
   PUPPET: nang yai / Reiniger; lacy black silhouettes on glowing wash.
   NATURE: Cartoon Saloon + Gris; kranok flame patterns in cloud/water/canopy, colour returning.
 writing_rules: everyday spoken Thai; short lines; every line must be speakable aloud; new Thai needs native-speaker check. Romanisation must follow SPELLING in game/words.js. See CONTRIBUTING.md (avoid alcohol, politics, real monarchy, sexual content).
-citation_status: citations marked SRC were seen in web-search results only; pages could NOT be opened (network allowlist). Open and confirm before relying on detail or quoting.
+citation_status: entries marked (read) were opened and read; see OPEN_ITEMS for the rest.
 provenance values: NEW (invented for this app) | TRAD (retelling; see SRC).
 
 ## STORIES
@@ -34,15 +34,15 @@ language: single repeated goodnight frame + one new noun per line; soft rhythm f
 ending: calm.
 
 ### 1B1 | Frog under the coconut shell | tier1 | NATURE | TRAD-SAYING, plot NEW
-SRC: saying กบในกะลา / กบในกะลาครอบ (kòp nai kà-laa [khrôp]); Royal Institute Dictionary B.E.2554: "ผู้มีความรู้และประสบการณ์น้อยแต่สำคัญตนว่ามีความรู้มาก"; https://th.wiktionary.org/wiki/%E0%B8%81%E0%B8%9A%E0%B9%83%E0%B8%99%E0%B8%81%E0%B8%B0%E0%B8%A5%E0%B8%B2%E0%B8%84%E0%B8%A3%E0%B8%AD%E0%B8%9A . No traditional narrative was found; present as a new story built on the proverb, not as a folk tale.
+SRC: saying กบในกะลา / กบในกะลาครอบ (kòp nai kà-laa [khrôp]); Wiktionary definition: "ผู้มีความรู้และประสบการณ์น้อยแต่สำคัญตนว่ามีความรู้มาก"; https://th.wiktionary.org/wiki/%E0%B8%81%E0%B8%9A%E0%B9%83%E0%B8%99%E0%B8%81%E0%B8%B0%E0%B8%A5%E0%B8%B2%E0%B8%84%E0%B8%A3%E0%B8%AD%E0%B8%9A . No traditional narrative was found; present as a new story built on the proverb, not as a folk tale.
 cast: frog; a child or a crab who lifts the shell.
 beats: 1-3 frog proudly inventories his world (my floor, my sky, my one ant), declares it the biggest. 4 knocking outside; frog denies there is an outside. 5 shell lifted: huge sky, paddy, palms, mountains. 6 frog scared, ducks back. 7 peeks again. 8 meets another frog; asks what is beyond the mountain. 9 hops off; shell left as a hat/bowl.
 visual: scenes 1-4 small circular dim frame; scene 5 full bleed colour.
 language: big/small, have/not have, I see.
 
 ### 1B3 | Grandma's beans (Yai ka Ta) | tier1 | WATERCOLOUR | TRAD
-SRC: oral cumulative tale ยายกะตา (yaai gà dtaa), anonymous. Thai PBS นิทานก่อนนอน https://www.thaipbs.or.th/program/bedtimestory/episodes/91034 ; สารานุกรมไทยสำหรับเยาวชน https://www.saranukromthai.or.th/oldchild/3159 ; painted on window panels of the ubosot, Wat Pho: https://www.silpa-mag.com/art/article_166745
-canonical_chain: grandparents plant beans+sesame, grandchild guards; crow eats 7; child is scolded; child asks hunter (shoot crow) > mouse (gnaw bowstring) > cat (bite mouse) > dog > stick (hit dog) > fire > water > riverbank > elephant > gnat (แมลงหวี่). All refuse until gnat agrees to pester elephant's eyes; chain reverses; crow returns the seeds.
+SRC: oral cumulative tale ยายกะตา (yaai gà dtaa), anonymous. Full chain (read): https://www.saranukromthai.or.th/oldchild/3159 ; title+opening line: https://www.thaipbs.or.th/program/bedtimestory/episodes/91034 . Unverified: painted at Wat Pho.
+canonical_chain (read): 'ยายกะตาปลูกถั่วปลูกงาให้หลานเฝ้า หลานไม่เฝ้า' (grandchild told to guard, does NOT); crow eats 7 seeds 7 ทะนาน; grandma scolds, grandpa beats; child asks hunter > mouse > cat > dog > stick (ไม้ค้อน) > fire > water > riverbank > elephant > gnat (แมลงหวี่). Every refusal: 'ไม่ใช่ธุระอะไรของข้า'. Gnat agrees, threatens to swarm elephant's eyes until they rot (soften); chain reverses; seeds returned; child no longer punished.
 adaptation: replace the beating with scolding/sad faces. May shorten to 6-7 helpers for tier1 but keep order and keep gnat as smallest helper who says yes.
 language: cumulative refrain "please X... no"; reversal gives heavy repetition.
 
@@ -67,23 +67,24 @@ beats: 1 girl makes lantern with father. 2 wind takes it. 3 she follows. 4-6 lan
 language: where is your house, this way, left/right, near/far.
 
 ### 2B1 | Ta In and Ta Na share a fish | tier2 | WATERCOLOUR | TRAD
-SRC: ตาอินกับตานา (dtaa in gàp dtaa naa); best known from school reader แบบเรียนเร็ว เล่ม 1 by Prince Damrong Rajanubhab, 1889/90, lesson 143: https://www.silpa-mag.com/culture/article_113091 ; textbook excerpts https://www.gotoknow.org/posts/249415 . Parallel (not proven source): Dabbhapuppha Jataka no.400 https://ancient-buddhist-texts.net/English-Texts/Jataka/400.htm
+SRC: ตาอินกับตานา (dtaa in gàp dtaa naa). NOT VERIFIED (pages blocked by bot checks): said to come from school reader แบบเรียนเร็ว เล่ม 1 by Prince Damrong Rajanubhab, 1889/90, lesson 143 https://www.silpa-mag.com/culture/article_113091 ; https://www.gotoknow.org/posts/249415 . Story beats also unverified: open these in a browser first. Verified parallel only: Dabbhapuppha Jataka no.400 https://ancient-buddhist-texts.net/English-Texts/Jataka/400.htm
 cast: Ta In, Ta Na (old fishermen, friends), Ta Yu (passer-by).
 beats: 1 both catch little alone; 2 agree to fish and share; 3 big fish lands; 4 Ta Na wants head, offers tail; 5 quarrel grows; 6 Ta Yu offers to judge if both promise to obey; 7 cuts in three: head to Na, tail to In, keeps middle (belly); 8 walks off whistling; 9 two friends with scraps, regret, maybe laugh and fish again.
 note: do not specify fish species.
 language: head/tail/middle, mine/yours, give/take.
 
 ### 2B2 | Mekhala and Ramasun | tier2 | MURAL | TRAD
-SRC: weather myth นางเมขลา / รามสูร (naang mêek-kà-lǎa, raam-má-sǔun); SAC นามานุกรมวรรณคดีไทย https://thailitdir.sac.or.th/character-detail.php?n_id=3419 ; SAC Culturio https://culturio.sac.or.th/content/1838 ; เสฐียรโกเศศ, เมขลา-รามสูร, Fine Arts Dept, B.E.2507 https://digitalcenter.finearts.go.th/ebook/64533b562cc74
+SRC: weather myth นางเมขลา / รามสูร (naang mêek-kà-lǎa, raam-má-sǔun). Beats (read): https://www.finearts.go.th/museumstorage/view/42638-นางเมขลาล่อแก้ว ; https://culturio.sac.or.th/content/1838 ; Rama I Ramakien, สมุดไทยเล่มที่ ๕, on vajirayana.org (บทละครเรื่องรามเกียรติ์; includes Arjuna episode). Book (catalogue only): เสฐียรโกเศศ และ นาคะประทีป, เมขลา-รามสูร, การพิมพ์พาณิชย์, 2507 https://www.finearts.go.th/chiangmailibrary/view/18064-เมขลา---รามสูร
 beats: 1 rainy season, clouds gather. 2 Mekhala, goddess of the sea, dances holding her crystal jewel. 3 giant Ramasun (with axe) wants it. 4 asks, she refuses. 5 chase across clouds. 6 she flashes jewel = lightning, he is dazzled. 7 throws axe, misses = thunder. 8 rain falls, farmers happy. 9 he fetches axe; next storm they start again. Frame option: child/farmer asking what that noise is.
 adaptation: OMIT the literary episode where Ramasun kills Arjuna (พระอรชุน). Keep the chase playful; no romantic pursuit.
 language: see/hear, bright/loud, give me/no.
 
 ### 2B3 | Toad King brings the rain | tier2 | NATURE | TRAD
-SRC: Isan/Lao myth พญาคันคาก (phá-yaa khan-khâak), anonymous, palm-leaf verse, Bodhisatta-birth framing. Summary: Vajirayana Library, วรรณคดีอีสาน เรื่อง พระยาคันคาก เรื่องย่อ (search vajirayana.org); Wajuppa Tossa (trans.), Phya Khankhaak, the Toad King, Bucknell University Press, 1996 https://www1.bucknell.edu/script/upress/book.asp?id=2268 ; SAC https://folktales.sac.or.th/folktale-details.php?id=35/
+SRC: Isan/Lao myth พญาคันคาก (phá-yaa khan-khâak), anonymous, palm-leaf verse. Summary: Vajirayana Library, วรรณคดีอีสาน เรื่อง พระยาคันคาก เรื่องย่อ https://vajirayana.org/วรรณคดีอีสาน-เรื่อง-พระยาคันคาก/เรื่องย่อ ; beats: https://th.wikipedia.org/wiki/พญาคันคาก; Wajuppa Tossa (trans.), Phya Khankhaak, the Toad King, Bucknell University Press, 1996 https://www1.bucknell.edu/script/upress/book.asp?id=2268 ; SAC https://folktales.sac.or.th/folktale-details.php?id=35/
 cast: Toad King; Phaya Thaen (sky god); termites, weevils, scorpions, centipedes, frogs.
 beats: 1 toad-skinned prince is wise and loved. 2 sky god jealous, stops rain; land cracks. 3 animals meet. 4 termites build earth road to sky. 5 weevils chew weapon handles. 6 scorpions/centipedes hide and sting. 7 sky god surrenders. 8 deal: people send rockets to ask for rain; frogs croak to say it has arrived; kite bows/whistles say stop for harvest. 9 rain; Bun Bang Fai rocket festival.
 adaptation: war-and-rain episode only (full literary version has adult content). Keep battle comic.
+versions: beats 5,6,8 follow 'สำนวนที่ 1' on th.wikipedia only. SAC: ants/termites eat weapons, frogs/crows/chickens drown out spells, vultures eat snakes, only deal is rockets. Vajirayana: elephant duel, naga ties up sky god, no insects/rockets. Vajirayana+SAC: prince sheds toad form and becomes handsome BEFORE reigning and war; keeping toad skin is a deliberate adaptation.
 visual: colour drains in drought, floods back with rain.
 
 ### 2C2 | Wrong bag on the night bus | tier2 | WATERCOLOUR | NEW
@@ -100,10 +101,10 @@ cautions: gentle spirit, not a named religious figure.
 language: ordering food, numbers, money, every day.
 
 ### 3A1 | Sudsakorn and the dragon horse | tier3 | MURAL | TRAD
-SRC: พระอภัยมณี (phrá à-pai má-nee), verse tale by สุนทรภู่ (Sunthorn Phu, d.1855). Chapter ตอนที่ ๒๔ กำเนิดสุดสาคร: https://vajirayana.org/พระอภัยมณี/ตอนที่-๒๔-กำเนิดสุดสาคร ; https://en.wikipedia.org/wiki/Sudsakorn . Film: Payut Ngaokrachang, สุดสาคร / The Adventure of Sudsakorn, 1979 (do not copy its designs).
-canon: Sudsakorn = son of Phra Aphai Mani and a mermaid, raised by a hermit on เกาะแก้วพิสดาร; horse ม้านิลมังกร has dragon head, horse body, naga-like tail, black scales; gets a magic staff; leaves to find father.
-MUST_DO: sources conflict on whether he tames the horse or the hermit gives it; capture method NOT verified. Read ch.24 before writing.
-beats: 1 boy on the island with hermit and mermaid mother. 2 sees strange beast by shore. 3 first try fails. 4 hermit's advice/gift. 5 catches and calms it (per ch.24). 6 first ride over waves. 7 asks about his father. 8 farewell, sets out.
+SRC: พระอภัยมณี (phrá à-pai má-nee), verse tale by สุนทรภู่ (Sunthorn Phu, d.1855). ตอนที่ ๒๔ กำเนิดสุดสาคร (read): https://vajirayana.org/พระอภัยมณี/ตอนที่-๒๔-กำเนิดสุดสาคร . 1979 cartoon film สุดสาคร exists (th.wikipedia); attribution to Payut Ngaokrachang comes from the art artifact/M+ and was not re-checked (do not copy its designs).
+canon (read in ch.24): Sudsakorn = son of Phra Aphai Mani and a mermaid, raised by a hermit on เกาะแก้วพิสดาร. At age 3 slips away while hermit meditates, meets the beast, fights it till dusk, flees (its bites cannot pierce him). Hermit gives a mantra and a consecrated rattan loop with sacred thread. Next dawn: grabs whiskers, loops head, recites spell 7 times; beast goes limp then devoted; he rides it home; hermit names it ม้านิลมังกร. Form: dragon face, horse body+hooves, naga tail, black, diamond fangs, black-gem scales. Hermit then gives magic staff ไม้เท้าทิพย์, Phra Aphai's gold hairpin, tiger-skin hermit outfit; boy says goodbye to mother and leaves as a little hermit.
+note: en.wikipedia 'Sudsakorn' says the hermit GIVES the horse; the verse contradicts it, follow the verse. Omit from retelling: horse eats people / is called กะเทย.
+beats: 1 boy on the island with hermit and mermaid mother. 2 meets strange beast. 3 fights all day, has to flee. 4 hermit gives mantra and rattan loop. 5 loops and calms it. 6 first ride. 7 hermit names horse, tells him about his father. 8 gifts, farewell to mother, sets out.
 adaptation: stop before the naked ascetic (ชีเปลือย) who pushes him off a cliff (ch.24 later part) unless a cliffhanger is wanted.
 
 ### 3A3 | Where the colours go at night | tier3 | NATURE | NEW
@@ -113,7 +114,8 @@ beats: 1 child asks where colour goes when dark. 2 grandparent: let's look. 3 fo
 language: colours, where/at, because, asleep/awake.
 
 ### 3B2 | Kraithong and Chalawan | tier3 | NATURE | TRAD
-SRC: Phichit folktale ไกรทอง (krai-tohng) / ชาละวัน; lakhon nok บทละครนอก credited to King Rama II; SAC นามานุกรมวรรณคดีไทย https://thailitdir.sac.or.th/literature-detail.php?meta_id=27 (cites กรมศิลปากร, บทละครนอกรวม 6 เรื่อง, 2513); https://en.wikipedia.org/wiki/Krai_Thong . Use the folktale outline; the royal play may mainly cover the later jealousy episode (Wimala).
+SRC: Phichit folktale ไกรทอง (krai-tohng) / ชาละวัน. Library prose summary of the pre-play story (read): https://vajirayana.org/บทลครนอก-พระราชนิพนธ์รัชกาลที่-๒-รวม-๖-เรื่อง-ฉบับหอพระสมุดวชิรญาณ/นิทานเรื่องไกรทอง-เรื่องตอนต้น-ก่อนตอนที่ทรงพระราชนิพนธ์เปนบทลคร ; https://en.wikipedia.org/wiki/Krai_Thong . Rama II's lakhon nok covers ONLY the later Wimala episodes, not this plot.
+variants: vajirayana summary: no 7-day warning (Chalawan blocks cave with rocks); Krai Thong captures him, townsfolk kill him on land with the special spear; Taphao Thong mute until he dies. en.wikipedia: 7-day warning, dies in cave. Beats below follow en.wikipedia.
 cast: Chalawan (crocodile lord; human in his underwater golden cave); Taphao Thong ตะเภาทอง; sister Taphao Kaeo ตะเภาแก้ว; their rich father; Krai Thong (crocodile hunter from Nonthaburi) and his teacher.
 beats: 1 sisters bathe; Chalawan takes Taphao Thong. 2 father offers reward. 3 Krai Thong accepts, gets magic spear. 4 Chalawan dreams of death, warned to stay in cave 7 days. 5 Krai Thong's spell draws him out; fight on the river. 6 wounded, retreats. 7 Krai Thong dives into golden cave. 8 kills Chalawan. 9 brings Taphao Thong home.
 adaptation: OMIT seduction of Wimala and marriage to both sisters.
@@ -131,11 +133,11 @@ beats: 1 arrives in city shoes. 2 mother remembers them as picky child. 3 uncle:
 language: used to / now, past time words, family terms, feelings. No alcohol at the meal.
 
 ### 4A1 | Escape from the sea ogress | tier4 | MURAL | TRAD
-SRC: พระอภัยมณี, สุนทรภู่. ตอนที่ ๙ พระอภัยมณีหนีนางผีเสื้อ: https://vajirayana.org/v2/books/พระอภัยมณี/ตอนที่-๙ ; context ตอนที่ ๒ นางผีเสื้อลักพระอภัยมณี; https://en.wikipedia.org/wiki/Phra_Aphai_Mani
-CORRECTION: approved synopsis said the flute helps him escape. Summaries of the original say: the flute (ปี่) draws the ogress, who abducts him; escape is engineered with his son by her, สินสมุทร (Sin Samut), and an old merman/mermaid couple; the flute kills her LATER (she turns to stone). Use the canonical sequence; flute bookends the story. Owner informed in chat.
-cast: Phra Aphai Mani (prince, flute player); นางผีเสื้อสมุทร; Sin Samut; merman family; hermit.
-beats: 1 prince plays flute by sea. 2 ogress hears, carries him to cave (she appears as a beautiful woman). 3 years pass; son Sin Samut. 4 Sin Samut slips out, catches merfolk, who offer help. 5 prince sends ogress away to fast three days. 6 flight across sea on merfolk's backs. 7 she returns, rages, chases. 8 they reach the hermit's island, which she cannot attack. 9 she weeps at the shore (sympathetic: she loses husband and son). 
-ending: stop at 9 for children; do not show her death. Verify ch.9 before writing.
+SRC: พระอภัยมณี, สุนทรภู่. ตอนที่ ๙ พระอภัยมณีหนีนางผีเสื้อ (read): https://vajirayana.org/v2/books/พระอภัยมณี/ตอนที่-๙ ; also ch.2, ch.14; https://en.wikipedia.org/wiki/Phra_Aphai_Mani
+CORRECTION: approved synopsis said the flute helps him escape; wrong. Flute draws the ogress (ch.2); escape is by Sin Samut and a merman family (ch.9); flute kills her in ch.14 after a later shipwreck, on another shore (turns to stone). Owner informed.
+cast: Phra Aphai Mani (prince, flute player); นางผีเสื้อสมุทร; Sin Samut (aged 8 at escape); old merman, mermaid wife, their daughter (later mother of Sudsakorn, see 3A1); hermit.
+beats (canon order): 1 prince plays flute by sea. 2 ogress hears, carries him off, takes a woman's form; son born. 3 Sin Samut pushes open the stone door, plays outside, catches old merman, drags him in. 4 father tells boy his mother is an ogress; merman offers to carry them to hermit's island; boy puts him out, recloses cave. 5 ogress dreams of attack; prince falsely interprets: fast alone at a mountain 3 days and nights. 6 he takes flute, boy opens door; merman carries prince, wife carries boy, daughter follows. 7 ogress finds them gone, chases; Sin Samut decoys her riding a fish. 8 [canon: she kills and eats both old merfolk] daughter carries prince to เกาะแก้วพิสดาร. 9 demons die on touching island sand; she pleads and wails at shore, then insults hermit and mermaid; hermit throws consecrated sand, she flees.
+adaptation: for child listener, merfolk elders escape or are left behind unharmed (departs from canon); end on her weeping at the shore (departs from canon); never show her death.
 
 ### 4A3 | The young naga goes to town | tier4 | NATURE | NEW (naga motif only)
 cast: young river naga; its grandmother naga; a child on a shophouse balcony; town cats; street vendors.
@@ -145,15 +147,15 @@ language: if/when, should, directions, describing things.
 caution: playful, respectful; naga is sacred to many.
 
 ### 4B1 | Mae Nak Phra Khanong | tier4 | PUPPET | TRAD
-SRC: แม่นาคพระโขนง. Earliest written: ก.ศ.ร. กุหลาบ, สยามประเภท, 10 Mar ร.ศ.118 (1899), a non-supernatural account (husband ชุ่ม) https://www.silpa-mag.com/history/article_22373 ; stage play อีนากพระโขนง by หมากพญา, Pridalai theatre, c.1912; standard plot https://en.wikipedia.org/wiki/Mae_Nak_Phra_Khanong ; book: เอนก นาวิกมูล, เปิดตำนานแม่นากพระโขนง (publisher/year unverified).
+SRC: แม่นาคพระโขนง. Earliest written: ก.ศ.ร. กุหลาบ, สยามประเภท, Saturday 10 March ร.ศ.118 (= March 1900 modern reckoning), non-supernatural account, husband ชุ่ม: https://www.silpa-mag.com/culture/article_34905 ; https://www.silpa-mag.com/history/article_2166 ; https://th.wikipedia.org/wiki/แม่นากพระโขนง . Stage play อีนากพระโขนง by หมากพญา (pen name of กรมพระนราธิปประพันธ์พงศ์), Pridalai theatre, c.1912. Plot: https://en.wikipedia.org/wiki/Mae_Nak_Phra_Khanong . Book: เอนก นาวิกมูล, เปิดตำนานแม่นากพระโขนง, 3rd printing, มติชน, 2549.
 cast: Nak; husband Mak; baby; neighbours; monk.
 beats: 1 couple by Phra Khanong canal; she is pregnant. 2 Mak conscripted. 3 she and baby die in childbirth. 4 Mak returns wounded; finds them waiting, joyful. 5 neighbour warns; he disbelieves. 6 odd signs. 7 she stretches her arm far to pick up a dropped lime. 8 he flees to Wat Mahabut. 9 village terrorised. 10 monk calms her; farewell.
 adaptation: use the gentle ending (persuaded to pass on) rather than jar/imprisonment; keep it tender; horror restrained. Tell from the neighbour or Mak.
 
 ### 4B3 | Sri Thanonchai takes you at your word | tier4 | MURAL | TRAD (+NEW episodes)
-SRC: oral trickster cycle ศรีธนญชัย (sǐi tá-non-chai), Isan/Lao เซียงเมี่ยง; many versions, no verified standard edition. https://en.wikipedia.org/wiki/Sri_Thanonchai ; SAC https://folktales.sac.or.th/folktale-details.php?id=16 ; article https://so04.tci-thaijo.org/index.php/jasu/article/view/250403
-attested episodes: (a) told by master to pick up whatever falls while carrying the betel box, collects stones and dung [WEAK SRC, Xieng Mieng version: http://dhammajak.net/forums/viewtopic.php?f=5&t=27586]; (b) told to tie up the cattle, hangs them in a tree.
-cast: Sri Thanonchai; a greedy nobleman (keep him a nobleman, NOT the king).
+SRC: ศรีทะนนไชย สำนวนกาพย์, Fine Arts Dept edition, preface 2501 (1958) (read): https://vajirayana.org/ศรีทะนนไชย-สำนวนกาพย์/ศรีทะนนไชย . Oral cycle; Isan/Lao เซียงเมี่ยง; many versions. https://en.wikipedia.org/wiki/Sri_Thanonchai
+attested episodes (in that text): (a) master is a court official หลวงนาย; betel goes missing from box, he says it fell out; order 'สิ่งไรตกบ่า เก็บกวาดเอามา ใส่ไว้ให้ดี'; next morning spills box and fills it with horse/elephant dung and dust; other officials mock master. (b) masters are a farming couple; told 'เอางัวผูกไว้ข้างบน', hoists two oxen up a sugar palm, they die (change so oxen survive). (c) told to call master to eat, shouts it across the officials.
+cast: Sri Thanonchai; หลวงนาย (official, made greedy for this retelling; NOT the king); farming couple if using (b).
 beats: 1 nobleman hires him cheaply, orders must be obeyed exactly. 2 episode (a). 3 episode (b). 4 one NEW episode about wages/food worded greedily by the nobleman and turned against him. 5 nobleman pays in full to be rid of him.
 adaptation: avoid the baby-washing episode (child death).
 language: exact wording, everything/only, orders and conditions.
@@ -178,25 +180,26 @@ beats: 1 grandmother starts a traditional-style tale. 2 child objects: tiger sho
 language: two registers (storytelling vs chatter), suppose/instead/but then, negotiation.
 
 ### 5A3 | The strangest animal in Himmaphan | tier5 | MURAL | NEW (setting TRAD)
-SRC setting: ป่าหิมพานต์ (bpàa hǐm-má-paan), mythical forest of Buddhist cosmology; ส. พลายน้อย, สัตว์หิมพานต์, พิมพ์คำ 4th ed. 2552, ISBN 9789745767317 https://library.tcdc.or.th/record/view/b00039794 (contents not inspected); https://en.wikipedia.org/wiki/Himavanta (weakly sourced).
+SRC setting: ป่าหิมพานต์ (bpàa hǐm-má-paan), mythical forest of Buddhist cosmology; ส. พลายน้อย, สัตว์หิมพานต์, พิมพ์คำ, 2552, ISBN 9789745767317 https://library.tcdc.or.th/record/view/b00039794 (contents not inspected); creature forms match https://en.wikipedia.org/wiki/Himavanta
 cast: กินนร/กินรี (human above, bird below); คชสีห์ (lion body, elephant head); กบิลปักษา (monkey-bird); มัจฉามังกร (dragon-fish); an ordinary cat who wandered in (judge or contestant).
 beats: 1 contest announced. 2-5 each boasts of its parts and shows a talent that half fails. 6 arguments about which part counts. 7 judge notices the cat. 8 cat, only a cat, is voted strangest. 9 everyone tries to be a plain cat.
 caution: check each creature's form in the book before illustrating.
 language: description, comparison, superlatives, humour.
 
 ### 5B1 | Khun Chang, Khun Phaen and Wanthong | tier5 | MURAL | TRAD
-SRC: เสภาขุนช้างขุนแผน (kǔn cháang kǔn pɛ̌ɛn), older oral sepha, multiple authors; Wachirayan Library edition ed. Prince Damrong, 1917-18, 3 vols, 43 chapters; https://vajirayana.org/ขุนช้างขุนแผน-ฉบับหอพระสมุดวชิรญาณ ; ch.35 ขุนช้างถวายฎีกา, ch.36 ฆ่านางวันทอง. English: Chris Baker & Pasuk Phongpaichit, The Tale of Khun Chang Khun Phaen, Silkworm Books, 2010. https://en.wikipedia.org/wiki/Khun_Chang_Khun_Phaen
+SRC: เสภาขุนช้างขุนแผน (kǔn cháang kǔn pɛ̌ɛn), older oral sepha, multiple authors; Wachirayan Library edition ed. Prince Damrong, 1917-18, 43 chapters. Read: ch.1, 11-13, 18, 35, 36 at https://vajirayana.org/ขุนช้างขุนแผน-ฉบับหอสมุดแห่งชาติ (e.g. /ตอนที่-๓๕ ). English: Chris Baker & Pasuk Phongpaichit, The Tale of Khun Chang Khun Phaen, Silkworm Books, 2010. https://en.wikipedia.org/wiki/Khun_Chang_Khun_Phaen
 cast: พลายแก้ว later Khun Phaen; Khun Chang; นางพิมพิลาไลย later Wanthong; son พระไวย; the king (phra phan wasa).
-beats: 1 three childhood friends in Suphanburi. 2 Phaen and Phim love. 3 they marry; Phaen sent to war. 4 false news of his death; Chang presses; her name now Wanthong. 5 she is married to Chang. 6 Phaen returns, rivalry, he takes her away. 7 years pass; son grows up and brings her back. 8 Chang petitions the king. 9 asked to choose, she cannot. 10 sentence and execution; son's reprieve arrives too late.
-adaptation: restrained; no sexual content; no violence shown. Narrate from outside; 5B2 covers her view, so avoid duplicate scenes where possible. Verify plot of early beats against the text (only ch.35-36 outline was checked).
-caution: a literary king condemns her; owner to confirm acceptable given the project's avoid-monarchy rule.
+beats: 1 three childhood friends in Suphanburi. 2 Phaen and Phim love. 3 they marry; Phaen sent to war. 4 she falls ill; on a monk's advice renamed Wanthong (ch.11); then Chang brings a pot of bones, claims Phaen dead. 5 her mother beats her into Chang's bridal house (ch.12). 6 Phaen returns with second wife Laothong; quarrel; Wanthong tries to hang herself; mother beats her; Chang forces himself on her (ch.13). 7 much later Phaen takes her away; she first refuses (ch.18). 8 grown son fetches her by night; Chang petitions king (ch.35). 9 asked to choose. 10 executed; son's pardon arrives too late (ch.36).
+adaptation: restrained; no sexual content, no on-page violence, no drinking; convey coercion (beats 5-6) as being forced against her will, without depicting it and without presenting it as romance. 5B2 covers her view, avoid duplicate scenes.
+owner_decision: approved (retelling of an existing classic, so the literary king is acceptable); applies to 5B1 and 5B2.
 
 ### 5B2 | Wanthong's side | tier5 | PUPPET | TRAD retold (new point of view)
-SRC: as 5B1, especially ch.35-36.
+SRC: as 5B1, especially ch.35-36 (read).
+canon_answer (ch.35): silent at first while Chang and son signal to her; privately she does NOT love Chang at all, loves her son, fears answering wrongly, decides to answer neutrally so the king will separate them. Aloud: loves Khun Phaen very much, having shared hardship; Khun Chang never said a harsh word, gave her money and servants; loves her son as much as a husband. King takes this as loving both, insults her, orders death.
 frame: the night/moment she is asked to choose. First person.
-beats: 1 "they call me two-hearted". 2 childhood. 3 the man she chose, and his absences. 4 the report of his death, family pressure. 5 the man who stayed. 6 being carried off and brought back; never asked. 7 her son. 8 the question. 9 her honest answer: she cannot divide gratitude from love. 10 end before execution; silhouette leaves the screen.
+beats: 1 'they call me two-hearted'. 2 childhood. 3 the man she loves, his absences, his second wife. 4 report of his death, mother's force. 5 life with Chang: material kindness, no love. 6 carried off and brought back; never asked. 7 her son. 8 the question; silence. 9 her careful neutral answer and what she hoped it would do. 10 end before execution; silhouette leaves screen.
 language: feelings, conditionals, rhetorical questions; some literary words glossed.
-invention_limit: inner thoughts invented; events must match canon.
+invention_limit: inner thoughts invented but must not give her love for Chang; events and spoken answer must match canon.
 
 ### 5C1 | The poet's last notebook | tier5 | WATERCOLOUR | NEW
 cast: translator (narrator); librarian; the dead poet (FICTIONAL, never a real person).
@@ -213,9 +216,10 @@ language: directions, used to be, taxi talk, idiom.
 NOTE: 5C3 (tree and new road) was NOT selected.
 
 ## OPEN_ITEMS
-- verify all SRC pages (network allowlist blocked opening most Thai sites; only en.wikipedia pages opened, batch: 3A1,3B2,4A1,4B1,4B3,5B1; tier1-2 sources seen in search results only).
-- 3A1: read ch.24 for how the horse is obtained.
-- 4A1: read ch.9; synopsis correction noted.
-- 4B3: find a stronger source for betel-box episode.
-- 5B1: owner to confirm king/execution content.
+- 2B1: Thai sources and beats unverified (silpa-mag, gotoknow bot checks).
+- 1B3: Wat Pho painting claim unverified (removed).
+- 3B2: thailitdir meta_id=27 could not be opened (removed from SRC). 
+- 3A1: film director attribution not re-checked.
+- 5A3: book contents not inspected.
+- 5B1/5B2: king/execution content approved by owner as part of an existing classic.
 - native speaker to check all eventual Thai.
