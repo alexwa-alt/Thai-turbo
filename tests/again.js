@@ -1,0 +1,26 @@
+// Playing a part of a story again from "Story so far" (partAgain in src/08-stories.js): every part of every story can be opened, played to its end and left, and nothing about your place, coins or skipped parts changes.   node again.js [all, play or look]
+const {run,seed}=require('./lib.js'),only=process.argv[2];
+const st=(o={},set={})=>seed({symbols:20,set:{sp:4,rd:1,lvl:'good',me:'m',...set},...o});
+run(async({open,ok})=>{
+ const fin=g=>g.ev(()=>{S.st=Object.fromEntries(STORIES.map(x=>[x.id,{e:x.eps.length,s:-1,n:0,alt:null,k:[],t:1}]));S.x['family.partner']??={name:'Sam',is:'f',t:1};for(const t of TALKS)S.talks[t.id]={n:1,t:1};save();render()});
+ if(!only||only==='all'){const g=await open({state:st()});await fin(g);
+  const r=await g.ev(()=>{const bad=[],place=JSON.stringify(S.st),earn=S.earn;let n=0;for(const x of STORIES)for(let i=0;i<x.eps.length;i++){const e=x.eps[i];if(e.village)continue;n++;const say=t=>bad.push(`${x.id}.${e.id}: ${t}`);try{
+     storyLog(x.id);const b=$(`#body [data-act=part-again][data-e="${i}"]`);if(!b){say('no button');continue}partAgain(b);if(!$('#body [data-act=story-start]')){say('no start');continue}
+     storyStart();for(let k=0;k<40&&taleStep();k++){const s=taleStep(),was=replay().s;storyGo();if(!$('#sheet').open&&!hunt)say('nothing opens for '+s.t);hunt=null;
+      if(s.t==='meet'){for(const w of placeWords(s.place))introduce(w,s.place);settleTale()}else if(s.t==='loop'){if(loopOpen&&replay().did[s.id+'.'+s.part]&&replay().s===was)continue;loopMark(s.id,s.part);tellTale('loop-done',s.id,0)}else tellTale(s.t,s.t==='talk'||STEPS[s.t]?s.id:s.t==='order'?s.who:s.place,need(s));if(taleStep()===s){say('stuck at '+s.t);break}}
+     storyGo();const end=$('#body [data-act=story-end]');if(!end||end.textContent!=='Finish this part'){say('no end');continue}if(/coins/.test($('#body').textContent))say('talks of coins');storyEnd(end);if(replay())say('still going');if(!$('#body [data-act=story-log]'))say('nowhere to go next')}catch(err){say(err.message)}setReplay({on:0,had:0})}
+    return {n,bad,place:place===JSON.stringify(S.st),coins:S.earn-earn}});
+  ok('every part of every story can be played again',r.n>25&&!r.bad.length,r.n+' '+r.bad.join('; '));ok('your place stays where it is',r.place);ok('no coins for the ending',r.coins===0,r.coins)}
+ if(!only||only==='play')for(const lv of [1,4]){const T='level '+lv,g=await open({phone:true,state:st({},{sp:lv,lvl:lv===1?'new':'good'})});
+  await g.ev(()=>{const x=STORIES[0],e=x.eps.findIndex(e=>e.id==='shirt');S.st={party:{e,s:0,n:0,alt:null,k:['pink'],t:1}};for(const id of ['p_visa','p_hair'])S.talks[id]={n:1,t:1};save();render()});const was=await g.ev(()=>JSON.stringify(S.st));
+  await g.p.click('#story [data-act=story-log]');const b=g.p.locator('[data-act=part-again][aria-label*="Just a trim"]');ok(T+' says there is a new lesson',/new lesson/.test(await b.innerText()));ok(T+' a skipped part keeps its own button',await g.ev(()=>![...document.querySelectorAll('[data-act=part-again]')].some(b=>/white/.test(b.getAttribute('aria-label')))&&$('#body [data-act=story-again]')?.dataset.ch==='1'));
+  ok(T+' not on the part you are at',!await g.p.locator('[data-act=part-again][aria-label*="Nothing fits"]').count());ok(T+' big enough to tap',(await b.boundingBox()).height>=44);await g.shot('again-log-'+lv);
+  await b.click();ok(T+' opens that part',(await g.p.innerText('#st'))==='Just a trim');await g.act('story-start');ok(T+' the lesson starts',await g.ev(()=>screen==='loop'&&lp.id==='p_hair'));
+  // right answers, to the end of the first bit
+  for(let i=0;i<150&&await g.ev(()=>screen==='loop');i++){await g.ev(()=>{const B=s=>[...document.querySelectorAll('#body '+s)].find(b=>!b.disabled&&b.getClientRects().length),b=loopNow();if(b.k==='hand'&&lp.at==='ask'){lp.i++;loopNow()?loopShow():loopNext();return}const x=B('.lp-turn-box .go')||B('[data-act=loop-had][data-v="1"]')||B('[data-ok="1"]');x?x.dispatchEvent(new MouseEvent('click',{bubbles:true})):loopNext()})}
+  ok(T+' words and activity are both done',await g.ev(()=>!!replay().did['p_hair.words']&&!!replay().did['p_hair.join']));await g.act('close');ok(T+' the card goes on to the conversation',await g.ev(()=>taleStep().t==='talk'&&taleStep().id==='p_hair'));
+  await g.p.reload();await g.p.waitForTimeout(600);ok(T+' still there after closing the game',await g.ev(()=>replay()?.had===1&&taleStep().t==='talk'));
+  await g.p.click('#story [data-act=story-skip]');ok(T+' leaving puts you back',await g.ev(()=>!replay()&&taleEp().id==='shirt'));ok(T+' and nothing moved',was===await g.ev(()=>JSON.stringify(S.st)));
+  await g.ev(()=>storyLog('party'));ok(T+' no longer called new once it has all been played',await g.ev(()=>{loopMark('p_hair','twist');storyLog('party');return $('#body [aria-label*="Just a trim"]').textContent==='Play again'}))}
+ if(!only||only==='look')for(const [phone,dark] of [[true,true],[false,false]]){const g=await open({phone,dark,state:st()});await fin(g);await g.ev(()=>helpMenu?.()).catch(()=>{});await g.p.click('[data-act=menu]').catch(()=>{});ok('the Menu says a finished story has new lessons',/Finished, but it has new lessons now/.test(await g.text()));await g.ev(()=>storyLog('party'));await g.shot('again-'+(phone?'phone':'laptop'));ok('nothing sticks out',await g.ev(()=>$('#body').scrollWidth<=$('#body').clientWidth))}
+});
