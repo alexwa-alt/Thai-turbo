@@ -9,7 +9,7 @@ button:disabled{cursor:default;opacity:.6}:focus-visible{outline:3px solid var(-
 header{display:flex;align-items:center;gap:14px;padding:4px max(16px,3vw);background:var(--paper)}
 h1{margin:0;font:700 34px/1.6 Charm,Mali,serif;color:var(--thai);white-space:nowrap}header p{margin:0;flex:1;color:var(--soft);font-size:15px;line-height:1.3}#read span{display:inline-block;white-space:nowrap;margin-right:16px}#read b{color:var(--ink)}
 .purse{display:flex;align-items:center;gap:8px;font-size:18px}.purse i{width:22px;height:22px;border-radius:50%;background:#f4b51e;border:4px double #a8700a}
-.pan{overflow-x:auto;background:var(--bg)}#scene{background:center/100% 100%}.shopsign{font:700 27px Charm,Mali;fill:#fff1cf}#scene{width:max(100%,820px);max-width:1240px;margin:auto}#scene svg{display:block;width:100%;height:auto}
+.pan{overflow-x:auto;overscroll-behavior-x:none;background:var(--bg)}#scene{background:center/100% 100%}.shopsign{font:700 27px Charm,Mali;fill:#fff1cf}#scene{width:max(100%,820px);max-width:1240px;margin:auto}#scene svg{display:block;width:100%;height:auto}
 .sign{font:700 20px Mali;fill:#3a2413}.sign .th{fill:#a8281d}.bloom{font:600 19px "Noto Sans Thai Looped";fill:#a8281d}
 .hit{cursor:pointer;outline:none}.hit:focus-visible{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 3px #c9225f)}.dry{opacity:.55;transform:scaleY(.8)}
 main{max-width:1240px;margin:auto;padding:16px max(16px,3vw) 28px}
@@ -581,6 +581,7 @@ body:has(#sheet[open]) :is(.folk,.bg-under) *,.unseen :is(.folk,.bg-under) *{ani
 .stagecv{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}.stagecv:active{cursor:grabbing}.stagecv:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 .lookhint{position:absolute;left:50%;bottom:34px;translate:-50% 0;margin:0;padding:5px 16px;background:var(--paper);color:var(--ink);border:2px solid #d9a336;font-weight:600;font-size:15px;pointer-events:none;white-space:nowrap}
 .live .drops.dry{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,18.4% 18.2%,92.5% 18.2%,92.5% 52.6%,18.4% 52.6%,18.4% 18.2%)}
+.doortag{position:absolute;translate:-50% calc(-100% - 6px);margin:0;padding:4px 14px;background:var(--paper);color:var(--ink);border:2px solid #d9a336;border-radius:12px;font-size:15px;line-height:1.35;pointer-events:none;white-space:nowrap;z-index:2}.doortag span{color:var(--soft,inherit)}
 /* The welcome sign hangs below the picture, with only the tip of its roof over the water, so the river, the pool and the canal can be seen */
 #home:not(.inarea) .hero{height:clamp(270px,min(50vw,65vh),720px)}#home:not(.inarea) .hero :is(.live,.poster){top:66%;translate:-50% -66%}
 #home .where>.q{margin-top:34px}#home .where>.q::before{width:min(200px,60%)}

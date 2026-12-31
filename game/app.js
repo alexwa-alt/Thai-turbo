@@ -530,7 +530,7 @@ const areaOf=id=>UPCOUNTRY.has(id)?'upcountry':TOWN.has(id)?'town':HOUSE.has(id)
 const progressBar=(n,all)=>`<em class="${n===all?'full':''}"><i style="width:${n/all*100}%"></i></em><small>${n===all?`All ${all} words met`:`${n} of ${all} words met`}</small>`;
 // Until you've met a word there, a card says what you can do in a place. After that it says how far you've got.
 const soFar=(n,all,first)=>n?progressBar(n,all):first?`<small class="todo1">${first}</small>`:'';
-const placeCard=p=>`<button data-act="go" data-id="${p.id}"><b class="pv"><img src="${thumbOf(p.id)}" width="400" height="224" alt="">${bought(p.id).length?`<svg viewBox="0 0 1000 560" aria-hidden="true">${bought(p.id).map(h=>`<g transform="translate(${h.at[0]} ${h.at[1]})">${pic(h.id)}</g>`).join('')}</svg>`:''}</b><span><strong>${p.name}</strong><small>${p.rom}</small>${soFar(metIn(p.id),placeWords(p.id).length,CANDO[p.id])}</span></button>`;
+const placeCard=p=>`<button data-act="go" data-id="${p.id}"><b class="pv"><img src="${thumbOf(p.id)}" width="400" height="224" alt="">${bought(p.id).length?`<svg viewBox="${LITROOM[p.id]?'-25.6 -29 1051.2 589':'0 0 1000 560'}" aria-hidden="true">${bought(p.id).map(h=>`<g transform="translate(${h.at[0]} ${h.at[1]})">${pic(h.id)}</g>`).join('')}</svg>`:''}</b><span><strong>${p.name}</strong><small>${p.rom}</small>${soFar(metIn(p.id),placeWords(p.id).length,CANDO[p.id])}</span></button>`;
 const areaCard=a=>{const l=placesIn(a),w=WORDS.filter(x=>l.some(p=>inPlace(x,p.id)));return `<button data-act="area" data-id="${a}"><b class="pv"><img src="${thumbOf(a)}" width="800" height="448" alt=""></b><span><strong>${AREAS[a].name}</strong><small>${AREAS[a].rom} · ${l.length} ${AREAS[a].unit}</small>${soFar(w.filter(x=>known(x.id)).length,w.length,AREADO[a])}</span></button>`};
 // Your own home stands apart from the rest of Thailand: a wide picture, and under it the things you've put there, as you painted them
 const myHome=()=>{const l=placesIn('house'),w=WORDS.filter(x=>l.some(p=>inPlace(x,p.id))),n=bought().length;return `<div class="myhome"><button data-act="area" data-id="house"><b class="pv"><img src="${thumbOf('house')}" width="800" height="448" alt=""></b><span><strong>${AREAS.house.name}</strong><small>${AREAS.house.rom} · ${l.length} ${AREAS.house.unit}</small>${soFar(w.filter(x=>known(x.id)).length,w.length,AREADO.house)}</span></button>
@@ -4538,14 +4538,23 @@ const areaFiles=p=>({layers:async()=>STAGE.META[p].layers,parts:async()=>STAGE.M
 function areaSetup(){const cv=document.createElement('canvas');cv.className='stagecv';cv.tabIndex=0;cv.role='img';
  const gl=cv.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:!self.glowAnyway});if(!gl||!self.glowAnyway&&glowFake(gl))return null;
  const K=STAGE.Stage(cv);K.cv=cv;K.tall=1042;K.dirty=1; // 1042: as high as the still picture shows, so the two line up
- const hinted=()=>{cv.parentNode?.querySelector('.lookhint')?.remove();try{localStorage.setItem('naa-dee-looked',1)}catch{}},pan=d=>{K.cam+=d;K.dirty=1;hinted()};
- let drag=null,moved=0;cv.onpointerdown=e=>{drag=[e.clientX,K.cam];moved=0;cv.setPointerCapture(e.pointerId)};
- cv.onpointermove=e=>{if(drag){const d=e.clientX-drag[0];moved=Math.max(moved,Math.abs(d));if(moved>6){K.cam=drag[1]-d/cv.clientWidth*K.span()*1.2;K.dirty=1;hinted()}}else if(e.pointerType==='mouse'&&!still()){const r=cv.getBoundingClientRect();K.lean=[(e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1]}};
- cv.onpointerup=e=>{if(drag&&moved<7&&!still())K.tap(...K.toScene(e.clientX,e.clientY));drag=null};cv.onpointercancel=()=>drag=null;cv.onpointerleave=()=>{if(!drag)K.lean=[0,0]};
+ const hinted=()=>{cv.parentNode?.querySelector('.lookhint')?.remove();try{localStorage.setItem('naa-dee-looked',2)}catch{}},pan=d=>{K.cam+=d;K.dirty=1;hinted()};
+ let drag=null,moved=0;cv.onpointerdown=e=>{drag=[e.clientX,K.cam];moved=0;K.held=1;doorTag();cv.setPointerCapture(e.pointerId)},drop=()=>{drag=null;K.held=0;K.dirty=1};
+ cv.onpointermove=e=>{if(drag){const d=e.clientX-drag[0];moved=Math.max(moved,Math.abs(d));if(moved>6){K.cam=drag[1]-d/cv.clientWidth*K.span()*1.2;K.dirty=1;hinted()}return}if(e.pointerType!=='mouse')return;doorTag(cv,K.door(e.clientX,e.clientY),(x,y,k)=>K.toScreen(x,y,k));if(!still()){const r=cv.getBoundingClientRect();K.lean=[(e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1]}};
+ cv.onpointerup=e=>{const tap=drag&&moved<7,d=tap&&K.door(e.clientX,e.clientY);drop();if(d&&doorTo(d[0])){hinted();goPlace(d[0])}else if(tap&&!still())K.tap(...K.toScene(e.clientX,e.clientY))};cv.onpointercancel=drop;cv.onpointerleave=()=>{doorTag();if(!drag)K.lean=[0,0]};
  cv.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();pan(e.deltaX*1.4)}},{passive:false});
  cv.onkeydown=e=>{const d={ArrowLeft:-90,ArrowRight:90}[e.key];if(d){e.preventDefault();pan(d)}};
  cv.addEventListener('webglcontextlost',()=>{if(areaKit!==K)return;areaKit=null;if(++areaLost>2)areaSlow=true;areaAgain()}); // a phone may drop it in the background
  return K}
+// Shops, rooms and stops in the picture that you can go into. Each scene lists its own (doors, in scenes/).
+const doorTo=id=>{const p=PLACES.find(p=>p.id===id);return p&&openPlace(p)?p:null};
+// With a mouse, the place under it is named
+function doorTag(cv,d,at){const box=cv?.parentNode,p=d&&doorTo(d[0]);let t=$('.doortag');if(cv)cv.style.cursor=p?'pointer':'';if(!p){t?.remove();return}
+ if(t?.dataset.id!==p.id){t?.remove();t=document.createElement('p');t.className='doortag';t.ariaHidden='true';t.dataset.id=p.id;t.innerHTML=`<b>${p.name}</b> <span>${p.rom}</span>`;box.append(t)}
+ const [x,y]=at((d[1]+d[3])/2,d[2],d[5]||0),w=t.offsetWidth/2+8;t.style.left=Math.max(w,Math.min(box.clientWidth-w,x))+'px';t.style.top=Math.max(t.offsetHeight+6,y)+'px'}
+// The still picture is the same painting seen straight on, 2000 by 1120
+document.addEventListener('click',async e=>{const i=e.target.closest?.('.hero')?.querySelector('.live:not(.drawn) img.full');if(place!=='home'||!AREAS[area]||!i)return;const r=i.getBoundingClientRect(),X=(e.clientX-r.left)/r.width*2000,Y=(e.clientY-r.top)/r.height*1120,a=area;
+ try{await areaCode()}catch{return}const d=(STAGE.AREAS[a].doors||[]).filter(Array.isArray).find(d=>X>=d[1]&&X<=d[3]&&Y>=d[2]&&Y<=d[4]);if(d&&area===a&&place==='home'&&doorTo(d[0]))goPlace(d[0])});
 const areaAgain=()=>{const el=heroLive();if(place==='home'&&area&&el){el.dataset.key='';delete el.dataset.shown;paintLive(el,area,isNight())}};
 const areaSky=now=>{const K=areaKit;if(!K)return;K.rain=sky.rain?1:0;K.fest=sky.fest?1:0;K.dirty=1;if(now||still())K.jump()};
 // Called by showHero in motion.js when the picture at the top is one of the four.
@@ -4557,7 +4566,7 @@ self.showArea=async(el,p,night,key)=>{const me=++areaJob,hero=el.parentNode,post
    areaKit??=areaSetup();if(!areaKit)areaSlow=true;else{const K=areaKit;if(K.on!==p){K.on=p;K.set(STAGE.AREAS[p],areaFiles(p))}K.calm=K.still=still();if(K.still)K.lean=[0,0];
     await K.show(l,!same||still());delete PACKS[p+l];if(!mine())return;if(areaKit!==K)throw new Error('lost');
     K.cv.ariaLabel=AREAS[p].alt+'. Drag, or use the arrow keys, to look around.';el.classList.remove('wet');
-    if(!same){el.classList.add('drawn');el.append(K.cv);let seen=0;try{seen=localStorage.getItem('naa-dee-looked')}catch{}areaSky(1);K.draw(0);if(!seen&&K.span()<1500){const h=document.createElement('p');h.className='lookhint';h.ariaHidden='true';h.textContent='Drag to look around';el.append(h)}areaRun(me,K)}else{K.dirty=1;areaKit.job=me}
+    if(!same){el.classList.add('drawn');el.append(K.cv);let seen=0;try{seen=localStorage.getItem('naa-dee-looked')}catch{}areaSky(1);K.draw(0);if(seen!=='2'){const h=document.createElement('p');h.className='lookhint';h.ariaHidden='true';h.textContent=(K.span()<1500?'Drag to look around. ':'')+`Tap a ${{town:'shop',house:'room'}[p]||'place'} to go in`;el.append(h)}areaRun(me,K)}else{K.dirty=1;areaKit.job=me}
     el.dataset.shown=p;el.classList.remove('wait');hero.role='group';poster.src=pic;fetchLater(night);return}
   }catch(e){if(!mine())return;if(!/^(no |areas\.js|lost)/.test(e.message)){areaSlow=true;areaKit?.cv.remove();areaKit=null}else setTimeout(()=>{if(mine()&&!el.classList.contains('drawn'))areaAgain()},12000)}
  // the still picture, with the rain and the lanterns over it
