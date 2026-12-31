@@ -26,7 +26,7 @@ The game runs as a Claude artifact. Conversations and online saving need Claude,
 - **Thai script, one symbol at a time:** 65 symbols, the last eleven only to recognise. Words turn into Thai in the subtitles once you know their symbols.
 - **With friends, if you want:** one weekly goal between you, counted in days, and voice notes to listen to and guess.
 - **Where are my gaps?** A five-minute check that finds which common words you’re missing, and decides which ones come next. Subtitles can then show only the hard ones.
-- **The time in Bangkok:** the outdoor pictures show morning, afternoon, sunset or night to match the clock there, and the page is dark at night. Buttons at the top of the Menu change the time of day, bring rain or start a festival. Drag an area’s picture to look around it.
+- **The time in Bangkok:** the outdoor pictures show morning, afternoon, sunset or night to match the clock there, and the page is dark at night. Buttons at the top of the Menu change the time of day, bring rain or start a festival. Rooms are lit to match, with sun through the window by day and lamps at night. Drag an area’s picture to look around it.
 - **Extra practice:** 565 everyday words, words that go together, everyday against formal speech, reading drills, counting words, word families, fast speech, tones, a hands-free round, ten say-it-first lessons for a walk, signs, an eight-chapter mystery, what to call people, small words such as ná, telling a story three times, and a weekly real-life mission.
 
 Each extra activity can be switched off in the Menu.
@@ -95,7 +95,7 @@ Review timing uses [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) 
 
 The fonts come from Google Fonts when the page opens: Mali, Charm and Kanit by Cadson Demak, and Noto Sans Thai Looped and Noto Serif Thai by the Noto Project, all under the SIL Open Font License 1.1.
 
-The pictures are drawn by the scripts in `art/`. `days.js`, `days.py` and `riverside.js` paint the outdoor ones for each time of day. The area pictures are painted in layers by `art/areas/`: `render.js` paints, `togame.py` packs them into the game and `posters.js` makes the still versions. A Claude artifact holds at most 512 files, so small pictures travel together in the `sprites` files (`art/bundle.py`). The reading figures in `trials/` were counted from the Thai National Corpus word list.
+The pictures are drawn by the scripts in `art/`. `days.js`, `days.py` and `riverside.js` paint the outdoor ones for each time of day. The light in the rooms (`src/65-rooms.js`) works from each room’s daytime painting and an outline of its furniture and windows: after repainting a room, run `node split.js <folder> && python3 roomcut.py <folder>`. The area pictures are painted in layers by `art/areas/`: `render.js` paints, `togame.py` packs them into the game and `posters.js` makes the still versions. A Claude artifact holds at most 512 files, so small pictures travel together in the `sprites` files (`art/bundle.py`). The reading figures in `trials/` were counted from the Thai National Corpus word list.
 
 ### The trial lesson recording
 

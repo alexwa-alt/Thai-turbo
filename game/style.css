@@ -585,6 +585,12 @@ body:has(#sheet[open]) :is(.folk,.bg-under) *,.unseen :is(.folk,.bg-under) *{ani
 #home:not(.inarea) .hero{height:clamp(270px,min(50vw,65vh),720px)}#home:not(.inarea) .hero :is(.live,.poster){top:66%;translate:-50% -66%}
 #home .where>.q{margin-top:34px}#home .where>.q::before{width:min(200px,60%)}
 @media(max-width:700px){#home .where>.q{margin-top:28px}#home .where>.q::before{width:170px}}
+/* Light in the rooms (src/65-rooms.js). The lit picture is wider and taller than the painting, by the side walls and the ceiling, so what lies over the painting moves in to match. */
+#scene .litcv{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}#scene .litcv.on{opacity:1;transition:opacity .3s}
+#scene.roomlit{display:flow-root;background-size:90.498% 95.076%;background-position:50% 100%;background-repeat:no-repeat;background-color:#4b2f24;width:max(100%,906px);max-width:1370px}
+#scene.roomlit>.live{inset:4.924% 4.751% 0;width:auto;height:auto}
+#scene.roomlit>.bg-under{display:none} /* the lit picture sways its own curtains */
+#scene.roomlit>.fg{margin:2.625% 4.751% 0}
 /* the shop, and everything that points to it: the purse, the note under coins you have earned, and your home on the first screen */
 .purse b{font-size:16px}
 .coinnote{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:10px 14px;border:2px solid #d9a336;border-radius:16px;background:var(--paper);text-align:left}.coinnote p{flex:1;margin:0;line-height:1.35}.coinnote .thumb{width:52px;height:48px}
