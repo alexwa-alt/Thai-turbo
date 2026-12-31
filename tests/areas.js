@@ -1,4 +1,5 @@
 // The four area pictures (src/64-areas.js, scenes/): drawn by the graphics chip where there is one, and a finished still picture everywhere else.
+// The pictures are drawn small (devicePixelRatio .4): without a graphics card a full-size one takes about nine times as long.
 const {chromium}=require('playwright'),L=require('./lib.js'),fs=require('fs'),was=chromium.launch.bind(chromium);
 chromium.launch=o=>was({...o,args:[...(o?.args||[]),'--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}); // this machine has no graphics chip, so imitate one
 const pick=async(g,...l)=>{await g.p.click('header .menu');for(const q of l)await g.p.click('#skybar '+q);await g.p.keyboard.press('Escape')};
@@ -8,7 +9,7 @@ L.run(async({open,ok})=>{
  const go=(g,a)=>g.ev(a=>{place='home';area=a;render()},a),shown=(g,a,drawn=1)=>g.p.waitForFunction(([a,d])=>{const l=document.querySelector('.hero .live');return l.dataset.shown===a&&!l.matches('.wait')&&l.matches('.drawn')===!!d},[a,drawn],{timeout:90000}).then(()=>1,()=>0);
  // Read straight after drawing: how bright, how many different colours, and a number that changes if anything does
  const look=(g,dt=0)=>g.ev(dt=>{const K=areaKit;K.draw(dt);const gl=K.cv.getContext('webgl2'),w=K.cv.width,h=K.cv.height,p=new Uint8Array(w*h*4);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,p);let sum=0,hash=0;const c=new Set();for(let i=0;i<p.length;i+=28){sum+=p[i]+p[i+1]+p[i+2];hash=(hash*31+p[i]+p[i+1]*3)|0;c.add((p[i]>>4)*256+(p[i+1]>>4)*16+(p[i+2]>>4))}return {light:Math.round(sum/(p.length/28)/3),colours:c.size,hash,err:gl.getError()}},dt);
- const on=g=>g.ev(()=>{self.glowAnyway=1;areaSlow=glowSlow=false});
+ const on=g=>g.ev(()=>{self.glowAnyway=1;Object.defineProperty(self,'devicePixelRatio',{configurable:true,value:.4});areaSlow=glowSlow=false});
  for(const phone of [false,true]){if(PART&&PART!==(phone?'phone':'laptop'))continue;const n=phone?'phone: ':'laptop: ',g=await open({phone,state:S(false)});await on(g);
   for(const a of phone?['house','town']:ALL){await go(g,a);ok(n+a+' is drawn',await shown(g,a));const v=await look(g);ok(n+a+' has a picture in it',v.light>50&&v.colours>150&&!v.err,JSON.stringify(v))}
   const a='town';await go(g,a);await shown(g,a);

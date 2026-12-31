@@ -1,24 +1,52 @@
-# Runs every test on GitHub's machines, shared between ten of them. It starts when a branch whose name begins with check/ is pushed,
-# or from the Actions page (choose "Tests", then "Run workflow"). It can only read the repo, and uses no passwords or keys.
+# Runs the tests on GitHub's machines, up to ten at once. It starts when one of these branches is pushed, or from the Actions page ("Tests", then "Run workflow"):
+#   quick/...  only the tests a change touches. For while you're working.
+#   check/...  every test. Always do this before the live game is updated. After a failure it repeats only what failed or has changed, as long as the game itself is the same.
+# It can only read the repo, and uses no passwords or keys.
 name: Tests
 on:
   push:
-    branches: ['check/**']
+    branches: ['check/**', 'quick/**']
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: tests-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  plan:
+    name: Choose the tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      parts: ${{ steps.plan.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # results of the last twelve runs, one folder for each commit. Without them every test is simply run again.
+          gh run list -w Tests -L 13 --json databaseId,headSha -q '.[]|"\(.databaseId) \(.headSha)"' | while read -r id sha; do
+            [ "$id" = "$GITHUB_RUN_ID" ] || gh run download "$id" -p 'results-*' -D "/tmp/old/$sha/$id" </dev/null 2>/dev/null || true
+          done
+          echo "parts=$(node tools/plan.js "$([[ $GITHUB_REF_NAME == quick/* ]] && echo near || echo all)" /tmp/old)" >> "$GITHUB_OUTPUT"
   test:
-    name: Part ${{ matrix.part }} of 10
+    name: Part ${{ matrix.part }} of ${{ matrix.of }}
+    needs: plan
+    if: needs.plan.outputs.parts != '[]'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        include: ${{ fromJSON(needs.plan.outputs.parts) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,10 +62,19 @@ jobs:
           sudo apt-get install -y -q ffmpeg python3-numpy python3-pil fonts-noto-core
       - name: Run this part of the tests
         env:
-          SHARD: ${{ matrix.part }}/10
+          LIST: ${{ matrix.list }}
           SLOTS: 3
           TIMES: /tmp/times.txt
+          OUT: /tmp/results.txt
         run: tests/run.sh
       - name: How long each took, in seconds
         if: always()
         run: sort -k2 -n -r /tmp/times.txt
+      - name: Keep the results, so that what passed needn't run again
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.part }}
+          path: /tmp/results.txt
+          retention-days: 14
+          overwrite: true
