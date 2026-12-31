@@ -1,0 +1,6 @@
+OUTPUT: one isolated picture-book element for animation. Aspect 3:4, highest resolution.
+ELEMENT: one slender sugar palm, complete from crown to base of trunk.
+STYLE (match the attached reference image exactly): hand-painted transparent watercolour, visible pigment granulation, mottled washes with darker pooled rims; characters and objects drawn with a loose, broken, warm dark-brown brush line (#4A372B); soft limited palette. Not vector, not 3D, not cel shading, not glossy digital paint. No text, signature, watermark, frame or border.
+BACKGROUND (critical, used to cut the element out in software): one perfectly flat, uniform, solid magenta (#FF00FF) filling every pixel outside the element. No paper texture, gradient, shadow, ground, glow or reflection on it. No magenta anywhere inside the element. Do NOT draw a transparency checkerboard.
+EDGES: a continuous, crisp outer brown line; no soft wash bleeding into the background.
+FRAMING: the whole element, uncropped, centred, filling about 80% of the image, margin on all sides.

@@ -1,0 +1,2 @@
+OUTPUT: a variant of the attached element for frame-by-frame animation.
+EDIT: Close both eyes into two gentle curved lines. Change NOTHING else: same canvas size, same position, same scale, same line, same colours, same flat background colour.
