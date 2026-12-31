@@ -120,6 +120,7 @@ button.w[aria-expanded=true]{background:var(--pink);color:var(--onpink);text-dec
 /* areas: the screens between home and the places */
 header h1 [lang=th]{font-size:.74em;position:relative;top:.12em}/* tall letters: ไ would be cut off */
 header h1 button{all:unset;cursor:pointer;font:inherit;color:inherit}header h1 button:focus-visible{outline:3px solid var(--pink);outline-offset:4px;border-radius:6px}#home h2:focus{outline:none}
+@media(max-width:430px){header h1 button{font-size:28px}}@media(max-width:380px){header h1 button{font-size:22px}}@media(max-width:350px){header h1 button{font-size:18px}}/* the name keeps clear of the Shop button on a small phone */
 #home{position:relative}#home .up{position:absolute;z-index:1;left:max(12px,2vw);top:14px;background:var(--paper);border:3px solid #d9a336;border-radius:99px;padding:6px 16px 6px 12px;font-size:16px}#home .up::before{content:'';display:inline-block;width:9px;height:9px;border:solid currentColor;border-width:0 0 3px 3px;rotate:45deg;margin:0 8px 1px 3px}
 .cards.areas{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}.areas strong{font-size:21px}.areas span{padding:12px 16px 14px}.cards .pv{overflow:hidden}
 @media(min-width:561px){.cards.areas:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:960px){.cards.areas:has(>:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}}

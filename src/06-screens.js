@@ -30,8 +30,8 @@ const label=id=>`${BY[id].rom}`;
 const sceneView=()=>{const q=quest(),st=q&&qStep(),a=areaOf(place);return {out:!hunt&&{id:a,name:AREAS[a].name},plots:plots(),letters:LETTERS.map((l,i)=>({c:l,state:knows(l.c)?'grown':i===nextLetter()?'next':'wait'})),own:S.own,sign,label:id=>hunt?'Something to look at':label(id),mark:taleHere()&&PEOPLE[taleWho()].place===place?taleWho():q?(st?.t==='order'?st.who:q.who):'',
  broken:q?.id==='fence',mood:q?.id==='storm'?'storm':q?.id==='fair'||!q?'fair':'',
  tag:id=>{const w=BY[id];if(hunt||!(S.intro[id]||S.cards[id+'.hear']))return null;return {html:sign(id),w:Math.max(44,tokens(w).reduce((n,x)=>n+[...x.t.normalize('NFC')].reduce((k,c)=>k+(/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/.test(c)?0:/[\u0e00-\u0e7f]/.test(c)?13.8:10.5),0),0)+16)}}}};
-// The game's name turns into Thai as you learn its symbols: Bai Nai, then ปai or นai, then ไปไหน.
-function paintName(){const k=c=>reads('script')&&knows(c),go=k('ไ')&&k('ป')?'<span lang="th">ไป</span>':k('ป')?'<b>ป</b>ai':'Bai',where=k('ไ')&&k('ห')&&k('น')?'<span lang="th">ไหน</span>':k('น')?'<b>น</b>ai':'Nai';$('h1 button').innerHTML=go+(/^<s/.test(go)&&/^<s/.test(where)?'':' ')+where}
+// The game's name turns into Thai as you learn its symbols: Yak Rian, then Yaก Riaน, then อยากเรียน (want to learn). Part-way spellings match the word cards for yàag and rian.
+function paintName(){const k=c=>reads('script')&&knows(c),b=(c,r)=>k(c)?`<b>${c}</b>`:r,word=(th,mixed)=>[...th].every(k)?`<span lang="th">${th}</span>`:mixed,want=word('อยาก','Ya'+b('ก','k')),learn=word('เรียน',b('ร','R')+'ia'+b('น','n'));$('h1 button').innerHTML=want+(/^<s/.test(want)&&/^<s/.test(learn)?'':' ')+learn}
 // Redraws a part of the page only if it has changed, so what you were pointing at, and its animation, carries on.
 const put=(el,h)=>{if(el.was!==h){el.was=h;el.innerHTML=h}};
 function render(){stillSet=S.set.still;speakAs();famFill();unlockReads();jwMove();const home=place==='home';document.body.classList.remove('booting');if(!home)sprites(2).catch(()=>{});$('#home').hidden=!home;$('#places').hidden=$('.pan').hidden=$('.trim').hidden=home;paintHome();
