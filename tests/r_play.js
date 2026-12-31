@@ -24,9 +24,9 @@ const helpers=()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),q=s=>document.qu
   if($('#st').textContent==='Trace it'){B('spot');continue}
   if(B('trace')||B('scene-pick','[data-ok="1"]')||B('drill-pick','[data-ok="1"]')||B('pick','[data-ok="1"]')||B('spot-pick','[data-ok="1"]')||B('fault-pick','[data-ok="1"]')||B('reveal-say')||B('grade','[data-r="3"]'))continue;
   return 'stop '+screen}return 'STUCK for ever in '+screen};
- // follows the story card to the end of story x. how: '' the shortest way, 'skip' leaves out every chapter it can, 'else' swaps every step
+ // follows the story card to the end of story x. A conversation had before its words, as level 3 has them, counts as moving on. how: '' the shortest way, 'skip' leaves out every chapter it can, 'else' swaps every step
  const walk=async(x,how)=>{const log=[],bad=[];if(x==='family'){setKeep('inlaws.who',{name:'Bpaam',is:'f'});storyOn({dataset:{id:x}});await shut()}setS('story',x);if(S.set.storyOff)setS('storyOff',false);render();const X=STORIES.find(s=>s.id===x);let swaps=0;
-  for(let n=0;n<220&&toDo(X);n++){const was=JSON.stringify([S.st[x],S.q]);if(TALEBOX.hidden){bad.push('no card at '+was);break}
+  for(let n=0;n<220&&toDo(X);n++){const was=JSON.stringify([S.st[x],S.q]),had=Object.values(S.talks).reduce((n,t)=>n+(t.n||0),0);if(TALEBOX.hidden){bad.push('no card at '+was);break}
    if(how==='skip'&&taleP()){hit('#story [data-act=story-log]');if(B('story-skip')){log.push('skip');await w(20);continue}await shut()}
    const e0=taleP()?.e,s0=taleP()?.s;if(how==='else'&&taleStep()&&!taleP().alt){const k=1+swaps++%3;for(let i=0;i<k;i++)hit('#story [data-act=story-else]');if(!taleP().alt)hit('#story [data-act=story-else]'); // few choices here, so that went right round
     if(!taleP().alt){bad.push('no other choice for '+taleLine());break}if(/undefined|the your| 1 words/.test(taleLine()))bad.push(taleLine())}
@@ -35,7 +35,7 @@ const helpers=()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),q=s=>document.qu
    else if(screen==='quest'&&B('quest-start'))r='start';
    else{for(const [a,pay] of [['story-end',()=>taleEp().coins],['quest-end',()=>quest().coins]]){const b=q(`#body [data-act=${a}]:not([data-stop])`);if(!b)continue;const p=pay(),c=S.earn;ACT[a](b);ACT[a](b);if(S.earn-c!==p)bad.push(`${a} paid ${S.earn-c}, not ${p}`);r='end'}}
    if(hunt||r!=='end'&&$('#sheet').open&&!/^(story|quest)$/.test(screen)){const z=await solve();log.push(z);if(/STUCK/.test(z)){bad.push(z+' at '+was);break}}
-   await shut();if(S.st[x]&&JSON.stringify([S.st[x],S.q]).replace(/"t":\d+/g,'')===was.replace(/"t":\d+/g,'')){bad.push('did not move on from '+was);break}}
+   await shut();if(S.st[x]&&JSON.stringify([S.st[x],S.q]).replace(/"t":\d+/g,'')===was.replace(/"t":\d+/g,'')&&had===Object.values(S.talks).reduce((n,t)=>n+(t.n||0),0)){bad.push('did not move on from '+was);break}}
   if(toDo(X))bad.push('not finished: '+JSON.stringify(S.st[x]));render();return {bad,n:log.length}};
  self.W={w,q,hit,B,solve,walk}};
 const walks=async({open,ok})=>{

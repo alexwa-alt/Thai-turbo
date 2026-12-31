@@ -31,7 +31,7 @@ HDKIND.stamp={ask:'Hold the stamp on the box, or tap the box',say:()=>'A form an
  drop(b,c){clearInterval(c.t);if(c.done)return;if(!c.dragged&&c.box&&Date.now()-c.t0<300)return HDKIND.stamp.tap(b,c.box);const early=c.box&&b.s.v>0;b.s.v=0;hdPaint();if(early)hdTell('Keep holding until the ink takes.')}};
 
 /* snip: a stroke across the fringe, and the hair falls */
-const HDLEN={long:180,mid:172,short:164}, HDCUT={little:30,lot:74}, HDLOCKS=[...Array(14)].map((_,i)=>104+i*12);
+const HDLEN={long:180,mid:172,short:142}, HDCUT={little:30,lot:74}, HDLOCKS=[...Array(14)].map((_,i)=>104+i*12);
 const hdLen=(b,cut)=>(HDLEN[b.from]||180)-(HDCUT[cut]||0);
 const hdLock=(x,i,len,cut)=>`M${x-8} 62H${x+8}${cut?`V${len}H${x-8}Z`:`L${x+7} ${len-10}Q${x+2} ${len+(i%3)*4-4} ${x-4} ${len-6+(i%2)*5}Z`}`;
 const hdBitsOf=(x,i)=>lpTurn(62+(x-104)*1.5,232+(i%3)*5,(i*47)%80-40,`<path d="M-12-3Q0-9 12-2Q0 6-12-3Z" fill="#3a241c" ${lpInk}/>`);
