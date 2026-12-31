@@ -28,3 +28,10 @@ time_utc,piece,model,aspect,size,reference_images,prompt_characters,input_tokens
 2026-12-31T13:34:12Z,dog,gemini-3-pro-image,1:1,2K,1,657,400,1120,194,175,image,15
 2026-12-31T13:34:12Z,hen,gemini-3-pro-image,1:1,2K,1,636,397,1120,189,177,image,15
 2026-12-31T13:34:14Z,calf-walk2,gemini-3-pro-image,1:1,2K,1,275,315,1120,124,163,image,16
+2026-12-31T13:47:25Z,calf,gemini-nano-banana-2.1,1:1,1K,1,1645,,,,,error 402,0
+2026-12-31T13:47:25Z,duck,gemini-nano-banana-2.1,1:1,1K,1,650,,,,,error 402,0
+2026-12-31T13:47:26Z,plate-morning,gemini-nano-banana-2.1,16:9,2K,1,822,,,,,error 402,0
+2026-12-31T13:47:26Z,calf,gemini-3.1-flash-lite-image,1:1,1K,1,1645,,,,,error 402,0
+2026-12-31T13:47:26Z,duck,gemini-3.1-flash-lite-image,1:1,1K,1,650,,,,,error 402,0
+2026-12-31T13:47:26Z,plate-morning,gemini-3.1-flash-lite-image,16:9,2K,1,822,,,,,error 402,0
+2026-12-31T13:47:34Z,dot,gemini-nano-banana-2.1,1:1,1K,0,36,,,,,error 402,0
