@@ -137,7 +137,7 @@ function earn(n){joinTabs();S.earn+=n;const i='coins.'+device();S.x[i]={n:(S.x[i
 function spend(id,n){joinTabs();S.spent+=n;const p=S.x['coins.paid'];S.x['coins.paid']={by:{...p?.by,[id]:n},t:now()}}
 function merge(a,b){const o=blank();if(!a)return b;if(!b)return a;
  for(const k of ['cards','sort','gr','fixes','tutor','mine','talks'])for(const i of new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})])){const x=a[k]?.[i],y=b[k]?.[i];if(x||y)o[k][i]=!x?y:!y?x:mergeOne(k,x,y)}
- for(const i of new Set([...Object.keys(a.x||{}),...Object.keys(b.x||{})]))o.x[i]=i.startsWith('own.')?wholeRow(a.x?.[i],b.x?.[i]):mergeX(a.x?.[i],b.x?.[i]);
+ for(const i of new Set([...Object.keys(a.x||{}),...Object.keys(b.x||{})]))o.x[i]=/^(own|paint)\./.test(i)?wholeRow(a.x?.[i],b.x?.[i]):mergeX(a.x?.[i],b.x?.[i]);
  for(const s of [a,b])for(const i in s.seen||{}){o.seen[i]??={};for(const p in s.seen[i])o.seen[i][p]=Math.max(o.seen[i][p]||0,s.seen[i][p])}
  for(const k of ['intro','own'])for(const s of [a,b])for(const i in s[k]||{})o[k][i]=Math.min(o[k][i]||Infinity,s[k][i]);
  for(const s of [a,b])for(const d in s.days||{}){o.days[d]??={};for(const n in s.days[d])o.days[d][n]=Math.max(o.days[d][n]||0,s.days[d][n])}
@@ -166,13 +166,15 @@ const unwire=d=>{const cards={...d.cards};for(const k in d.kc||{}){const [t,due,
 // Someone who has met every word would still pass the limit, so a big save is squeezed into one text, z.
 const BIG=2e5, squeeze=async w=>{const j=JSON.stringify(w);if(new Blob([j]).size<BIG)return w;try{return {v:1,z:b64(await zip(j,CompressionStream))}}catch{return w}};
 const unsqueeze=async z=>JSON.parse(new TextDecoder().decode(await zip(Uint8Array.from(atob(z),c=>c.charCodeAt(0)),DecompressionStream)));
+// If paintings are what makes it too big, the biggest stay in this browser only.
+const fitting=async s=>{let w=await squeeze(s);const l=Object.keys(s.x).filter(k=>k.startsWith('paint.')&&s.x[k].p).sort((a,b)=>s.x[a].p.length-s.x[b].p.length);while(l.length&&new Blob([JSON.stringify(w)]).size>24e4){delete s.x[l.pop()];w=await squeeze(s)}return w};
 // The same facts may come back with their parts in another order. That is no difference.
 const flat=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.entries(x).sort(([a],[b])=>a<b?-1:a>b?1:0)):x);
 let sent='', wait=15000;
 const saveIn=ms=>{clearTimeout(timer);timer=setTimeout(push,ms)};
 function save(){if(!putLocal()&&!remoteRead){syncNote='This browser isn’t letting the game save. Copy your progress from the Menu before you close it.';paintSync()}dirty=true;saveIn(1200)}
 async function push(){if(!ref||!remoteRead||saving||!dirty&&!owed)return;saving=true;dirty=owed=false;let again=0;
- try{const w=await squeeze(wire(S));sent=flat(w);await ref.set(w);syncNote='Saved to your Claude account';wait=15000;again=300}
+ try{const w=await fitting(wire(S));sent=flat(w);await ref.set(w);syncNote='Saved to your Claude account';wait=15000;again=300}
  catch(e){dirty=true;if(/^(invalid_argument|quota_exceeded|revoked|not_granted|capability_)/.test(e?.code))syncNote='Your progress is saved in this browser only. This account can’t save online here.'; // trying again by itself wouldn't help
   else{syncNote='Couldn’t save online just now. Your progress is safe on this device.';again=wait;wait=Math.min(wait*2,3e5)}}
  saving=false;paintSync();if(dirty&&again)saveIn(again)}
@@ -1214,8 +1216,8 @@ function coinNote(name){const t=[...$('#body').querySelectorAll('.tally,.hint')]
 // Your home, on the first screen: how much of it is furnished, and the next thing you could have
 const nestCard=()=>{const h=nextBuy(),own=bought().length,n=h&&h.price-coins();return !own&&!coins()?'':`<h3 class="sec">Your home</h3><div class="sidecard nest"><button class="nestpic" data-act="shop" aria-label="Shop for your home"><img src="art/t-hliving-${isNight()?'night':'day'}.webp" width="112" height="63" alt=""></button><div class="tx"><strong>${!h?'Your home is complete':n>0?`${n} coins until the ${esc(wareName(h.id))}`:`You can buy the ${esc(wareName(h.id))}`}</strong><span>${own?`You have ${own} of ${HOMEWARE.length} things.`:'Your coins are for furnishing it.'} You buy each one in Thai.</span>${h&&n>0?bar(coins(),h.price):''}</div>${h&&n<=0?`<button class="yes" data-act="buy-it" data-id="${h.id}">Go and buy it</button>`:'<button class="yes" data-act="shop">See the shop</button>'}</div>`};
 const ROOMS=['hkitchen','hliving','hbed','hbath','hdoor','hlaundry'];
-function shop(){const g=goal(),mine=coins(),card=h=>{const own=S.own[h.id],ok=mine>=h.price;return `<li class="${own?'own':''}">${thumb(h.id)}<b>${esc(wareName(h.id))}</b><small>${own?'Yours':`${h.price} coins`}</small>${g===h&&!ok?bar(mine,h.price):''}${own?`<button data-act="see-it" data-id="${h.id}">See it</button>`:ok?`<button class="yes" data-act="buy-it" data-id="${h.id}">Buy it</button>`:g===h?'<button disabled>Saving</button>':`<button data-act="save-for" data-id="${h.id}">Save for it</button>`}</li>`};
- sheet('shop','Shop for your home',`<p class="purseline"><i></i><b>${mine}</b> coins</p><p class="lead">You earn coins by learning, and spend them on your home, in Thai. Nothing else in the game costs anything.</p>${ROOMS.map(r=>{const l=HOMEWARE.filter(h=>h.room===r),n=bought(r).length;return `<h3>${esc(PLACES.find(p=>p.id===r).name)} <small>${n} of ${l.length}</small></h3><ul class="wares">${l.map(card).join('')}</ul>`}).join('')}
+function shop(){const g=goal(),mine=coins(),card=h=>{const own=S.own[h.id],ok=mine>=h.price;return `<li class="${own?'own':''}">${thumb(h.id)}<b>${esc(wareName(h.id))}</b><small>${own?'Yours':`${h.price} coins`}</small>${g===h&&!ok?bar(mine,h.price):''}${own?`<span class="mine"><button data-act="see-it" data-id="${h.id}">See it</button><button data-act="pt-open" data-id="${h.id}">${ptDone(h.id)?'Repaint':'Paint'}</button></span>`:ok?`<button class="yes" data-act="buy-it" data-id="${h.id}">Buy it</button>`:g===h?'<button disabled>Saving</button>':`<button data-act="save-for" data-id="${h.id}">Save for it</button>`}</li>`};
+ sheet('shop','Shop for your home',`<p class="purseline"><i></i><b>${mine}</b> coins</p><p class="lead">You earn coins by learning, and spend them on your home, in Thai. Nothing else in the game costs anything. Paint anything you own, as often as you like.</p>${ROOMS.map(r=>{const l=HOMEWARE.filter(h=>h.room===r),n=bought(r).length;return `<h3>${esc(PLACES.find(p=>p.id===r).name)} <small>${n} of ${l.length}</small></h3><ul class="wares">${l.map(card).join('')}</ul>`}).join('')}
  <details class="how"><summary>How to earn coins</summary><ul class="earn"><li><b>2</b> a right answer in a review or activity</li><li><b>3</b> trying to say a word yourself in a review, however it goes</li><li><b>4</b> writing a Thai symbol from memory</li><li><b>15 or more</b> a daily challenge or a conversation</li><li><b>40 or more</b> a part of a story</li></ul></details>`)}
 let buy=null;
 const told=id=>!!S.seen['p_'+id];
@@ -1246,7 +1248,7 @@ function payUp(){const t=buy.cash.reduce((a,b)=>a+b,0),h=buy.h,s=SELLER[h.shop];
  if(t!==buy.price){const l=t<buy.price?{th:'ยังไม่ครบ',rom:'yang mâi krób',en:'That’s not enough yet'}:{th:'เกินมา',rom:'goen maa',en:'That’s too much'};$('#tmsg').innerHTML=`<b>${l.rom} ${s.end[1]}</b> ${l.en}. Listen to the price again.`;say(l.th+s.end[0]+' '+offer().th);return}
  if(S.own[h.id]||coins()<buy.price)return shopList(h.shop);
  spend(h.id,buy.price);S.own[h.id]=now();const w=BY[h.id],was=known(h.id);introduce(w,h.shop);mark('shop',h.shop);progress('shop',h.shop);if(S.set.goal===h.id)S.set={...S.set,goal:'',t:now()};save();render();const paid=buy.price,off=h.price-paid;buy=null;
- sheet('done','It’s yours',`<div class="card">${thumb(h.id)}<p class="ans">${hy(w)}</p>${spk(w.th)}<p class="note">${esc(w.en)}, counted with <b>${esc(h.cl[0].rom)}</b></p></div><p class="lead">You paid ${paid} coins${off?` and saved ${off} by bargaining`:''}. ${was?'':'The word is now in your reviews. '}You have ${coins()} left.</p>${taleNews?`<p class="qnews" role="status">${taleNews}</p>`:''}<button class="go" data-act="see-it" data-id="${h.id}">See it ${esc(roomOf(h))}</button>${taleNews?'<button class="soft wide" data-act="story">Back to the story</button>':''}<button class="soft wide" data-act="shop-at" data-id="${h.shop}">Keep shopping</button>`);taleNews='';say('ขอบคุณ'+s.end[0])}
+ const news=taleNews;taleNews='';ptYours(h,`You paid ${paid} coins${off?` and saved ${off} by bargaining`:''}. ${was?'':'The word is now in your reviews. '}You have ${coins()} left.`,news);say('ขอบคุณ'+s.end[0])}
 function goSee(id){const h=HOMEWARE.find(x=>x.id===id);if($('#sheet').open)closeSheet();goPlace(h.room);setTimeout(()=>document.querySelector(`#scene [data-id="${id}"]`)?.classList.add('fresh'),60);setTimeout(()=>{const g=document.querySelector(`#scene [data-id="${id}"]`);let e=g&&g.parentElement;while(e&&e.scrollWidth<=e.clientWidth+4)e=e.parentElement;if(e&&e!==document.documentElement&&e!==document.body){const a=g.getBoundingClientRect(),b=e.getBoundingClientRect();e.scrollLeft+=a.left+a.width/2-b.left-b.width/2}},90);toast(`${BY[id].rom}: ${BY[id].en}`)}
 const TEST=()=>`สวัสดี${me().end==='khráb'?'ครับ':'ค่ะ'} วันนี้ไก่อยู่ในสวน`;
 // Said in full each time: somebody new to Thai can't know what the two words mean, or which is theirs
@@ -4558,6 +4560,293 @@ function areaRun(me,K){K.job=me;let last=0,n=0,sum=0,seen=true,size='';const eye
  const step=t=>{if(areaKit!==K||!K.cv.isConnected){eye.disconnect();return}requestAnimationFrame(step);const gap=t-last;last=t;if(!seen||document.hidden||document.querySelector('dialog[open]')){n=sum=0;return}
   if(still()){const z=K.cv.clientWidth+'x'+K.cv.clientHeight;if(!K.dirty&&z===size)return;size=z;K.dirty=0;K.jump();K.draw(0);return}
   K.draw(Math.min(.05,gap/1000));if(gap<400){sum+=gap;if(++n===50){const ms=sum/n;n=sum=0;if(ms>30){if(K.scale>.45)K.scale*=.82;else if(ms>70&&!self.glowAnyway){areaSlow=true;areaAgain()}}}}};requestAnimationFrame(step)}
+/* ---------- the easel: a picture split into parts, ink on top, and paint in between ---------- */
+// What you paint is kept as a list of actions, not as a picture:
+//   ['f',part,colour,strength]                             a part filled with one tap
+//   ['b',part or 0,colour,strength,width,[x,y,press,...]]  a brush stroke, kept inside one part if there is a number. press: 0 barely touching to 100
+//   ['c'] everything cleared   ['o'] the colours it comes in
+// A colour of '' is clean water: it takes paint away. Easel, easelFor and the two that turn the list into text and back are all that leaves this block.
+const {easelFor,ptText,ptRead,ptThin,ptInk}=(()=>{
+const mk = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+const INK = '#3b231d', PAPER = '#fffdf6';
+
+// Soft, blotchy noise, shared by every picture: where paint sits thinner and the paper shows through
+let blotch;
+function blotches() {
+  if (blotch) return blotch;
+  const w = 400, h = 300, out = new Float32Array(w * h);
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (const [cell, amp] of [[70, .5], [30, .28], [12, .14], [4, .08]]) {
+    const cw = Math.ceil(w / cell) + 2, g = Array.from({ length: cw * (Math.ceil(h / cell) + 2) }, rnd);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const gx = x / cell, gy = y / cell, i = gx | 0, j = gy | 0, s = t => t * t * (3 - 2 * t), u = s(gx - i), v = s(gy - j), k = j * cw + i;
+      out[y * w + x] += amp * ((g[k] * (1 - u) + g[k + 1] * u) * (1 - v) + (g[k + cw] * (1 - u) + g[k + cw + 1] * u) * v);
+    }
+  }
+  return blotch = { w, h, at: out };
+}
+
+const fold = (v, n) => (v %= 2 * n) < n ? v : 2 * n - 1 - v; // there and back again, so there is no seam
+
+// A pressed brush. Light or quick: a thin line, less paint, and gaps where the hairs lift off. Heavy or slow: wide, dark and wet.
+// The paint goes on t; soft is a spare sheet the same size.
+function brushOn(t, soft, colour, width, pts) {
+  const p = []; // evenly spaced dots along a smooth line: x, y, how wide, how light
+  const n = pts.length / 3, at = i => { i = Math.max(0, Math.min(n - 1, i)); return [pts[i * 3], pts[i * 3 + 1], pts[i * 3 + 2] / 100]; }, gap = Math.max(1.5, width * .14);
+  let far = 0;
+  for (let i = 0; i < Math.max(1, n - 1); i++) {
+    const [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)], len = Math.hypot(c[0] - b[0], c[1] - b[1]), k = Math.max(1, Math.ceil(len / gap));
+    const gap1 = (p, q) => Math.sqrt(Math.hypot(q[0] - p[0], q[1] - p[1])) || 1e-3, d0 = gap1(a, b), d1 = gap1(b, c), d2 = gap1(c, d), lean = (p, q, r, e, f, m) => f < .01 || e < .01 ? r[m] - q[m] : d1 * ((q[m] - p[m]) / e - (r[m] - p[m]) / (e + f) + (r[m] - q[m]) / f);
+    for (let j = i ? 1 : 0; j <= k; j++) {
+      const u = j / k, u2 = u * u, u3 = u2 * u, f = m => { const s1 = lean(a, b, c, d0, d1, m), s2 = d2 < .01 ? c[m] - b[m] : d1 * ((c[m] - b[m]) / d1 - (d[m] - b[m]) / (d1 + d2) + (d[m] - c[m]) / d2); return (2 * u3 - 3 * u2 + 1) * b[m] + (u3 - 2 * u2 + u) * s1 + (3 * u2 - 2 * u3) * c[m] + (u3 - u2) * s2; }, press = b[2] + (c[2] - b[2]) * u, x = f(0), y = f(1), q = p.at(-1);
+      if (q) far += Math.hypot(x - q.x, y - q.y);
+      p.push({ x, y, press, far, w: Math.max(1, width * (.22 + .93 * press)) });
+    }
+  }
+  const s = soft.getContext('2d'), line = (g, a, b, w) => { g.lineWidth = w; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x + .01, b.y); g.stroke(); };
+  t.lineCap = s.lineCap = 'round';
+  p.forEach((q, i) => line(t, p[i - 1] || q, q, q.w));
+  if (!colour || width < 7) return;
+  // where the paint is thinner: a little all through the middle, and more where the brush was light
+  s.save(); s.globalCompositeOperation = 'source-over'; s.clearRect(0, 0, soft.width, soft.height); s.strokeStyle = '#000';
+  p.forEach((q, i) => { const a = p[i - 1] || q, w = q.w - Math.max(2, q.w * .12); s.globalCompositeOperation = 'destination-out'; s.globalAlpha = 1; line(s, a, q, w); s.globalCompositeOperation = 'source-over'; s.globalAlpha = Math.max(.08, .62 - .56 * q.press); line(s, a, q, w); });
+  s.restore();
+  t.globalCompositeOperation = 'destination-out'; t.drawImage(soft, 0, 0);
+  // the hairs of the brush: each one lifts off the paper at its own lightness
+  if (width > 13 && p.length > 3) {
+    const hairs = Math.min(15, Math.round(width / 4.5)); let r = (pts[0] * 31 + pts[1] * 17) % 9973 + 1; const rnd = () => (r = r * 16807 % 2147483647) / 2147483647;
+    t.lineCap = 'butt'; t.lineJoin = 'round'; t.globalAlpha = .75;
+    for (let h = 0; h < hairs; h++) {
+      const o = (h + .5) / hairs - .5, limit = .3 + rnd() * .34, wave = rnd() * 6; t.lineWidth = Math.max(.8, width / hairs * (.2 + rnd() * .5)); t.beginPath(); let on = 0;
+      for (let i = 1; i < p.length; i++) { const q = p[i], a = p[i - 1], d = Math.hypot(q.x - a.x, q.y - a.y) || 1, dry = q.press + .13 * Math.sin(q.far / width * 1.7 + wave) < limit;
+        if (!dry) { on = 0; continue; } const x = q.x - (q.y - a.y) / d * o * q.w * .94, y = q.y + (q.x - a.x) / d * o * q.w * .94; on ? t.lineTo(x, y) : t.moveTo(x, y); on = 1; }
+      t.stroke();
+    }
+    t.globalAlpha = 1;
+  }
+}
+
+class Easel {
+  // ids: one number per dot, saying which part it belongs to. over: what is drawn on top of the paint.
+  constructor(w, h, ids, over, base) {
+    Object.assign(this, { w, h, ids, over, base, ops: [], masks: {} });
+    this.paint = mk(w, h); this.tmp = mk(w, h); this.work = mk(w, h); this.view = mk(w, h); this.before = mk(w, h); this.soft = mk(w, h);
+    this.grain = mk(w, h); this.sheet = mk(w, h);
+    const n = blotches(), g = this.grain.getContext('2d'), a = g.createImageData(w, h), s = this.sheet.getContext('2d'), b = s.createImageData(w, h);
+    const e = Math.max(2, Math.round(w / 190)), pr = parseInt(PAPER.slice(1), 16);
+    for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
+      const id = ids[i]; if (!id) continue;
+      const rim = (x >= e && ids[i - e] !== id) || (x < w - e && ids[i + e] !== id) || (y >= e && ids[i - e * w] !== id) || (y < h - e && ids[i + e * w] !== id);
+      const v = n.at[fold(y >> 1, n.h) * n.w + fold(x >> 1, n.w)];
+      a.data[i * 4 + 3] = rim ? 0 : Math.max(0, Math.min(125, (v - .28) * 290));
+      b.data[i * 4] = pr >> 16; b.data[i * 4 + 1] = pr >> 8 & 255; b.data[i * 4 + 2] = pr & 255; b.data[i * 4 + 3] = 255;
+    }
+    g.putImageData(a, 0, 0); s.putImageData(b, 0, 0);
+  }
+  part(x, y) { x |= 0; y |= 0; return x < 0 || y < 0 || x >= this.w || y >= this.h ? 0 : this.ids[y * this.w + x]; }
+  mask(id) {
+    if (this.masks[id]) return this.masks[id];
+    const c = mk(this.w, this.h), g = c.getContext('2d'), d = g.createImageData(this.w, this.h);
+    for (let i = 0; i < this.ids.length; i++) if (this.ids[i] === id) d.data[i * 4 + 3] = 255;
+    g.putImageData(d, 0, 0); return this.masks[id] = c;
+  }
+  draw(op) {
+    const p = this.paint.getContext('2d'), t = this.tmp.getContext('2d'), all = [0, 0, this.w, this.h];
+    p.save(); t.save();
+    if (op[0] === 'c' || op[0] === 'o') { p.clearRect(...all); if (op[0] === 'o') this.base.forEach((c, i) => c && this.draw(['f', i + 1, c, .92])); }
+    else {
+      const [k, id, colour, strength, width, pts] = op;
+      t.clearRect(...all); t.fillStyle = t.strokeStyle = colour || '#000';
+      if (k === 'f') t.fillRect(...all);
+      else if (k === 'b') brushOn(t, this.soft, colour, width, pts);
+      if (id) { t.globalCompositeOperation = 'destination-in'; t.drawImage(this.mask(id), 0, 0); }
+      if (k === 'f') { p.globalCompositeOperation = 'destination-out'; p.drawImage(this.mask(id), 0, 0); }
+      if (colour) { p.globalCompositeOperation = 'source-over'; p.globalAlpha = strength; } else p.globalCompositeOperation = 'destination-out';
+      p.drawImage(this.tmp, 0, 0);
+    }
+    t.restore(); p.restore();
+  }
+  // Puts paper, paint and ink together
+  show() {
+    const g = this.view.getContext('2d'), w = this.work.getContext('2d'), all = [0, 0, this.w, this.h];
+    w.globalCompositeOperation = 'copy'; w.drawImage(this.paint, 0, 0);
+    w.globalCompositeOperation = 'destination-out'; w.drawImage(this.grain, 0, 0);
+    g.clearRect(...all); g.globalCompositeOperation = 'source-over'; g.drawImage(this.sheet, 0, 0);
+    g.globalCompositeOperation = 'source-atop'; g.drawImage(this.work, 0, 0);
+    g.globalCompositeOperation = 'source-over'; g.drawImage(this.over, 0, 0, this.w, this.h);
+    return this.view;
+  }
+  add(op) { this.ops.push(op); this.draw(op); }
+  // A stroke while it is being made: put back what was there, then draw the whole stroke again
+  hold() { const g = this.before.getContext('2d'); g.globalCompositeOperation = 'copy'; g.drawImage(this.paint, 0, 0); }
+  trial(op) { const p = this.paint.getContext('2d'); p.globalCompositeOperation = 'copy'; p.drawImage(this.before, 0, 0); p.globalCompositeOperation = 'source-over'; if (op) this.draw(op); }
+  replay() { let i = this.ops.length; while (i > 0 && !/[co]/.test(this.ops[i - 1][0])) i--; this.draw(['c']); for (const op of this.ops.slice(Math.max(0, i - 1))) this.draw(op); }
+  done() { for (const k of ['paint', 'tmp', 'work', 'view', 'before', 'soft', 'grain', 'sheet', 'over', ...Object.keys(this.masks)]) { const c = this[k] || this.masks[k]; if (c?.width) c.width = c.height = 0; } } // phones have little room for canvases
+  undo() { if (!this.ops.length) return false; this.ops.pop(); this.replay(); return true; }
+}
+
+
+// One outline from its sheet (art/outlines.js): red says which part, green how much ink
+const cut = async (id, w, h) => { const [sheet, x, y, W, H] = MORE.outlines[id], im = await grab(`art/paint-${sheet}.webp`), c = mk(w || W, h || H), g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(im, x, y, W, H, 0, 0, c.width, c.height); return [c, g, g.getImageData(0, 0, c.width, c.height)]; };
+const inked = (g, d) => { const k = parseInt(INK.slice(1), 16); for (let i = 0; i < d.data.length; i += 4) { const a = d.data[i + 1]; d.data[i] = k >> 16; d.data[i + 1] = k >> 8 & 255; d.data[i + 2] = k & 255; d.data[i + 3] = a; } g.putImageData(d, 0, 0); };
+async function easelFor(id) {
+  const [c, g, d] = await cut(id), ids = new Uint8Array(c.width * c.height);
+  for (let i = 0; i < ids.length; i++) ids[i] = Math.round(d.data[i * 4] / 5);
+  inked(g, d); return new Easel(c.width, c.height, ids, c, MORE.outlines[id][5]);
+}
+// A small one, in ink on white, to choose from
+async function ptInk(to, id) {
+  const [, , , W, H] = MORE.outlines[id], k = Math.min(to.width / W, to.height / H), [c, g, d] = await cut(id, Math.round(W * k), Math.round(H * k)), on = new Uint8Array(c.width * c.height); for (let i = 0; i < on.length; i++) on[i] = d.data[i * 4] > 2;
+  inked(g, d); const t = to.getContext('2d'), x = (to.width - c.width) / 2 | 0, y = (to.height - c.height) / 2 | 0, w = t.createImageData(c.width, c.height); t.clearRect(0, 0, to.width, to.height);
+  for (let i = 0; i < on.length; i++) if (on[i]) { w.data[i * 4] = 255; w.data[i * 4 + 1] = 253; w.data[i * 4 + 2] = 246; w.data[i * 4 + 3] = 255; } t.putImageData(w, x, y); t.drawImage(c, x, y);
+}
+
+/* The list as text, to be saved. Each action ends in ; and a dot along a stroke takes five characters: two for across, two for down, one for how hard. */
+const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', two = n => { n = Math.max(0, Math.min(4095, Math.round(n))); return ABC[n >> 6] + ABC[n & 63]; };
+const ptText = ops => ops.map(o => { const [k, part, col, st, w, p] = o; if (k === 'c' || k === 'o') return k; let s = `${k}${part},${col.slice(1)},${Math.round(st * 100)}`; if (k === 'b') { s += `,${+w.toFixed(1)},`; for (let i = 0; i < p.length; i += 3) s += two(p[i]) + two(p[i + 1]) + ABC[Math.round(p[i + 2] * .63)]; } return s; }).join(';');
+function ptRead(text) {
+  const out = []; for (const s of String(text || '').split(';')) { if (s === 'c' || s === 'o') { out.push([s]); continue; } const m = s.match(/^([fb])(\d+),([0-9a-f]{6})?,(\d+)(?:,([\d.]+),([\w-]+))?$/i); if (!m || m[1] === 'b' && !m[6]) continue;
+    const o = [m[1], +m[2], m[3] ? '#' + m[3] : '', m[4] / 100]; if (m[1] === 'b') { const p = [], n = i => ABC.indexOf(m[6][i]); for (let i = 0; i + 4 < m[6].length; i += 5) p.push(n(i) * 64 + n(i + 1), n(i + 2) * 64 + n(i + 3), Math.round(n(i + 4) / .63)); o.push(+m[5], p); } out.push(o); }
+  return out;
+}
+// Leaves out the dots a stroke doesn't need, so that a painting takes little room
+function ptThin(p, width) {
+  const n = p.length / 3, keep = new Uint8Array(n), far = .5 + width * .022, todo = [[0, n - 1]]; keep[0] = keep[n - 1] = 1;
+  while (todo.length) { const [a, b] = todo.pop(); let worst = 1, at = 0; const ax = p[a * 3], ay = p[a * 3 + 1], bx = p[b * 3] - ax, by = p[b * 3 + 1] - ay, L = Math.hypot(bx, by);
+    for (let i = a + 1; i < b; i++) { const x = p[i * 3] - ax, y = p[i * 3 + 1] - ay, u = L ? Math.max(0, Math.min(1, (x * bx + y * by) / L / L)) : 0, d = Math.max(Math.hypot(x - bx * u, y - by * u) / far, Math.abs(p[i * 3 + 2] - p[a * 3 + 2] - (p[b * 3 + 2] - p[a * 3 + 2]) * u) / 7); if (d > worst) { worst = d; at = i; } }
+    if (at) { keep[at] = 1; todo.push([a, at], [at, b]); } }
+  const out = []; for (let i = 0; i < n; i++) if (keep[i]) out.push(p[i * 3], p[i * 3 + 1], p[i * 3 + 2]); return out;
+}
+return {easelFor,ptText,ptRead,ptThin,ptInk};
+})();
+/* ---------- painting the things you buy ---------- */
+// S.x['paint.<outline>'] = {t, p}: p is what you painted, as text (ptText in src/66); '' means the colours it comes in.
+// The picture for the wall comes in several outlines. S.x['paint.ruubwaad'] = {t, d}: d is the one hanging there. Each keeps its own painting.
+// Whichever way it was saved, a finished one is drawn once and kept in this browser (PTKEY), so rooms open as fast as before.
+const PTKEY='naa-dee-painted',PTFULL=24000,PTFRAME='ruubwaad';
+const PTPICS=[['pic-sail','เรือใบ','ruea-bai','sailing boat'],['pic-stupa','เจดีย์','jay-dee','stupa'],['pic-lotus','ดอกบัว','dòhg-bua','lotus'],['pic-elephant','ช้าง','cháang','elephant'],['pic-boat','เรือหางยาว','ruea-hǎang-yaao','long-tail boat'],['pic-tuktuk','ตุ๊กตุ๊ก','dtúg-dtúg','tuk-tuk'],['pic-fish','ปลากัด','bplaa-gàd','fighting fish']].map(([id,th,rom,en])=>({id,th,rom,en}));
+const PTCOLS=[['#c8321f','สีแดง','sěe-daeng','red'],['#e8792b','สีส้ม','sěe-sôm','orange'],['#f2bd2c','สีเหลือง','sěe-lǔeang','yellow'],['#4f9a48','สีเขียว','sěe-kǐaw','green'],['#1f7f7a','สีเขียวเข้ม','sěe-kǐaw kêm','dark green'],['#5fb4dc','สีฟ้า','sěe-fáa','light blue'],['#2a4f9e','สีน้ำเงิน','sěe-nám-ngoen','dark blue'],
+ ['#74479c','สีม่วง','sěe-mûang','purple'],['#e58aa9','สีชมพู','sěe-chom-puu','pink'],['#8a5630','สีน้ำตาล','sěe-nám-dtaan','brown'],['#8b8b88','สีเทา','sěe-tao','grey'],['#2c2a30','สีดำ','sěe-dam','black'],['#fffdf6','สีขาว','sěe-kǎaw','white'],['','','','clean water']];
+const PTTOOLS=[['fill','Fill',0],['fine','Fine',.009],['medium','Medium',.024],['broad','Broad',.06],['wide','Wide',.13]],PTSTRONG=[0,.3,.48,.66,.82,.96];
+const ptRow=id=>S.x['paint.'+id], ptPic=()=>ptRow(PTFRAME)?.d||'pic-sail', ptOf=id=>id===PTFRAME?ptPic():id, ptWare=id=>HOMEWARE.find(h=>h.id===id);
+const ptDone=id=>!!ptRow(ptOf(id))?.p;
+// Which drawing stands in for the usual picture, if any: {id, key}
+const ptLook=id=>{const o=ptOf(id),p=ptRow(o)?.p||'';return p||o!==id&&o!=='pic-sail'?{id:o,p,key:`${o} ${p?ptRow(o).t:0}`}:null};
+let ptKept={};try{ptKept=JSON.parse(localStorage.getItem(PTKEY))||{}}catch{}
+const ptJobs=new Set();
+ownArt=id=>{if(!S.own[id])return '';const l=ptLook(id);if(!l)return '';const k=ptKept[id];if(k?.key===l.key)return k.url;ptMake(id);return k?.url||''};
+// Draws a painting at the size of the picture it stands in for
+const ptShot=(E,id)=>{const [w,h]=PIC[id],c=Object.assign(document.createElement('canvas'),{width:Math.round(w*1.5),height:Math.round(h*1.5)}),g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(E.show(),0,0,c.width,c.height);const u=c.toDataURL('image/webp',.88);c.width=c.height=0;return u};
+// Your progress is saved in the same place and matters more, so drawings never take much of it. Any left out are drawn again next time.
+function ptStore(){const out={};let n=0;for(const [k,v] of Object.entries(ptKept).reverse())if((n+=v.url.length)<15e5)out[k]=v;else n-=v.url.length;try{localStorage.setItem(PTKEY,JSON.stringify(out))}catch{try{localStorage.removeItem(PTKEY)}catch{}}}
+function ptKeepShot(id,key,url){const was=ptKept[id]?.url;delete ptKept[id];ptKept[id]={key,url};ptStore();
+ const old=[was,SPRITE[id],BLANK+'#'+id,`art/${id}.webp`];for(const el of document.querySelectorAll('image'))if(old.includes(el.getAttribute('href')))el.setAttribute('href',url)}
+let ptLine=Promise.resolve();
+function ptMake(id){if(ptJobs.has(id))return;ptJobs.add(id);ptLine=ptLine.then(async()=>{let E;try{await more();const l=S.own[id]&&ptLook(id);if(!l||ptKept[id]?.key===l.key)return;E=await easelFor(l.id);E.ops=l.p?ptRead(l.p):[['o']];E.replay();if(ptLook(id)?.key===l.key)ptKeepShot(id,l.key,ptShot(E,id))}catch{}finally{E?.done();ptJobs.delete(id)}})}
+
+/* It's yours: paint it, or have it in the colours it comes in. Nothing goes into your home until you've said which. */
+let ptGot=null; // {h, news: what the story said about buying it}
+const ptName=h=>h.id===PTFRAME?'picture':wareName(h.id);
+const ptPicks=on=>`<div class="ptpics" role="group" aria-label="Which picture">${PTPICS.map(p=>`<button data-act="pt-pic" data-id="${p.id}" aria-pressed="${p.id===on}"><canvas width="132" height="92" data-ink="${p.id}" aria-hidden="true"></canvas><b>${p.rom}</b><small>${p.en}</small></button>`).join('')}</div>`;
+const ptNearPic=()=>{const b=$('.ptpics [aria-pressed=true]');if(b)b.parentNode.scrollLeft=b.offsetLeft-b.parentNode.offsetLeft-(b.parentNode.clientWidth-b.offsetWidth)/2};
+const ptInks=()=>more().then(()=>Promise.all([...document.querySelectorAll('canvas[data-ink]')].map(c=>ptInk(c,c.dataset.ink)))).catch(()=>{});
+function ptYours(h,lead,news){ptGot={h,news};const w=BY[h.id],pics=h.id===PTFRAME;
+ sheet('yours','It’s yours',`<div class="ptword"><p class="ans">${hy(w)}</p>${spk(w.th)}<p class="note">${esc(w.en)}, counted with <b>${esc(h.cl[0].rom)}</b></p></div><p class="lead">${lead}</p>${pics?`<p class="ask">Choose your picture</p>${ptPicks(ptPic())}`:''}
+ <div class="ptways${pics?' low':''}"><button data-act="pt-open" data-id="${h.id}"><canvas width="300" height="230" data-ink="${ptOf(h.id)}" aria-hidden="true"></canvas><b>Paint it yourself</b><small>Any colours you like</small></button><button data-act="pt-plain"><span class="ptplain">${thumb(h.id)}</span><b>Use default colouring</b><small>Straight into your home</small></button></div>${news?`<p class="qnews" role="status">${news}</p>`:''}`);ptInks();if(pics){ptPlainPic();ptNearPic()}}
+// The picture in its own colours, whichever outline is chosen
+async function ptPlainPic(){const id=ptPic(),box=$('.ptplain');if(!box)return;if(id==='pic-sail'){const [w,h]=PIC[PTFRAME];box.innerHTML=`<svg class="thumb" viewBox="0 0 ${w} ${h}" aria-hidden="true"><image href="${SPRITE[PTFRAME]||artOf(PTFRAME)}" width="${w}" height="${h}"/></svg>`;return}
+ let E;try{await more();E=await easelFor(id);if(ptPic()!==id||!box.isConnected)return;E.ops=[['o']];E.replay();box.innerHTML=`<img alt="" src="${ptShot(E,PTFRAME)}">`}catch{}finally{E?.done()}}
+function ptHung(h){const news=ptGot?.news;ptGot=null;render();const p=h.id===PTFRAME&&PTPICS.find(p=>p.id===ptPic());
+ sheet('yours-in','In your home',`<div class="card">${thumb(h.id)}<p class="ans">${p?p.rom:hy(BY[h.id])}</p>${spk(p?p.th:BY[h.id].th)}<p class="note">${p?`${p.en}, on your wall`:esc(BY[h.id].en)}</p>${p?unsure(p):''}</div><p class="lead">It’s ${esc(roomOf(h))} now. You can repaint it from the shop whenever you like.</p><button class="go" data-act="see-it" data-id="${h.id}">See it ${esc(roomOf(h))}</button>${news?'<button class="soft wide" data-act="story">Back to the story</button>':''}<button class="soft wide" data-act="shop">Back to the shop</button>`)}
+
+/* The painting screen */
+let ptOn=null;const ptMe={tool:'fill',colour:PTCOLS[0][0],mix:4,lock:true,mine:[],heard:new Set()};
+const ptEmpty=()=>!ptOn.E.ops.length||ptOn.E.ops.at(-1)[0]==='c';
+// What to save: only what still shows. Just the colours it came in is the same as not painting it.
+const ptSaves=ops=>{let i=ops.length;while(i>0&&!/^[co]$/.test(ops[i-1][0]))i--;const l=ops.slice(Math.max(0,i-1));if(l[0]?.[0]==='c')l.shift();return !l.length||l.length===1&&l[0][0]==='o'?'':ptText(l)};
+function ptWrite(online){if(!ptOn?.E)return;clearTimeout(ptOn.wait);const p=ptSaves(ptOn.E.ops);if(p===(ptRow(ptOn.o)?.p||''))return;S.x['paint.'+ptOn.o]={t:now(),p};online?save():putLocal()}
+const ptHang=d=>{if((ptRow(PTFRAME)?.d||'pic-sail')!==d)S.x['paint.'+PTFRAME]={t:now(),d}};
+// Leaving by any way at all keeps what you have done
+function ptLeave(){if(!ptOn)return;const me=ptOn;if(me.E){if(me.changed){ptWrite(1);const l=ptLook(me.h.id);if(l)ptKeepShot(me.h.id,l.key,ptShot(me.E,me.h.id))}me.E.done()}me.size?.disconnect();ptOn=null;save();render()}
+async function ptOpen(id){const h=ptWare(id);if(!h||!S.own[id])return;if(ptOn)ptLeave();const o=ptOf(id),me=ptOn={h,o,z:1,px:0,py:0,fit:1,kx:null,fingers:new Map()};
+ const pics=id===PTFRAME;sheet('paint',`Paint your ${ptName(h)}`,`<div class="ptbox${pics?' pics':''}">${pics?ptPicks(o):''}<section class="easel" aria-label="Your painting"><div class="ptstage" data-tool="${ptMe.tool}"><canvas class="ptview" tabindex="0" role="img" aria-label="Your ${esc(ptName(h))} to paint. Arrow keys move, Enter paints."></canvas><div class="pthome" hidden></div><i class="pttip"></i></div>
+ <div class="ptsay"><p role="status">Getting your paints out…</p><button class="link" data-act="pt-home" aria-pressed="false">See it at home</button></div>
+ <div class="ptrow"><button class="soft" data-act="pt-undo">Undo</button><button class="soft sq" data-act="pt-zoom" data-k="0.625" aria-label="Zoom out">−</button><button class="soft sq" data-act="pt-zoom" data-k="1.6" aria-label="Zoom in">+</button><button class="yes" data-act="pt-finish">Finished</button></div></section>
+ <aside aria-label="Paints and brushes"><div class="pttools" role="group" aria-label="Paint with"></div><div><div class="ptpans" role="group" aria-label="Colours"></div><label class="ptany"><input type="color" value="${/^#/.test(ptMe.colour)?ptMe.colour:'#c86fa8'}">Any other colour</label></div>
+ <label class="ptmix"><span>More water</span><input type="range" min="1" max="5" step="1" value="${ptMe.mix}" aria-label="How strong the paint is"><span>More paint</span></label>
+ <div class="ptrow"><button class="soft" data-act="pt-clear">Start again</button><button class="soft" data-act="pt-default">Use default colouring</button></div>
+ <label class="set"><input type="checkbox" class="ptlock" ${ptMe.lock?'checked':''}> Keep the brush inside one part</label><p class="hint ptfeel"></p></aside></div>`);
+ ptInks();ptTools();ptPans();ptWire(me);ptNearPic();
+ try{await more();const E=await easelFor(o);if(ptOn!==me)return E.done();me.E=E;const p=ptRow(o)?.p;E.ops=p?ptRead(p):ptGot?.h===h?[]:[['o']];E.replay();ptPaint();ptPlace();ptWords()}
+ catch{if(ptOn===me)$('.ptsay p').innerHTML='The outline didn’t load. <button class="link" data-act="pt-open" data-id="'+id+'">Try again</button>'}}
+const ptSay=h=>{const e=$('.ptsay p');if(e)e.innerHTML=`<span>${h.replace(/<button class="spk[\s\S]*$/,'')}</span>${h.match(/<button class="spk[\s\S]*$/)?.[0]||''}`};
+const ptColour=()=>{const c=PTCOLS.find(x=>x[0]===ptMe.colour);return !ptMe.colour?'Clean water takes paint off.':c?`<b>${c[2]}</b>, ${c[3]} ${spk(c[1])}`:'Your own colour'};
+const ptWords=()=>ptSay(`${ptMe.tool==='fill'?'Tap a part to fill it.':'Draw to paint.'} ${ptColour()}`);
+function ptPaint(){const {E}=ptOn,v=$('.ptview'),g=v.getContext('2d');if(v.width!==E.w||v.height!==E.h){v.width=E.w;v.height=E.h}g.clearRect(0,0,E.w,E.h);g.drawImage(E.show(),0,0);$('[data-act=pt-undo]').disabled=!E.ops.length;const b=$('[data-act=pt-finish]');b.textContent=ptEmpty()?'Use default colouring':'Finished'}
+function ptPlace(){const s=$('.ptstage'),v=$('.ptview'),{E}=ptOn,W=s.clientWidth,H=s.clientHeight;ptOn.fit=Math.min(W/E.w,H/E.h);const w=E.w*ptOn.fit*ptOn.z,h=E.h*ptOn.fit*ptOn.z,hold=(p,s,S)=>s<=S?(S-s)/2:Math.min(0,Math.max(S-s,p));ptOn.px=hold(ptOn.px,w,W);ptOn.py=hold(ptOn.py,h,H);
+ Object.assign(v.style,{width:E.w*ptOn.fit+'px',height:E.h*ptOn.fit+'px',transform:`translate(${ptOn.px}px,${ptOn.py}px) scale(${ptOn.z})`});const [a,b]=document.querySelectorAll('[data-act=pt-zoom]');a.disabled=ptOn.z<=1;b.disabled=ptOn.z>=5}
+function ptZoom(n,x,y){const s=$('.ptstage');x??=s.clientWidth/2;y??=s.clientHeight/2;n=Math.max(1,Math.min(5,n));ptOn.px=x-(x-pt.px)*n/ptOn.z;ptOn.py=y-(y-pt.py)*n/ptOn.z;ptOn.z=n;ptPlace()}
+// The room it lives in, with the painting as it is now
+function ptHome(on){ptOn.home=on;const el=$('.pthome'),b=$('[data-act=pt-home]');el.hidden=!on;$('.ptview').style.visibility=on?'hidden':'';b.textContent=on?'Back to painting':'See it at home';b.setAttribute('aria-pressed',on);$('.pttip').style.display='none';if(!on)return ptWords();
+ const {h}=ptOn,[x,y]=h.at,[w,H,ax,ay]=PIC[h.id],k=.5,s=$('.ptstage'),vw=460,vh=vw*s.clientHeight/s.clientWidth,X=Math.max(0,Math.min(1000-vw,x-ax*k+w*k/2-vw/2)),Y=Math.max(0,Math.min(560-vh,y-ay*k+H*k/2-vh/2)),own=`<image href="${ptShot(ptOn.E,h.id)}" x="${-ax*k}" y="${-ay*k}" width="${w*k}" height="${H*k}"/>`;
+ el.innerHTML=`<svg viewBox="${X} ${Y} ${vw} ${vh}" role="img" aria-label="Your ${esc(ptName(h))} at home"><image href="art/${artAs(h.room)}-${isNight()?'night':'day'}.webp" width="1000" height="560"/>${thingsIn(h.room).map(([i,a,b])=>`<g transform="translate(${a} ${b})">${i===h.id?own:PARTS[h.room]?.[i]?.()||pic(i)}</g>`).join('')}</svg>`;ptSay(`Your <b>${esc(BY[h.id].rom)}</b> ${esc(roomOf(h))}.`)}
+function ptAdd(op){const {E}=ptOn;E.add(op);if(ptText(E.ops).length>PTFULL&&!/[co]/.test(op[0])){E.undo();ptPaint();ptSay('That’s all the paint this one can hold. Undo a little, or start again.');return false}ptChanged();return true}
+function ptChanged(){ptOn.changed=1;ptPaint();clearTimeout(ptOn.wait);ptOn.wait=setTimeout(()=>ptWrite(),1200)}
+// A tap that lands on a line or just outside still finds the nearest part
+function ptNear(x,y){for(let r=0;r<16/(ptOn.fit*ptOn.z);r+=3)for(let a=0;a<6.3;a+=r?.8:7){const p=ptOn.E.part(x+r*Math.cos(a),y+r*Math.sin(a));if(p)return p}return 0}
+const ptFill=(x,y)=>{const p=ptNear(x,y);if(p&&ptAdd(['f',p,ptMe.colour,PTSTRONG[ptMe.mix]]))ptSay(ptColour())};
+const ptSize=()=>PTTOOLS.find(t=>t[0]===ptMe.tool)[2]*Math.max(ptOn.E.w,ptOn.E.h)/ptOn.z;
+const PTFEEL={'':'The brush follows your speed: slow is wide and dark, quick is thin and dry.',pressure:'The brush follows how hard you press.',force:'The brush follows how hard you press.',fingertip:'The brush follows how flat your fingertip is.'};
+/* How hard is the brush pressed? A pen says so. Some phones do, as force or as a bigger fingertip, and so does a Mac trackpad in Safari.
+   A number that never changes tells us nothing, so a reading only counts once it has moved. Otherwise it comes from speed: slow is heavy, quick is light. */
+const ptFelt={force:0,by:'',lo:{},hi:{}};
+function ptReading(e){for(const [k,v] of [['pressure',e.pressure],['force',ptFelt.force],['fingertip',e.pointerType==='touch'?Math.max(e.width,e.height):0]]){if(!(v>0))continue;const id=e.pointerType+k,lo=ptFelt.lo[id]=Math.min(ptFelt.lo[id]??v,v),hi=ptFelt.hi[id]=Math.max(ptFelt.hi[id]??v,v);
+  if(hi-lo<(k==='fingertip'?6:.06))continue;ptFelt.by=k;return k==='pressure'&&e.pointerType==='pen'?Math.min(1,v*1.25):(v-lo)/(hi-lo)}return null}
+function ptPress(e){const st=ptOn.st,real=ptReading(e),dt=Math.max(1,e.timeStamp-st.t),far=Math.hypot(e.clientX-st.cx,e.clientY-st.cy);st.t=e.timeStamp;st.cx=e.clientX;st.cy=e.clientY;
+ st.v+=(far/dt-st.v)*Math.min(1,dt/45);const speed=1.02/(1+(st.v/.75)**1.3),want=Math.max(.06,Math.min(1,real==null?speed:real*.75+speed*.25));return st.p+=(want-st.p)*Math.min(1,dt/55+.06)}
+function ptStep(x,y,p){const st=ptOn.st;if(ptMe.lock&&!st.part)st.part=ptOn.E.part(x,y);const l=st.pts,n=l.length,v=Math.round(p*100);x=Math.max(0,Math.min(ptOn.E.w,x));y=Math.max(0,Math.min(ptOn.E.h,y));
+ if(n&&Math.hypot(x-l[n-3],y-l[n-2])<Math.max(1.5,st.size*.1)){if(v>l[n-1])l[n-1]=v;return}l.push(Math.round(x),Math.round(y),v)} // resting in one place lets more paint out
+// Lifting off while still moving leaves a tapered end
+function ptTaper(){const {pts:l,v,size}=ptOn.st,n=l.length/3;if(n<4||v<.12)return;let d=0;const reach=size*Math.min(1.6,.5+v*1.2);for(let i=n-1;i>0&&d<reach;i--){l[i*3+2]=Math.round(l[i*3+2]*Math.min(1,.1+d/reach));d+=Math.hypot(l[i*3]-l[i*3-3],l[i*3+1]-l[i*3-2])}}
+function ptWire(me){const s=$('.ptstage'),v=$('.ptview'),tip=$('.pttip'),F=me.fingers,q=s=>$('.ptbox '+s),spot=e=>{const r=v.getBoundingClientRect();return [(e.clientX-r.left)*me.E.w/r.width,(e.clientY-r.top)*me.E.h/r.height]},op=()=>['b',me.st.part,ptMe.colour,PTSTRONG[ptMe.mix],+me.st.size.toFixed(1),me.st.pts];let pan=null,frame=0;const live=()=>ptOn===me&&me.E&&!me.home;
+ const ring=(x,y,min)=>{const d=Math.max(min,ptSize()*me.fit*me.z);Object.assign(tip.style,{display:'block',width:d+'px',height:d+'px',transform:`translate(${x-d/2}px,${y-d/2}px)`})},show=e=>{if(!live()||ptMe.tool==='fill'||e.pointerType==='touch'&&!me.st)return tip.style.display='none';const r=s.getBoundingClientRect();ring(e.clientX-r.left,e.clientY-r.top,6)},drop=()=>{if(me.st){me.E.trial();me.st=null;ptPaint()}};
+ const force=e=>{ptFelt.force=e.touches[0]?.force||0};s.addEventListener('touchstart',force,{passive:true});s.addEventListener('touchmove',force,{passive:true});s.addEventListener('webkitmouseforcewillbegin',e=>e.preventDefault());s.addEventListener('webkitmouseforcechanged',e=>{ptFelt.force=Math.max(0,(e.webkitForce||0)-1)/2});
+ s.addEventListener('pointerdown',e=>{if(!live()||e.button)return;s.setPointerCapture(e.pointerId);F.set(e.pointerId,[e.clientX,e.clientY]);e.preventDefault();v.focus({preventScroll:true});
+  if(F.size===2){drop();const [a,b]=[...F.values()];pan={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,z:me.z,m:[(a[0]+b[0])/2,(a[1]+b[1])/2],two:1};return}
+  if(ptMe.tool==='fill'){pan={at:[e.clientX,e.clientY],px:me.px,py:me.py};return}
+  const [x,y]=spot(e);me.E.hold();me.st={part:0,size:ptSize(),pts:[],id:e.pointerId,t:e.timeStamp,cx:e.clientX,cy:e.clientY,v:.3,p:.45};ptStep(x,y,.45);me.E.trial(op());ptPaint();show(e)});
+ s.addEventListener('pointermove',e=>{if(!live())return;show(e);if(!F.has(e.pointerId))return;F.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pan?.two){if(F.size<2)return;const [a,b]=[...F.values()],r=s.getBoundingClientRect(),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];me.px+=m[0]-pan.m[0];me.py+=m[1]-pan.m[1];pan.m=m;return ptZoom(pan.z*Math.hypot(a[0]-b[0],a[1]-b[1])/pan.d,m[0]-r.left,m[1]-r.top)}
+  if(pan){const dx=e.clientX-pan.at[0],dy=e.clientY-pan.at[1];if(Math.hypot(dx,dy)>9)pan.moved=1;if(pan.moved&&me.z>1){me.px=pan.px+dx;me.py=pan.py+dy;ptPlace()}return}
+  if(me.st?.id!==e.pointerId)return;const l=e.getCoalescedEvents?.();for(const k of l?.length?l:[e])ptStep(...spot(k),ptPress(k));frame||=requestAnimationFrame(()=>{frame=0;if(ptOn===me&&me.st){me.E.trial(op());ptPaint()}})});
+ const lift=e=>{if(!F.delete(e.pointerId)||ptOn!==me||!me.E)return;if(e.type==='pointercancel'){drop();pan=null;return}if(pan){const p=pan;if(!F.size)pan=null;if(!p.two&&!p.moved&&live())ptFill(...spot(e));return}
+  const st=me.st;if(st?.id!==e.pointerId)return;if(st.pts.length===3)st.pts[2]=Math.max(80,st.pts[2]);else ptTaper();st.pts=ptThin(st.pts,st.size);const o=op();me.E.trial();me.st=null;if(ptMe.lock&&!o[1])return ptPaint();if(ptAdd(o))ptSay(ptColour());q('.ptfeel').textContent=PTFEEL[ptFelt.by]};
+ s.addEventListener('pointerup',lift);s.addEventListener('pointercancel',lift);s.addEventListener('pointerleave',()=>tip.style.display='none');
+ s.addEventListener('wheel',e=>{if(!live())return;const r=s.getBoundingClientRect();if(e.ctrlKey){e.preventDefault();ptZoom(me.z*Math.exp(-e.deltaY*.01),e.clientX-r.left,e.clientY-r.top)}else if(me.z>1){e.preventDefault();me.px-=e.deltaX;me.py-=e.deltaY;ptPlace()}},{passive:false});
+ // By keyboard: arrows move a ring, Enter fills or leaves a dab
+ v.addEventListener('keydown',e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!live()||!m&&!/^( |Enter)$/.test(e.key))return;e.preventDefault();const {E}=me,k=Math.max(E.w,E.h)/(e.shiftKey?100:30);if(me.kx==null){me.kx=E.w/2;me.ky=E.h/2}
+  if(m){me.kx=Math.max(0,Math.min(E.w-1,me.kx+m[0]*k));me.ky=Math.max(0,Math.min(E.h-1,me.ky+m[1]*k))}else if(ptMe.tool==='fill')ptFill(me.kx,me.ky);else{const p=ptNear(me.kx,me.ky);if(p&&ptAdd(['b',ptMe.lock?p:0,ptMe.colour,PTSTRONG[ptMe.mix],+ptSize().toFixed(1),[Math.round(me.kx),Math.round(me.ky),85]]))ptSay(ptColour())}
+  ring(me.px+me.kx*me.fit*me.z,me.py+me.ky*me.fit*me.z,16)});v.addEventListener('blur',()=>tip.style.display='none');
+ q('').addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='z'){e.preventDefault();EXTRA['pt-undo']()}});
+ q('.ptany input').addEventListener('input',e=>{ptMe.colour=e.target.value;for(const b of document.querySelectorAll('.ptpans button'))b.setAttribute('aria-pressed',false)});q('.ptany input').addEventListener('change',e=>{const c=e.target.value;ptMe.mine=[...ptMe.mine.filter(x=>x!==c),c].slice(-7);ptMe.colour=c;ptPans();if(live())ptWords()});
+ q('.ptmix input').addEventListener('input',e=>{ptMe.mix=+e.target.value});q('.ptlock').addEventListener('change',e=>{ptMe.lock=e.target.checked});q('.ptfeel').textContent=PTFEEL[ptFelt.by];
+ me.size=new ResizeObserver(()=>{if(ptOn===me&&me.E)me.home?ptHome(true):ptPlace()});me.size.observe(s)}
+const PTDROP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C8 9 6 12 6 15a6 6 0 0 0 12 0c0-3-2-6-6-12Z" fill="#7cc0d6" stroke="#2a6f86" stroke-width="1.6"/></svg>',PTPOUR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 12 4l8 8-8 8Z" fill="#fff" stroke="#3b231d" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 12h14l-7 7Z" fill="#b93a2a"/><path d="M21 14c-1.500 2.200-2 3-2 4a2 2 0 0 0 4 0c0-1-.5-1.800-2-4Z" fill="#b93a2a"/></svg>';
+function ptPans(){$('.ptpans').innerHTML=[...PTCOLS,...ptMe.mine.map(c=>[c,'','','your colour '+c])].map(([c,,rom,en])=>`<button class="${c?'':'water'}" ${c?`style="--c:${c}"`:''} data-act="pt-colour" data-c="${c}" aria-pressed="${ptMe.colour===c}" aria-label="${rom?rom+', ':''}${en}">${c?'':PTDROP}</button>`).join('')}
+function ptTools(){$('.ptstage').dataset.tool=ptMe.tool;$('.pttools').innerHTML=PTTOOLS.map(([id,n],i)=>`<button data-act="pt-tool" data-t="${id}" aria-pressed="${ptMe.tool===id}">${i?`<i style="--d:${[0,5,12,22,34][i]}px"></i>`:PTPOUR}<span>${n}</span></button>`).join('')}
+Object.assign(EXTRA,{'pt-open':b=>ptOpen(b.dataset.id),
+ 'pt-plain':()=>{const h=ptGot?.h;if(h)ptHung(h)},
+ 'pt-pic':b=>{const id=b.dataset.id;if(ptOn){if(ptOn.o===id)return;const {h}=ptOn;ptLeave();ptHang(id);save();ptOpen(h.id).then(()=>$(`.ptpics [data-id=${id}]`)?.focus({preventScroll:true}))}
+  else{ptHang(id);save();for(const x of document.querySelectorAll('.ptpics button'))x.setAttribute('aria-pressed',x===b);const c=$('.ptways canvas');c.dataset.ink=id;ptInk(c,id).catch(()=>{});ptPlainPic()}say(PTPICS.find(p=>p.id===id).th)},
+ 'pt-tool':b=>{ptMe.tool=b.dataset.t;ptTools();$(`.pttools [data-t=${ptMe.tool}]`).focus({preventScroll:true});if(ptOn.home)ptHome(false);else ptWords()},
+ // The first time you pick up a colour, you hear what it is
+ 'pt-colour':b=>{const c=ptMe.colour=b.dataset.c,w=PTCOLS.find(x=>x[0]===c);ptPans();$(`.ptpans [data-c="${c}"]`)?.focus({preventScroll:true});if(ptOn.home)ptHome(false);else ptWords();if(w?.[1]&&!ptMe.heard.has(c)){ptMe.heard.add(c);say(w[1])}},
+ 'pt-undo':()=>{if(!ptOn?.E)return;if(ptOn.home)ptHome(false);if(ptOn.E.undo())ptChanged()},'pt-zoom':b=>ptOn?.E&&!ptOn.home&&ptZoom(ptOn.z*b.dataset.k),'pt-home':()=>ptOn?.E&&ptHome(!ptOn.home),
+ 'pt-clear':()=>{if(!ptOn?.E)return;if(ptOn.home)ptHome(false);if(ptAdd(['c']))ptSay('A clean start. Undo brings your painting back.')},'pt-default':()=>{if(!ptOn?.E)return;if(ptOn.home)ptHome(false);if(ptAdd(['o']))ptSay('The colours it comes in. Undo brings your painting back.')},
+ 'pt-finish':()=>{if(!ptOn)return;const {h}=ptOn;ptLeave();ptHung(h)}});
+$('#sheet').addEventListener('close',()=>{if($('#sheet').open)return;ptLeave();ptGot=null});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&ptOn?.changed)ptWrite(1)});
 /* ---------- events ---------- */
 const setS=(k,v)=>{S.set={...S.set,[k]:v,t:now()};save()};
 const ACT={close:closeSheet,speak:b=>say(b.dataset.t),say:b=>item(b.dataset.id),reveal:b=>{b.hidden=true;$('.ans').hidden=false},

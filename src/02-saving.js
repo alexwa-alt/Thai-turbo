@@ -30,7 +30,7 @@ function earn(n){joinTabs();S.earn+=n;const i='coins.'+device();S.x[i]={n:(S.x[i
 function spend(id,n){joinTabs();S.spent+=n;const p=S.x['coins.paid'];S.x['coins.paid']={by:{...p?.by,[id]:n},t:now()}}
 function merge(a,b){const o=blank();if(!a)return b;if(!b)return a;
  for(const k of ['cards','sort','gr','fixes','tutor','mine','talks'])for(const i of new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})])){const x=a[k]?.[i],y=b[k]?.[i];if(x||y)o[k][i]=!x?y:!y?x:mergeOne(k,x,y)}
- for(const i of new Set([...Object.keys(a.x||{}),...Object.keys(b.x||{})]))o.x[i]=i.startsWith('own.')?wholeRow(a.x?.[i],b.x?.[i]):mergeX(a.x?.[i],b.x?.[i]);
+ for(const i of new Set([...Object.keys(a.x||{}),...Object.keys(b.x||{})]))o.x[i]=/^(own|paint)\./.test(i)?wholeRow(a.x?.[i],b.x?.[i]):mergeX(a.x?.[i],b.x?.[i]);
  for(const s of [a,b])for(const i in s.seen||{}){o.seen[i]??={};for(const p in s.seen[i])o.seen[i][p]=Math.max(o.seen[i][p]||0,s.seen[i][p])}
  for(const k of ['intro','own'])for(const s of [a,b])for(const i in s[k]||{})o[k][i]=Math.min(o[k][i]||Infinity,s[k][i]);
  for(const s of [a,b])for(const d in s.days||{}){o.days[d]??={};for(const n in s.days[d])o.days[d][n]=Math.max(o.days[d][n]||0,s.days[d][n])}
@@ -59,13 +59,15 @@ const unwire=d=>{const cards={...d.cards};for(const k in d.kc||{}){const [t,due,
 // Someone who has met every word would still pass the limit, so a big save is squeezed into one text, z.
 const BIG=2e5, squeeze=async w=>{const j=JSON.stringify(w);if(new Blob([j]).size<BIG)return w;try{return {v:1,z:b64(await zip(j,CompressionStream))}}catch{return w}};
 const unsqueeze=async z=>JSON.parse(new TextDecoder().decode(await zip(Uint8Array.from(atob(z),c=>c.charCodeAt(0)),DecompressionStream)));
+// If paintings are what makes it too big, the biggest stay in this browser only.
+const fitting=async s=>{let w=await squeeze(s);const l=Object.keys(s.x).filter(k=>k.startsWith('paint.')&&s.x[k].p).sort((a,b)=>s.x[a].p.length-s.x[b].p.length);while(l.length&&new Blob([JSON.stringify(w)]).size>24e4){delete s.x[l.pop()];w=await squeeze(s)}return w};
 // The same facts may come back with their parts in another order. That is no difference.
 const flat=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.entries(x).sort(([a],[b])=>a<b?-1:a>b?1:0)):x);
 let sent='', wait=15000;
 const saveIn=ms=>{clearTimeout(timer);timer=setTimeout(push,ms)};
 function save(){if(!putLocal()&&!remoteRead){syncNote='This browser isn’t letting the game save. Copy your progress from the Menu before you close it.';paintSync()}dirty=true;saveIn(1200)}
 async function push(){if(!ref||!remoteRead||saving||!dirty&&!owed)return;saving=true;dirty=owed=false;let again=0;
- try{const w=await squeeze(wire(S));sent=flat(w);await ref.set(w);syncNote='Saved to your Claude account';wait=15000;again=300}
+ try{const w=await fitting(wire(S));sent=flat(w);await ref.set(w);syncNote='Saved to your Claude account';wait=15000;again=300}
  catch(e){dirty=true;if(/^(invalid_argument|quota_exceeded|revoked|not_granted|capability_)/.test(e?.code))syncNote='Your progress is saved in this browser only. This account can’t save online here.'; // trying again by itself wouldn't help
   else{syncNote='Couldn’t save online just now. Your progress is safe on this device.';again=wait;wait=Math.min(wait*2,3e5)}}
  saving=false;paintSync();if(dirty&&again)saveIn(again)}

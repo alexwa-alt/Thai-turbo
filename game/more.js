@@ -5531,6 +5531,40 @@ bplae|แปล|translate; (bplae wâa = it means)
 kâe-née|แค่นี้|just this; that’s all
 bâan-gòed|บ้านเกิด|home town
 têe-nân|ที่นั่น|there`);
+// Outlines you can paint. MADE BY art/outlines.py. id: [sheet, x, y, width, height, the colour each part comes in]
+MORE.outlines={
+ 'buarodnaam':["hlaundry",0,560,560,406,["#1f5a4a","#3f9a45","#f4b51e","#3f9a45","#1f5a4a","#f4b51e","#fff"]],
+ 'dtagraapaa':["hbath",413,0,473,560,["#d9a066","#8c5427","#8edcf0","#ef9fb4","#a87345"]],
+ 'dtuggadtaa':["hbed",0,0,451,560,["#a87345","#a87345","#c98a2f","#a87345","#a87345","#a87345","#a87345","#c98a2f","#f8ecd0","#d8322f"]],
+ 'dtuubplaa':["hliving",695,0,560,356,["#8edcf0","#e8cf9a","#3f9a45","#e0832f","#d8322f","#fff","#fff","#33383f"]],
+ 'dtuujodmaai':["hdoor",0,560,560,552,["#d8322f","#8f281d","#33383f","#fff","#f8ecd0","#f4b51e"]],
+ 'gaewgaafae':["hkitchen",0,1085,560,490,["#d8322f","#d8322f","#f8ecd0","#73402a","#f4b51e","#fff","#fff","#fff"]],
+ 'gaprao':["hlaundry",0,0,499,560,["#33383f","#3f9a45","#3f9a45","#4fae4a","#4fae4a","#4fae4a","#3f9a45","#3f9a45","#8a5fa8","#b5593c","#c9694a"]],
+ 'giitaa':["hliving",386,0,309,560,["#73402a","#5a2c1c","#f8ecd0","#f8ecd0","#f8ecd0","#f8ecd0","#d9a066","#33383f","#5a2c1c"]],
+ 'gluaymai':["hbath",0,560,519,560,["#a9623f","#3f9a45","#3f9a45","#c65fa0","#f4b51e","#c65fa0","#f4b51e","#c65fa0","#f4b51e","#c65fa0","#f4b51e","#c65fa0","#f4b51e","#c65fa0","#f4b51e"]],
+ 'grabpaodoentaang':["hdoor",822,0,388,560,["#5e6b75","#33383f","#33383f","#2f73ad","#1f4d80","#f4b51e","#fff","#ef9fb4"]],
+ 'gradinglom':["hlaundry",814,0,295,560,["#d8322f","#e0ae4a","#c9d3da","#c9d3da","#c9d3da","#c9d3da","#3f9a45"]],
+ 'hunyon':["hliving",0,560,560,271,["#5e6b75","#f8ecd0","#33383f","#3f9a45","#33383f"]],
+ 'kohmhua':["hbed",451,0,502,560,["#8c5427","#e0ae4a","#f4b51e","#d8322f","#fff"]],
+ 'krueangbpan':["hkitchen",478,0,560,538,["#a87345","#73402a","#73402a","#dff3f6","#ef9fb4","#33383f","#c9d3da","#d8322f","#33383f"]],
+ 'krueangchong':["hkitchen",0,560,560,525,["#a87345","#73402a","#73402a","#d8322f","#aeb7bf","#5e6b75","#33383f","#8c5427","#fff","#f4b51e","#f8ecd0"]],
+ 'krueangfohg':["hbed",953,0,270,560,["#fff","#5e6b75","#8edcf0","#3f9a45","#4fc1c6"]],
+ 'lampohng':["hliving",0,0,386,560,["#8c5427","#33383f","#8a8f98","#33383f","#8a8f98"]],
+ 'maewgwag':["hdoor",411,0,411,560,["#d8322f","#fff","#fff","#fff","#ef9fb4","#d8322f","#f4b51e","#f4b51e"]],
+ 'maidtiiyung':["hlaundry",499,0,315,560,["#33383f","#f4b51e","#33383f","#33383f","#d8322f","#f8ecd0","#d8322f"]],
+ 'maigrataang':["hkitchen",0,0,478,560,["#b5593c","#c9694a","#3f9a45","#3f9a45","#3f9a45","#3f9a45","#4fae4a"]],
+ 'mohnkaang':["hbed",0,560,560,221,["#8edcf0","#2f73ad","#fff","#2f73ad","#2f73ad"]],
+ 'mohtohd':["hkitchen",560,560,560,516,["#a87345","#73402a","#73402a","#33383f","#5e6b75","#f4b51e","#8edcf0","#4a4f58","#c9d3da"]],
+ 'pic-boat':["pictures",0,1260,900,630,["#e0ae4a","#bfe0e6","#f0b24a","#7fa88a","#5f9a7a","#5fa9b8","#a9623f","#e2a634","#2f7f7a","#d8597a","#f0b24a"]],
+ 'pic-elephant':["pictures",900,630,900,630,["#e0ae4a","#f6dcae","#e8792b","#8fb56a","#66727f","#7d8a99","#97a5b3","#b93a2a","#e2a634","#97a5b3","#e3b7b0","#fbf3de"]],
+ 'pic-fish':["pictures",900,1260,900,630,["#e0ae4a","#bfe3df","#e2c795","#5f9a4c","#d8597a","#e8792b","#74479c","#74479c","#2f6fae","#5fb4dc","#e2a634","#eefafa","#eefafa"]],
+ 'pic-lotus':["pictures",0,630,900,630,["#e0ae4a","#cfe6df","#6faab8","#5f9a4c","#5f9a4c","#f3b9c8","#f3b9c8","#ea94ad","#ea94ad","#f3b9c8","#e0708f","#e0708f","#f7d3dc","#7fae5a"]],
+ 'pic-sail':["pictures",900,0,900,630,["#e0ae4a","#f0a06a","#ffd76a","#3f7f8f","#2f73ad","#8c5427","#fff"]],
+ 'pic-stupa':["pictures",0,0,900,630,["#e0ae4a","#bfe0e6","#f0b24a","#8fb56a","#e2c27a","#e2c27a","#f3e6c8","#eadbb4","#e2a634","#c98a2f","#e2a634","#b93a2a"]],
+ 'pic-tuktuk':["pictures",0,1890,900,630,["#e0ae4a","#f6dcae","#d9a07a","#a9c3b4","#a89a8c","#2f73ad","#f4b51e","#d8322f","#cfe6ee","#f4b51e","#5b5148","#e9e2cc","#5b5148","#e9e2cc","#ffd76a"]],
+ 'promched':["hbath",519,560,560,166,["#d62f6b","#f9d3dc","#d62f6b","#d62f6b","#d62f6b","#ef9fb4"]],
+ 'puangmaalai':["hdoor",0,0,411,560,["#8c5427","#e0ae4a","#c65fa0","#fff","#fff","#c65fa0","#fff","#fff","#c65fa0","#fff","#fff","#c65fa0","#fff","#fff","#d8322f","#fff","#fff","#f4b51e"]],
+ 'tianhohm':["hbath",0,0,413,560,["#f9d3dc","#f8ecd0","#f4b51e","#fff"]]};
 // CONTENT ONLY. How sentences work: one short sentence with a gap, that you can say a lot with. They are listed in this order: move a block to change it.
 // lv: the speaking level it suits. The game offers the ones for your level first, after a chat. From level 3, three quick questions come first, and three right answers skip it. th, rom: the pattern, with … for the gap. what: what it does. rule: how to use it, in one line. ex: three lines that use it. key: the part that is the same in each.
 // swap: words that sound natural in it. Row: Thai|romanised|the whole sentence in English. id also names its review card, so never change one.
