@@ -18,17 +18,19 @@ async function say(t){const n=++sayN;stopMic();vcStop();leFile?.pause();const r=
 const hush=()=>{sayN++;vcStop();try{speechSynthesis.cancel()}catch{}try{tts?.stop().catch(()=>{})}catch{}};
 
 /* ---------- voice in ---------- */
-const SR=self.SpeechRecognition||self.webkitSpeechRecognition;let mic={on:false};
+let mic={on:false};
+const MIC_OFF=wd('Microphone access is off for this page. You can type instead.','Microphone access is off. You can turn it on in your phone’s settings, or type instead.');
 const canListen=()=>!!dict||!!SR;
 function stopMic(){if(!mic.on)return;try{mic.stop()}catch{}}
 function listen(into,btn,engine){ // must run straight from a click
  if(mic.on){stopMic();return}
+ if((engine||(dict?'claude':'device'))==='claude'&&!aiOk())return void askAI().then(()=>toast('Press the microphone again to speak.'),()=>{}); // what you say goes to the AI's makers too
  hush();if(into.readOnly&&into.value){into.value='';into.dispatchEvent(new Event('input',{bubbles:true}))} // a box you can't type in starts afresh each time
  const base=into.value?into.value.trim()+' ':'';let done='';const use=engine||(dict?'claude':'device');
  const end=msg=>{if(!mic.on)return;mic.on=false;mic.off?.forEach(f=>f());btn.classList.remove('rec');btn.setAttribute('aria-pressed','false');if(msg)toast(msg)};
  const show=t=>{into.value=(base+t).trim();into.dispatchEvent(new Event('input',{bubbles:true}))};
  mic={on:true};btn.classList.add('rec');btn.setAttribute('aria-pressed','true');
- const why=c=>({not_granted:'Microphone access is off for this page. You can type instead.','not-allowed':'Microphone access is off for this page. You can type instead.',unavailable:'Thai speech input isn’t available here. You can type instead.','language-not-supported':'Thai speech input isn’t available here. You can type instead.','no-speech':'I didn’t hear anything. Try again.'}[c]||(/^(stopped|viewer_stopped|dismissed|aborted|hidden)$/.test(c)?'':'Listening stopped. Try again, or type instead.'));
+ const why=c=>({not_granted:MIC_OFF,'not-allowed':MIC_OFF,unavailable:'Thai speech input isn’t available here. You can type instead.','language-not-supported':'Thai speech input isn’t available here. You can type instead.','no-speech':'I didn’t hear anything. Try again.'}[c]||(/^(stopped|viewer_stopped|dismissed|aborted|hidden)$/.test(c)?'':'Listening stopped. Try again, or type instead.'));
  if(use==='claude'){mic.stop=()=>dict.stop().catch(()=>{});
   mic.off=[dict.onPartial(e=>show(done+e.text)),dict.onFinal(e=>{done+=e.text;show(done)}),dict.onState(e=>{if(e.state==='idle')end(why(e.reason||'stopped'))})];
   dict.start({language:'th'}).catch(e=>{const other=e.code==='unavailable'&&SR&&!engine;if(other)dict=null;end(other?'That didn’t start. Press the microphone again to use your browser’s own listening.':why(e.code))})}

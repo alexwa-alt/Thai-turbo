@@ -74,12 +74,12 @@ async function gqSaid(){const me=gram,s=gqStep();if(!me||me.at!=='ask'||me.busy)
  const text=me.text=$('#try')?.value.trim()||'';if(!text){me.note='Say it or type it first. If you’re stuck, there’s help below.';return gqPaint()}
  const k=gqCheck(s,text);if(k==='ok')return gqRight(s);
  if(s.again&&gqCheck(s.again,text)==='ok'){me.log.push(['me',gqMe(gqStepBefore())],s.again.them);me.note=esc(s.again.note);me.text='';gqPaint();return say(s.again.them[1].th)}
- if(/order|wrong/.test(k)||!sample)return gqWrong(s,gqTip(s,k));
+ if(/order|wrong/.test(k)||!sample||aiNo())return gqWrong(s,gqTip(s,k));
  // the page isn't sure, so Claude has a look before anything is called wrong
  me.busy=1;const at=me.i,box=$('#try');if(box)box.readOnly=true;const b=$('[data-act=gq-said]'),a=$('#after');if(b)b.disabled=true;if(a)a.innerHTML='<p class="note">Having a closer look…</p>';
  let r=null;try{r=await sample.json(gqAsk(s,text),{cache:false,effort:'low'})}catch{}
  if(gram!==me||me.i!==at||me.at!=='ask')return;me.busy=0;if(screen!=='gq'||!$('#sheet').open)return;
- r?.ok===true?gqRight(s):gqWrong(s,r&&str(r.tip,160)?esc(str(r.tip,160)):gqTip(s,k))}
+ r?.ok===true?gqRight(s):gqWrong(s,r&&str(r.tip,160)?`${esc(str(r.tip,160))} ${flagBtn('A tip in a Grammar Quest',str(r.tip,160))}`:gqTip(s,k))}
 const gqStepBefore=()=>gqSteps()[gram.i-1];
 // The words this quest teaches stand out in a tip
 const gqKey=q=>new RegExp(`(?<![\\p{L}-])(${q.frame.join('|')})(?![\\p{L}\\p{M}-])`,'gu');

@@ -10,3 +10,6 @@ tests/new*.txt
 recordings/
 game/voices/
 art/work/outlines/
+# the app version, made by ./build.sh app, and who runs it
+build/
+store/details.json

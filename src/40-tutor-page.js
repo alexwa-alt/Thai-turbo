@@ -117,8 +117,8 @@ function ttAnswerList(){const l=ttAnswers(),m=ttLines();tt={l:l.map(x=>({rom:x.w
 
 /* a correction of Claude's that the player doesn't believe */
 // It leaves the reviews and becomes a question here. Undo, or a tutor who prefers Claude's version, brings it back.
-function notWrong(id){return !on('tutor')||!S.fixes[id]?'':`<div class="nw" data-id="${esc(id)}">${ttWrong(id)}</div>`}
-const ttWrong=id=>S.x['tutor.q.'+id]&&!S.x['tutor.q.'+id].gone?'<span class="hint">Out of your reviews. It’s now a question on the Check the Thai page.</span> <button class="link" data-act="tt-was">Undo</button>':'<button class="link" data-act="tt-was">That wasn’t wrong</button>';
+function notWrong(id){return !on('tutor')&&!APP_VERSION||!S.fixes[id]?'':`<div class="nw" data-id="${esc(id)}">${ttWrong(id)}</div>`}
+const ttWrong=id=>S.x['tutor.q.'+id]&&!S.x['tutor.q.'+id].gone?'<span class="hint">'+wd('Out of your reviews. It’s now a question on the Check the Thai page.','Out of your reviews.')+'</span> <button class="link" data-act="tt-was">Undo</button>':'<button class="link" data-act="tt-was">That wasn’t wrong</button>';
 function ttWas(b){const box=b.closest('.nw'),id=box.dataset.id,f=S.fixes[id],off=!S.x['tutor.q.'+id]||S.x['tutor.q.'+id].gone;if(!f)return;
  S.fixes[id]={...f,gone:off?1:0,t:now()};setKeep('tutor.q.'+id,off?{said:f.said||'',th:f.th,rom:f.rom,en:f.en,why:f.why||'',a:'',gone:0}:{gone:1});box.innerHTML=ttWrong(id);
  const a=box.closest('#after');if(a&&screen==='ses'){for(const e of a.children)if(e!==box&&!e.matches('.ex'))e.hidden=off;if(off)box.insertAdjacentHTML('beforeend','<button class="go" data-act="next">Next</button>')}box.querySelector('button').focus()}

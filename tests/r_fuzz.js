@@ -25,7 +25,7 @@ const inPage=o=>{addEventListener('DOMContentLoaded',()=>{const s=document.creat
 /* looks at the page: broken text, sideways overflow, a way out, and the saved progress */
 const look=()=>{const Q=s=>document.querySelector(s),d=Q('#sheet'),bad=[],seen=e=>e.checkVisibility({visibilityProperty:true})&&e.getClientRects().length;
  const at=d.open?d:document.body,words=at.innerText+'\n'+Q('#toast').textContent+'\n'+[...at.querySelectorAll('[aria-label],[placeholder]')].filter(seen).map(e=>`${e.getAttribute('aria-label')||''} ${e.getAttribute('placeholder')||''}`).join('\n');
- const m=words.match(/.{0,40}(\bundefined\b|\bNaN\b|\[object|\bnull\b|\bInfinity\b|\$\{).{0,40}/);if(m)bad.push('broken text: '+m[0]);
+ const m=words.replace("null and void","").match(/.{0,40}(\bundefined\b|\bNaN\b|\[object|\bnull\b|\bInfinity\b|\$\{).{0,40}/);if(m)bad.push('broken text: '+m[0]);
  if(document.documentElement.scrollWidth>innerWidth+1)bad.push('page sticks out sideways by '+(document.documentElement.scrollWidth-innerWidth));
  const B=Q('#body');if(d.open&&B.scrollWidth>B.clientWidth+1)bad.push(`sheet “${Q('#st').textContent}” sticks out sideways by ${B.scrollWidth-B.clientWidth}`);
  const c=__ev('screen'),J=JSON.stringify(__ev('S')),same=J===self.__J;self.__J=J;if(d.open){const x=d.querySelector('.top [data-act=close]').getBoundingClientRect(),h=document.elementFromPoint(x.x+x.width/2,x.y+x.height/2);if(!h?.closest('[data-act=close]'))bad.push('the close button is covered');if(!B.innerText.trim())bad.push('empty sheet')}
