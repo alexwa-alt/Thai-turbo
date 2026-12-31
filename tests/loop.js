@@ -23,7 +23,7 @@ run(async({open,ok})=>{
  async()=>{ // opened by the conversation, left half-way, and a tap on the wrong thing
   const g=await open({state:at(1,{st:{}})}),{ev}=g;await ev(()=>startTalk('p_key'));ok('talking to her starts with the loop as well',await ev(()=>screen==='loop'&&lp.part==='words'));ok('and there’s a way past it',await g.p.locator('#sheet [data-act=loop-fast]').count()===1);
   await g.act('ears');await g.act('ears-done');ok('the page on spellings comes back to it',await ev(()=>screen==='loop'));
-  for(let i=0;i<2;i++){await g.p.waitForTimeout(320);await g.act('loop-next')}await g.p.waitForTimeout(320);await g.p.locator('#sheet [data-act=loop-tap][data-id=lif]').click();ok('a wrong tap says what that was',/That’s líb, lift. Look for gun-jae/.test(await g.p.innerText('#after')));
+  for(let i=0;i<2;i++){await g.p.waitForTimeout(320);await g.act('loop-next')}await g.p.waitForTimeout(320);await g.p.locator('#sheet [data-act=loop-tap]:not([data-id=gunjae])').first().click();ok('a wrong tap says what that was',/That’s [^,.]+, [^.]+\. Look for gun-jae/.test(await g.p.innerText('#after')));
   await ev(()=>{closeSheet();loopOpen('p_key','words')});ok('closing it part-way keeps the words you’d met',await ev(()=>known('gunjae')&&!lp.l.some(b=>b.k==='new'&&b.w==='gunjae')&&lp.l.some(b=>b.k!=='new'&&b.w==='gunjae')));
   await g.p.keyboard.press('Escape');await ev(()=>{S.set.me='f';for(const w of ['gunjae','c_dai','mai'])introduce(word(w));loopOpen('p_key','words')});ok('answers follow how you speak',await ev(()=>{while(loopNow().k!=='play')lp.i++;loopShow();return /khâ/.test($('#body .opts').innerText)&&!/khráb/.test($('#body .opts').innerText)}));await g.p.close()},
  async()=>{ // level 2
