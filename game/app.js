@@ -534,7 +534,7 @@ function paintHome(){if(place!=='home')return;const A=AREAS[area],line=A?A.line:
  for(const b of document.querySelectorAll('#tabs button'))b.dataset.id===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
  $('#home .hero').hidden=plain;$('#home').classList.toggle('plain',plain);$('#home').classList.toggle('inarea',!!A);
  const up=A?'<button class="up" data-act="tab" data-id="explore">All areas</button>':'';if($('#upbox').innerHTML!==up)$('#upbox').innerHTML=up;$('#home .hero').setAttribute('aria-label',A?A.alt:HOME_ALT);
- const q=`<div class="q"><h2>${A?A.head:'Where are you going today?'}</h2><div class="lines">${spk(line.th)}${tapLine(line)}</div></div>`;
+ const q=`<div class="q"><h2>${A?A.head:'What do you want to learn today?'}</h2><div class="lines">${spk(line.th)}${tapLine(line)}</div></div>`;
  const h=A?`${q}<h3>${A.name}</h3>${area==='house'?goalLine():''}<div class="cards">${placesIn(area).map(placeCard).join('')}</div>`
   :tab==='learn'?learnPage():tab==='mine'?minePage():tab==='explore'?`<h2 class="pg">Explore Thailand</h2><p class="secsub">Go anywhere you like, in any order.</p><div class="cards areas">${Object.keys(AREAS).filter(a=>placesIn(a).length).map(areaCard).join('')}</div><div class="rows duo talkto">${pgRow('talk-menu','Talk to somebody','Pick any person, anywhere')}${pgRow('all-places','All places','Everywhere you can go, in one list')}</div>`
   :welMeeting()?welPage():welQuiet()?welToday():`${q}${firstCard()+moveCard()}<h3 class="sec" id="talehead">Main story</h3><div class="tale">${mainCard()}</div><h3 class="sec" id="sidehead">Side Quests</h3><div class="side">${sideCard()}</div>${nestCard()}${lastSpot()}<div class="daily"></div>`;
