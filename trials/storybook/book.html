@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Little buffalo storybook</title>
+<meta name="claude:search" content="An illustrated Thai read-aloud picture book for beginners: a little buffalo asks farm animals where Mum is. Nine watercolour pages with romanised Thai, English on request, turned by tapping or swiping.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&family=Sarabun:wght@400;600&display=swap">
+<style>/* one full-screen picture; words on the paper; buttons only when asked for */
+:root{--paper:#f7f2e5;--ink:#33251c;--head:Mali,cursive;--body:Sarabun,system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);overflow:hidden}
+#view{position:fixed;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.page{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);transition:opacity .9s}
+.frame{position:relative;width:100%;aspect-ratio:1600/923;container-type:inline-size}
+.frame canvas{position:absolute;left:-12.5%;top:-14.95%;width:125%;height:auto;display:block}
+.say{position:absolute;left:1%;top:5%;max-width:66%;font:500 3cqw/1.55 var(--head);padding:2.6cqw 4.5cqw;background:radial-gradient(closest-side,#f9f5eaf2 70%,#f9f5ea00)}
+.say p{margin:0}.say small{display:block;font:400 1.8cqw/1.35 var(--body);opacity:.8;margin-bottom:.5cqw}.noen small{display:none}
+.title{top:8%;left:4%;font-size:5.4cqw;text-align:center}
+.bar{position:absolute;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));display:flex;gap:6px;transition:opacity .5s}.bar.away:not(:focus-within){opacity:0;pointer-events:none}
+button{font:600 14px var(--body);min-width:44px;min-height:44px;padding:0 14px;border-radius:22px;border:0;background:#000a;color:#fff;cursor:pointer}button:focus-visible{outline:3px solid #e0a52e;outline-offset:2px}
+@media(orientation:portrait) and (max-width:700px){#view{inset:auto;left:0;top:0;width:100vh;height:100vw;height:100dvw;width:100dvh;transform-origin:top left;transform:rotate(90deg) translateY(-100%)}}
+@media(prefers-reduced-motion:reduce){.page{transition:none}}
+</style></head><body>
+<div id="view" aria-live="polite"><div class="bar"><button id="prev" aria-label="Previous page">‹</button><button id="next" aria-label="Next page">›</button><button id="en">English</button><button id="start">Start again</button></div></div>
+<script src="brush.js"></script><script src="cast.js"></script><script src="watercolour.js"></script><script src="pages.js"></script><script src="story.js"></script><script src="book.js"></script>
+</body></html>
