@@ -10,7 +10,12 @@ MORE.remember={
   socks:{yes:[['dtim','Bpâa Dtǐm is still offering to turn the rest of your socks pink.']],no:[['dtim','Bpâa Dtǐm still won’t say where she hid those pink socks.']]},
   cat:[['dtay','Dtây now checks every chair for a cat before sitting down. Your advice about the old one didn’t help.']],
   dance:[['jiab','Auntie Jíab hasn’t forgotten your date to go dancing, in the park, at six in the morning.']],
-  fish:[['jiab','Auntie Jíab has brought you a fish. She’s under the impression that you love them.'],['ploi','Mǒh Ploi says there’s still an awful lot about fish in your notes.']]},
+  fish:[['jiab','Auntie Jíab has brought you a fish. She’s under the impression that you love them.'],['ploi','Mǒh Ploi says there’s still an awful lot about fish in your notes.']],
+  photo:{yes:[['wichai','Khun Wí-chai says you were the first person that day who liked their own photo.']],no:[['wichai','Khun Wí-chai says that disliking your own photo is a good sign. He dislikes his.']]},
+  hair:{yes:[['nog','Pêe Nóg remembers you asking for the side to go as well. She says you’ve got lovely ears.']],no:[['nog','Pêe Nóg has been looking at the long bit over your ear all evening. She’s brought her scissors.']]},
+  frill:{yes:[['mint','Nóhng Mín says nobody else has ever wanted that frilly shirt.']],no:[['mint','Nóhng Mín says the frilly shirt is still there, if you change your mind.']]},
+  egg:{yes:[['bee','Bee still says you never mentioned taking it out of the shell.']],no:[['bee','Bee still has one egg in the box, and won’t hear of frying it.']]},
+  sing:{yes:[['wichai','Khun Wí-chai says you sing with a lot of courage.']],no:[['wichai','Khun Wí-chai has kept a song for you, in case you feel like it now.']]}},
  // a part of the housewarming story that you played, by its episode
  ep:{
   key:['naen','Khun Naen says you got into your own flat on the very first day. Eventually.'],

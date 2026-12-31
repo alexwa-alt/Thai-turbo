@@ -83,4 +83,10 @@ wai|ไว|quick; sharp
 bpàed-sìb-bpàed|แปดสิบแปด|eighty-eight
 yaa-gâe|ยาแก้|medicine for
 mâag-gwàa|มากกว่า|more; rather
+tây-tây|เท่ๆ|cool; stylish
+pim|พิม|Pim (a name)
+aem|แอม|Aem (a name)
+bee|บี|Bee (a name)
+khon-lá|คนละ|each; per person
+kěn|เข็น|push (something on wheels)
 `);

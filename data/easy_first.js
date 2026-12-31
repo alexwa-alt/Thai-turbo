@@ -187,61 +187,75 @@ you|You’re telling Grandma about the fair and the busy days before it. It’s 
 +|ทุกคนช่วยครับ|túg khon chûay khráb|Everyone helped.
 -|ไม่มีครับ|mâi mee khráb|Nobody did.
 p_visa|4|c_askfor c_takephoto c_new bpaaggaa mee
-you|Your visa runs out today, and something is wrong with nearly every page. You don’t have another photo, and your pen has run dry.
+you|Your visa runs out today. You’re smiling in your photo and you don’t have another, and your pen has run dry.
 ?|รูปใช้ไม่ได้ มีรูปใหม่ไหมครับ|rûub chái mâi dâai. mee rûub mài mái khráb?|I can’t use this photo. Do you have a new one?
 +|ไม่มีครับ ขอถ่ายรูปใหม่ครับ|mâi mee khráb. kǒh tàai-rûub mài khráb|No. Could I have a new photo taken, please?
 -|มีครับ รูปใหม่ครับ|mee khráb. rûub mài khráb|Yes. Here’s a new photo.
+!|You give him the same one. He covers up the smile with his thumb, and looks sad about it.
 ?|เขียนที่อยู่ตรงนี้ด้วยครับ|kǐan têe-yùu dtrong-née dûay khráb|Write your address here too, please.
 +|ขอปากกาครับ|kǒh bpàag-gaa khráb|Could I have a pen, please?
 -|ขอน้ำครับ|kǒh náam khráb|Could I have some water, please?
-p_hair|4|san muag c_putin c_goen c_pretty
+!|He brings you a glass of water, and a straw. You look at the form, and then at the straw.
+p_hair|4|c_cut san c_putin muag
 you|You asked for a trim. Your fringe is now one centimetre long, which is too short, and you’ll happily wear a hat.
-?|ผมสั้นเกินไปไหมคะ|phǒm sân goen bpai mái khá?|Is your hair too short?
-+|สั้นเกินไปครับ|sân goen bpai khráb|Yes, it’s too short.
--|สวยมากครับ|sǔay mâag khráb|No, it’s lovely.
-?|ใส่หมวกดีไหมคะ|sài mùag dee mái khá?|How about wearing a hat?
-+|ดีครับ ใส่หมวกครับ|dee khráb. sài mùag khráb|Good idea. I’ll wear a hat.
--|ไม่ดีครับ ไม่ใส่หมวกครับ|mâi dee khráb. mâi sài mùag khráb|No. I won’t wear a hat.
-mall|4|c_white c_big c_chohb c_ao|สี=sěe=colour;ตัว=dtua=(counts clothes) one
-you|You’re a customer looking for a shirt. White is your colour, and you take a large.
-?|ชอบสีขาวไหมคะ|chôhb sěe kǎaw mái khá?|Do you like white?
-+|ชอบสีขาวครับ|chôhb sěe kǎaw khráb|Yes, I like white.
--|ไม่ชอบสีขาวครับ|mâi chôhb sěe kǎaw khráb|No, I don’t like white.
-?|เอาตัวใหญ่ไหมคะ|ao dtua yài mái khá?|Would you like a large one?
-+|เอาตัวใหญ่ครับ|ao dtua yài khráb|Yes, a large one, please.
--|ไม่เอาตัวใหญ่ครับ|mâi ao dtua yài khráb|No, not a large one.
-p_short|4|c_lookfor c_where c_yuu dtalaad manaao prig
-you|It’s the morning of the party, and the shelves you need are empty. You’re looking for limes, and you’d go anywhere to find them.
-?|หามะนาวหรือหาพริกคะ|hǎa má-naao rǔe hǎa príg khá?|Are you looking for limes or chillies?
+?|ผมสั้นไปไหมคะ|phǒm sân bpai mái khá?|Is your hair too short?
++|สั้นไปครับ|sân bpai khráb|Yes, it’s too short.
+-|ไม่สั้นครับ|mâi sân khráb|No, it isn’t short.
+!|She’s so pleased. She picks up the scissors again.
+?|ใส่หมวกไหมคะ|sài mùag mái khá?|How about wearing a hat?
++|ใส่หมวกครับ|sài mùag khráb|I’ll wear a hat.
+-|ไม่ใส่หมวกครับ|mâi sài mùag khráb|I won’t wear a hat.
+!|She holds up the mirror for you, and waits. You ask for the hat.
+mall|4|c_white c_big c_small c_ao|ตัว=dtua=(counts clothes) one
+you|You’re a customer looking for a shirt. You want a white one, and you take a large.
+?|เอาตัวขาวไหมคะ|ao dtua kǎaw mái khá?|Would you like the white one?
++|เอาตัวขาวครับ|ao dtua kǎaw khráb|The white one, please.
+-|ไม่เอาตัวขาวครับ|mâi ao dtua kǎaw khráb|Not the white one, thank you.
+!|She looks at the shirt you’re wearing, says of course, and goes to find you something else in pink.
+?|ตัวใหญ่หรือตัวเล็กคะ|dtua yài rǔe dtua lég khá?|The big one, or the small one?
++|ตัวใหญ่ครับ|dtua yài khráb|The big one, please.
+-|ตัวเล็กครับ|dtua lég khráb|The small one, please.
+!|You get one arm into it. It’s a lovely sleeve.
+p_short|4|c_lookfor manaao dtalaad
+you|It’s the morning of the party. You have thirty eggs, and you’re still looking for limes. You’d go anywhere to find them.
+?|หามะนาวหรือหาไข่คะ|hǎa má-naao rǔe hǎa kài khá?|Are you looking for limes or eggs?
 +|หามะนาวครับ|hǎa má-naao khráb|I’m looking for limes.
--|หาพริกครับ|hǎa príg khráb|I’m looking for chillies.
+-|หาไข่ครับ|hǎa kài khráb|I’m looking for eggs.
+!|She looks at the thirty eggs under your arm. She says you’re getting warm.
 ?|หมดแล้วค่ะ ไปตลาดไหมคะ|mòd láew khâ. bpai dtà-làad mái khá?|They’ve sold out. How about the market?
-+|ตลาดอยู่ที่ไหนครับ|dtà-làad yùu têe-nǎi khráb?|Where is the market?
--|ไม่ไปตลาดครับ|mâi bpai dtà-làad khráb|I’m not going to the market.
-p_burnt|4|sang c_food tohd kai c_duay mee
-you|The guests come in an hour, and the rice is black. There’s time to order some food, and there are eggs to fry.
++|ไปตลาดครับ|bpai dtà-làad khráb|Yes, I’ll go to the market.
+-|ไม่ไปตลาดครับ|mâi bpai dtà-làad khráb|No, I’m not going to the market.
+!|You both look at the empty crate for a while. It stays empty. She draws you a map.
+p_burnt|4|sang c_food tohd kai
+you|The guests come in an hour, and the rice is black. There’s time to order some food, and you have thirty eggs to fry.
 ?|ข้าวไหม้แล้ว สั่งอาหารไหม|kâaw mâi láew. sàng aa-hǎan mái?|The rice is burnt. Shall we order some food?
-+|ดีครับ สั่งอาหารครับ|dee khráb. sàng aa-hǎan khráb|Good idea. Let’s order some food.
--|ไม่ครับ ไม่สั่งครับ|mâi khráb. mâi sàng khráb|No. Let’s not order any.
-?|ทอดไข่ด้วยไหม|tôhd kài dûay mái?|Shall we fry some eggs too?
-+|มีไข่ครับ ทอดไข่ด้วยครับ|mee kài khráb. tôhd kài dûay khráb|There are eggs. Let’s fry some too.
--|ไม่มีไข่ครับ|mâi mee kài khráb|There aren’t any eggs.
++|สั่งอาหารครับ|sàng aa-hǎan khráb|Let’s order some food.
+-|ไม่สั่งครับ|mâi sàng khráb|No, let’s not order any.
+!|Bee gets out thirty plates, and puts a small piece of black rice on each one. You reach for your phone.
+?|ทอดไข่ไหม|tôhd kài mái?|Shall we fry some eggs?
++|ทอดไข่ครับ|tôhd kài khráb|Let’s fry some eggs.
+-|ไม่ทอดไข่ครับ|mâi tôhd kài khráb|No, let’s not fry any eggs.
+!|Bee asks what the eggs are for, then. All thirty of them wait to hear.
 p_noise|4|c_enter maa c_yesright pasadu mee|เชิญ=choen=please do (inviting);ปาร์ตี้=bpaa-dtêe=party
 you|There’s a man in pyjamas at your door, holding a large box. It’s your parcel. He has heard the party, and he’s welcome to come in.
 ?|พัสดุของคุณใช่ไหมครับ|pád-sà-dù kǒhng khun châi mái khráb?|This is your parcel, isn’t it?
 +|ใช่ครับ พัสดุของผมครับ|châi khráb. pád-sà-dù kǒhng phǒm khráb|Yes, it’s my parcel.
 -|ไม่ใช่พัสดุของผมครับ|mâi châi pád-sà-dù kǒhng phǒm khráb|It isn’t my parcel.
+!|He sighs, and turns round. He’s carried it to every door in the building. You see your name on the back.
 ?|มีปาร์ตี้เหรอครับ|mee bpaa-dtêe rǒe khráb?|Is there a party?
 +|มีครับ เชิญเข้ามาครับ|mee khráb. choen kâo maa khráb|Yes. Please come in.
 -|ไม่มีปาร์ตี้ครับ|mâi mee bpaa-dtêe khráb|There’s no party.
+!|Somebody behind you starts to sing. You both listen until the end of the verse.
 p_toast|4|c_home c_new c_tug c_person c_chuay mee
 you|The room has gone quiet, and everyone is looking at you. Your new home is a very good one, and everyone helped you.
 ?|บ้านใหม่ดีไหม|bâan mài dee mái?|Is it good, your new home?
 +|บ้านใหม่ดีมากครับ|bâan mài dee mâag khráb|My new home is very good.
 -|บ้านใหม่ไม่ดีครับ|bâan mài mâi dee khráb|My new home isn’t good.
+!|Thirty people stop chewing. Then the lights flicker, as if the flat had heard you.
 ?|ใครช่วย|krai chûay?|Who helped you?
 +|ทุกคนช่วยครับ ขอบคุณครับ|túg khon chûay khráb. kòhb-khun khráb|Everyone helped. Thank you.
 -|ไม่มีครับ|mâi mee khráb|Nobody did.
+!|You can hear Auntie Jíab putting down her fork.
 bts|1|c_yesright mee bad
 you|You’re a passenger who wants to get to the river. You have a train card.
 ?|ไปแม่น้ำใช่ไหมครับ|bpai mâe-náam châi mái khráb?|You’re going to the river, aren’t you?
