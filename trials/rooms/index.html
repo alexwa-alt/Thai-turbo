@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Rooms in new light</title>
+<meta name="claude:search" content="Five places from a Thai-learning game, repainted with moving light: a massage shop, a supermarket, a bank, a temple and an office. Choose the time of day, add rain, switch each effect on or off and compare with the game’s present picture. Watercolour style, like a small lighting demo or a scene viewer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Charm:wght@700&display=swap">
+<style>
+:root{color-scheme:dark;--red:#6f1c17;--deep:#4d110e;--gold:#f0c15a;--cream:#fdf1d8;--ink:#3a120c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--red);color:var(--cream);font:16px/1.6 Mali,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2{font:700 clamp(30px,4.4vw,44px)/1.1 Charm,Georgia,serif;margin:0;color:var(--gold);text-wrap:balance}h2{font-size:clamp(27px,3.4vw,36px)}
+p{margin:8px 0 0;max-width:66ch}
+.in{max-width:1180px;margin:auto;padding-inline:max(4vw,16px)}
+header{padding-block:20px 14px}
+#stage{position:relative;background:#1b1420;border-block:3px solid var(--gold);overflow:hidden}
+canvas{display:block;width:100%;height:clamp(420px,54vw,78vh);touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}
+#wait{position:absolute;inset:0;display:grid;place-items:center;margin:0;max-width:none;text-align:center;padding:20px}
+#old{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+[hidden]{display:none!important}
+.panel{background:var(--deep)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:14px}
+.ctl h3{font:600 16px/1.3 Mali,sans-serif;margin:0;width:100%}
+button{font:600 16px/1.2 Mali,sans-serif;min-height:44px;padding:8px 14px;color:var(--cream);background:var(--deep);border:2px solid var(--gold);border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+button:focus-visible,canvas:focus-visible{outline:3px solid #fff;outline-offset:2px}canvas:focus-visible{outline-offset:-6px}
+.seg{display:flex}.seg button{border-radius:0}.seg button+button{border-left:0}
+#rooms{padding-block:0 14px;padding-top:0}
+#say{min-height:52px;padding-bottom:16px;margin:12px 0 0}
+section{padding-block:clamp(26px,4vw,48px)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:30px 56px}
+ul{margin:12px 0 0;padding-left:20px}li{margin-top:8px}
+@media(max-width:640px){canvas{height:62vh}.seg{width:100%}.seg button{flex:1;padding-inline:4px;font-size:14px}.ctl{gap:8px}button{font-size:15px;padding-inline:11px}}
+</style></head><body>
+<header><div class="in"><h1>Rooms in new light</h1><p>Five places from the game, each lit for the time of day. Move the mouse over the picture, or drag it on a phone, to look around.</p></div></header>
+<div class="in ctl" id="rooms" role="group" aria-label="Place"><button data-r="massage" id="r-massage">Massage shop</button><button data-r="super" id="r-super">Supermarket</button><button data-r="bank" id="r-bank">Bank</button><button data-r="temple" id="r-temple">Temple</button><button data-r="office" id="r-office">Office, from a Grammar Quest</button></div>
+<div id="stage"><canvas id="cv" tabindex="0" role="img" aria-label="The place you chose. Use the left and right arrow keys to look around."></canvas><img id="old" alt="The picture in today’s game" hidden><p id="wait">Mixing the paint…</p></div>
+<div class="panel"><div class="in">
+<div class="ctl"><div class="seg" role="group" aria-label="Time of day"><button id="l-morning" data-l="morning">Morning</button><button id="l-jade" data-l="jade">Afternoon</button><button id="l-sunset" data-l="sunset">Sunset</button><button id="l-night" data-l="night">Night</button></div>
+<button id="rain" aria-pressed="false">Rain</button><button id="now" aria-pressed="false">Compare with today’s game</button><button id="pause" aria-pressed="false">Pause</button></div>
+<div class="ctl" id="sw" role="group" aria-labelledby="swh"><h3 id="swh">Switch each change on or off</h3></div>
+<p id="say" role="status"></p></div></div>
+<section><div class="in two"><div><h2>What each change does</h2><ul id="what"></ul></div><div><h2>The special touch in each place</h2><ul id="touch"></ul></div></div></section>
+<script src="stage.js"></script><script src="scenes.js"></script>
+<script>{
+const $=i=>document.getElementById(i),cv=$('cv'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const NAMES={morning:'Morning',jade:'Afternoon',sunset:'Sunset',night:'Night'};
+const FX=[['light','Light','Sun comes through the window and lies across the floor. At night each lantern warms the wall around it.'],['shape','Room shape','A strip of ceiling, side walls, and soft shadows under shelves and feet.'],['depth','Depth','Near things slide further than far things as you look around.'],['shine','Shine','Polished floors reflect a little. At the temple, only the golden chedi glitters.'],['weather','Weather','Rain runs down the window and the room turns cooler. Outdoors, puddles form.'],['air','Air','Dust in the sunbeams, steam, and lanterns that sway.'],['touch','Special touch','One thing that belongs to that place alone.']];
+const TOUCH={massage:'Candles light the shelf and desk, and petals float in the foot bath.',super:'The fridges glow and breathe cold mist, and the till’s red light sweeps the counter.',bank:'The queue number changes with a flash, and the exchange rates light up in turn.',temple:'Candles burn on the altar and the chedi is lit from below. Petals fall by day and fireflies come out on dry nights.',office:'The computer lights its corner, and the coffee steams.'};
+$('what').innerHTML=FX.map(f=>`<li><strong>${f[1]}.</strong> ${f[2]}</li>`).join('');$('touch').innerHTML=Object.entries(TOUCH).map(([k,v])=>`<li><strong>${SCENES[k].name}.</strong> ${v}</li>`).join('');
+$('sw').insertAdjacentHTML('beforeend',FX.map(f=>`<button id="f-${f[0]}" data-f="${f[0]}" aria-pressed="true">${f[1]}</button>`).join(''));
+let S=null;try{S=Stage(cv)}catch(e){console.error(e)}
+const say=t=>$('say').textContent=t,press=(b,v)=>b.setAttribute('aria-pressed',v),on=b=>b.getAttribute('aria-pressed')==='true';
+const h=(new Date().getUTCHours()+7)%24,clock=h<6||h>=19?'night':h<13?'morning':h<16?'jade':'sunset';
+let room=SCENES[location.hash.slice(1)]?location.hash.slice(1):'massage',look=clock,still=calm,redraw=0;
+const old=()=>{$('old').src=`art/now-${room}-${look==='night'&&room!=='office'?'night':'day'}.webp`};
+async function choose(r,l,first){const moved=r!==room;room=r;look=l;document.querySelectorAll('[data-r]').forEach(b=>press(b,b.dataset.r===r));document.querySelectorAll('[data-l]').forEach(b=>press(b,b.dataset.l===l));if(!$('old').hidden)old();if(!S)return;
+ const wait=setTimeout(()=>{$('wait').hidden=false;$('wait').textContent='Mixing the paint…'},S.ready?400:0);
+ try{await S.show(r,l);clearTimeout(wait);if(room!==r||look!==l)return;$('wait').hidden=true;if(moved){S.pan=0;S.lean=[0,0];S.jump=true}redraw=80;
+  say(first?`It’s ${NAMES[l].toLowerCase()} here because that’s the time in Bangkok. ${TOUCH[r]}`:moved?TOUCH[r]:`${SCENES[r].name}: ${NAMES[l].toLowerCase()}`)}
+ catch(e){clearTimeout(wait);console.error(e);$('wait').hidden=false;$('wait').textContent='The paintings didn’t arrive. Check your connection, then choose the place again.'}}
+if(!S){$('wait').textContent='This browser can’t draw the moving version, so here is today’s picture instead.';$('old').hidden=false;press($('now'),true);old()}
+else{S.calm=calm;press($('pause'),calm);$('pause').textContent=calm?'Play':'Pause';
+ const toggle=(id,f)=>$(id).onclick=()=>{const v=!on($(id));press($(id),v);redraw=80;f(v)};
+ toggle('rain',v=>{S.rainTo=+v;say(v?S.id==='super'?'It’s raining, but this room has no window. The light turns cooler':'Rain':'The rain has stopped')});
+ toggle('pause',v=>{still=v;$('pause').textContent=v?'Play':'Pause';S.calm=calm&&v});
+ toggle('now',v=>{if(v)old();$('old').hidden=!v;say(v?'Today’s game':'The new version')});
+ for(const f of FX)toggle('f-'+f[0],v=>{S.on[f[0]]=+v;say(`${f[1]}: ${v?'on':'off'}`)});
+ let drag=null;const move=d=>{if(S.room>60)S.pan+=d;else S.lean=[Math.max(-1,Math.min(1,S.lean[0]+d/420)),S.lean[1]];redraw=80};
+ cv.onpointerdown=e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)};
+ cv.onpointermove=e=>{if(drag!==null){move((drag-e.clientX)/cv.clientWidth*S.view()[2]*1.1);drag=e.clientX}else if(e.pointerType==='mouse'&&!calm){const r=cv.getBoundingClientRect();S.lean=[(e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1];redraw=80}};
+ cv.onpointerup=cv.onpointercancel=()=>drag=null;cv.onpointerleave=()=>{if(drag===null&&!calm){S.lean=[0,0];redraw=80}};
+ cv.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();move(e.deltaX*1.4)}},{passive:false});
+ cv.onkeydown=e=>{const d={ArrowLeft:-110,ArrowRight:110}[e.key];if(d){e.preventDefault();move(d)}};
+ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();$('wait').hidden=false;$('wait').textContent='The picture stopped. Reload the page to bring it back.'});
+ let last=0,seen=true,sum=0,n=0;new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);new ResizeObserver(()=>redraw=80).observe(cv);
+ // Slow devices: first drawn a little less sharply, then the movement stops
+ const loop=t=>{requestAnimationFrame(loop);if(!seen||document.hidden||!$('old').hidden||still&&redraw<=0){last=0;return}redraw--;const dt=last?Math.min(.05,(t-last)/1000):.016,was=S.calm;if(S.ready&&last&&!still){sum+=t-last;if(++n===50){const f=sum/n;if(f>30&&S.scale>.5)S.scale*=.82;else if(f>75){still=true;press($('pause'),true);$('pause').textContent='Play';redraw=80;say('This device is finding it hard to keep up, so the movement has stopped. Press Play to try again')}n=sum=0}}last=t;if(still)S.calm=true;S.draw(dt);S.calm=was};
+ if(!window.STILLS)requestAnimationFrame(loop);window.S=S}
+window.choose=choose;document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>choose(b.dataset.r,look));document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>choose(room,b.dataset.l));choose(room,look,true);
+}</script></body></html>
