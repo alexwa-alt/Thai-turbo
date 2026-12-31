@@ -11,6 +11,7 @@ A game for learning everyday Thai: visit places around Bangkok, a village, a hom
 | `scenes/` | The four area pictures (Around Bangkok, My home, Out in the village, Upcountry): what is in each, and what draws and moves it. `build.sh` joins them into `game/areas.js` |
 | `trials/` | Trial versions of bigger ideas, separate from the game |
 | `art/` | The scripts and word list that generate the pictures and the generated files listed below |
+| `docs/` | [The grammar checklist](docs/grammar-checklist.md): which points of Thai grammar the game teaches so far, and where |
 | `tests/` | Automatic play-throughs on phone and laptop sizes |
 | `tools/` | Short scripts for combining and checking changes, and `lesson-audio.py`, which plans the say-it-first lessons and turns recorded lines into sound files |
 
