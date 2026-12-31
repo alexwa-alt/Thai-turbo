@@ -8,7 +8,7 @@ PLACES.unshift(
  {id:'salon', name:'Hair salon', rom:'ráan tam-phǒm', at:'at the hair salon'}, {id:'cafe', name:'Coffee shop', rom:'ráan gaa-fae', at:'at the coffee shop'},
  {id:'food', name:'Restaurant', rom:'ráan aa-hǎan', at:'at the restaurant'}, {id:'taxi', name:'Taxi stand', rom:'jùd-jòhd tág-sêe', at:'at the taxi stand'},
  {id:'mall', name:'Clothes shop', rom:'ráan sûea-pâa', at:'at the clothes shop'}, {id:'condo', name:'Condo lobby', rom:'kohn-doh', at:'in the condo lobby'});
-const HOME_LINE=L('วันนี้จะไปไหนดี','wan-née jà bpai nǎi dee?','Where shall we go today?');
+const HOME_LINE=L('วันนี้อยากเรียนอะไร','wan-née yàag rian à-rai?','What do you want to learn today?');
 TALKS.unshift(
  {id:'bts', who:'mana', title:'Getting across town', words:['bad','dtoemngoen','saai','taangohg','naen'], goal:'Top up your card and find out how to get to the river.',
   brief:'You are patient, precise station staff at a BTS Skytrain kiosk in Bangkok. Find out where the learner is going, whether they have a card or need a ticket, and how much they want to put on it. To reach the river pier they must change lines at Siam and take exit two at Saphan Taksin. Warn them that it is rush hour.',
