@@ -1,6 +1,6 @@
 ---
 name: new-storybook
-description: Make a new illustrated, animated Thai read-aloud storybook for Yak Rian, from story brief to a finished artifact. Use when the owner asks for a new story or storybook, the next story, or changes to how stories are made.
+description: Make a new illustrated, animated Thai read-aloud storybook for Yak Rian, from story brief to a finished artifact, including its page transitions and animations. Use when the owner asks for a new story or storybook, the next story, a transition or animation effect, or changes to how stories are made.
 ---
 
 # Make a new storybook
@@ -13,7 +13,7 @@ The standard to match is story 1A2, "Little buffalo looks for Mum" (`trials/stor
 2. `docs/story-register.md`: the styles, transitions and devices already used.
 3. `story-assets/README.md`: the shared picture library and its rules.
 4. [lessons.md](lessons.md): what has worked and what has failed with this owner and these tools.
-5. [pictures.md](pictures.md) before making any picture; [motion.md](motion.md) before writing any animation.
+5. [pictures.md](pictures.md) before making any picture; [motion.md](motion.md) and [wonder.md](wonder.md) before writing any animation.
 6. The art document, fresh each time because the owner keeps improving it: https://claude.ai/artifact/Hw1ENWq9jAJUhJ3TCd7599 (ask for the link if it will not open).
 
 ## Talking to the owner
@@ -38,7 +38,7 @@ Each stage ends with the owner's yes before the next starts. Small, visible step
 3. **Words.** Page by page: romanised Thai (SPELLING in `game/words.js`), Thai script, English, and what the picture shows. Tier controls vocabulary and grammar. Flag every line as unchecked until a Thai speaker has read it.
 4. **Anchors.** Generate only the main characters and one full scene, with the best model. Offer two options if the style is unproven. Once approved, do not restyle it.
 5. **Cost.** List every picture. **Search the library first** (`assets.py find <family> <word> --sheet …`), compare candidates side by side with the approved anchor, and never cross families. Mark reused and new, and give a price for the new ones before generating.
-6. **One page.** Build page 1 with its arrival and idle movement. Publish it. Tune until the owner is happy: this is the standard for the rest.
+6. **One page.** Build page 1 with its arrival, idle movement and signature transition, to the standard in wonder.md. Publish it. Tune until the owner is happy: this is the standard for the rest.
 7. **The book.** Generate the rest, check each on a contact sheet, build all pages and transitions.
 8. **Check.** Screenshot every page and the middle of every transition, at 844×390. Look at them all.
 9. **Deliver.** A private artifact, the cost, what to judge, what is untested.
@@ -54,6 +54,9 @@ If stories ever change what the game itself teaches, update `docs/grammar-checkl
 | `gen.py`, `cheap.py`, `prompts/` | the 1A2 requests, as worked examples |
 | `cut.py`, `cut_page1.py` | cut the magenta away, make outlines and painting order |
 | `play.js`, `play.html`, `story.js` | the player |
+| `transitions/fx.js` | light, paint, water, particle and camera tools for transitions |
+| `transitions/index.html` | six worked transitions the owner called stunningly beautiful |
+| `transitions/shots.js` | contact sheets at chosen moments, errors and draw time |
 
 `play.js` is written around 1A2. **Before the second story**, split it into a shared player (painting, drawing, words, taps, rotation) and a per-story file (pages, positions, transitions), and check 1A2 still looks the same. Put each new story in its own folder.
 

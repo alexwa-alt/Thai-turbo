@@ -1,5 +1,7 @@
 # Movement and transitions
 
+How to make them beautiful, with worked examples: [wonder.md](wonder.md).
+
 Canvas, landscape, phones first. All of this is free: it is code, not pictures.
 
 ## The bar (what the owner rejected and approved)

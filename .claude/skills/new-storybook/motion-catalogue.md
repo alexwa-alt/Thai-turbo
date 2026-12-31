@@ -71,4 +71,4 @@ Wind crossing grass, washing and hair; rain and rings on water; reflections that
 
 GL Transitions (npm `gl-transitions`, about 500 ready-made picture-to-picture effects, nearly all MIT licence): for example InkBleed, WatercolorDissolve, FoldedInk, PaperTear, InvertedPageCurl, RainPuddle, ShadowPlay, SkyLanterns, PetalGust, LeafWipe. Check the licence of each before use.
 
-Six of these are roughed out in code in `trials/storybook/transitions/` (lamps out, lifted lid, lantern light, rising water, turning letter, the old canal): a demo only, none is in a story yet.
+Six of these are built as full demos in `trials/storybook/transitions/` and approved by the owner (lamps out, lifted lid, lantern light, rising water, turning letter, the old canal). None is in a story yet. See [wonder.md](wonder.md).

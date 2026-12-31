@@ -16,6 +16,19 @@ What each finished story used, so the next one can be different. Update it when 
 - **Library set:** `W-softwash` (see `story-assets/`).
 - **Sound:** none.
 
+## Built and waiting for their story
+
+Approved demos in `trials/storybook/transitions/`. Keep each for the story named; other stories need something else.
+
+| Story | Signature transition |
+|---|---|
+| 1A3 | lamps out, then drifting through the window into the night |
+| 1B1 | shell lifts; dazzled eyes adjust |
+| 2A3 | lantern light wakes each creature; sky of lanterns |
+| 4A3 | flood climbs over the viewer into an underwater world |
+| 4C1 | page folds into a sealed letter and opens on a memory drawn in ink |
+| 5C2 | old canal spreads from a pointing hand; window lights become fireflies |
+
 ## Transition and device checklist
 
 | Used | In |

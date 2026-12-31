@@ -11,6 +11,12 @@
 - Contact sheets and screenshots at every step: they caught the frown on a happy page, the straight edges, the tiles.
 - Logging every request with its model and cost.
 
+## Transitions, two passes
+
+- The first pass of six ideas moved correctly but was judged flat and crude. The second added light, depth, texture, particles, a camera, the subject's reaction and a wonder moment felt by the viewer: "stunningly beautiful". Go straight to that standard ([wonder.md](wonder.md)).
+- The owner's one example ("eyes adjusting to the light") was a model for all six, not a fix for one.
+- Code drawing lost to Gemini for still illustration, but with light and atmosphere it carries transitions well.
+
 ## Did not work
 
 - **Code-drawn art**: charming but simple. Generated art was "clearly better". Use code for movement, Gemini for pictures.
