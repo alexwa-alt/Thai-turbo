@@ -57,25 +57,35 @@ Two features are wholly missing and three are partly missing.
 
 ## Replacing the non-commercial audio file
 
-**Record a Thai speaker reading lesson 1:** it removes the licence limit and fixes the tones. The file is `game/snd/lesson-1.mp3`. Its Thai voice is from Meta's Massively Multilingual Speech, licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), which bars commercial use. Its tones are often wrong.
+**Recommendation: replace it with a better synthetic (computer-generated) voice, chosen by a Thai speaker's ear.** The file is `game/snd/lesson-1.mp3`. Its Thai voice is from Meta's Massively Multilingual Speech, licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), which bars commercial use. Its tones are often wrong.
 
 | Option | For | Against |
 | --- | --- | --- |
-| Record a Thai speaker (recommended) | Natural tones, no licence limit once they agree in writing | Puts a real person's voice in a public repository |
-| Delete the file | Quickest; lessons still speak with the live voice | Loses the test of playing with the phone locked |
-| Paid cloud voice (Azure, Google) | No speaker needed | Thai quality and terms need checking first |
+| Cloud voice from Google or Microsoft (recommended) | No real person's voice to publish; lesson 1 needs only about a dozen Thai lines | Paid, needs an API key, commercial terms unchecked |
+| Record a Thai speaker | Natural tones, no licence limit once they agree in writing | Puts a real person's voice in a public repository |
+| Device's built-in Thai voice (already in the app) | Free, no file to host | Speaks live only; quality varies; loses the locked-phone test |
+| Open-source model run yourself | Free | No Thai model found yet whose licence and tones are confirmed |
+| Delete the file | Quickest; lessons still speak with the live voice | Loses the locked-phone test |
 
-For cloud voices, a [Microsoft Q&A answer](https://learn.microsoft.com/en-us/answers/questions/1374135/using-azure-text-to-speech-service-for-commercial) on Azure was found by search but not opened. Treat commercial rights and Thai voice quality as unconfirmed for both services.
+**Candidate cloud voices**, seen in search results only and not heard: [Google's Thai voices](https://docs.cloud.google.com/text-to-speech/docs/list-voices-and-types) include newer "Chirp3-HD" ones, and [Microsoft's](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support) include Premwadee and Niwat. Check each provider's terms for commercial use before publishing any audio.
 
-**Decide first, with the owner:** `tests/voices.js` and the README keep recordings of people out of the public code. A recording named `lesson-1.mp3` would pass the test but break that promise. Get the speaker's written consent to public release, or host the file privately.
+**How to try it**
 
-**Steps for a recording**
+1. Generate three or four lines from each provider and let a Thai speaker pick, judging tones above all.
+2. An API key is a private password that lets code use a service. Request it through a secure form, never in chat, and never commit it to the repository.
+3. Generate each lesson line once, then follow the steps below.
+
+Keep the app's "computer voice" notice for a synthetic voice. The tool treats supplied files like recordings, so it won't add the spoken notice itself.
+
+**If recording a person, decide first with the owner:** `tests/voices.js` and the README keep recordings of people out of the public code. A recording named `lesson-1.mp3` would pass the test but break that promise. Get the speaker's written consent to public release, or host the file privately.
+
+**Steps to make the lesson file**
 
 1. Run `python3 tools/lesson-audio.py list 1` to get the lines and file names.
-2. Record the Thai lines, and ideally the English ones, in one folder.
+2. Record or generate the Thai lines, and ideally the English ones, in one folder.
 3. Run `python3 tools/lesson-audio.py make 1 --lines FOLDER`, adding `--english-model FOLDER` if the English isn't recorded. The tool's help lists what it needs installed.
-4. In `data/lessons.js`, update the size in `MORE.lessonFile` and remove `trial:1`.
-5. Update the README's recording section and the tests that expect the computer-voice notice (`tests/lessons.js`, `tests/voices.js`).
+4. In `data/lessons.js`, update the size in `MORE.lessonFile`. Remove `trial:1` only for a recording of a person.
+5. Update the README's recording section. For a recording of a person, also update the tests that expect the computer-voice notice (`tests/lessons.js`, `tests/voices.js`).
 6. Run `./build.sh && tests/run.sh`.
 
 **If deleting instead:** remove the file and its `MORE.lessonFile` entry, then update `tests/lessons.js`, which expects both. The old file stays in the Git history.
