@@ -52,8 +52,7 @@ marig=uri(100,100,mari())
 def frame(p,s=7,n=240):
     random.seed(3)
     fib=''.join(f"<path d='M{34+random.random()*(n-100):.0f},{34+random.random()*(n-76):.0f}q{random.random()*22-11:.0f},{random.random()*14-7:.0f} {random.random()*36-18:.0f},{random.random()*18-9:.0f}' stroke='{p['fibre']}' stroke-opacity='.2' fill='none'/>" for _ in range(20))
-    g=''.join(f"<path d='M{x},{y-5}l4,5l-4,5l-4,-5z' fill='{p['gilt']}'/>" for x in(20,n-20) for y in(20,n-20))
-    return uri(n,n,P(dent(n,1.5,s),fill=p['paper'],stroke=p['gilt'],stroke_width=3)+fib+P(dent(n,6.5,s),fill='none',stroke=p['line'],stroke_width=1.5)+g)
+    return uri(n,n,P(dent(n,1.5,s),fill=p['paper'],stroke=p['gilt'],stroke_width=3)+fib+P(dent(n,6.5,s),fill='none',stroke=p['line'],stroke_width=1.5))
 def gilt(fill,edge,line=None,s=5,n=70):
     return uri(n,n,P(dent(n,1.5,s),fill=fill,stroke=edge,stroke_width=3)+(P(dent(n,6.5,s),fill='none',stroke=line,stroke_width=1.5) if line else ''))
 def cloth(c,n=40):   # one stitch every 10px, so the sides repeat evenly at any size
