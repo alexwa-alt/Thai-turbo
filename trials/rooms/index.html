@@ -31,9 +31,9 @@ section{padding-block:clamp(26px,4vw,48px)}
 ul{margin:12px 0 0;padding-left:20px}li{margin-top:8px}
 @media(max-width:640px){canvas{height:62vh}.seg{width:100%}.seg button{flex:1;padding-inline:4px;font-size:14px}.ctl{gap:8px}button{font-size:15px;padding-inline:11px}}
 </style></head><body>
-<header><div class="in"><h1>Rooms in new light</h1><p>Five places from the game, each lit for the time of day. Move the mouse over the picture, or drag it on a phone, to look around.</p></div></header>
+<header><div class="in"><h1>Rooms in new light</h1><p>Five places from the game, each lit for the time of day. On a phone, drag the picture to see the rest of it.</p></div></header>
 <div class="in ctl" id="rooms" role="group" aria-label="Place"><button data-r="massage" id="r-massage">Massage shop</button><button data-r="super" id="r-super">Supermarket</button><button data-r="bank" id="r-bank">Bank</button><button data-r="temple" id="r-temple">Temple</button><button data-r="office" id="r-office">Office, from a Grammar Quest</button></div>
-<div id="stage"><canvas id="cv" tabindex="0" role="img" aria-label="The place you chose. Use the left and right arrow keys to look around."></canvas><img id="old" alt="The picture in today’s game" hidden><p id="wait">Mixing the paint…</p></div>
+<div id="stage"><canvas id="cv" tabindex="0" role="img" aria-label="The place you chose. Use the left and right arrow keys to see the rest of it."></canvas><img id="old" alt="The picture in today’s game" hidden><p id="wait">Mixing the paint…</p></div>
 <div class="panel"><div class="in">
 <div class="ctl"><div class="seg" role="group" aria-label="Time of day"><button id="l-morning" data-l="morning">Morning</button><button id="l-jade" data-l="jade">Afternoon</button><button id="l-sunset" data-l="sunset">Sunset</button><button id="l-night" data-l="night">Night</button></div>
 <button id="rain" aria-pressed="false">Rain</button><button id="now" aria-pressed="false">Compare with today’s game</button><button id="pause" aria-pressed="false">Pause</button></div>
@@ -44,7 +44,7 @@ ul{margin:12px 0 0;padding-left:20px}li{margin-top:8px}
 <script>{
 const $=i=>document.getElementById(i),cv=$('cv'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const NAMES={morning:'Morning',jade:'Afternoon',sunset:'Sunset',night:'Night'};
-const FX=[['light','Light','Sun comes through the window and lies across the floor. At night each lantern warms the wall around it.'],['shape','Room shape','A strip of ceiling, side walls, and soft shadows under shelves and feet.'],['depth','Depth','Near things slide further than far things as you look around.'],['shine','Shine','Polished floors reflect a little. At the temple, only the golden chedi glitters.'],['weather','Weather','Rain runs down the window and the room turns cooler. Outdoors, puddles form.'],['air','Air','Dust in the sunbeams, steam, and lanterns that sway.'],['touch','Special touch','One thing that belongs to that place alone.']];
+const FX=[['light','Light','Sun comes through the window and lies across the floor. At night each lantern warms the wall around it. The massage shop and temple stay dim, and the other rooms are brighter.'],['shape','Room shape','A strip of ceiling, side walls, and soft shadows under shelves and feet.'],['shine','Shine','Polished floors reflect a little. At the temple, only the golden chedi glitters.'],['weather','Weather','Rain runs down the window and the room turns cooler. Outdoors, puddles form.'],['air','Air','Dust in the sunbeams, steam, and lanterns that sway.'],['touch','Special touch','One thing that belongs to that place alone.']];
 const TOUCH={massage:'Candles light the shelf and desk, and petals float in the foot bath.',super:'The fridges glow and breathe cold mist, and the till’s red light sweeps the counter.',bank:'The queue number changes with a flash, and the exchange rates light up in turn.',temple:'Candles burn on the altar and the chedi is lit from below. Petals fall by day and fireflies come out on dry nights.',office:'The computer lights its corner, and the coffee steams.'};
 $('what').innerHTML=FX.map(f=>`<li><strong>${f[1]}.</strong> ${f[2]}</li>`).join('');$('touch').innerHTML=Object.entries(TOUCH).map(([k,v])=>`<li><strong>${SCENES[k].name}.</strong> ${v}</li>`).join('');
 $('sw').insertAdjacentHTML('beforeend',FX.map(f=>`<button id="f-${f[0]}" data-f="${f[0]}" aria-pressed="true">${f[1]}</button>`).join(''));
@@ -55,7 +55,7 @@ let room=SCENES[location.hash.slice(1)]?location.hash.slice(1):'massage',look=cl
 const old=()=>{$('old').src=`art/now-${room}-${look==='night'&&room!=='office'?'night':'day'}.webp`};
 async function choose(r,l,first){const moved=r!==room;room=r;look=l;document.querySelectorAll('[data-r]').forEach(b=>press(b,b.dataset.r===r));document.querySelectorAll('[data-l]').forEach(b=>press(b,b.dataset.l===l));if(!$('old').hidden)old();if(!S)return;
  const wait=setTimeout(()=>{$('wait').hidden=false;$('wait').textContent='Mixing the paint…'},S.ready?400:0);
- try{await S.show(r,l);clearTimeout(wait);if(room!==r||look!==l)return;$('wait').hidden=true;if(moved){S.pan=0;S.lean=[0,0];S.jump=true}redraw=80;
+ try{await S.show(r,l);clearTimeout(wait);if(room!==r||look!==l)return;$('wait').hidden=true;if(moved){S.pan=0;S.jump=true}redraw=80;
   say(first?`It’s ${NAMES[l].toLowerCase()} here because that’s the time in Bangkok. ${TOUCH[r]}`:moved?TOUCH[r]:`${SCENES[r].name}: ${NAMES[l].toLowerCase()}`)}
  catch(e){clearTimeout(wait);console.error(e);$('wait').hidden=false;$('wait').textContent='The paintings didn’t arrive. Check your connection, then choose the place again.'}}
 if(!S){$('wait').textContent='This browser can’t draw the moving version, so here is today’s picture instead.';$('old').hidden=false;press($('now'),true);old()}
@@ -65,10 +65,10 @@ else{S.calm=calm;press($('pause'),calm);$('pause').textContent=calm?'Play':'Paus
  toggle('pause',v=>{still=v;$('pause').textContent=v?'Play':'Pause';S.calm=calm&&v});
  toggle('now',v=>{if(v)old();$('old').hidden=!v;say(v?'Today’s game':'The new version')});
  for(const f of FX)toggle('f-'+f[0],v=>{S.on[f[0]]=+v;say(`${f[1]}: ${v?'on':'off'}`)});
- let drag=null;const move=d=>{if(S.room>60)S.pan+=d;else S.lean=[Math.max(-1,Math.min(1,S.lean[0]+d/420)),S.lean[1]];redraw=80};
+ let drag=null;const move=d=>{S.pan+=d;redraw=80};
  cv.onpointerdown=e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)};
- cv.onpointermove=e=>{if(drag!==null){move((drag-e.clientX)/cv.clientWidth*S.view()[2]*1.1);drag=e.clientX}else if(e.pointerType==='mouse'&&!calm){const r=cv.getBoundingClientRect();S.lean=[(e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1];redraw=80}};
- cv.onpointerup=cv.onpointercancel=()=>drag=null;cv.onpointerleave=()=>{if(drag===null&&!calm){S.lean=[0,0];redraw=80}};
+ cv.onpointermove=e=>{if(drag!==null){move((drag-e.clientX)/cv.clientWidth*S.view()[2]*1.1);drag=e.clientX}};
+ cv.onpointerup=cv.onpointercancel=()=>drag=null;
  cv.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();move(e.deltaX*1.4)}},{passive:false});
  cv.onkeydown=e=>{const d={ArrowLeft:-110,ArrowRight:110}[e.key];if(d){e.preventDefault();move(d)}};
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();$('wait').hidden=false;$('wait').textContent='The picture stopped. Reload the page to bring it back.'});
