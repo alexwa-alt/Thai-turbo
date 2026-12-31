@@ -524,7 +524,7 @@ body:has(#sheet[open]) :is(.folk,.bg-under) *,.unseen :is(.folk,.bg-under) *{ani
 /* something to do with your hands in each lesson (src/61d-loop-hands.js) */
 .hd-stage{display:block;width:100%;max-width:460px;margin:0 auto 10px;border:2px solid var(--line);border-radius:14px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .hd-hit{fill:transparent}.hd[data-act],.hd[data-id=jug]{cursor:grab}.hd[data-place]{cursor:pointer}.hd:focus{outline:none}
-.hd:focus-visible .hd-hit{stroke:#fff1cf;stroke-width:9;paint-order:stroke}.hd:focus-visible .hd-hit,.hd[aria-pressed=true] .hd-hit{stroke:#1f4d66;stroke-width:4}.hd[aria-pressed=true] .hd-hit{fill:#ffe08a;fill-opacity:.75}
+.hd:focus-visible .hd-hit{stroke:#fff1cf;stroke-width:9;paint-order:stroke}.hd:focus-visible .hd-hit,.hd[aria-pressed=true] .hd-hit{stroke:#1f4d66;stroke-width:4}.hd[aria-pressed=true] .hd-hit{fill:#ffe08a;fill-opacity:.75}.hd[aria-pressed=true] .hd-art>text{fill:#2b1c18!important}
 .hd[data-act]:hover .hd-art{filter:drop-shadow(0 0 5px #ffe08a)}.hd-up,.hd:not([data-act],[data-id=jug]){pointer-events:none}.hd-fall{animation:hd-fall .5s}.hd-stream[hidden]{display:none}.hd-ask{margin:-4px 0 6px;text-align:center}.hd-note.note{color:var(--ink);margin:0 0 10px}
 .hd-lost{padding:0 3px;font-style:normal;color:var(--soft);opacity:.75;border-radius:6px;background:var(--tint)}.hd-pad{max-width:340px;margin:0 auto 10px;padding:12px;border:2px solid var(--line);border-radius:14px;background:var(--tint)}.hd-lcd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0;padding:8px 14px;border-radius:8px;background:#23302b;color:#a8f0bd}.hd-lcd b{font-size:32px;line-height:1.1;letter-spacing:3px}.hd-lcd.bad{color:#ffb09c}
 .hd-keys{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:8px;touch-action:manipulation}.hd-keys button{grid-column:span 2;min-height:46px;padding:4px;font-size:21px}.hd-keys button:nth-last-child(-n+2){grid-column:span 5}
@@ -540,7 +540,7 @@ body:has(#sheet[open]) :is(.folk,.bg-under) *,.unseen :is(.folk,.bg-under) *{ani
 .hd-bob{animation:hd-bob 1.2s ease-in-out infinite alternate}@keyframes hd-bob{to{transform:translateY(-10px)}}
 .hd-raise{animation:hd-raise .45s ease-out}@keyframes hd-raise{from{transform:translateY(80px)}}
 /* who's there, and the things you collect on a dash (src/61-loop.js) */
-.lp-tray{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:-6px 0 10px;padding:0;list-style:none}.lp-tray li{margin:0}.lp-tray svg{display:block;width:32px;height:32px;border-radius:8px;background:#fffaf0;border:2px solid var(--line)}
+.lp-tray{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:-8px 0 6px;padding:0;list-style:none}.lp-tray li{margin:0}.lp-tray svg{display:block;width:28px;height:28px;border-radius:8px;background:#fffaf0;border:2px solid var(--line)}
 .lp.lp-has-tray .lp-art{height:min(14vh,120px)}
 @media(prefers-reduced-motion:reduce){.hd-thump,.hd-swing,.hd-roll,.hd-bob,.hd-raise{animation:none}}
 /* Moving water, light and gold (src/62-glow.js). It fades in over the painting. */
