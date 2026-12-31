@@ -46,6 +46,8 @@ Write `tests/<name>.js` with `tests/lib.js`, covering phone and laptop: opening,
 
 ## Finishing
 
+If the change adds, removes or alters anything that teaches or practises grammar (a Grammar Quest, a sentence pattern, a small-word question, a lesson or a side quest), check `docs/grammar-checklist.md` and update it in the same commit: the marks, where each point is taught, the “Planned” column, the totals and the date. Follow the rules at the top of that file. If nothing in it needs to change, say so in your report.
+
 Commit on your branch with a clear message ending with the two attribution lines in `.gitmessage`. Don't push, don't touch other branches, don't publish anything. Report briefly: files changed, how it works, test results, doubts about the Thai.
 
 ## Side stories
