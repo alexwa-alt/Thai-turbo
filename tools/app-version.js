@@ -13,7 +13,7 @@ ${policyHtml(true,o,'h2').replace(/<(h2|ul|p)>/g,'\n<$1>').trim()}
 </body></html>
 `;
 const to=process.argv[3]?path.resolve(process.argv[3]):at('build/app');
-if(!process.argv[3])fs.writeFileSync(at('store/privacy-policy.html'),page(blankOwner));
+if(!process.argv[3])fs.mkdirSync(at('store'),{recursive:true}),fs.writeFileSync(at('store/privacy-policy.html'),page(blankOwner));
 if(process.argv[2]==='app'){
  const own=!process.argv[3]&&fs.existsSync(at('store/details.json'))?JSON.parse(read('store/details.json')):{},owner={...blankOwner};for(const k in own){if(!(k in owner))throw Error('store/details.json: nothing is called '+k);owner[k]=String(own[k])}
  const once=(s,a,b)=>{const n=s.split(a).length-1;if(n!==1)throw Error(`"${a}" is there ${n} times, not once`);return s.replace(a,()=>b)};

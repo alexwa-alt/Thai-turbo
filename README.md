@@ -11,7 +11,8 @@ Yak Rian (อยากเรียน, “want to learn”) is a game for learni
 | `scenes/` | The four area pictures (Around Bangkok, My home, Out in the village, Upcountry): what is in each, and what draws and moves it. `build.sh` joins them into `game/areas.js` |
 | `trials/` | Trial versions of bigger ideas, separate from the game |
 | `art/` | The scripts and word list that generate the pictures and the generated files listed below |
-| `docs/` | [The grammar checklist](docs/grammar-checklist.md): which points of Thai grammar the game teaches so far, and where |
+| `docs/` | [The grammar checklist](docs/grammar-checklist.md): which points of Thai grammar the game teaches so far, and where. [Draft answers for the app stores](docs/store-privacy-answers.md) |
+| `store/` | For the App Store and Google Play: the privacy policy as a page to put on a website, and an example of the details to fill in |
 | `tests/` | Automatic play-throughs on phone and laptop sizes |
 | `tools/` | Short scripts for combining and checking changes, and `lesson-audio.py`, which plans the say-it-first lessons and turns recorded lines into sound files |
 
@@ -31,6 +32,24 @@ The game runs as a Claude artifact. Conversations and online saving need Claude,
 - **Extra practice:** 565 everyday words, words that go together, everyday against formal speech, reading drills, counting words, word families, fast speech, tones, a hands-free round, ten say-it-first lessons for a walk, signs, an eight-chapter mystery, what to call people, small words such as ná, telling a story three times, and a weekly real-life mission.
 
 Each extra activity can be switched off in the Menu.
+
+Before the first visit, everybody says whether they are 18 or over. Before anything goes to the AI, they are asked to agree, and nothing is sent if they don't. The Menu also has the privacy policy, a switch for the AI, a way to delete everything, and credits (`src/74-safety.js`, `src/74b-privacy.js`).
+
+## The app version
+
+The same code makes a second version, for the App Store and Google Play:
+
+```bash
+./build.sh app
+```
+
+It goes in `build/app/`, which git leaves out, with the privacy policy to host beside it in `build/privacy-policy.html`. **One switch tells the two apart: `APP_VERSION` in `src/01a-services.js`.** It stays false in the code, and the build turns it on in the copy. Use it like this:
+
+- `APP_VERSION?a:b` for something that works differently, and `wd('words on claude.ai','words in the app')` for words.
+- The app has no friends online, no Check the Thai page, no recordings of friends, no list of activities to turn off, no lesson recording, no Claude voice, no listening by the web view and no online saving.
+- **It has no server yet.** `src/01a-services.js` says exactly what the app has to provide, under PLACEHOLDER. Until then conversations say that the AI isn't connected, and reports can only be copied.
+- **Your own details:** copy `store/details.example.json` to `store/details.json` and fill it in. Git leaves that file out, because this repo is public. The build says which gaps are left.
+- **On Android,** a web view has no voices of its own, so the app must pass Thai lines to the phone's voice through `YAK_APP.tts`. This hasn't been tried on a phone.
 
 ## What friends share
 
@@ -98,7 +117,7 @@ The full set also runs on GitHub, shared between ten machines. Push to a branch 
 
 Review timing uses [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) (MIT License; the full text is at the top of `game/fsrs.js`).
 
-The fonts come from Google Fonts when the page opens: Mali, Charm and Kanit by Cadson Demak, and Noto Sans Thai Looped and Noto Serif Thai by the Noto Project, all under the SIL Open Font License 1.1.
+The fonts travel with the game in `game/fonts/`: Mali, Charm and Kanit by Cadson Demak, and Noto Sans Thai Looped and Noto Serif Thai by the Noto Project, all under the SIL Open Font License 1.1 (`game/fonts/OFL.txt`). `tools/fonts.py` fetches them and cuts them down to the letters the game uses. The same licences are on the Credits page, from `data/licences.js`.
 
 The pictures are drawn by the scripts in `art/`. `days.js`, `days.py` and `riverside.js` paint the outdoor ones for each time of day. The light in the rooms (`src/65-rooms.js`) works from each room’s daytime painting and an outline of its furniture and windows: after repainting a room, run `node split.js <folder> && python3 roomcut.py <folder>`. The area pictures are painted in layers by `art/areas/`: `render.js` paints, `togame.py` packs them into the game and `posters.js` makes the still versions. A Claude artifact holds at most 512 files, so small pictures travel together in the `sprites` files (`art/bundle.py`). The reading figures in `trials/` were counted from the Thai National Corpus word list.
 
@@ -108,7 +127,7 @@ The fisherman who rows down the river on the home picture is painted by `rower.j
 
 `game/snd/lesson-1.mp3` was made with computer voices. It is there only to find out whether a locked phone keeps playing a lesson. Its Thai tones are often wrong, so it isn’t a model to copy.
 
-- **Thai:** the Thai voice of [Massively Multilingual Speech](https://github.com/facebookresearch/fairseq/tree/main/examples/mms) by Meta AI, under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The lines were cut to length, brought to one loudness and joined together. **That licence doesn’t allow commercial use, so this file must be replaced before the game is sold or earns money in any way.**
+- **Thai:** the Thai voice of [Massively Multilingual Speech](https://github.com/facebookresearch/fairseq/tree/main/examples/mms) by Meta AI, under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The lines were cut to length, brought to one loudness and joined together. **That licence doesn’t allow commercial use, so this file must be replaced before the game is sold or earns money in any way.** The app version leaves it out.
 - **English:** the Piper voice [“cori”](https://brycebeattie.com/files/tts/) by Bryce Beattie, made from public domain LibriVox recordings.
 
 Both were run with [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (Apache License 2.0). Neither voice is part of the game. To replace the file, record the lines that `python3 tools/lesson-audio.py list 1` names, then see `python3 tools/lesson-audio.py --help`. Once it’s a real voice, take `trial:1` out of `MORE.lessonFile` in `data/lessons.js`.

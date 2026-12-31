@@ -20,7 +20,10 @@ Run `./build.sh` after every change. Never edit `game/app.js`, `game/style.css` 
 `src/06a-features.js` explains `feature({...})`. `src/06b-drill.js` is a ready-made run of tap-the-answer questions: use it unless you have a good reason not to. `src/20-progress-check.js` is a complete small example. Useful helpers: `esc()` (escape all text), `sheet(name,title,html)`, `spk(thai,big)` (speaker button), `say(thai)`, `tapLine({th,rom,en})` (a romanised line whose words can be tapped), `hy(word)`, `BY[id]`/`word(id)`, `known(id)`, `knows(symbol)`, `readable(word)`, `shuffle`, `others(pool,f,right,n)` (wrong answers), `placeAt(id)`, `PLACES`, `PEOPLE`, `FACE(personId)` (portrait), `keep(key)`/`setKeep(key,obj)` (your own saved facts), `unsure({th,rom,en})` (the "Not checked yet" mark), `gets(name)` (what this speaking level gets, from the table in `src/05b-levels.js`: never check the level itself), `me()` (how the player speaks), `asShe(th,rom)` (turns a phǒm/khráb line into the chǎn/khâ version: use it for every line the player would say, when `S.set.me==='f'`).
 
 Rules:
-- Saved progress only grows. Never rename or delete saved keys.
+- Saved progress only grows. Never rename or delete saved keys. The one exception is a player who chooses Delete my data. A new key must begin with `naa-dee-`, so that it goes too.
+- Ask the AI only through `sample`, never another way: `src/01a-services.js` makes sure the player has agreed first. Put `flagBtn(what, text)` beside anything it wrote, so that it can be reported.
+- If something new is saved, sent or recorded, change the privacy policy (`src/74b-privacy.js`) and `docs/store-privacy-answers.md` in the same commit. If it's sent to the AI, add one to `AI_TERMS` in `src/74-safety.js` too.
+- Words that name Claude, the browser or this page need words for the app version as well: `wd('here','in the app')`. `node tests/safety.js app menu` finds the ones you missed.
 - Every screen works at 390 and 1100 px wide, light and dark, by tap and by keyboard, and with no sound (show the line if `silent()`).
 - Show Thai script only where reading is the point. Romanised Thai is the default.
 - Where new Thai is shown after an answer or in a list, add `unsure(line)` beside it.

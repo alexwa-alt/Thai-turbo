@@ -3,7 +3,7 @@
 const fs=require('fs'),os=require('os'),path=require('path'),G=path.resolve(__dirname,'../game'),phone=process.argv[2]==='m';
 const D=fs.mkdtempSync(path.join(os.tmpdir(),'trip-'));process.on('exit',()=>fs.rmSync(D,{recursive:true,force:true}));
 const has=f=>fs.existsSync(G+'/art/'+f+'.webp'),read=f=>fs.readFileSync(G+'/'+f,'utf8');
-fs.mkdirSync(D+'/art');for(const f of fs.readdirSync(G))if(f!=='art'&&f!=='snd')fs.copyFileSync(G+'/'+f,D+'/'+f);for(const f of fs.readdirSync(G+'/art'))fs.symlinkSync(G+'/art/'+f,D+'/art/'+f);
+fs.mkdirSync(D+'/art');for(const f of fs.readdirSync(G))if(f!=='art'&&f!=='snd')fs.cpSync(G+'/'+f,D+'/'+f,{recursive:true});for(const f of fs.readdirSync(G+'/art'))fs.symlinkSync(G+'/art/'+f,D+'/art/'+f);
 const stand=(a,b)=>{if(!has(a))fs.symlinkSync(`${G}/art/${b}.webp`,`${D}/art/${a}.webp`)},stub=[];
 const THINGS={vans:'rodtuu rodtua dtaaraangwelaa chohngkaaidtua maanang grabpaobpee kohngfaag naaligaa',roadside:'bpamnaamman yaangalai maeraeng krueangyon bpaai taangyaeg saalaa kwaai',guest:'bple mung pukao rabiang faichaai gohngfai dtonson gaanaam'},WHO={som:'mint',dam:'dtom',kaeo:'jiab'},ROOM={vans:'garage',roadside:'garage',guest:'hliving'};
 const scene=read('scene.js'),places=read('places.js'),hubs=read('hubs.js');

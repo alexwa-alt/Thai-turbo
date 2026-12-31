@@ -22,7 +22,8 @@ function gateRead(){const was=[gateIs,$('#gt').textContent,gateShut];const l=[..
 const ageWait=[];const afterAge=f=>ageOk()?f():ageWait.push(f); // what has to wait until the question is answered
 const ageYoung=()=>{try{const t=+localStorage.getItem(AGEKEY);return !!t&&Math.abs(now()-t)<DAY}catch{return false}};
 // Called at each redraw, because progress can arrive from online, or belong to somebody else who has just signed in
-function ageGate(){if(wiped)return;if(ageOk()){if(gateIs==='age'){gateEnd();setTimeout(()=>{for(const f of ageWait.splice(0))f()})}return}if(gateIs==='age')return;if(ageYoung())return ageNo();
+function ageGate(){if(wiped||hosted()&&!settled&&!ageOk()&&!ageYoung())return; // on a new device the answer may still be on its way from online. It's waited for a few seconds at most (settle1), and choices are held meanwhile
+ if(ageOk()){if(gateIs==='age'){gateEnd();setTimeout(()=>{for(const f of ageWait.splice(0))f()})}return}if(gateIs==='age')return;if(ageYoung())return ageNo();
  gate('age','Are you 18 or over?',`<p class="lead">Yak Rian is for adults. You talk with characters played by AI, and what they say can’t all be checked beforehand.</p>${nothingYet()?'':'<p>This is asked once. Your progress is safe.</p>'}<button class="go" data-act="age-yes">I’m 18 or over</button><button class="soft wide" data-act="age-young">I’m under 18</button><p class="center">${gatePolicy}</p>`)}
 const ageSure=()=>gate('age','Are you sure?','<p class="lead">If you’re under 18, you can’t use Yak Rian yet.</p><button class="go" data-act="age-back">Go back</button><button class="soft wide" data-act="age-no">Yes, I’m under 18</button>');
 function ageNo(){gate('age','Come back when you’re 18',`<p class="lead">Yak Rian is only for people aged 18 or over, so it stops here.</p><p>${nothingYet()?'Nothing about you has been sent anywhere.':'The progress saved here hasn’t been changed.'} You can close ${wd('this page','the app')} now.</p>`)}
