@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Little buffalo art styles</title>
+<meta name="claude:search" content="Mock-ups of three art styles for a Thai read-aloud storybook about a little buffalo looking for Mum: watercolour, temple mural and shadow puppet. Tap a scene to see it full screen and watch it being painted.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&family=Sarabun:wght@400;600&display=swap">
+<style>/* a picture-book proof sheet: paper, indigo ink, one column, three scenes per style */
+:root{--paper:#f7f4ec;--ink:#1e2747;--soft:#545d78;--line:#d9d4c4;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#141a2e;--ink:#eee9da;--soft:#b4b8cc;--line:#33406a;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#141a2e;--ink:#eee9da;--soft:#b4b8cc;--line:#33406a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Sarabun,system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+h1,h2{font-family:Mali,cursive;line-height:1.2;margin:0}h1{font-size:2rem}h2{font-size:1.4rem;margin-top:36px}p{max-width:68ch;margin:8px 0;color:var(--soft)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px;margin-top:12px}
+.shot{display:block;width:100%;padding:0;border:0;background:var(--line);cursor:pointer;border-radius:6px;overflow:hidden}
+.frame{position:relative;width:100%;aspect-ratio:1600/923;container-type:inline-size}
+.frame canvas{position:absolute;left:-12.5%;top:-14.95%;width:125%;height:auto;display:block}
+.say{position:absolute;left:3%;top:9%;max-width:58%;text-align:left;font:500 3cqw/1.45 Mali,cursive;padding:1cqw 1.8cqw}
+.say small{display:block;font:400 1.9cqw/1.4 Sarabun,sans-serif;opacity:.8}.say .l2{display:block}
+.noen .say small{display:none}
+.watercolour .say{color:#33251c;background:radial-gradient(closest-side,#f9f5eaf2 68%,#f9f5ea00);padding:2.4cqw 4cqw;left:1%}
+.mural .say{color:#2a1712;background:#f6e9c8;border:.35cqw solid #9c2f22;outline:.25cqw solid #c9962e;outline-offset:.25cqw}
+.puppet .say{color:#fff3d6;background:#140b0ae6;border-radius:.4cqw;top:12%}
+#view{position:fixed;inset:0;background:#000;display:none;z-index:9;overflow:hidden;touch-action:manipulation}#view.on{display:block}
+#stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+#view .frame{overflow:visible}
+.bar{position:absolute;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));display:flex;gap:6px}
+.bar{transition:opacity .5s}.bar.away:not(:focus-within){opacity:0;pointer-events:none}
+.bar button{font:600 14px Sarabun,sans-serif;min-width:44px;min-height:44px;padding:0 12px;border-radius:22px;border:0;background:#000a;color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid #e0a52e;outline-offset:2px}
+@media(orientation:portrait) and (max-width:700px){#view{inset:auto;left:0;top:0;width:100vh;height:100vw;height:100dvw;width:100dvh;transform-origin:top left;transform:rotate(90deg) translateY(-100%)}}
+</style></head><body>
+<main><h1>Little buffalo looks for Mum</h1>
+<p>Three art styles, each shown on the same three scenes. Tap a picture to see it full screen (turn your phone sideways), then tap “Paint it” to watch it being painted. The buttons fade away; tap the picture to bring them back. Look for Mum in the mud in every scene.</p>
+<p>The Thai has not been checked by a native speaker yet.</p>
+<div id="list"></div></main>
+<div id="view" role="dialog" aria-label="Full-screen scene"><div id="stage"></div><div class="bar"><button id="prev" aria-label="Previous scene">‹</button><button id="next" aria-label="Next scene">›</button><button id="paint">Paint it</button><button id="en">English</button><button id="close" aria-label="Close">✕</button></div></div>
+<script src="brush.js"></script><script src="cast.js"></script><script src="watercolour.js"></script><script src="mural.js"></script><script src="puppet.js"></script><script src="page.js"></script>
+</body></html>
