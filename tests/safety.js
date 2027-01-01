@@ -4,7 +4,7 @@
 const fs=require('fs'),os=require('os'),path=require('path'),cp=require('child_process');const [,,V='page',PART='first']=process.argv,APP=V==='app';
 if(APP){process.env.D=fs.mkdtempSync(path.join(os.tmpdir(),'yakapp-'));cp.execFileSync('node',[__dirname+'/../tools/app-version.js','app',process.env.D]);process.on('exit',()=>fs.rmSync(process.env.D,{recursive:true,force:true}))}
 const {run,seed}=require('./lib.js');const phone=true,AI={sample:1,tts:0,report:0};
-const words=['nam','khaaw','kaafae'],done={x:{'ok.age':{a:1,t:1}}},both={x:{'ok.age':{a:1,t:1},'ok.ai':{a:1,t:1}}};
+const words=['nam','khaaw','kaafae'],done={x:{'ok.age':{a:1,t:1}}},both={x:{'ok.age':{a:1,t:1},'ok.ai':{a:2,t:1}}};
 run(async({open,ok,errs})=>{const at=(g,s)=>g.p.locator(s).first(),shot=async(g,n)=>process.env.SHOTS&&(await g.p.addStyleTag({content:'#toast{display:none!important}'}),1)&&g.p.screenshot({path:`${__dirname}/s-${V}-${n}.png`});
  const gate=g=>g.p.evaluate(()=>document.querySelector('#gate').open?document.querySelector('#gate').innerText:''),hit=(g,a)=>g.p.click(`#gate [data-act="${a}"]`),asked=g=>g.p.evaluate(()=>T.prompts.length);
  const saved=g=>g.p.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('naa-dee')));
@@ -24,7 +24,7 @@ run(async({open,ok,errs})=>{const at=(g,s)=>g.p.locator(s).first(),shot=async(g,
   const o=await open({phone,ask:true,state:seed({words,earn:40}),app:AI}),was=await o.st();ok('an existing player is asked once, and told their progress is safe',/Your progress is safe/.test(await gate(o)));await hit(o,'age-yes');const now=await o.st();
   ok('their progress is all there',JSON.stringify(now.cards)===JSON.stringify(was.cards)&&now.earn===40&&now.x['ok.age'].a===1);await o.p.reload();await o.p.waitForTimeout(700);ok('and they aren’t asked again',!await gate(o));
   // a backup code can't answer for somebody else
-  const code=await o.ev(async()=>{setKeep('ok.ai',{a:1});await backup();return document.querySelector('#sheet textarea').value});
+  const code=await o.ev(async()=>{setKeep('ok.ai',{a:2});await backup();return document.querySelector('#sheet textarea').value});
   const n=await open({phone,ask:true,state:seed(done),app:AI});await n.ev(()=>backup());await n.p.fill('#paste',code);await n.p.click('#sheet [data-act="backup-add"]');await n.p.waitForTimeout(500);const st=await n.st();ok('a code brings progress but not agreement',!!st.cards['nam.hear']&&!st.x['ok.ai'],JSON.stringify(st.x['ok.ai']));
  }
  if(PART==='chat'){

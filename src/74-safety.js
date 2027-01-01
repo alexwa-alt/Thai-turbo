@@ -1,7 +1,7 @@
 /* ---------- the age check, agreeing to the AI, reporting what it said, deleting everything, and the pages behind them in the Menu ---------- */
 // Saved: keep('ok.age') {a:1} once you've said you are 18 or over. keep('ok.ai') {a: the number of the terms agreed to, or 0 after Not now or turning it off}.
 // A backup code never carries either of them (src/10-setup.js). On this device only: AGEKEY, when somebody said they were under 18.
-const AI_TERMS=1; // add one when something new is sent, or it goes to somebody new, so that everybody is asked again
+const AI_TERMS=2; // add one when something new is sent, or it goes to somebody new, so that everybody is asked again
 const AGEKEY='naa-dee-age';
 const ageOk=()=>keep('ok.age').a===1, aiOk=()=>keep('ok.ai').a===AI_TERMS, aiNo=()=>keep('ok.ai').a===0, aiAsked=()=>aiOk()||aiNo();
 const aiWord=()=>APP_VERSION&&!sample?'Not connected':aiOk()?'On':aiNo()?'Off':'You’ll be asked before anything is sent';
@@ -40,7 +40,7 @@ function askAI(){if(aiOk())return Promise.resolve();return aiJob??=new Promise((
 let aiEnd=null;
 const aiAsk=why=>`<p class="note">${why}</p><button class="go" data-act="ai-on">Read about it, and choose</button>`;
 function aiPage(){const on1=aiOk();sheet('ai','Use of AI',`<p class="lead">${APP_VERSION&&!sample?'The AI isn’t connected in this copy of the app, so nothing is sent.':on1?'You’ve agreed that the game may use AI.':aiNo()?'The AI is off. Nothing is sent to it.':'You haven’t been asked yet. Nothing has been sent.'}</p>
- <p>The AI plays the people in conversations, gives you feedback, sets the scene for your own situations, suggests better phrases in Tell it again, writes the report for your teacher and explains some words. It’s made by Anthropic.</p><p>Everything else works without it. At the first two speaking levels, conversations are written beforehand and don’t use AI.</p>
+ <p>The AI plays the people in conversations, gives you feedback, sets the scene for your own situations, suggests better phrases in Tell it again, comments on your reading of a story, writes the report for your teacher and explains some words. It’s made by Anthropic.</p><p>Everything else works without it. At the first two speaking levels, conversations are written beforehand and don’t use AI.</p>
  ${on1?'<button class="go" data-act="ai-off">Turn it off</button><p class="hint">Nothing more is sent after that. What was sent before isn’t called back. The privacy policy says how long it’s kept.</p>':APP_VERSION&&!sample?'':'<button class="go" data-act="ai-on">Read about it, and choose</button>'}
  <button class="soft wide" data-act="privacy">Privacy policy</button><button class="soft wide" data-act="menu">Back to the Menu</button>`)}
 const aiOn=()=>askAI().catch(()=>{}).then(()=>{if(screen==='ai'&&$('#sheet').open)aiPage()});
@@ -90,7 +90,7 @@ addEventListener('storage',e=>{if(e.key===KEY&&e.newValue===null&&!wiped){wiped=
 const privacyPage=()=>sheet('privacy','Privacy policy',`<div class="policy">${policyHtml(APP_VERSION,OWNER)}</div><button class="soft wide" data-act="menu">Back to the Menu</button>`);
 async function creditsPage(){try{await more()}catch{}const L=self.MORE?.licences;sheet('credits','Credits',`<p class="lead">Yak Rian uses fonts and code that other people have shared.</p>
  <h3>Fonts</h3><ul>${FONTS.map(([n,who])=>`<li><b>${n}</b>, by ${who}</li>`).join('')}</ul><p>All five are under the SIL Open Font License 1.1. They were cut down to the letters the game uses.</p>${L?`<details><summary>Read the font licence</summary><pre class="licence">${esc(L.fonts)}</pre></details>`:''}
- <h3>Code</h3><p><b>ts-fsrs</b>, by Open Spaced Repetition, decides when each word comes back for review. It’s under the MIT License.</p>${L?`<details><summary>Read the code licence</summary><pre class="licence">${esc(L.code)}</pre></details>`:''}
+ <h3>Code</h3>${APP_VERSION?'':'<p><b>lamejs</b>, under the LGPL, turns a reading into an MP3. It’s fetched from jsDelivr only when you make one.</p>'}<p><b>ts-fsrs</b>, by Open Spaced Repetition, decides when each word comes back for review. It’s under the MIT License.</p>${L?`<details><summary>Read the code licence</summary><pre class="licence">${esc(L.code)}</pre></details>`:''}
  ${L?'':'<p class="err" role="alert">The licences didn’t load. Check your connection and open this page again.</p>'}<h3>Everything else</h3><p>The pictures were drawn for the game. The Thai was written with the help of AI, and some of it hasn’t been checked by a Thai speaker yet.</p><button class="soft wide" data-act="menu">Back to the Menu</button>`)}
 const FONTS=[['Mali','Cadson Demak'],['Charm','Cadson Demak'],['Kanit','Cadson Demak'],['Noto Sans Thai Looped','the Noto Project'],['Noto Serif Thai','the Noto Project']];
 Object.assign(EXTRA,{'gate-policy':gateRead,'gate-back':()=>gateBack?.(),'age-yes':()=>{try{localStorage.removeItem(AGEKEY)}catch{}setKeep('ok.age',{a:1});ageGate()},'age-young':ageSure,'age-back':()=>{gateIs='';ageGate()},'age-no':()=>{try{localStorage.setItem(AGEKEY,now())}catch{}ageNo()},

@@ -86,3 +86,14 @@ klohn|“clone”
 nêe|“knee”
 sà-nùg|the “su” in “sun”, then “nook”, without letting the k pop
 jang|the “jung” in “jungle”`.split('\n').map(r=>r.split('|')));
+
+// The warm-up before a story (src/80). It must not give the story away: teach only what its first pages open with, use no picture or line from later on,
+// and say nothing in the hook that the blurb doesn't. words: romanised: [Thai, English, a picture from the book, a note]. steps, in order: meet a word, recall it later
+// with other things between, and build a line: ['build', Thai, romanised, English, its words as on the tiles]. Nothing is built before each of its words is met.
+MORE.tales.books['1A2'].warm={hook:'A little buffalo wakes up and can’t find Mum. It asks everyone it meets. Will you be able to follow?',
+ words:{'mâe':['แม่','Mum',''],'nǎi':['ไหน','where?','calf-call'],'yùu':['อยู่','is (somewhere)','','It says where something or somebody is.'],
+  'hěn':['เห็น','see','calf'],'mái':['ไหม','(makes it a yes-or-no question)','','Put it at the end of a sentence to ask yes or no.']},
+ steps:[['meet','mâe'],['meet','nǎi'],['recall','mâe'],['meet','yùu'],['recall','nǎi'],['recall','yùu'],
+  ['build','แม่อยู่ไหน','Mâe yùu nǎi','Where is Mum?','mâe yùu nǎi'],
+  ['meet','hěn'],['meet','mái'],['recall','hěn'],['recall','mâe'],['recall','mái'],
+  ['build','เห็นแม่ไหม','Hěn mâe mái','Have you seen Mum?','hěn mâe mái']]};

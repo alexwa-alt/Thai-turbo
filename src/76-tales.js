@@ -48,24 +48,24 @@ const tlArt=id=>`<svg viewBox="0 0 160 90" aria-hidden="true">${TL_ART[id]?.()||
 const tlStatus=id=>{const k=keep('tales'),at=k['at_'+id]||0;return at?`Carry on at page ${at}`:k['done_'+id]?'Read. Open it again':'Ready to read'};
 function talesPage(){const head='<h2 class="pg">Tales</h2><p class="secsub">Picture stories to read aloud, for your pronunciation and fluency.</p>';
  if(!self.MORE){more().catch(()=>toast('The stories didn’t load. Check your connection.'));return `${head}<p class="secsub">Fetching the books…</p>`}
- const {shelf,books}=MORE.tales,card=([id,,title])=>{const b=books[id];return b?`<li><button data-act="tale-open" data-id="${id}"><span class="tale-pic"><img src="${b.art}cover.webp" width="800" height="450" alt=""></span><strong>${esc(title)}</strong><small>${tlStatus(id)}</small></button></li>`
+ const {shelf,books}=MORE.tales,card=([id,,title])=>{const b=books[id];return b?`<li><button data-act="tale-open" data-id="${id}"${tlHow?'':' disabled'}><span class="tale-pic"><img src="${b.art}cover.webp" width="800" height="450" alt=""></span><strong>${esc(title)}</strong><small>${tlStatus(id)}</small></button></li>`
   :`<li class="soon"><div><span class="tale-pic">${tlArt(id)}<em>Coming soon</em></span><strong>${esc(title)}</strong></div></li>`};
- return head+SPEAKS.map((s,i)=>{const l=shelf.filter(x=>x[1]===i+1);return l.length?`<h3 class="pgh">${s.n}${spLevel()===i+1?' <small class="tale-you">your level</small>':''}</h3><ul class="tales">${l.map(card).join('')}</ul>`:''}).join('')}
+ return head+tlChooser()+SPEAKS.map((s,i)=>{const l=shelf.filter(x=>x[1]===i+1);return l.length?`<h3 class="pgh">${s.n}${spLevel()===i+1?' <small class="tale-you">your level</small>':''}</h3><ul class="tales">${l.map(card).join('')}</ul>`:''}).join('')}
 
 /* the open book: a full-screen dialog of its own, so the practice panel can open over it */
-function tlOpen(id){const book=MORE.tales.books[id];if(!book||tl)return;hush();
+function tlOpen(id){const book=MORE.tales.books[id];if(!book||tl||!tlHow)return;hush();
  const d=document.createElement('dialog');d.id='tale';d.setAttribute('aria-label',book.title[2]);
- d.innerHTML=`<div class="tale-view" tabindex="-1"><canvas role="img"></canvas><div class="tale-words"></div><p class="tale-wait" role="status">Mixing the paints…</p>
+ d.innerHTML=`<div class="tale-view" tabindex="-1" data-how="${tlHow}"><canvas role="img"></canvas><div class="tale-words"></div><p class="tale-wait" role="status">Mixing the paints…</p>
   <div class="tale-bar"><button data-tale="prev" aria-label="Previous page">‹</button><button data-tale="next" aria-label="Next page">›</button><button data-tale="en">English</button><button data-tale="again">Replay page</button></div>
-  <button class="tale-help" data-tale="help" data-act="tale-help" hidden>Practise</button><button class="tale-x" data-act="tale-close" aria-label="Close the story">✕</button></div>`;
+  <div class="tale-left"><button class="tale-help" data-tale="help" data-act="tale-help" hidden${tlHow==='friend'?' disabled title="Switched off while you read to your friend"':''}>${tlHow==='ai'?'Read to AI':'Practise'}</button>${tlHow==='mp3'?'<button data-act="tale-rec">● Record</button>':''}</div><button class="tale-x" data-act="tale-close" aria-label="Close the story">✕</button></div>`;
  document.body.append(d);d.showModal();d.querySelector('.tale-view').focus({preventScroll:true});
  const me=tl={id,book,d},saved=keep('tales')['at_'+id]||0;
  me.player=tlPlayer(d,book,saved,i=>{const last=book.pages.length,at=i===last?0:i,k=keep('tales');
   if((k['at_'+id]||0)!==at||i===last&&!k['done_'+id])setKeep('tales',{['at_'+id]:at,...i===last&&{['done_'+id]:1}})});
  me.player.job.then(()=>d.querySelector('.tale-wait')?.remove()).catch(()=>{const w=d.querySelector('.tale-wait');if(w)w.innerHTML='A picture didn’t load. <button class="go" data-act="tale-again">Try again</button>'});
- d.addEventListener('close',()=>{if(tl!==me)return;tl=null;me.player.stop();d.remove();hush();
+ d.addEventListener('close',()=>{if(tl!==me)return;tl=null;me.player.stop();d.remove();hush();tlRecStop();
   try{window.screen.orientation?.unlock?.();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch{}render();$(`[data-act="tale-open"][data-id="${id}"]`)?.focus({preventScroll:true})})}
-Object.assign(EXTRA,{'tale-open':b=>tlOpen(b.dataset.id),'tale-close':()=>tl?.d.close(),'tale-again':()=>{const id=tl.id;tl.d.close();setTimeout(()=>tlOpen(id),50)}});
+Object.assign(EXTRA,{'tale-open':b=>tlHow==='solo'?tlWarmOffer(b.dataset.id):tlOpen(b.dataset.id),'tale-close':()=>tl?.d.close(),'tale-again':()=>{const id=tl.id;tl.d.close();setTimeout(()=>tlOpen(id),50)}});
 // A line as the reader sees it: Thai letters for each word they can read (the same rule as Stories to read), romanised otherwise. Thai puts no space between the words of a phrase.
 const tlShown=l=>tlParts(l).join('');
 // The same line in pieces: every second piece is a word, in the order of the line's words, so each one can be found and tapped

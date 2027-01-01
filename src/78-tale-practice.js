@@ -17,7 +17,7 @@ function tlSay(rom){const k=wkey(rom),like=MORE.tales.sounds[k];if(!like)return 
 // Words of one syllable, each once: the tone line draws one shape at a time
 const tlToneWords=l=>l.words.map((th,i)=>({th,rom:wkey(l.roms[i])})).filter((w,i,a)=>!w.rom.includes('-')&&a.findIndex(x=>x.th===w.th)===i).map(w=>({...w,en:meaning(w.rom,w.th),t:tlTone(w.rom)}));
 function tlHelp(n=0){const page=tl.player.page();if(!page)return;tp={id:tl.id,page,n:Math.min(n,tl.book.pages[page-1].length-1)};tlPaint()}
-function tlPaint(){const L=tl.book.pages[tp.page-1],l=tlLine(),shown=tlShown(L[tp.n]),tones=pmCan()?tlToneWords(l):[];
+function tlPaint(){if(tlHow==='ai')return tlPaintAI();const L=tl.book.pages[tp.page-1],l=tlLine(),shown=tlShown(L[tp.n]),tones=pmCan()?tlToneWords(l):[];
  sheet('tale-help','Practise this page',`${L.length>1?`<div class="tale-lines">${L.map((x,i)=>`<button data-act="tale-line" data-n="${i}" aria-pressed="${i===tp.n}">Line ${i+1}</button>`).join('')}</div>`:''}
   <div class="ex">${spk(l.th)}<div class="tale-line">${tapLine(l)}</div></div><p class="hint">Tap a word for its meaning.</p>
   <p><button class="link" data-act="flip" data-t="${esc(l.en)}">Show the English</button></p>${checked(l.th)?'':`<p class="hint">No Thai speaker has checked this story yet. ${unsure(l)}</p>`}

@@ -17,6 +17,7 @@ Whenever the game starts to save, send or record something new, change this file
 | Progress, settings, coins, paintings, corrections, own situations, partner's name, mission notes | Stays on the phone, in the web view's own storage | `src/02-saving.js`, `src/67-paint.js`, `src/31-mission.js` |
 | What somebody writes in a conversation, in Your own situation and in Tell it again, with the conversation so far | Your server, then Anthropic, after they agree | `service('sample')` in `src/01a-services.js` |
 | With those requests: speaking and reading levels, speaking as a man or a woman does, words known, earlier corrections, partner's name in the family story, and notes on earlier chats for the teacher's report | The same | `src/14-conversations.js`, `src/55-own-situation.js`, `src/56-teacher-report.js` |
+| In Tales with AI feedback: the story's lines and what speech-to-text wrote as they were read. No sound | Your server, then Anthropic, after they agree | `tlFeedback` in `src/79-tale-reading.js` |
 | A Thai sentence from the game, when a tapped word has no meaning stored | The same | `lookUp` in `src/07-home-and-visits.js` |
 | A sentence written in a Grammar Quest, when it isn’t one the game knows | The same | `src/58-grammar-quests.js` |
 | A report about a reply: the AI's words, a reason, a note | Your server, only when Send is pressed. Until there is somewhere to send it, it can only be copied | `sendReport` in `src/01a-services.js` |
