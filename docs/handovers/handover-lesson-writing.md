@@ -34,6 +34,8 @@ Give your batch a one-word name, such as `taxi` or `cafe-story`. Everything new 
 
 Make small edits, on your own lines, and expect to merge them:
 
+**`game/city.js` is made by a script.** Edit its source, `art/city_quests.js`, then run `cd art && python3 city.py`, and commit both. A test (`r_tools.js`) fails if they differ. The other files in `game/` are edited directly.
+
 | File | When |
 |---|---|
 | `game/quests.js`, `game/city.js`, `game/trip.js`, `game/family.js`, `game/cafe.js` | To change a conversation’s words, goal or first line, or a story’s steps |
@@ -98,6 +100,7 @@ The mechanism is in `src/61h-short-lessons.js`, and `tests/essentials.js` plays 
 
 - `can` finishes two sentences, “After this you can …” and “You can now …”. Start it with a small letter, end it with a full stop, and keep it true at level 1.
 - `why` is one or two sentences about real life, not about the lesson.
+- On Today, `data-id` means a place. Don’t put it on a new button there (the essentials card uses `data-ess`).
 - At least one answer in the last part should be something the player says, so that the ending can show it back to them.
 - A tip is shown once for each heading, in the whole game. Use a new heading for a new tip.
 - English is plain and British, with curly apostrophes and no exclamation marks. Romanise as in the word lists.
@@ -121,7 +124,7 @@ SLOTS=2 tests/run.sh 'loops.js (words|<batch>)$' 'hands.js (tap|drag|keys)' 'con
 | `essentials.js` | The path, lessons by ear and the short form |
 | `easy.js`, `first-steps.js` | The level 1 and 2 conversations |
 
-If you change a story’s steps, add that story’s own tests, such as `story`, `trip`, `inlaws.js` or `cafe.js`. Then look at the lesson yourself at 390 and 1,100 pixels wide, in light and dark. Tests don’t see an ugly picture, or one that gives the answer away.
+If you change a conversation in `game/city.js`, add `r_tools`. If you change a story’s steps, add that story’s own tests, such as `story`, `trip`, `inlaws.js` or `cafe.js`. Then look at the lesson yourself at 390 and 1,100 pixels wide, in light and dark. Tests don’t see an ugly picture, or one that gives the answer away.
 
 ## Before you commit
 
