@@ -9,7 +9,15 @@
 @font-face{font-family:"Noto Sans Thai Looped";font-weight:400;src:url(../../../game/fonts/noto-sans-thai-looped-400.woff2) format("woff2")}
 @font-face{font-family:"Noto Sans Thai Looped";font-weight:600;src:url(../../../game/fonts/noto-sans-thai-looped-600.woff2) format("woff2")}
 html,body{margin:0;height:100%;overflow:hidden;background:#0d0a08;font:16px/1.35 Mali,"Noto Sans Thai Looped",sans-serif;color:#29251e}
-canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+/* the pop-up opening: the book's layer under the standing pieces */
+#popup{position:fixed;inset:0;overflow:hidden;background:#0d0a08;pointer-events:none}
+#pu,#pv{position:absolute;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px;perspective:2400px;perspective-origin:800px 450px}
+#pf,#pw{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:800px 800px 0}
+#pf>*,#pw>*{position:absolute;display:block;left:0;top:0;transform-origin:50% 100%;backface-visibility:hidden}
+#pf>canvas+canvas{transform-origin:50% 0}
+.tab{background:linear-gradient(#a8916488,#e9dbb6 30%,#d3c095);border-radius:0 0 7px 7px;box-shadow:0 2px 4px #2a1c0c77}
+#pw>.tab{transform-origin:50% 0}
 #words{position:fixed;left:0;right:0;margin:0 auto;top:10px;width:max-content;max-width:min(430px,62vw);box-sizing:border-box;display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;background:center/100% 100% no-repeat;filter:drop-shadow(3px 5px 5px #0008);text-align:center}
 #words[hidden]{display:none}
 #words>div{grid-column:2;text-wrap:balance}
@@ -52,5 +60,5 @@ button{font:inherit;padding:8px 14px;border-radius:20px;border:1px solid #a58d63
 <button id="start">Tap to begin</button>
 <button id="back" hidden>◂ Back</button><button id="next" hidden>Next ▸</button><button id="mute" aria-pressed="false">Sound on</button>
 <div id="turn">Turn your phone sideways</div>
-<script src="pieces.js"></script><script src="art.js"></script><script src="boxes.js"></script><script src="extras.js"></script><script src="stage.js"></script><script src="book.js"></script>
+<script src="pieces.js"></script><script src="art.js"></script><script src="boxes.js"></script><script src="extras.js"></script><script src="stage.js"></script><script src="popup.js"></script><script src="book.js"></script>
 </body></html>

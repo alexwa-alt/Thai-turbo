@@ -195,7 +195,7 @@ function go(to){const dir=Math.sign(to.page-page);page=to.page;line=to.line;
 function next(){if(mode!=='book'||walk)return;const p=PAGES[page];
  if(line<p.lines.length-1)go({page,line:line+1});else if(page<PAGES.length-1){thunder(.5,1.8);go({page:page+1,line:0})}else{startEnd();words()}}
 function back(){if(mode!=='book'||walk)return;if(line)go({page,line:line-1});else if(page)go({page:page-1,line:PAGES[page-1].lines.length-1})}
-function begin(){resetWonder();$('end').hidden=true;mode='title';title=still?ZOOM:0;page=line=0;cam=0;walk=null;heard={};calm();rainSound(0);thrown=-1;dance=0;danceT=0;words();$('start').hidden=true}
+function begin(){resetWonder();$('end').hidden=true;mode='title';title=still?8:0;page=line=0;cam=0;walk=null;heard={};calm();rainSound(0);thrown=-1;dance=0;danceT=0;words();$('start').hidden=true}
 function enter(){mode='book';veil=0;farNext=T+.8;speak()}
 
 /* ---------- the wall ---------- */
@@ -415,14 +415,14 @@ function tick(dt){T+=dt;
  for(const p of [child,gran,mek,ram,man,woman])p.tick(dt);
  Boxes.tick(dt);wonderTick(dt);
  if(mode==='title'){title+=dt;for(const [at,v,len] of [[.9,1,2.6],[2.4,.5,1.6]])if(!still&&title>=at&&!heard[at]){heard[at]=1;thunder(v,len)}
-  if(!still&&title>=LIFT+2.4&&!heard.far){heard.far=1;farAt=T}
-  if(!still&&title>=ENTER)enter()}
+  if(!still&&title>=Popup.REVEAL+2&&!heard.far){heard.far=1;farAt=T}
+  if(!still&&title>=Popup.END)enter()}
  if(walk){walk.t+=dt/3.2;cam=walk.from+(walk.to-walk.from)*ease(clamp(walk.t));if(walk.t>=1){walk=null;speak()}}
  if(mode==='book'&&!still&&!drag&&!walk){danceT+=dt;
   if((page===1||page===2)&&danceT>2.1){danceT=0;dance=(dance+1)%MEK_POSES.length;mek.pose(MEK_POSES[dance]);puff()}
   if(page===4&&danceT>.55){danceT=0;dance^=1;mek.pose(dance?{thighA:-34,shinA:28,thighB:26,shinB:12,torso:7,upperA:30,foreA:10}:{thighA:24,shinA:8,thighB:-30,shinB:30,torso:4,upperA:-15,upperB:-12});
     ram.pose(dance?{thighA:34,shinA:-12,thighB:-28,shinB:-25,torso:-9,upperA:-16,upperB:-24}:{thighA:-24,shinA:-22,thighB:30,shinB:-10,torso:-6,upperA:8,upperB:22})}}}
-function draw(){if(mode==='title')drawOpening(title);else if(mode==='book')drawWall();else if(mode==='end')drawEnd();else{X.setTransform(1,0,0,1,0,0);X.fillStyle='#0d0a08';X.fillRect(0,0,cv.width,cv.height)}}
+function draw(){Popup.show(mode==='title'?title:null);if(mode==='title')drawOpening(title);else if(mode==='book')drawWall();else if(mode==='end')drawEnd();else{X.setTransform(1,0,0,1,0,0);X.fillStyle='#0d0a08';X.fillRect(0,0,cv.width,cv.height)}}
 
 /* ---------- touch: flick a piece on its pin, or tap elsewhere to go on ---------- */
 const world=e=>{const d=cv.width/cv.getBoundingClientRect().width;return [(e.clientX*d-V.x)/V.s,(e.clientY*d-V.y)/V.s]};
@@ -453,7 +453,7 @@ Promise.all([...Object.entries(ART).map(([n,a])=>load(n,a.src)),...Object.entrie
   collar:[[-20,60],[205,48],[228,66],[255,76],[278,52],[295,38],[420,30],[420,460],[-20,460]]});
  mek=mekhala();ram=ramasun();
  man=farmer('man',600,600,1,[1005,115],[470,505],[1070,170],[1580,165],112,1540);woman=farmer('woman',900,630,1,[1008,745],[465,1135],[1072,795],[1590,785],740,1550);
- size();addEventListener('resize',size);
+ size();addEventListener('resize',size);Popup.build();
  let last=performance.now();const loop=now=>{tick(Math.min(.033,(now-last)/1000));last=now;draw();requestAnimationFrame(loop)};requestAnimationFrame(loop);window.ready=true});
 /* for screenshots */
 /* where Mekhala's crystal is on the screen, for her scroll to fly out of */

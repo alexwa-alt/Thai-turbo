@@ -1,41 +1,26 @@
-/* The way in and the way out, with no theatre: a folding manuscript opens and the first scene stands up
-   out of it as a pop-up, lightning writes the title, and the picture grows into page one. At the end night
-   deepens, the lamp is blown out, the wall is seen whole, everyone bows in a pop-up, and it folds shut. */
-const NIGHT=4.6,FOLD=10.2,SHUT=NIGHT+FOLD+2.3,ZOOM=8,ENTER=9.4,LIFT=4.1;   // LIFT: when the cover opens
-/* the manuscript: open is 0 shut to 1 open; drop moves it down the picture */
-function book(open,drop,title=99){const a=img.mbOpen,c=img.mbCover,bw=Math.min(W*.94,1700),bh=bw*a.height/a.width,cy=H*.76+drop,cw=bw*.86,ch=cw*c.height/c.width;
- X.save();X.setTransform(view());X.shadowColor='#000c';X.shadowBlur=26*V.s;X.shadowOffsetY=16*V.s;
- if(open>0)X.drawImage(a,(W-bw)/2,cy-bh/2,bw,bh);
- if(open<1){const k=1-open;X.translate(W/2,cy-ch/2);X.scale(1,Math.max(.02,k));X.globalAlpha=Math.min(1,k*4);X.drawImage(c,-cw/2,0,cw,ch);inscribe(0,ch*.42,cw*.66,title)}   // the cover lifts away over its top edge
+/* The way out (the way in is popup.js): night deepens, the lamp is blown out, the wall is seen whole,
+   everyone bows in a pop-up, and the manuscript folds shut. */
+const NIGHT=4.6,FOLD=10.2,SHUT=NIGHT+FOLD+2.3;
+/* the manuscript, spine across: a far page, a near page, and a cover that swings over from one to the other.
+   open is 0 shut to 1 open; drop moves it down the picture */
+function book(open,drop,title=99){const a=img.mbOpen,c=img.mbCover,bw=Math.min(W*.94,1700),ph=bw*a.height/a.width/2,cy=H*.76+drop;
+ const paper=flip=>{X.save();if(flip)X.scale(1,-1);X.fillStyle='#1b1310';X.fillRect(-bw/2,0,bw,ph);X.fillStyle='#b39a6e';X.fillRect(-bw/2+16,0,bw-32,ph-14);
+  X.drawImage(a,a.width*.56,a.height*.12,a.width*.36,a.height*.72,-bw/2+30,0,bw-60,ph-28);X.fillStyle='#4a321c';X.fillRect(-bw/2+30,0,bw-60,3);X.restore()};
+ X.save();X.setTransform(view());X.translate(W/2,cy);X.shadowColor='#000c';X.shadowBlur=26*V.s;X.shadowOffsetY=16*V.s;
+ paper(false);
+ const s=Math.cos(open*Math.PI);   // the cover: lying on the near page, upright, then over on the far one
+ if(s>.02){X.scale(1,s);X.drawImage(c,-bw/2,0,bw,ph);X.scale(.78,.78);inscribe(0,ph*.46/.78,bw*.66/.78,title)}
+ else if(s<-.02){X.scale(1,-s);paper(true)}
  X.restore()}
 /* one piece of the pop-up stands up from its foot; n is its turn */
 function popUp(p,n,foot,draw){const k=p===null?1:clamp((p-n*.17)/.6);if(k<=0)return;popM=k>=1?null:new DOMMatrix().translate(0,foot).scale(1,Math.max(.02,spring(k))).translate(0,-foot);
  layer(1);X.save();draw();X.restore();popM=null;layer(1)}
 /* the sky is a card with a torn top edge that stands at the back */
 function skyCard(bottom,z){X.save();X.beginPath();X.moveTo(0,bottom);for(let i=0;i<=40;i++)X.lineTo(W*i/40,(1-z)*(30+rnd(i+3)*34)-2);X.lineTo(W,bottom);X.closePath();X.shadowColor='#000b';X.shadowBlur=18*V.s;X.fillStyle='#b9a582';X.fill();X.shadowColor='transparent';X.clip();X.drawImage(img.sky,0,0,3600,H);X.restore()}
-/* page one, piece by piece; at p=null and z=1 it is the page itself */
-function popVillage(p,z){
- X.save();if(z<1){X.setTransform(view());X.beginPath();X.rect(0,-H,W,3*H);X.clip()}
- popUp(p,0,700,()=>skyCard(700+(H-700)*z,z));
- popUp(p,2,690,()=>{farStorm()});
- popUp(p,3,H,()=>scenery(0));
- popUp(p,6,760,()=>{prop('palm',1010,760,470,still?0:Math.sin(T*.6)*.018)});
- popUp(p,7,710,()=>{prop('banana',-30,710,400);prop('bamboo',430,700,350)});
- popUp(p,5,H,()=>ground());
- popUp(p,8,722,()=>prop('house',60,722,440));
- popUp(p,9,800,()=>{prop('jar',65,800,120);prop('shrub',1040,800,105)});
- for(const [pu,n] of [[gran,10],[child,11]])popUp(p,n,800,()=>{pu.base=new DOMMatrix();pu.draw()});
- popUp(p,12,915,()=>{prop('riceShort',-40,915,130);prop('riceTall',1110,915,230);prop('fence',130,915,110)});X.restore()}
 /* draw with the scene shrunk onto the book; z=1 is full size */
 function shrunk(s,drop,draw){const keep=V;V={s:keep.s*s,x:keep.x+keep.s*W/2*(1-s),y:keep.y+keep.s*drop};draw();V=keep}
-function drawOpening(t){
- X.setTransform(1,0,0,1,0,0);X.fillStyle='#0d0a08';X.fillRect(0,0,cv.width,cv.height);
- X.save();X.setTransform(view());X.beginPath();X.rect(0,0,W,H);X.clip();
- const land=ease(clamp(t/.6)),open=ease(clamp((t-LIFT)/.8)),z=ease(clamp((t-ZOOM)/1.3)),keepCam=cam;cam=0;
- X.globalAlpha=land;book(open,(1-open)*-H*.24+(1-land)*-50+z*H*.6,t-.9);X.globalAlpha=1;
- if(t>LIFT+.7)shrunk(.7+.3*z,88*(1-z),()=>popVillage((t-LIFT-.7)*1.25,z));
- cam=keepCam;
- X.restore()}
+/* under the pop-up: nothing, until page one is due to show through it */
+function drawOpening(t){if(t<Popup.REVEAL){X.setTransform(1,0,0,1,0,0);X.fillStyle='#0d0a08';X.fillRect(0,0,cv.width,cv.height)}else drawWall()}
 function dark(){X.setTransform(1,0,0,1,0,0);X.fillStyle='#0d0a08';X.fillRect(0,0,cv.width,cv.height);X.setTransform(view())}
 /* the title inscribes itself in gold on the lacquer cover, drawn by a fork of lightning; cx,cy is the middle of the plain panel */
 function inscribe(cx,cy,w,u){if(u<0)return;const p=still?1:clamp(u/1.5),x=cx-w/2;

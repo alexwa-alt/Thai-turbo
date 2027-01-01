@@ -74,3 +74,13 @@
 ## Not yet verified
 
 A real phone; the Thai (native speaker); sound; reading aloud and recording (the original aim of the feature, not built).
+
+## Pop-up openings (2B2)
+
+A flat picture dropped onto a book drawn in perspective was rejected. What was approved (`trials/storybook/2B2/popup.js`):
+
+- Real 3D (CSS): the book is a tilted floor and the scene is cut into torn-edged pieces at different depths.
+- The spine must match the way the cover opens. A cover that swings away from the reader needs a crease that runs across.
+- Every piece stays inside the pages, stands on its own foot with a glued strip, and rises only after the cover is flat.
+- Keep the book visible, and paper under every base, until the real page covers it. Fading to black or lifting pieces off breaks the illusion.
+- The push-in is slow, with no side-to-side wobble.
