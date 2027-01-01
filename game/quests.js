@@ -103,7 +103,7 @@ const QUESTS = [
   outro:L('พักสองสามวันก็หายค่ะ ยายสารออยู่ที่วัดนะคะ','pág sǒng sǎam wan gôh hǎai khâ. yaai sǎa roh yùu têe wád ná khá','A few days’ rest and he’ll be fine. Yaai Sǎa is waiting for you at the temple.')},
  {id:'plan', who:'saa', title:'Get the fair ready', coins:80, story:'The fair is nearly here and nothing has been hung up yet.',
   intro:L('งานวัดปีนี้ต้องสวยกว่าปีที่แล้ว มาช่วยยายจัดหน่อยนะลูก','ngaan-wád bpee née dtông sǔay gwàa bpee têe láew. maa chûay yaai jàd nòi ná lûug','This year’s fair has to be prettier than last year’s. Come and help Grandma set it up, dear.'),
-  steps:[{t:'meet',place:'temple',n:5},{t:'hunt',place:'temple',n:5},{t:'talk',id:'plan'},{t:'letter',n:1}],
+  steps:[{t:'loop',id:'plan',part:'words',place:'temple'},{t:'loop',id:'plan',part:'join',place:'temple'},{t:'talk',id:'plan'},{t:'loop',id:'plan',part:'twist',place:'temple'},{t:'hunt',place:'temple',n:5},{t:'letter',n:1}],
   outro:L('ดีมาก แต่ยายได้ยินว่าคืนนี้พายุจะเข้า รีบกลับไปดูไร่นานะ','dee mâag. dtàe yaai dâai-yin wâa kuen-née paa-yú jà kâo. rêeb glàb bpai duu râi-naa ná','Very good. But I hear a storm is coming tonight. Hurry home and see to your fields.')},
  {id:'storm', who:'daeng', title:'Before the storm', coins:90, story:'Dark clouds are rolling in. Protect both farms before nightfall.',
   intro:L('ฟ้ามืดแล้ว พายุกำลังมา เราต้องทำอะไรก่อนดี','fáa mûed láew. paa-yú gam-lang maa. rao dtông tam à-rai gòhn dee?','The sky’s gone dark. The storm is coming. What should we do first?'),
