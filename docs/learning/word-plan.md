@@ -107,7 +107,7 @@ Suggestions only, and not checked by a Thai speaker.
 | 64 | back | Explain Uncle’s bad back | ยก yóg · หนัก nàg | เคล็ด kléd · บวม buam · เวียนหัว wian-hǔa | ดับ dàb · เสีย sǐa · เปลี่ยน bplìan · พอ poh · กล้ามเนื้อ glâam-núea · ยืด yûed | ขา kǎa · หลัง lǎng |
 | 65 | plan | Plan the temple fair | เวที way-tee · ขบวน kà-buan · หน้า nâa | แขวน kwǎen · โคมไฟ kohm-fai · กลอง glohng | ยก yóg · หนัก nàg · ดับ dàb · เปลี่ยน bplìan · ไหว้ wâi · ใกล้ glâi | ก่อน gòhn · หลัง lǎng |
 | 66 | storm | Before the storm | ยืม yuem · ฝน fǒn · ตก dtòg | พายุ paa-yú · เก็บเกี่ยว gèb-gìaw | เวที way-tee · ขบวน kà-buan · หน้า nâa · ยก yóg · รั้ว rúa |  |
-| 67 | fair | The night of the fair | ทำบุญ tam-bun · บริจาค boh-rí-jàag |  | ยืม yuem · ฝน fǒn · ตก dtòg · เวที way-tee · ขบวน kà-buan · หน้า nâa |  |
+| 67 | fair | The night of the fair | ทำบุญ tam-bun · บริจาค boh-rí-jàag |  | ยืม yuem · ฝน fǒn · ตก dtòg · เวที way-tee · ขบวน kà-buan · หน้า nâa · คบ kób |  |
 | 68 | hbath | The plumber is here | ตัน dtan · ห้องน้ำ hôhng-náam · พรุ่งนี้ prûng-née · ห้องครัว hôhng-krua | ก๊อกน้ำ góhg-náam · หยด yòd · เครื่องทำน้ำอุ่น krûeang-tam-nám-ùn | ทำบุญ tam-bun · บริจาค boh-rí-jàag · ยืม yuem · ฝน fǒn · ด้วย dûay · ฝุ่น fùn |  |
 | 69 | hkitchen | Cooking together | ผัด pàd · ล้างจาน láang-jaan · หิว hǐu · ผัก pàg | ตู้เย็น dtûu-yen · หั่น hàn · ชิม chim | ตัน dtan · ห้องน้ำ hôhng-náam · พรุ่งนี้ prûng-née · ห้องครัว hôhng-krua · เกลือ gluea · ผนัง pà-nǎng |  |
 | 70 | hliving | A friend comes round | ดู duu · หนัง nǎng | นั่งเล่น nâng-lên · พัดลม pád-lom | ล้างจาน láang-jaan · หิว hǐu · ผัก pàg · ห้องน้ำ hôhng-náam · ผู้ใหญ่ pûu-yài · มารยาท maa-rá-yâad | ร้อน róhn |

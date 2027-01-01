@@ -27,7 +27,7 @@ const TALKS = [
  {id:'truck', who:'dtom', title:'The truck that won’t start', words:['sia','dab','leak','baed','c_change','alai'], goal:'Explain what is wrong with the pickup and agree a price and a time.',
   brief:'You are a calm, dry-humoured mechanic. The noodle shop’s pickup cut out on the road; there is oil under it, one tyre is flat and the battery is weak. Ask what happened, what they saw under the truck, and about the tyres. Then say a part must be ordered and settle price (about 1,500 baht) and day.',
   open:L('รถเริ่มเสียตั้งแต่เมื่อไหร่','ród rôem sǐa dtâng-dtàe mûea-rài?','When did the truck start playing up?')},
- {id:'back', who:'ploi', title:'Explain Uncle’s bad back', words:['c_ache','c_lift','c_heavy','buam','wianhua','pagpohn'], goal:'Tell the doctor what happened to Uncle Daeng and find out what he must do.',
+ {id:'back', who:'ploi', title:'Explain Uncle’s bad back', words:['aagaan','kled','buam','wianhua','pagpohn'], goal:'Tell the doctor what happened to Uncle Daeng and find out what he must do.',
   brief:'You are a kind, efficient village doctor. Uncle Daeng strained his back lifting fence posts and is too sore to talk, so the learner explains for him. Ask what he was doing, where it hurts, whether anything is swollen, and whether he feels dizzy. Then give clear instructions: rest for three days, pills after meals, no lifting.',
   open:L('ลุงแดงเป็นอะไรมาคะ','lung daeng bpen à-rai maa khá?','What’s the matter with Uncle Daeng?')},
  {id:'plan', who:'saa', title:'Plan the temple fair', words:['kwaen','kohmfai','waytee','glohng','kabuan'], goal:'Decide with Grandma where things go and what happens first.',
