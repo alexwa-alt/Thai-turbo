@@ -37,11 +37,11 @@ function page(cv){const g=cv.getContext('2d'),w=BOOK_W,h=P,box=(i,col)=>{g.fillS
 const one=document.getElementById('one');one.src=ONE;
 /* the title writes itself on the lacquer */
 function inscribe(t){const g=cover.getContext('2d'),w=cover.width,h=cover.height;g.clearRect(0,0,w,h);if(!art.complete)return;g.drawImage(art,0,0,w,h);
- const u=t-.7,p=still?1:cl(u/1.6);if(u<0&&!still)return;const cx=w/2,cy=h*.38,gold=(y,s)=>{const q=g.createLinearGradient(0,y-s/2,0,y+s/2);q.addColorStop(.15,'#fff4b8');q.addColorStop(.55,'#e4ab35');q.addColorStop(.9,'#ffd873');return q};
+ const u=t-.7,p=still?1:cl(u/1.6);if(u<0&&!still)return;const cx=w/2,cy=h*.40,gold=(y,s)=>{const q=g.createLinearGradient(0,y-s/2,0,y+s/2);q.addColorStop(.15,'#fff4b8');q.addColorStop(.55,'#e4ab35');q.addColorStop(.9,'#ffd873');return q};
  g.save();g.textAlign='center';g.textBaseline='middle';g.shadowColor='#ffcc55';
- g.save();g.beginPath();g.rect(cx-w*.33,0,w*.66*p,h);g.clip();g.fillStyle=gold(cy-56,130);g.font='700 112px Charm,Mali,serif';g.shadowBlur=p<1?30:12;g.fillText('เมขลากับรามสูร',cx,cy-56,w*.62);g.restore();
+ g.save();g.beginPath();g.rect(cx-w*.33,0,w*.66*p,h);g.clip();g.fillStyle=gold(cy-50,112);g.font='700 96px Charm,Mali,serif';g.shadowBlur=p<1?30:12;g.fillText('เมขลากับรามสูร',cx,cy-50,w*.62);g.restore();
  g.shadowBlur=6;[['Mêek-kà-lǎa gàb Raam-má-sǔun','700 52px Charm,Mali,serif',34,1.6],['Mekhala and Ramasun','400 42px Mali,cursive',84,2]].forEach(([s,f,dy,at])=>{const a=still?1:cl((u-at)/.4);if(a<=0)return;g.globalAlpha=a;g.fillStyle=gold(cy+dy,52);g.font=f;g.fillText(s,cx,cy+dy,w*.62);g.globalAlpha=1});
- if(p>0&&p<1){const x=cx-w*.33+w*.66*p,y=cy-56,step=Math.floor(t*18);g.strokeStyle='#fffbe6';g.lineJoin='round';g.lineWidth=7;g.shadowColor='#ffd45a';g.shadowBlur=30;g.beginPath();for(let j=0;j<=7;j++){const q=j/7;g[j?'lineTo':'moveTo'](x+(rnd(step+j)-.5)*55*(1-q*.4),y*q)}g.stroke()}
+ if(p>0&&p<1){const x=cx-w*.33+w*.66*p,y=cy-50,step=Math.floor(t*18);g.strokeStyle='#fffbe6';g.lineJoin='round';g.lineWidth=7;g.shadowColor='#ffd45a';g.shadowBlur=30;g.beginPath();for(let j=0;j<=7;j++){const q=j/7;g[j?'lineTo':'moveTo'](x+(rnd(step+j)-.5)*55*(1-q*.4),y*q)}g.stroke()}
  g.restore()}
 const at3=(e,x,y,z,rest='')=>e.style.transform=`translate3d(${x}px,${y}px,${z}px) ${rest}`;
 const slow=t=>t*t*t*(t*(t*6-15)+10);   // starts and stops very gently
