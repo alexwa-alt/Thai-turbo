@@ -25,6 +25,11 @@ run(async({open,ok})=>{for(const [name,phone,dark] of [['phone',1,0],['laptop',0
  // a new recording clears the old advice; Check while listening stops it and waits for the words
  await p.evaluate(()=>{T.hear='ไก่ดีมาก';T.late=400});await mic();ok(name+': old advice goes',await out()===''&&await p.inputValue('#heard')==='');await act('heard-check');await p.waitForFunction(()=>/all three/.test(document.querySelector('#heardsay').innerText));ok(name+': Check stops the microphone',await ev(()=>!mic.on));
  ok(name+': nothing sticks out',await p.evaluate(()=>{const b=document.querySelector('#body');return b.scrollWidth<=b.clientWidth}));
+ // the page of tone lines has the three words to say
+ await said('ไก่ดีหมาก');await act('heard-pitch');const chips=await p.locator('.tn-pick button').evaluateAll(l=>l.map(b=>b.dataset.th));
+ ok(name+': the three words are first on the tones page',chips.slice(0,3).join(' ')==='ไก่ ดี มาก'&&chips.length>3&&new Set(chips).size===chips.length,chips.join(' '));
+ ok(name+': it opens on the first',/^gài: low\b/.test(await p.innerText('#pmh')));await act('pitch-word','[data-th="มาก"]');ok(name+': and shows the third',/^mâag: falling\b/.test(await p.innerText('#pmh')));await g.shot('heard-'+name+'-line');
+ await ev(()=>{soundCheck()});
  // other boxes still add to what is there
  ok(name+': other boxes still add on',await ev(async()=>{const i=document.createElement('input'),b=document.createElement('button');i.value='ผม';listen(i,b,'claude');T.cb.final({text:'ไป'});T.late=0;stopMic();return i.value==='ผม ไป'}));
  await p.close()}});
