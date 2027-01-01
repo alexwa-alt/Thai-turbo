@@ -84,4 +84,4 @@ A flat picture dropped onto a book drawn in perspective was rejected. What was a
 - Every piece stays inside the pages, stands on its own foot with a glued strip, and rises only after the cover is flat.
 - Keep the book visible, and paper under every base, until the real page covers it. Fading to black or lifting pieces off breaks the illusion.
 - The push-in is slow, with no side-to-side wobble.
-- The ending runs the same pop-up backwards, with its own pieces and the title already on the cover. In software browsers it draws only a few frames a second, so check it by setting the time, not by waiting.
+- The ending was changed from a wall of all the scenes (it fought the folding) to a pan from the last page to the dim open book, one lead's blaze of light that reveals the cast, bows, and the book folding shut. In software browsers it draws only a few frames a second, so check it by setting the time, not by waiting.

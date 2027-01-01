@@ -1,7 +1,7 @@
 /* Six moments of wonder on top of the book: clouds under her feet, the torn sky, the chase,
    the sliced sky, the first fat drops, and the curtain call. Only definitions here: book.js runs them. */
-let puffs=[],puffK=0,tornAt=null,run=0,runSpeed=0,spot=0,spotFrom=0,leapT=-9,hops=0,night=0,cuts=[],wetAt=null,endT=0,panels=[];
-function resetWonder(){puffs=[];tornAt=null;spot=spotFrom=hops=0;leapT=-9;night=0;cuts=[];wetAt=null;endT=0;panels=[]}
+let puffs=[],puffK=0,tornAt=null,run=0,runSpeed=0,spot=0,spotFrom=0,leapT=-9,hops=0,night=0,cuts=[],wetAt=null,endT=0;
+function resetWonder(){puffs=[];tornAt=null;spot=spotFrom=hops=0;leapT=-9;night=0;cuts=[];wetAt=null;endT=0}
 /* called when a line starts */
 /* dusk falls once Ramasun is angry: early night for the chase, and still night when the lamp is blown out */
 const nightFor=(p,l)=>p<3?0:p===3?(l>=2?.18:0):[.34,.52,.52,.3,.4,.52][p-4];
@@ -23,7 +23,8 @@ function wonderTick(dt){
  if(mode==='book')night+=(nightFor(page,walk?0:line)-night)*Math.min(1,dt*.8);
  if(page===4&&mode==='book'&&!walk&&!still&&T-leapT>1.4)leapNow();
  runSpeed+=((page===4&&mode==='book'&&!walk&&!still?1:0)-runSpeed)*Math.min(1,dt*2);run+=runSpeed*dt*620;
- if(mode==='end'){endT+=dt;if((endT>SHUT||still)&&$('end').hidden)$('end').hidden=false}}
+ if(mode==='end'){endT+=dt;if(!still&&endT>=NIGHT+4&&endT-dt<NIGHT+4)thunder(1,2.6);   // the crystal wakes
+  if((endT>SHUT||still)&&$('end').hidden)$('end').hidden=false}}
 
 /* S5: a little cloud pops open for each dance step */
 function puff(){const im=img[mek.p.shinA.im],f=mek.point('shinA',im.width*.5,im.height*.95),k=puffK++;
@@ -101,9 +102,7 @@ function spots(){if(page!==7||still||wetAt===null||walk)return;const u=T-wetAt;i
   if(u-at<.35){X.strokeStyle=`rgba(240,246,250,${1-(u-at)/.35})`;X.lineWidth=3;X.beginPath();X.ellipse(x,y,r+(u-at)*110,(r+(u-at)*110)*.5,0,0,7);X.stroke()}}}
 
 /* S22: the camera pulls back to the whole wall, then the theatre returns for a curtain call */
-function startEnd(){mode='end';endT=0;rainSound(0);calm();flash=0;lacqAt=-9;thrown=-1;
- const keep=[cam,page,line,night];panels=PAGES.map((p,i)=>{cam=p.cam;page=i;line=p.lines.length-1;night=nightFor(i,line);drawWall();const c=document.createElement('canvas');c.height=270;c.width=Math.round(270*W/H);
-  c.getContext('2d').drawImage(cv,V.x,V.y,W*V.s,H*V.s,0,0,c.width,c.height);return c});[cam,page,line,night]=keep}
+function startEnd(){mode='end';endT=0;rainSound(0);calm();flash=0;lacqAt=-9;thrown=-1}
 /* a puppet's size and foot, measured from the painted parts of its pieces */
 const painted={};
 function corners(n){if(painted[n])return painted[n];const im=img[n];let a=1e9,b=1e9,c=0,d=0;solid(n,0,0);const al=alpha[n];
@@ -112,22 +111,8 @@ function corners(n){if(painted[n])return painted[n];const im=img[n];let a=1e9,b=
 function extent(pu){pu.base=new DOMMatrix();const M=pu.matrices();let a=1e9,b=1e9,c=-1e9,d=-1e9;
  for(const o of pu.order){const n=[].concat(o)[0];if(!n)continue;for(const [x,y] of corners(pu.p[n].im)){const q=M[n].transformPoint({x,y});a=Math.min(a,q.x);b=Math.min(b,q.y);c=Math.max(c,q.x);d=Math.max(d,q.y)}}
  return {cx:(a+c)/2,foot:d,h:d-b}}
-function drawEnd(){const T0=still?40:endT;
- if(T0<NIGHT){X.save();drawNight(T0);X.restore();return}
- const t=T0-NIGHT;dark();X.save();X.beginPath();X.rect(0,0,W,H);X.clip();
- if(t<5){ /* the wall, as rows of panels in gold frames */
-  const pw=(W-60-3*18)/4,ph=pw*H/W,rows=[4,3,3],y0=(H-3*ph-2*22)/2,R=[];
-  rows.forEach((n,r)=>{for(let k=0;k<n;k++)R.push([(W-n*pw-(n-1)*18)/2+k*(pw+18),y0+r*(ph+22)])});
-  const e=ease(clamp((t-.3)/2.4)),[lx,ly]=R[9],s0=W/pw,s=Math.pow(s0,1-e);
-  X.translate(-lx*s0*(1-e)*(s/s0),-ly*s0*(1-e)*(s/s0));X.scale(s,s);
-  R.forEach(([x,y],i)=>{X.drawImage(panels[i],x,y,pw,ph);if(i===9){X.fillStyle=`rgba(22,28,60,${.72*(1-e)})`;X.fillRect(x,y,pw,ph)}
-   const lit=t>2.8?Math.max(0,1-Math.abs(t-2.9-i*.16)*4):0;X.strokeStyle=lit?'#fff0ae':'#c9972f';X.lineWidth=3+5*lit;X.strokeRect(x,y,pw,ph)})}
- /* the curtain call: first a flat page, then the opening run backwards. The view pulls back onto the book,
-    the cast bow twice, the pieces lie down and the cover closes. */
- const a=clamp((t-4.4)/.5),u=t-5.2;
- if(a>0){X.setTransform(view());X.globalAlpha=a;X.fillStyle='#0d0a08';X.fillRect(0,0,W,H);Popup.flatCurtain();X.globalAlpha=1}
- if(u<0)Popup.show(null);
- else{const at=u<BACK?Popup.END-(Popup.END-STAND)*u/BACK:u<BACK+BOWS?STAND:Math.max(SHUTAT,STAND-(STAND-SHUTAT)*(u-BACK-BOWS)/FOLD),
-   v=u-BACK,b=ease(bell(v,.2,.65,1,1.45))+ease(bell(v,1.75,2.2,2.55,3));
-  Popup.show(at,{b:Math.round(b*30)/30,u:v>0&&at>5?v:-1})}
- X.restore()}
+/* the lamp goes out; then the view pans to the open book, and popup.js takes it from there */
+function drawEnd(){const t=(still?40:endT)-NIGHT;
+ if(t<0){Popup.show(null);X.save();drawNight(t+NIGHT);X.restore();return}
+ if(t<2.4){X.save();drawNight(NIGHT);X.restore()}else dark();
+ Popup.showEnd(t)}

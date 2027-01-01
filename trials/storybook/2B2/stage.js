@@ -1,8 +1,6 @@
-/* The way out (the way in is popup.js): night deepens, the lamp is blown out, the wall is seen whole,
-   everyone bows, and the manuscript folds shut (popup.js again). */
+/* Under the pop-up (popup.js): the page it opens on, and the night the ending starts from. */
 const NIGHT=4.6;
-/* the way out: seconds to pull back onto the book, to bow, and to fold shut; and the pop-up's own times for standing and shut */
-const BACK=4.6,BOWS=4.2,FOLD=4.4,STAND=8.4,SHUTAT=3.6,SHUT=NIGHT+5.2+BACK+BOWS+FOLD+.2;
+const SHUT=NIGHT+16.6;   // popup.js's ending is 16.4 seconds long
 /* under the pop-up: nothing, until page one is due to show through it */
 function drawOpening(t){if(t<Popup.REVEAL){X.setTransform(1,0,0,1,0,0);X.fillStyle='#0d0a08';X.fillRect(0,0,cv.width,cv.height)}else drawWall()}
 function dark(){X.setTransform(1,0,0,1,0,0);X.fillStyle='#0d0a08';X.fillRect(0,0,cv.width,cv.height);X.setTransform(view())}
