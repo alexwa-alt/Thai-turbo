@@ -1,0 +1,7 @@
+/* what a lesson is for, and the proof at the end (src/61-loop.js) */
+.lp-can{margin:0 0 12px;padding:12px 16px;border-left:6px solid var(--yes);border-radius:10px;background:var(--tint);font-size:18px}.lp-can p{margin:0}.lp-can .lp-why{margin-top:6px;font-size:16px;color:var(--soft)}
+.lp .card.lp-said{justify-items:stretch}.lp-saidh{margin:0 0 6px;font-weight:600}.lp-said .lp-tip+.lp-tip{margin-top:8px}.lp-said .lp-tip{grid-template-columns:auto 1fr}.lp-said .lp-tip span{grid-column:2}
+/* somebody on the phone, heard and not read (src/61g-by-ear.js) */
+.lp-ear .lines{align-items:center}.lp-ear button.soft{margin-top:8px;min-height:44px}
+/* the everyday essentials (src/61i-essentials.js) */
+.sidecard.ess{border-color:var(--yes)}.ess .tx small{display:block;color:var(--soft)}.ess-l{display:flex;gap:18px;flex:1 1 100%;margin:0}.ess-at{display:block;margin-top:4px}

@@ -47,7 +47,7 @@ run(async({open,ok})=>{
    for(let i=0;i<n;i++){await p.waitForTimeout(310);const b=await now(g),see=()=>ev(()=>$('#hand').innerHTML),was=await see(),y=await ev(()=>$('#body').scrollTop),note=await p.locator('#body .hd-note').innerText();
     const small=await ev(()=>[...document.querySelectorAll('#hand [data-act]')].filter(e=>{const r=e.getBoundingClientRect();return r.width<44||r.height<44||!(e.getAttribute('aria-label')||e.textContent).trim()}).map(e=>e.dataset.id).join());if(small)bad.push(`${i}: too small or no name: ${small}`);if(await ev(()=>$('#body').scrollWidth>$('#body').clientWidth))bad.push(i+': wide');
     // a wrong move first
-    const no=wrong(b)||await ev(()=>{const b=loopNow(),t=(b.things||HDPULL.drawers.ids()).find(t=>b.h==='place'?!b.is[t]:t!==b.is);return b.h==='place'?[t||b.things[0],b.set==='line'?'line':Object.keys(HDPLACE.chairs.places).find(k=>k!==b.is[t])]:[t]});
+    const no=wrong(b)||await ev(()=>{const b=loopNow(),t=(b.things||HDPULL.drawers.ids()).find(t=>b.h==='place'?!b.is[t]:t!==b.is);return b.h==='place'?[t||b.things[0],b.set==='line'?'line':Object.keys(HDPLACE[b.set].places).find(k=>k!==b.is[t])]:[t]});
     const same=how==='drag'&&b.h==='turn'&&no[0]===b.from; // it can't be dragged to where it is already
     await act(g,b,no,same?'tap':how);const m=await ev(()=>({at:lp.at,miss:lp.miss,note:$('#body .hd-note')?.innerText,slip:loopNow().s.slip}));
     if(m.at!=='ask'||m.miss!==1||!m.slip)bad.push(`${i}: a wrong move wasn’t noticed ${JSON.stringify(m)} ${no}`);else if(m.note===note||m.note.length<15||/undefined|\{n\}/.test(m.note))bad.push(i+': nothing is said about it');if(was===await see())bad.push(i+': the picture doesn’t show it');if(how!=='keys'&&y!==await ev(()=>$('#body').scrollTop))bad.push(i+': the page scrolled');
@@ -91,7 +91,7 @@ run(async({open,ok})=>{
  if(!part||part==='scene')await Promise.all([1,2,4].map(async lv=>{const g=await open({phone:lv!==4,state:at(lv)}),{p,ev,act:hit}=g,bad=[];g.phone=lv!==4;const want={1:'gûng',2:'gûng-hâeng',4:'gûng-hâeng'}[lv];
   const from=async()=>{await ev(()=>{closeSheet();loopOpen('p_rash','words')});await p.waitForTimeout(310);if(await p.locator('#sheet [data-act=loop-go]').count())await hit('loop-go')};
   const pick=async i=>{if(await p.locator('#sheet [data-act=loop-said]').count()){await p.waitForTimeout(310);await hit('loop-said')}await p.waitForTimeout(310);await hit('loop-pick',`[data-i="${i}"]`);return (await p.innerText('#sheet .lp-ok')).trim()};
-  const run=async(i,stop)=>{await from();const said=[await ev(()=>lp.l.slice(0,6).map(t=>t.k).join())];said.push(await pick(i));await p.waitForTimeout(310);await hit('loop-next');
+  const run=async(i,stop)=>{await from();const said=[await ev(()=>lp.l.filter(t=>t.k!=='can').slice(0,6).map(t=>t.k).join())];said.push(await pick(i));await p.waitForTimeout(310);await hit('loop-next');
    for(const w of await p.locator('#sheet .taps .w').all())await w.click();const t=await p.innerText('#sheet'),btn=await p.locator('#sheet .taps .w').allInnerTexts(),html=await p.locator('#body').innerHTML();
    if(!t.includes(want)||btn.some(x=>/gûng/.test(x)))bad.push('the lost word can be tapped');if(/shrimp/i.test(html)||/Whole line/.test(t))bad.push('it’s given away');if(!/don’t catch that last word/.test(t))bad.push('it isn’t marked');
    await p.waitForTimeout(310);await hit('loop-next');await p.waitForTimeout(310);if(stop){await press(g,'pan','tap');await p.waitForTimeout(310);await press(g,'bowl','tap')}else for(let k=0;k<3;k++){await p.waitForTimeout(k?310:0);await (k===1?drag(g,{h:'ladle'}):press(g,'pan',k?'keys':'tap'))}
@@ -99,5 +99,5 @@ run(async({open,ok})=>{
   const a=await run(0,1);await ev(()=>{S.x['loop.did']={}});const b=await run(1,0);ok(lv+': five turns, and then what’s wrong',a[0]==='play,aside,hand,play,play,see'&&b[0]===a[0],a[0]);ok(lv+': every choice has its own result',a.slice(1).every((x,i)=>x.length>15&&x!==b[i+1]),JSON.stringify([a,b]));
   ok(lv+': the last word stays a mystery',!bad.length,bad.join());await p.waitForTimeout(310);await hit('loop-next');ok(lv+': the lesson doesn’t tell it again',/an hour ago/.test(await g.text())&&!/delicious/.test(await g.text()));
   ok(lv+': and it’s explained when it’s taught',await ev(w=>/didn’t catch/.test(lp.l.find(t=>(t.k==='new'||t.k==='try')&&loopW(t.w).rom===w).note),want));
-  await from();ok(lv+': it’s played once',await ev(()=>lp.l[0].k==='see'&&!lp.l.some(t=>t.k==='aside')));await p.close()}))});
+  await from();ok(lv+': it’s played once',await ev(()=>lp.l[0].k==='can'&&lp.l[1].k==='see'&&!lp.l.some(t=>t.k==='aside')));await p.close()}))});
 }

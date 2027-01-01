@@ -145,13 +145,13 @@ LOOPDO.aside={say:b=>b.q,paint(b,open,{next}){b.also??=loopAlso({...loopOf(lp.id
 const hdBox=(b,open)=>HDKIND[b.h].html?.(b,open)||`<svg class="hd-stage" id="hand" viewBox="0 0 420 252" role="group" aria-label="${esc(HDKIND[b.h].say(b))}">${`<rect class="lp-wall" x="-400" y="-200" width="1220" height="700"/>`+HDKIND[b.h].draw(b,open)}</svg>`;
 const hdAsk=b=>{const a=HDKIND[b.h].ask;return typeof a==='function'?a(b):a}, hdTell=t=>{const n=$('#body .hd-note');n.innerHTML=t;n.classList.remove('note')};
 LOOPDO.hand={art:1,say:b=>b.q,paint(b,open,{next}){if(!b.s)HDKIND[b.h].set(b);b.also??=loopAlso(loopOf(lp.id),b.q,null,lp.lv);
-  return `${hdBox(b,open)}${open?'':`<p class="hint hd-ask">${hdAsk(b)}</p><p class="lead lp-note hd-note" role="status">${esc(b.i?b.see:b.p.how)}</p>`}${lineBox(b.who,b.q,open?{en:1,mood:'glad'}:{})}${open?unsure(b.q):alsoLine(b.also)}${open?`<p class="note lp-ok">${esc(b.ok)}</p>${next()}`:`${b.hint?`<p class="hint">${esc(b.hint)}</p>`:''}<button class="soft wide" data-act="loop-next">Leave this one out</button>`}`},
+  return `${hdBox(b,open)}${open?'':`<p class="hint hd-ask">${hdAsk(b)}</p><p class="lead lp-note hd-note" role="status">${esc(b.i?b.see:b.p.how)}</p>`}${earBox(loopEar(b),b.who,b.q,open?{en:1,mood:'glad',shown:1}:{})}${open?unsure(b.q):alsoLine(b.also)}${open?`<p class="note lp-ok">${esc(b.ok)}</p>${next()}`:`${b.hint?`<p class="hint">${esc(b.hint)}</p>`:''}<button class="soft wide" data-act="loop-next">Leave this one out</button>`}`},
  on(b,open){if(!open)$('#hand').addEventListener('pointerdown',hdDown)}};
 // Draws the picture again, and keeps the keyboard where it was
 function hdPaint(){const b=loopNow(),box=$('#hand'),f=box.contains(document.activeElement)&&document.activeElement.dataset.id,t=document.createElement('div');t.innerHTML=hdBox(b,false);box.innerHTML=t.firstElementChild.innerHTML;if(f)(box.querySelector(`[data-act][data-id="${f}"]`)||box.querySelector('[data-act]'))?.focus({preventScroll:true})}
 // ans is what your hands said. thing: what was moved, when that's what went wrong
 function hdTry(ans,thing){const b=loopNow(),k=thing||ans;if(ans===1||ans===b.is){b.s.slip='';tried(!lp.miss);loopScore({...b,k:'play'},!lp.miss);return loopShown()}
- b.s.slip=k;hdPaint();const t=(b.no?.[k]??b.p?.no?.[k]??b.no?._??b.p?.no?._??(b.h==='pad'?'“Number {n},” says the machine. Nobody gets up. There’s nobody here.':'Listen again.')).replace('{n}',b.s.n);hdTell(esc(t));$('#body .hd-note').classList.add('note');lp.miss++;loopFace(b.who,'puzzled');say(b.q.th)}
+ b.s.slip=k;hdPaint();const t=(b.no?.[k]??b.p?.no?.[k]??b.no?._??b.p?.no?._??(b.h==='pad'?'“Number {n},” says the machine. Nobody gets up. There’s nobody here.':'Listen again.')).replace('{n}',b.s.n);hdTell(esc(t));$('#body .hd-note').classList.add('note');lp.miss++;if(!loopEar(b))loopFace(b.who,'puzzled');say(b.q.th)}
 
 /* fingers and the mouse */
 // The listeners for moving are on the window: the thing under the finger may be drawn again before it's let go
