@@ -328,7 +328,7 @@ TALKS.unshift(
  {id:'food', who:'ohi', title:'Dinner for four', words:['sang','pae','dto','hoh','chegbin'], goal:'Get a table, order for a friend with an allergy, and ask for the bill.',
   brief:'You are a cheerful, busy waitress at an Isaan restaurant in Bangkok. Ask how many people and whether they booked. Recommend the papaya salad and the tom yam. Ask how spicy, and take any allergy seriously by suggesting something else. At the end offer to wrap up the leftovers and bring the bill.',
   open:L('สวัสดีค่ะ กี่ที่คะ','sà-wàd-dee khâ. gèe têe khá?','Hello. How many of you?')},
- {id:'taxi', who:'chai', title:'Are we there yet?', words:['roddtid','taangduan','liaw','faidaeng','johd'], goal:'Get home by the best route and tell the driver where to stop.',
+ {id:'taxi', who:'chai', title:'Are we there yet?', words:['roddtid','taangduan','liaw','johd','c_here'], goal:'Get home by the best route and tell the driver where to stop.',
   brief:'You are an easy-going Bangkok taxi driver who enjoys a chat and calls himself lung. Ask where they are going and whether to take the expressway, which costs 50 baht more. The traffic is heavy. As you get close you need directions: which soi, left or right, and where exactly to stop.',
   open:L('ไปไหนครับ ตอนนี้รถติดมากเลยนะ','bpai nǎi khráb? dtohn-née ród-dtìd mâag loei ná','Where to? The traffic is really bad right now.')},
  {id:'mall', who:'mint', title:'Something to wear', words:['lohng','kab','sai','hohnglohng','kuenkohng'], goal:'Find a shirt that fits, and check you can bring it back.',
