@@ -8757,6 +8757,8 @@ books:{'1A2':{art:'art/books/1a2/',blurb:'A buffalo calf asks everyone where Mum
   [['มอ… ลูกจ๋า','“Moh … lûug jǎa”','“Moo … my child.”','มอ ลูก จ๋า'],['ใครนะ','Krai ná','Who’s that?','ใคร นะ']],
   [['แม่ แม่อยู่ในโคลน','“Mâe! Mâe yùu nai klohn”','“Mum! Mum’s in the mud!”','แม่ แม่ อยู่ ใน โคลน'],['แม่อยู่นี่ ลูก','“Mâe yùu nêe, lûug”','“I’m here, my love.”','แม่ อยู่ นี่ ลูก']],
   [['มอ สนุกจัง','“Moh! Sà-nùg jang”','“Moo! This is fun.”','มอ สนุก จัง']]]}}};
+// The card that comes up when a story has been read to the end, with the button back to the shelf (src/77). Every story gets it; a book may give its own `end`.
+MORE.tales.end={th:'จบแล้ว',rom:'Jòb láew',en:'The End'};
 // Meanings for the words in the book that the game didn't have. A meaning that starts with a bracket is a sound or a small word, with nothing to practise.
 (MORE.gloss??=[]).push(`dtùen|ตื่น|wake up
 láew|แล้ว|already; now
