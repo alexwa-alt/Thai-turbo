@@ -5667,11 +5667,20 @@ const TL_ART={
 
 const tlArt=id=>`<svg viewBox="0 0 160 90" aria-hidden="true">${TL_ART[id]?.()||tlSky('#ddd','#bbb')}</svg>`;
 const tlStatus=id=>{const k=keep('tales'),at=k['at_'+id]||0;return at?`Carry on at page ${at}`:k['done_'+id]?'Read. Open it again':'Ready to read'};
+// Filtering the shelf: who a story is for, and what it's about. Held only while the game is open, so a story is never hidden by a forgotten choice
+const TL_FOR=[['','Everyone'],['c','Children'],['a','Adults']];
+const TL_TOPICS=[['','Anything'],['animals','Animals'],['family','Family'],['folk','Folk tales'],['funny','Funny'],['magic','Magic and adventure'],['love','Love'],['mystery','Mystery and spooky'],['everyday','Everyday life']];
+const tlPick={for:'',topic:''};
+const tlFits=([,,,aud,topics])=>(!tlPick.for||aud===tlPick.for)&&(!tlPick.topic||topics.split(' ').includes(tlPick.topic));
+const tlTags=([,,,aud,topics])=>`<span class="tale-tags">${[TL_FOR.find(x=>x[0]===aud)[1],...topics.split(' ').map(t=>TL_TOPICS.find(x=>x[0]===t)[1])].map(t=>`<i>${t}</i>`).join('')}</span>`;
+function tlFilters(n,all){const row=(k,label,l)=>`<div class="tale-chips" role="group" aria-label="${label}"><b>${label}</b>${l.map(([v,t])=>`<button data-act="tale-filter" data-f="${k}" data-v="${v}" aria-pressed="${tlPick[k]===v}">${t}</button>`).join('')}</div>`;
+ return `<div class="tale-filter">${row('for','For',TL_FOR)}${row('topic','About',TL_TOPICS)}<p class="secsub" role="status">${n===all?`All ${all} stories`:`${n} of ${all} stories`}${n===all?'':' <button class="link" data-act="tale-filter-clear">Show all</button>'}</p></div>`}
 function talesPage(){const head='<h2 class="pg">Tales</h2><p class="secsub">Picture stories to read aloud, for your pronunciation and fluency.</p>';
  if(!self.MORE){more().catch(()=>toast('The stories didn’t load. Check your connection.'));return `${head}<p class="secsub">Fetching the books…</p>`}
- const {shelf,books}=MORE.tales,card=([id,,title])=>{const b=books[id];return b?`<li><button data-act="tale-open" data-id="${id}"${tlHow?'':' disabled'}><span class="tale-pic"><img src="${b.art}cover.webp" width="800" height="450" alt=""></span><strong>${esc(title)}</strong><small>${tlStatus(id)}</small></button></li>`
-  :`<li class="soon"><div><span class="tale-pic">${tlArt(id)}<em>Coming soon</em></span><strong>${esc(title)}</strong></div></li>`};
- return head+tlChooser()+SPEAKS.map((s,i)=>{const l=shelf.filter(x=>x[1]===i+1);return l.length?`<h3 class="pgh">${s.n}${spLevel()===i+1?' <small class="tale-you">your level</small>':''}</h3><ul class="tales">${l.map(card).join('')}</ul>`:''}).join('')}
+ const {shelf,books}=MORE.tales,card=row=>{const [id,,title]=row,b=books[id];return b?`<li><button data-act="tale-open" data-id="${id}"${tlHow?'':' disabled'}><span class="tale-pic"><img src="${b.art}cover.webp" width="800" height="450" alt=""></span><strong>${esc(title)}</strong>${tlTags(row)}<small>${tlStatus(id)}</small></button></li>`
+  :`<li class="soon"><div><span class="tale-pic">${tlArt(id)}<em>Coming soon</em></span><strong>${esc(title)}</strong>${tlTags(row)}</div></li>`};
+ const fit=shelf.filter(tlFits);
+ return head+tlChooser()+tlFilters(fit.length,shelf.length)+(fit.length?'':'<p class="secsub">No story matches both. Try another choice.</p>')+SPEAKS.map((s,i)=>{const l=fit.filter(x=>x[1]===i+1);return l.length?`<h3 class="pgh">${s.n}${spLevel()===i+1?' <small class="tale-you">your level</small>':''}</h3><ul class="tales">${l.map(card).join('')}</ul>`:''}).join('')}
 
 /* the open book: a full-screen dialog of its own, so the practice panel can open over it */
 function tlOpen(id){const book=MORE.tales.books[id];if(!book||tl||!tlHow)return;hush();
@@ -5686,9 +5695,15 @@ function tlOpen(id){const book=MORE.tales.books[id];if(!book||tl||!tlHow)return;
  me.player.job.then(()=>d.querySelector('.tale-wait')?.remove()).catch(()=>{const w=d.querySelector('.tale-wait');if(w)w.innerHTML='A picture didn’t load. <button class="go" data-act="tale-again">Try again</button>'});
  d.addEventListener('close',()=>{if(tl!==me)return;tl=null;me.player.stop();d.remove();hush();tlRecStop();
   try{window.screen.orientation?.unlock?.();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch{}render();$(`[data-act="tale-open"][data-id="${id}"]`)?.focus({preventScroll:true})})}
+Object.assign(EXTRA,{'tale-filter':b=>{const {f,v}=b.dataset;tlPick[f]=v;render();$(`[data-act="tale-filter"][data-f="${f}"][data-v="${v}"]`)?.focus({preventScroll:true})},
+ 'tale-filter-clear':()=>{tlPick.for=tlPick.topic='';render();$('[data-act="tale-filter"]')?.focus({preventScroll:true})}});
 Object.assign(EXTRA,{'tale-open':b=>tlHow==='solo'?tlWarmOffer(b.dataset.id):tlOpen(b.dataset.id),'tale-close':()=>tl?.d.close(),'tale-again':()=>{const id=tl.id;tl.d.close();setTimeout(()=>tlOpen(id),50)}});
 // A line as the reader sees it: Thai letters for each word they can read (the same rule as Stories to read), romanised otherwise. Thai puts no space between the words of a phrase.
 const tlShown=l=>tlParts(l).join('');
+// Who says line n of page i (the cover is page 0): [name, colour], or nothing for the title and the storyteller
+const tlWho=(book,i,n)=>book.cast?.[book.who?.[i-1]?.[n]];
+const tlTag=(book,i,n)=>{const w=tlWho(book,i,n);if(!w)return '';const [name,ink,pic,x,y,r]=w;
+ return `<span class="tale-who" style="color:${ink}"><i aria-hidden="true">${pic?`<img src="${book.art}${pic}.webp" alt="" style="width:${50/r}%;transform:translate(${-x*100}%,${-y*100}%)">`:'?'}</i><b>${esc(name)}</b></span>`};
 // The same line in pieces: every second piece is a word, in the order of the line's words, so each one can be found and tapped
 function tlParts(l){const th=l[3].split(' ');let i=0;
  return l[1].split(/(\p{L}[\p{L}\p{M}-]*)/u).map((p,n,a)=>{if(n%2){const w=th[i++];return inThai(w)?w:p}
@@ -5765,7 +5780,7 @@ function go(i,how){i=Math.max(0,Math.min(PAGES.length-1,i));if(i===page&&how!=='
  if(how!=='fade-in'){page=i;entry=how;start=now()+LEAD[how];hop=act=splashAt=-9;blinkAt=(i===1?7:2);blinkUntil=0;setup(i)}
  if(how==='fade')start=now()-SETTLED;
  if(how==='splash')splashAt=now()+LEAD.splash;
- lay(i);c.setAttribute('aria-label',LINES(i).map(tlShown).join('. '));btn('prev').disabled=!i;btn('next').disabled=i===PAGES.length-1;btn('help').hidden=!i;view.dataset.page=i;onPage(i)}
+ lay(i);c.setAttribute('aria-label',LINES(i).map((l,n)=>{const w=tlWho(book,i,n);return (w?w[0]+': ':'')+tlShown(l)}).join('. '));btn('prev').disabled=!i;btn('next').disabled=i===PAGES.length-1;btn('help').hidden=!i;view.dataset.page=i;onPage(i)}
 
 /* ---------- drawing ---------- */
 /* a picture standing on (cx, base); lean bends the top and leaves the foot where it is */
@@ -5841,10 +5856,16 @@ function place(s,at){const vw=c.clientWidth,vh=c.clientHeight,key=[vw,vh,...at.f
 const appear=(i,t)=>{const at=i===0?[1.8]:PAGES[i].at;return LINES(i).map((_,k)=>ease((t-(at[k]??at[at.length-1]))/.6))};
 function words(s,i,t){const al=appear(i,t),ls=LINES(i);s.textBaseline='alphabetic';
  if(i===0){const a=al[0],font=`700 124px ${FONT}`;s.font=font;place(s,[{x:800-s.measureText(tlShown(ls[0])).width/2,top:125,h:150,a,font}]);if(!a)return;s.globalAlpha=a;s.textAlign='center';halo(s,800,230,760,210,a);s.fillStyle=INK;s.font=`700 124px ${FONT}`;s.fillText(tlShown(ls[0]),800,235);s.font=`400 40px ${FONT}`;s.fillText(ls[0][2]+' · tap to start',800,320);s.textAlign='left';s.globalAlpha=1;return}
- let y=190;s.font=`600 58px ${FONT}`;const shown=ls.map(tlShown),widest=Math.max(...shown.map(l=>s.measureText(l).width)),step=english?118:88,left=PAGES[i].textX||190;
- place(s,shown.map((l,k)=>({x:left,top:190+k*step-60,h:84,a:al[k],font:`600 58px ${FONT}`})));
- if(al[0])halo(s,left+widest/2,y+(ls.length-1)*step/2-10,widest/2+150,ls.length*step/2+80,al[0]);
- ls.forEach((l,k)=>{s.globalAlpha=al[k];s.fillStyle=INK;s.font=`600 58px ${FONT}`;s.fillText(shown[k],left,y+(1-al[k])*14);if(english){s.font=`400 34px ${FONT}`;s.fillStyle='#5b473a';s.fillText(l[2],left,y+46)}y+=step});s.globalAlpha=1}
+ s.font=`600 58px ${FONT}`;const shown=ls.map(tlShown),widest=Math.max(...shown.map(l=>s.measureText(l).width)),left=PAGES[i].textX||190;
+ // whoever speaks has a face beside their first line, and their own colour. The narrator has neither. A page with faces sets all its words in from them
+ const who=ls.map((l,k)=>tlWho(book,i,k)),named=who.map((w,k)=>w&&w!==who[k-1]),indent=who.some(Boolean)?136:0,tx=left+indent,ys=[];let y=200;ls.forEach((l,k)=>{if(k)y+=(named[k]?named[k-1]?128:112:96)+(english?30:0);ys.push(y)});
+ place(s,ys.map((y,k)=>({x:tx,top:y-60,h:84,a:al[k],font:`600 58px ${FONT}`})));
+ if(al[0])halo(s,left+(widest+indent)/2,(ys[0]+y)/2-20,(widest+indent)/2+150,(y-ys[0])/2+140,al[0]);
+ ls.forEach((l,k)=>{s.globalAlpha=al[k];const y=ys[k]+(1-al[k])*14;if(named[k])face(s,who[k],left+56,y-20);s.fillStyle=who[k]?.[1]||INK;s.font=`600 58px ${FONT}`;s.fillText(shown[k],tx,y);if(english){s.font=`400 34px ${FONT}`;s.fillStyle='#5b473a';s.fillText(l[2],tx,y+46)}});s.globalAlpha=1}
+// a round portrait cut from one of the book's pictures, ringed in its owner's colour
+function face(s,[,ink,name,fx,fy,fr],cx,cy){const r=56,img=name&&A[name];s.save();s.beginPath();s.arc(cx,cy,r,0,7);s.fillStyle='#fffaf0';s.fill();
+ if(img){const q=fr*img.width;s.clip();s.drawImage(img,fx*img.width-q,fy*img.height-q,q*2,q*2,cx-r,cy-r,r*2,r*2)}else{s.fillStyle=ink;s.font=`700 68px ${FONT}`;s.textAlign='center';s.fillText('?',cx,cy+23)}
+ s.restore();s.save();s.lineWidth=7;s.strokeStyle=ink;s.beginPath();s.arc(cx,cy,r,0,7);s.stroke();s.restore()}
 function halo(s,cx,cy,rx,ry,a){s.save();s.globalAlpha=a;s.translate(cx,cy);s.scale(rx,ry);const f=s.createRadialGradient(0,0,0,0,0,1);f.addColorStop(0,'rgba(253,248,238,.93)');f.addColorStop(.62,'rgba(253,248,238,.82)');f.addColorStop(1,'rgba(253,248,238,0)');s.fillStyle=f;s.fillRect(-1,-1,2,2);s.restore()}
 
 /* ---------- transitions ---------- */
@@ -5941,7 +5962,7 @@ const tlToneWords=l=>l.words.map((th,i)=>({th,rom:wkey(l.roms[i])})).filter((w,i
 function tlHelp(n=0){const page=tl.player.page();if(!page)return;tp={id:tl.id,page,n:Math.min(n,tl.book.pages[page-1].length-1)};tlPaint()}
 function tlPaint(){if(tlHow==='ai')return tlPaintAI();const L=tl.book.pages[tp.page-1],l=tlLine(),shown=tlShown(L[tp.n]),tones=pmCan()?tlToneWords(l):[];
  sheet('tale-help','Practise this page',`${L.length>1?`<div class="tale-lines">${L.map((x,i)=>`<button data-act="tale-line" data-n="${i}" aria-pressed="${i===tp.n}">Line ${i+1}</button>`).join('')}</div>`:''}
-  <div class="ex">${spk(l.th)}<div class="tale-line">${tapLine(l)}</div></div><p class="hint">Tap a word for its meaning.</p>
+  <div class="ex">${spk(l.th)}<div class="tale-line">${tlTag(tl.book,tp.page,tp.n)}${tapLine(l)}</div></div><p class="hint">Tap a word for its meaning.</p>
   <p><button class="link" data-act="flip" data-t="${esc(l.en)}">Show the English</button></p>${checked(l.th)?'':`<p class="hint">No Thai speaker has checked this story yet. ${unsure(l)}</p>`}
   <h3>How to say it</h3><ul class="tale-say">${l.roms.map(r=>wkey(r)).filter((r,i,a)=>a.indexOf(r)===i).map(r=>`<li><b>${esc(r)}</b> ${esc(tlSay(r))}</li>`).join('')}</ul><p class="hint">Compared with British English. This gets you close: listen to the Thai to copy it exactly.</p>
   <h3>Say it, then listen back</h3>${hearMine(l,Math.min(20,Math.max(6,Math.ceil(2+.5*l.roms.length))))||'<p class="hint">Recording needs a microphone and a Thai voice on this device.</p>'}
@@ -5982,7 +6003,7 @@ const tlChooser=()=>`<h3 class="pgh" id="tale-how-h">First, how are you reading 
 const tlRead={}; // by book: {page: what speech-to-text wrote}. Held only while the game is open
 function tlPaintAI(){const L=tl.book.pages[tp.page-1],all=tlRead[tp.id]??={},n=Object.keys(all).length;
  sheet('tale-help','Read this page to the AI',`<p class="hint">The AI can’t listen to your voice. Speech-to-text writes down what it hears, and the AI compares that with the story. So it can find words that came out wrong, but not your accent, and only some tone mistakes.</p>
-  ${L.map(x=>{const l={th:x[0],rom:x[1],en:x[2]};return `<div class="ex">${spk(l.th)}<div class="tale-line">${tapLine(l)}</div></div>${hearMine(l,Math.min(20,Math.max(6,Math.ceil(2+.5*x[3].split(' ').length))))}`}).join('')}
+  ${L.map((x,i)=>{const l={th:x[0],rom:x[1],en:x[2]};return `<div class="ex">${spk(l.th)}<div class="tale-line">${tlTag(tl.book,tp.page,i)}${tapLine(l)}</div></div>${hearMine(l,Math.min(20,Math.max(6,Math.ceil(2+.5*x[3].split(' ').length))))}`}).join('')}
   ${canListen()?`<h3>Read the whole page aloud</h3><p class="hint">Press a microphone, read every line, then press it again.</p>
   <div class="say"><input id="tale-heard" readonly aria-label="What was heard" placeholder="What was heard" value="${esc(all[tp.page]||'')}">${dict?'<button data-act="mic" data-for="tale-heard" data-e="claude" aria-pressed="false">Claude</button>':''}${SR?'<button data-act="mic" data-for="tale-heard" data-e="device" aria-pressed="false">Browser</button>':''}</div>
   <button class="go" data-act="tale-keep-page">Keep this reading</button><p class="hint" id="tale-kept" role="status">${n?`${n} page${n>1?'s':''} kept.`:''}</p>
@@ -6050,7 +6071,7 @@ Object.assign(EXTRA,{'tale-how':b=>{tlHow=b.dataset.k;render();$(`[data-act="tal
 // each brought back from memory with other things in between, then a line put together from its words. Level 3 and up try first, and are
 // taught only what they missed. A story's words and steps are in data/tales.js (MORE.tales.books[id].warm).
 let tw=null; // {id, book, l (the steps left), i, shown, put (tiles placed), missed}
-const twWord=k=>{const [th,en,pic,note]=tw.book.warm.words[k];return {rom:k,th,en,pic,note}};
+const twWord=k=>({rom:k,...tw.book.warm.words[k]});
 function tlWarmOffer(id){const book=MORE.tales.books[id],w=book.warm;if(!w)return tlOpen(id);
  sheet('tale-warm',book.title[2],`<p class="lead">${esc(w.hook)}</p><p>Learn ${Object.keys(w.words).length} words from the story first? It takes about two minutes.</p>
   <button class="go" data-act="tale-warm-go" data-id="${id}">Learn the words first</button><button class="soft wide" data-act="tale-warm-skip" data-id="${id}">Go straight to the story</button>`)}

@@ -3,7 +3,7 @@
 // each brought back from memory with other things in between, then a line put together from its words. Level 3 and up try first, and are
 // taught only what they missed. A story's words and steps are in data/tales.js (MORE.tales.books[id].warm).
 let tw=null; // {id, book, l (the steps left), i, shown, put (tiles placed), missed}
-const twWord=k=>{const [th,en,pic,note]=tw.book.warm.words[k];return {rom:k,th,en,pic,note}};
+const twWord=k=>({rom:k,...tw.book.warm.words[k]});
 function tlWarmOffer(id){const book=MORE.tales.books[id],w=book.warm;if(!w)return tlOpen(id);
  sheet('tale-warm',book.title[2],`<p class="lead">${esc(w.hook)}</p><p>Learn ${Object.keys(w.words).length} words from the story first? It takes about two minutes.</p>
   <button class="go" data-act="tale-warm-go" data-id="${id}">Learn the words first</button><button class="soft wide" data-act="tale-warm-skip" data-id="${id}">Go straight to the story</button>`)}

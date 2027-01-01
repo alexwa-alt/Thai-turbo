@@ -46,11 +46,20 @@ const TL_ART={
 
 const tlArt=id=>`<svg viewBox="0 0 160 90" aria-hidden="true">${TL_ART[id]?.()||tlSky('#ddd','#bbb')}</svg>`;
 const tlStatus=id=>{const k=keep('tales'),at=k['at_'+id]||0;return at?`Carry on at page ${at}`:k['done_'+id]?'Read. Open it again':'Ready to read'};
+// Filtering the shelf: who a story is for, and what it's about. Held only while the game is open, so a story is never hidden by a forgotten choice
+const TL_FOR=[['','Everyone'],['c','Children'],['a','Adults']];
+const TL_TOPICS=[['','Anything'],['animals','Animals'],['family','Family'],['folk','Folk tales'],['funny','Funny'],['magic','Magic and adventure'],['love','Love'],['mystery','Mystery and spooky'],['everyday','Everyday life']];
+const tlPick={for:'',topic:''};
+const tlFits=([,,,aud,topics])=>(!tlPick.for||aud===tlPick.for)&&(!tlPick.topic||topics.split(' ').includes(tlPick.topic));
+const tlTags=([,,,aud,topics])=>`<span class="tale-tags">${[TL_FOR.find(x=>x[0]===aud)[1],...topics.split(' ').map(t=>TL_TOPICS.find(x=>x[0]===t)[1])].map(t=>`<i>${t}</i>`).join('')}</span>`;
+function tlFilters(n,all){const row=(k,label,l)=>`<div class="tale-chips" role="group" aria-label="${label}"><b>${label}</b>${l.map(([v,t])=>`<button data-act="tale-filter" data-f="${k}" data-v="${v}" aria-pressed="${tlPick[k]===v}">${t}</button>`).join('')}</div>`;
+ return `<div class="tale-filter">${row('for','For',TL_FOR)}${row('topic','About',TL_TOPICS)}<p class="secsub" role="status">${n===all?`All ${all} stories`:`${n} of ${all} stories`}${n===all?'':' <button class="link" data-act="tale-filter-clear">Show all</button>'}</p></div>`}
 function talesPage(){const head='<h2 class="pg">Tales</h2><p class="secsub">Picture stories to read aloud, for your pronunciation and fluency.</p>';
  if(!self.MORE){more().catch(()=>toast('The stories didn’t load. Check your connection.'));return `${head}<p class="secsub">Fetching the books…</p>`}
- const {shelf,books}=MORE.tales,card=([id,,title])=>{const b=books[id];return b?`<li><button data-act="tale-open" data-id="${id}"${tlHow?'':' disabled'}><span class="tale-pic"><img src="${b.art}cover.webp" width="800" height="450" alt=""></span><strong>${esc(title)}</strong><small>${tlStatus(id)}</small></button></li>`
-  :`<li class="soon"><div><span class="tale-pic">${tlArt(id)}<em>Coming soon</em></span><strong>${esc(title)}</strong></div></li>`};
- return head+tlChooser()+SPEAKS.map((s,i)=>{const l=shelf.filter(x=>x[1]===i+1);return l.length?`<h3 class="pgh">${s.n}${spLevel()===i+1?' <small class="tale-you">your level</small>':''}</h3><ul class="tales">${l.map(card).join('')}</ul>`:''}).join('')}
+ const {shelf,books}=MORE.tales,card=row=>{const [id,,title]=row,b=books[id];return b?`<li><button data-act="tale-open" data-id="${id}"${tlHow?'':' disabled'}><span class="tale-pic"><img src="${b.art}cover.webp" width="800" height="450" alt=""></span><strong>${esc(title)}</strong>${tlTags(row)}<small>${tlStatus(id)}</small></button></li>`
+  :`<li class="soon"><div><span class="tale-pic">${tlArt(id)}<em>Coming soon</em></span><strong>${esc(title)}</strong>${tlTags(row)}</div></li>`};
+ const fit=shelf.filter(tlFits);
+ return head+tlChooser()+tlFilters(fit.length,shelf.length)+(fit.length?'':'<p class="secsub">No story matches both. Try another choice.</p>')+SPEAKS.map((s,i)=>{const l=fit.filter(x=>x[1]===i+1);return l.length?`<h3 class="pgh">${s.n}${spLevel()===i+1?' <small class="tale-you">your level</small>':''}</h3><ul class="tales">${l.map(card).join('')}</ul>`:''}).join('')}
 
 /* the open book: a full-screen dialog of its own, so the practice panel can open over it */
 function tlOpen(id){const book=MORE.tales.books[id];if(!book||tl||!tlHow)return;hush();
@@ -65,9 +74,15 @@ function tlOpen(id){const book=MORE.tales.books[id];if(!book||tl||!tlHow)return;
  me.player.job.then(()=>d.querySelector('.tale-wait')?.remove()).catch(()=>{const w=d.querySelector('.tale-wait');if(w)w.innerHTML='A picture didn’t load. <button class="go" data-act="tale-again">Try again</button>'});
  d.addEventListener('close',()=>{if(tl!==me)return;tl=null;me.player.stop();d.remove();hush();tlRecStop();
   try{window.screen.orientation?.unlock?.();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch{}render();$(`[data-act="tale-open"][data-id="${id}"]`)?.focus({preventScroll:true})})}
+Object.assign(EXTRA,{'tale-filter':b=>{const {f,v}=b.dataset;tlPick[f]=v;render();$(`[data-act="tale-filter"][data-f="${f}"][data-v="${v}"]`)?.focus({preventScroll:true})},
+ 'tale-filter-clear':()=>{tlPick.for=tlPick.topic='';render();$('[data-act="tale-filter"]')?.focus({preventScroll:true})}});
 Object.assign(EXTRA,{'tale-open':b=>tlHow==='solo'?tlWarmOffer(b.dataset.id):tlOpen(b.dataset.id),'tale-close':()=>tl?.d.close(),'tale-again':()=>{const id=tl.id;tl.d.close();setTimeout(()=>tlOpen(id),50)}});
 // A line as the reader sees it: Thai letters for each word they can read (the same rule as Stories to read), romanised otherwise. Thai puts no space between the words of a phrase.
 const tlShown=l=>tlParts(l).join('');
+// Who says line n of page i (the cover is page 0): [name, colour], or nothing for the title and the storyteller
+const tlWho=(book,i,n)=>book.cast?.[book.who?.[i-1]?.[n]];
+const tlTag=(book,i,n)=>{const w=tlWho(book,i,n);if(!w)return '';const [name,ink,pic,x,y,r]=w;
+ return `<span class="tale-who" style="color:${ink}"><i aria-hidden="true">${pic?`<img src="${book.art}${pic}.webp" alt="" style="width:${50/r}%;transform:translate(${-x*100}%,${-y*100}%)">`:'?'}</i><b>${esc(name)}</b></span>`};
 // The same line in pieces: every second piece is a word, in the order of the line's words, so each one can be found and tapped
 function tlParts(l){const th=l[3].split(' ');let i=0;
  return l[1].split(/(\p{L}[\p{L}\p{M}-]*)/u).map((p,n,a)=>{if(n%2){const w=th[i++];return inThai(w)?w:p}

@@ -8736,15 +8736,15 @@ nám-bplào|น้ำเปล่า|plain water
 máng|มั้ง|(I’m guessing: “probably”)
 làe|แหละ|(“that very one”)`);
 // The Tales tab (src/76 to 78): read-aloud storybooks. Ids, levels and titles come from docs/story-briefs.md.
-// MORE.tales.shelf: [id, speaking level, title]. A story with a book in MORE.tales.books can be opened; the others are shown as coming soon.
+// MORE.tales.shelf: [id, speaking level, title, who it's for (c children, a adults), topics for the filter (TL_TOPICS in src/76)]. A story with a book in MORE.tales.books can be opened; the others are shown as coming soon.
 // A book's line: [Thai, romanised, English, its Thai words in order, split by spaces]. There is one Thai word for each romanised word, so each can be shown in script on its own.
 // The Thai is NOT checked: each line carries the "Not checked yet" mark until it is in data/checked.js.
 MORE.tales={shelf:[
- ['1A2',1,'Little buffalo looks for Mum'],['1A3',1,'Goodnight, house on stilts'],['1B1',1,'Frog under the coconut shell'],['1B3',1,'Grandma’s beans'],['1C3',1,'Power cut party'],
- ['2A2',2,'The elephant who would not get wet'],['2A3',2,'The lantern that lit the way'],['2B1',2,'Ta In and Ta Na share a fish'],['2B2',2,'Mekhala and Ramasun'],['2B3',2,'Toad King brings the rain'],['2C2',2,'Wrong bag on the night bus'],['2C3',2,'The golden-leaf customer'],
- ['3A1',3,'Sudsakorn and the dragon horse'],['3A3',3,'Where the colours go at night'],['3B2',3,'Kraithong and Chalawan'],['3C1',3,'One stall, two mango sellers'],['3C3',3,'Back for the rice harvest'],
- ['4A1',4,'Escape from the sea ogress'],['4A3',4,'The young naga goes to town'],['4B1',4,'Mae Nak Phra Khanong'],['4B3',4,'Sri Thanonchai takes you at your word'],['4C1',4,'Love letters on the ferry'],['4C3',4,'Meeting the parents'],
- ['5A1',5,'The story that would not stay still'],['5A3',5,'The strangest animal in Himmaphan'],['5B1',5,'Khun Chang, Khun Phaen and Wanthong'],['5B2',5,'Wanthong’s side'],['5C1',5,'The poet’s last notebook'],['5C2',5,'Last fare of the night']],
+ ['1A2',1,'Little buffalo looks for Mum','c','animals family'],['1A3',1,'Goodnight, house on stilts','c','family'],['1B1',1,'Frog under the coconut shell','c','folk animals'],['1B3',1,'Grandma’s beans','c','folk funny'],['1C3',1,'Power cut party','a','everyday'],
+ ['2A2',2,'The elephant who would not get wet','c','animals family'],['2A3',2,'The lantern that lit the way','c','magic family'],['2B1',2,'Ta In and Ta Na share a fish','c','folk'],['2B2',2,'Mekhala and Ramasun','c','folk magic'],['2B3',2,'Toad King brings the rain','c','folk animals magic'],['2C2',2,'Wrong bag on the night bus','a','everyday mystery'],['2C3',2,'The golden-leaf customer','a','everyday mystery'],
+ ['3A1',3,'Sudsakorn and the dragon horse','c','folk magic animals'],['3A3',3,'Where the colours go at night','c','magic family'],['3B2',3,'Kraithong and Chalawan','a','folk magic'],['3C1',3,'One stall, two mango sellers','a','everyday funny'],['3C3',3,'Back for the rice harvest','a','everyday family'],
+ ['4A1',4,'Escape from the sea ogress','c','folk magic'],['4A3',4,'The young naga goes to town','c','magic animals funny'],['4B1',4,'Mae Nak Phra Khanong','a','folk mystery love'],['4B3',4,'Sri Thanonchai takes you at your word','c','folk funny'],['4C1',4,'Love letters on the ferry','a','love mystery'],['4C3',4,'Meeting the parents','a','family love funny'],
+ ['5A1',5,'The story that would not stay still','c','family funny'],['5A3',5,'The strangest animal in Himmaphan','c','magic animals funny'],['5B1',5,'Khun Chang, Khun Phaen and Wanthong','a','folk love'],['5B2',5,'Wanthong’s side','a','folk love'],['5C1',5,'The poet’s last notebook','a','mystery'],['5C2',5,'Last fare of the night','a','mystery']],
 books:{'1A2':{art:'art/books/1a2/',blurb:'A buffalo calf asks everyone where Mum is',
  title:['ลูกควายหาแม่','Lûug kwaai hǎa mâe','Little buffalo looks for Mum','ลูก ควาย หา แม่'],
  pages:[
@@ -8825,15 +8825,23 @@ sà-nùg|the “su” in “sun”, then “nook”, without letting the k pop
 jang|the “jung” in “jungle”`.split('\n').map(r=>r.split('|')));
 
 // The warm-up before a story (src/80). It must not give the story away: teach only what its first pages open with, use no picture or line from later on,
-// and say nothing in the hook that the blurb doesn't. words: romanised: [Thai, English, a picture from the book, a note]. steps, in order: meet a word, recall it later
+// and say nothing in the hook that the blurb doesn't. words: romanised: {th: Thai, en: English, pic: a picture from the book, note}. steps, in order: meet a word, recall it later
 // with other things between, and build a line: ['build', Thai, romanised, English, its words as on the tiles]. Nothing is built before each of its words is met.
 MORE.tales.books['1A2'].warm={hook:'A little buffalo wakes up and can’t find Mum. It asks everyone it meets. Will you be able to follow?',
- words:{'mâe':['แม่','Mum',''],'nǎi':['ไหน','where?','calf-call'],'yùu':['อยู่','is (somewhere)','','It says where something or somebody is.'],
-  'hěn':['เห็น','see','calf'],'mái':['ไหม','(makes it a yes-or-no question)','','Put it at the end of a sentence to ask yes or no.']},
+ words:{'mâe':{th:'แม่',en:'Mum'},'nǎi':{th:'ไหน',en:'where?',pic:'calf-call'},'yùu':{th:'อยู่',en:'is (somewhere)',note:'It says where something or somebody is.'},
+  'hěn':{th:'เห็น',en:'see',pic:'calf'},'mái':{th:'ไหม',en:'(makes it a yes-or-no question)',note:'Put it at the end of a sentence to ask yes or no.'}},
  steps:[['meet','mâe'],['meet','nǎi'],['recall','mâe'],['meet','yùu'],['recall','nǎi'],['recall','yùu'],
   ['build','แม่อยู่ไหน','Mâe yùu nǎi','Where is Mum?','mâe yùu nǎi'],
   ['meet','hěn'],['meet','mái'],['recall','hěn'],['recall','mâe'],['recall','mái'],
   ['build','เห็นแม่ไหม','Hěn mâe mái','Have you seen Mum?','hěn mâe mái']]};
+
+// Who says each line, so that the book can show it with a face beside the words (docs/storybook-in-the-app.md).
+// cast: [name, colour (dark enough to read on the page), the book's picture the face is cut from, then where the face is in it: centre across, centre down
+// and half its width, each as a share of the picture]. No picture: a "?" face, for a voice the reader mustn't know yet.
+// who: a list for each page with one entry a line. '' is the narrator, shown in plain ink with no face.
+Object.assign(MORE.tales.books['1A2'],{cast:{calf:['Little buffalo','#5b3a9e','calf',.4,.29,.33],mum:['Mum','#7a4320','mum-happy',.55,.45,.3],duck:['Duck','#0b617c','duck',.73,.24,.24],
+  frog:['Frog','#2f6a1c','frog',.5,.3,.3],dog:['Dog','#8f4d00','dog',.33,.22,.26],hen:['Auntie Hen','#a81e2c','hen',.24,.22,.24],voice:['Somebody','#4d4a52','']},
+ who:[['calf','calf'],['calf','duck','duck'],['calf','frog','frog'],['calf','dog','dog'],['calf','hen','hen'],['','calf'],['voice','calf'],['calf','mum'],['calf']]});
 // CONTENT ONLY. "Tell it again": topics for a short story told three times.
 // title and hint are for the player. open: a way to begin (the player's own line). ask: three questions a listener might ask. words: useful words
 MORE.tell={

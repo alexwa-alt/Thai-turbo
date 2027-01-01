@@ -1,0 +1,51 @@
+# Putting a storybook on the Tales tab
+
+How a story is set up in the game, as 1A2 (the little buffalo) does it. Making the story itself (words and pictures) is covered by the skill (saved instructions) in `.claude/skills/new-storybook/`.
+
+## Where things are
+
+| What | Where |
+|---|---|
+| Words, cast, warm-up, how words sound | `data/tales.js` |
+| Shelf, ways of reading, who is speaking (names) | `src/76-tales.js` |
+| The book: pictures, movement, words and faces on the page | `src/77-tale-player.js` |
+| Practise panel | `src/78-tale-practice.js` |
+| AI feedback and MP3 | `src/79-tale-reading.js` |
+| Warm-up before a story | `src/80-tale-warmup.js` |
+| Pictures | `game/art/books/<id>/` |
+| Tests | `tests/tales.js` |
+
+**Before a second story:** the page staging in `src/77-tale-player.js` (`PAGES`, `PIECES`, `LINED`) belongs to 1A2 and must move beside that story's words.
+
+## On the shelf
+
+Each story in `MORE.tales.shelf` says who it is for (`c` children, `a` adults) and has one or more topics from `TL_TOPICS` in `src/76-tales.js`. The reader filters by both. Tag a new story when you add it. The first tags (1 January 2027) came from the briefs: the briefs' "read with a child" stories are for children, "adult life" stories for adults, and each folk tale was judged on its content.
+
+## The words
+
+A book's line is `[Thai, romanised, English, its Thai words split by spaces]`, one Thai word for each romanised word. Add meanings for any new words, and a sound-alike for every word (`MORE.tales.sounds`). New Thai needs a Thai speaker's check.
+
+## Showing who is speaking
+
+The owner chose **faces beside the lines** (1 January 2027) over speech bubbles, words placed by their speaker, and a moving speaker: it works the same on every page, keeps the reading order, and needs no hand-placing of text.
+
+- `cast`: for each speaker, a name, a colour, the picture the face is cut from and where the face is in it. Colours must read on cream and differ from each other. The face is the main cue; colour only helps.
+- `who`: for each page, one entry a line.
+- A face shows beside a speaker's first line, and again only when the speaker changes.
+- **One speaker per line.** Split a line that mixes narration and speech.
+
+| Case | What to do | Built? |
+|---|---|---|
+| Narrator, including a third-person narrator who knows everything | `''`: plain black text, no face. Reported speech is narration too | Yes |
+| A voice the reader mustn't know yet | A cast entry with no picture: a "?" face and a colour that gives nothing away (1A2's page 7) | Yes |
+| A narrator who is a person in the story | Put them in the cast | Yes |
+| Two or more speaking together | Overlapped faces | Not yet |
+| Narration and speech on one row, such as "…," said the duck | Two pieces on one row | Not yet |
+| A thought, not said aloud | Their face, faded | Not yet |
+| The same person much older or disguised | A second cast entry with the same colour | Yes |
+
+Check each face by eye after adding it: screenshot every page.
+
+## The warm-up
+
+`warm` holds a hook, a few words and the steps. **It must not give the story away:** teach only what the first pages open with, use no picture or line from later on, and say nothing in the hook that the blurb doesn't. Meet a word, recall it later with others between, then build a line from words already met. The reasoning is in the owner's two documents on the learning loop.

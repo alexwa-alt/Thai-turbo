@@ -15,7 +15,7 @@ const tlChooser=()=>`<h3 class="pgh" id="tale-how-h">First, how are you reading 
 const tlRead={}; // by book: {page: what speech-to-text wrote}. Held only while the game is open
 function tlPaintAI(){const L=tl.book.pages[tp.page-1],all=tlRead[tp.id]??={},n=Object.keys(all).length;
  sheet('tale-help','Read this page to the AI',`<p class="hint">The AI can’t listen to your voice. Speech-to-text writes down what it hears, and the AI compares that with the story. So it can find words that came out wrong, but not your accent, and only some tone mistakes.</p>
-  ${L.map(x=>{const l={th:x[0],rom:x[1],en:x[2]};return `<div class="ex">${spk(l.th)}<div class="tale-line">${tapLine(l)}</div></div>${hearMine(l,Math.min(20,Math.max(6,Math.ceil(2+.5*x[3].split(' ').length))))}`}).join('')}
+  ${L.map((x,i)=>{const l={th:x[0],rom:x[1],en:x[2]};return `<div class="ex">${spk(l.th)}<div class="tale-line">${tlTag(tl.book,tp.page,i)}${tapLine(l)}</div></div>${hearMine(l,Math.min(20,Math.max(6,Math.ceil(2+.5*x[3].split(' ').length))))}`}).join('')}
   ${canListen()?`<h3>Read the whole page aloud</h3><p class="hint">Press a microphone, read every line, then press it again.</p>
   <div class="say"><input id="tale-heard" readonly aria-label="What was heard" placeholder="What was heard" value="${esc(all[tp.page]||'')}">${dict?'<button data-act="mic" data-for="tale-heard" data-e="claude" aria-pressed="false">Claude</button>':''}${SR?'<button data-act="mic" data-for="tale-heard" data-e="device" aria-pressed="false">Browser</button>':''}</div>
   <button class="go" data-act="tale-keep-page">Keep this reading</button><p class="hint" id="tale-kept" role="status">${n?`${n} page${n>1?'s':''} kept.`:''}</p>

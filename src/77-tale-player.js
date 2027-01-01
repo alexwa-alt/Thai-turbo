@@ -67,7 +67,7 @@ function go(i,how){i=Math.max(0,Math.min(PAGES.length-1,i));if(i===page&&how!=='
  if(how!=='fade-in'){page=i;entry=how;start=now()+LEAD[how];hop=act=splashAt=-9;blinkAt=(i===1?7:2);blinkUntil=0;setup(i)}
  if(how==='fade')start=now()-SETTLED;
  if(how==='splash')splashAt=now()+LEAD.splash;
- lay(i);c.setAttribute('aria-label',LINES(i).map(tlShown).join('. '));btn('prev').disabled=!i;btn('next').disabled=i===PAGES.length-1;btn('help').hidden=!i;view.dataset.page=i;onPage(i)}
+ lay(i);c.setAttribute('aria-label',LINES(i).map((l,n)=>{const w=tlWho(book,i,n);return (w?w[0]+': ':'')+tlShown(l)}).join('. '));btn('prev').disabled=!i;btn('next').disabled=i===PAGES.length-1;btn('help').hidden=!i;view.dataset.page=i;onPage(i)}
 
 /* ---------- drawing ---------- */
 /* a picture standing on (cx, base); lean bends the top and leaves the foot where it is */
@@ -143,10 +143,16 @@ function place(s,at){const vw=c.clientWidth,vh=c.clientHeight,key=[vw,vh,...at.f
 const appear=(i,t)=>{const at=i===0?[1.8]:PAGES[i].at;return LINES(i).map((_,k)=>ease((t-(at[k]??at[at.length-1]))/.6))};
 function words(s,i,t){const al=appear(i,t),ls=LINES(i);s.textBaseline='alphabetic';
  if(i===0){const a=al[0],font=`700 124px ${FONT}`;s.font=font;place(s,[{x:800-s.measureText(tlShown(ls[0])).width/2,top:125,h:150,a,font}]);if(!a)return;s.globalAlpha=a;s.textAlign='center';halo(s,800,230,760,210,a);s.fillStyle=INK;s.font=`700 124px ${FONT}`;s.fillText(tlShown(ls[0]),800,235);s.font=`400 40px ${FONT}`;s.fillText(ls[0][2]+' · tap to start',800,320);s.textAlign='left';s.globalAlpha=1;return}
- let y=190;s.font=`600 58px ${FONT}`;const shown=ls.map(tlShown),widest=Math.max(...shown.map(l=>s.measureText(l).width)),step=english?118:88,left=PAGES[i].textX||190;
- place(s,shown.map((l,k)=>({x:left,top:190+k*step-60,h:84,a:al[k],font:`600 58px ${FONT}`})));
- if(al[0])halo(s,left+widest/2,y+(ls.length-1)*step/2-10,widest/2+150,ls.length*step/2+80,al[0]);
- ls.forEach((l,k)=>{s.globalAlpha=al[k];s.fillStyle=INK;s.font=`600 58px ${FONT}`;s.fillText(shown[k],left,y+(1-al[k])*14);if(english){s.font=`400 34px ${FONT}`;s.fillStyle='#5b473a';s.fillText(l[2],left,y+46)}y+=step});s.globalAlpha=1}
+ s.font=`600 58px ${FONT}`;const shown=ls.map(tlShown),widest=Math.max(...shown.map(l=>s.measureText(l).width)),left=PAGES[i].textX||190;
+ // whoever speaks has a face beside their first line, and their own colour. The narrator has neither. A page with faces sets all its words in from them
+ const who=ls.map((l,k)=>tlWho(book,i,k)),named=who.map((w,k)=>w&&w!==who[k-1]),indent=who.some(Boolean)?136:0,tx=left+indent,ys=[];let y=200;ls.forEach((l,k)=>{if(k)y+=(named[k]?named[k-1]?128:112:96)+(english?30:0);ys.push(y)});
+ place(s,ys.map((y,k)=>({x:tx,top:y-60,h:84,a:al[k],font:`600 58px ${FONT}`})));
+ if(al[0])halo(s,left+(widest+indent)/2,(ys[0]+y)/2-20,(widest+indent)/2+150,(y-ys[0])/2+140,al[0]);
+ ls.forEach((l,k)=>{s.globalAlpha=al[k];const y=ys[k]+(1-al[k])*14;if(named[k])face(s,who[k],left+56,y-20);s.fillStyle=who[k]?.[1]||INK;s.font=`600 58px ${FONT}`;s.fillText(shown[k],tx,y);if(english){s.font=`400 34px ${FONT}`;s.fillStyle='#5b473a';s.fillText(l[2],tx,y+46)}});s.globalAlpha=1}
+// a round portrait cut from one of the book's pictures, ringed in its owner's colour
+function face(s,[,ink,name,fx,fy,fr],cx,cy){const r=56,img=name&&A[name];s.save();s.beginPath();s.arc(cx,cy,r,0,7);s.fillStyle='#fffaf0';s.fill();
+ if(img){const q=fr*img.width;s.clip();s.drawImage(img,fx*img.width-q,fy*img.height-q,q*2,q*2,cx-r,cy-r,r*2,r*2)}else{s.fillStyle=ink;s.font=`700 68px ${FONT}`;s.textAlign='center';s.fillText('?',cx,cy+23)}
+ s.restore();s.save();s.lineWidth=7;s.strokeStyle=ink;s.beginPath();s.arc(cx,cy,r,0,7);s.stroke();s.restore()}
 function halo(s,cx,cy,rx,ry,a){s.save();s.globalAlpha=a;s.translate(cx,cy);s.scale(rx,ry);const f=s.createRadialGradient(0,0,0,0,0,1);f.addColorStop(0,'rgba(253,248,238,.93)');f.addColorStop(.62,'rgba(253,248,238,.82)');f.addColorStop(1,'rgba(253,248,238,0)');s.fillStyle=f;s.fillRect(-1,-1,2,2);s.restore()}
 
 /* ---------- transitions ---------- */

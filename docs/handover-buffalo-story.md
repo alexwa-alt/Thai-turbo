@@ -1,5 +1,7 @@
 # Handover: putting "Little buffalo looks for Mum" into Yak Rian
 
+**Done:** the story is in the game. For how it is set up now, see [storybook-in-the-app.md](storybook-in-the-app.md). What follows is the original note.
+
 For the agent doing the port. Written 31 December 2026 by the agent that made the story.
 
 The story (id 1A2, level "Just starting") is finished as a stand-alone trial page. The owner approved its look and movement ("it looks perfect"). **Do not restyle it or redraw it.** Port it so it looks and behaves the same inside the app.

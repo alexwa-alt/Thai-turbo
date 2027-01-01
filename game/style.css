@@ -717,6 +717,10 @@ body{padding-left:var(--sl);padding-right:var(--sr)}:root header{padding-top:cal
 .tale-how button[aria-pressed=true]{border-color:var(--pink);background:var(--tint)}.tale-how button[aria-pressed=true] strong::before{content:"✓ "}.tale-how small{font-size:14px;line-height:1.35}
 .tales button:disabled{opacity:.55;cursor:default}#body audio{width:100%;margin:8px 0}
 .tw-pic{display:block;height:130px;max-width:100%;object-fit:contain;margin:0 auto 8px}.tw-tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.tw-tiles button{flex:1;min-width:90px;margin:0}.tw-built{min-height:1.6em;text-align:center;font-size:22px;font-weight:700}
+.tale-who{display:flex;align-items:center;gap:6px;font-size:14px}.tale-who i{position:relative;flex:none;width:34px;height:34px;overflow:hidden;border:2px solid;border-radius:50%;background:#fffaf0;font:700 20px/30px var(--font,inherit);text-align:center}.tale-who img{position:absolute;left:50%;top:50%;max-width:none}
+.tale-filter{max-width:860px;margin:14px auto 0}.tale-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.tale-chips b{flex:0 0 52px;font-size:15px;color:#fdf4dc}
+.tale-chips button{min-height:40px;margin:0;padding:6px 12px;width:auto;font-size:14px;border:2px solid #d9a441;border-radius:999px;border-image:none;background:#fffaf2;color:#3a2418}.tale-chips [aria-pressed=true]{border-color:#8f281d;background:#8f281d;color:#fff}
+.tale-tags{display:flex;flex-wrap:wrap;gap:4px}.tale-tags i{font-style:normal;font-size:12px;line-height:1.2;padding:2px 7px;border:1px solid currentColor;border-radius:999px;opacity:.75}
 /* the open book: one full-screen picture on its own paper colour. These are the trial page's styles, kept as approved */
 dialog#tale{position:fixed;inset:0;margin:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;border-radius:0;background:#faf1e8;color:#4a372b;color-scheme:light;overflow:hidden}
 .tale-view{position:absolute;inset:0;background:#faf1e8;touch-action:none;user-select:none;-webkit-user-select:none;outline:0}.tale-view canvas{display:block;width:100%;height:100%}

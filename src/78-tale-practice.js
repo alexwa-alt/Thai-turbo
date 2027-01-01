@@ -19,7 +19,7 @@ const tlToneWords=l=>l.words.map((th,i)=>({th,rom:wkey(l.roms[i])})).filter((w,i
 function tlHelp(n=0){const page=tl.player.page();if(!page)return;tp={id:tl.id,page,n:Math.min(n,tl.book.pages[page-1].length-1)};tlPaint()}
 function tlPaint(){if(tlHow==='ai')return tlPaintAI();const L=tl.book.pages[tp.page-1],l=tlLine(),shown=tlShown(L[tp.n]),tones=pmCan()?tlToneWords(l):[];
  sheet('tale-help','Practise this page',`${L.length>1?`<div class="tale-lines">${L.map((x,i)=>`<button data-act="tale-line" data-n="${i}" aria-pressed="${i===tp.n}">Line ${i+1}</button>`).join('')}</div>`:''}
-  <div class="ex">${spk(l.th)}<div class="tale-line">${tapLine(l)}</div></div><p class="hint">Tap a word for its meaning.</p>
+  <div class="ex">${spk(l.th)}<div class="tale-line">${tlTag(tl.book,tp.page,tp.n)}${tapLine(l)}</div></div><p class="hint">Tap a word for its meaning.</p>
   <p><button class="link" data-act="flip" data-t="${esc(l.en)}">Show the English</button></p>${checked(l.th)?'':`<p class="hint">No Thai speaker has checked this story yet. ${unsure(l)}</p>`}
   <h3>How to say it</h3><ul class="tale-say">${l.roms.map(r=>wkey(r)).filter((r,i,a)=>a.indexOf(r)===i).map(r=>`<li><b>${esc(r)}</b> ${esc(tlSay(r))}</li>`).join('')}</ul><p class="hint">Compared with British English. This gets you close: listen to the Thai to copy it exactly.</p>
   <h3>Say it, then listen back</h3>${hearMine(l,Math.min(20,Math.max(6,Math.ceil(2+.5*l.roms.length))))||'<p class="hint">Recording needs a microphone and a Thai voice on this device.</p>'}

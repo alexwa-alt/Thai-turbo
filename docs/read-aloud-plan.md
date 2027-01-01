@@ -2,7 +2,7 @@
 
 Draft of 31 December 2026. The story briefs are in [story-briefs.md](story-briefs.md).
 
-**Since this draft:** story 1A2 is in the game, on the Tales tab (`src/76-tales.js` to `src/78-tale-practice.js`). The word check compares what was heard with the line on the device, without asking Claude.
+**Since this draft:** story 1A2 is in the game, on the Tales tab (`src/76-tales.js` to `src/78-tale-practice.js`). The word check compares what was heard with the line on the device, without asking Claude. How a story is set up in the game, including how it shows who is speaking, is in [storybook-in-the-app.md](storybook-in-the-app.md).
 
 ## What it is
 
