@@ -122,7 +122,12 @@ function drawEnd(){const T0=still?40:endT;
   X.translate(-lx*s0*(1-e)*(s/s0),-ly*s0*(1-e)*(s/s0));X.scale(s,s);
   R.forEach(([x,y],i)=>{X.drawImage(panels[i],x,y,pw,ph);if(i===9){X.fillStyle=`rgba(22,28,60,${.72*(1-e)})`;X.fillRect(x,y,pw,ph)}
    const lit=t>2.8?Math.max(0,1-Math.abs(t-2.9-i*.16)*4):0;X.strokeStyle=lit?'#fff0ae':'#c9972f';X.lineWidth=3+5*lit;X.strokeRect(x,y,pw,ph)})}
- /* the curtain call, popped up from the book, then folded away into it */
- const a=clamp((t-4.4)/.5),folding=t-FOLD;
- if(a>0){X.setTransform(view());X.globalAlpha=a;X.fillStyle='#0d0a08';X.fillRect(0,0,W,H);X.globalAlpha=1;curtainCall(t,folding)}
+ /* the curtain call: first a flat page, then the opening run backwards. The view pulls back onto the book,
+    the cast bow twice, the pieces lie down and the cover closes. */
+ const a=clamp((t-4.4)/.5),u=t-5.2;
+ if(a>0){X.setTransform(view());X.globalAlpha=a;X.fillStyle='#0d0a08';X.fillRect(0,0,W,H);Popup.flatCurtain();X.globalAlpha=1}
+ if(u<0)Popup.show(null);
+ else{const at=u<BACK?Popup.END-(Popup.END-STAND)*u/BACK:u<BACK+BOWS?STAND:Math.max(SHUTAT,STAND-(STAND-SHUTAT)*(u-BACK-BOWS)/FOLD),
+   v=u-BACK,b=ease(bell(v,.2,.65,1,1.45))+ease(bell(v,1.75,2.2,2.55,3));
+  Popup.show(at,{b:Math.round(b*30)/30,u:v>0&&at>5?v:-1})}
  X.restore()}
