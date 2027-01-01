@@ -8,7 +8,7 @@
 const Popup=(()=>{
 const P=480,BOOK_W=1640,F=800,PW=1950,C=1500/PW,Y0=450-450*C,END=15.4,Z=[-290,-160,-30,130,300];
 const slow=t=>t*t*t*(t*(t*6-15)+10),spr=t=>1+2.2*(t-1)**3+1.2*(t-1)**2,mix=(a,b,k)=>a+(b-a)*k;
-let root,under,view2,floor,world,pages,cover,lining,cards=[],stormW=0,endCards=[],endW=0,confetti,mark,gem,bow=-1,titled=-1,U=1,R=1,S=1,sized='';
+let root,under,view2,floor,world,pages,cover,lining,cards=[],stormW=0,endCards=[],endW=0,light,mark,gem,bow=-1,titled=-1,U=1,R=1,S=1,sized='';
 const LIGHTS=2.4,RISE=2.5,GOLD=4,PEAK=6,BOW=8.4,FOLDAT=11.8,LENGTH=16.4;
 const div=(id,into)=>{const e=document.createElement('div');e.id=id;into.append(e);return e};
 /* a phone runs out of memory easily, so everything is made no bigger than the screen can show:
@@ -67,7 +67,7 @@ function cutCurtain(){stormW=endW=W;gran.pose2=0;for(const pu of [gran,child])pu
 /* two bows; b is 0 upright to 1 bent */
 function bowTo(b){if(b===bow)return;bow=b;for(const c of endCards)if(c.cast){c.c.getContext('2d').clearRect(0,0,c.c.width,c.c.height);onCard(c.c,c.x0,c.y0,()=>stand(c.cast,b))}}
 /* everything drawn over the book: the crystal's rays, the blinding gold, and gold paper over the bows */
-function fx(e){const c=confetti,g=c.getContext('2d');if(c.width!==VW||c.height!==VH){c.width=VW;c.height=VH}g.clearRect(0,0,c.width,c.height);if(e<GOLD)return;
+function fx(e){const c=light,g=c.getContext('2d');if(c.width!==VW||c.height!==VH){c.width=VW;c.height=VH}g.clearRect(0,0,c.width,c.height);if(e<GOLD)return;
  const w=c.width,h=c.height,k=h/900,m=rect(mark),x=m.left,y=m.top,far=Math.hypot(w,h),
    grow=slow(clamp((e-GOLD)/1.6)),white=e<PEAK?slow(clamp((e-PEAK+1)/1)):1-slow(clamp((e-PEAK-.2)/1.7)),rays=grow*(1-clamp((e-PEAK)/1.6));
  if(rays>0){g.save();g.globalCompositeOperation='lighter';
@@ -77,8 +77,19 @@ function fx(e){const c=confetti,g=c.getContext('2d');if(c.width!==VW||c.height!=
   g.fillStyle='#ffe9a0';for(let i=0;i<220;i++){g.globalAlpha=rays*(.15+.7*rnd(i+3)*(.5+.5*Math.sin(e*7+i)));const r=(1+rnd(i+7)*3)*k;g.fillRect(rnd(i)*w,rnd(i+500)*h,r,r)}
   g.restore();g.save();g.globalAlpha=rays;g.strokeStyle='#e8b444';g.lineWidth=5;g.strokeRect(10,10,w-20,h-20);g.lineWidth=1.5;g.strokeRect(21,21,w-42,h-42);g.restore()}
  if(white>0){const q=g.createRadialGradient(x,y,0,x,y,far);q.addColorStop(0,`rgba(255,255,244,${white})`);q.addColorStop(.35,`rgba(255,238,170,${white})`);q.addColorStop(1,`rgba(240,190,70,${white*white})`);g.fillStyle=q;g.fillRect(0,0,w,h)}
- const u=e-BOW+.4;if(u>0&&e<FOLDAT+2.4){g.globalAlpha=1-clamp((e-FOLDAT-1)/1.4);
-  for(let i=0;i<90;i++){const v=u*(.18+rnd(i)*.16)-rnd(i+1)*.5;if(v<0||v>1)continue;g.save();g.translate(rnd(i+2)*w+Math.sin(u*2+i)*30*k,v*h*1.05);g.rotate(u*3+i);g.scale(1,Math.cos(u*5+i));g.fillStyle=i%3?'#e8b444':'#fff0ae';g.fillRect(-9*k,-5*k,18*k,10*k);g.restore()}g.globalAlpha=1}}
+ /* through the bows her crystal keeps glowing, and soft rings of gold drift out across the cast */
+ const glow=slow(clamp((e-PEAK-.4)/1.6))*(1-slow(clamp((e-FOLDAT)/1.8)));if(glow<=0)return;
+ g.save();g.globalCompositeOperation='lighter';const breath=.85+.15*Math.sin(e*1.9);
+ const halo=(r,stops)=>{const q=g.createRadialGradient(x,y,0,x,y,r);for(const [at,col,a] of stops)q.addColorStop(at,`rgba(${col},${a*glow})`);g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)};
+ halo(far*.65,[[0,'255,214,110',.34*breath],[.35,'255,196,80',.15*breath],[1,'240,170,40',0]]);
+ halo(70*k,[[0,'255,252,225',.85*breath],[.4,'255,220,120',.35],[1,'255,200,80',0]]);
+ for(let i=0;i<3;i++){const f=(e/3.2+i/3)%1,r=(60+900*f)*k;halo(r,[[0,'255,220,120',0],[.62,'255,220,120',0],[.84,'255,222,130',.2*(1-f)*Math.min(1,f*5)],[1,'255,220,120',0]])}
+ /* and every so often it surges: a quick bright beat, with a wave that runs out to the edges */
+ const since=e-PEAK-1.4;if(since>0){const p=(since%1.5)/1.5,beat=p<.1?p/.1:Math.exp(-(p-.1)*5.5),wave=(80+far*.85*slow(p))*1;
+  halo(far*.8,[[0,'255,232,150',.7*beat],[.3,'255,205,90',.38*beat],[1,'240,170,40',0]]);
+  halo(150*k,[[0,'255,255,240',beat],[.35,'255,226,130',.6*beat],[1,'255,200,80',0]]);
+  halo(wave,[[0,'255,225,130',0],[.7,'255,225,130',0],[.88,'255,236,170',.5*(1-p)],[1,'255,225,130',0]])}
+ g.restore()}
 
 /* one page, with the crease along its top edge; the far page is its mirror image */
 function page(c){const g=c.getContext('2d');g.setTransform(S,0,0,S,0,0);const w=BOOK_W,h=P,box=(i,col)=>{g.fillStyle=col;g.beginPath();g.roundRect(i,0,w-2*i,h-i,[0,0,14,14]);g.fill()},paper=img.mbOpen;
@@ -108,7 +119,7 @@ function layout(){const key=VW+'x'+VH;if(key===sized)return;sized=key;
 function build(){
  root=document.createElement('div');root.id='popup';root.hidden=true;cv.after(root);
  under=div('pu',root);floor=div('pf',under);view2=div('pv',root);world=div('pw',view2);
- confetti=document.createElement('canvas');confetti.id='pc';root.append(confetti);
+ light=document.createElement('canvas');light.id='pc';root.append(light);
  mark=document.createElement('div');mark.style.width=mark.style.height='1px';world.append(mark);
  pages=canvas(1,1);cover=canvas(1,1);lining=canvas(1,1);
  layout();cards=mount(cutPieces())}
@@ -147,7 +158,7 @@ function pose(t,list,end,rise){
   at3(c.shade,800-PW*C/2+c.x0*C,y+c.y0*C+2*g,z,`rotateX(90deg) skewX(-14deg) scaleY(${Math.min(mix(.6,.22,clamp(up)),room/Math.max(1,tall))})`);c.shade.style.opacity=.42*g*clamp(u*2)}
  return {push,fit,fill,zoom,ty}}
 /* leaving the pop-up: let the pieces' memory go while the book is being read */
-function clear(){if(root.hidden&&!cv.style.transform)return;cv.style.transform='';root.style.transform=root.style.opacity='';dim('');drop(cards);drop(endCards);confetti.width=confetti.height=0}
+function clear(){if(root.hidden&&!cv.style.transform)return;cv.style.transform='';root.style.transform=root.style.opacity='';dim('');drop(cards);drop(endCards);light.width=light.height=0}
 const dim=f=>{for(const e of [pages,cover,lining])if(e.style.filter!==f)e.style.filter=f};
 /* the way in */
 function show(t){if(!root)return;if(t===null){clear();root.hidden=true;return}
@@ -169,7 +180,7 @@ function showEnd(e){if(!root)return;layout();drop(cards);if(W!==endW||!endCards.
  const gold=all?0:slow(clamp((e-GOLD)/1));
  dim(all?'':`brightness(${mix(.34,.16,gold)}) sepia(${.35+.65*gold}) saturate(${1+2*gold})`);
  for(const c of endCards)if(all&&c.card.style.filter)c.card.style.filter='';
- for(const c of endCards)if(c.cast&&c.cast[0]===mek&&!all){c.card.style.filter=gold>0?`brightness(${mix(.5,1.15,gold)}) sepia(${gold}) saturate(${1+2.5*gold}) drop-shadow(0 0 ${14*gold*U}px #ffc040)`:'brightness(.5)';
-   at3(mark,800-PW*C/2+gem.x*C,mix(Y0,F-c.low*C,1)+gem.y*C,Z[c.depth]+2)}
+ for(const c of endCards)if(c.cast&&c.cast[0]===mek&&!all){c.card.style.filter=gold>0?`brightness(${mix(.5,1.15,gold)}) sepia(${gold}) saturate(${1+2.5*gold}) drop-shadow(0 0 ${14*gold*U}px #ffc040)`:'brightness(.5)';}
+ for(const c of endCards)if(c.cast&&c.cast[0]===mek)at3(mark,800-PW*C/2+gem.x*C,mix(Y0,F-c.low*C,1)+gem.y*C,Z[c.depth]+2);   // the light comes from her crystal
  fx(e)}
 return {build,show,showEnd,END,LENGTH,REVEAL:13}})();
