@@ -10279,6 +10279,13 @@ c_mang|คงไม่มาแล้วมั้ง|kong mâi maa láew máng|I
 `);
 // Two or three more sentences for each word of the café story, so a review shows the word in new company. Row: word|Thai|romanised|English.
 (MORE.ex??=[]).push(`
+k_matjam|พี่มัดจำไปแล้วนะ|pêe mád-jam bpai láew ná|I’ve already paid the deposit.
+k_rok|ร้านรก ฝุ่นก็เยอะ|ráan róg fùn gôh yóe|The shop’s a mess, and so dusty.
+k_kaisong|อ่านสัญญาขายส่งอยู่|àan sǎn-yaa kǎai-sòng yùu|I’m reading the wholesale contract.
+k_badbprachaachon|บัตรประชาชนกับทะเบียนบ้าน|bàd-bprà-chaa-chon gàb tá-bian-bâan|The ID card and the house registration.
+k_anumad|ถ้าไม่มีสัญญา เขตไม่อนุมัติ|tâa mâi mee sǎn-yaa kàyd mâi à-nú-mád|Without a contract, the district won’t approve it.
+k_sawaan|ใช้สว่านเจาะที่ประตูได้ไหมครับ|chái sà-wàan jòh têe bprà-dtuu dâai mái khráb|Could I use the drill on the door?
+k_krueangdueem|เครื่องดื่มแก้วแรก ใส่น้ำตาลมาหรือเปล่า|krûeang-dùem gâew râeg sài nám-dtaan maa rǔe bplào|The first drink. Has it got sugar in it?
 k_fun|เปิดหน้าต่างหน่อยฝุ่นเยอะ|bpòed nâa-dtàang nòi fùn yóe|Open the window, it’s dusty in here.
 k_fun|ผมแพ้ฝุ่นครับ|phǒm páe fùn khráb|I’m allergic to dust.
 k_panang|อยากแขวนรูปบนผนังนี้|yàag kwǎen rûub bon pà-nǎng née|I’d like to hang a picture on this wall.

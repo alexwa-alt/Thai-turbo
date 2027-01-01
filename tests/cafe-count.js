@@ -1,5 +1,5 @@
 // Counts how often each word of the café story turns up, in its own episode and the ones after it. node cafe-count.js [all]
-// Counted: its card (with an example), conversations that ask for it, lines said to you or by you in scenes and lessons, episode openings and endings, the notebook, things to order, the picture you can tap and hunt for, and review sentences.
+// Counted: its card (with an example), conversations that ask for it, lines said to you or by you in scenes, episode openings and endings, the notebook, things to order, the picture you can tap and hunt for, and review sentences.
 // Not counted: wrong answers, and any line from an earlier episode.
 const {X}=require('./lines.js'),NEED=7;
 const story=X.STORIES.find(x=>x.id==='cafe'),eps=story.chapters.flatMap(c=>c.eps),C=X.MORE.cafe,at=Object.fromEntries(eps.map((e,i)=>[e.id,i]));
@@ -10,7 +10,6 @@ for(const r of C.ex.trim().split('\n')){const [id,th,rom]=r.split('|'),w=words.f
 for(const e of eps){const n=at[e.id];put('line',n,C.eps[e.id].intro);put('line',n,C.eps[e.id].outro);
  for(const s of e.steps)if(s.t==='talk'){const t=X.TALKS.find(t=>t.id===s.id);put('line',n,C.talks[t.id].open);for(const id of t.words)all.push(['talk',n,' '+key(words.find(w=>w.id===id).rom)+' ',words.find(w=>w.id===id).th])}
  for(const l of C.scenes[e.id].lines)put('scene',n,l[1]);
- for(const s of e.steps)if(s.t==='loop'&&s.part==='words'){const L=X.MORE.loops[s.id];for(const r of L.play.rounds.at(-1))for(const l of [r.q,r.o?.[r.is??0]])if(l)put('lesson',n,l)} // as level 3 and up has it, and no wrong answers
  for(const [,l] of X.MORE.cafeChapters.find(c=>c.id==='c_'+e.id).lines)for(const w of l)if(Array.isArray(w))all.push(['notebook',n,' '+key(w[1])+' ',w[0]])}
 const room=X.CAFE_ROOM.trim().split('\n').map(r=>r.split(',').map(x=>'k_'+x.split(' ')[0]));
 const goods=new Set(['wan','leng','nuan'].flatMap(p=>X.SELLS[p]));
