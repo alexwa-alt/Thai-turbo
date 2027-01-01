@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pop-up test</title>
+<style>
+/*FONTS*/
+html,body{margin:0;height:100%;overflow:hidden;background:#0d0a08;font:15px/1.3 Mali,sans-serif;color:#efe2c0}
+#view{position:fixed;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px;perspective:2400px;perspective-origin:800px 450px}
+#world{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:800px 800px 0}
+#world>*{position:absolute;display:block;left:0;top:0;transform-origin:50% 100%;backface-visibility:hidden}
+#one{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
+#bar{position:fixed;left:8px;right:8px;bottom:8px;display:flex;gap:10px;align-items:center}
+button{font:inherit;padding:8px 14px;border-radius:20px;border:1px solid #a58d63;background:#3a3025e6;color:#efe2c0}
+input{flex:1;accent-color:#c9972f}
+</style></head><body>
+<div id="view"><div id="world"></div></div><img id="one" alt="">
+<div id="bar"><button id="play">Play again</button><input id="time" type="range" min="0" max="12" step="0.02" value="0" aria-label="Scrub through the opening"></div>
+<script>
+/*ART*/
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,world=document.getElementById('world');
+const cl=t=>Math.max(0,Math.min(1,t)),ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2,spring=t=>1+2.2*(t-1)**3+1.2*(t-1)**2,mix=(a,b,k)=>a+(b-a)*k;
+const rnd=n=>{const v=Math.sin(n*127.1)*43758.5453;return v-Math.floor(v)};
+const F=800,DEEP=820,BOOK_W=1680,Z=[-290,-150,-20,140,310],END=12;
+const el=(tag,w,h)=>{const e=document.createElement(tag);if(tag==='canvas'){e.width=w;e.height=h}e.style.width=w+'px';e.style.height=h+'px';world.append(e);return e};
+const pic=src=>{const i=new Image();i.src=src;return i};
+/* the book's floor, then a shadow and a card for every layer, then the cover */
+const pages=el('img',BOOK_W,DEEP);pages.src=PAGES.src;
+const cards=LAYERS.map((l,n)=>{const shade=el('img',1600,l.foot);shade.src=l.src;const card=el('img',1600,l.foot);card.src=l.src;return {...l,n,card,shade}});
+const coverW=BOOK_W*.93,coverH=DEEP*.98,cover=el('canvas',Math.round(coverW),Math.round(coverH)),art=pic(COVER.src);
+/* the cover's inside, seen once it has swung past upright */
+const lining=el('div',Math.round(coverW),Math.round(coverH));lining.style.background=`url(${PAGES.src}) center/118% 118%`;lining.style.border='14px solid #1b1310';lining.style.boxSizing='border-box';
+const one=document.getElementById('one');one.src=ONE;
+/* the title writes itself on the lacquer */
+function inscribe(t){const g=cover.getContext('2d'),w=cover.width,h=cover.height;g.clearRect(0,0,w,h);if(!art.complete)return;g.drawImage(art,0,0,w,h);
+ const u=t-.7,p=still?1:cl(u/1.6);if(u<0&&!still)return;const cx=w/2,cy=h*.42,gold=(y,s)=>{const q=g.createLinearGradient(0,y-s/2,0,y+s/2);q.addColorStop(.15,'#fff4b8');q.addColorStop(.55,'#e4ab35');q.addColorStop(.9,'#ffd873');return q};
+ g.save();g.textAlign='center';g.textBaseline='middle';g.shadowColor='#ffcc55';
+ g.save();g.beginPath();g.rect(cx-w*.33,0,w*.66*p,h);g.clip();g.fillStyle=gold(cy-70,150);g.font='700 132px Charm,Mali,serif';g.shadowBlur=p<1?30:12;g.fillText('เมขลากับรามสูร',cx,cy-70,w*.62);g.restore();
+ g.shadowBlur=6;[['Mêek-kà-lǎa gàb Raam-má-sǔun','700 52px Charm,Mali,serif',50,1.6],['Mekhala and Ramasun','400 42px Mali,cursive',128,2]].forEach(([s,f,dy,at])=>{const a=still?1:cl((u-at)/.4);if(a<=0)return;g.globalAlpha=a;g.fillStyle=gold(cy+dy,52);g.font=f;g.fillText(s,cx,cy+dy,w*.62);g.globalAlpha=1});
+ if(p>0&&p<1){const x=cx-w*.33+w*.66*p,y=cy-70,step=Math.floor(t*18);g.strokeStyle='#fffbe6';g.lineJoin='round';g.lineWidth=7;g.shadowColor='#ffd45a';g.shadowBlur=30;g.beginPath();for(let j=0;j<=7;j++){const q=j/7;g[j?'lineTo':'moveTo'](x+(rnd(step+j)-.5)*55*(1-q*.4),y*q)}g.stroke()}
+ g.restore()}
+const at3=(e,x,y,z,rest='')=>e.style.transform=`translate3d(${x}px,${y}px,${z}px) ${rest}`;
+function frame(t){
+ const land=ease(cl(t/.6)),open=ease(cl((t-3.6)/1.3)),settle=ease(cl((t-4.2)/3.6)),flat=ease(cl((t-9.3)/2.2)),g=1-flat;
+ /* the eye starts high over the closed book, sinks as the scene stands up, and ends level: page one */
+ const pitch=mix(mix(52,25,settle),0,flat),drift=t>7.2&&t<9.6&&!still?Math.sin((t-7.2)/2.4*Math.PI*2)*5:0;
+ const lift=mix(mix(-300,-90,settle),0,flat),away=mix(mix(-250,-80,settle),0,flat)-(1-land)*300;
+ world.style.transform=`translate3d(0,${lift}px,${away}px) rotateX(${-pitch}deg) rotateY(${drift}deg)`;
+ const fog=flat;
+ pages.style.opacity=1-cl(flat*3);pages.style.display=flat>.33?'none':'';at3(pages,800-BOOK_W/2,F+4-DEEP,DEEP/2,`rotateX(90deg)`);
+ /* the cover lies on the pages and swings up and back over the far edge */
+ cover.style.transformOrigin='50% 0';at3(cover,800-coverW/2,F-8,-DEEP/2+12,`rotateX(${mix(90,215,open)}deg)`);lining.style.transformOrigin='50% 0';at3(lining,800-coverW/2,F-8,-DEEP/2+12,`rotateX(${mix(90,215,open)}deg) rotateY(180deg)`);
+ for(const e of [cover,lining]){e.style.display=open>.985?'none':'';e.style.opacity=1-cl((open-.75)/.25)}
+ /* level with the scene, the paper settles into page one itself */
+ one.style.opacity=ease(cl((t-10.4)/1.3));
+ inscribe(t);
+ for(const c of cards){const u=cl((t-4.3-c.n*.38)/1),up=still?1:u<=0?0:spring(u),a=90*(1-up),y=(F-c.foot)*g,z=Z[c.n]*g;
+  c.card.style.display=c.shade.style.display=u>0||still?'':'none';at3(c.card,0,y,z,`rotateX(${a}deg)`);
+  /* cards further back are dimmer and cooler */
+  const far=(2-Math.min(2,c.n))*g;c.card.style.filter=`brightness(${(1-.09*far)*(.55+.45*cl(u*1.4))}) saturate(${1-.08*far})`;
+  /* its shadow on the page, thrown back and to the right, shortening as it stands */
+  at3(c.shade,0,y+2*g,z,`rotateX(90deg) skewX(-32deg) scaleY(${mix(.75,.34,cl(up))})`);c.shade.style.filter='brightness(0) blur(9px)';c.shade.style.opacity=.42*cl(1-flat*3)*cl(u*2);if(flat>.33)c.shade.style.display='none'}}
+function fit(){document.getElementById('view').style.transform=`scale(${Math.min(innerWidth/1600,innerHeight/900)})`}
+addEventListener('resize',fit);fit();
+let T=0,playing=true,last=performance.now();const slider=document.getElementById('time');
+slider.oninput=()=>{playing=false;T=+slider.value;frame(T)};document.getElementById('play').onclick=()=>{T=0;playing=true};
+const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;if(playing){T=still?END:Math.min(END,T+dt);slider.value=T;frame(T)}requestAnimationFrame(loop)};
+Promise.all([...document.images].map(i=>i.decode().catch(()=>{})).concat(art.decode().catch(()=>{}),['700 40px Charm','400 30px Mali'].map(f=>document.fonts.load(f,'aเ')))).then(()=>{last=performance.now();requestAnimationFrame(loop);window.ready=true});
+window.seek=t=>{playing=false;T=t;slider.value=t;frame(t)};
+</script></body></html>
