@@ -117,7 +117,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 
 | No. | Topic | Page | Mark | Where, or what’s missing | Planned |
 |---|---|---|---|---|---|
-| 6.1 | Present | 87 | ✅ covered | Sentence pattern: gam-lang | Where Is Everybody? |
+| 6.1 | Present | 87 | ✅ covered | Sentence pattern: gam-lang; quest: Where Is Everybody? (gam-lang, yùu, and gam-lang jà, “about to”) |  |
 | 6.2 | Future | 88 | ✅ covered | Sentence pattern: jà; small-word question: jà; quest: Three Invitations (time word first, and when jà can be left out) |  |
 | 6.3 | Past † | 91 | 🟡 partly | láew, rǔe yang and yesterday-type words are taught. bpai/maa before láew is in examples only. “Was doing” (gam-lang in the past) wasn’t found |  |
 | 6.4 | Dai before verbs † | 93 | 🟡 partly | dâai (“got to”), mâi dâai (“didn’t”) and yang mâi dâai are taught. “Not as you thought” and “as you told me to” aren’t |  |
