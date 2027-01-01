@@ -17,6 +17,10 @@ How a story is set up in the game, as 1A2 (the little buffalo) does it. Making t
 
 **Before a second story:** the page staging in `src/77-tale-player.js` (`PAGES`, `PIECES`, `LINED`) belongs to 1A2 and must move beside that story's words.
 
+## The ending
+
+On the last page a card comes up: **จบแล้ว** (`Jòb láew`, The End) and a **Back to Tales** button that closes the book. It is the same for every story and needs nothing added. The words are `MORE.tales.end` in `data/tales.js` (a book may give its own `end`), the card is `tlEndCard` in `src/76-tales.js`, and `src/77-tale-player.js` decides when it shows: a couple of seconds after the last line, or at once if the reader tries to go on. It sits near the top right, so keep that part of a last page calm.
+
 ## On the shelf
 
 Each story in `MORE.tales.shelf` says who it is for (`c` children, `a` adults) and has one or more topics from `TL_TOPICS` in `src/76-tales.js`. The reader filters by both. Tag a new story when you add it. The first tags (1 January 2027) came from the briefs: the briefs' "read with a child" stories are for children, "adult life" stories for adults, and each folk tale was judged on its content.

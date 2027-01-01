@@ -56,11 +56,23 @@ Each stage ends with the owner's yes before the next starts. Small, visible step
 5. **Cost.** List every picture. **Search the library first** (`assets.py find <family> <word> --sheet …`), compare candidates side by side with the approved anchor, and never cross families. Mark reused and new, and give a price for the new ones before generating.
 6. **One page.** Build page 1 with its arrival, idle movement and signature transition, to the standard in wonder.md. Publish it. Tune until the owner is happy: this is the standard for the rest.
 7. **The book.** Generate the rest, check each on a contact sheet, build all pages and transitions.
-8. **Check.** Screenshot every page and the middle of every transition, at 844×390. Look at them all.
+8. **Check.** Screenshot every page and the middle of every transition, at 844×390, and the last page with the card that ends the story (see The ending). Look at them all.
 9. **Deliver.** A private artifact, the cost, what to judge, what is untested.
 10. **Record.** Add new reusable pictures to the library (`assets.py add`), note reuses (`assets.py used`), run `assets.py check`. Update `docs/stories/story-register.md`, add to lessons.md whatever surprised you, run `python3 tools/export-skill.py` (it remakes the readable copy of this skill in `docs/`), commit and push.
 
 If stories ever change what the game itself teaches, update `docs/learning/grammar-checklist.md` (see CLAUDE.md).
+
+### The ending
+
+Every story ends the same way in the app: a card comes up on the last page with **The End in Thai** (จบแล้ว, `Jòb láew`), the English, and a **Back to Tales** button that closes the book onto the Tales tab. The player does this by itself, so a new story gets it without any code. It comes up a couple of seconds after the last line has appeared, or at once if the reader taps or swipes to go on.
+
+When planning and building a story:
+
+- **Write no “The End” page and no ending line.** The last page is the story’s last moment. Don’t paint the words into a picture.
+- **Leave the right-hand side of the last page calm.** The card sits there, near the top. Keep faces, words and the thing the reader should look at out of it, and keep the last page’s words on the left.
+- **Let the last page settle.** Its words and action should arrive in the first few seconds, so the card doesn’t come up over something still happening.
+- **Same words in every story**, unless the owner asks for others. A book can set its own with `end:{th,rom,en}` in `data/tales.js`.
+- **Check it** by screenshot at 844×390, on a laptop and on an upright phone, a few seconds after the last page settles. Do this for a trial page too: outside the app there is no player to add the card, so show it in the trial the same way.
 
 ### Code to start from (`trials/storybook/`)
 

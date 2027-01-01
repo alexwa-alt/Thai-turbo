@@ -61,10 +61,14 @@ function talesPage(){const head='<h2 class="pg">Tales</h2><p class="secsub">Pict
  const fit=shelf.filter(tlFits);
  return head+tlChooser()+tlFilters(fit.length,shelf.length)+(fit.length?'':'<p class="secsub">No story matches both. Try another choice.</p>')+SPEAKS.map((s,i)=>{const l=fit.filter(x=>x[1]===i+1);return l.length?`<h3 class="pgh">${s.n}${spLevel()===i+1?' <small class="tale-you">your level</small>':''}</h3><ul class="tales">${l.map(card).join('')}</ul>`:''}).join('')}
 
+/* the last thing in every story: The End, in Thai, and the way back to the shelf. The player (src/77) says when it shows */
+const tlEndCard=l=>`<div class="tale-end" role="group" aria-label="${esc(l.en)}" hidden><p class="th" lang="th">${esc(l.th)}</p><p class="rom">${esc(l.rom)}</p><p class="en">${esc(l.en)}</p>${unsure(l)}<button class="go" data-act="tale-close">Back to Tales</button></div>`;
+
 /* the open book: a full-screen dialog of its own, so the practice panel can open over it */
 function tlOpen(id){const book=MORE.tales.books[id];if(!book||tl||!tlHow)return;hush();
  const d=document.createElement('dialog');d.id='tale';d.setAttribute('aria-label',book.title[2]);
  d.innerHTML=`<div class="tale-view" tabindex="-1" data-how="${tlHow}"><canvas role="img"></canvas><div class="tale-words"></div><p class="tale-wait" role="status">Mixing the paints…</p>
+  ${tlEndCard(book.end||MORE.tales.end)}
   <div class="tale-bar"><button data-tale="prev" aria-label="Previous page">‹</button><button data-tale="next" aria-label="Next page">›</button><button data-tale="en">English</button><button data-tale="thai" hidden>Thai letters</button><button data-tale="again">Replay page</button></div>
   <div class="tale-left"><button class="tale-help" data-tale="help" data-act="tale-help" hidden${tlHow==='friend'?' disabled title="Switched off while you read to your friend"':''}>${tlHow==='ai'?'Read to AI':'Practise'}</button>${tlHow==='mp3'?'<button data-act="tale-rec">● Record</button>':''}</div><button class="tale-x" data-act="tale-close" aria-label="Close the story">✕</button></div>`;
  document.body.append(d);d.showModal();d.querySelector('.tale-view').focus({preventScroll:true});

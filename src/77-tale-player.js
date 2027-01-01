@@ -69,7 +69,7 @@ function go(i,how){i=Math.max(0,Math.min(PAGES.length-1,i));if(i===page&&how!=='
  if(how!=='fade-in'){page=i;entry=how;start=now()+LEAD[how];hop=act=splashAt=-9;blinkAt=(i===1?7:2);blinkUntil=0;setup(i)}
  if(how==='fade')start=now()-SETTLED;
  if(how==='splash')splashAt=now()+LEAD.splash;
- lay(i);c.setAttribute('aria-label',LINES(i).map((l,n)=>{const w=tlWho(book,i,n);return (w?w[0]+': ':'')+tlShown(l)}).join('. '));btn('prev').disabled=!i;btn('next').disabled=i===PAGES.length-1;btn('help').hidden=!i;btn('thai').hidden=!i||!tlAboveCan();view.dataset.page=i;onPage(i)}
+ lay(i);c.setAttribute('aria-label',LINES(i).map((l,n)=>{const w=tlWho(book,i,n);return (w?w[0]+': ':'')+tlShown(l)}).join('. '));btn('prev').disabled=!i;showEnd(false);btn('help').hidden=!i;btn('thai').hidden=!i||!tlAboveCan();view.dataset.page=i;onPage(i)}
 
 /* ---------- drawing ---------- */
 /* a picture standing on (cx, base); lean bends the top and leaves the foot where it is */
@@ -211,6 +211,12 @@ function mudWipe(s,T){const u=T-(start-LEAD.splash);if(entry!=='splash'||u<0||u>
   s.strokeStyle='rgba(70,45,28,.35)';s.lineWidth=5;s.stroke();
   for(let d=0;d<3;d++){const an=k+d*2.1,q=r*(1.25+d*.12);s.beginPath();s.arc(px+Math.cos(an)*q,Y+Math.sin(an)*q,r*.09+d*3,0,7);s.fill()}}s.globalAlpha=1}
 
+/* The End: on the last page it comes up by itself once the words have been there a while, or at once if the reader tries to go on. No page's staging needs anything for it */
+const endCard=view.querySelector('.tale-end'),LAST=PAGES.length-1;let lastSince=0;
+function showEnd(on){if(!on)lastSince=0;endCard.hidden=!on;btn('next').disabled=on&&page===LAST;
+ // for the keyboard, but never taking it away from the Practise panel
+ if(on&&view.contains(document.activeElement))endCard.querySelector('.go').focus({preventScroll:true})}
+
 let raf=0,dead=false;
 function frame(){if(dead)return;const T=now(),dpr=Math.min(2,devicePixelRatio||1),vw=c.clientWidth,vh=c.clientHeight;
  if(c.width!==Math.round(vw*dpr)||c.height!==Math.round(vh*dpr)){c.width=Math.round(vw*dpr);c.height=Math.round(vh*dpr)}
@@ -223,21 +229,22 @@ let hide;const wake=()=>{bar.classList.remove('away');clearTimeout(hide);hide=se
 const doneAt=i=>i===0?2.6:Math.max(...PAGES[i].at)+.7;
 const finish=()=>{entry='fade';from=scene;start=now()-SETTLED};
 function sound(){hop=-9;act=now();if(PAGES[page].roll)splashAt=now();else if(!PAGES[page].who)hop=now()}
-let soundDue=true;const beat=setInterval(()=>{const t=now()-start,P=PAGES[page];if(P.who){if(t<1)soundDue=true;else if(soundDue&&t>P.at[2]&&t<SETTLED){soundDue=false;act=now()}}},100);
-const forward=()=>page?go(page+1):go(1,'fade-in');
+let soundDue=true;const beat=setInterval(()=>{const t=now()-start,P=PAGES[page];
+ if(ready&&page===LAST&&endCard.hidden&&t>=0){lastSince||=now();if(now()-lastSince>doneAt(LAST)+2)showEnd(true)}if(P.who){if(t<1)soundDue=true;else if(soundDue&&t>P.at[2]&&t<SETTLED){soundDue=false;act=now()}}},100);
+const forward=()=>!page?go(1,'fade-in'):page<LAST?go(page+1):showEnd(true);
 let down;c.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
 c.addEventListener('pointerup',e=>{if(!down||!ready)return;if(unlook()){down=null;return} // a tap away from a meaning only puts it away
  const r=tlSideways.matches,dx=r?e.clientY-down[1]:e.clientX-down[0],at=r?e.clientY/innerHeight:e.clientX/innerWidth,py=r?1-e.clientX/innerWidth:e.clientY/innerHeight;down=null;wake();
  tlFull(view);
- if(Math.abs(dx)>40){go(page+(dx<0?1:-1));return}
+ if(Math.abs(dx)>40){dx<0?forward():go(page-1);return}
  if(!page){go(1,'fade-in');return}
  const t=now()-start;if(t<doneAt(page)){finish();return}
  if(at<.22){go(page-1);return}
  /* the lower middle of the picture belongs to the characters: tap them to see them do it again */
- if(py>.55&&at<.8){sound();return}go(page+1)});
+ if(py>.55&&at<.8){sound();return}forward()});
 btn('prev').onclick=()=>{wake();go(page-1)};
 btn('next').onclick=()=>{wake();forward()};
-btn('again').onclick=()=>{wake();if(page===0){go(0,'first');return}entry='first';start=now();act=hop=-9;setup(page);soundDue=true};
+btn('again').onclick=()=>{wake();showEnd(false);if(page===0){go(0,'first');return}entry='first';start=now();act=hop=-9;setup(page);soundDue=true};
 btn('en').onclick=e=>{wake();english=!english;e.currentTarget.setAttribute('aria-pressed',english)};
 btn('en').setAttribute('aria-pressed',false);
 btn('thai').onclick=e=>{wake();above=!above;setS('talehide',above?0:1);e.currentTarget.setAttribute('aria-pressed',above)};
