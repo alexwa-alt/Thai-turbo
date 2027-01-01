@@ -11,7 +11,7 @@ This list comes from five chats: the one that built most of the game, the one th
 | 9 | [**High priority:** meeting words again](#9-meeting-words-again) | Agreed, not started | A look at what happens now, then a plan |
 | 1 | [Visitors who notice your things, and presents](#1-visitors-who-notice-your-things-and-presents) | Agreed, not started | Nothing |
 | 2 | [New-style lessons for the other stories](#2-new-style-lessons-for-the-other-stories) | Agreed, paused | You to say go. A beginner trial first would help |
-| 3 | [13 more Grammar Quests](#3-13-more-grammar-quests) | Researched, paused | Four decisions |
+| 3 | [Check the Thai in Grammar Quests 10 to 22](#3-check-the-thai-in-grammar-quests-10-to-22) | All 13 built | A Thai speaker |
 | 4 | [Your own business](#4-your-own-business) | Agreed as an idea | A plan, and which business comes first |
 | 5 | [A pet at home](#5-a-pet-at-home) | Pictures painted, lines drafted | Three decisions |
 | 6 | [More objects at different distances](#6-more-objects-at-different-distances) | List written | You to pick from it |
@@ -57,33 +57,17 @@ The main story’s 17 conversations now teach words by doing things, with a twis
 - **Suggested first:** a 20-minute trial with someone who has almost no Thai. Nobody like that has tried the new lessons yet.
 - **Part of the plan, not done:** making every word come back in at least three conversations, with an automatic check that lists the ones that don’t.
 
-### 3. 13 more Grammar Quests
+### 3. Check the Thai in Grammar Quests 10 to 22
 
-Nine are in the game. The numbers are places in the teaching order.
+All 22 quests in the plan are in the game. No Thai speaker has read the newest 13 yet, and every line in them says “Not checked yet”. Where the [research](learning/grammar-quests-research.md) had a doubt, the quest uses a safer line and leaves the doubtful point out. Answers to these could improve them:
 
-| No. | Quest | Learn how to… |
-|---|---|---|
-| 4 | Lost Property | describe things and say whose they are |
-| 7 | The House Rules | ask if something is allowed |
-| 10 | Three Invitations | talk about the future and ask when |
-| 11 | The Wish List (new idea) | say what you want and like |
-| 12 | Where Is Everybody? | say what’s happening now |
-| 14 | Two Truths and a Lie (new idea) | ask if somebody has ever done something |
-| 15 | The Worst Excuses | ask why and give a reason |
-| 16 | Who Ate the Pizza? (new idea) | ask for more than one answer |
-| 17 | Moving Day | ask people to do things |
-| 18 | The Better Room | compare things |
-| 20 | If the Van Comes | say what happens if… |
-| 21 | The One in the Hat | say which one you mean |
-| 22 | The Taste Test (new idea) | say if things are the same |
-
-- **Already there:** research and draft Thai for all 13, in [grammar-quests-research.md](learning/grammar-quests-research.md). It was written before the new lesson style, so it needs updating first.
-- **To decide:**
-  - Do you like the four new story ideas?
-  - Which come first? The suggestion is 4, 7, 10 and 11.
-  - Is *koei* the spelling to keep? The game already uses it.
-  - Can quests teach bag, hat and room, which don’t sound like English?
-- These are named as the plan for 12 of the 184 unfinished topics in the [grammar checklist](learning/grammar-checklist.md). For the rest, see [Grammar to include eventually](#grammar-to-include-eventually).
+- **The House Rules:** is *wâai-náam mâi dâai* natural for “swimming isn’t allowed”? The guard says *hâam wâai-náam* for now.
+- **Three Invitations:** does *mûea-rài* at the front sound impatient? The quest keeps it at the end and doesn’t mention the other way.
+- **The Wish List:** when does *yàag dâai* sound better than *ao*? It only says that *ao* is for choosing in a shop or a café.
+- **Two Truths and a Lie:** is *yang mâi koei* right for “not yet, but I’d like to”?
+- **Who Ate the Pizza?:** does a question without *bâang* really suggest one answer? It only says that people may stop at one.
+- **Moving Day:** is *chûay … nòi* politer than *… hâi nòi*, or the same? It calls both fine.
+- **The Taste Test:** can prices be *mǔean-gan*, or tastes *tâo-gan*? It uses neither.
 
 ### 4. Your own business
 
@@ -134,7 +118,7 @@ The game marks the holidays people in Thailand celebrate with a special event, a
 
 The [grammar checklist](learning/grammar-checklist.md) is a separate list, and its items aren’t copied here. It takes every topic in the contents of *Thai Reference Grammar* and says whether the game teaches it, where, and what’s missing. Anything marked “partly” or “not yet” there is something to include eventually.
 
-- **Where it stands (1 January 2027):** 61 topics covered, 160 partly and 24 not yet. Of the 184 unfinished, 172 have no quest planned.
+- **Where it stands (2 January 2027):** 70 topics covered, 151 partly and 24 not yet. Of the 175 unfinished, 175 have no quest planned.
 - **How to use it:** look there when choosing what a new quest, pattern or lesson should teach. The chapters follow the book, so the order isn’t a teaching order.
 - **Good places to start (suggested, not decided):** things players already meet but never have explained.
   - *yàa* (“don’t”), first of all, together with *mâi dtông* (“don’t have to”)
