@@ -2,7 +2,7 @@
 
 Things we said we’d do and haven’t, as of 1 January 2027.
 
-This list comes from one long chat: the one that built most of the game. Other chats have their own unfinished work, and the last section says where to find what’s already written down. Each item was checked against the code before it went in.
+This list comes from two long chats: the one that built most of the game, and the one that built the Tales tab. Other chats have their own unfinished work, and the last section says where to find what’s already written down. Each item was checked against the code before it went in.
 
 ## At a glance
 
@@ -14,6 +14,7 @@ This list comes from one long chat: the one that built most of the game. Other c
 | 4 | [Your own business](#4-your-own-business) | Agreed as an idea | A plan, and which business comes first |
 | 5 | [A pet at home](#5-a-pet-at-home) | Pictures painted, lines drafted | Three decisions |
 | 6 | [More objects at different distances](#6-more-objects-at-different-distances) | List written | You to pick from it |
+| 7 | [More stories on the Tales tab](#7-more-stories-on-the-tales-tab) | One of 29 in the game | A story to be chosen |
 
 ## Agreed, but not started
 
@@ -96,6 +97,14 @@ More things near and far in the home page and the four area pictures, so they fe
 - **To decide:** which ones you want.
 - **Limit:** not inside individual places. You tried movement in depth there and didn’t like it.
 
+### 7. More stories on the Tales tab
+
+The shelf shows 29 stories. Only “Little buffalo looks for Mum” can be opened; the rest say “Coming soon”.
+
+- **Decided:** each new story gets tap-to-translate, faces for its speakers, how each word sounds, a warm-up that doesn’t give the story away, and tags for the filter. The [guide](storybook-in-the-app.md) says how.
+- **Do first:** before a second story, move the buffalo story’s page staging out of the shared player, so each story has its own.
+- **Not built yet, for stories that need it:** overlapped faces for characters speaking together, a faded face for a thought, and narration and speech on the same row.
+
 ## Suggested, but never decided
 
 You haven’t said yes or no to these.
@@ -110,6 +119,7 @@ You haven’t said yes or no to these.
 | Rearrange a room | Move your things around, using in, on, under and next to | Large |
 | Show a friend your room | Friends can see your painted home | Medium |
 | Paint by learning | A scene fills with colour as you learn. You asked for care here, so nobody starts with an ugly game | Large |
+| Story feedback that listens to your voice | Would judge accent and tones, which today’s feedback can’t, because it only reads a transcript. Needs an AI service that accepts sound. Text feedback was chosen for now | Large |
 
 ## For version 2, and the phone app
 
@@ -126,7 +136,8 @@ You haven’t said yes or no to these.
 - **Faces that react:** 23 people have them. Everyone else keeps one expression.
 - **The sun in outdoor places:** on a phone it slides sideways with the picture in places like the farm and market, because it’s painted in. Fixing it means repainting those pictures.
 - **English in the pictures:** a few signs still have English on them, such as “Tickets” at the BTS station.
-- **The live game is behind GitHub:** the app version’s code has been merged here but hasn’t gone into the live game.
+- **The Tales work isn’t on `main`:** it is in the live game and on the branch `claude/laughing-noether-egq1n2`.
+- **Full test run:** the whole set hasn’t been run since faces, the shelf filter and Thai above the words were added. The tests nearest to those changes passed.
 
 ## Waiting for a person
 
@@ -138,13 +149,16 @@ These can’t be done by Claude.
 - [ ] On your iPhone: is it smooth, do the painting brushes feel right, and do the hand actions work (stamp, scissors, clothes rail, trolley)?
 - [ ] On your iPhone: does lesson 1 keep playing when the phone is locked?
 - [ ] Try the same chat at levels 3, 4 and 5. Does it feel different?
+- [ ] A Thai speaker checks the buffalo story, and the English sound-alikes given for its words
+- [ ] On your iPhone, in Tales: is the Thai above the words big enough, and do recording, AI feedback and saving the MP3 work?
+- [ ] Look over the tags on the 29 stories, especially which folk tales are marked for children
 - [ ] On the taller cards under “Every day”, have the thin lines gone?
 
 ## From other chats
 
 Not checked in detail here.
 
-- **Read-aloud storybooks:** 29 stories are chosen and one, “Little buffalo looks for Mum”, is a trial waiting for its Thai to be checked. See the [plan](read-aloud-plan.md), the [story briefs](story-briefs.md) and the [register of finished stories](story-register.md).
+- **Read-aloud storybooks:** for what’s left, see [item 7](#7-more-stories-on-the-tales-tab), the [plan](read-aloud-plan.md), the [story briefs](story-briefs.md) and the [register of finished stories](story-register.md).
 
 ## Keeping this list useful
 
