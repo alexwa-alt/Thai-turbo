@@ -1,12 +1,11 @@
 # Words that don’t come back
 
-80 conversations, 369 words taught, 293 in fewer than 3.
+80 conversations, 372 words taught, 294 in fewer than 3.
 
 | Word | Meaning | Conversations | Where |
 |---|---|---|---|
 | à-lài | spare part | 1 | truck |
 | à-nú-mád | approve (formal) | 1 | c_permit |
-| aa-hǎan | food | 1 | p_burnt |
 | ae | air conditioner | 1 | condo |
 | bàd-bprà-chaa-chon | Thai ID card | 1 | c_permit |
 | bàeb-fohm | form | 1 | p_visa |
@@ -82,6 +81,7 @@
 | grà-tiam | garlic | 1 | p_short |
 | gûng-hâeng | dried shrimp | 1 | p_rash |
 | gwâang | wide | 1 | c_sign |
+| hǎa-mâi-joe | can’t find it | 1 | p_parcel |
 | hàn | slice; cut up | 1 | hkitchen |
 | hòh | wrap up; parcel | 1 | food |
 | hôhng-lohng | fitting room | 1 | mall |
@@ -128,6 +128,7 @@
 | lég | small | 1 | mall |
 | lem | trim | 1 | salon |
 | lîan | too rich; greasy | 1 | soup |
+| long | go down; get off | 1 | hdoor |
 | long-tun | invest; put money in | 1 | c_party |
 | lûu-wîng | treadmill | 1 | gym |
 | lûug-bprà-kób | herbal compress | 1 | massage |
@@ -220,6 +221,7 @@
 | yuem | borrow | 1 | storm |
 | yûen | hand in; submit | 1 | c_permit |
 | aa-gaan | symptom; condition | 2 | back, t_ill |
+| aa-hǎan | food | 2 | hdoor, p_burnt |
 | bàd-kiw | queue ticket | 2 | bank, p_card |
 | bai-sèd | receipt | 2 | super, mall |
 | bpâai | sign | 2 | mall, waterfall |
@@ -243,7 +245,6 @@
 | gohng-fai | campfire | 2 | stars, t_jumper |
 | grà-bpǎo-bpây | backpack | 2 | gifts, t_stop |
 | grà-jòg | mirror | 2 | salon, p_hair |
-| hǎa-mâi-joe | can’t find it | 2 | hdoor, p_parcel |
 | hàg | snap; broken off | 2 | p_key, p_chair |
 | jàai | pay | 2 | super, p_card |
 | jam-nuan | number; amount | 2 | c_cakes, cafe_step |

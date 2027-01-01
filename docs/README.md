@@ -58,6 +58,7 @@ These are dated snapshots. Check what they say against the code before relying o
 | File | What it is |
 |---|---|
 | [`handover-features.md`](handovers/handover-features.md) | Suggested features, from a comparison with Rosetta Stone. Not approved for building |
+| [`handover-lesson-writing.md`](handovers/handover-lesson-writing.md) | How to write an essential, story or short-form lesson: files, fields, checks, and how several writers can work at once |
 | [`handover-buffalo-story.md`](handovers/handover-buffalo-story.md) | How the first story, the little buffalo, was to be put into the game. That is now done |
 
 ## Where to put a new document

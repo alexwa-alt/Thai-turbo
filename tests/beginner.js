@@ -3,8 +3,8 @@ const {run,seed}=require('./lib.js');
 const at=(sp,more={})=>seed({...more,set:{sp,rd:1,lvl:sp<3?'new':'good',me:'m',...more.set}});
 run(async({open,ok})=>{
  const g=await open({phone:true,state:at(1)}),{p,ev,act,st}=g,has=s=>p.locator('#sheet '+s).count();
- // a conversation: words first, a quick check, then two short questions
- await ev(()=>startTalk('hdoor'));await p.waitForTimeout(200);
+ // a conversation with no lesson of its own (this one's is taken away): words first, a quick check, then two short questions
+ await ev(()=>{delete MORE.loops.hdoor;startTalk('hdoor')});await p.waitForTimeout(200);
  ok('the words come before the conversation',/Before you talk/.test(await g.text()));ok('with a way past them',await has('[data-act=easy-go]')===1);ok('and a page on the spellings',await has('[data-act=ears]')===1);
  ok('no “not checked” beside the words',await has('.unchk')===0);
  for(let i=0;i<12&&await has('[data-act=meet-next]');i++){await act('meet-next');await p.waitForTimeout(60)}
