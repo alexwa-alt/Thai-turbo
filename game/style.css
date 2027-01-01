@@ -588,6 +588,8 @@ body:has(#sheet[open]) :is(.folk,.bg-under) *,.unseen :is(.folk,.bg-under) *{ani
 .lp-ear .lines{align-items:center}.lp-ear button.soft{margin-top:8px;min-height:44px}
 /* the everyday essentials (src/61i-essentials.js) */
 .sidecard.ess{border-color:var(--yes)}.ess .tx small{display:block;color:var(--soft)}.ess-l{display:flex;gap:18px;flex:1 1 100%;margin:0}.ess-at{display:block;margin-top:4px}
+/* On a phone a longer line left the English a sliver, and the row wider than its card: it goes underneath instead */
+@media (max-width:500px){.lp .card:has(>.lp-tip){justify-items:stretch}.lp .lp-tip{grid-template-columns:auto minmax(0,1fr)}.lp .lp-tip+.lp-tip{margin-top:8px}.lp .lp-tip span{grid-column:2}}
 /* Moving water, light and gold (src/62-glow.js). It fades in over the painting. */
 .live .glow{inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}.live .glow.on{opacity:1}
 /* the fisherman on the home picture. 1 of the picture's own units is .05cqw */

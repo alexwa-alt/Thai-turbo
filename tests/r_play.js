@@ -54,12 +54,12 @@ const odd=async({open,ok})=>{const at=(e,s,o={})=>({party:{e,s,n:0,alt:null,k:[]
 
  g=await mk({st:at(0,2,{alt:{t:'hunt',place:'condo',n:4}})});r=await g.ev(()=>{S.talks.p_key={n:1,t:1};progress('talk','p_key');return S.st.party.s});ok('doing the first suggestion still counts after a swap',r===3,r);
 
- g=await mk({q:{q:1,s:0,n:0},words:['kai','bplaa']});r=await g.ev(()=>{S.intro={};S.cards={};const l=placeWords('farm').slice(0,2);for(const w of l)introduce(w,'farm');const n=S.q.n;for(let i=0;i<3;i++)for(const w of l)introduce(w,'farm');return [n,S.q.s,S.q.n]});ok('only new words count towards learning words',r+''==='2,0,2',r);
+ g=await mk({q:{q:1,s:0,n:0},words:['kai','bplaa']});r=await g.ev(()=>{QUESTS[1].steps=[{t:'meet',place:'farm',n:4},{t:'letter',n:1}]; /* no quest teaches words this way now, so one is made up */S.intro={};S.cards={};const l=placeWords('farm').slice(0,2);for(const w of l)introduce(w,'farm');const n=S.q.n;for(let i=0;i<3;i++)for(const w of l)introduce(w,'farm');return [n,S.q.s,S.q.n]});ok('only new words count towards learning words',r+''==='2,0,2',r);
 
  g=await mk({});r=await g.ev(async()=>{startHunt('mall',5,'visit');shopList('market');travel('market');closeSheet();await W.w(20);return [place,!!hunt]});ok('a search ends when you go somewhere else',r+''==='market,false',r);
  r=await g.ev(async()=>{startHunt('mall',5,'visit');menu();closeSheet();await W.w(20);return !!hunt&&hunt.p===place});ok('and carries on after a look at the Menu',r);
 
- g=await mk({q:{q:1,s:2,n:1},st:at(3,-1)});r=await g.ev(()=>{questStart();return [S.q.s,S.q.n]});ok('an old “I’ll help” button doesn’t restart the quest',r+''==='2,1',r);
+ g=await mk({q:{q:1,s:4,n:1},st:at(3,-1)});r=await g.ev(()=>{questStart();return [S.q.s,S.q.n]});ok('an old “I’ll help” button doesn’t restart the quest',r+''==='4,1',r);
  g=await mk({st:at(3,1)});r=await g.ev(()=>{sheet('story','x','<button data-act="story-start">Carry on</button>');W.B('story-start');return document.querySelector('#body [data-act=story-start]')?'dead':'moved'});ok('an old “Carry on” button goes to the real step',r==='moved',r);
 
  g=await mk({});r=await g.ev(async()=>{travel('taxi');startTalk('taxi',1);skipTalk();await W.w(20);return [place,$('#sheet').open]});ok('leaving a chat without feedback doesn’t send you to the farm',r+''==='taxi,false',r);
