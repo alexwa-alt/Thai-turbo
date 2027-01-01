@@ -13,6 +13,8 @@ function drawNight(t){cam=PAGES[9].cam;page=9;drawWall();
  X.translate(homeX(),0);lamp(lit,blow*26);const fx=690,fy=790-110*img.lamp.height/img.lamp.width+6;
  const u=t-2.25;if(u>0&&u<2.2){const s=img.smoke,sh=90+u*90,sw=sh*s.width/s.height;X.globalAlpha=Math.min(1,u*4)*(1-clamp((u-1)/1.2));X.drawImage(s,fx-sw/2+Math.sin(u*3)*14,fy-sh-u*50,sw,sh);X.globalAlpha=1}
  X.translate(-homeX(),0);
+ /* her breath takes the last of the light: down to black, where only the far flash shows */
+ X.globalAlpha=ease(clamp((t-2.25)/.9));X.fillStyle='#0d0a08';X.fillRect(0,0,W,H);X.globalAlpha=1;
  /* the far flash: one only */
  const a=bell(t,3.2,3.3,3.7,4.5);if(a>0){const sx=W*.72,sy=230;X.globalCompositeOperation='screen';const q=X.createRadialGradient(sx,sy,10,sx,sy,330);q.addColorStop(0,`rgba(255,238,180,${.9*a})`);q.addColorStop(1,'rgba(255,238,180,0)');X.fillStyle=q;X.fillRect(sx-330,sy-330,660,660);X.globalCompositeOperation='source-over';X.restore();X.save();
   const keep=[mek.base,ram.base,cam];cam=0;shapes(sx,sy-40,a);[mek.base,ram.base,cam]=keep}

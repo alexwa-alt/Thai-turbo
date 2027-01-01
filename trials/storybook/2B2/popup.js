@@ -2,14 +2,14 @@
    cover, the cover swings over to become the far page, and page one stands up out of the book in torn-edged
    pieces, each glued inside the pages. The view pushes in until the pieces settle into page one, and the
    real page (the canvas underneath) spreads out over the book from the middle.
-   At the end the view pans from the dark house to the open book. Mekhala stands up alone, her crystal turns
+   At the end the house goes black and the lights come up on the open book. Mekhala stands up alone, her crystal turns
    everything to blinding gold, and when it fades the whole cast are on the book. They bow and it folds shut.
    It is drawn with CSS 3D in its own layer, from the same art and drawing code as the page. */
 const Popup=(()=>{
 const P=480,BOOK_W=1640,F=800,PW=1950,C=1500/PW,Y0=450-450*C,END=15.4,Z=[-290,-160,-30,130,300];
 const slow=t=>t*t*t*(t*(t*6-15)+10),spr=t=>1+2.2*(t-1)**3+1.2*(t-1)**2,mix=(a,b,k)=>a+(b-a)*k;
 let root,under,view2,floor,world,pages,cover,lining,cards=[],stormW=0,endCards=[],endW=0,confetti,mark,gem,bow=-1,titled=-1,U=1,R=1,S=1,sized='';
-const PAN=2.4,RISE=2.5,GOLD=4,PEAK=6,BOW=8.4,FOLDAT=11.8,LENGTH=16.4;
+const LIGHTS=2.4,RISE=2.5,GOLD=4,PEAK=6,BOW=8.4,FOLDAT=11.8,LENGTH=16.4;
 const div=(id,into)=>{const e=document.createElement('div');e.id=id;into.append(e);return e};
 /* a phone runs out of memory easily, so everything is made no bigger than the screen can show:
    U is CSS pixels per stage unit, R the pieces' resolution per page pixel, S the book's per stage unit */
@@ -160,10 +160,9 @@ function show(t){if(!root)return;if(t===null){clear();root.hidden=true;return}
  /* then the real page, underneath, shows through (a plain fade: a shaped mask over 3D costs a phone too much) */
  root.style.opacity=1-slow(clamp((t-13.2)/2))}
 /* the way out, e seconds after the lamp is out */
-function showEnd(e){if(!root)return;layout();drop(cards);if(W!==endW||!endCards.length)buildEnd();root.hidden=false;root.style.opacity='';
- const across=slow(clamp(e/PAN)),all=e>=PEAK,t=e<FOLDAT?8.4:Math.max(3.6,8.4-(e-FOLDAT)*4.8/(LENGTH-FOLDAT));
- /* the book slides in from the right as the house slides away to the left */
- cv.style.transform=across<1?`translateX(${-100*across}%)`:'';root.style.transform=across<1?`translateX(${100*(1-across)}%)`:'';
+function showEnd(e){if(!root)return;layout();drop(cards);if(W!==endW||!endCards.length)buildEnd();root.hidden=false;cv.style.transform=root.style.transform='';
+ root.style.opacity=slow(clamp((e-.3)/(LIGHTS-.3)));   // out of the black, the lights come up on the book
+ const all=e>=PEAK,t=e<FOLDAT?8.4:Math.max(3.6,8.4-(e-FOLDAT)*4.8/(LENGTH-FOLDAT));
  const v=e-BOW;bowTo(Math.round((ease(bell(v,.2,.65,1,1.45))+ease(bell(v,1.7,2.15,2.5,2.95)))*30)/30);
  pose(t,endCards,true,c=>all?clamp(t-5-c.depth*.34):c.cast&&c.cast[0]===mek?clamp((e-RISE)/1.1):0);
  /* dim until the crystal wakes; then black lacquer and gold; then, out of the blaze, full light */

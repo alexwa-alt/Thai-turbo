@@ -84,6 +84,6 @@ A flat picture dropped onto a book drawn in perspective was rejected. What was a
 - Every piece stays inside the pages, stands on its own foot with a glued strip, and rises only after the cover is flat.
 - Keep the book visible, and paper under every base, until the real page covers it. Fading to black or lifting pieces off breaks the illusion.
 - The push-in is slow, with no side-to-side wobble.
-- The ending was changed from a wall of all the scenes (it fought the folding) to a pan from the last page to the dim open book, one lead's blaze of light that reveals the cast, bows, and the book folding shut. In software browsers it draws only a few frames a second, so check it by setting the time, not by waiting.
+- The ending was changed from a wall of all the scenes (it fought the folding) to a fade to black and the lights coming up on the open book (a pan across showed the flat cut edge of the pop-up scenery), one lead's blaze of light that reveals the cast, bows, and the book folding shut. In software browsers it draws only a few frames a second, so check it by setting the time, not by waiting.
 - The first pop-up crashed a phone. Draw pieces no bigger than the screen can show and trim them to their art, size the 3D stage in screen pixels rather than scaling a large one down, free the pieces while the book is read, and avoid masks and per-frame filters over 3D.
 - The owner wants thunder only where the story calls for it. Do not put a sound on every page turn or flash.

@@ -110,8 +110,7 @@ function corners(n){if(painted[n])return painted[n];const im=img[n];let a=1e9,b=
 function extent(pu){pu.base=new DOMMatrix();const M=pu.matrices();let a=1e9,b=1e9,c=-1e9,d=-1e9;
  for(const o of pu.order){const n=[].concat(o)[0];if(!n)continue;for(const [x,y] of corners(pu.p[n].im)){const q=M[n].transformPoint({x,y});a=Math.min(a,q.x);b=Math.min(b,q.y);c=Math.max(c,q.x);d=Math.max(d,q.y)}}
  return {cx:(a+c)/2,foot:d,h:d-b}}
-/* the lamp goes out; then the view pans to the open book, and popup.js takes it from there */
+/* the lamp goes out and the screen goes black; popup.js brings the lights up on the open book */
 function drawEnd(){const t=(still?40:endT)-NIGHT;
  if(t<0){Popup.show(null);X.save();drawNight(t+NIGHT);X.restore();return}
- if(t<2.4){X.save();drawNight(NIGHT);X.restore()}else dark();
- Popup.showEnd(t)}
+ dark();Popup.showEnd(t)}
