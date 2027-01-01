@@ -41,6 +41,9 @@
 - After a first read-through the owner could not tell what happened. Write narrator lines that introduce each character before saying what they do, say whether a throw hits, and say why the ending matters. A book with only dialogue and actions is not enough.
 - Anything thrown should travel back to the hand that threw it, from the hand on the side facing the target.
 - Finish with an end card that links back to Tales.
+- Show who is speaking with a small round portrait, as in 1A2, not a name.
+- A held object lies across the fist at a right angle to the forearm, drawn behind the hand, with its butt showing below.
+- Check each character's gender before writing their lines (a male speaker says ผม phǒm), and check romanisation against SPELLING in `game/words.js`.
 
 ## Cost of 1A2
 

@@ -69,8 +69,8 @@ const MEK_POSES=[{},{head:-6,torso:-4,upperB:-28,foreB:-22,upperA:24,foreA:30,th
 const onSheet=(n,x,y)=>[x*ART[n].f-ART[n].ox,y*ART[n].f-ART[n].oy];
 function ramasun(){
  const R=[['hips',null,[1250,270],[450,730],0,.2],['torso','hips',[765,540],[450,750],0,.3],['head','torso',[370,560],[450,452],0,.4],
-  ['upperA','torso',[547,703],[345,505],[[545,912],[200,440]],2.4],['foreA','upperA',[847,697],[200,440],[[825,945],[165,250]],2.2],
-  ['axe','foreA',[1697,500],[165,250],-.2,1.2],
+  ['upperA','torso',[547,703],[345,505],[[545,912],[195,455]],2.4],['foreA','upperA',[847,697],[195,455],[[825,945],[72,318]],2.2],
+  ['axe','foreA',[1697,505],[72,318],.74,1.2],
   ['upperB','torso',[1140,709],[560,505],[[1148,912],[690,640]],2.4],['foreB','upperB',[1455,697],[690,640],[[1435,945],[790,795]],2.2],
   ['thighA','hips',[533,1100],[360,880],[[518,1350],[300,1085]],1],['shinA','thighA',[836,1105],[300,1085],[[840,1360],[290,1300]],1.3],
   ['thighB','hips',[1153,1105],[540,880],[[1138,1355],[610,1085]],1],['shinB','thighB',[1446,1105],[610,1085],[[1450,1365],[615,1300]],1.3]];
@@ -101,20 +101,20 @@ const PAGES=[
    L('Child','ยาย เสียงอะไร','Yaai, sǐang à-rai','Grandma, what’s that noise?',()=>{child.pose({upper:-36,fore:-22,head:-6});gran.pose({head:-3})}),
    L('Grandma','ฟังนะ ยายจะเล่า','Fang ná, yaai jà lâo','Listen. I’ll tell you.',()=>{child.pose({head:4});gran.pose({upper:14,fore:68,head:5})})]},
  {at:'side',dark:0,lines:[N('นี่คือเมขลา นางฟ้าแห่งทะเล','Nêe kue Mêek-kà-lǎa, naang-fáa hàeng tá-lee','This is Mekhala, goddess of the sea.'),
-   N('เมขลามีลูกแก้ววิเศษ','Mêek-kà-lǎa mii lûug-gâew wí-sèed','Mekhala has a magic crystal.',()=>mek.pose(MEK_POSES[1])),
+   N('เมขลามีลูกแก้ววิเศษ','Mêek-kà-lǎa mee lûug-gâew wí-sèed','Mekhala has a magic crystal.',()=>mek.pose(MEK_POSES[1])),
    N('เมขลาเต้นรำบนเมฆ','Mêek-kà-lǎa dtên-ram bon mêek','She dances on the clouds.'),
    L('Mekhala','ลูกแก้วของฉันสวยไหม','Lûug-gâew kǒhng chǎn sǔai mái','Is my crystal pretty?',()=>mek.pose(MEK_POSES[1]))]},
- {at:'mid',dark:.18,lines:[N('นี่คือรามสูร ยักษ์ที่มีขวาน','Nêe kue Raam-má-sǔun, yág tîi mii kwǎan','This is Ramasun, a giant with an axe.',()=>{ram.pose({head:-6});mek.pose(MEK_POSES[2])}),
+ {at:'mid',dark:.18,lines:[N('นี่คือรามสูร ยักษ์ที่มีขวาน','Nêe kue Raam-má-sǔun, yág têe mee kwǎan','This is Ramasun, a giant with an axe.',()=>{ram.pose({head:-6});mek.pose(MEK_POSES[2])}),
    N('รามสูรเห็นลูกแก้ว','Raam-má-sǔun hěn lûug-gâew','Ramasun sees the crystal.',()=>ram.pose({head:-10,torso:-4})),
-   L('Ramasun','สวยจัง ฉันอยากได้','Sǔai jang. Chǎn yàag dâai','So pretty! I want it.',()=>ram.pose({head:8,upperA:-14,upperB:-40}))]},
- {at:'mid',dark:.28,lines:[L('Ramasun','ให้ฉันได้ไหม','Hâi chǎn dâai mái','Will you give it to me?',()=>{ram.pose({head:6,torso:-6,upperB:25,foreB:30});mek.pose({})}),
+   L('Ramasun','สวยจัง ผมอยากได้','Sǔai jang. Phǒm yàag dâai','So pretty! I want it.',()=>ram.pose({head:8,upperA:-14,upperB:-40}))]},
+ {at:'mid',dark:.28,lines:[L('Ramasun','ให้ผมได้ไหม','Hâi phǒm dâai mái','Will you give it to me?',()=>{ram.pose({head:6,torso:-6,upperB:25,foreB:30});mek.pose({})}),
    L('Mekhala','ไม่ให้ นี่ของฉัน','Mâi hâi. Nêe kǒhng chǎn','No. It’s mine.',()=>{mek.pose({head:12,torso:-7,upperB:26,foreB:-40,upperA:-18});ram.pose({head:-5})}),
    N('รามสูรโกรธมาก','Raam-má-sǔun gròod mâag','Ramasun is very angry.',()=>ram.pose({head:14,torso:-10,upperA:18,foreA:14,upperB:-30}))]},
- {at:'mid',dark:.4,lines:[N('เมขลาหนี รามสูรวิ่งตาม','Mêek-kà-lǎa nǐi. Raam-má-sǔun wîng dtaam','Mekhala flies away. Ramasun runs after her.'),
+ {at:'mid',dark:.4,lines:[N('เมขลาหนี รามสูรวิ่งตาม','Mêek-kà-lǎa něe. Raam-má-sǔun wîng dtaam','Mekhala flies away. Ramasun runs after her.'),
    L('Ramasun','รอด้วย','Roh dûai','Wait for me!'),L('Mekhala','จับฉันสิ','Jàb chǎn sì','Catch me!')]},
  {at:'mid',dark:.48,lines:[N('เมขลายกลูกแก้วขึ้น','Mêek-kà-lǎa yóg lûug-gâew kûen','Mekhala lifts the crystal up.',()=>{mek.pose({upperB:-22,foreB:-8,head:-6});ram.pose({head:-6})}),
    L('Mekhala','ดูสิ สว่างไหม','Duu sì. Sà-wàang mái','Look! Is it bright?',()=>{mek.pose({upperB:-22,foreB:-8,head:-6});strike(1.1)}),
-   L('Ramasun','โอ๊ย ฉันมองไม่เห็น','Óhi, chǎn mohng mâi hěn','Ow! I can’t see.',()=>ram.pose({upperB:-100,foreB:-105,head:14,torso:10})),
+   L('Ramasun','โอ๊ย ผมมองไม่เห็น','Óhi, phǒm mohng mâi hěn','Ow! I can’t see.',()=>ram.pose({upperB:-100,foreB:-105,head:14,torso:10})),
    L('Grandma','แสงของลูกแก้วคือฟ้าแลบ','Sǎeng kǒhng lûug-gâew kue fáa-lâeb','The light from the crystal is lightning.',()=>strike(.9))]},
  {at:'mid',dark:.55,lines:[N('รามสูรขว้างขวาน','Raam-má-sǔun kwâang kwǎan','Ramasun throws his axe.',()=>throwAxe()),
    N('ขวานไม่โดนเมขลา','Kwǎan mâi dohn Mêek-kà-lǎa','The axe misses Mekhala.',()=>throwAxe()),
@@ -123,11 +123,11 @@ const PAGES=[
    L('Grandma','เสียงขวานคือฟ้าร้อง','Sǐang kwǎan kue fáa-róhng','The sound of the axe is thunder.',()=>thunder(1,2.6))]},
  {at:'mid',dark:.45,rain:1,lines:[N('ฟ้าแลบและฟ้าร้องพาฝนมา','Fáa-lâeb láe fáa-róhng paa fǒn maa','Lightning and thunder bring the rain.',()=>{man.pose({head:-6});woman.pose({head:-6})}),
    N('ชาวนาต้องการฝนเพื่อปลูกข้าว','Chaao-naa dtôhng-gaan fǒn pûea bplùug kâao','Farmers need rain to grow rice.',()=>{man.pose({head:10});woman.pose({head:12})}),
-   N('ชาวนาดีใจ','Chaao-naa dii-jai','The farmers are happy.',()=>{man.pose({arm:125,head:8});woman.pose({arm:105,head:6})})]},
+   N('ชาวนาดีใจ','Chaao-naa dee-jai','The farmers are happy.',()=>{man.pose({arm:125,head:8});woman.pose({arm:105,head:6})})]},
  {at:'mid',dark:.14,lines:[N('ฝนหยุดแล้ว รามสูรยังไม่ได้ลูกแก้ว','Fǒn yùd láew. Raam-má-sǔun yang mâi dâai lûug-gâew','The rain stops. Ramasun still hasn’t got the crystal.',()=>{ram.pose({head:12});mek.pose({})}),
-   L('Ramasun','ครั้งหน้าฉันจะจับได้','Kráng nâa chǎn jà jàb dâai','Next time I’ll catch you.',()=>ram.pose({head:8,upperA:-20,torso:-4})),
+   L('Ramasun','ครั้งหน้าผมจะจับได้','Kráng nâa phǒm jà jàb dâai','Next time I’ll catch you.',()=>ram.pose({head:8,upperA:-20,torso:-4})),
    L('Mekhala','ลองดูสิ','Lohng duu sì','Just try!',()=>{mek.pose(MEK_POSES[3]);ram.pose({head:-6})})]},
- {at:'',dark:0,lines:[L('Child','พรุ่งนี้มาอีกไหม','Prûng-née maa ìig mái','Will they come again tomorrow?',()=>{child.pose({upper:-36,fore:-22,head:-8});gran.pose({head:-3})}),
+ {at:'',dark:0,lines:[L('Child','พรุ่งนี้มาอีกไหม','Prûng-née maa èeg mái','Will they come again tomorrow?',()=>{child.pose({upper:-36,fore:-22,head:-8});gran.pose({head:-3})}),
    L('Grandma','ฝนมา เขาก็มา','Fǒn maa, káo gôh maa','When the rain comes, they come.',()=>{child.pose({head:4});gran.pose({upper:14,fore:68,head:6})})]}];
 PAGES.forEach((p,i)=>p.cam=i*STEP);
 let thrown=-1;
@@ -154,8 +154,13 @@ let mode='wait',T=0,title=0,page=0,line=0,cam=0,walk=null,flash=0,lastFlash=-9,v
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,clamp=t=>Math.max(0,Math.min(1,t));
 const bell=(t,a,b,c,d)=>t<a||t>d?0:t<b?(t-a)/(b-a):t<c?1:1-(t-c)/(d-c);   // fade in, hold, fade out
 
+/* piece, middle of the face and half-width of the circle (as parts of the picture), ring colour */
+const FACES={Child:['childHead',.55,.55,.5,'#55563a'],Grandma:['granHead',.42,.55,.52,'#5b6f7c'],Mekhala:['m_head',.66,.64,.5,'#874d38'],Ramasun:['r_head',.34,.66,.5,'#3f5a33']};
+function face(who){const c=$('face'),f=FACES[who];c.hidden=!f;$('words').classList.toggle('said',!!f);$('th').style.color=f?f[4]:'';if(!f)return;
+ const [n,fx,fy,fr,ink]=f,i=img[n],r=fr*i.width,g=c.getContext('2d');c.setAttribute('aria-label',who);g.clearRect(0,0,128,128);g.save();g.beginPath();g.arc(64,64,60,0,7);g.fillStyle='#fffaf0';g.fill();g.clip();
+ g.drawImage(i,fx*i.width-r,fy*i.height-r,2*r,2*r,4,4,120,120);g.restore();g.beginPath();g.arc(64,64,60,0,7);g.lineWidth=7;g.strokeStyle=ink;g.stroke()}
 function words(){const l=PAGES[page].lines[line];$('words').hidden=mode!=='book'||!!walk;$('words').className=PAGES[page].at;
- $('who').textContent=l.who;$('th').textContent=l.th;$('rom').textContent=l.rom;$('en').textContent=l.en;
+ face(l.who);$('th').textContent=l.th;$('rom').textContent=l.rom;$('en').textContent=l.en;
  $('back').hidden=mode!=='book'||!!walk||(!page&&!line);$('next').hidden=mode!=='book'||!!walk;
  const end=page===PAGES.length-1&&line===PAGES[page].lines.length-1;$('next').textContent=end?'The end ▸':'Next ▸'}
 function speak(){const l=PAGES[page].lines[line];(l.act||(()=>{}))();rainSound(mode==='book'?PAGES[page].rain||0:0);words()}
@@ -240,7 +245,7 @@ function moon(x,y,r){const b=still?1:1+.05*Math.sin(T*1.4);
  ring(r*1.55*b,20,'rgba(214,190,128,.85)',still?0:T*.06);ring(r*1.25,16,'#e9d9a4',still?0:-T*.08);
  X.save();X.shadowColor='rgba(41,37,30,.35)';X.shadowBlur=6*V.s;X.shadowOffsetX=X.shadowOffsetY=4*V.s;X.beginPath();X.arc(x,y,r,0,7);X.fillStyle='#fbf0c4';X.fill();X.shadowColor='transparent';
  X.fillStyle='rgba(182,154,94,.32)';for(const [dx,dy,rr] of [[-.34,-.2,.22],[.24,.16,.3],[.14,-.44,.12],[-.22,.42,.14]]){X.beginPath();X.arc(x+dx*r,y+dy*r,rr*r,0,7);X.fill()}X.restore()}
-function flyingAxe(x,y,turn,h){ /* turned about the grip, so it leaves the hand and lands in it without a jump */const n='r_axe',i=img[n],w=h*i.width/i.height;X.save();X.translate(x,y);X.rotate(turn);X.shadowColor='rgba(41,37,30,.45)';X.shadowBlur=8*V.s;X.shadowOffsetX=8*V.s;X.shadowOffsetY=10*V.s;const g=onSheet(n,1697,500);X.drawImage(i,-g[0]*w/i.width,-g[1]*h/i.height,w,h);X.restore()}
+function flyingAxe(x,y,turn,h,side=1){ /* turned about the grip, so it leaves the hand and lands in it without a jump */const n='r_axe',i=img[n],w=h*i.width/i.height;X.save();X.translate(x,y);X.rotate(turn);X.scale(side,1);X.shadowColor='rgba(41,37,30,.45)';X.shadowBlur=8*V.s;X.shadowOffsetX=8*V.s;X.shadowOffsetY=10*V.s;const g=onSheet(n,1697,505);X.drawImage(i,-g[0]*w/i.width,-g[1]*h/i.height,w,h);X.restore()}
 const bank=(x0)=>{layer(1);X.translate(x0,bobY);X.scale(W/1220,1);ground(true)};
 function village(x0,slope){layer(1);X.translate(x0,bobY);prop('banana',-30,710,400,still?0:Math.sin(T*.7)*.012);prop('bamboo',430,700,350,still?0:Math.sin(T*.9+1)*.014);prop('house',60,722,440);
   prop('palm',1010,760,470,still?0:Math.sin(T*.6)*.018);ground(slope);prop('jar',65,800,120);prop('shrub',1040,800,105);
@@ -258,9 +263,9 @@ const STOPS=[
  (x0,i)=>{onCloud(mek,W*.16,710+float(0),.5,{i});onCloud(ram,W*.83,790+float(2),.46,{i})},
  (x0,i)=>{const u=i===page?flight():-1;onCloud(ram,W*.16,785+float(2),.46,{i,flip:true,hide:u>=0?'axe':undefined});
    onCloud(mek,W*.85,690+float(0),.42,{i});
-   if(u>=0){const h=ram.point('axe',...onSheet('r_axe',1697,500)),hx=h.x+cam,hy=h.y,
+   if(u>=0){const g=onSheet('r_axe',1697,505),h=ram.point('axe',...g),up=ram.point('axe',g[0],g[1]-200),M=ram.matrices().axe,side=M.a*M.d-M.b*M.c<0?-1:1,ang=Math.atan2(up.x-h.x,h.y-up.y),hx=h.x+cam,hy=h.y,
        tx=x0+W*.9,ty=250,k=Math.sin(Math.PI*u),size=img.r_axe.height*.78*.46;
-     layer(1);flyingAxe(hx+(tx-hx)*k,hy+(ty-hy)*k-150*Math.sin(2*Math.PI*u),-.2+u*Math.PI*8*1,size)}},
+     layer(1);flyingAxe(hx+(tx-hx)*k,hy+(ty-hy)*k-150*Math.sin(2*Math.PI*u),ang+side*u*Math.PI*8,size,side)}},
  (x0,i)=>{actor(mek,W*.88,390+float(0),.26,{});layer(1);cloud(x0+W*.88,405,.6);bank(x0);layer(1);X.translate(x0,bobY);
    for(const [x,y,h] of [[40,790,190],[230,760,150],[420,800,210],[960,770,160],[1120,830,220],[1330,900,200],[1500,880,240]])prop(h>170?'riceTall':'riceShort',x,y,h,still?0:Math.sin(T*1.4+x)*.03);
    for(const p of [man,woman]){p.base=new DOMMatrix().translate(x0-camX,bobY);p.draw()}

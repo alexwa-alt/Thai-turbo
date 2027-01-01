@@ -8,7 +8,9 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 #words.side{left:10px;transform:none;width:min(360px,44vw)}
 #words.mid{width:min(330px,40vw)}
 #words.mid #th{font-size:21px}#words.mid #rom{font-size:14px}#words.mid #en{font-size:13px}
-#who{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#874d38;min-height:1em}
+#face{position:absolute;left:-18px;top:50%;transform:translateY(-50%);width:64px;height:64px;border-radius:50%;filter:drop-shadow(3px 4px 4px #0007)}
+#words.said{padding-left:52px}
+@media (orientation:landscape){#words.side.said{left:28px}}
 #th{font-size:24px}#rom{font-size:16px;font-weight:600}#en{font-size:14px;color:#55563a}
 button{font:inherit;padding:8px 14px;border-radius:20px;border:1px solid #a58d63;background:#3a3025e6;color:#efe2c0}
 #back{position:fixed;left:8px;bottom:8px}#next{position:fixed;right:8px;bottom:8px}#mute{position:fixed;right:8px;top:8px}
@@ -21,7 +23,7 @@ button{font:inherit;padding:8px 14px;border-radius:20px;border:1px solid #a58d63
 [hidden]{display:none!important}
 </style></head><body>
 <canvas id="c"></canvas>
-<div id="words" hidden aria-live="polite"><div id="who"></div><div id="th" lang="th"></div><div id="rom"></div><div id="en"></div></div>
+<div id="words" hidden aria-live="polite"><canvas id="face" width="128" height="128" role="img" hidden></canvas><div id="th" lang="th"></div><div id="rom"></div><div id="en"></div></div>
 <div id="end" hidden><div class="card"><div lang="th">จบ</div><b>Jòb</b><span>The end</span><button id="tales">Back to Tales</button><button id="again">Read it again</button></div></div>
 <button id="start">Tap to begin</button>
 <button id="back" hidden>◂ Back</button><button id="next" hidden>Next ▸</button><button id="mute" aria-pressed="false">Sound on</button>
