@@ -15,8 +15,15 @@ An index of the project’s plans and notes. All paths start at the top of the r
 |---|---|
 | [`grammar-checklist.md`](learning/grammar-checklist.md) | Every topic in *Thai Reference Grammar*, and whether and where the game teaches it. Update it in the same commit as any change to the grammar taught |
 | [`recurrence-report.md`](learning/recurrence-report.md) | Words taught in one conversation that hardly come back in others. Made by a script: don’t edit it by hand. To remake it: `./build.sh && OUT=docs/learning/recurrence-report.md node tools/recurrence.js` |
+| [`grammar-quests-research.md`](learning/grammar-quests-research.md) | Research, stories and draft Thai for the 13 Grammar Quests not yet built |
 | [`new-lessons-plan.md`](learning/new-lessons-plan.md) | The plan for giving every conversation the new-style lesson, in batches. Batches 4 to 7 are still to do |
 | [`new-lessons-research.md`](learning/new-lessons-research.md) | The research, the comparison with other apps and the design behind the new-style lessons |
+
+## `docs/features/`: plans for things not built yet
+
+| File | What it is |
+|---|---|
+| [`pet-cat-or-dog.md`](features/pet-cat-or-dog.md) | Draft Thai and open questions for a pet in your condo |
 
 ## `docs/stories/`: the read-aloud storybooks on the Tales tab
 
@@ -57,6 +64,7 @@ These are dated snapshots. Check what they say against the code before relying o
    | If it is about | Put it in |
    |---|---|
    | What the player learns: grammar, words, coverage reports | `docs/learning/` |
+   | A plan for a new feature of the game | `docs/features/` |
    | Story plots, story art, the Tales tab | `docs/stories/` |
    | How to carry out a kind of work that isn’t only about stories | `docs/guides/` |
    | App stores, packaging the phone app | `docs/app-store/` |
