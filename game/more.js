@@ -6354,7 +6354,7 @@ diaw|เดียว|only; single`);
  V=(id,loop,hands,begin,easy)=>{MORE.loops[id]={batch:'cafestory',place:'newcafe',...loop,also:{...ALSO,...loop.also}};MORE.hands[id]=hands;if(begin)MORE.begin[id]=begin;if(easy)MORE.easy[id]=easy},
  CAN=yn(L('ได้ครับ','dâai khráb','Yes, you can.'),L('ไม่ได้ครับ','mâi dâai khráb','No, you can’t.')),HAS=yn(L('มีครับ','mee khráb','Yes, there is.'),L('ไม่มีครับ','mâi mee khráb','No, there isn’t.'));
 (MORE.gloss??=[]).push(`
-yút-dtì-tam|ยุติธรรม|fair
+yúd-dtì-tam|ยุติธรรม|fair
 bpee-nâa|ปีหน้า|next year
 rói-yêe-sìb|ร้อยยี่สิบ|a hundred and twenty
 bang|บัง|to cover; to be in the way of
@@ -6751,7 +6751,7 @@ V('c_party',{who:'wan',art:'ks_partylights',
   rounds:KR(['ks_nap1','Half for her, and half for you. Either answer is fine.',0,['That’s twenty baht. She gives it to you, and you both look at it.','“Sixty for you, then,” she says. Hia Léng puts his hand over his eyes.'],0,
     [L('กำไรคนละครึ่ง ตกลงไหม','gam-rai khon lá krûeng. dtòg-long mái?','Half the profit each. Is it a deal?'),L('ตกลงครับ','dtòg-long khráb','It’s a deal.'),L('ไม่ตกลงครับ','mâi dtòg-long khráb','No deal.')],
     [L('กำไรคนละครึ่ง ตกลงไหม','gam-rai khon lá krûeng. dtòg-long mái?','Half the profit each. Is it a deal?'),L('ตกลงครับพี่','dtòg-long khráb pêe','It’s a deal, Pêe Wǎan.'),L('ไม่ตกลงครับพี่','mâi dtòg-long khráb pêe','No deal, Pêe Wǎan.')],
-    [L('ถ้ามีกำไร แบ่งกันคนละครึ่งนะ','tâa mee gam-rai, bàeng gan khon lá krûeng ná','If there’s a profit, we’ll go halves.'),L('ตกลงครับ ยุติธรรมดี','dtòg-long khráb. yút-dtì-tam dee','It’s a deal. That’s fair.'),L('ไม่ตกลงครับ พี่เหนื่อยกว่า','mâi dtòg-long khráb. pêe nùeay gwàa','No deal. You do more of the work.')]],
+    [L('ถ้ามีกำไร แบ่งกันคนละครึ่งนะ','tâa mee gam-rai, bàeng gan khon lá krûeng ná','If there’s a profit, we’ll go halves.'),L('ตกลงครับ ยุติธรรมดี','dtòg-long khráb. yúd-dtì-tam dee','It’s a deal. That’s fair.'),L('ไม่ตกลงครับ พี่เหนื่อยกว่า','mâi dtòg-long khráb. pêe nùeay gwàa','No deal. You do more of the work.')]],
    ['ks_nap2','Line two has one name on it.',0,'“Mine,” she says, with a sigh. Eleven years of other people’s forms, and now she has one of her own.','She’d love that. Then she looks at the napkin again, and so do you. It’s her name.',
     [L('ภาษีของพี่ใช่ไหม','paa-sěe kǒhng pêe châi mái?','The tax is mine, isn’t it?'),L('ใช่ครับ','châi khráb','Yes, it is.'),L('ไม่ใช่ครับ','mâi châi khráb','No, it isn’t.')],
     [L('ภาษีของพี่ใช่ไหม','paa-sěe kǒhng pêe châi mái?','The tax is mine, isn’t it?'),L('ใช่ครับ ของพี่','châi khráb. kǒhng pêe','Yes, it’s yours.'),L('ไม่ใช่ครับ ของผม','mâi châi khráb. kǒhng phǒm','No, it’s mine.')],
