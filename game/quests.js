@@ -99,7 +99,7 @@ const QUESTS = [
   outro:L('ซ่อมเสร็จแล้วครับ ลุงแดงโทรมา บอกว่าปวดหลังมาก พาไปหาหมอหน่อยนะ','sôhm sèd láew khráb. lung daeng toh maa, bòhg wâa bpùad lǎng mâag. paa bpai hǎa mǒh nòi ná','All fixed. Uncle Daeng rang to say his back is really hurting. Take him to the doctor, would you?')},
  {id:'back', who:'ploi', title:'Uncle’s bad back', coins:70, story:'Uncle Daeng hurt himself mending your fence. He needs you to do the talking.',
   intro:L('ลุงแดงพูดไม่ค่อยไหว คุณช่วยเล่าแทนได้ไหมคะ','lung daeng pûud mâi kôi wǎi. khun chûay lâo taen dâai mái khá?','Uncle Daeng can hardly speak. Could you explain for him?'),
-  steps:[{t:'meet',place:'clinic',n:5},{t:'hunt',place:'clinic',n:5},{t:'talk',id:'back'},{t:'order',who:'ploi',lv:2,n:3}],
+  steps:[{t:'loop',id:'back',part:'words',place:'clinic'},{t:'loop',id:'back',part:'join',place:'clinic'},{t:'talk',id:'back'},{t:'loop',id:'back',part:'twist',place:'clinic'},{t:'hunt',place:'clinic',n:5},{t:'order',who:'ploi',lv:2,n:3}],
   outro:L('พักสองสามวันก็หายค่ะ ยายสารออยู่ที่วัดนะคะ','pág sǒng sǎam wan gôh hǎai khâ. yaai sǎa roh yùu têe wád ná khá','A few days’ rest and he’ll be fine. Yaai Sǎa is waiting for you at the temple.')},
  {id:'plan', who:'saa', title:'Get the fair ready', coins:80, story:'The fair is nearly here and nothing has been hung up yet.',
   intro:L('งานวัดปีนี้ต้องสวยกว่าปีที่แล้ว มาช่วยยายจัดหน่อยนะลูก','ngaan-wád bpee née dtông sǔay gwàa bpee têe láew. maa chûay yaai jàd nòi ná lûug','This year’s fair has to be prettier than last year’s. Come and help Grandma set it up, dear.'),
