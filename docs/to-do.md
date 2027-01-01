@@ -11,7 +11,7 @@ This list comes from five chats: the one that built most of the game, the one th
 | 9 | [**High priority:** meeting words again](#9-meeting-words-again) | Agreed, not started | A look at what happens now, then a plan |
 | 1 | [Visitors who notice your things, and presents](#1-visitors-who-notice-your-things-and-presents) | Agreed, not started | Nothing |
 | 2 | [New-style lessons for the other stories](#2-new-style-lessons-for-the-other-stories) | Agreed, paused | You to say go. A beginner trial first would help |
-| 3 | [More Grammar Quests](#3-more-grammar-quests) | 7 of 13 still to build | Nothing |
+| 3 | [More Grammar Quests](#3-more-grammar-quests) | 6 of 13 still to build | Nothing |
 | 4 | [Your own business](#4-your-own-business) | Agreed as an idea | A plan, and which business comes first |
 | 5 | [A pet at home](#5-a-pet-at-home) | Pictures painted, lines drafted | Three decisions |
 | 6 | [More objects at different distances](#6-more-objects-at-different-distances) | List written | You to pick from it |
@@ -59,11 +59,10 @@ The main story’s 17 conversations now teach words by doing things, with a twis
 
 ### 3. More Grammar Quests
 
-Fifteen are in the game. The numbers are places in the teaching order.
+Sixteen are in the game. The numbers are places in the teaching order.
 
 | No. | Quest | Learn how to… |
 |---|---|---|
-| 15 | The Worst Excuses | ask why and give a reason |
 | 16 | Who Ate the Pizza? (new idea) | ask for more than one answer |
 | 17 | Moving Day | ask people to do things |
 | 18 | The Better Room | compare things |
@@ -124,7 +123,7 @@ The game marks the holidays people in Thailand celebrate with a special event, a
 
 The [grammar checklist](learning/grammar-checklist.md) is a separate list, and its items aren’t copied here. It takes every topic in the contents of *Thai Reference Grammar* and says whether the game teaches it, where, and what’s missing. Anything marked “partly” or “not yet” there is something to include eventually.
 
-- **Where it stands (2 January 2027):** 64 topics covered, 157 partly and 24 not yet. Of the 181 unfinished, 173 have no quest planned.
+- **Where it stands (2 January 2027):** 66 topics covered, 155 partly and 24 not yet. Of the 179 unfinished, 173 have no quest planned.
 - **How to use it:** look there when choosing what a new quest, pattern or lesson should teach. The chapters follow the book, so the order isn’t a teaching order.
 - **Good places to start (suggested, not decided):** things players already meet but never have explained.
   - *yàa* (“don’t”), first of all, together with *mâi dtông* (“don’t have to”)

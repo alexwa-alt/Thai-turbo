@@ -2,7 +2,7 @@
 
 Every topic in the contents pages of *Thai Reference Grammar*, and whether Yak Rian teaches it yet. This file is the master copy: update it here, in the same commit as the change to the game.
 
-On 2 January 2027: **64 covered, 157 partly, 24 not yet**, out of 245.
+On 2 January 2027: **66 covered, 155 partly, 24 not yet**, out of 245.
 
 ## What the marks mean
 
@@ -93,7 +93,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 4.6 | “What?” | 66 | ✅ covered | Quest: The Wrong Party; sentence pattern: à-rai |  |
 | 4.7 | “Which?” | 67 | 🟡 partly | nǎi met inside têe-nǎi and khon nǎi |  |
 | 4.8 | “Who?/Which person?” | 68 | ✅ covered | Quest: The Wrong Party (krai) |  |
-| 4.9 | “Why?” | 68 | 🟡 partly | tam-mai as a word card | The Worst Excuses |
+| 4.9 | “Why?” | 68 | ✅ covered | Quest: The Worst Excuses (tam-mai at the front) |  |
 | 4.10 | “When?” | 70 | ✅ covered | Quest: Three Invitations (mûea-rài, at the end) |  |
 | 4.11 | “Where?” | 70 | ✅ covered | Quest: Lost in the Ancient City (têe-nǎi). Lesson at levels 1 and 2: Water everywhere (yùu têe-nǎi, and short yùu nǎi) |  |
 | 4.12 | “How much?” | 71 | 🟡 partly | Essential “At the check-out”: what it is, then tâo-rài, asked in the lesson. “How long” and “how far” aren’t practised |  |
@@ -169,7 +169,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 9.1 | “And” | 147 | 🟡 partly | gàb and láew-gôh as word cards |  |
 | 9.2 | “Also/too/either” | 148 | ✅ covered | Small words: gôh, dûay |  |
 | 9.3 | “Although/even though/even if” | 150 | 🟡 partly | táng-têe is taught, “even if” isn’t |  |
-| 9.4 | “Because” | 151 | ✅ covered | Sentence pattern: próh | The Worst Excuses |
+| 9.4 | “Because” | 151 | ✅ covered | Sentence pattern: próh; quest: The Worst Excuses |  |
 | 9.5 | “But” | 153 | 🟡 partly | dtàe as a word card |  |
 | 9.6 | “Except/besides/unless” | 154 | 🟡 partly | Word cards only |  |
 | 9.7 | “If” | 156 | ✅ covered | Sentence pattern: tâa | If the Van Comes |
@@ -177,7 +177,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 9.9 | “Instead” | 158 | 🟡 partly | taen as a word card |  |
 | 9.10 | “Or” | 159 | 🟡 partly | rǔe as a word card (taught only in questions; practised as “light or dark?” in the Side Quest Redecorate your home) |  |
 | 9.11 | “Or else/otherwise” | 160 | 🟡 partly | dǐaw as “or else” in examples only. Other words for “otherwise” weren’t found |  |
-| 9.12 | “So/therefore” | 160 | 🟡 partly | gôh-loei as a word card | The Worst Excuses |
+| 9.12 | “So/therefore” | 160 | ✅ covered | Quest: The Worst Excuses (gôh-loei, and the same reason turned round with próh) |  |
 | 9.13 | “So/therefore/then” in responses | 163 | 🟡 partly | ngán as a word card |  |
 | 9.14 | “So that/in order to” | 164 | 🟡 partly | jà dâai and pûea have word cards and examples, but aren’t explained |  |
 | 9.15 | “Whether (or not)” | 166 | ⬜ not yet |  |  |
