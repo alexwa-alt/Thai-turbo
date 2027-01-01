@@ -1,5 +1,5 @@
 """The shared picture library.
-  python3 story-assets/assets.py find W [word ...] [--sheet out.png]   what exists for a style family (W M P N), with a contact sheet
+  python3 story-assets/assets.py find W [word ...] [--sheet out.png]   what exists for a style family (W M P N T), with a contact sheet
   python3 story-assets/assets.py add SET NAME KIND REUSE TIME STORY "description" "tags" file.webp [file-line.webp]
   python3 story-assets/assets.py used ID STORY                         note a reuse
   python3 story-assets/assets.py check                                 every entry has its files and every file an entry"""

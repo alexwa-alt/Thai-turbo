@@ -1,6 +1,8 @@
 # Story picture library
 
-Pictures that other stories may reuse. One folder per **style set** (pictures that visibly belong together), named `<family>-<look>`. The family is W watercolour, M temple mural, P shadow puppet or N living nature. `catalogue.json` tags every picture.
+Pictures that other stories may reuse. One folder per **style set** (pictures that visibly belong together), named `<family>-<look>`. The family is W watercolour, M temple mural, P shadow puppet, N living nature or T paper theatre (paper puppets). `catalogue.json` tags every picture.
+
+All five are approved art styles. What each looks like is set out in the [story style guide](../docs/stories/story-style-guide.md#the-five-story-looks). P and T are both puppets but separate families: shadow puppets are black cut-outs on a lit screen, and paper theatre is painted card pieces pinned together. There is no T set yet.
 
 ## Rules
 

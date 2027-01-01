@@ -262,7 +262,7 @@ Pattern grows through clouds, water and leaves; colour carries the feeling.
 
 Angular card puppets pinned together on a shallow, crowded stage, in aged earth colours.
 
-No story in the brief uses this look yet. The feature wording comes from the owner’s specification, and the pictures were supplied by the owner on 1 January 2027. They show it with Thai dress, headdresses, temples and gold patterned cloth, which the whole style T does not ask for: name these in the scene description, or also tick a picture code.
+This is an approved art style. No story in the brief uses this look yet. The feature wording comes from the owner’s specification, and the pictures were supplied by the owner on 1 January 2027. They show it with Thai dress, headdresses, temples and gold patterned cloth, which the whole style T does not ask for: name these in the scene description, or also tick a picture code.
 
 #### Reference pictures
 
