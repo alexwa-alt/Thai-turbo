@@ -114,13 +114,16 @@ function drawTitle(t){const o=opening(),S=o.S,cx=S.x+S.w/2;
  const mx=S.x+S.w*.76,my=S.y+S.h*.2,ms=.22;mek.base=new DOMMatrix().translate(mx-450*ms,my-300*ms).scale(ms);
  const cr=mek.point('foreB',1655*SHEET_W/2000-PIECES.foreB.x,885*SHEET_W/2000-PIECES.foreB.y);
  const z=still?0:ease(clamp((t-7.2)/1.5)),zoom=1+z*z*14;
- X.setTransform(1,0,0,1,0,0);X.fillStyle='#0d0a08';X.fillRect(0,0,cv.width,cv.height);
+ X.setTransform(1,0,0,1,0,0);X.fillStyle='#0d0a08';X.fillRect(0,0,cv.width,cv.height);X.globalAlpha=.2;X.drawImage(img.sky,img.sky.width*.55,0,img.sky.width*.45,img.sky.height,0,0,cv.width,cv.height);X.globalAlpha=1;
  X.save();X.setTransform(view());X.beginPath();X.rect(0,0,W,H);X.clip();
  const V0={...V};V={s:V.s*zoom,x:V.x+V.s*cr.x*(1-zoom),y:V.y+V.s*cr.y*(1-zoom)};
  X.setTransform(view());
- const g=X.createRadialGradient(cx,S.y+S.h*.3,40,cx,S.y+S.h*.5,S.w*.75);g.addColorStop(0,'#3d3a3a');g.addColorStop(1,'#17130f');X.fillStyle=g;X.fillRect(S.x-40,S.y-60,S.w+80,S.h+100);
- const glow=(a,c)=>{if(a<=0)return;X.globalAlpha=a;X.fillStyle=c;X.fillRect(S.x-40,S.y-60,S.w+80,S.h+100);X.globalAlpha=1};
- glow(f1*.85,'#cdbd92');glow(f2*.38,'#aab2b8');
+ const B=[S.x-40,S.y-60,S.w+80,S.h+100],sw=img.sky.width,sh=img.sky.height;
+ X.drawImage(img.sky,sw*.52,0,sh*B[2]/B[3],sh,...B);
+ X.globalCompositeOperation='multiply';const g=X.createRadialGradient(cx,S.y+S.h*.25,40,cx,S.y+S.h*.5,S.w*.72);g.addColorStop(0,'#77767c');g.addColorStop(1,'#2e2924');X.fillStyle=g;X.fillRect(...B);
+ /* a flash lights the painted clouds from behind, so their torn edges show */
+ const glow=(a,c,mode)=>{if(a<=0)return;X.globalCompositeOperation=mode;X.globalAlpha=a;X.fillStyle=c;X.fillRect(...B);X.globalAlpha=1};
+ glow(f1,'#b9a878','screen');glow(f2*.75,'#8d9aa6','screen');X.globalCompositeOperation='source-over';
  const shadowA=Math.max(f1,lit*.5);if(shadowA>0){X.globalAlpha=shadowA;const h=S.h*.98,w=h*img.shadow.width/img.shadow.height;X.drawImage(img.shadow,S.x+S.w*.1,S.y+S.h-h+8,w,h);X.globalAlpha=1}
  const mekA=still?1:Math.max(f2,lit);
  if(mekA>0){ /* a moonlit patch behind her, then her shape in one dark colour */
@@ -157,7 +160,7 @@ function ground(){ /* a bank of torn card under the house */
  X.clip();X.globalAlpha=.55;X.globalCompositeOperation='multiply';X.drawImage(img.sky,1700,0,1300,700,-100,660,1450,300);X.restore()}
 function drawWall(){
  const bob=walk?Math.sin(walk.t*22)*4:0,wob=k=>still?0:Math.sin(T*1.1+k)*6;
- X.setTransform(1,0,0,1,0,0);X.fillStyle='#0d0a08';X.fillRect(0,0,cv.width,cv.height);
+ X.setTransform(1,0,0,1,0,0);X.fillStyle='#0d0a08';X.fillRect(0,0,cv.width,cv.height);X.globalAlpha=.2;X.drawImage(img.sky,img.sky.width*.55,0,img.sky.width*.45,img.sky.height,0,0,cv.width,cv.height);X.globalAlpha=1;
  X.save();X.setTransform(view());X.beginPath();X.rect(0,0,W,H);X.clip();
  layer(.25);X.drawImage(img.sky,0,0,3600,H);
  layer(.45);prop('rockTall',1260,668,190);prop('spire',1310,505,150);prop('rockTall',2120,668,120);
