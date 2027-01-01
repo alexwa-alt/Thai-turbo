@@ -33,3 +33,6 @@ t_stop
 t_flat
 t_lost
 t_room
+t_ill
+t_jumper
+t_fire
