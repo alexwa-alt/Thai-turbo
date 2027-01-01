@@ -21,3 +21,8 @@ cafe
 food
 super
 condo
+kwaai
+mango
+shop
+soup
+truck

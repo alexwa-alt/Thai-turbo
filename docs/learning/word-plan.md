@@ -100,14 +100,14 @@ Suggestions only, and not checked by a Thai speaker.
 | 57 | immig | One more document |  | ต่อวีซ่า dtòh-wee-sâa · ใบอนุญาตทำงาน bai-à-nú-yâad-tam-ngaan | นวด nûad · ไหล่ lài · เบา bao · แรง raeng · พร้อม próhm · ยื่น yûen | เซ็น sen |
 | 58 | mango | Mangoes for Auntie | สุก sùg · ดิบ dìb · กี่ gèe | ตะกร้า dtà-grâa · ชั่ง châng | นวด nûad · ไหล่ lài · เบา bao · ออกกำลังกาย òhg-gam-lang-gaai · อิ่ม ìm · กลิ่น glìn | แพง paeng |
 | 59 | bpui | Haggle over fertiliser | คุ้ม kúm · เมล็ด má-léd | ปุ๋ย bpǔi | สุก sùg · ดิบ dìb · กี่ gèe · แรง raeng · แอบ àeb · ตัวอย่าง dtua-yàang | ถุง tǔng · เล็ก lég |
-| 60 | kwaai | The buffalo and the fence | รั้ว rúa | ใจร้อน jai-róhn · พัง pang | คุ้ม kúm · เมล็ด má-léd · ดิบ dìb · กี่ gèe · คบ kób · ต้นทุน dtôn-tun | ควาย kwaai |
+| 60 | kwaai | The buffalo and the fence | รั้ว rúa | พัง pang | คุ้ม kúm · เมล็ด má-léd · ดิบ dìb · กี่ gèe | ควาย kwaai |
 | 61 | shop | Shopping for the soup | พริก príg · กำ gam · แถม tǎem · เหมา mǎo · ด้วย dûay |  | รั้ว rúa · คุ้ม kúm · เมล็ด má-léd · สุก sùg · โอน ohn · ลูกค้า lûug-káa |  |
-| 62 | soup | Something is wrong with the soup | พอ poh | กลมกล่อม glom-glòhm · เลี่ยน lîan · สับ sàb | พริก príg · กำ gam · แถม tǎem · เหมา mǎo · รสชาติ ród-châad · เจ้าของ jâo-kǒhng |  |
-| 63 | truck | The truck that won’t start | ดับ dàb · เสีย sǐa · เปลี่ยน bplìan | แบต bàed · อะไหล่ à-lài | พอ poh · พริก príg · กำ gam · แถม tǎem · แบบ bàeb · ตรง dtrong | เมื่อวาน mûea-waan |
+| 62 | soup | Something is wrong with the soup | พอ poh |  | พริก príg · กำ gam · แถม tǎem · เหมา mǎo · รสชาติ ród-châad · เจ้าของ jâo-kǒhng |  |
+| 63 | truck | The truck that won’t start | ดับ dàb · เสีย sǐa · เปลี่ยน bplìan | แบต bàed · อะไหล่ à-lài | พอ poh · พริก príg · กำ gam · แถม tǎem · แบบ bàeb · ตรง dtrong · ต้นทุน dtôn-tun | เมื่อวาน mûea-waan |
 | 64 | back | Explain Uncle’s bad back | ยก yóg · หนัก nàg | เคล็ด kléd · บวม buam · เวียนหัว wian-hǔa | ดับ dàb · เสีย sǐa · เปลี่ยน bplìan · พอ poh · กล้ามเนื้อ glâam-núea · ยืด yûed | ขา kǎa · หลัง lǎng |
 | 65 | plan | Plan the temple fair | เวที way-tee · ขบวน kà-buan · หน้า nâa | แขวน kwǎen · โคมไฟ kohm-fai · กลอง glohng | ยก yóg · หนัก nàg · ดับ dàb · เปลี่ยน bplìan · ไหว้ wâi · ใกล้ glâi | ก่อน gòhn · หลัง lǎng |
 | 66 | storm | Before the storm | ยืม yuem · ฝน fǒn · ตก dtòg | พายุ paa-yú · เก็บเกี่ยว gèb-gìaw | เวที way-tee · ขบวน kà-buan · หน้า nâa · ยก yóg · รั้ว rúa |  |
-| 67 | fair | The night of the fair | ทำบุญ tam-bun · บริจาค boh-rí-jàag |  | ยืม yuem · ฝน fǒn · ตก dtòg · เวที way-tee · ขบวน kà-buan · หน้า nâa |  |
+| 67 | fair | The night of the fair | ทำบุญ tam-bun · บริจาค boh-rí-jàag |  | ยืม yuem · ฝน fǒn · ตก dtòg · เวที way-tee · ขบวน kà-buan · หน้า nâa · คบ kób |  |
 | 68 | hbath | The plumber is here | ตัน dtan · ห้องน้ำ hôhng-náam · พรุ่งนี้ prûng-née · ห้องครัว hôhng-krua | ก๊อกน้ำ góhg-náam · หยด yòd · เครื่องทำน้ำอุ่น krûeang-tam-nám-ùn | ทำบุญ tam-bun · บริจาค boh-rí-jàag · ยืม yuem · ฝน fǒn · ด้วย dûay · ฝุ่น fùn |  |
 | 69 | hkitchen | Cooking together | ผัด pàd · ล้างจาน láang-jaan · หิว hǐu · ผัก pàg | ตู้เย็น dtûu-yen · หั่น hàn · ชิม chim | ตัน dtan · ห้องน้ำ hôhng-náam · พรุ่งนี้ prûng-née · ห้องครัว hôhng-krua · เกลือ gluea · ผนัง pà-nǎng |  |
 | 70 | hliving | A friend comes round | ดู duu · หนัง nǎng | นั่งเล่น nâng-lên · พัดลม pád-lom | ล้างจาน láang-jaan · หิว hǐu · ผัก pàg · ห้องน้ำ hôhng-náam · ผู้ใหญ่ pûu-yài · มารยาท maa-rá-yâad | ร้อน róhn |
