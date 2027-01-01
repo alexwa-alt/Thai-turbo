@@ -42,3 +42,10 @@ t_jumper
 t_fire
 f_rehearse
 f_yaai
+c_keys
+c_beans
+c_permit
+c_sign
+c_menu
+c_cakes
+c_inspect
