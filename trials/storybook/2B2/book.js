@@ -164,8 +164,10 @@ function drawWall(){
  X.save();X.setTransform(view());X.beginPath();X.rect(0,0,W,H);X.clip();
  layer(.25);X.drawImage(img.sky,0,0,3600,H);
  layer(.45);prop('rockTall',1260,668,190);prop('spire',1310,505,150);prop('rockTall',2120,668,120);
- layer(.6);X.translate(0,bob);prop('boat',1130,700+wob(1),190,still?0:Math.sin(T*.8)*.04);
- const sw=390*img.sea.width/img.sea.height;X.drawImage(img.sea,-60+wob(0),H-372+wob(2),sw,390);
+ layer(.6);X.translate(0,bob); const sw=390*img.sea.width/img.sea.height;X.drawImage(img.sea,-60+wob(0),H-372+wob(2),sw,390);
+ /* the boat rides on the sea: a wavy waterline cuts off the bottom of its hull */
+ {const by=626+wob(1);X.save();X.beginPath();X.moveTo(1300,300);X.lineTo(1740,300);for(let x=1740;x>=1300;x-=10)X.lineTo(x,by-16+Math.sin(x*.07+(still?0:T*2))*5);X.clip();
+  prop('boat',1390,by,190,still?0:Math.sin(T*.8)*.04);X.restore()}
  layer(1);X.translate(0,bob);
  if(cam<1500){prop('banana',-30,710,400,still?0:Math.sin(T*.7)*.012);prop('bamboo',430,700,350,still?0:Math.sin(T*.9+1)*.014);prop('house',60,722,440);
   prop('palm',1010,760,470,still?0:Math.sin(T*.6)*.018);ground();prop('jar',65,800,120);prop('shrub',1040,800,105);
