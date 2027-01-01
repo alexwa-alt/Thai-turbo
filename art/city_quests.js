@@ -31,7 +31,7 @@ TALKS.unshift(
  {id:'mall', who:'mint', title:'Something to wear', words:['lohng','kab','sai','hohnglohng','kuenkohng'], goal:'Find a shirt that fits, and check you can bring it back.',
   brief:'You are a stylish, honest young shop assistant in a Bangkok shopping centre. Ask what the outfit is for, the colour and the size. The first shirt they try is too tight and the bigger size comes only in another colour. There is a discount for buying two. Things can be returned within seven days with the receipt.',
   open:L('สนใจตัวไหนคะ ลองได้นะคะ','sǒn-jai dtua nǎi khá? lohng dâai ná khá','Is there one you like? You’re welcome to try it on.')},
- {id:'condo', who:'naen', title:'Trouble upstairs', words:['ae','laangae','siangdang','pasadu','kaafai'], goal:'Report two problems with your flat and collect your parcel.',
+ {id:'condo', who:'naen', title:'Trouble upstairs', words:['ae','sia','siangdang','pasadu','kaafai'], goal:'Report two problems with your flat and collect your parcel.',
   brief:'You are the polite, organised manager of a condo building in Bangkok. The learner lives on the eighth floor. Find out what is wrong: the air con, noise, or the electricity bill. Ask since when, suggest a time for the technician, and remember that a parcel is waiting for them, for which you need their room number.',
   open:L('สวัสดีค่ะ มีอะไรให้ช่วยไหมคะ','sà-wàd-dee khâ. mee à-rai hâi chûay mái khá?','Hello. Is there anything I can help you with?')});
 for(const r of `icecoffee|กาแฟเย็น|gaa-fae-yen|iced coffees|แก้ว|gâew

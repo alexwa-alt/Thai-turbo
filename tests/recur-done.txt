@@ -3,3 +3,4 @@ taxi
 cafe
 food
 super
+condo
