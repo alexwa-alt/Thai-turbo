@@ -92,8 +92,8 @@ Made in code. Use thunder only at story moments (here: before the child asks, th
 
 ## Still not done
 
-A Thai speaker’s check; listening to the sound; reading aloud and recording; portrait tablets.
+A Thai speaker’s check; listening to the sound; reading aloud and recording (the app's copy has both, not yet tried on a phone); portrait tablets.
 
-## Before 2B2 goes into the app
+## 2B2 in the app
 
-See “Bringing in a tale built on its own page” in [storybook-in-the-app.md](storybook-in-the-app.md). Above all: **Back to Tales only restarts the book at the moment.**
+The app runs its own copy of this template, in `src/tales/2b2/`. See “A tale with its own player” in [storybook-in-the-app.md](storybook-in-the-app.md). A fix to the template here does not reach the app by itself.

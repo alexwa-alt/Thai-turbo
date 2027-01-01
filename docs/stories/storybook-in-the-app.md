@@ -1,6 +1,6 @@
 # Putting a storybook on the Tales tab
 
-How a story is set up in the game, as 1A2 (the little buffalo) does it. Making the story itself (words and pictures) is covered by the skill (saved instructions) in `.claude/skills/new-storybook/`.
+How a story is set up in the game, as 1A2 (the little buffalo) does it. 2B2 (paper theatre) has its own player: see the end of this page. Making the story itself (words and pictures) is covered by the skill (saved instructions) in `.claude/skills/new-storybook/`.
 
 ## Where things are
 
@@ -15,7 +15,7 @@ How a story is set up in the game, as 1A2 (the little buffalo) does it. Making t
 | Pictures | `game/art/books/<id>/` |
 | Tests | `tests/tales.js` |
 
-**Before a second story:** the page staging in `src/77-tale-player.js` (`PAGES`, `PIECES`, `LINED`) belongs to 1A2 and must move beside that story's words.
+**Each story has its own pictures and movement.** `src/77-tale-player.js` belongs to 1A2. A story with a player of its own sets `paper:true` in `data/tales.js`, and the shelf, ways of reading, warm-up, Practise panel and reading modes work with it unchanged.
 
 ## The ending
 
@@ -58,19 +58,21 @@ Check each face by eye after adding it: screenshot every page.
 
 `warm` holds a hook, a few words and the steps. **It must not give the story away:** teach only what the first pages open with, use no picture or line from later on, and say nothing in the hook that the blurb doesn't. Meet a word, recall it later with others between, then build a line from words already met. The reasoning is in the owner's two documents on the learning loop.
 
-## Bringing in a tale built on its own page (2B2)
+## A tale with its own player (2B2)
 
-2B2 was built outside the app, as one page (`trials/storybook/2B2/`). It does not yet fit the way 1A2 is set up. To do when it moves:
+2B2 was built outside the app (`trials/storybook/2B2/`, left as it was). The app has its own copy, changed to fit.
 
-| Item | Now | Needed |
-|---|---|---|
-| Back to Tales | Restarts the book | Close the book and return to the shelf |
-| Lines | `L(who, Thai, romanised, English)` in `book.js` | `data/tales.js`, with Thai split into words, meanings and sound-alikes |
-| Thai above words, hear it, practise, recording | Not there | Decide which the tale gets |
-| Pictures | Built into `art.js` and `pieces.js` as text (the page is about 4 MB) | Files under `game/art/books/2B2/` |
-| Fonts | Copied into the page | Use the game’s own |
-| Page styles and names | Styles the whole `body`, and uses global names | Keep inside the book’s own box, so neither breaks the game |
-| Turning an upright phone | Turns `body` | Use the app’s own way if it has one, and keep taps measured to match |
-| Keyboard, screen reader, mute setting | Own mute button only | Follow the app’s settings |
+| What | Where |
+|---|---|
+| The book: puppets, pop-up, scenes, thunder, words on the page | `src/tales/2b2/` (`build.sh` joins it into `game/art/books/2b2/player.js`) |
+| Puppet pictures | `trials/storybook/2B2/art.js` and `pieces.js`, built into `game/art/books/2b2/art.js` |
+| Cover and speakers' faces | `game/art/books/2b2/*.webp` |
+| Fetching it, and wiring it to the app's buttons | `src/81-tale-paper.js` |
+| Page styles, all kept inside `.tale-view` | `css/76b-tale-paper.css` |
+| Words, cast, warm-up | `data/tales.js` |
 
-Then screenshot every page on the shapes in the [paper theatre guide](paper-theatre-guide.md#scenes-and-screens), and try it on a real phone.
+The two files are fetched only when the book is opened, about 4 MB. The player is handed what it needs from the app (how to split and show a line, Thai above words, sentence English), because it loads after the app and can't see the app's functions.
+
+**The words now live in `data/tales.js`.** Change a line there, not in `trials/storybook/2B2/book.js` or `words.md`, which are the record of the page as it was first built.
+
+Still to check: a real iPhone (speed and memory), the sound, and recording while the book is open.
