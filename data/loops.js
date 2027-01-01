@@ -273,7 +273,7 @@ p_med:{can:'say what hurts, and ask for the right medicine.',why:'A Thai chemist
   all:{art:'spoon',q:L('ปวดท้องเหรอ กินยาหรือยังจ๊ะ','bpùad tóhng rǒe? gin yaa rǔe yang já?','Is it your stomach? Have you taken your medicine yet?'),look:'It’s a cough, not your stomach. You’ve just had a spoonful of the new bottle.',l:L('ไม่ได้ปวดท้องครับ ผมไอ กินยาแล้วครับ','mâi dâai bpùad tóhng khráb. phǒm ai. gin yaa láew khráb','It isn’t my stomach. I’ve got a cough. I’ve taken my medicine.')},
   end:'She says what you need is more porridge. She’ll bring some round tonight, with something special in it.'}},
 
-p_rash:{can:'say what you ate, and what it did to you.',why:'Prawns turn up in a lot of Thai food, often ground up where you can’t see them. If something makes you ill, you need to be able to say so.',
+p_rash:{can:'say what you ate, and how you feel now.',why:'Sooner or later something you eat won’t agree with you. Any doctor will ask the same two things: what you ate, and what’s wrong now.',
  who:'ploi',place:'clinic',art:'spots',see:'Auntie Jíab’s rice porridge was delicious, and you ate nearly all of it. An hour later you’re covered in red spots.',say:['Look at the spots, and learn the words for it','Go back over what you ate','Face Auntie Jíab'],
  q:[L('คันไหมคะ','kan mái khá?','Are you itchy?'),L('คันมากไหมคะ','kan mâag mái khá?','Is it very itchy?')],
  tips:{[NOTD.rom]:['Did you, or will you?','dâai in front of a word asks if it happened. Without it, somebody may be offering.',[L('ได้กินไหม','dâai gin mái?','did you eat it?'),L('กินไหม','gin mái?','will you have some?'),L('ไม่ได้กิน','mâi dâai gin','didn’t eat')]]},
