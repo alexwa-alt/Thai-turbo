@@ -16,7 +16,7 @@ run(async({open,ok})=>{
  for(let k=0;k<2;k++){await act('easy-pick','[data-ok="1"]');await act('easy-hide');await act('easy-show');await act('easy-next');await p.waitForTimeout(80)}
  ok('it finishes, and counts',(await st()).talks.hdoor?.n===1);
  ok('a second time goes straight in',await ev(()=>{closeSheet();startTalk('hdoor');return ez?.at==='pick'&&screen!=='meet'}));
- ok('going past the words works',await ev(()=>{closeSheet();startTalk('mango');const m=screen==='meet';EXTRA['easy-go']({dataset:{id:'mango',ready:'1',asked:'1'}});return m&&ez.id==='mango'&&ez.at==='pick'}));
+ ok('going past the words works',await ev(()=>{closeSheet();delete MORE.loops.mango;startTalk('mango');const m=screen==='meet';EXTRA['easy-go']({dataset:{id:'mango',ready:'1',asked:'1'}});return m&&ez.id==='mango'&&ez.at==='pick'}));
  // a woman's answers
  ok('answers follow how you speak',await ev(()=>{S.set.me='f';closeSheet();easyStart('p_key',0,1,1);const r=ez.o.every(([x])=>/kh[âá]/.test(x.rom)&&!/khráb/.test(x.rom));S.set.me='m';closeSheet();return r}));
  // the stories
