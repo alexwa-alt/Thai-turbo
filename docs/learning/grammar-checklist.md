@@ -2,7 +2,7 @@
 
 Every topic in the contents pages of *Thai Reference Grammar*, and whether Yak Rian teaches it yet. This file is the master copy: update it here, in the same commit as the change to the game.
 
-On 1 January 2027: **61 covered, 160 partly, 24 not yet**, out of 245.
+On 2 January 2027: **62 covered, 159 partly, 24 not yet**, out of 245.
 
 ## What the marks mean
 
@@ -41,7 +41,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 1.2 | Relationship terms used as pronouns | 2 | ✅ covered | Quest: What Do I Call You? (pêe, nóhng, lung, bpâa) |  |
 | 1.3 | Other words used to address people | 3 | ✅ covered | Who am I talking to? (mǒh, kruu, châang) |  |
 | 1.4 | Titles | 4 | 🟡 partly | khun + name only |  |
-| 1.5 | Basic word order | 5 | 🟡 partly | Seen in every sentence, but describing things isn’t taught yet | Lost Property |
+| 1.5 | Basic word order | 5 | ✅ covered | Quest: Lost Property (thing, what it’s like, then whose) |  |
 | 1.6 | “To be” in Thai | 6 | 🟡 partly | bpen, yùu and kue are each taught, but never compared |  |
 | 1.7 | “There is/there exists/it happened” | 9 | 🟡 partly | mee in examples, gòed as a word card |  |
 | 1.8 | The prefix kwam | 10 | ✅ covered | Word families: kwaam |  |
@@ -56,7 +56,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 2.1 | “It” | 23 | 🟡 partly | man as a word card |  |
 | 2.2 | “This/that” | 24 | ✅ covered | Small-word questions: née, nán, nân, nêe |  |
 | 2.3 | “That” (relative pronoun) | 27 | ✅ covered | Sentence pattern: têe | The One in the Hat |
-| 2.4 | Possessive | 28 | ✅ covered | Quest: The Wrong Party (kǒhng krai); small-word question: kǒhng | Lost Property |
+| 2.4 | Possessive | 28 | ✅ covered | Quest: The Wrong Party (kǒhng krai); small-word question: kǒhng; quest: Lost Property (kǒhng + person) |  |
 | 2.5 | Numbers of things | 29 | ✅ covered | Quest: Two of Everything |  |
 | 2.6 | “Kind/style” | 30 | 🟡 partly | Small-word question: yàang; bàeb only in examples |  |
 | 2.7 | “More things/other things” | 32 | 🟡 partly | ìig and ùen as word cards |  |
