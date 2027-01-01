@@ -1,0 +1,101 @@
+// The Tales tab (src/76 to 78): the shelf, the buffalo storybook from cover to end, leaving and coming back, and practising a line. Uses Chromium's own fake microphone.   node tales.js
+const {chromium}=(require('./pages.js'),require('playwright')),launch=chromium.launch.bind(chromium);
+chromium.launch=o=>launch({...o,args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream']});
+const {run,seed}=require('./lib.js');
+// lamejs 1.2.1, if a copy has been put beside the tests (npm pack lamejs@1.2.1). Without it the MP3 check is skipped
+const LAME=(()=>{try{return require('fs').readFileSync(process.env.LAME||__dirname+'/lame.min.js','utf8')}catch{return ''}})();
+run(async({open,ok})=>{for(const [name,phone,dark] of [['phone',1,0],['laptop',0,1]]){
+ const g=await open({phone:!!phone,dark:!!dark,permissions:['microphone'],state:seed({set:{sp:1,rd:1,me:'m',lvl:'new'}})}),{p,ev,act}=g,wait=ms=>p.waitForTimeout(ms);
+ const wide=()=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.querySelector('#body').scrollWidth<=document.querySelector('#body').clientWidth+1);
+ ok(name+': Tales sits between Explore and My Thai',(await p.locator('#tabs button').allInnerTexts()).join()==='Today,Learn,Explore,Tales,My Thai');
+ await p.setViewportSize({width:320,height:700});await p.click('#tabs [data-id=explore]');await p.click('#tabs [data-id=tales]');await wait(300);
+ ok(name+': on a very narrow screen the tabs slide, and the current one is in view',await p.evaluate(()=>{const t=document.querySelector('#tabs'),r=t.querySelector('[aria-current]').getBoundingClientRect();return t.scrollWidth>t.clientWidth&&r.left>=0&&r.right<=innerWidth})&&await wide());
+ await p.setViewportSize(phone?{width:390,height:844}:{width:1100,height:850});
+ const cards=p.locator('.tales li');ok(name+': all 29 stories, one of them ready',await cards.count()===29&&await p.locator('.tales li.soon').count()===28&&await p.locator('.tales [data-act=tale-open]').count()===1);
+ ok(name+': each story to come has its own drawing',await p.evaluate(()=>new Set([...document.querySelectorAll('.tales .soon svg')].map(s=>s.innerHTML)).size)===28);
+ ok(name+': nothing sticks out',await wide());await g.shot('tales-shelf-'+name);
+ ok(name+': a book stays shut until you say how you are reading',await p.locator('[data-act=tale-open]').isDisabled()&&await p.locator('[data-act=tale-how]').count()===4);
+ const pick=(f,v)=>p.click(`[data-act=tale-filter][data-f="${f}"][data-v="${v}"]`);
+ ok(name+': every story is tagged with who it is for and what it is about',await ev(()=>MORE.tales.shelf.every(([,,,a,t])=>/^[ca]$/.test(a)&&t.split(' ').every(k=>TL_TOPICS.some(x=>x[0]===k)))));
+ await pick('for','a');const adults=await cards.count();await pick('for','c');ok(name+': the shelf can be filtered by who a story is for',adults>0&&adults+await cards.count()===29);
+ await pick('topic','everyday');ok(name+': with nothing to show it says so',await cards.count()===0&&/No story matches/.test(await p.innerText('body')));
+ await p.click('[data-act=tale-filter-clear]');await pick('topic','animals');ok(name+': and by what it is about',await cards.count()>0&&await cards.count()<29&&await wide());await g.shot('tales-filter-'+name);await pick('topic','');
+ await p.click('[data-act=tale-how][data-k=solo]');await g.shot('tales-how-'+name);
+ const open_=async()=>{await p.click('[data-act=tale-open]');const skip=p.locator('#sheet [data-act=tale-warm-skip]');if(await p.locator('[data-act=tale-how][data-k=solo][aria-pressed=true]').count())await skip.first().click();await p.waitForSelector('.tale-view[data-ready]',{timeout:20000})},at=()=>p.getAttribute('.tale-view','data-page');
+ const next=async()=>{await p.locator('[data-tale=next]').evaluate(b=>b.click());await wait(120)};
+ // the warm-up: offered, never forced, and every step of it can be done
+ await p.click('[data-act=tale-open]');ok(name+': a warm-up is offered first',await p.locator('[data-act=tale-warm-go]').count()===1&&await p.locator('[data-act=tale-warm-skip]').count()===1&&await p.locator('#tale').count()===0);
+ ok(name+': the warm-up keeps the ending to itself',await ev(()=>{const w=MORE.tales.books['1A2'],told=JSON.stringify(w.warm);return !/mum-happy|mother-in-mud|mud|โคลน|klohn/i.test(told)}));
+ await act('tale-warm-go');let shot=0,missed=0;for(let n=0;n<40&&await p.locator('#sheet [data-act=tale-open], #sheet [data-act=tale-warm-skip]').filter({hasText:'Open the story'}).count()===0;n++){
+  if(await p.locator('#sheet [data-act=tale-warm-next]').count()){await p.click('#sheet [data-act=tale-warm-next]')}
+  else if(await p.locator('#sheet [data-act=tale-warm-show]:visible').count()){await act('tale-warm-show');await act('tale-warm-had',missed++?'[data-v="1"]':'[data-v="0"]')}
+  else{if(!shot++){await g.shot('tales-warm-'+name);await p.locator('#sheet [data-act=tale-warm-tile][data-k="nǎi"]').click();ok(name+': a tile out of order is turned back',/Not that one/.test(await p.innerText('#after')))}
+   const line=await ev(()=>tw.line.words);for(const k of line)await p.locator(`#sheet [data-act=tale-warm-tile][data-k="${k}"]`).click()}
+  await wait(60)}
+ ok(name+': the warm-up ends with its words, and they are in the reviews',await ev(()=>['แม่','เห็น','ไหน'].every(th=>Object.values(S.mine).some(m=>m.th===th)||allWords().some(w=>w.th===th&&S.intro[w.id]))));
+ await p.click('#sheet [data-act=tale-warm-skip]');await p.waitForSelector('.tale-view[data-ready]',{timeout:20000});await p.click('[data-act=tale-close]');await wait(200);
+ await open_();ok(name+': it opens on the cover, with no Practise button',await at()==='0'&&await p.locator('[data-tale=help]').isHidden());
+ const tapWord=async k=>{const b=p.locator(`.tale-words .w[data-k="${k}"]`);await b.waitFor({timeout:12000});await b.click();await wait(150);return p.locator('.tale-words .gl:not([hidden])').allInnerTexts()};
+ ok(name+': a word in the title can be tapped, and stays on the cover',/buffalo/.test((await tapWord('kwaai')).join())&&await at()==='0');
+ await next();await next();await next();
+ ok(name+': a word on the page gives its meaning without turning it',/frog/.test((await tapWord('gòb')).join())&&await at()==='3');
+ const two=await tapWord('dtâi');ok(name+': one meaning at a time, across lines',two.length===1&&/under/.test(two[0]),two.join());await g.shot('tales-word-'+name);
+ await p.locator('#tale canvas').click({position:{x:5,y:5}});await wait(200);ok(name+': a tap elsewhere puts the meaning away and the page stays',await p.locator('.tale-words .gl:not([hidden])').count()===0&&await at()==='3');
+ await tapWord('gòb');await p.locator('.tale-words [data-act=keep]').click();ok(name+': a tapped word can go into reviews',await ev(()=>Object.values(S.mine).some(m=>m.th==='กบ'))&&/review|come/.test(await p.locator('.tale-words .gx').innerText()));
+ await ev(()=>{for(const k in S.mine)if(S.mine[k].th==='กบ')delete S.mine[k]});
+ ok(name+': pages turn',await at()==='3');
+ await p.evaluate(()=>{window.OLD=document.querySelector('#tale canvas')});await p.click('[data-act=tale-close]');await wait(300);
+ ok(name+': closing takes the book away and gives the canvas back',await p.locator('#tale').count()===0&&await p.evaluate(()=>OLD.width===0));
+ ok(name+': the shelf says where you were',/Carry on at page 3/.test(await p.innerText('.tales')));
+ await open_();ok(name+': it opens again on that page',await at()==='3');
+ // practising a line
+ await p.click('[data-act=tale-help]');await wait(400);ok(name+': the panel opens over the book, one line at a time',await p.locator('#sheet .tale-lines button').count()===3&&await p.locator('#sheet .taps').count()===1);
+ ok(name+': it says the Thai is not checked',/No Thai speaker has checked/.test(await p.innerText('#sheet')));
+ const none=await ev(()=>{const b=MORE.tales.books['1A2'];return [b.title,...b.pages.flat()].flatMap(l=>{const t=l[3].split(' '),r=l[1].match(/\p{L}[\p{L}\p{M}-]*/gu);if(t.length!==r.length||t.join('')!==l[0].replace(/[ …]/g,''))return ['split '+l[0]];return r.map((x,i)=>meaning(wkey(x),t[i])?'':x).filter(Boolean)})});
+ ok(name+': every line says who is speaking, and each speaker has a colour of their own',await ev(()=>{const b=MORE.tales.books['1A2'],c=Object.values(b.cast).map(x=>x[1]);return new Set(c).size===c.length&&b.who[6][0]==='voice'&&!b.cast.voice[2]&&b.who.slice(0,6).flat().every(k=>k!=='mum')&&b.who.length===b.pages.length&&b.pages.every((p,i)=>b.who[i].length===p.length&&b.who[i].every(k=>!k||b.cast[k]))}));
+ ok(name+': every word in the book has a meaning, and lines up with its Thai',!none.length,none.join());
+ ok(name+': each word has a sound-alike, with the tone its mark shows',await p.locator('#sheet .tale-say li').count()>=4&&await ev(()=>/“hen”.*rising/.test(tlSay('hěn'))&&Object.keys(MORE.tales.sounds).length&&[...new Set([MORE.tales.books['1A2'].title,...MORE.tales.books['1A2'].pages.flat()].flatMap(l=>l[1].match(/\p{L}[\p{L}\p{M}-]*/gu)))].every(w=>tlSay(w))));
+ await p.locator('#sheet .taps .w').nth(1).click();ok(name+': a tapped word gives its meaning',/frog/.test(await p.innerText('#sheet .gl')));
+ const rec=p.locator('#sheet .hm');await rec.locator('[data-act=hm-rec]').click();await rec.locator('[data-act=hm-stop]').filter({hasText:/^Stop$/}).waitFor();await wait(900);await rec.locator('[data-act=hm-stop]').click();await rec.locator('[data-act=hm-both]').waitFor();
+ ok(name+': you can record the line and play it back',await rec.locator('button').count()===3);
+ const heard=async t=>{await p.evaluate(t=>{document.querySelector('#tale-heard').value=t},t);await act('tale-check');await wait(150);return p.innerText('#tale-result')};
+ ok(name+': the whole line comes through',/All the words came through/.test(await heard('พี่กบเห็นแม่ไหมครับ')));
+ const miss=await heard('พี่เห็นแม่');ok(name+': missed words are listed',/3 of 5/.test(miss)&&/gòb/.test(miss)&&/mái/.test(miss),miss);
+ ok(name+': English or nothing is handled',/didn’t come out as Thai/.test(await heard('duck'))&&/say the line first/.test(await heard('')));
+ ok(name+': a word said twice may be written with ๆ',await ev(()=>tlMatch('ก้าบๆ',['ก้าบ','ก้าบ']).every(Boolean)));
+ await heard('พี่เห็นแม่');await p.locator('#sheet [data-act=tale-keep]').first().click();ok(name+': a missed word can go into reviews',await ev(()=>Object.values(S.mine).some(m=>m.th==='กบ'))&&/review/.test(await p.innerText('#tale-result')));
+ ok(name+': nothing sticks out in the panel',await wide());await g.shot('tales-practise-'+name);
+ await p.locator('#sheet [data-act=tale-tone]').first().click();await wait(400);ok(name+': the tone line takes the line’s words',await p.locator('#mirror .tn-pick button').count()===5&&await p.locator('#plot path.model').count()===1);
+ await act('tale-back');ok(name+': and comes back to the line',await p.locator('#sheet .tale-lines').count()===1);
+ await act('tale-line','[data-n="1"]');ok(name+': another line',/dtâi/.test(await p.innerText('#sheet .taps')));
+ await p.click('#sheet .top [data-act=close]');await wait(300);ok(name+': closing the panel leaves the book open',await p.locator('#tale[open]').count()===1&&await at()==='3');
+ for(let i=0;i<6;i++)await next();ok(name+': to the last page',await at()==='9');await p.keyboard.press('Escape');await wait(300);
+ const k=(await g.st()).x.tales;ok(name+': finishing is saved, and the next read starts at the cover',k.done_1A2===1&&k.at_1A2===0&&/Read\. Open it again/.test(await p.innerText('.tales')),JSON.stringify(k));
+ // Thai letters for a reader who can read them
+ await ev(()=>{S.set.rd=5;S.set.readrom=0});const shown=await ev(()=>tlShown(MORE.tales.books['1A2'].pages[1][0]));ok(name+': a reader sees Thai, spaced as Thai is',shown==='“พี่เป็ด เห็นแม่ไหม”',shown);
+ await open_();await next();await wait(phone?2500:2500);await g.shot('tales-thai-'+name);await p.click('[data-act=tale-close]');
+ // Thai above the words: nothing until a symbol is known, then a button in the book, and a switch in the Menu that takes the button away
+ await open_();await next();ok(name+': with no symbols known there is no Thai-letters button',await p.locator('[data-tale=thai]').isHidden());await p.click('[data-act=tale-close]');
+ await ev(()=>{setS('rd',1);for(const c of ['ม','า','น','ก','ี','ด','่'])S.gr[c]={ok:5,met:1}});await open_();await next();await wait(2500);await next();await wait(6000);await g.shot('tales-above-'+name);
+ const thai=p.locator('[data-tale=thai]');ok(name+': once some are, the Thai shows above the words, with a button for it',await thai.isVisible()&&await thai.getAttribute('aria-pressed')==='true');
+ await thai.evaluate(b=>b.click());ok(name+': which turns it off, and it stays off',await thai.getAttribute('aria-pressed')==='false'&&(await g.st()).set.talehide===1);await thai.evaluate(b=>b.click());await p.click('[data-act=tale-close]');
+ await ev(()=>menu());await act('tale-above');ok(name+': the Menu switches it off altogether',(await g.st()).set.noabove===1);await ev(()=>closeSheet());await open_();await next();ok(name+': and then the button is gone',await p.locator('[data-tale=thai]').isHidden());await p.click('[data-act=tale-close]');
+ await ev(()=>{setS('noabove',0)});
+ // reading to a friend in the room: no Practise
+ await p.click('[data-act=tale-how][data-k=friend]');await open_();await next();ok(name+': reading to a friend switches Practise off',await p.locator('[data-tale=help]').isDisabled());await p.click('[data-act=tale-close]');
+ // an MP3 for a friend. The maker is served from a local copy, so nothing is fetched from outside
+ if(LAME){await p.route('**/lame.min.js',r=>r.fulfill({body:LAME,contentType:'text/javascript',headers:{'access-control-allow-origin':'*'}}));
+  await p.click('[data-act=tale-how][data-k=mp3]');await open_();await p.click('[data-act=tale-rec]');await p.waitForSelector('[data-act=tale-rec].on');await wait(1500);await next();ok(name+': the recording carries on across pages',await p.locator('[data-act=tale-rec].on').count()===1&&await p.locator('[data-tale=help]').isDisabled());
+  await p.click('[data-act=tale-rec]');await p.waitForSelector('[data-act=tale-save]',{timeout:20000});await g.shot('tales-mp3-'+name);
+  await p.evaluate(()=>{const use=claude.use;claude.use=async n=>n==='downloads'?{save:async o=>{window.saved={name:o.filename,bytes:[...new Uint8Array(await o.data.arrayBuffer())]}}}:use(n)});
+  await p.click('[data-act=tale-save]');await p.waitForFunction(()=>window.saved);const {name:file,bytes}=await p.evaluate(()=>window.saved);
+  ok(name+': it saves a real MP3',/^yak-rian-little-buffalo.*\.mp3$/.test(file)&&bytes.length>4000&&bytes[0]===255&&(bytes[1]&224)===224,file+' '+bytes.length);
+  await p.click('#sheet .top [data-act=close]');await p.click('[data-act=tale-close]')}
+ // read to the AI
+ await p.click('[data-act=tale-how][data-k=ai]');await open_();await next();await wait(300);await p.click('[data-act=tale-help]');await wait(400);
+ ok(name+': the AI panel says it cannot listen, and waits for a reading',/can’t listen/.test(await p.innerText('#sheet'))&&await p.locator('[data-act=tale-feedback]').isDisabled());
+ await ev(()=>{setKeep('ok.ai',{a:AI_TERMS});window.asked='';sample={json:async q=>{window.asked=q;return {summary:'Nice reading.',tips:[{word:'mâe',advice:'Say it like “mare”.'}]}}};document.querySelector('#tale-heard').value='ตื่นแล้วอยู่ไหน'});
+ await act('tale-keep-page');await act('tale-feedback');await wait(200);
+ ok(name+': the story and what was heard go to the AI, and its tips show',await p.evaluate(()=>/"thai":"/.test(window.asked)&&/ตื่นแล้วอยู่ไหน/.test(window.asked))&&/Nice reading[\s\S]*mare/.test(await p.innerText('#tale-result')));
+ await g.shot('tales-ai-'+name);
+ await p.close()}});

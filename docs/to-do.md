@@ -160,8 +160,6 @@ Suggested in a chat about the phone app, and not agreed unless it says so.
 - **The sun in outdoor places:** on a phone it slides sideways with the picture in places like the farm and market, because it’s painted in. Fixing it means repainting those pictures.
 - **The Check button and your tones:** after you say *gài dee mâag*, the button to see your tones as a line opens a page with other practice words. Adding these three there would let you check the phrase you just said. Suggested, not agreed.
 - **English in the pictures:** a few signs still have English on them, such as “Tickets” at the BTS station.
-- **The Tales work isn’t on `main`:** it is in the live game and on the branch `claude/laughing-noether-egq1n2`.
-- **Full test run:** the whole set hasn’t been run since faces, the shelf filter and Thai above the words were added. The tests nearest to those changes passed.
 - **The clickable grammar checklist:** a private page with the same topics was made before the file. It isn’t linked to the file, so its marks are already slightly out of date. Either retire it or update it from the file. The file is the master.
 
 ## Waiting for a person
