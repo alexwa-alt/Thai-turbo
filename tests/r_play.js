@@ -25,7 +25,7 @@ const helpers=()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),q=s=>document.qu
   if(B('trace')||B('scene-pick','[data-ok="1"]')||B('drill-pick','[data-ok="1"]')||B('pick','[data-ok="1"]')||B('spot-pick','[data-ok="1"]')||B('fault-pick','[data-ok="1"]')||B('reveal-say')||B('grade','[data-r="3"]'))continue;
   return 'stop '+screen}return 'STUCK for ever in '+screen};
  // follows the story card to the end of story x. A conversation had before its words, as level 3 has them, counts as moving on. how: '' the shortest way, 'skip' leaves out every chapter it can, 'else' swaps every step
- const walk=async(x,how)=>{const log=[],bad=[];if(x==='family'){setKeep('inlaws.who',{name:'Bpaam',is:'f'});storyOn({dataset:{id:x}});await shut()}setS('story',x);if(S.set.storyOff)setS('storyOff',false);render();const X=STORIES.find(s=>s.id===x);let swaps=0;
+ const walk=async(x,how)=>{const log=[],bad=[];if(x==='family'){setKeep('inlaws.who',{name:'Bpaam',is:'f'});storyOn({dataset:{id:x}});await shut()}setS('story',x);if(S.set.storyOff)setS('storyOff',false);render();const X=STORIES.find(s=>s.id===x);let swaps=0,met=0;
   for(let n=0;n<220&&toDo(X);n++){const was=JSON.stringify([S.st[x],S.q]),had=Object.values(S.talks).reduce((n,t)=>n+(t.n||0),0);if(TALEBOX.hidden){bad.push('no card at '+was);break}
    if(how==='skip'&&taleP()){hit('#story [data-act=story-log]');if(B('story-skip')){log.push('skip');await w(20);continue}await shut()}
    const e0=taleP()?.e,s0=taleP()?.s;if(how==='else'&&taleStep()&&!taleP().alt){const k=1+swaps++%3;for(let i=0;i<k;i++)hit('#story [data-act=story-else]');if(!taleP().alt)hit('#story [data-act=story-else]'); // few choices here, so that went right round
@@ -34,6 +34,7 @@ const helpers=()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),q=s=>document.qu
    if(screen==='story'&&B('story-start'))r='start';
    else if(screen==='quest'&&B('quest-start'))r='start';
    else{for(const [a,pay] of [['story-end',()=>taleEp().coins],['quest-end',()=>quest().coins]]){const b=q(`#body [data-act=${a}]:not([data-stop])`);if(!b)continue;const p=pay(),c=S.earn;ACT[a](b);ACT[a](b);if(S.earn-c!==p)bad.push(`${a} paid ${S.earn-c}, not ${p}`);r='end'}}
+   if(screen==='child'){if(met++)bad.push('the child with the book asked twice');B('child-later');await shut();continue} // she asks once, between two parts, and the next part must still open after “another day”
    if(hunt||r!=='end'&&$('#sheet').open&&!/^(story|quest)$/.test(screen)){const z=await solve();log.push(z);if(/STUCK/.test(z)){bad.push(z+' at '+was);break}}
    await shut();if(S.st[x]&&JSON.stringify([S.st[x],S.q]).replace(/"t":\d+/g,'')===was.replace(/"t":\d+/g,'')&&had===Object.values(S.talks).reduce((n,t)=>n+(t.n||0),0)){bad.push('did not move on from '+was);break}}
   if(toDo(X))bad.push('not finished: '+JSON.stringify(S.st[x]));render();return {bad,n:log.length}};
