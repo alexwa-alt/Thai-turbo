@@ -30,3 +30,6 @@ t_plan
 t_pack
 t_ticket
 t_stop
+t_flat
+t_lost
+t_room
