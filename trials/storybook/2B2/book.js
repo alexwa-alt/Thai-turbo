@@ -298,8 +298,23 @@ function farStorm(){
 function weather(){ /* the storm darkens the wall as the chase goes on */
  const f=Math.max(0,Math.min(PAGES.length-1,cam/STEP)),i=Math.floor(f),j=Math.min(PAGES.length-1,i+1),mix=k=>(PAGES[i][k]||0)*(1-(f-i))+(PAGES[j][k]||0)*(f-i);
  return {dark:mix('dark'),rain:mix('rain')}}
-function drawRain(a){if(a<=0)return;X.setTransform(view());X.strokeStyle=`rgba(232,238,242,${.5*a})`;X.lineWidth=2.5;X.beginPath();
- for(let k=0;k<230*a;k++){const x=(k*137.5+(still?0:-T*90))%(W+200),y=(k*89.3+(still?0:T*900*(1+(k%3)*.18)))%(H+60)-30,px=(x+W+200)%(W+200)-60;X.moveTo(px,y);X.lineTo(px-9,y+34)}X.stroke()}
+/* rain in three depths. Every drop has its own place, speed, length and strength, and a new place each time it falls;
+   gusts lean it more and less, and it splashes where it lands */
+function drawRain(a){if(a<=0)return;X.setTransform(view());const t=still?0:T;
+ const gust=.2+.07*Math.sin(t*.7)+.04*Math.sin(t*1.9+1);
+ X.save();X.lineCap='round';
+ /* count, speed (falls a second), shortest and longest, width, strength */
+ [[240,.9,8,20,1.1,.4],[120,1.25,16,36,1.9,.6],[38,1.7,34,70,3,.5]].forEach(([count,speed,lo,hi,w,al],d)=>{
+  for(let i=0;i<count*a;i++){const k=i+d*1000,u=t*speed*(.8+rnd(k)*.45)+rnd(k+.5),n=Math.floor(u),f=u-n,
+    len=lo+rnd(k+n*3.3)*(hi-lo),lean=gust+(rnd(k+n*1.7)-.5)*.09,y=-80+f*(H+140),x=rnd(k+n*7.1)*(W+320)-80-lean*(y+80);
+   const op=al*(.45+rnd(k+n*5.9)*.55)*Math.min(1,a*1.4);
+   X.strokeStyle=`rgba(236,243,248,${op})`;X.lineWidth=w*(.7+rnd(k+2.2)*.6);X.beginPath();X.moveTo(x,y);X.lineTo(x-lean*len,y+len);X.stroke()}});
+ /* splashes: a ring that opens and two drops thrown up */
+ for(let i=0;i<70*a;i++){const u=t*(1.6+rnd(i+40)*1.4)+rnd(i+41),n=Math.floor(u),f=u-n;if(f>.55)continue;
+  const x=rnd(i+n*9.3)*W,y=H*.72+rnd(i+n*4.9)*H*.27,s=(.5+rnd(i+n*2.3)*.8)*(y/H),p=f/.55;
+  X.strokeStyle=X.fillStyle=`rgba(240,246,250,${(1-p)*.6*a})`;X.lineWidth=1.6;X.beginPath();X.ellipse(x,y,(3+p*15)*s,(1+p*4)*s,0,0,7);X.stroke();
+  for(const dir of [-1,1]){X.beginPath();X.arc(x+dir*p*13*s,y-Math.sin(Math.PI*p)*14*s,1.8*s,0,7);X.fill()}}
+ X.restore()}
 function drawWall(){
  const bob=walk?Math.sin(walk.t*22)*4:0,wob=k=>still?0:Math.sin(T*1.1+k)*6,wx=weather();camX=cam;bobY=bob;
  X.setTransform(1,0,0,1,0,0);X.fillStyle='#0d0a08';X.fillRect(0,0,cv.width,cv.height);

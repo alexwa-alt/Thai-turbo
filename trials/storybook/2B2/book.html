@@ -6,12 +6,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0d0a08;font:16px/1.35
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 #words{position:fixed;left:50%;top:10px;transform:translateX(-50%);width:max-content;max-width:min(460px,70vw);box-sizing:border-box;display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;background:#e4d2a4;border:2px solid #704b32;border-radius:10px;box-shadow:4px 6px 12px #0008;padding:6px 14px;text-align:center}
 #words[hidden]{display:none}
-#words>div{grid-column:2}
+#words>div{grid-column:2;text-wrap:balance}
 #words.side{left:10px;transform:none;max-width:min(360px,44vw)}
-#words.mid{max-width:min(330px,40vw)}
+#words.mid{max-width:min(380px,46vw)}
 #words.left,#words.right{transform:none;max-width:min(330px,40vw)}
 #words.left{left:10px}
-#words.right{left:auto;right:10px;top:58px}
+#words.right{left:auto;right:118px}   /* beside the sound button, clear of the heads below */
 #words.mid #th{font-size:21px}#words.mid #rom{font-size:14px}#words.mid #en{font-size:13px}
 #face{position:static;grid-column:1;grid-row:1/span 3;align-self:center;margin:0 12px 0 0;width:64px;height:64px;border-radius:50%;filter:drop-shadow(3px 4px 4px #0007)}
 #words.said{padding-left:8px;padding-right:18px}
