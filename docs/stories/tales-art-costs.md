@@ -1,0 +1,62 @@
+# Making Tales art more cheaply
+
+Tests run on 1 January 2027, using story 1A2 (the little buffalo) as the quality mark. Scripts and comparison pictures are in [`trials/storybook/cost-tests/`](../../trials/storybook/cost-tests/).
+
+**Result:** a mix of Google’s mid-priced picture models and a little code gets very close to the book’s quality, for about a third of the price. This was judged by eye by Claude. The owner has not approved it yet.
+
+![The same page made four ways](../../trials/storybook/cost-tests/scenes-compared.jpg)
+
+## The recipe being suggested
+
+| Piece | Made with | About, each |
+|---|---|---|
+| Sun, moon, ripples, fireflies, splashes, shadows, time-of-day tint, movement | Code | free |
+| Plants, jars, mud and other props | One **prop sheet**: eight items in one picture, then cut apart (`gemini-nano-banana-3`, 2K) | US$0.065 a sheet |
+| Backgrounds | `gemini-nano-banana-3`, 2K | US$0.07 |
+| Characters and their poses | `gemini-nano-banana-2.1`, 1K, with the approved character as reference | US$0.043 |
+| Only if a main character fails twice | `gemini-3-pro-image` | US$0.14 |
+
+Order of work:
+
+1. Look in `story-assets/` first. Reuse costs nothing (tell the owner about each reuse).
+2. Make each main character once and get it approved. Every later pose starts from that picture.
+3. Make one background, then edit it for other places and times of day.
+4. Make one or two prop sheets.
+5. Put the page together in code.
+
+**Cost of a book the size of 1A2** (an estimate): 5 backgrounds, 15 character pictures and 2 prop sheets come to about US$1.10, or about US$1.40 if a quarter need redoing. 1A2 itself cost about US$3.90. Google’s Batch service (results within a day) lists these models at half price; it has not been tried.
+
+## What each test showed
+
+| Test | Finding |
+|---|---|
+| Standing calf from the original reference crop | All four cheaper models were close to the book. An easy test, because the reference already shows the calf |
+| New poses (lying down, muddy) | Banana 2.1 and Banana 3 hold the character and the style. Flash Lite is usable but flatter |
+| A new character (elephant) | Banana 2.1 and Banana 3 stand beside `gemini-3-pro-image` at under a third of the price. 2.1 sits closest to the calf’s look |
+| Background | Banana 3 is as good as the original. Flash Lite lost the rice paddies |
+| Prop sheet | Banana 3 gave eight clean, matching pieces in one request. Flash Lite’s came with pink edges |
+| Code drawing | Lily pads and distant greenery pass when small. Grass looks stiff. Mud, jar, palm and background are clearly worse |
+
+Flash Lite is **not** worth using: it charges the same for the picture itself as the two Banana models, so it saves only about 1 cent each.
+
+![Characters compared](../../trials/storybook/cost-tests/characters-compared.jpg)
+
+![Painted art against code drawing](../../trials/storybook/cost-tests/code-compared.jpg)
+
+## Not tested
+
+- Styles other than watercolour.
+- Blinks and walking frames made by editing a picture.
+- The outline and paint-in step (`cut.py`) on the new pictures.
+- A whole book, and the Batch service.
+- Each test was run once, so how often a picture needs redoing is not known.
+
+## Running the tests again
+
+    GEMINI_KEY_VAR=GEMINI_API_KEY3 python3 trials/storybook/cost-tests/run.py RAWDIR   # about US$1
+    node trials/storybook/cost-tests/render.js RAWDIR                                  # code drawings, free
+    python3 trials/storybook/cost-tests/compose.py RAWDIR OUTDIR                       # the four pages, free
+
+`GEMINI_KEY_VAR` is the name of the variable holding the key, never the key itself. On the day, only the third key could make pictures: the first had no prepaid credit and the second was over its limit.
+
+Prices are from [Google’s price list](https://ai.google.dev/gemini-api/docs/pricing) on the day, worked out from the tokens each request used (`trials/storybook/api-usage.csv`).
