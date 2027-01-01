@@ -121,7 +121,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 6.2 | Future | 88 | ✅ covered | Sentence pattern: jà; small-word question: jà; quest: Three Invitations (time word first, and when jà can be left out) |  |
 | 6.3 | Past † | 91 | 🟡 partly | láew, rǔe yang and yesterday-type words are taught. bpai/maa before láew is in examples only. “Was doing” (gam-lang in the past) wasn’t found |  |
 | 6.4 | Dai before verbs † | 93 | 🟡 partly | dâai (“got to”), mâi dâai (“didn’t”) and yang mâi dâai are taught. “Not as you thought” and “as you told me to” aren’t |  |
-| 6.5 | “Ever/never/used to” † | 96 | 🟡 partly | “Ever” and “never” are taught (sentence pattern: koei). “Used to” is in examples only | Two Truths and a Lie |
+| 6.5 | “Ever/never/used to” † | 96 | 🟡 partly | “Ever”, “never” and “not yet” are taught (quest: Two Truths and a Lie; sentence pattern: koei). “Used to” is in examples, and heard once in the quest |  |
 
 ## 7. Using verbs
 
