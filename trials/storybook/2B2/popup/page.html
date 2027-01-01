@@ -3,15 +3,15 @@
 <style>
 /*FONTS*/
 html,body{margin:0;height:100%;overflow:hidden;background:#0d0a08;font:15px/1.3 Mali,sans-serif;color:#efe2c0}
-#view{position:fixed;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px;perspective:2400px;perspective-origin:800px 450px}
-#world{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:800px 800px 0}
-#world>*{position:absolute;display:block;left:0;top:0;max-width:none;transform-origin:50% 100%;backface-visibility:hidden}
+#view,#under{position:fixed;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px;perspective:2400px;perspective-origin:800px 450px}
+#world,#floor{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:800px 800px 0}
+#world>*,#floor>*{position:absolute;display:block;left:0;top:0;max-width:none;transform-origin:50% 100%;backface-visibility:hidden}
 #one{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
 #bar{position:fixed;left:8px;right:8px;bottom:8px;display:flex;gap:10px;align-items:center}
 button{font:inherit;padding:8px 14px;border-radius:20px;border:1px solid #a58d63;background:#3a3025e6;color:#efe2c0}
 input{flex:1;accent-color:#c9972f}
 </style></head><body>
-<div id="view"><div id="world"></div></div><img id="one" alt="">
+<div id="under"><div id="floor"></div></div><div id="view"><div id="world"></div></div><img id="one" alt="">
 <div id="bar"><button id="play">Play again</button><input id="time" type="range" min="0" max="15.5" step="0.02" value="0" aria-label="Scrub through the opening"></div>
 <script>
 /*ART*/
@@ -21,10 +21,12 @@ const rnd=n=>{const v=Math.sin(n*127.1)*43758.5453;return v-Math.floor(v)};
 /* the book's spine runs across the screen: a near page, a far page, and the crease between them at z=0.
    The cards are shrunk by C so that every piece stands inside the pages. */
 const F=800,P=480,BOOK_W=1640,Z=[-290,-160,-30,130,300],END=15.5,PW=1950,C=1500/PW,Y0=450-450*C;
-const el=(tag,w,h)=>{const e=document.createElement(tag);if(tag==='canvas'){e.width=w;e.height=h}e.style.width=w+'px';e.style.height=h+'px';world.append(e);return e};
+const floor=document.getElementById('floor'),under=document.getElementById('under');
+const el=(tag,w,h,into=world)=>{const e=document.createElement(tag);if(tag==='canvas'){e.width=w;e.height=h}e.style.width=w+'px';e.style.height=h+'px';into.append(e);return e};
 const pic=src=>{const i=new Image();i.src=src;return i};
 /* one page, drawn with the crease along its top edge; the far page is its mirror image */
-const sheet=()=>el('canvas',BOOK_W,P),art=pic(COVER.src),paper=pic(PAGES.src);
+/* the book is its own layer beneath the pieces, so it can stay tilted while they settle into page one */
+const sheet=()=>el('canvas',BOOK_W,P,floor),art=pic(COVER.src),paper=pic(PAGES.src);
 const pages=sheet();
 const cards=LAYERS.map((l,n)=>{const shade=el('img',PW*C,l.foot*C);shade.src=l.src;const card=el('img',PW*C,l.foot*C);card.src=l.src;card.style.transformOrigin=shade.style.transformOrigin=`50% ${l.low*C}px`;const tab=el('div',(l.r-l.l)*C,18);tab.style.background='linear-gradient(#a8916488,#e9dbb6 30%,#d3c095)';tab.style.borderRadius='0 0 7px 7px';tab.style.transformOrigin='50% 0';tab.style.boxShadow='0 2px 4px #2a1c0c77';return {...l,n,card,shade,tab}});
 const cover=sheet(),lining=sheet();
@@ -50,10 +52,11 @@ function frame(t){
  /* the eye starts high over the closed book, sinks as the scene stands up, and ends level: page one */
  const pitch=mix(mix(52,25,settle),0,flat),lift=mix(mix(-250,-120,settle),0,flat),away=mix(mix(-330,-440,settle),0,flat)-(1-land)*300;
  /* while shut the book is only the near page, so the eye centres on that */
- world.style.transform=`translate3d(0,${lift}px,${away}px) rotateX(${-pitch}deg) translateZ(${-P/2*(1-open)}px)`;
+ const place=p=>`translate3d(0,${lift}px,${away}px) rotateX(${-p}deg) translateZ(${-P/2*(1-open)}px)`;
+ world.style.transform=place(pitch);floor.style.transform=place(mix(mix(52,25,settle),18,flat));
  /* one long push in, the same for the diorama and page one behind it, so the two never slip */
  const fill=Math.max(innerWidth/PW,innerHeight/900),k=fill/Math.min(innerWidth/1600,innerHeight/900)/C,zoom=mix(.9,1,push)*mix(1,k,push);
- view.style.transform=`scale(${Math.min(innerWidth/1600,innerHeight/900)*zoom})`;one.style.transform=`scale(${zoom/k})`;
+ under.style.transform=view.style.transform=`scale(${Math.min(innerWidth/1600,innerHeight/900)*zoom})`;one.style.transform=`scale(${zoom/k})`;
  const fog=flat;
  /* the book never fades: it stays under the scene until page one spreads over it */
  at3(pages,800-BOOK_W/2,F+4-P,P,`rotateX(90deg)`);
@@ -66,7 +69,7 @@ function frame(t){
  for(const c of cards){const d=c.depth,u=cl((t-5-d*.34)/1),up=still?1:u<=0?0:spring(u),a=90*(1-up),y=mix(Y0,F-c.low*C,g),z=Z[d]*g,
    tall=(c.low-c.top)*C,room=Z[d]+P-50,fit=len=>Math.min(1,room/Math.max(1,len)),sy=fit(tall*Math.sin(a*Math.PI/180)),flatLen=mix(.6,.22,cl(up));
   c.card.style.display=c.shade.style.display=u>0||still?'':'none';at3(c.card,800-PW*C/2,y,z+c.n*.4,`rotateX(${a}deg) scaleY(${sy})`);
-  at3(c.tab,800-PW*C/2+c.l*C,F-1,z,`rotateX(90deg)`);c.tab.style.display=c.card.style.display;c.tab.style.opacity=cl(u*3)*cl(1-(flat-.6)*2.5);
+  at3(c.tab,800-PW*C/2+c.l*C,y+c.low*C-1,z,`rotateX(90deg)`);c.tab.style.display=c.card.style.display;c.tab.style.opacity=cl(u*3)*cl(1-(flat-.6)*2.5);
   /* cards further back are dimmer and cooler */
   const far=(2-Math.min(2,d))*g;c.card.style.filter=`brightness(${(1-.09*far)*(.55+.45*cl(u*1.4))}) saturate(${1-.08*far})`;
   /* its shadow on the page, thrown back and to the right, shortening as it stands */
