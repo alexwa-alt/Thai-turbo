@@ -441,7 +441,7 @@ function menu(){const met=metWords();
  sheet('menu','Menu',`<div class="rows">${r('all-places','All places','Everywhere you can go, in one list')}</div>${skyMenu()}<h3>Go to</h3><div class="rows">${r('tab','Learn','Grammar Quests, and practice of every kind','learn')}${r('tab','Tales','Picture stories to read aloud','tales')}${r('tab','My Thai',wd('Your progress, Thai symbols, friends and teacher','Your progress, Thai symbols and teacher'),'mine')}${r('book','Word book',`Every word in the game. You${gapLast()?' know':'’ve met'} ${met}`)}</div>
  <h3>Stories</h3><div class="rows">${STORIES.map(x=>`<button data-act="story-log" data-id="${x.id}"><strong>${x.title}</strong><small>${taleStatus(x)}</small></button>`).join('')}${r('quest-log','The farm story',quest()?`Quest ${S.q.q+1} of ${QUESTS.length}`:'Finished')}</div>
  <h3>My home</h3><div class="rows">${r('shop','Shop for your home',`Spend your ${coins()} coins. You own ${bought().length} of ${HOMEWARE.length}`)}</div>
- <h3>Settings</h3><div class="rows">${r('how-speak','How you speak',`With ${me().i} and ${me().end}`)}${r('sound','Sound and voices','Choose a voice and its speed')}${r('hello','Your level',S.set.lvl?`Speaking: ${LEVEL().n.toLowerCase()}. Reading: ${READS5[rdLevel()-1][0].toLowerCase()}`:'Sets how people talk to you')}${r('pace','How often you review',S.set.light?'Lighter':'Standard')}${FEATS.length&&!APP_VERSION?r('switches','Turn activities on or off',`${FEATS.filter(f=>on(f.id)).length} of ${FEATS.filter(f=>!DOWN.has(f.id)).length} on`):''}${r('backup','Back up or move your progress',wd('Copy it to another browser or device','Copy it to another phone'))}</div>
+ <h3>Settings</h3><div class="rows">${r('how-speak','How you speak',`With ${me().i} and ${me().end}`)}${r('sound','Sound and voices','Choose a voice and its speed')}${r('hello','Your level',S.set.lvl?`Speaking: ${LEVEL().n.toLowerCase()}. Reading: ${READS5[rdLevel()-1][0].toLowerCase()}`:'Sets how people talk to you')}<button data-act="tale-above" role="switch" aria-checked="${!S.set.noabove}"><strong>Thai above words in Tales</strong><small>${tlAboveNote()}</small></button>${r('pace','How often you review',S.set.light?'Lighter':'Standard')}${FEATS.length&&!APP_VERSION?r('switches','Turn activities on or off',`${FEATS.filter(f=>on(f.id)).length} of ${FEATS.filter(f=>!DOWN.has(f.id)).length} on`):''}${r('backup','Back up or move your progress',wd('Copy it to another browser or device','Copy it to another phone'))}</div>
  <h3>Privacy and safety</h3><div class="rows">${r('privacy','Privacy policy','What is kept, and where it goes')}${r('ai','Use of AI',aiWord())}${r('wipe','Delete my data','Remove your progress and recordings')}${r('credits','Credits','Fonts and code from other people')}</div>`)}
 const notesNew=()=>WORDS.filter(w=>!w.isNew&&S.sort[w.id]?.v==='new'&&!known(w.id));
 const mark=(k,p)=>{if(p)day()[p+'.'+k]=1}, did=(k,p)=>!!day()[p+'.'+k];
@@ -5686,7 +5686,7 @@ function talesPage(){const head='<h2 class="pg">Tales</h2><p class="secsub">Pict
 function tlOpen(id){const book=MORE.tales.books[id];if(!book||tl||!tlHow)return;hush();
  const d=document.createElement('dialog');d.id='tale';d.setAttribute('aria-label',book.title[2]);
  d.innerHTML=`<div class="tale-view" tabindex="-1" data-how="${tlHow}"><canvas role="img"></canvas><div class="tale-words"></div><p class="tale-wait" role="status">Mixing the paints…</p>
-  <div class="tale-bar"><button data-tale="prev" aria-label="Previous page">‹</button><button data-tale="next" aria-label="Next page">›</button><button data-tale="en">English</button><button data-tale="again">Replay page</button></div>
+  <div class="tale-bar"><button data-tale="prev" aria-label="Previous page">‹</button><button data-tale="next" aria-label="Next page">›</button><button data-tale="en">English</button><button data-tale="thai" hidden>Thai letters</button><button data-tale="again">Replay page</button></div>
   <div class="tale-left"><button class="tale-help" data-tale="help" data-act="tale-help" hidden${tlHow==='friend'?' disabled title="Switched off while you read to your friend"':''}>${tlHow==='ai'?'Read to AI':'Practise'}</button>${tlHow==='mp3'?'<button data-act="tale-rec">● Record</button>':''}</div><button class="tale-x" data-act="tale-close" aria-label="Close the story">✕</button></div>`;
  document.body.append(d);d.showModal();d.querySelector('.tale-view').focus({preventScroll:true});
  const me=tl={id,book,d},saved=keep('tales')['at_'+id]||0;
@@ -5704,6 +5704,12 @@ const tlShown=l=>tlParts(l).join('');
 const tlWho=(book,i,n)=>book.cast?.[book.who?.[i-1]?.[n]];
 const tlTag=(book,i,n)=>{const w=tlWho(book,i,n);if(!w)return '';const [name,ink,pic,x,y,r]=w;
  return `<span class="tale-who" style="color:${ink}"><i aria-hidden="true">${pic?`<img src="${book.art}${pic}.webp" alt="" style="width:${50/r}%;transform:translate(${-x*100}%,${-y*100}%)">`:'?'}</i><b>${esc(name)}</b></span>`};
+// Thai above the words: each word's Thai over its romanised form, with the symbols this reader knows picked out. The Menu can remove it altogether
+// (S.set.noabove), and a button in the book turns it off and on (S.set.talehide). With no symbol known yet, there's nothing to pick out, so neither shows
+const tlAboveCan=()=>!S.set.noabove&&reads('story')!=='only'&&Object.keys(S.gr).some(knows);
+function tlAboveMenu(b){setS('noabove',S.set.noabove?0:1);b.setAttribute('aria-checked',!S.set.noabove);b.querySelector('small').innerHTML=tlAboveNote()}
+const tlAboveNote=()=>`<b>${S.set.noabove?'Off':'On'}</b>. In stories, each word’s Thai with the symbols you know picked out`;
+Object.assign(EXTRA,{'tale-above':tlAboveMenu});
 // The same line in pieces: every second piece is a word, in the order of the line's words, so each one can be found and tapped
 function tlParts(l){const th=l[3].split(' ');let i=0;
  return l[1].split(/(\p{L}[\p{L}\p{M}-]*)/u).map((p,n,a)=>{if(n%2){const w=th[i++];return inThai(w)?w:p}
@@ -5722,6 +5728,7 @@ let tlSeedJob;const tlSeeds=art=>tlSeedJob??=new Promise((ok,no)=>{const s=docum
 /* root: the dialog. book: MORE.tales.books[id]. at: the page to open on. onPage(i): told whenever the page changes */
 function tlPlayer(root,book,at,onPage){
 const view=root.querySelector('.tale-view'),c=view.querySelector('canvas'),x=c.getContext('2d'),bar=view.querySelector('.tale-bar'),btn=n=>view.querySelector(`[data-tale="${n}"]`);
+let above=tlAboveCan()&&!S.set.talehide;
 const W=2200,H=1228,PAPER='#faf1e8',INK='#33251c',FONT='Mali, cursive',A={},still=matchMedia('(prefers-reduced-motion:reduce)').matches||!!S.set.still;
 const PIECES=['plate-morning','plate-pond','plate-road','plate-dusk','plate-evening','calf','calf-blink','calf-lie','calf-call','calf-mud','calf-walk','calf-walk2','mother-in-mud','mum-happy','mud-pool','palm','grass1','grass2','grass3','grass4','duck','frog','dog','hen','house'];
 const LINED=['calf','mother-in-mud','duck','frog','dog','hen','house','mum-happy'];
@@ -5780,7 +5787,7 @@ function go(i,how){i=Math.max(0,Math.min(PAGES.length-1,i));if(i===page&&how!=='
  if(how!=='fade-in'){page=i;entry=how;start=now()+LEAD[how];hop=act=splashAt=-9;blinkAt=(i===1?7:2);blinkUntil=0;setup(i)}
  if(how==='fade')start=now()-SETTLED;
  if(how==='splash')splashAt=now()+LEAD.splash;
- lay(i);c.setAttribute('aria-label',LINES(i).map((l,n)=>{const w=tlWho(book,i,n);return (w?w[0]+': ':'')+tlShown(l)}).join('. '));btn('prev').disabled=!i;btn('next').disabled=i===PAGES.length-1;btn('help').hidden=!i;view.dataset.page=i;onPage(i)}
+ lay(i);c.setAttribute('aria-label',LINES(i).map((l,n)=>{const w=tlWho(book,i,n);return (w?w[0]+': ':'')+tlShown(l)}).join('. '));btn('prev').disabled=!i;btn('next').disabled=i===PAGES.length-1;btn('help').hidden=!i;btn('thai').hidden=!i||!tlAboveCan();view.dataset.page=i;onPage(i)}
 
 /* ---------- drawing ---------- */
 /* a picture standing on (cx, base); lean bends the top and leaves the foot where it is */
@@ -5858,10 +5865,26 @@ function words(s,i,t){const al=appear(i,t),ls=LINES(i);s.textBaseline='alphabeti
  if(i===0){const a=al[0],font=`700 124px ${FONT}`;s.font=font;place(s,[{x:800-s.measureText(tlShown(ls[0])).width/2,top:125,h:150,a,font}]);if(!a)return;s.globalAlpha=a;s.textAlign='center';halo(s,800,230,760,210,a);s.fillStyle=INK;s.font=`700 124px ${FONT}`;s.fillText(tlShown(ls[0]),800,235);s.font=`400 40px ${FONT}`;s.fillText(ls[0][2]+' · tap to start',800,320);s.textAlign='left';s.globalAlpha=1;return}
  s.font=`600 58px ${FONT}`;const shown=ls.map(tlShown),widest=Math.max(...shown.map(l=>s.measureText(l).width)),left=PAGES[i].textX||190;
  // whoever speaks has a face beside their first line, and their own colour. The narrator has neither. A page with faces sets all its words in from them
- const who=ls.map((l,k)=>tlWho(book,i,k)),named=who.map((w,k)=>w&&w!==who[k-1]),indent=who.some(Boolean)?136:0,tx=left+indent,ys=[];let y=200;ls.forEach((l,k)=>{if(k)y+=(named[k]?named[k-1]?128:112:96)+(english?30:0);ys.push(y)});
+ const who=ls.map((l,k)=>tlWho(book,i,k)),named=who.map((w,k)=>w&&w!==who[k-1]),indent=who.some(Boolean)?136:0,tx=left+indent,ys=[];let y=above?235:200;ls.forEach((l,k)=>{if(k)y+=(above?named[k]?150:138:named[k]?named[k-1]?128:112:96)+(english?30:0);ys.push(y)});
  place(s,ys.map((y,k)=>({x:tx,top:y-60,h:84,a:al[k],font:`600 58px ${FONT}`})));
- if(al[0])halo(s,left+(widest+indent)/2,(ys[0]+y)/2-20,(widest+indent)/2+150,(y-ys[0])/2+140,al[0]);
- ls.forEach((l,k)=>{s.globalAlpha=al[k];const y=ys[k]+(1-al[k])*14;if(named[k])face(s,who[k],left+56,y-20);s.fillStyle=who[k]?.[1]||INK;s.font=`600 58px ${FONT}`;s.fillText(shown[k],tx,y);if(english){s.font=`400 34px ${FONT}`;s.fillStyle='#5b473a';s.fillText(l[2],tx,y+46)}});s.globalAlpha=1}
+ if(al[0])halo(s,left+(widest+indent)/2,(ys[0]+y)/2-(above?40:20),(widest+indent)/2+150,(y-ys[0])/2+(above?170:140),al[0]);
+ ls.forEach((l,k)=>{s.globalAlpha=al[k];const y=ys[k]+(1-al[k])*14;if(named[k])face(s,who[k],left+56,y-20);s.fillStyle=who[k]?.[1]||INK;s.font=`600 58px ${FONT}`;s.fillText(shown[k],tx,y);if(above)thaiAbove(s,l,tx,y);if(english){s.font=`400 34px ${FONT}`;s.fillStyle='#5b473a';s.fillText(l[2],tx,y+46)}});s.globalAlpha=1}
+// Each word's Thai over its romanised form. A word already shown in Thai needs none
+function thaiAbove(s,l,x0,y){const th=l[3].split(' ');let before='',j=0;
+ tlParts(l).forEach((p,m)=>{if(m%2){const w=th[j++];if(!inThai(w)){const pic=thaiPic(w);s.font=`600 58px ${FONT}`;s.drawImage(pic,x0+s.measureText(before).width+(s.measureText(p).width-pic.width)/2,y-128)}}before+=p});s.font=`600 58px ${FONT}`}
+// One word in Thai: grey, with what the reader knows in dark ink on yellow. A mark above or below a letter is judged by itself, so a known letter doesn't
+// light up an unknown mark: the dark letters are drawn without any marks, and each known mark is cut out on its own and added
+const thaiPics={};
+function thaiPic(w){if(thaiPics[w])return thaiPics[w];
+ const font=`500 50px 'Noto Sans Thai Looped'`,ch=[...w],mark=c=>/\p{M}/u.test(c),meas=make(1,1).getContext('2d');meas.font=font;const wide=t=>meas.measureText(t).width,W0=Math.ceil(wide(w))+20;
+ const sheetOf=()=>{const e=make(W0,100),g=e.getContext('2d');g.font=font;return [e,g]},[out,g]=sheetOf(),write=(g,t,col)=>{g.fillStyle=col;g.fillText(t,10,68)};
+ let bare=ch.filter(c=>!mark(c)).join('');if(!knows('ำ'))bare=bare.replaceAll('ำ','า');
+ const cols=ch.map((c,i)=>!mark(c)&&knows(c)?[10+wide(ch.slice(0,i).join('')),wide(ch.slice(0,i+1).join(''))-wide(ch.slice(0,i).join(''))]:null).filter(Boolean);
+ for(const [a,b] of cols){g.fillStyle='#ffdc6b';g.beginPath();g.roundRect(a-1,41,b+2,30,4);g.fill()}
+ write(g,w,'#8d8278');
+ for(const [a,b] of cols){g.save();g.beginPath();g.rect(a,0,b,100);g.clip();write(g,bare,'#1d1410');g.restore()}
+ ch.forEach((c,i)=>{if(!mark(c)||!knows(c))return;const [e,h]=sheetOf();write(h,ch.filter((x,k)=>k===i||!mark(x)).join(''),'#1d1410');h.globalCompositeOperation='destination-out';const plain=ch.filter(x=>!mark(x)).join('');write(h,plain,'#000');write(h,plain,'#000');g.drawImage(e,0,0)});
+ return thaiPics[w]=out}
 // a round portrait cut from one of the book's pictures, ringed in its owner's colour
 function face(s,[,ink,name,fx,fy,fr],cx,cy){const r=56,img=name&&A[name];s.save();s.beginPath();s.arc(cx,cy,r,0,7);s.fillStyle='#fffaf0';s.fill();
  if(img){const q=fr*img.width;s.clip();s.drawImage(img,fx*img.width-q,fy*img.height-q,q*2,q*2,cx-r,cy-r,r*2,r*2)}else{s.fillStyle=ink;s.font=`700 68px ${FONT}`;s.textAlign='center';s.fillText('?',cx,cy+23)}
@@ -5930,12 +5953,14 @@ btn('next').onclick=()=>{wake();forward()};
 btn('again').onclick=()=>{wake();if(page===0){go(0,'first');return}entry='first';start=now();act=hop=-9;setup(page);soundDue=true};
 btn('en').onclick=e=>{wake();english=!english;e.currentTarget.setAttribute('aria-pressed',english)};
 btn('en').setAttribute('aria-pressed',false);
+btn('thai').onclick=e=>{wake();above=!above;setS('talehide',above?0:1);e.currentTarget.setAttribute('aria-pressed',above)};
+btn('thai').setAttribute('aria-pressed',above);
 const key=e=>{if(!ready)return;if(e.key==='ArrowRight'){e.preventDefault();wake();forward()}if(e.key==='ArrowLeft'){e.preventDefault();wake();go(page-1)}};
 root.addEventListener('keydown',key);root.addEventListener('pointermove',wake);
 LEAD['fade-in']=0;
 let ready=false;
 const load=n=>new Promise((ok,no)=>{const i=new Image;i.onload=ok;i.onerror=()=>no(new Error(n));i.src=`${book.art}${n}.webp`;A[n]=i});
-const job=Promise.all([tlSeeds(book.art),...PIECES.concat(LINED.map(n=>n+'-line')).map(load)]).then(()=>Promise.all([600,700].map(w=>document.fonts.load(`${w} 58px Mali`,'aก'))).catch(()=>{}))
+const job=Promise.all([tlSeeds(book.art),...PIECES.concat(LINED.map(n=>n+'-line')).map(load)]).then(()=>Promise.all([600,700].map(w=>document.fonts.load(`${w} 58px Mali`,'aก')).concat(document.fonts.load(`500 50px 'Noto Sans Thai Looped'`,'ก'))).catch(()=>{}))
 .then(()=>{if(dead)return;ready=true;page=Math.min(at,PAGES.length-1);go(page,'first');if(still)start=now()-SETTLED;wake();view.dataset.ready=1;raf=requestAnimationFrame(frame)});
 /* everything stops and the big canvases are given back, which matters on older iPhones */
 function stop(){dead=true;cancelAnimationFrame(raf);clearInterval(beat);clearTimeout(hide);root.removeEventListener('keydown',key);root.removeEventListener('pointermove',wake);

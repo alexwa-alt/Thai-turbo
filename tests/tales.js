@@ -74,6 +74,13 @@ run(async({open,ok})=>{for(const [name,phone,dark] of [['phone',1,0],['laptop',0
  // Thai letters for a reader who can read them
  await ev(()=>{S.set.rd=5;S.set.readrom=0});const shown=await ev(()=>tlShown(MORE.tales.books['1A2'].pages[1][0]));ok(name+': a reader sees Thai, spaced as Thai is',shown==='“พี่เป็ด เห็นแม่ไหม”',shown);
  await open_();await next();await wait(phone?2500:2500);await g.shot('tales-thai-'+name);await p.click('[data-act=tale-close]');
+ // Thai above the words: nothing until a symbol is known, then a button in the book, and a switch in the Menu that takes the button away
+ await open_();await next();ok(name+': with no symbols known there is no Thai-letters button',await p.locator('[data-tale=thai]').isHidden());await p.click('[data-act=tale-close]');
+ await ev(()=>{setS('rd',1);for(const c of ['ม','า','น','ก','ี','ด','่'])S.gr[c]={ok:5,met:1}});await open_();await next();await wait(2500);await next();await wait(6000);await g.shot('tales-above-'+name);
+ const thai=p.locator('[data-tale=thai]');ok(name+': once some are, the Thai shows above the words, with a button for it',await thai.isVisible()&&await thai.getAttribute('aria-pressed')==='true');
+ await thai.evaluate(b=>b.click());ok(name+': which turns it off, and it stays off',await thai.getAttribute('aria-pressed')==='false'&&(await g.st()).set.talehide===1);await thai.evaluate(b=>b.click());await p.click('[data-act=tale-close]');
+ await ev(()=>menu());await act('tale-above');ok(name+': the Menu switches it off altogether',(await g.st()).set.noabove===1);await ev(()=>closeSheet());await open_();await next();ok(name+': and then the button is gone',await p.locator('[data-tale=thai]').isHidden());await p.click('[data-act=tale-close]');
+ await ev(()=>{setS('noabove',0)});
  // reading to a friend in the room: no Practise
  await p.click('[data-act=tale-how][data-k=friend]');await open_();await next();ok(name+': reading to a friend switches Practise off',await p.locator('[data-tale=help]').isDisabled());await p.click('[data-act=tale-close]');
  // an MP3 for a friend. The maker is served from a local copy, so nothing is fetched from outside

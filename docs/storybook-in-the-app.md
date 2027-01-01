@@ -25,6 +25,10 @@ Each story in `MORE.tales.shelf` says who it is for (`c` children, `a` adults) a
 
 A book's line is `[Thai, romanised, English, its Thai words split by spaces]`, one Thai word for each romanised word. Add meanings for any new words, and a sound-alike for every word (`MORE.tales.sounds`). New Thai needs a Thai speaker's check.
 
+## Thai above the words
+
+For a reader who knows some symbols but not yet whole words: each word's Thai sits over its romanised form, with known letters and marks picked out (`thaiAbove` and `thaiPic` in `src/77-tale-player.js`). A word the reader can fully read shows in Thai alone, as before. A button in the book turns it off and on, and Menu, Settings removes it altogether. A new story needs nothing extra, only its Thai words in each line. Leave room: the lines sit further apart while it's on.
+
 ## Showing who is speaking
 
 The owner chose **faces beside the lines** (1 January 2027) over speech bubbles, words placed by their speaker, and a moving speaker: it works the same on every page, keeps the reading order, and needs no hand-placing of text.

@@ -65,7 +65,7 @@ function talesPage(){const head='<h2 class="pg">Tales</h2><p class="secsub">Pict
 function tlOpen(id){const book=MORE.tales.books[id];if(!book||tl||!tlHow)return;hush();
  const d=document.createElement('dialog');d.id='tale';d.setAttribute('aria-label',book.title[2]);
  d.innerHTML=`<div class="tale-view" tabindex="-1" data-how="${tlHow}"><canvas role="img"></canvas><div class="tale-words"></div><p class="tale-wait" role="status">Mixing the paints…</p>
-  <div class="tale-bar"><button data-tale="prev" aria-label="Previous page">‹</button><button data-tale="next" aria-label="Next page">›</button><button data-tale="en">English</button><button data-tale="again">Replay page</button></div>
+  <div class="tale-bar"><button data-tale="prev" aria-label="Previous page">‹</button><button data-tale="next" aria-label="Next page">›</button><button data-tale="en">English</button><button data-tale="thai" hidden>Thai letters</button><button data-tale="again">Replay page</button></div>
   <div class="tale-left"><button class="tale-help" data-tale="help" data-act="tale-help" hidden${tlHow==='friend'?' disabled title="Switched off while you read to your friend"':''}>${tlHow==='ai'?'Read to AI':'Practise'}</button>${tlHow==='mp3'?'<button data-act="tale-rec">● Record</button>':''}</div><button class="tale-x" data-act="tale-close" aria-label="Close the story">✕</button></div>`;
  document.body.append(d);d.showModal();d.querySelector('.tale-view').focus({preventScroll:true});
  const me=tl={id,book,d},saved=keep('tales')['at_'+id]||0;
@@ -83,6 +83,12 @@ const tlShown=l=>tlParts(l).join('');
 const tlWho=(book,i,n)=>book.cast?.[book.who?.[i-1]?.[n]];
 const tlTag=(book,i,n)=>{const w=tlWho(book,i,n);if(!w)return '';const [name,ink,pic,x,y,r]=w;
  return `<span class="tale-who" style="color:${ink}"><i aria-hidden="true">${pic?`<img src="${book.art}${pic}.webp" alt="" style="width:${50/r}%;transform:translate(${-x*100}%,${-y*100}%)">`:'?'}</i><b>${esc(name)}</b></span>`};
+// Thai above the words: each word's Thai over its romanised form, with the symbols this reader knows picked out. The Menu can remove it altogether
+// (S.set.noabove), and a button in the book turns it off and on (S.set.talehide). With no symbol known yet, there's nothing to pick out, so neither shows
+const tlAboveCan=()=>!S.set.noabove&&reads('story')!=='only'&&Object.keys(S.gr).some(knows);
+function tlAboveMenu(b){setS('noabove',S.set.noabove?0:1);b.setAttribute('aria-checked',!S.set.noabove);b.querySelector('small').innerHTML=tlAboveNote()}
+const tlAboveNote=()=>`<b>${S.set.noabove?'Off':'On'}</b>. In stories, each word’s Thai with the symbols you know picked out`;
+Object.assign(EXTRA,{'tale-above':tlAboveMenu});
 // The same line in pieces: every second piece is a word, in the order of the line's words, so each one can be found and tapped
 function tlParts(l){const th=l[3].split(' ');let i=0;
  return l[1].split(/(\p{L}[\p{L}\p{M}-]*)/u).map((p,n,a)=>{if(n%2){const w=th[i++];return inThai(w)?w:p}
