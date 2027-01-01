@@ -5,8 +5,8 @@
 const CHILD_AFTER='pink', childKept=()=>keep('child');
 const childNear=()=>{const x=STORIES[0];return (S.st[x.id]?.e||0)>x.eps.findIndex(e=>e.id===CHILD_AFTER)}; // you've got past that part, or skipped it
 const childDue=()=>childNear()&&!childKept().met;
-// Between parts only, and never while an old part is being played again
-const childStops=()=>!!self.MORE?.tales&&childDue()&&!replay()&&!TALE()?.side&&taleP()?.s<0;
+// Between parts only (so not before the first part of a story you've just started), and never while an old part is being played again
+const childStops=()=>!!self.MORE?.tales&&childDue()&&!replay()&&!TALE()?.side&&taleP()?.s<0&&taleP().e>0;
 const childPic=near=>{const ink='stroke="#2b1c18" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"',cover=`${MORE.tales.books[MORE.tales.child.book].art}cover.webp`;
  if(near)return `<img class="ch-pic" src="${cover}" width="800" height="450" alt="The cover of her book: a buffalo calf by itself">`;
  return `<svg class="ch-pic" viewBox="0 0 420 210" role="img" aria-label="A small girl sitting on a laundry basket in the corridor, holding up a picture book"><rect width="420" height="210" fill="#eadfc4"/><path d="M0 168H420V210H0Z" fill="#b98a5a"/><path d="M0 168H420" ${ink}/><path d="M0 184H420M70 168L40 210M190 168L180 210M310 168L324 210" stroke="#8f6337" stroke-width="2"/>
