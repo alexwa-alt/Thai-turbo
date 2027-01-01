@@ -15,7 +15,7 @@ const TALKS = [
  {id:'bpui', who:'noi', title:'Haggle over fertiliser', words:['bpui','paeng','lod','kum','maled'], goal:'Get a better price, or something extra thrown in.',
   brief:'You are selling fertiliser at 300 baht a bag. You start firm and playful. You drop the price only when the learner gives a decent reason or a clever offer, and never below 220 baht. You may offer free seeds instead. The learner is the farmer buying from you.',
   open:L('ถุงละสามร้อยบาท เอากี่ถุง','tǔng lá sǎam rói bàad. ao gèe tǔng?','It’s 300 baht a bag. How many bags would you like?')},
- {id:'kwaai', who:'daeng', title:'The buffalo and the fence', words:['kwaai','rua','sohm','siadaai','naamjai','jairohn'], goal:'Agree what Uncle will do about the damage.',
+ {id:'kwaai', who:'daeng', title:'The buffalo and the fence', words:['kwaai','rua','sohm','siadaai','naamjai','c_pang'], goal:'Agree what Uncle will do about the damage.',
   brief:'Your buffalo broke the learner’s fence and ate all their vegetables. You are embarrassed and a little defensive: you say the fence was already old. You can offer to repair the fence, give eggs, or lend the buffalo for ploughing. You want to stay on good terms.',
   open:L('ขอโทษนะ ควายลุงกินผักคุณหมดเลย','kǒh-tôhd ná. kwaai lung gin pàg khun mòd loei','I’m sorry. My buffalo ate all your vegetables.')},
  {id:'shop', who:'mai', title:'Shopping for the soup', words:['prig','manaao','gam','taem','mao'], goal:'Buy chillies, limes and coriander for the noodle shop, and get something thrown in for free.',
@@ -75,11 +75,11 @@ faichaai|ไฟฉาย|fai-chǎai|torches|กระบอก|grà-bòhg
 rom|ร่ม|rôm|umbrellas|คัน|kan`.trim().split('\n').map(r=>{const [id,th,rom,en,cth,crom]=r.split('|');return [id,{id,th,rom,en,cth,crom}]}));
 const SELLS = {noi:['kai','mamuang','dtaengmoh','gluay','bplaa'],mai:['prig','manaao','gratiam','gunghaeng','pagchee'],nit:['noodles','naam','gaafae','kaaw','kai'],dtom:['yaang','baed','bprajae','alai','naam'],ploi:['pill','bandage','naagaag','bparohd','naam'],saa:['tian','tuub','puang','kohmfai','tong'],daeng:['cheuag','saai','faichaai','rom','naam']};
 const NUM=[['หนึ่ง','nùeng'],['สอง','sǒng'],['สาม','sǎam'],['สี่','sèe'],['ห้า','hâa'],['หก','hòg'],['เจ็ด','jèd'],['แปด','bpàed'],['เก้า','gâo']];
-// Steps: meet n words of a place | hunt n things in a scene | talk | order (level 1-3, n of them) | letter n symbols | water n reviews
+// Steps: loop part of a lesson (data/new-lessons-village.js) | meet n words of a place | hunt n things in a scene | talk | order (level 1-3, n of them) | letter n symbols | water n reviews
 const QUESTS = [
  {id:'fence', who:'daeng', title:'Mend the fence', coins:40, story:'You’ve just taken over Naa Dee farm, and the village temple fair is coming. First problem: a buffalo has been in your vegetables.',
   intro:L('ขอโทษนะ ควายของลุงเข้าไปในสวนของคุณ มาดูด้วยกันหน่อย','kǒh-tôhd ná. kwaai kǒhng lung kâo bpai nai sǔan kǒhng khun. maa duu dûay-gan nòi','I’m sorry, my buffalo got into your garden. Come and take a look with me.'),
-  steps:[{t:'hunt',place:'farm',n:4},{t:'talk',id:'kwaai'},{t:'letter',n:1}],
+  steps:[{t:'hunt',place:'farm',n:4},{t:'loop',id:'kwaai',part:'words',place:'farm'},{t:'loop',id:'kwaai',part:'join',place:'farm'},{t:'talk',id:'kwaai'},{t:'loop',id:'kwaai',part:'twist',place:'farm'},{t:'letter',n:1}],
   outro:L('ขอบคุณมากนะ รั้วใหม่แข็งแรงกว่าเดิมเยอะเลย','kòhb-khun mâag ná. rúa mài kǎeng-raeng gwàa doem yóe loei','Thank you so much. The new fence is far stronger than the old one.')},
  {id:'sale', who:'noi', title:'Your first sale', coins:50, story:'Auntie Nói is cooking for the fair. Sell her what she needs and she’ll introduce you at the market.',
   intro:L('อีกไม่นานจะมีงานวัดแล้วนะ ป้าต้องเตรียมของเยอะเลย ช่วยป้าหน่อยได้ไหม','ìig mâi naan jà mee ngaan-wád láew ná. bpâa dtông dtriam kǒhng yóe loei. chûay bpâa nòi dâai mái?','The temple fair is coming soon. Auntie has so much to get ready. Can you help me?'),

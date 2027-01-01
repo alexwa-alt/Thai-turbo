@@ -127,7 +127,7 @@ const loopReady=(id,lv,fast)=>{const n=esc(PEOPLE[talkOf(id).who].name),g=MORE.l
 function loopPast(){lp.l=lp.l.filter((t,i)=>i<=lp.i||!t.p);loopNext()}
 // Leaves out the words, and keeps the activity
 function loopFast(){lp.l=[loopNow(),...lp.l.slice(lp.i+1).filter(t=>t.p)];lp.i=0;lp.fast=1;loopNext()}
-const loopMark=(id,part)=>{const r=replay();if(r?.had)S.x['tale.again']={...r,did:{...r.did,[id+'.'+part]:1},t:now()};setKeep('loop.'+id,{[part]:1})};
+const loopMark=(id,part)=>{const r=replay();if(r?.had)S.x['tale.again']={...r,did:{...r.did,[id+'.'+part]:1},t:now()};setKeep('loop.'+id,{[part]:1});questLoop()};
 // Past the lesson: it counts as done, so the story doesn’t bring it back
 function loopSkip(b){const id=b.dataset.id,one=lp?.lv===1;loopMark(id,'words');loopMark(id,'join');lp=null;tellTale('loop-done',id,0);save();render();easyStart(id,0,1,one)}
 Object.assign(EXTRA,{'loop-skip':loopSkip,'loop-go':b=>loopOpen(b.dataset.id,b.dataset.part,b.dataset.then,b.dataset.on,b.dataset.asked),'loop-do':loopShown,'loop-open':loopShown,'loop-past':loopPast,'loop-fast':loopFast,'loop-said':()=>{lp.at='ask';loopPaint()},'loop-next':()=>loopNext(),'loop-had':loopHad,'loop-pick':loopPick,'loop-tap':loopTap,'loop-talk':b=>b.dataset.fast?easyStart(b.dataset.id,0,1,b.dataset.fast==='1'):startTalk(b.dataset.id)});

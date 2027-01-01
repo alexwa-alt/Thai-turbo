@@ -149,9 +149,9 @@ LOOPDO.hand={art:1,say:b=>b.q,paint(b,open,{next}){if(!b.s)HDKIND[b.h].set(b);b.
  on(b,open){if(!open)$('#hand').addEventListener('pointerdown',hdDown)}};
 // Draws the picture again, and keeps the keyboard where it was
 function hdPaint(){const b=loopNow(),box=$('#hand'),f=box.contains(document.activeElement)&&document.activeElement.dataset.id,t=document.createElement('div');t.innerHTML=hdBox(b,false);box.innerHTML=t.firstElementChild.innerHTML;if(f)(box.querySelector(`[data-act][data-id="${f}"]`)||box.querySelector('[data-act]'))?.focus({preventScroll:true})}
-// ans is what your hands said. thing: what was moved, when that's what went wrong
+// ans is what your hands said. thing: what was moved, when that's what went wrong. Then no may be keyed by where it was put
 function hdTry(ans,thing){const b=loopNow(),k=thing||ans;if(ans===1||ans===b.is){b.s.slip='';tried(!lp.miss);loopScore({...b,k:'play'},!lp.miss);return loopShown()}
- b.s.slip=k;hdPaint();const t=(b.no?.[k]??b.p?.no?.[k]??b.no?._??b.p?.no?._??(b.h==='pad'?'“Number {n},” says the machine. Nobody gets up. There’s nobody here.':'Listen again.')).replace('{n}',b.s.n);hdTell(esc(t));$('#body .hd-note').classList.add('note');lp.miss++;if(!loopEar(b))loopFace(b.who,'puzzled');say(b.q.th)}
+ b.s.slip=k;hdPaint();const t=(b.no?.[thing&&b.s.at[thing]]??b.no?.[k]??b.p?.no?.[k]??b.no?._??b.p?.no?._??(b.h==='pad'?'“Number {n},” says the machine. Nobody gets up. There’s nobody here.':'Listen again.')).replace('{n}',b.s.n);hdTell(esc(t));$('#body .hd-note').classList.add('note');lp.miss++;if(!loopEar(b))loopFace(b.who,'puzzled');say(b.q.th)}
 
 /* fingers and the mouse */
 // The listeners for moving are on the window: the thing under the finger may be drawn again before it's let go

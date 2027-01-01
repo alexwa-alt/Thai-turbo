@@ -100,7 +100,7 @@ Suggestions only, and not checked by a Thai speaker.
 | 57 | immig | One more document |  | ต่อวีซ่า dtòh-wee-sâa · ใบอนุญาตทำงาน bai-à-nú-yâad-tam-ngaan | นวด nûad · ไหล่ lài · เบา bao · แรง raeng · พร้อม próhm · ยื่น yûen | เซ็น sen |
 | 58 | mango | Mangoes for Auntie | สุก sùg · ดิบ dìb · กี่ gèe | ตะกร้า dtà-grâa · ชั่ง châng | นวด nûad · ไหล่ lài · เบา bao · ออกกำลังกาย òhg-gam-lang-gaai · อิ่ม ìm · กลิ่น glìn | แพง paeng |
 | 59 | bpui | Haggle over fertiliser | คุ้ม kúm · เมล็ด má-léd | ปุ๋ย bpǔi | สุก sùg · ดิบ dìb · กี่ gèe · แรง raeng · แอบ àeb · ตัวอย่าง dtua-yàang | ถุง tǔng · เล็ก lég |
-| 60 | kwaai | The buffalo and the fence | รั้ว rúa | ใจร้อน jai-róhn · พัง pang | คุ้ม kúm · เมล็ด má-léd · ดิบ dìb · กี่ gèe · คบ kób · ต้นทุน dtôn-tun | ควาย kwaai |
+| 60 | kwaai | The buffalo and the fence | รั้ว rúa | พัง pang | คุ้ม kúm · เมล็ด má-léd · ดิบ dìb · กี่ gèe | ควาย kwaai |
 | 61 | shop | Shopping for the soup | พริก príg · กำ gam · แถม tǎem · เหมา mǎo · ด้วย dûay |  | รั้ว rúa · คุ้ม kúm · เมล็ด má-léd · สุก sùg · โอน ohn · ลูกค้า lûug-káa |  |
 | 62 | soup | Something is wrong with the soup | พอ poh | กลมกล่อม glom-glòhm · เลี่ยน lîan · สับ sàb | พริก príg · กำ gam · แถม tǎem · เหมา mǎo · รสชาติ ród-châad · เจ้าของ jâo-kǒhng |  |
 | 63 | truck | The truck that won’t start | ดับ dàb · เสีย sǐa · เปลี่ยน bplìan | แบต bàed · อะไหล่ à-lài | พอ poh · พริก príg · กำ gam · แถม tǎem · แบบ bàeb · ตรง dtrong | เมื่อวาน mûea-waan |
