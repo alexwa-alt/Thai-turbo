@@ -46,6 +46,14 @@ Tell the owner in the delivery which pieces were retried, how many times, and wh
 
 `story-assets/` holds reusable pictures tagged by style (see its README). Reuse costs nothing. Never take one from another family, and check even a same-family picture against the story's anchor. When a set is reused, use its `_reference.jpg` as the style reference for new props, so they match it. A new look gets a new set folder and catalogue entry.
 
+## Jointed puppets (paper theatre)
+
+One character per parts sheet: each limb, head and body separate on flat magenta, on a grid, no pins drawn, all bare skin the same colour. Test one puppet moving before ordering the rest. Details are in the [paper theatre guide](../../../docs/stories/paper-theatre-guide.md#pictures). The cheap models did this well: 2B2 needed 19 pictures, about US$1.30, with one sheet redone.
+
+## Keep what you pay for
+
+Save every source picture as WebP in `story-assets/<set>/_sheets/` and add the cut pieces to the catalogue. `T-papercard` is the example.
+
 ## One picture per moving thing
 
 Gemini returns flat pictures, never layers.

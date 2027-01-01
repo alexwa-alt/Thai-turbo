@@ -113,3 +113,10 @@ Check with (`full` as a fourth word saves each moment at full size too):
 ## With painted artwork
 
 These demos are drawn entirely in code, to prove movement and atmosphere. For a finished book, the plan is Gemini pictures (see pictures.md) with this light, water and particle work over them, each moving part a separate picture. That combination has not been tried yet: build one page and get the owner's verdict first.
+
+## What worked in 2B2 (paper theatre)
+
+- Darken the story page by page, so that lightning, a lamp and gold light have something to stand against.
+- Let the character’s own object carry the wonder: her crystal makes the lightning, ends the night and lights the curtain call. This replaced generic confetti.
+- A held glow with an occasional strong pulse reads better than constant sparkle.
+- Go through black between two places built differently, rather than sliding one across to the other.

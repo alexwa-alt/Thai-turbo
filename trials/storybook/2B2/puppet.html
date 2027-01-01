@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mekhala's pins: a puppet test</title>
+<meta name="claude:search" content="A paper theatre puppet of Mekhala, a Thai goddess holding a crystal, made of pieces joined by split pins. Drag her limbs and let them swing, watch her dance in small stop-motion steps, or take her apart to see the pieces.">
+<style>
+html,body{margin:0;height:100%;background:#2b241c;color:#efe2c0;font:16px/1.4 system-ui,sans-serif}
+body{display:flex;flex-direction:column;align-items:center}
+canvas{flex:1;min-height:0;width:100%;touch-action:none;cursor:grab}
+p{margin:6px 12px;text-align:center}
+.b{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;padding:8px 16px;border-radius:20px;border:1px solid #a58d63;background:#3a3025;color:#efe2c0}
+button[aria-pressed=true]{background:#b69a5e;color:#29251e}
+</style></head><body>
+<p>Drag an arm, leg or head, then let go. Flick the crystal hard for lightning.</p>
+<canvas id="c"></canvas>
+<div class="b"><button id="dance" aria-pressed="true">Dancing</button><button id="pins" aria-pressed="true">Pins</button><button id="apart" aria-pressed="false">Take her apart</button></div>
+<script src="pieces.js"></script>
+<script>
+const W=900,H=1200,cv=document.getElementById('c'),X=cv.getContext('2d');
+const K=SHEET_W/2000,D=(x,y)=>[x*K,y*K];          // points below are measured on the sheet shown 2000 wide
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* name, parent, pivot on the sheet, where that pin sits in the finished puppet, size, then either a fixed turn or [tip on sheet, tip in the puppet] */
+const RIG=[
+ ['hips',null,[1210,200],[455,600],.74,0],
+ ['torso','hips',[775,470],[450,592],.72,0],
+ ['head','torso',[356,472],[447,372],.72,.02],
+ ['upperA','torso',[342,665],[352,437],.72,null,[342,862],[305,567]],
+ ['foreA','upperA',[780,630],[305,567],.68,null,[740,905],[132,645]],
+ ['upperB','torso',[1222,668],[516,431],.72,null,[1222,862],[623,503]],
+ ['foreB','upperB',[1648,598],[623,503],.68,null,[1655,885],[728,340]],
+ ['thighA','hips',[342,1085],[398,668],.74,null,[342,1320],[415,865]],
+ ['shinA','thighA',[762,1090],[415,865],.74,null,[762,1330],[345,1060]],
+ ['thighB','hips',[1220,1085],[478,668],.74,null,[1220,1320],[535,852]],
+ ['shinB','thighB',[1645,1090],[535,852],.74,null,[1645,1330],[552,1060]]];
+const ORDER=['hips','thighB','shinB','thighA','shinA','sash','head','torso','upperA','foreA','upperB','foreB'];
+const P={},img={};
+for(const [n,parent,pv,at,s,turn,tip,to] of RIG){
+ const rot=turn??Math.atan2(to[1]-at[1],to[0]-at[0])-Math.atan2(tip[1]-pv[1],tip[0]-pv[0]);
+ const pc=PIECES[n];P[n]={n,parent,s,rot,pivot:[pv[0]*K-pc.x,pv[1]*K-pc.y],at,a:0,v:0,goal:0,home:at};
+}
+const base=(at,rot,s)=>new DOMMatrix().translate(at[0],at[1]).rotate(rot*180/Math.PI).scale(s);
+for(const p of Object.values(P)){ if(!p.parent)continue; const q=P[p.parent],m=base(q.at,q.rot,q.s).translate(-q.pivot[0],-q.pivot[1]).inverse();
+ const l=m.transformPoint({x:p.at[0],y:p.at[1]});p.joint=[l.x,l.y];p.rel=p.rot-q.rot;p.srel=p.s/q.s; }
+/* posed steps: each pose is a turn (degrees) away from rest for each joint */
+const POSES=[
+ {},
+ {head:-6,torso:-4,upperB:-28,foreB:-22,upperA:24,foreA:30,thighB:-14,shinB:22},
+ {head:5,torso:5,upperB:14,foreB:10,upperA:-22,foreA:-30,thighA:12,shinA:-10},
+ {head:8,torso:8,upperB:38,foreB:34,upperA:40,foreA:-12,thighA:-10,shinA:24,thighB:-6,shinB:8},
+ {head:-4,torso:-7,upperB:-14,foreB:18,upperA:-36,foreA:18,thighB:10}];
+let dancing=!still,showPins=true,apart=0,apartGoal=0,pose=0,poseT=0,from={},step=0,flash=0,lastFlash=-9,drag=null,T=0;
+const rad=d=>(d||0)*Math.PI/180;
+const LIM={head:.5,torso:.35,upperA:2.6,upperB:2.6,foreA:2.2,foreB:2.2,thighA:1.1,thighB:1.1,shinA:1.4,shinB:1.4,hips:.25};
+/* The joint angle is goal (the posed step) plus a (the loose swing on the pin). */
+function tick(dt){
+ T+=dt;flash=Math.max(0,flash-dt*1.6);apart+=(apartGoal-apart)*Math.min(1,dt*5);
+ if(dancing&&!apartGoal){poseT+=dt;
+  if(poseT>1.9){poseT=0;pose=(pose+1)%POSES.length;step=0;from={};for(const p of Object.values(P))from[p.n]=p.goal}
+  const s=Math.min(4,Math.floor(poseT/.11));
+  if(s>step&&Object.keys(from).length){step=s;for(const p of Object.values(P)){if(drag&&drag.p===p)continue;const to=rad(POSES[pose][p.n]);p.goal=from[p.n]+(to-from[p.n])*s/4;
+     if(s===4){const d=to-from[p.n];p.v+=d*1.9}}}}
+ for(const p of Object.values(P)){ if(drag&&drag.p===p)continue;
+  p.v+=(-70*p.a-4.2*p.v)*dt;p.a+=p.v*dt;p.a=Math.max(-3,Math.min(3,p.a));}
+}
+function matrices(){const M={};for(const [n] of RIG){const p=P[n];
+  if(!p.parent)M[n]=new DOMMatrix().translate(p.at[0],p.at[1]).rotate((p.rot+p.goal+p.a)*180/Math.PI).scale(p.s).translate(-p.pivot[0],-p.pivot[1]);
+  else M[n]=M[p.parent].translate(p.joint[0],p.joint[1]).rotate((p.rel+p.goal+p.a)*180/Math.PI).scale(p.srel).translate(-p.pivot[0],-p.pivot[1]);}
+ if(apart>.001)for(const [n] of RIG){const p=P[n],dx=(p.at[0]-440)*.55*apart,dy=(p.at[1]-640)*.28*apart;M[n]=new DOMMatrix().translate(450,640).scale(1-.14*apart).translate(-450,-640).translate(dx,dy).multiply(M[n]);}
+ return M}
+const back=document.createElement('canvas');back.width=W;back.height=H;
+(()=>{const g=back.getContext('2d');let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const gr=g.createRadialGradient(420,480,80,450,600,850);gr.addColorStop(0,'#e4d2a4');gr.addColorStop(1,'#a58d63');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ for(let i=0;i<5200;i++){g.fillStyle=r()<.5?'rgba(112,75,50,.09)':'rgba(255,245,215,.12)';g.fillRect(r()*W,r()*H,1+r()*3,1+r()*2)}
+ for(let i=0;i<26;i++){const x=r()*W,y=r()*H,s=30+r()*110,q=g.createRadialGradient(x,y,0,x,y,s);q.addColorStop(0,'rgba(112,75,50,.10)');q.addColorStop(1,'rgba(112,75,50,0)');g.fillStyle=q;g.fillRect(x-s,y-s,2*s,2*s)}
+ g.fillStyle='#d6c292';g.shadowColor='rgba(41,37,30,.45)';g.shadowBlur=14;g.shadowOffsetX=8;g.shadowOffsetY=10;
+ for(const [x,y,s] of [[380,1148,1.35],[150,190,.7],[770,760,.8]]){g.beginPath();for(const [dx,dy,rr] of [[-90,10,42],[-35,-12,62],[35,-4,56],[92,14,38]]){g.moveTo(x+dx*s+rr*s,y+dy*s);g.arc(x+dx*s,y+dy*s,rr*s,0,7)}g.rect(x-100*s,y+5*s,200*s,46*s);g.fill()}
+})();
+let view={s:1,x:0,y:0};
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=r.width*d;cv.height=r.height*d;view.s=Math.min(cv.width/W,cv.height/H);view.x=(cv.width-W*view.s)/2;view.y=(cv.height-H*view.s)/2}
+function drawPiece(m,n){X.save();const t=new DOMMatrix().translate(view.x,view.y).scale(view.s).multiply(m);X.setTransform(t);
+ X.shadowColor='rgba(41,37,30,.42)';X.shadowBlur=7*view.s;X.shadowOffsetX=6*view.s;X.shadowOffsetY=8*view.s;X.drawImage(img[n],0,0);X.restore()}
+function sash(m){const pc=PIECES.hips,pts=[[1095,150],[1330,150],[1310,235],[1300,300],[1300,495],[1195,495],[1200,300],[1180,235],[1095,230]];
+ X.save();X.setTransform(new DOMMatrix().translate(view.x,view.y).scale(view.s).multiply(m));X.beginPath();pts.forEach(([x,y],i)=>X[i?'lineTo':'moveTo'](x*K-pc.x,y*K-pc.y));X.clip();X.drawImage(img.hips,0,0);X.restore()}
+/* the torso's neck stub is cut off, so the head's own neck tucks in behind the collar */
+function body(m){const pc=PIECES.torso,X0=600,X1=950;X.save();X.setTransform(new DOMMatrix().translate(view.x,view.y).scale(view.s).multiply(m));X.beginPath();
+ [[X0,225],[735,225],[745,208],[810,208],[820,225],[X1,225],[X1,520],[X0,520]].forEach(([x,y],i)=>X[i?'lineTo':'moveTo'](x*K-pc.x,y*K-pc.y));X.clip();
+ X.shadowColor='rgba(41,37,30,.42)';X.shadowBlur=7*view.s;X.shadowOffsetX=6*view.s;X.shadowOffsetY=8*view.s;X.drawImage(img.torso,0,0);X.restore()}
+function pin(m,p){const q=m.transformPoint({x:p.pivot[0],y:p.pivot[1]});X.save();X.setTransform(view.s,0,0,view.s,view.x,view.y);
+ X.shadowColor='rgba(41,37,30,.6)';X.shadowBlur=3*view.s;X.shadowOffsetX=2*view.s;X.shadowOffsetY=3*view.s;X.drawImage(img.pin,q.x-11,q.y-11,22,22);X.restore()}
+const PINNED={shinB:['thighB','shinB'],shinA:['thighA','shinA'],sash:['hips'],torso:['head'],foreA:['upperA','foreA'],foreB:['upperB','foreB']};
+function draw(){X.setTransform(1,0,0,1,0,0);X.fillStyle='#2b241c';X.fillRect(0,0,cv.width,cv.height);X.setTransform(view.s,0,0,view.s,view.x,view.y);X.drawImage(back,0,0);
+ const M=matrices();
+ for(const n of ORDER){ if(n==='sash')sash(M.hips);else if(n==='torso')body(M.torso);else drawPiece(M[n],n); if(showPins&&PINNED[n])PINNED[n].forEach(k=>pin(M[k],P[k])); }
+ if(flash>0){const q=M.foreB.transformPoint({x:1655*K-PIECES.foreB.x,y:885*K-PIECES.foreB.y}),a=Math.min(1,flash);X.setTransform(view.s,0,0,view.s,view.x,view.y);X.globalCompositeOperation='screen';
+  const g=X.createRadialGradient(q.x,q.y,0,q.x,q.y,700);g.addColorStop(0,`rgba(255,252,225,${a})`);g.addColorStop(.15,`rgba(255,236,170,${.7*a})`);g.addColorStop(1,'rgba(255,236,170,0)');X.fillStyle=g;X.fillRect(0,0,W,H);X.globalCompositeOperation='source-over'}
+}
+/* touch: pick the topmost piece under the finger and turn it about its pin */
+const probe=document.createElement('canvas').getContext('2d',{willReadFrequently:true}),alpha={};
+function hit(x,y){const M=matrices();for(let i=ORDER.length-1;i>=0;i--){const n=ORDER[i];if(n==='sash'||n==='hips')continue;const l=M[n].inverse().transformPoint({x,y}),a=alpha[n];
+  if(l.x<0||l.y<0||l.x>=a.width||l.y>=a.height)continue;
+  for(const [dx,dy] of [[0,0],[18,0],[-18,0],[0,18],[0,-18]]){const u=Math.round(l.x+dx),v=Math.round(l.y+dy);if(u>=0&&v>=0&&u<a.width&&v<a.height&&a.data[(v*a.width+u)*4+3]>80)return {n,M}}}
+ return null}
+const world=e=>{const r=cv.getBoundingClientRect(),d=cv.width/r.width;return [((e.clientX-r.left)*d-view.x)/view.s,((e.clientY-r.top)*d-view.y)/view.s]};
+const ang=(p,M,x,y)=>{const q=M[p.n].transformPoint({x:p.pivot[0],y:p.pivot[1]});return Math.atan2(y-q.y,x-q.x)};
+cv.addEventListener('pointerdown',e=>{if(apartGoal)return;const [x,y]=world(e),h=hit(x,y);if(!h)return;const p=P[h.n];cv.setPointerCapture(e.pointerId);drag={p,M:h.M,last:ang(p,h.M,x,y),t:performance.now()};p.v=0});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const [x,y]=world(e),p=drag.p,a=ang(p,drag.M,x,y),now=performance.now();let d=a-drag.last;d=Math.atan2(Math.sin(d),Math.cos(d));
+ const lim=LIM[p.n],na=Math.max(-lim,Math.min(lim,p.a+d)),dt=Math.max(.008,(now-drag.t)/1000);p.v=p.v*.4+.6*(na-p.a)/dt;p.a=na;drag.last=a;drag.t=now;
+ if(p.n==='foreB'||p.n==='upperB')if(Math.abs(p.v)>7&&T-lastFlash>1.5){flash=still?0:1.1;lastFlash=T}});
+const drop=()=>{if(!drag)return;if(performance.now()-drag.t>90)drag.p.v=0;drag.p.v=Math.max(-18,Math.min(18,drag.p.v));drag=null};
+cv.addEventListener('pointerup',drop);cv.addEventListener('pointercancel',drop);
+const btn=(id,f)=>document.getElementById(id).addEventListener('click',e=>e.target.setAttribute('aria-pressed',f()));
+btn('dance',()=>{dancing=!dancing;if(!dancing)for(const p of Object.values(P)){p.a+=p.goal;p.goal=0}return dancing});
+btn('pins',()=>showPins=!showPins);
+btn('apart',()=>{apartGoal=apartGoal?0:1;if(apartGoal)for(const p of Object.values(P)){p.goal=0;p.a=0;p.v=0;from={}}return !!apartGoal});
+document.getElementById('dance').setAttribute('aria-pressed',dancing);
+Promise.all(Object.entries(PIECES).map(([n,pc])=>new Promise(ok=>{const i=new Image();i.onload=()=>{img[n]=i;probe.canvas.width=i.width;probe.canvas.height=i.height;probe.drawImage(i,0,0);alpha[n]=probe.getImageData(0,0,i.width,i.height);ok()};i.src=pc.src}))).then(()=>{
+ size();addEventListener('resize',size);let last=performance.now();
+ const loop=now=>{tick(Math.min(.033,(now-last)/1000));last=now;draw();requestAnimationFrame(loop)};requestAnimationFrame(loop);window.ready=true;});
+window.setPose=i=>{dancing=false;for(const p of Object.values(P)){p.goal=rad(POSES[i][p.n]);p.a=0;p.v=0}};
+window.P=P;
+</script></body></html>

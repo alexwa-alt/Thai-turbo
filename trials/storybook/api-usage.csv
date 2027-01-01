@@ -56,3 +56,34 @@ time_utc,piece,model,aspect,size,reference_images,prompt_characters,input_tokens
 2027-01-01T10:46:56Z,sheet-lite,gemini-3.1-flash-lite-image,16:9,1K,1,640,1263,1120,313,,image (GEMINI_API_KEY3),3
 2027-01-01T10:47:07Z,sheet-nb3,gemini-nano-banana-3,16:9,2K,1,640,1263,1680,0,1277,image (GEMINI_API_KEY3),13
 2027-01-01T10:47:10Z,plate-nb3,gemini-nano-banana-3,16:9,2K,1,822,1303,1680,0,2403,image (GEMINI_API_KEY3),23
+2027-01-01T11:12:27Z,w8x1,gemini-nano-banana-3,8:1,2K,0,686,,,,,error 402 (GEMINI_API_KEY1),0
+2027-01-01T11:12:28Z,w8x1,gemini-nano-banana-3,8:1,2K,0,686,,,,,error 429 (GEMINI_API_KEY2),0
+2027-01-01T11:12:41Z,w8x1,gemini-nano-banana-3,8:1,2K,0,686,145,1680,0,1411,image (GEMINI_API_KEY3),13
+2027-01-01T11:12:42Z,w4x1,gemini-nano-banana-3,4:1,2K,0,686,,,,,error 402 (GEMINI_API_KEY1),0
+2027-01-01T11:12:42Z,w4x1,gemini-nano-banana-3,4:1,2K,0,686,,,,,error 429 (GEMINI_API_KEY2),0
+2027-01-01T11:12:53Z,w4x1,gemini-nano-banana-3,4:1,2K,0,686,145,1680,0,836,image (GEMINI_API_KEY3),11
+2027-01-01T11:18:10Z,2B2-ramasun,gemini-nano-banana-2.1,3:4,1K,0,2553,,,,,error 402 (GEMINI_API_KEY1),0
+2027-01-01T11:18:10Z,2B2-mekhala,gemini-nano-banana-2.1,3:4,1K,0,2556,,,,,error 402 (GEMINI_API_KEY1),1
+2027-01-01T11:18:10Z,2B2-ramasun,gemini-nano-banana-2.1,3:4,1K,0,2553,,,,,error 429 (GEMINI_API_KEY2),0
+2027-01-01T11:18:10Z,2B2-mekhala,gemini-nano-banana-2.1,3:4,1K,0,2556,,,,,error 429 (GEMINI_API_KEY2),0
+2027-01-01T11:18:22Z,2B2-mekhala,gemini-nano-banana-2.1,3:4,1K,0,2556,587,1120,415,1034,image (GEMINI_API_KEY3),12
+2027-01-01T11:18:27Z,2B2-ramasun,gemini-nano-banana-2.1,3:4,1K,0,2553,592,1120,649,1517,image (GEMINI_API_KEY3),17
+2027-01-01T11:18:49Z,2B2-scene,gemini-nano-banana-3,16:9,2K,2,1539,,,,,error 402 (GEMINI_API_KEY1),0
+2027-01-01T11:18:49Z,2B2-scene,gemini-nano-banana-3,16:9,2K,2,1539,,,,,error 429 (GEMINI_API_KEY2),0
+2027-01-01T11:19:04Z,2B2-scene,gemini-nano-banana-3,16:9,2K,2,1539,2573,1680,0,1605,image (GEMINI_API_KEY3),15
+2027-01-01T11:23:33Z,2B2-mekhala-parts,gemini-nano-banana-3,4:3,2K,1,1878,,,,,error 402 (GEMINI_API_KEY1),0
+2027-01-01T11:23:33Z,2B2-mekhala-parts,gemini-nano-banana-3,4:3,2K,1,1878,,,,,error 429 (GEMINI_API_KEY2),0
+2027-01-01T11:23:45Z,2B2-mekhala-parts,gemini-nano-banana-3,4:3,2K,1,1878,1592,1680,0,919,image (GEMINI_API_KEY3),12
+2027-01-01T11:29:31Z,2B2-frame-parts,gemini-nano-banana-3,3:2,2K,1,1611,1490,1680,0,755,image (GEMINI_API_KEY3),13
+2027-01-01T11:29:31Z,2B2-sea-props,gemini-nano-banana-3,16:9,2K,1,1141,1369,1680,0,791,image (GEMINI_API_KEY3),13
+2027-01-01T11:29:33Z,2B2-strip-sky,gemini-nano-banana-3,4:1,2K,1,976,1321,1680,0,1013,image (GEMINI_API_KEY3),15
+2027-01-01T11:29:33Z,2B2-village-props,gemini-nano-banana-3,16:9,2K,1,1199,1381,1680,0,1340,image (GEMINI_API_KEY3),15
+2027-01-01T11:29:41Z,2B2-strip-sea,gemini-nano-banana-3,8:1,2K,1,979,1322,1680,0,1867,image (GEMINI_API_KEY3),24
+2027-01-01T11:29:47Z,2B2-theatre,gemini-nano-banana-3,16:9,2K,1,1034,1340,1680,0,3140,image (GEMINI_API_KEY3),29
+2027-01-01T11:53:33Z,2B2-ramasun-parts,gemini-nano-banana-3,4:3,2K,1,1736,1522,1680,0,3207,image (GEMINI_API_KEY3),26
+2027-01-01T11:53:34Z,2B2-farmer-parts,gemini-nano-banana-3,3:2,2K,1,1500,1464,1680,0,2777,image (GEMINI_API_KEY3),27
+2027-01-01T11:54:29Z,2B2-ramasun-parts2,gemini-nano-banana-3,4:3,2K,1,1878,1555,1680,0,3909,image (GEMINI_API_KEY3),35
+2027-01-01T12:46:01Z,2B2-box-parts,gemini-nano-banana-3,16:9,2K,1,1838,1513,1680,0,765,image (GEMINI_API_KEY3),13
+2027-01-01T12:46:14Z,2B2-rice-parts,gemini-nano-banana-3,16:9,2K,1,1329,1410,1680,0,2618,image (GEMINI_API_KEY3),26
+2027-01-01T13:01:09Z,2B2-box-scroll,gemini-nano-banana-3,16:9,2K,1,869,1311,1680,0,1530,image (GEMINI_API_KEY3),14
+2027-01-01T13:25:13Z,2B2-book-parts,gemini-nano-banana-3,16:9,2K,1,1854,1517,1680,0,2734,image (GEMINI_API_KEY3),26

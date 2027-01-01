@@ -1,0 +1,7 @@
+Make a prop sheet of eight separate cut card scenery pieces for a Thai seashore.
+
+LAYOUT: a grid of 4 columns by 2 rows, one object per cell. Top row: a tall curled wave; a low rolling wave; a burst of foam spray; a tall rock outcrop. Bottom row: a small rock; a wooden boat with a rust-red sail; a leaning coconut palm; a low shore shrub. Background is perfectly flat solid magenta #FF00FF edge to edge, with no shadows on it. Pieces are widely spaced, completely separate, never touching or overlapping, all uncropped.
+
+ART STYLE (match the attached reference scene exactly): a photograph of real handcrafted miniature paper theatre; individually hand-cut painted card pieces with irregular edges showing their thickness; aged parchment and painted card with visible grain, scratches and stains; bold irregular charcoal outlines; muted earthy palette (ochre, parchment, burnt umber, olive, oxidised rust, charcoal, slate blue); soft warm light from one side; flat frontal view.
+
+DO NOT INCLUDE: photorealism; smooth vector art; glossy digital painting or 3D rendering; cartoon or anime style; vivid colours; text, lettering or watermarks.

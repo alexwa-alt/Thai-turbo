@@ -1,0 +1,5 @@
+Make one BLANK paper object that will hold lines of text in a paper theatre.
+
+OBJECT: a horizontal scroll of pale blue-white cloud paper, about three times as wide as it is tall, rolled up at its left and right ends around wooden rods. One small curled cut-paper cloud is glued ON EACH ROLLED END only. The whole flat middle between the two rolls is completely plain pale paper, with straight-ish top and bottom edges: no clouds, no patterns, no marks and no writing anywhere on the flat middle or along its top and bottom edges. Centred, filling most of the picture width, uncropped. Background is perfectly flat solid magenta #FF00FF edge to edge, with no shadow on it.
+
+ART STYLE (match the attached scroll): hand-cut painted card, irregular edges showing thickness, visible grain, bold irregular charcoal outlines, soft warm light from one side, flat frontal view.

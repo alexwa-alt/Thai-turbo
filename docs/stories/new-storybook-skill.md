@@ -7,7 +7,7 @@ A skill is a set of saved instructions that Claude follows for one kind of job. 
 ## Contents
 
 - [Make a new storybook](#make-a-new-storybook) (`SKILL.md`)
-- [Lessons from building 1A2](#lessons-from-building-1a2) (`lessons.md`)
+- [Lessons from building tales](#lessons-from-building-tales) (`lessons.md`)
 - [Making the pictures](#making-the-pictures) (`pictures.md`)
 - [Movement and transitions](#movement-and-transitions) (`motion.md`)
 - [Motion catalogue](#motion-catalogue) (`motion-catalogue.md`)
@@ -18,6 +18,8 @@ A skill is a set of saved instructions that Claude follows for one kind of job. 
 
 ## Make a new storybook
 
+For paper theatre, read [docs/stories/paper-theatre-guide.md](paper-theatre-guide.md) as well. Every tale: start with "How to make an effective tale" in [lessons.md](#lessons-from-building-tales).
+
 The standard to match is story 1A2, "Little buffalo looks for Mum" (`trials/storybook/play.html`), which the owner called perfect. Match its **quality**, not its look: every story should feel like its own book.
 
 ### Read first
@@ -25,7 +27,7 @@ The standard to match is story 1A2, "Little buffalo looks for Mum" (`trials/stor
 1. `docs/stories/story-briefs.md`: the story and the writing rules. Its META section binds.
 2. `docs/stories/story-register.md`: the styles, transitions and devices already used.
 3. `story-assets/README.md`: the shared picture library and its rules.
-4. [lessons.md](#lessons-from-building-1a2): what has worked and what has failed with this owner and these tools.
+4. [lessons.md](#lessons-from-building-tales): what has worked and what has failed with this owner and these tools.
 5. [pictures.md](#making-the-pictures) before making any picture; [motion.md](#movement-and-transitions) and [wonder.md](#making-a-transition-wondrous) before writing any animation.
 6. `docs/stories/storybook-in-the-app.md` when the story is going into the game: who is speaking, the warm-up and where each part lives.
 7. The art document, fresh each time because the owner keeps improving it: https://claude.ai/artifact/Hw1ENWq9jAJUhJ3TCd7599 (ask for the link if it will not open).
@@ -49,14 +51,14 @@ Asked only for a transition or animation demo? These stages do not apply: see th
 
 Each stage ends with the owner's yes before the next starts. Small, visible steps are what worked.
 
-1. **Ask.** Which story (or propose one from the register), and anything the brief leaves open: page count, sound, anything special.
-2. **Design.** Propose, in a short table: the look as feature codes (`W -W6 TK2`), a palette, the signature transition, how pages and characters arrive, and one device that belongs to this story's plot. Run `python3 story-assets/assets.py find <family>` and say which library pictures could be reused. Check each against the register: the look differs from every story sharing its family (W, M, P, N, T) in at least the sub-style, palette and composition; the signature transition and arrival are new. Say what you are borrowing and from where, and open the reference pictures before claiming a likeness.
-3. **Words.** Page by page: romanised Thai (SPELLING in `game/words.js`), Thai script, English, who says it (one speaker a line; the narrator is blank), and what the picture shows. Tier controls vocabulary and grammar. Flag every line as unchecked until a Thai speaker has read it.
+1. **Ask.** Which story (or propose one from the register), and anything the brief leaves open: page count, sound, anything special. Ask which phone and app it will be read in.
+2. **Design.** Propose, in a short table: the look as feature codes (`W -W6 TK2`), a palette, the signature transition, how pages and characters arrive, and one device that belongs to this story's plot. Run `python3 story-assets/assets.py find <family>` and say which library pictures could be reused. Include a short storyboard of the opening and ending. Check each against the register: the look differs from every story sharing its family (W, M, P, N, T) in at least the sub-style, palette and composition; the signature transition and arrival are new. Say what you are borrowing and from where, and open the reference pictures before claiming a likeness.
+3. **Words.** Page by page: romanised Thai (SPELLING in `game/words.js`), Thai script, English, who says it (one speaker a line; the narrator is blank), and what the picture shows. Tier controls vocabulary and grammar: reuse a small set of words and patterns, and count the words used only once. Check each speaker’s gender and particles. Flag every line as unchecked until a Thai speaker has read it.
 4. **Anchors.** Generate only the main characters (each needs a clear face, for the portrait beside its lines) and one full scene, with the models in [pictures.md](#which-model). Offer two options if the style is unproven. Once approved, do not restyle it.
 5. **Cost.** List every picture. **Search the library first** (`assets.py find <family> <word> --sheet …`), compare candidates side by side with the approved anchor, and never cross families. Mark reused and new, and give a price for the new ones before generating. Retries under [pictures.md](#when-a-picture-underwhelms) are already approved: allow about a quarter extra for them.
 6. **One page.** Build page 1 with its arrival, idle movement and signature transition, to the standard in wonder.md. Publish it. Tune until the owner is happy: this is the standard for the rest.
 7. **The book.** Generate the rest, check each on a contact sheet, build all pages and transitions.
-8. **Check.** Screenshot every page and the middle of every transition, at 844×390, and the last page with the card that ends the story (see The ending). Look at them all.
+8. **Check.** Screenshot every page, line and the middle of every transition, at 844×390 **and** at the reader’s own screen shape (inside the Claude iPhone app, 734×315), and with an upright phone, and the last page with the card that ends the story (see The ending). Look at them all.
 9. **Deliver.** A private artifact, the cost, what to judge, what is untested.
 10. **Record.** Add new reusable pictures to the library (`assets.py add`), note reuses (`assets.py used`), run `assets.py check`. Update `docs/stories/story-register.md`, add to lessons.md whatever surprised you, run `python3 tools/export-skill.py` (it remakes the readable copy of this skill in `docs/`), commit and push.
 
@@ -94,7 +96,37 @@ The cheap models on styles other than watercolour, blinks and walking frames mad
 
 ---
 
-## Lessons from building 1A2
+## Lessons from building tales
+
+### How to make an effective tale (start here)
+
+From 1A2 and 2B2.
+
+**Do**
+
+1. Ask all open questions before any work, numbered, with a suggestion for each, so one reply settles them.
+2. Approve in small steps on one link: anchors, one moving character, one page, then the book.
+3. Before building, agree the **screen** (which phone and app), the **level**, and a short storyboard of the **opening and ending**.
+4. Make the story clear without pictures moving: introduce each character, say what happens and whether it worked, and say why it ends that way.
+5. Give each story one or two moments of wonder that come from its plot and its material. Use sound and effects where the story asks, not everywhere.
+6. Use code for movement and light, and generated pictures for art. Keep the source pictures in the repository.
+7. Look at every page yourself at the reader’s screen shape, close up, before saying it is done. Then say what was not tested.
+
+**What went wrong on 2B2, and what to do instead**
+
+| What happened | Do instead |
+|---|---|
+| Built for a browser-shaped screen. In the Claude iPhone app the page is far wider and sits under the app’s bar; centring took several rounds | Ask for a screenshot from the reader’s phone with page one, and test that shape ([paper theatre guide](paper-theatre-guide.md#scenes-and-screens)) |
+| Said a screen fix was done from a simulated screen, and it did not look done | Say what was simulated. Measure the reader’s screenshot against the page |
+| The dialogue was written first and simplified at the end (18 of 33 lines changed) | Write to the level from the start: a small set of words used again and again, one pattern at a time |
+| A male giant spoke as ฉัน | Check each speaker’s gender and particles before writing |
+| Heads sat on top of bodies and the axe floated in the fingers; the owner saw it first | Check joints and grips on enlarged screenshots |
+| Opening and ending were rebuilt several times (flat pop-up, wall of scenes, pan, confetti) | Storyboard them and get a yes; prefer one calm idea that belongs to the story |
+| The pop-up crashed a phone | Budget picture memory before adding layers or 3D |
+| Thunder on nearly every page; rain drowned everything | Sound is sparing and quiet by default, and unheard until someone listens |
+| Movement that a desktop browser drew well failed on iPhone | Draw clipped or folding things on a canvas; ask the owner to try animations early |
+
+### From 1A2
 
 ### Worked
 
@@ -123,7 +155,45 @@ The cheap models on styles other than watercolour, blinks and walking frames mad
 - The first paint-in (a plain brush wipe).
 - Ways of holding the key: a network secret accepted the key but could not return pictures; the free tier allows no pictures; prepaid credit ran out mid-trial. Test the key with one request before planning a session round it.
 - Words like "hear it again" with no sound installed led the owner to ask where the sounds were.
-- Work kept only in the temporary folder. Scripts and prompts now go in the repository; raw full-size pictures are still not kept.
+- Work kept only in the temporary folder. Scripts and prompts now go in the repository. Keep source sheets too, as WebP in `story-assets/<set>/_sheets/`, because the cutting scripts need them.
+
+### Paper theatre puppets (2B2)
+
+- One parts sheet (pieces on flat magenta, no pins drawn) cuts cleanly; draw the pins in code. Say that every bare skin piece is the same colour, or a torso can come out a different colour.
+- Put the head behind the body and cut off the body's bare neck stub, so the neck tucks into the collar. The owner saw heads laid on top straight away.
+- Heads drawn for a parts sheet come out large: scale them to about 0.9.
+- A bent arm swung from the shoulder looks unnatural; give it an elbow. Check which way the body faces, not only the face.
+- A flat card shape (a cloud) reads as backing card until a second, different layer is glued on it.
+- Title card: silhouettes only during lightning; no plain black anywhere, or it looks unloaded. Clear the whole canvas each frame, or pieces leave copies outside the picture on tall screens.
+
+- After a first read-through the owner could not tell what happened. Write narrator lines that introduce each character before saying what they do, say whether a throw hits, and say why the ending matters. A book with only dialogue and actions is not enough.
+- Anything thrown should travel back to the hand that threw it, from the hand on the side facing the target.
+- Finish with an end card that links back to Tales.
+- Show who is speaking with a small round portrait, as in 1A2, not a name.
+- Put the portrait inside the text box and let the box fit its words. With two characters, give each speaker the top corner on their own side.
+- Weather that explains a line (distant thunder) is several small layered clouds with fine, fast, scattered rain, and it shrinks away as the reader walks on. Never cut it off at a scene change.
+- Use the app's own fonts from `game/fonts/`, put inside the one-file book (`trials/storybook/2B2/build.py`): Mali for romanised Thai, English and buttons, Charm for titles, Noto Sans Thai Looped for story lines.
+- Dialogue boxes are objects, one per speaker, with their own way in and out (`trials/storybook/2B2/boxes.js`): the text stays real text and copies of the box do the moving. Give a fan or other odd shape its own layout.
+- A 2 by 3 sheet of blank paper objects on magenta made all the box art in one first-try request. Rice ages and frogs came first try on a 4 by 2 sheet.
+- A lightning moment in the medium's own materials (gold leaf on black lacquer) is drawn by rendering the scene without its sky to a spare canvas and tinting it.
+- Size each dialogue box from its words and the clear middle of its art (`SAFE` in `boxes.js`), and keep ornaments off that middle. Check all the boxes on one contact sheet.
+- A lightning moment wants one bright rise: gold outlines from a difference of the picture with a shifted copy, a bloom, rays, then moving bands of shine. Keep the resting gold darker than you think.
+- Give the ending an event, then the end card. The wall of scenes first tried was replaced by the pop-up curtain call below.
+- Any gesture the reader would not guess, such as a swipe, needs a small hint on screen until they first use it.
+- Preload every font weight the text boxes use before measuring them.
+- Text boxes must keep off every face: work out where the faces will be once the pose lands, and check every line at several window shapes.
+- A card that bends or folds while it arrives should be painted to a bitmap with its words first, or some browsers show it blank until it stops.
+- Curtain calls: measure feet from the painted pixels, stand the cast on the floor boards, and put the main characters in front.
+- A character who breaks the picture (a tear, a slash) should be seen doing it.
+- A layer that scrolls must be tiled from where the camera is, not from zero, or it runs out after other motion has slid it.
+- A pop-up should be built from the story's own paper pieces standing up one by one. A single picture of a stage rising out of a book reads as a flat image, and the owner rejected it.
+- A character breaking in through the page must be hidden until the cut exists, then visibly climb out.
+- Scenery left behind in a chase must move faster than the characters and leave the picture, with new pieces arriving.
+- Let chases play themselves; the owner preferred that to a swipe control.
+- Darkening the story gradually makes a later light effect and a lamp at bedtime make sense.
+- Leave out scenery that does no narrative work, such as a moon that appears for one scene only.
+- A held object lies across the fist at a right angle to the forearm, drawn behind the hand, with its butt showing below.
+- Check each character's gender before writing their lines (a male speaker says ผม phǒm), and check romanisation against SPELLING in `game/words.js`.
 
 ### Cost of 1A2
 
@@ -131,7 +201,21 @@ The cheap models on styles other than watercolour, blinks and walking frames mad
 
 ### Not yet verified
 
-A real phone; the Thai (native speaker); sound; reading aloud and recording (the original aim of the feature, not built).
+The Thai (native speaker); sound (the owner has heard 2B2 on a phone and asked for less; the changes are unheard); reading aloud and recording (the original aim of the feature, not built).
+
+### Pop-up openings (2B2)
+
+A flat picture dropped onto a book drawn in perspective was rejected. What was approved (`trials/storybook/2B2/popup.js`):
+
+- Real 3D (CSS): the book is a tilted floor and the scene is cut into torn-edged pieces at different depths.
+- The spine must match the way the cover opens. A cover that swings away from the reader needs a crease that runs across.
+- Every piece stays inside the pages, stands on its own foot with a glued strip, and rises only after the cover is flat.
+- Keep the book visible, and paper under every base, until the real page covers it. Fading to black or lifting pieces off breaks the illusion.
+- The push-in is slow, with no side-to-side wobble.
+- The ending was changed from a wall of all the scenes (it fought the folding) to a fade to black and the lights coming up on the open book (a pan across showed the flat cut edge of the pop-up scenery), one lead's blaze of light that reveals the cast, bows, and the book folding shut. In software browsers it draws only a few frames a second, so check it by setting the time, not by waiting.
+- The first pop-up crashed a phone. Draw pieces no bigger than the screen can show and trim them to their art, size the 3D stage in screen pixels rather than scaling a large one down, free the pieces while the book is read, and avoid masks and per-frame filters over 3D.
+- The owner wants thunder only where the story calls for it. Do not put a sound on every page turn or flash.
+- The Claude iPhone app keeps its own bar above an artifact when the phone rotates, which pushes a landscape story off-centre. With rotation lock on, a page that turns itself a quarter in portrait fills the screen better: turn `body` with CSS and measure with the helpers at the top of `trials/storybook/2B2/boxes.js`.
 
 ---
 
@@ -177,11 +261,19 @@ The owner has given standing permission for this (1 January 2027): no need to as
 3. Stay on the cheap model for up to **three attempts** in all.
 4. **Last resort:** if the cheap model still consistently underwhelms on that piece, make it with `gemini-3-pro-image`, starting from the best refined prompt. Keep refining if that needs another go.
 
-Tell the owner in the delivery which pieces were retried, how many times, and which needed the expensive model. Put what fixed a prompt in [lessons.md](#lessons-from-building-1a2).
+Tell the owner in the delivery which pieces were retried, how many times, and which needed the expensive model. Put what fixed a prompt in [lessons.md](#lessons-from-building-tales).
 
 ### Look in the library before generating
 
 `story-assets/` holds reusable pictures tagged by style (see its README). Reuse costs nothing. Never take one from another family, and check even a same-family picture against the story's anchor. When a set is reused, use its `_reference.jpg` as the style reference for new props, so they match it. A new look gets a new set folder and catalogue entry.
+
+### Jointed puppets (paper theatre)
+
+One character per parts sheet: each limb, head and body separate on flat magenta, on a grid, no pins drawn, all bare skin the same colour. Test one puppet moving before ordering the rest. Details are in the [paper theatre guide](paper-theatre-guide.md#pictures). The cheap models did this well: 2B2 needed 19 pictures, about US$1.30, with one sheet redone.
+
+### Keep what you pay for
+
+Save every source picture as WebP in `story-assets/<set>/_sheets/` and add the cut pieces to the catalogue. `T-papercard` is the example.
 
 ### One picture per moving thing
 
@@ -241,6 +333,8 @@ Choose from [motion-catalogue.md](#motion-catalogue), then check the register so
 - Outlines for the sketch-in are derived from the finished picture (`cut.py`), so they line up exactly.
 - Draw animals' sounds as movement; say plainly that there is no audio unless there is.
 - Screenshots show layout, not smoothness. Say the owner is the first to judge movement.
+- Test the shape the reader really has. The Claude iPhone app gives 734×315 with rotation unlocked, and an upright page when locked: turn the page in code (see `boxes.js` in 2B2).
+- A desktop browser does not show iPhone faults: clipped or folding elements can paint late or not at all. Draw them on a canvas.
 
 ---
 
@@ -290,7 +384,7 @@ Ideas to choose from at the Design stage. Nothing here is built unless the story
 
 Wind crossing grass, washing and hair; rain and rings on water; reflections that wobble; fireflies; smoke and steam curling; lamp flicker with swinging shadows; clouds drifting; birds crossing; fish shadows; a gecko that turns up everywhere; breathing and blinking; hair-thin "boiling line" shimmer; parallax as the phone tilts (needs permission on iPhone).
 
-For the T (paper theatre) look: limbs and heads swing round visible pins in small, stiff stop-motion steps, and the front, middle and back layers shift by different amounts. The rules are under “How it moves” in `docs/stories/story-style-guide.md`. Not built yet.
+For the T (paper theatre) look: limbs and heads swing round visible pins in small, stiff stop-motion steps, and the front, middle and back layers shift by different amounts. The rules are under “How it moves” in `docs/stories/story-style-guide.md`. Built in 2B2: see `docs/stories/paper-theatre-guide.md`.
 
 ### Taps and reading
 
@@ -439,6 +533,13 @@ Check with (`full` as a fourth word saves each moment at full size too):
 ### With painted artwork
 
 These demos are drawn entirely in code, to prove movement and atmosphere. For a finished book, the plan is Gemini pictures (see pictures.md) with this light, water and particle work over them, each moving part a separate picture. That combination has not been tried yet: build one page and get the owner's verdict first.
+
+### What worked in 2B2 (paper theatre)
+
+- Darken the story page by page, so that lightning, a lamp and gold light have something to stand against.
+- Let the character’s own object carry the wonder: her crystal makes the lightning, ends the night and lights the curtain call. This replaced generic confetti.
+- A held glow with an occasional strong pulse reads better than constant sparkle.
+- Go through black between two places built differently, rather than sliding one across to the other.
 
 ---
 

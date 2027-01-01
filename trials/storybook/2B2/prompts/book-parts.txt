@@ -1,0 +1,9 @@
+Make a prop sheet of four separate objects for a paper theatre.
+
+LAYOUT: a grid of 2 columns by 2 rows, one object per cell, each filling most of its cell. Top left: a CLOSED Thai folding manuscript (a long landscape concertina book) seen flat from the front, about two times as wide as it is tall: a black lacquer cover board with an ornate gold-painted border and a gold lotus medallion at each end, the large middle of the cover left plain black lacquer with nothing on it, thin layers of folded cream paper visible along the bottom edge. Top right: the same manuscript lying OPEN, seen from the front and slightly above so the pages form a wide flat floor (a low, wide trapezoid, about three times as wide as tall): two broad blank cream pages with a fold across the middle, black and gold cover edges at left and right. Bottom left: a small old brass Thai oil lamp on a short foot, with a dark wick at the top and NO flame. Bottom right: a single curling wisp of smoke cut from pale grey paper, tall and thin.
+
+Absolutely no writing or lettering. Background is perfectly flat solid magenta #FF00FF edge to edge, with no shadows on it. Objects are widely spaced, completely separate, never touching or overlapping, all uncropped.
+
+ART STYLE (match the attached reference scene exactly): a photograph of real handcrafted miniature paper theatre; individually hand-cut painted card pieces with irregular edges showing their thickness; aged parchment and painted card with visible grain, scratches and stains; bold irregular charcoal outlines; muted earthy palette (ochre, parchment, burnt umber, olive, oxidised rust, charcoal, slate blue); soft warm light from one side; flat frontal view.
+
+DO NOT INCLUDE: photorealism; smooth vector art; glossy digital painting or 3D rendering; cartoon or anime style; vivid colours; text, lettering or watermarks.
