@@ -1,0 +1,6 @@
+/* Light in the rooms (src/65-rooms.js). The lit picture is wider and taller than the painting, by the side walls and the ceiling, so what lies over the painting moves in to match. */
+#scene .litcv{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}#scene .litcv.on{opacity:1;transition:opacity .3s}
+#scene.roomlit{display:flow-root;background-size:90.498% 95.076%;background-position:50% 100%;background-repeat:no-repeat;background-color:#4b2f24;width:max(100%,906px);max-width:1370px}
+#scene.roomlit>.live{inset:4.924% 4.751% 0;width:auto;height:auto}
+#scene.roomlit>.bg-under{display:none} /* the lit picture sways its own curtains */
+#scene.roomlit>.fg{margin:2.625% 4.751% 0}

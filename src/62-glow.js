@@ -93,5 +93,5 @@ function glowRun(me,K){let last=0,n=0,sum=0,tries=0,seen=true;const eye=new Inte
 {const h=document.querySelector('.hero');const where=e=>{const L=glowKit?.cv.parentNode;if(!L)return null;const r=L.getBoundingClientRect();return [(e.clientX-r.left)/r.width*2000,(e.clientY-r.top)/r.height*1120]};
  h.addEventListener('pointerdown',e=>{const p=where(e);if(p&&glowKit.c.water&&p[1]>glowKit.c.water)glowKit.taps[glowKit.n++%5]=[...p,0,0]});
  h.addEventListener('pointermove',e=>{if(glowKit&&e.pointerType==='mouse')glowKit.lean=e.clientX/innerWidth*1.2},{passive:true})}
-const glowSetting=()=>`<label class="set"><input type="checkbox" id="glow" ${S.set.glow!==false?'checked':''}> Moving water, light and gold on the big pictures</label>`;
-document.addEventListener('change',e=>{if(e.target.id!=='glow')return;setS('glow',e.target.checked);if(e.target.checked){glowSlow=false;if(glowKit)glowKit.scale=1}areaSlow=false;const el=document.querySelector('.hero .live');if(area)areaAgain();else if(el.children.length)self.glow(el,'home',isNight())});
+const glowSetting=()=>`<label class="set"><input type="checkbox" id="glow" ${S.set.glow!==false?'checked':''}> Moving water, light and weather in the pictures</label>`;
+document.addEventListener('change',e=>{if(e.target.id!=='glow')return;setS('glow',e.target.checked);if(e.target.checked){glowSlow=false;if(glowKit)glowKit.scale=1}areaSlow=litSlow=litNone=false;if(place!=='home')render();const el=document.querySelector('.hero .live');if(area)areaAgain();else if(el.children.length)self.glow(el,'home',isNight())});

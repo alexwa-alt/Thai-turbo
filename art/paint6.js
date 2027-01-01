@@ -1,15 +1,15 @@
 // Your own home: three rooms, and the people who have a reason to be in them
 Object.assign(GOLD,{aanglaangnaa:'M-60-36Q0-24 60-36',dtuuyen:'M-40-22H40',mohhungkaaw:'M-36-52Q0-62 36-52',channangsue:'M-60-185H60',sohfaa:'M-96-92Q0-104 96-92M-104-22H104',maikrowef:'M-50-4H50',krueangnaamun:'M-26-12H26',prom:'M-170-20Q0 6 170-20'});
-const tiles=(n,c,c2,y0,h)=>{let o='';for(let r=0;r*62<h;r++)for(let i=0;i<17;i++)o+=`<rect x=${i*124-(r%2)*62} y=${y0+r*62} width=124 height=62 fill="${(i*3+r*5)%7===0?c2:c}" stroke="${n?'#10181c':'#fbf6e4'}" stroke-width=4 />`;return `<g filter="url(#p)">${o}</g>`+f('comb',R(-40,y0-16,2100,18),{line:G,w:3,flat:1})};
+const tiles=(n,c,c2,y0,h)=>{c=mk('wall',c);c2=mk('wall',c2);let o='';for(let r=0;r*62<h;r++)for(let i=0;i<17;i++)o+=`<rect x=${i*124-(r%2)*62} y=${y0+r*62} width=124 height=62 fill="${(i*3+r*5)%7===0?c2:c}" stroke="${n?'#10181c':'#fbf6e4'}" stroke-width=4 />`;return `<g filter="url(#p)">${o}</g>`+f('comb',R(-40,y0-16,2100,18),{line:G,w:3,flat:1})};
 const door=(x,n)=>f('woodD',R(x-22,196,304,600),{line:K})+f(n?'#d9a45a':'#f3dcae',R(x,218,260,572),{line:G,w:3})+f(n?'#5a3a2a':'#c98a5c',`M${x+262} 214L${x+356} 170V850L${x+262} 794Z`,{line:K})+line(`M${x+284} 270L${x+336} 250V460L${x+284} 466ZM${x+284} 530L${x+336} 534V760L${x+284} 726Z`,G,3)+`<circle cx=${x+280} cy=500 r=8 fill="${G}"/>`;
 const homeBG={
- hbath:n=>{const P=PAL(n);return wall(n,n?'#24404a':'#dcebe0',n?'#182c35':'#b4d2cc',n?'#4f7f86':'#fbf6e4')+tiles(n,n?'#2f5661':'#a9d0cb',n?'#3d6a72':'#8fbfbd',400,380)+floor(n?'#3a4a52':'#c3cdc8',n?'#26333a':'#95a6a4',n)
+ hbath:n=>{const P=PAL(n);return wall(n,n?'#24404a':'#dcebe0',n?'#182c35':'#b4d2cc',n?'#4f7f86':'#fbf6e4')+ceil(n)+tiles(n,n?'#2f5661':'#a9d0cb',n?'#3d6a72':'#8fbfbd',400,380)+floor(n?'#3a4a52':'#c3cdc8',n?'#26333a':'#95a6a4',n)
   +f('cream','M30 952H470L500 1016H-10Z',{line:G,w:3})+f(n?'#5f98a0':'#dff0ee',R(462,150,20,850),{line:G,w:3})+`<path d="${R(40,150,424,820)}" fill="#dff6f6" opacity="${n?.08:.22}"/>`+line('M80 240L190 170M80 320L300 170','#ffffff88',8)
   +shelfW(40,602,330)+shelfW(560,502,220)+shelfW(1370,602,270)+f(n?'#d9a45a':'#f8e2b0',R(1040,120,300,34),{line:G,w:3})+door(1680,n)+f('sarong','M1580 1020C1660 1000 1800 1000 1890 1020L1910 1070C1800 1086 1660 1086 1560 1070Z',{line:G,w:3,flat:1})+lamp(860)+lamp(1520)+paperOn(n)},
- hkitchen:n=>{const P=PAL(n);return wall(n,n?'#40351f':'#f5e2ac',n?'#2b2315':'#e5c67c',n?'#7a6434':'#fbf3d6')+floor(n?'#4a3a2e':'#c79a6c',n?'#30241c':'#9a6d47',n)
+ hkitchen:n=>{const P=PAL(n);return wall(n,n?'#40351f':'#f5e2ac',n?'#2b2315':'#e5c67c',n?'#7a6434':'#fbf3d6')+ceil(n)+floor(n?'#4a3a2e':'#c79a6c',n?'#30241c':'#9a6d47',n)
   +windo(1290,130,360,300,n,P)+shelfW(480,472,720)+Array.from({length:11},(_,i)=>f(i%2?'cream':n?'#2f6a60':'#5fa394',R(300+i*106,610,106,110),{line:G,w:2,flat:1})).join('')+benchW(300,784,1160,240,n?'#2b5a52':'#4b8f7f','cream')+[330,616,902,1188].map(x=>line(R(x,846,244,150),G,3)+line(`M${x+92} 872h60`,G,8)+flower(x+122,930,.9)).join('')
   +hung(1790,80,1,'yel')+pot(1940,1020,1)+lamp(420)+lamp(1080)+paperOn(n)},
- hliving:n=>{const P=PAL(n);return wall(n,n?'#3b2834':'#f1d3bd',n?'#281b26':'#dfa994',n?'#7d5a5a':'#fbeed8')+floor(n?'#4a3226':'#b9814f',n?'#2f1e17':'#8b5a35',n)
+ hliving:n=>{const P=PAL(n);return wall(n,n?'#3b2834':'#f1d3bd',n?'#281b26':'#dfa994',n?'#7d5a5a':'#fbeed8')+ceil(n)+floor(n?'#4a3226':'#b9814f',n?'#2f1e17':'#8b5a35',n)
   +windo(700,120,470,330,n,P)+f('woodD',R(110,870,420,26),{line:K})+f('wood',R(90,784,460,100),{line:K})+line(R(112,804,200,62)+R(328,804,200,62),G,3)+f('woodD',R(130,896,22,64),{line:K})+f('woodD',R(488,896,22,64),{line:K})
   +f('sarong',R(1540,150,170,210),{line:G,w:6})+chedi(1625,330,.6,'#f1d99c')+f('comb',R(1746,190,130,150),{line:G,w:6})+lotus(1811,280,1)+pot(1946,1010,1.1)+paperOn(n)}};
 for(const k in homeBG)PLACEBG[k]=n=>{CITY=1;const r=homeBG[k](n);CITY=0;return r};

@@ -35,12 +35,13 @@ function ttWalk(v,c,note){
 const ttWords=v=>Array.isArray(v)&&v.length>0&&v.some(Array.isArray)&&v.every(x=>Array.isArray(x)?isThai(x[0])&&isRom(x[1]):typeof x==='string'&&!/[\p{L}\p{M}]/u.test(x));
 const ttJoin=(l,k)=>l.map(x=>Array.isArray(x)?(k?' ':'')+x[k]:k?x:' ').join('').trim();
 const ttTop=k=>k==='quests'?'Grammar Quests':k==='exchanges'?'People in the background':k==='easy'||k==='begin'?'Easy conversations':k==='patternLines'?'How sentences work':k==='chapters'?'Stories to read':k==='ex'?'An example sentence':(FEATS.find(f=>f.id===k)||FEATS.find(f=>k.startsWith(f.id)||f.id.slice(0,5)===k.slice(0,5)))?.title||'Extra practice';
-const TT_SKIP=new Set(['checked','fixes','alike','pairCheck','tutorAsk','patterns']);
+const TT_SKIP=new Set(['checked','fixes','alike','pairCheck','tutorAsk','patterns','tales']);
 const wordAt=w=>w.mine?'A word you saved':w.set?`Everyday words: ${w.set}`:w.isNew?`Words to meet ${placeAt(w.place)}`:'Starter words';
 // Map of Thai -> {th,rom,en,at,say,w,n}. n: 0 marked “Not checked yet” in the game, 1 said by people in the stories, 2 word lists, 3 meanings of tapped words
 function ttLines(){const m=new Map(),add=(l,n)=>{const th=String(l.th).trim();if(!th||checked(th))return;const o=m.get(th);if(!o)m.set(th,{...l,th,n});else if(n<o.n)m.set(th,{...l,th,n,w:o.w??l.w,say:l.say??o.say});else{o.w??=l.w;o.say??=l.say}};
  for(const x of MORE.tutorAsk||[])add({at:'A question from the people making the game',...x},0);
- for(const k in MORE)if(!TT_SKIP.has(k))ttWalk(MORE[k],{top:ttTop(k),at:ttTop(k)},(l,s)=>add(l,s?3:0));
+ for(const b of Object.values(MORE.tales?.books||{}))for(const l of [b.title,...b.pages.flat()])add({th:l[0],rom:l[1],en:l[2],at:`Tales: ${b.title[2]}`},0);
+ for(const k of new Set(['easy','begin',...Object.keys(MORE)]))if(!TT_SKIP.has(k)&&MORE[k])ttWalk(MORE[k],{top:ttTop(k),at:ttTop(k)},(l,s)=>add(l,s?3:0));
  const core={TALKS,QUESTS,STORIES,AREAS,HOME_LINE,FAULTS,SPOTS,LOST,HAGGLE,THINK};
  for(const k of TT_CORE){const top={TALKS:'Conversation',QUESTS:'Farm story',STORIES:'Story',HAGGLE:'Shopping',THINK:'Shopping',FAULTS:'What’s broken?',SPOTS:'Where is it?',LOST:'Where is it?'}[k]||'Home screen';ttWalk(core[k],{top,at:top},l=>add(l,1))}
  for(const w of RW){const [ex,exr]=w.own||[w.ex,w.exr];if(ex&&exr)add({th:ex,rom:exr,en:w.exe,at:`Example for ${w.rom} (${w.en})`,w:w.id},w.draft?0:2);add({th:w.th,rom:w.rom,en:w.en,at:wordAt(w),w:w.id},2)}
@@ -117,8 +118,8 @@ function ttAnswerList(){const l=ttAnswers(),m=ttLines();tt={l:l.map(x=>({rom:x.w
 
 /* a correction of Claude's that the player doesn't believe */
 // It leaves the reviews and becomes a question here. Undo, or a tutor who prefers Claude's version, brings it back.
-function notWrong(id){return !on('tutor')||!S.fixes[id]?'':`<div class="nw" data-id="${esc(id)}">${ttWrong(id)}</div>`}
-const ttWrong=id=>S.x['tutor.q.'+id]&&!S.x['tutor.q.'+id].gone?'<span class="hint">Out of your reviews. It’s now a question on the Check the Thai page.</span> <button class="link" data-act="tt-was">Undo</button>':'<button class="link" data-act="tt-was">That wasn’t wrong</button>';
+function notWrong(id){return !on('tutor')&&!APP_VERSION||!S.fixes[id]?'':`<div class="nw" data-id="${esc(id)}">${ttWrong(id)}</div>`}
+const ttWrong=id=>S.x['tutor.q.'+id]&&!S.x['tutor.q.'+id].gone?'<span class="hint">'+wd('Out of your reviews. It’s now a question on the Check the Thai page.','Out of your reviews.')+'</span> <button class="link" data-act="tt-was">Undo</button>':'<button class="link" data-act="tt-was">That wasn’t wrong</button>';
 function ttWas(b){const box=b.closest('.nw'),id=box.dataset.id,f=S.fixes[id],off=!S.x['tutor.q.'+id]||S.x['tutor.q.'+id].gone;if(!f)return;
  S.fixes[id]={...f,gone:off?1:0,t:now()};setKeep('tutor.q.'+id,off?{said:f.said||'',th:f.th,rom:f.rom,en:f.en,why:f.why||'',a:'',gone:0}:{gone:1});box.innerHTML=ttWrong(id);
  const a=box.closest('#after');if(a&&screen==='ses'){for(const e of a.children)if(e!==box&&!e.matches('.ex'))e.hidden=off;if(off)box.insertAdjacentHTML('beforeend','<button class="go" data-act="next">Next</button>')}box.querySelector('button').focus()}
@@ -145,7 +146,7 @@ function ttRows(){const f=l=>l.map(x=>ttLine(x??'')).join(' | '),fixed=new Set((
   ...ttAsks().filter(x=>x.a).map(x=>f(['CORRECTION',{said:'the player was right',new:'the correction was right',both:'both are fine',ask:'not sure'}[x.a],x.said,x.th,x.why])),
   ...(e.of?[f(['HEARING',`${e.n} of ${e.of}`,e.miss.join('; '),v,e.d])]:[])]}
 function ttOut(){const l=ttRows(),n=k=>l.filter(r=>r.startsWith(k+' |')).length;
- sheet('tt-out','Send the answers to Claude',l.length?`<p class="lead">${n('FINE')} fine, ${n('CHANGE')} to change, ${n('NOT SURE')} not sure. Copy this and paste it into your chat with Claude, which will correct the game for everybody.</p><textarea id="tt-out" readonly rows="10" aria-label="The answers">${esc(['BAI NAI: THAI CHECKED BY A TUTOR',...l,`END | ${l.length} rows`].join('\n'))}</textarea><button class="go" data-act="tt-copy-out">Copy</button><p class="hint">Copying again later is fine. Claude skips what it already has.</p><button class="soft wide" data-act="tt-page">Back</button>`
+ sheet('tt-out','Send the answers to Claude',l.length?`<p class="lead">${n('FINE')} fine, ${n('CHANGE')} to change, ${n('NOT SURE')} not sure. Copy this and paste it into your chat with Claude, which will correct the game for everybody.</p><textarea id="tt-out" readonly rows="10" aria-label="The answers">${esc(['YAK RIAN: THAI CHECKED BY A TUTOR',...l,`END | ${l.length} rows`].join('\n'))}</textarea><button class="go" data-act="tt-copy-out">Copy</button><p class="hint">Copying again later is fine. Claude skips what it already has.</p><button class="soft wide" data-act="tt-page">Back</button>`
   :'<p class="lead">Nothing new to send. Every answer so far is already in the game.</p><button class="go" data-act="tt-page">Back</button>')}
 async function ttCopy(b){const c=$('#tt-out');try{await navigator.clipboard.writeText(c.value);b.textContent='Copied'}catch{c.focus();c.select();toast('Copying was blocked here. The text is selected, so copy it yourself.')}}
 

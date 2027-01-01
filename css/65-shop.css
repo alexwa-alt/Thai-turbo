@@ -7,3 +7,11 @@
 .wares{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
 .wares li{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 10px 10px;border:2px solid var(--line);border-radius:18px;background:var(--paper);text-align:center;line-height:1.25}.wares .thumb{width:100%;height:104px;margin-bottom:6px}.wares small{color:var(--soft)}.wares button{margin-top:auto;width:100%;min-height:44px}.wares li>small{margin-bottom:8px}.wares .bar{width:100%;margin:0 0 8px}.wares .own{border-color:#d9a336}
 #body h3>small{font-weight:400;color:var(--soft)}
+
+/* My home, on the Explore page: apart from the areas, and wider */
+.myhome{margin:26px 0 38px;padding:18px;background:var(--paper);border:3px solid #d9a336;border-radius:18px;line-height:1.3}.myhome>button{display:block;width:100%;padding:0;border:0;border-image:none;background:none;color:inherit;text-align:left}.myhome .pv{overflow:hidden;border-radius:10px;border:3px solid #d9a336}.myhome .pv img{display:block;width:100%;height:auto;aspect-ratio:2.7;object-fit:cover;object-position:50% 38%}.myhome>button>span{display:block;padding:10px 6px 2px}.myhome strong,.myhome small{display:block}.myhome strong{font-size:24px}.myhome small{font-weight:400;font-size:15px;color:var(--soft)}
+.mythings{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:8px;padding:10px 6px 2px;border-top:2px dashed var(--line)}.mythings p{flex:1 1 150px;margin:0}.mythings .shelf{display:flex;gap:6px}.mythings .thumb{width:46px;height:46px;flex:0 1 46px;min-width:0}
+@media(max-width:560px){.myhome{margin:18px 0 22px}.myhome .pv img{aspect-ratio:2}.mythings .shelf{flex:1 1 100%;justify-content:space-between}.mythings .shelf .thumb{max-width:15%}.mythings .shelf:not(:has(:nth-child(4))){justify-content:flex-start}}
+@media(hover:hover){.myhome>button:hover strong{color:var(--thai)}}
+@media(min-width:940px){.myhome{display:grid;grid-template-columns:1fr;position:relative}.myhome>button{display:grid;grid-template-columns:64% 1fr;gap:20px}.myhome .pv img{aspect-ratio:2.35}.myhome>button>span{padding-top:18px}.mythings{position:absolute;right:20px;bottom:18px;width:calc(36% - 36px);padding:12px 0 0}.mythings .shelf{flex:1 1 100%}.mythings p{flex:1 1 100%}}
+@media(max-width:560px){.mythings .yes{width:100%}}

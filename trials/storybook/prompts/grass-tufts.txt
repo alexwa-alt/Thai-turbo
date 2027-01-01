@@ -1,0 +1,8 @@
+OUTPUT: one isolated picture-book element for animation. Aspect 16:9, highest resolution.
+ELEMENT: four separate clumps of long tapering grass blades in a single row, well spaced, not touching, two of them with a tiny coral or yellow flower.
+STYLE (match the attached reference image exactly): hand-painted transparent watercolour, visible pigment granulation, mottled washes with darker pooled rims; characters and objects drawn with a loose, broken, warm dark-brown brush line (#4A372B); soft limited palette. Not vector, not 3D, not cel shading, not glossy digital paint. No text, signature, watermark, frame or border.
+BACKGROUND (critical, used to cut the element out in software): one perfectly flat, uniform, solid magenta (#FF00FF) filling every pixel outside the element. No paper texture, gradient, shadow, ground, glow or reflection on it. No magenta anywhere inside the element. Do NOT draw a transparency checkerboard.
+EDGES: a continuous, crisp outer brown line; no soft wash bleeding into the background.
+FRAMING: the whole element, uncropped, centred, filling about 80% of the image, margin on all sides.
+
+IMPORTANT: make a completely NEW picture. The attached image is a style and colour reference ONLY: do not keep any of its scenery, sky, ground, sun or composition. The whole canvas outside the element is one flat solid magenta #FF00FF from edge to edge, including the top and bottom.

@@ -1,6 +1,6 @@
 # Grammar checklist
 
-Every topic in the contents pages of *Thai Reference Grammar*, and whether Bai Nai teaches it yet. This file is the master copy: update it here, in the same commit as the change to the game.
+Every topic in the contents pages of *Thai Reference Grammar*, and whether Yak Rian teaches it yet. This file is the master copy: update it here, in the same commit as the change to the game.
 
 On 31 December 2026: **61 covered, 160 partly, 24 not yet**, out of 245.
 
@@ -88,7 +88,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 4.1 | Yes/no questions | 59 | ✅ covered | Quest: Nothing Too Spicy; sentence pattern: mái |  |
 | 4.2 | Other ways to answer “yes” | 61 | ✅ covered | Quest: Nothing Too Spicy (repeat the verb) |  |
 | 4.3 | Other ways to answer “no” | 61 | ✅ covered | Quest: Nothing Too Spicy (mâi + verb) |  |
-| 4.4 | Confirmation questions | 62 | ✅ covered | Quest: Nothing Too Spicy (châi mái) |  |
+| 4.4 | Confirmation questions | 62 | ✅ covered | Quest: Nothing Too Spicy (châi mái); practised again in the Side Quest Redecorate your home |  |
 | 4.5 | Reuh: variations | 64 | ✅ covered | Small word: rǒe; small-word question: bplào; quest: Ten Minutes to Go (rǔe yang) |  |
 | 4.6 | “What?” | 66 | ✅ covered | Quest: The Wrong Party; sentence pattern: à-rai |  |
 | 4.7 | “Which?” | 67 | 🟡 partly | nǎi met inside têe-nǎi and khon nǎi |  |
@@ -135,7 +135,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 7.6 | “Anyway” | 107 | ⬜ not yet |  |  |
 | 7.7 | “Again/more” with actions | 108 | 🟡 partly | ìig as a word card |  |
 | 7.8 | “Not anymore/never again” | 110 | 🟡 partly | mâi … láew is taught, “never again” isn’t |  |
-| 7.9 | “Want to/would like to” | 111 | 🟡 partly | yàag as a word card | The Wish List |
+| 7.9 | “Want to/would like to” | 111 | 🟡 partly | yàag as a word card. Side Quest: Redecorate your home practises yàag + verb and yàag hâi … bpen … (“I’d like it to be …”) without explaining them | The Wish List |
 | 7.10 | “Can/could/able to” | 112 | ✅ covered | Sentence patterns: dâai mái, mâi dâai | The House Rules |
 | 7.11 | Expressions with dai | 115 | 🟡 partly | A few in examples |  |
 | 7.12 | “Must/have to” | 116 | 🟡 partly | dtông as a word card |  |
@@ -175,7 +175,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 9.7 | “If” | 156 | ✅ covered | Sentence pattern: tâa | If the Van Comes |
 | 9.8 | “In case” | 158 | ✅ covered | Small-word question: pùea |  |
 | 9.9 | “Instead” | 158 | 🟡 partly | taen as a word card |  |
-| 9.10 | “Or” | 159 | 🟡 partly | rǔe as a word card (taught only in questions) |  |
+| 9.10 | “Or” | 159 | 🟡 partly | rǔe as a word card (taught only in questions; practised as “light or dark?” in the Side Quest Redecorate your home) |  |
 | 9.11 | “Or else/otherwise” | 160 | 🟡 partly | dǐaw as “or else” in examples only. Other words for “otherwise” weren’t found |  |
 | 9.12 | “So/therefore” | 160 | 🟡 partly | gôh-loei as a word card | The Worst Excuses |
 | 9.13 | “So/therefore/then” in responses | 163 | 🟡 partly | ngán as a word card |  |

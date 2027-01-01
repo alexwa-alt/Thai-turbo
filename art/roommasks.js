@@ -1,0 +1,7 @@
+// Finds where the walls, floor and ceiling show in each room at home: node roommasks.js && python3 roommasks.py
+// Each part is painted white, then black, and everything else stays the same. Where the two differ is the part. game/art/roommasks.webp holds all six rooms.
+const {chromium}=require('playwright'),fs=require('fs');const O=__dirname+'/work/masks/';fs.mkdirSync(O,{recursive:true});
+const jobs='hbath hkitchen hliving hbed hlaundry hdoor'.split(' ').flatMap(r=>['wall','floor','ceil'].flatMap(k=>['#ffffff','#000000'].map(c=>[r,k,c])));
+(async()=>{const b=await chromium.launch();await Promise.all([0,1,2].map(async()=>{const p=await b.newPage({viewport:{width:2000,height:1120}});p.on('pageerror',e=>console.log(e.message));await p.setContent('<style>*{margin:0}svg{display:block}</style><div id=o></div>');
+ for(const f of ['parts.js','paint.js','items.js','items2.js','items3.js','items4.js','items5.js','items6.js','items7.js','paint2.js','paint3.js','paint4.js','paint6.js','paint8.js'])await p.addScriptTag({path:__dirname+'/'+f});
+ let j;while(j=jobs.shift()){const [r,k,c]=j;await p.evaluate(({r,k,c})=>{globalThis.MK={[k]:c};document.querySelector('#o').innerHTML=`<svg width=2000 height=1120 viewBox="0 0 2000 1120"><defs>${DEFS}</defs>${PLACEBG[r](false).replace(/<rect width=2000 height=1120 filter="url\(#paper\)"[^>]*>/,'')}</svg>`},{r,k,c});await p.screenshot({path:`${O}${r}-${k}-${c==='#ffffff'?1:0}.png`,clip:{x:0,y:0,width:2000,height:1120}})}}));await b.close()})().catch(e=>{console.log('FAIL',e.message);process.exit(1)});

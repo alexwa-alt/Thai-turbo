@@ -50,7 +50,7 @@ async function showHero(el,p,night,key){if(AREAS[p])return self.showArea(el,p,ni
   el.innerHTML=html;await Promise.all([...el.querySelectorAll('img.full')].map(i=>i.decode().catch(()=>{})));if(!mine())return;
   depart(el);rest(el);self.dressSky?.(el,p,night);el.dataset.shown=p;el.classList.remove('wait');
   if(wash){inStep(olds()[0],el);el.classList.add('washin');await pause(1200);if(!mine()||!el.isConnected)return;clear();el.classList.remove('washin','over');poster.src=still1}
-  self.glow?.(el,p,night);fetchLater(night)
+  self.glow?.(el,p,night);if(p==='home')self.fisherman?.(el,night);fetchLater(night)
  }catch{if(mine()){clear();poster.src=still1;el.dataset.key='';fetchLater(night);setTimeout(()=>{if(!el.dataset.key)render()},12000)}}} // still offline: the poster stays, and it tries again
 // Everything in the new painting picks up where the old one had got to, so the train doesn't jump.
 function inStep(a,b){const all=el=>{const m={};for(const x of el?.getAnimations({subtree:true})||[]){const t=x.effect.target,k=t.className+(x.animationName||'');(m[k]??=[]).push(x)}return m},was=all(a),is=all(b);for(const k in is)is[k].forEach((x,i)=>{const t=was[k]?.[i]?.currentTime;if(t!=null)x.currentTime=t})}

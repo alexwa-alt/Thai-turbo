@@ -12,7 +12,7 @@ const huntSay=()=>{if(hunt)setTimeout(()=>hunt&&say(huntLine().th).then(noVoice)
 const noVoice=()=>{if(!audioFailed||!gets('once'))return;if(hunt)paintHunt();if(ord&&screen==='order'&&!ord.done)paintOrder()};
 function paintHunt(){const el=$('#hunt');if(!hunt){if(!$('#sheet').open)bend=0;el.hidden=true;return}el.hidden=false;const l=huntLine(),w=BY[hunt.ids[hunt.i]],once=gets('once')&&known(w.id)&&!hunt.help&&!silent();
  put(el,`${once?'<button data-act="hear-again" data-k="hunt">Hear it again</button>':spk(l.th)}<div><small>Find it in the picture: ${hunt.i+1} of ${hunt.ids.length}</small>${once?'':listenFirst(l,hunt.help||gets('meaning')||!known(w.id))}${hunt.help||known(w.id)&&gets('meaning')?`<span>${esc(w.en)}</span>`:known(w.id)?'':`<span>New word: ${esc(w.en)}</span>`}</div>${hunt.help||gets('meaning')||!known(w.id)?'':'<button data-act="hunt-help">What’s that?</button>'}<button data-act="hunt-stop">Stop</button>${bendLinks('hunt')}`)}
-function item(id){const w=BY[id];if(!hunt){say(w.th);return toast(`${w.rom}: ${w.en}`)}
+function item(id){const w=BY[id];if(!hunt){self.pcTouch?.(id);say(w.th);return toast(`${w.rom}: ${w.en}`)}
  const t=hunt.ids[hunt.i];if(id!==t){hunt.miss++;say(w.th);return toast(`That’s ${w.rom}: ${w.en}. Keep looking.`)}
  const clean=!hunt.miss&&!hunt.help&&!hunt.heard;tried(clean);if(clean){hunt.got++;reward(2);const k=id+'.hear';if(S.cards[k]&&S.cards[k].due<=now())grade(k,R.Good)}
  toast(`Yes! ${w.rom}: ${w.en}`);if(known(id))expose(id,hunt.p);else if(w.isNew&&!gets('taught'))introduce(w,hunt.p);hunt.i++;hunt.miss=hunt.help=hunt.heard=0;const h=hunt;const end=h.i>=h.ids.length;if(end)hunt=null;progress('hunt',h.p);
@@ -24,7 +24,7 @@ let job=null;
 // What you have bought for a room is part of it: you can tap it, hunt for it, and it shows in every picture of the room.
 const bought=p=>HOMEWARE.filter(h=>S.own[h.id]&&(!p||h.room===p)), thingsIn=p=>[...PLACED[p].list,...bought(p).map(h=>[h.id,...h.at])];
 const spotsIn=p=>SPOTS[p].filter(s=>!(s[5]&&S.own[s[5]]));
-const roomArt=(p,o={})=>`<svg class="room" viewBox="${o.view||'0 0 1000 560'}" role="group" aria-label="${o.label}"><image href="art/${p}-${isNight()?'night':'day'}.webp" width="1000" height="560"/>${thingsIn(p).filter(([i])=>!(o.hide||[]).includes(i)).map(([i,x,y])=>`<g transform="translate(${x} ${y})">${pic(i)}</g>`).join('')}${o.over||''}</svg>`;
+const roomArt=(p,o={})=>`<svg class="room" viewBox="${o.view||'0 0 1000 560'}" role="group" aria-label="${o.label}"><image href="${ownRoom(p,isNight())||`art/${p}-${isNight()?'night':'day'}.webp`}" width="1000" height="560"/>${thingsIn(p).filter(([i])=>!(o.hide||[]).includes(i)).map(([i,x,y])=>`<g transform="translate(${x} ${y})">${pic(i)}</g>`).join('')}${o.over||''}</svg>`;
 const jobEnd=t=>{const j=job;sheet('done',t,`<ul class="tally"><li><strong>${j.got}/${j.q.length}</strong> right first time</li><li><strong>${j.got*2}</strong> coins earned</li></ul>${qFoot()}`)};
 // The last right answer finishes the job, even if you close the sheet without pressing Next.
 const jobRight=()=>{tried(!job.tries);if(!job.tries){job.got++;reward(2)}if(job.i===job.q.length-1){mark(job.k,job.p);progress(job.k,job.p);render()}save()};

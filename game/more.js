@@ -1735,6 +1735,99 @@ necklace|สร้อยคอ|sôi-koh|necklace|necklaces|`),
 (MORE.gloss??=[]).push(`kûu|คู่|pair; (counts things that come in twos)
 láang|ล้าง|wash
 chiang-mài|เชียงใหม่|Chiang Mai (a city)`);
+// CONTENT ONLY. The side quest where you have your rooms repainted. src/69-decor.js plays it.
+// Each part is a list of turns. see: something happens. word: a word card (left out if you know the word). point: hear a part of the room and tap it.
+// pick: choose what to say, right one first, then [wrong, why]. hear: what did they say, right answer first. dial: write down a number you hear.
+// check: she points at one part of the room and names another. room, cans, order, fix: these have screens of their own.
+{const L=(th,rom,en)=>({th,rom,en});
+MORE.decor={
+ // How bright each part of each room is by day. New paint keeps the shadows and brush marks of the old
+ base:{hbath:{wall:[197,215,202],floor:[166,177,170],ceil:[229,216,186]},hkitchen:{wall:[232,208,148],floor:[168,123,82],ceil:[229,216,186]},hliving:{wall:[228,190,166],floor:[156,104,61],ceil:[229,216,186]},
+  hbed:{wall:[200,190,209],floor:[166,126,89],ceil:[229,216,186]},hlaundry:{wall:[220,205,174],floor:[206,148,113],ceil:[229,216,187]},hdoor:{wall:[204,209,180],floor:[201,190,169],ceil:[229,216,186]}},
+ parts:{wall:{w:'k_panang',th:'ผนัง',rom:'pà-nǎng',en:'wall'},floor:{w:'c_floor',th:'พื้น',rom:'púen',en:'floor'},ceil:{w:'k_pehdaan',th:'เพดาน',rom:'pay-daan',en:'ceiling'}},
+ // The eight cans: the word it belongs to, what you say, and its shades from light to dark
+ cols:[
+  {w:'c_red',...L('สีแดง','sěe-daeng','red'),s:['#f3c0b4','#e8998a','#db6e5c','#c8462f','#a93222','#84241a','#5f1a15']},
+  {w:'c_yellow',...L('สีเหลือง','sěe-lǔeang','yellow'),s:['#fbeec0','#f8e199','#f5d068','#f0bd3a','#dba122','#b98315','#8f640f']},
+  {w:'c_green',...L('สีเขียว','sěe-kǐaw','green'),s:['#d5e6c8','#b3d3a4','#8abb7c','#5f9f58','#437f42','#2f6233','#1f4726']},
+  {w:'c_skyblue',...L('สีฟ้า','sěe-fáa','light blue'),s:['#d9edf5','#b6dcec','#8cc7e2','#5fb0d6','#3f94bf','#2c769d','#1f5a7b']},
+  {w:'c_pink',...L('สีชมพู','sěe-chom-puu','pink'),s:['#fbe0e6','#f6c5d1','#efa5b8','#e4839c','#cf6382','#ae4a69','#873753']},
+  {w:'c_white',...L('สีขาว','sěe-kǎaw','white'),s:['#ffffff','#fdfaf2','#f8f3e6','#f4ecd9','#eef0ee','#e6e9ea','#dfdcd4']},
+  {w:'c_brown',...L('สีน้ำตาล','sěe-nám-dtaan','brown'),s:['#e3cdb4','#cfae8b','#b68c64','#986b45','#7b5233','#5f3d26','#442b1b']},
+  {w:'c_black',...L('สีดำ','sěe-dam','black'),s:['#8d8a8c','#737073','#5b585c','#474449','#363339','#29272c','#1e1c21']}],
+ // The number she is on: three breaths, as people read them out
+ number:[['070','ศูนย์ เจ็ด ศูนย์','sǔun jèd sǔun'],['415','สี่ หนึ่ง ห้า','sèe nùeng hâa'],['2638','สอง หก สาม แปด','sǒng hòg sǎam bpàed']],
+ digits:'sǔun nùeng sǒng sǎam sèe hâa hòg jèd bpàed gâo'.split(' '),
+ // Written for the wall and light blue. The part and the colour you’re talking about go in their place
+ say:{
+  order:L('อยากให้ผนังเป็นสีฟ้าครับ','yàag hâi pà-nǎng bpen sěe-fáa khráb','I’d like the wall to be light blue.'),
+  shade:L('อ่อนหรือเข้มคะ','òhn rǔe kêm khá?','Light or dark?'),
+  light:L('อ่อนครับ','òhn khráb','Light, please.'),dark:L('เข้มครับ','kêm khráb','Dark, please.'),
+  more:L('ทาอะไรอีกไหมคะ','taa à-rai ìig mái khá?','Anything else to paint?'),
+  done:L('พอแล้วครับ','poh láew khráb','That’s all, thank you.'),
+  is:L('ผนังใช่ไหมคะ','pà-nǎng châi mái khá?','This is the wall, isn’t it?'),
+  yes:L('ใช่ครับ','châi khráb','Yes, that’s right.'),
+  no:L('ไม่ใช่ครับ ผนังครับ','mâi châi khráb. pà-nǎng khráb','No, it’s the wall.'),
+  swap:L('เสร็จแล้วค่ะ เพดานสีฟ้า','sèd láew khâ. pay-daan sěe-fáa','All finished. The ceiling’s light blue.'),
+  fix:L('ไม่ใช่เพดานครับ ผนังครับ','mâi châi pay-daan khráb. pà-nǎng khráb','Not the ceiling. The wall.'),
+  fixno:L('ไม่ใช่ผนังครับ เพดานครับ','mâi châi pà-nǎng khráb. pay-daan khráb','Not the wall. The ceiling.'),
+  fine:L('สวยมากครับ','sǔay mâag khráb','It’s lovely.'),
+  sorry:L('อุ๊ย ขอโทษค่ะ เดี๋ยวแก้ให้','úi, kǒh-tôhd khâ. dǐaw gâe hâi','Oh, sorry. I’ll put it right for you.'),
+  again:L('ผนังสีฟ้า แบบนี้ใช่ไหมคะ','pà-nǎng sěe-fáa. bàeb-née châi mái khá?','The wall, light blue. Like this?'),
+  thanks:L('ใช่ครับ ขอบคุณครับ','châi khráb. kòhb-khun khráb','Yes. Thank you.')},
+ eps:[
+ {id:'ask',title:'Who do you know?',who:'dtay',coins:15,so:'Dtây knows a painter, and you have her number.',turns:[
+  {k:'see',who:'dtay',t:'You’ve lived here a while now, and the walls still aren’t your colours. Dtây has come round, and looks up.',l:L('ห้องนี้ทาสีใหม่ดีไหม','hôhng née taa-sěe mài dee mái?','How about repainting this room?')},
+  {k:'see',who:'dtay',t:'It’s a good idea. But the ceiling is a long way up, and you don’t own a ladder. You need someone who does this for a living, and Dtây knows everybody.'},
+  {k:'word',w:'c_painter',pic:'nokt'},
+  {k:'word',w:'c_knowperson',pic:'dtay',t:'Before you ask for a name, find out whether Dtây knows anyone.'},
+  {k:'pick',who:'dtay',ask:'Ask Dtây if they know a painter.',o:[L('รู้จักช่างทาสีไหมครับ','rúu-jàg châang-taa-sěe mái khráb','Do you know a painter?'),[L('เป็นช่างทาสีไหมครับ','bpen châang-taa-sěe mái khráb','Are you a painter?'),'Dtây laughs. Bpen asks whether they are one. You want to know if they know one.'],[L('รู้จักห้องนี้ไหมครับ','rúu-jàg hôhng née mái khráb','Do you know this room?'),'Dtây is standing in it. Say who you’re looking for.']]},
+  {k:'see',who:'dtay',l:L('รู้จักสิ พี่แมวเก่งมาก','rúu-jàg sì. pêe Maew gèng mâag','Of course I do. Pêe Maew’s really good.')},
+  {k:'hear',who:'dtay',l:L('รู้จักสิ พี่แมวเก่งมาก','rúu-jàg sì. pêe Maew gèng mâag','Of course I do. Pêe Maew’s really good.'),ask:'What does Dtây say about Pêe Maew?',o:['She’s very good','She’s very expensive','She’s very busy']},
+  {k:'word',w:'c_phonenumber',pic:'phone',t:'She sounds right. You need a way to reach her.'},
+  {k:'pick',who:'dtay',ask:'Ask for her number.',o:[L('ขอเบอร์หน่อยครับ','kǒh boe nòi khráb','Could I have her number?'),[L('ขอเบียร์หน่อยครับ','kǒh bia nòi khráb','Could I have a beer?'),'Dtây heads for the fridge. That’s bia. A number is boe.'],[L('เบอร์ห้องอะไรครับ','boe hôhng à-rai khráb','What’s the room number?'),'Dtây looks at your front door. Start with kǒh, the way you’d ask for anything.']]},
+  {k:'dial',who:'dtay',t:'Dtây reads it out, a few digits at a time. Write down what you hear.'},
+  {k:'end',who:'dtay',l:L('โทรเลย พี่แมวใจดี','toh loei. pêe Maew jai-dee','Go on, ring her. She’s kind.')}]},
+ {id:'call',title:'The phone call',who:'nokt',coins:15,so:'Pêe Maew is coming on Sunday. Two thousand baht a room.',turns:[
+  {k:'see',pic:'phone',t:'You have the number. It rings four times, and someone picks up. There’s a drill going in the background.'},
+  {k:'see',who:'nokt',pic:'call',l:L('สวัสดีค่ะ ช่างแมวค่ะ','sà-wàd-dee khâ. châang Maew khâ','Hello, Maew the painter speaking.')},
+  {k:'pick',who:'nokt',pic:'call',ask:'She’s at work. What’s the polite thing to say first?',o:[L('สวัสดีครับ คุยได้ไหมครับ','sà-wàd-dee khráb. kui dâai mái khráb','Hello. Can you talk?'),[L('ราคาเท่าไหร่ครับ','raa-kaa tâo-rài khráb','How much is it?'),'How much is what? She doesn’t know who you are yet.'],[L('มาวันนี้เลยครับ','maa wan-née loei khráb','Come today.'),'She has a drill in one hand. Ask whether it’s a good time.']]},
+  {k:'see',who:'nokt',pic:'call',t:'The drill stops.',l:L('คุยได้ค่ะ ให้ช่วยอะไรคะ','kui dâai khâ. hâi chûay à-rai khá?','Yes, I can talk. How can I help?')},
+  {k:'word',w:'c_room',pic:'hliving'},
+  {k:'word',w:'k_taasii',pic:'nokt'},
+  {k:'pick',who:'nokt',pic:'call',ask:'Tell her what you’d like.',o:[L('อยากทาสีห้องครับ','yàag taa-sěe hôhng khráb','I’d like to have a room painted.'),[L('อยากเช่าห้องครับ','yàag châo hôhng khráb','I’d like to rent a room.'),'“This isn’t a hotel,” she says. Châo is to rent.'],[L('อยากนอนครับ','yàag nohn khráb','I’d like to sleep.'),'“Then go to bed,” she says, kindly enough.']]},
+  {k:'word',w:'c_ready_free',pic:'cal',t:'Next, a day.'},
+  {k:'see',who:'nokt',pic:'cal',t:'She’s turning the pages of a diary.',l:L('วันเสาร์ไม่ว่าง วันอาทิตย์ว่างค่ะ','wan-sǎo mâi wâang. wan-aa-tíd wâang khâ','I’m not free on Saturday. I’m free on Sunday.')},
+  {k:'hear',who:'nokt',pic:'cal',l:L('วันเสาร์ไม่ว่าง วันอาทิตย์ว่างค่ะ','wan-sǎo mâi wâang. wan-aa-tíd wâang khâ','I’m not free on Saturday. I’m free on Sunday.'),ask:'Which day can she come?',o:['Sunday','Saturday','Either day'],why:'She says mâi in front of wâang for one of them. That’s the day she can’t do.'},
+  {k:'pick',who:'nokt',pic:'cal',ask:'Agree to that day.',o:[L('วันอาทิตย์ได้ครับ','wan-aa-tíd dâai khráb','Sunday’s fine.'),[L('วันเสาร์ได้ครับ','wan-sǎo dâai khráb','Saturday’s fine.'),'It’s fine for you. She’s working that day.'],[L('วันอาทิตย์ไม่ว่างครับ','wan-aa-tíd mâi wâang khráb','I’m not free on Sunday.'),'Then you’ll be waiting a while. It was the only day she had.']]},
+  {k:'pick',who:'nokt',pic:'call',ask:'Before you hang up, find out the price for one room.',o:[L('ห้องละเท่าไหร่ครับ','hôhng lá tâo-rài khráb','How much is it per room?'),[L('ห้องใหญ่ไหมครับ','hôhng yài mái khráb','Is the room big?'),'She hasn’t seen it. It’s your room.'],[L('มีกี่ห้องครับ','mee gèe hôhng khráb','How many rooms do you have?'),'Three, she says, and a balcony. You wanted a price.']]},
+  {k:'hear',who:'nokt',pic:'call',l:L('ห้องละสองพันบาทค่ะ','hôhng lá sǒng pan bàad khâ','Two thousand baht a room.'),ask:'How much does she charge for each room?',o:['2,000 baht','200 baht','12,000 baht'],why:'Sǒng is two, and pan is a thousand.'},
+  {k:'pick',who:'nokt',pic:'call',ask:'It’s a fair price. Say yes, and goodbye for now.',o:[L('ตกลงครับ เจอกันวันอาทิตย์','dtòg-long khráb. joe gan wan-aa-tíd','Agreed. See you on Sunday.'),[L('ไม่เอาครับ แพงไป','mâi ao khráb. paeng bpai','No, thanks. It’s too expensive.'),'The drill starts up again. If you want your room painted, say yes.'],[L('เจอกันวันเสาร์ครับ','joe gan wan-sǎo khráb','See you on Saturday.'),'She’s at another house on Saturday.']]},
+  {k:'end',who:'nokt',l:L('เจอกันค่ะ','joe gan khâ','See you then.'),t:'Dtây rings a minute later. The first room is a present, and it’s already paid for.'}]},
+ {id:'choose',title:'Which wall, which colour?',who:'nokt',coins:20,so:'You told Pêe Maew what you’d like, and she’s started.',turns:[
+  {k:'room'},
+  {k:'see',who:'nokt',room:1,t:'Sunday morning. You’ve cleared the floor, and Pêe Maew is at the door with a ladder and eight cans. She looks round.',l:L('ทาตรงไหนคะ','taa dtrong-nǎi khá?','Where would you like me to paint?')},
+  {k:'word',w:'k_panang',lit:'wall',t:'You could point. Or you could tell her.'},
+  {k:'word',w:'c_floor',lit:'floor'},
+  {k:'point',p:'wall'},{k:'point',p:'floor'},
+  {k:'word',w:'k_pehdaan',lit:'ceil',t:'And the part you can’t reach.'},
+  {k:'point',p:'ceil'},{k:'point',p:'floor'},{k:'point',p:'wall'},
+  {k:'cans'},
+  {k:'order',who:'nokt'},
+  {k:'end',who:'nokt',room:1,l:L('เดี๋ยวเริ่มเลยค่ะ','dǐaw rôem loei khâ','I’ll get started, then.'),t:'She sends you out for a coffee. A long one.'}]},
+ {id:'fix',title:'Not that one',who:'nokt',coins:30,so:'She had mixed up the wall and the ceiling. You put it right.',turns:[
+  {k:'see',who:'nokt',room:'swap',t:'You come back, and she’s very pleased with it.',l:'swap'},
+  {k:'see',who:'nokt',room:'swap',t:'That isn’t what you asked for. She has the wall and the ceiling the wrong way round. It’s easily put right, if you can say which is which.'},
+  {k:'see',room:1,plain:1,t:'“Mâi châi” is all you need. It means “it’s not that one”. She checks each part with you. Tell her whether she has it right.'},
+  {k:'check',at:'wall',says:'wall'},{k:'check',at:'floor',says:'ceil'},{k:'check',at:'ceil',says:'wall'},
+  {k:'fix',who:'nokt'},
+  {k:'end',who:'nokt',room:'want',l:L('อยากเปลี่ยนสี โทรมานะคะ','yàag bplìan sěe, toh maa ná khá','If you’d like a different colour, give me a ring.')}]}]};
+(MORE.gloss??=[]).push(`sěe-lǔeang|สีเหลือง|yellow
+sěe-kǐaw|สีเขียว|green
+sěe-dam|สีดำ|black
+kêm-kêm|เข้มๆ|nice and strong
+dtrong-nǎi|ตรงไหน|where exactly
+châang-taa-sěe|ช่างทาสี|painter (of houses)`)}
 // CONTENT ONLY. Easy chats: what a beginner does in place of a free conversation. The first line is the conversation's own opening line.
 // a: your first reply. v: what they say back. b: your second reply. Your lines are written with phǒm and khráb.
 // ga, gb: the word left out of each reply at level 2. na, nb: a reply borrowed from another chat ('chat.a' or 'chat.b') that clearly doesn't fit. p: the sentence pattern in it (data/patterns.js), if there is one. It must really be there, in your lines or theirs.
@@ -4780,6 +4873,11 @@ MORE.lessonPlan=[
 // Finished sound files, by lesson: size in MB. trial: made with a computer voice, only to find out whether a locked phone keeps playing.
 MORE.lessonFile={1:{mb:2.6,trial:1}};
 (MORE.gloss??=[]).push(`sǎo|เสาร์|Saturday`);
+// The licences of the fonts (game/fonts/OFL.txt) and of game/fsrs.js, for the Credits page. Both ask to travel with what they cover.
+MORE.licences={
+ "fonts": "Mali: Copyright 2018 The Mali Project Authors (https://github.com/cadsondemak/Mali)\nCharm: Copyright 2018 The Charm Project Authors (https://github.com/cadsondemak/charm)\nNoto Sans Thai Looped: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)\nKanit: Copyright 2020 The Kanit Project Authors (https://github.com/cadsondemak/kanit)\nNoto Serif Thai: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)\n\nEach font was cut down to the letters this game uses and saved as WOFF2. Nothing else was changed.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttps://scripts.sil.org/OFL\n\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded, \nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting -- in part or in whole -- any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION & CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n",
+ "code": "MIT License\n\nCopyright (c) 2025 Open Spaced Repetition\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+};
 // CONTENT ONLY. Something to do with your hands in each lesson of the loop (src/61d-loop-hands.js), and the scenes that are played before one.
 // MORE.hands[lesson]: who: who's talking.   kind: turn, rub, pull, place, pad, pour or scrape.   how: what's going on, before the first go.   at: the goes, for level 1, level 2, and level 3 and up
 //  a go: q: what they say, which decides what you do.   see: what's in front of you (left out of the first go, which has how).   is: the right thing to do.   ok: what happens then.   no: what happens if you do another; _ is for anything else, and {n} is what you typed
@@ -5531,6 +5629,40 @@ bplae|แปล|translate; (bplae wâa = it means)
 kâe-née|แค่นี้|just this; that’s all
 bâan-gòed|บ้านเกิด|home town
 têe-nân|ที่นั่น|there`);
+// Outlines you can paint. MADE BY art/outlines.py. id: [sheet, x, y, width, height, the colour each part comes in]
+MORE.outlines={
+ 'buarodnaam':["hlaundry",0,560,560,406,["#1f5a4a","#3f9a45","#f4b51e","#3f9a45","#1f5a4a","#f4b51e","#fff"]],
+ 'dtagraapaa':["hbath",413,0,473,560,["#d9a066","#8c5427","#8edcf0","#ef9fb4","#a87345"]],
+ 'dtuggadtaa':["hbed",0,0,451,560,["#a87345","#a87345","#c98a2f","#a87345","#a87345","#a87345","#a87345","#c98a2f","#f8ecd0","#d8322f"]],
+ 'dtuubplaa':["hliving",695,0,560,356,["#8edcf0","#e8cf9a","#3f9a45","#e0832f","#d8322f","#fff","#fff","#33383f"]],
+ 'dtuujodmaai':["hdoor",0,560,560,552,["#d8322f","#8f281d","#33383f","#fff","#f8ecd0","#f4b51e"]],
+ 'gaewgaafae':["hkitchen",0,1085,560,490,["#d8322f","#d8322f","#f8ecd0","#73402a","#f4b51e","#fff","#fff","#fff"]],
+ 'gaprao':["hlaundry",0,0,499,560,["#33383f","#3f9a45","#3f9a45","#4fae4a","#4fae4a","#4fae4a","#3f9a45","#3f9a45","#8a5fa8","#b5593c","#c9694a"]],
+ 'giitaa':["hliving",386,0,309,560,["#73402a","#5a2c1c","#f8ecd0","#f8ecd0","#f8ecd0","#f8ecd0","#d9a066","#33383f","#5a2c1c"]],
+ 'gluaymai':["hbath",0,560,519,560,["#a9623f","#3f9a45","#3f9a45","#c65fa0","#f4b51e","#c65fa0","#f4b51e","#c65fa0","#f4b51e","#c65fa0","#f4b51e","#c65fa0","#f4b51e","#c65fa0","#f4b51e"]],
+ 'grabpaodoentaang':["hdoor",822,0,388,560,["#5e6b75","#33383f","#33383f","#2f73ad","#1f4d80","#f4b51e","#fff","#ef9fb4"]],
+ 'gradinglom':["hlaundry",814,0,295,560,["#d8322f","#e0ae4a","#c9d3da","#c9d3da","#c9d3da","#c9d3da","#3f9a45"]],
+ 'hunyon':["hliving",0,560,560,271,["#5e6b75","#f8ecd0","#33383f","#3f9a45","#33383f"]],
+ 'kohmhua':["hbed",451,0,502,560,["#8c5427","#e0ae4a","#f4b51e","#d8322f","#fff"]],
+ 'krueangbpan':["hkitchen",478,0,560,538,["#a87345","#73402a","#73402a","#dff3f6","#ef9fb4","#33383f","#c9d3da","#d8322f","#33383f"]],
+ 'krueangchong':["hkitchen",0,560,560,525,["#a87345","#73402a","#73402a","#d8322f","#aeb7bf","#5e6b75","#33383f","#8c5427","#fff","#f4b51e","#f8ecd0"]],
+ 'krueangfohg':["hbed",953,0,270,560,["#fff","#5e6b75","#8edcf0","#3f9a45","#4fc1c6"]],
+ 'lampohng':["hliving",0,0,386,560,["#8c5427","#33383f","#8a8f98","#33383f","#8a8f98"]],
+ 'maewgwag':["hdoor",411,0,411,560,["#d8322f","#fff","#fff","#fff","#ef9fb4","#d8322f","#f4b51e","#f4b51e"]],
+ 'maidtiiyung':["hlaundry",499,0,315,560,["#33383f","#f4b51e","#33383f","#33383f","#d8322f","#f8ecd0","#d8322f"]],
+ 'maigrataang':["hkitchen",0,0,478,560,["#b5593c","#c9694a","#3f9a45","#3f9a45","#3f9a45","#3f9a45","#4fae4a"]],
+ 'mohnkaang':["hbed",0,560,560,221,["#8edcf0","#2f73ad","#fff","#2f73ad","#2f73ad"]],
+ 'mohtohd':["hkitchen",560,560,560,516,["#a87345","#73402a","#73402a","#33383f","#5e6b75","#f4b51e","#8edcf0","#4a4f58","#c9d3da"]],
+ 'pic-boat':["pictures",0,1260,900,630,["#e0ae4a","#bfe0e6","#f0b24a","#7fa88a","#5f9a7a","#5fa9b8","#a9623f","#e2a634","#2f7f7a","#d8597a","#f0b24a"]],
+ 'pic-elephant':["pictures",900,630,900,630,["#e0ae4a","#f6dcae","#e8792b","#8fb56a","#66727f","#7d8a99","#97a5b3","#b93a2a","#e2a634","#97a5b3","#e3b7b0","#fbf3de"]],
+ 'pic-fish':["pictures",900,1260,900,630,["#e0ae4a","#bfe3df","#e2c795","#5f9a4c","#d8597a","#e8792b","#74479c","#74479c","#2f6fae","#5fb4dc","#e2a634","#eefafa","#eefafa"]],
+ 'pic-lotus':["pictures",0,630,900,630,["#e0ae4a","#cfe6df","#6faab8","#5f9a4c","#5f9a4c","#f3b9c8","#f3b9c8","#ea94ad","#ea94ad","#f3b9c8","#e0708f","#e0708f","#f7d3dc","#7fae5a"]],
+ 'pic-sail':["pictures",900,0,900,630,["#e0ae4a","#f0a06a","#ffd76a","#3f7f8f","#2f73ad","#8c5427","#fff"]],
+ 'pic-stupa':["pictures",0,0,900,630,["#e0ae4a","#bfe0e6","#f0b24a","#8fb56a","#e2c27a","#e2c27a","#f3e6c8","#eadbb4","#e2a634","#c98a2f","#e2a634","#b93a2a"]],
+ 'pic-tuktuk':["pictures",0,1890,900,630,["#e0ae4a","#f6dcae","#d9a07a","#a9c3b4","#a89a8c","#2f73ad","#f4b51e","#d8322f","#cfe6ee","#f4b51e","#5b5148","#e9e2cc","#5b5148","#e9e2cc","#ffd76a"]],
+ 'promched':["hbath",519,560,560,166,["#d62f6b","#f9d3dc","#d62f6b","#d62f6b","#d62f6b","#ef9fb4"]],
+ 'puangmaalai':["hdoor",0,0,411,560,["#8c5427","#e0ae4a","#c65fa0","#fff","#fff","#c65fa0","#fff","#fff","#c65fa0","#fff","#fff","#c65fa0","#fff","#fff","#d8322f","#fff","#fff","#f4b51e"]],
+ 'tianhohm':["hbath",0,0,413,560,["#f9d3dc","#f8ecd0","#f4b51e","#fff"]]};
 // CONTENT ONLY. How sentences work: one short sentence with a gap, that you can say a lot with. They are listed in this order: move a block to change it.
 // lv: the speaking level it suits. The game offers the ones for your level first, after a chat. From level 3, three quick questions come first, and three right answers skip it. th, rom: the pattern, with … for the gap. what: what it does. rule: how to use it, in one line. ex: three lines that use it. key: the part that is the same in each.
 // swap: words that sound natural in it. Row: Thai|romanised|the whole sentence in English. id also names its review card, so never change one.
@@ -5716,6 +5848,23 @@ MORE.patterns=[
 อร่อยที่สุด|à-ròi têe-sùd|Where’s the place with the best food?
 ถูกที่สุด|tùug têe-sùd|Where’s the cheapest shop?
 คนเยอะ|khon yóe|Where’s the shop that’s always busy?`}];
+// CONTENT ONLY. The phrasebook (src/72-phrasebook.js): everyday situations, and what you'd say in each. No Thai is written here.
+// Every phrase is a line of yours from somewhere else in the game, so a correction there corrects it here too:
+//   stuck.1      the first phrase in "When you're stuck" (src/60-day-one.js)
+//   taxi.a       your first line in the easy version of that conversation, .b the second (data/easy.js)
+//   7.3          the third line of the seventh lesson (data/lessons.js)
+MORE.phrases=[
+{id:'stuck',t:'When you’re stuck',s:'Keep the conversation going',l:'stuck.1 stuck.2 c_review.a 2.1 9.12 c_opening.a'},
+{id:'way',t:'Taxis, trains and finding your way',s:'Say where you’re going',l:'taxi.a taxi.b p_train.a p_train.b bts.b waterfall.a waterfall.b vans.b'},
+{id:'eat',t:'Eating and drinking',s:'Order, praise it, and sort out a mistake',l:'cafe.a cafe.b food.b 7.3 7.1 f_lunch.a 3.2 7.9'},
+{id:'buy',t:'Shopping',s:'Try it, bargain and pay',l:'gifts.a mall.a mall.b bpui.a c_beans.b super.a super.b 9.4 7.11'},
+{id:'ill',t:'Feeling ill',s:'Say what’s wrong, and ask about medicine',l:'pharm.a p_med.a hbed.a hospital.a hospital.b gym.b t_ill.a pharm.b p_med.b'},
+{id:'fix',t:'Your flat and deliveries',s:'Report a problem, and get it mended',l:'condo.a 4.4 p_key.a 4.10 4.12 hdoor.b p_parcel.a 2.3'},
+{id:'bank',t:'The bank and immigration',s:'Forms, cards and photocopies',l:'bank.a bank.b p_card.b p_card.a immig.a immig.b p_visa.b p_visa.a'},
+{id:'chat',t:'Meeting people',s:'Small talk that goes somewhere',l:'6.1 6.4 hliving.a 6.9 6.8 6.11 8.9 6.12'},
+{id:'plan',t:'Making plans',s:'Agree a time, or say you’re late',l:'5.1 5.3 5.5 5.9 1.2 1.3 1.7 1.11 1.12 9.9'},
+{id:'no',t:'Asking favours, and saying no',s:'Kindly, in both directions',l:'2.7 2.10 2.12 3.1 3.3 3.7 3.8 3.10 3.12'}
+];
 // CONTENT ONLY. "What they remember" under the picture at the housewarming (storyParty in src/08-stories.js). Told at a party: fond, funny, never a telling off.
 // A line is offered only when the save shows that it happened, so each must be true of every way of getting there.
 MORE.remember={
@@ -7511,6 +7660,16 @@ c_strange|เขาทำตัวแปลกๆ|káo tam dtua bplàeg-bplàeg|
 `);
 // CONTENT ONLY. Two more sentences for each word in game/common2.js, so a review shows the word in new company. Row: word|Thai|romanised|English.
 (MORE.ex??=[]).push(`
+c_floor|นั่งพื้นก็ได้ครับ|nâng púen gôh-dâai khráb|I’m fine sitting on the floor.
+c_floor|กุญแจตกอยู่ที่พื้น|gun-jae dtòg yùu têe púen|The key’s on the floor.
+c_painter|ช่างทาสีจะมากี่โมง|châang-taa-sěe jà maa gèe mohng|What time’s the painter coming?
+c_painter|หาช่างทาสีอยู่ครับ|hǎa châang-taa-sěe yùu khráb|I’m looking for a painter.
+c_brown|หมาสีน้ำตาลตัวนั้นของใคร|mǎa sěe-nám-dtaan dtua nán kǒhng krai|Whose is that brown dog?
+c_brown|ผมอยากได้กระเป๋าสีน้ำตาล|phǒm yàag dâai grà-bpǎo sěe-nám-dtaan|I’d like a brown bag.
+c_palecolour|เอาสีอ่อนกว่านี้ครับ|ao sěe òhn gwàa née khráb|I’d like a lighter colour than this.
+c_palecolour|เสื้อสีชมพูอ่อน|sûea sěe-chom-puu òhn|a pale pink shirt
+c_darkcolour|สีนี้เข้มไปครับ|sěe née kêm bpai khráb|This colour’s too dark.
+c_darkcolour|กาแฟเข้มๆ แก้วหนึ่งครับ|gaa-fae kêm-kêm gâew nùeng khráb|A strong coffee, please.
 c_ordinary|รถติดแบบนี้เรื่องธรรมดา|ród-dtìd bàeb-née rûeang tam-má-daa|Traffic like this is perfectly normal.
 c_ordinary|วันธรรมดาคนไม่เยอะ|wan tam-má-daa khon mâi yóe|It isn’t busy on weekdays.
 c_special|เอาพิเศษชามหนึ่งครับ|ao pí-sàyd chaam nùeng khráb|One large bowl, please.
@@ -8576,6 +8735,105 @@ dee-dee|ดีๆ|well; carefully
 nám-bplào|น้ำเปล่า|plain water
 máng|มั้ง|(I’m guessing: “probably”)
 làe|แหละ|(“that very one”)`);
+// The Tales tab (src/76 to 78): read-aloud storybooks. Ids, levels and titles come from docs/story-briefs.md.
+// MORE.tales.shelf: [id, speaking level, title]. A story with a book in MORE.tales.books can be opened; the others are shown as coming soon.
+// A book's line: [Thai, romanised, English, its Thai words in order, split by spaces]. There is one Thai word for each romanised word, so each can be shown in script on its own.
+// The Thai is NOT checked: each line carries the "Not checked yet" mark until it is in data/checked.js.
+MORE.tales={shelf:[
+ ['1A2',1,'Little buffalo looks for Mum'],['1A3',1,'Goodnight, house on stilts'],['1B1',1,'Frog under the coconut shell'],['1B3',1,'Grandma’s beans'],['1C3',1,'Power cut party'],
+ ['2A2',2,'The elephant who would not get wet'],['2A3',2,'The lantern that lit the way'],['2B1',2,'Ta In and Ta Na share a fish'],['2B2',2,'Mekhala and Ramasun'],['2B3',2,'Toad King brings the rain'],['2C2',2,'Wrong bag on the night bus'],['2C3',2,'The golden-leaf customer'],
+ ['3A1',3,'Sudsakorn and the dragon horse'],['3A3',3,'Where the colours go at night'],['3B2',3,'Kraithong and Chalawan'],['3C1',3,'One stall, two mango sellers'],['3C3',3,'Back for the rice harvest'],
+ ['4A1',4,'Escape from the sea ogress'],['4A3',4,'The young naga goes to town'],['4B1',4,'Mae Nak Phra Khanong'],['4B3',4,'Sri Thanonchai takes you at your word'],['4C1',4,'Love letters on the ferry'],['4C3',4,'Meeting the parents'],
+ ['5A1',5,'The story that would not stay still'],['5A3',5,'The strangest animal in Himmaphan'],['5B1',5,'Khun Chang, Khun Phaen and Wanthong'],['5B2',5,'Wanthong’s side'],['5C1',5,'The poet’s last notebook'],['5C2',5,'Last fare of the night']],
+books:{'1A2':{art:'art/books/1a2/',blurb:'A buffalo calf asks everyone where Mum is',
+ title:['ลูกควายหาแม่','Lûug kwaai hǎa mâe','Little buffalo looks for Mum','ลูก ควาย หา แม่'],
+ pages:[
+  [['ตื่นแล้ว','Dtùen láew','I’m awake.','ตื่น แล้ว'],['แม่อยู่ไหน','Mâe yùu nǎi','Where is Mum?','แม่ อยู่ ไหน']],
+  [['พี่เป็ด เห็นแม่ไหม','“Pêe bpèd, hěn mâe mái”','“Duck, have you seen Mum?”','พี่ เป็ด เห็น แม่ ไหม'],['ไม่เห็น ดูในน้ำสิ','“Mâi hěn. Duu nai náam sì”','“No. Look in the water.”','ไม่ เห็น ดู ใน น้ำ สิ'],['ก้าบ ก้าบ','“Gâab gâab”','“Quack quack.”','ก้าบ ก้าบ']],
+  [['พี่กบ เห็นแม่ไหม','“Pêe gòb, hěn mâe mái”','“Frog, have you seen Mum?”','พี่ กบ เห็น แม่ ไหม'],['ไม่เห็น ดูใต้บ้านสิ','“Mâi hěn. Duu dtâi bâan sì”','“No. Look under the house.”','ไม่ เห็น ดู ใต้ บ้าน สิ'],['อ๊บ อ๊บ','“Ób ób”','“Ribbit ribbit.”','อ๊บ อ๊บ']],
+  [['พี่หมา เห็นแม่ไหม','“Pêe mǎa, hěn mâe mái”','“Dog, have you seen Mum?”','พี่ หมา เห็น แม่ ไหม'],['ไม่เห็น ดูบนถนนสิ','“Mâi hěn. Duu bon tà-nǒn sì”','“No. Look on the road.”','ไม่ เห็น ดู บน ถนน สิ'],['โฮ่ง โฮ่ง','“Hôhng hôhng”','“Woof woof.”','โฮ่ง โฮ่ง']],
+  [['ป้าไก่ เห็นแม่ไหม','“Bpâa gài, hěn mâe mái”','“Auntie Hen, have you seen Mum?”','ป้า ไก่ เห็น แม่ ไหม'],['ไม่เห็น ลองเรียกแม่สิ','“Mâi hěn. Lohng rîag mâe sì”','“No. Try calling her.”','ไม่ เห็น ลอง เรียก แม่ สิ'],['กุ๊ก กุ๊ก','“Gúg gúg”','“Cluck cluck.”','กุ๊ก กุ๊ก']],
+  [['เย็นแล้ว','Yen láew','It’s evening.','เย็น แล้ว'],['หนูคิดถึงแม่','Nǔu kíd-tǔeng mâe','I miss Mum.','หนู คิดถึง แม่']],
+  [['มอ… ลูกจ๋า','“Moh … lûug jǎa”','“Moo … my child.”','มอ ลูก จ๋า'],['ใครนะ','Krai ná','Who’s that?','ใคร นะ']],
+  [['แม่ แม่อยู่ในโคลน','“Mâe! Mâe yùu nai klohn”','“Mum! Mum’s in the mud!”','แม่ แม่ อยู่ ใน โคลน'],['แม่อยู่นี่ ลูก','“Mâe yùu nêe, lûug”','“I’m here, my love.”','แม่ อยู่ นี่ ลูก']],
+  [['มอ สนุกจัง','“Moh! Sà-nùg jang”','“Moo! This is fun.”','มอ สนุก จัง']]]}}};
+// Meanings for the words in the book that the game didn't have. A meaning that starts with a bracket is a sound or a small word, with nothing to practise.
+(MORE.gloss??=[]).push(`dtùen|ตื่น|wake up
+láew|แล้ว|already; now
+bpèd|เป็ด|duck
+duu|ดู|look
+náam|น้ำ|water
+gâab|ก้าบ|(what a duck says)
+gòb|กบ|frog
+ób|อ๊บ|(what a frog says)
+mǎa|หมา|dog
+hôhng|โฮ่ง|(what a dog says)
+gài|ไก่|chicken
+lohng|ลอง|try
+gúg|กุ๊ก|(what a hen says)
+nǔu|หนู|I, me (a child to a grown-up)
+moh|มอ|(what cattle say)
+jǎa|จ๋า|(said fondly after a name)
+klohn|โคลน|mud
+ná|นะ|(softens the sentence)
+kwaai|ควาย|buffalo
+hǎa|หา|look for`);
+
+// How each word in the books sounds, beside British English, for the Practise panel. Each reads after “Sounds like”. The tone isn't written here: src/78 reads it off the word's own marks.
+// romanised|sound
+MORE.tales.sounds=Object.fromEntries(`lûug|“Luke”. Stop the k at the back of your mouth, with no puff of air
+kwaai|the “qu” in “queen”, then “eye” with a long “ah”
+hǎa|“ha”, with a long “a” as in “father”
+mâe|“mare”, with no r sound at all
+dtùen|the t in “stop”, then “oo” said with your lips spread as if smiling (English has no vowel like it), then n
+láew|“lair” with no r, sliding into a w
+yùu|“you”
+nǎi|“nigh”
+pêe|“pee”
+bpèd|“bed”, but start with the p in “spot”. Don’t let the d pop
+hěn|“hen”, a female chicken
+mái|“my”
+mâi|“my”
+duu|“do”, held a little longer
+nai|“nigh”, said quickly
+náam|“n”, then the “a” in “father” held long, then “m”
+sì|“sit” without the t
+gâab|“garb” with no r, starting with the k in “skin”. Close your lips for the b and keep the air in
+gòb|“gob”, starting with the k in “skin”. Close your lips for the b and keep the air in
+dtâi|“tie”, with the t in “stop”
+bâan|“barn”, with no r
+ób|the “ob” in “job”. Close your lips for the b and keep the air in
+mǎa|“ma”, with a long “a” as in “father”
+bon|the start of “bonfire”
+tà-nǒn|“ta” as in “ta-ta”, then “non” as in “nonsense”
+hôhng|“hoe” with “ng” on the end
+bpâa|“pa”, with the p in “spot”
+gài|“guy”, but start with the k in “skin”
+lohng|“long”, with a longer vowel, as in “law”
+rîag|a lightly rolled r, then “ear” with no r, stopping on a k with no puff of air
+gúg|“cook”, but start with the k in “skin” and don’t let the last k pop
+yen|“yen”, the Japanese money
+nǔu|the “noo” in “noodle”
+kíd-tǔeng|“kid”, then t with “oo” said with your lips spread, then “ng”
+moh|“more” with no r
+jǎa|“jar” with no r
+krai|“cry”, with a lightly rolled r
+ná|“nah”, said quickly
+klohn|“clone”
+nêe|“knee”
+sà-nùg|the “su” in “sun”, then “nook”, without letting the k pop
+jang|the “jung” in “jungle”`.split('\n').map(r=>r.split('|')));
+
+// The warm-up before a story (src/80). It must not give the story away: teach only what its first pages open with, use no picture or line from later on,
+// and say nothing in the hook that the blurb doesn't. words: romanised: [Thai, English, a picture from the book, a note]. steps, in order: meet a word, recall it later
+// with other things between, and build a line: ['build', Thai, romanised, English, its words as on the tiles]. Nothing is built before each of its words is met.
+MORE.tales.books['1A2'].warm={hook:'A little buffalo wakes up and can’t find Mum. It asks everyone it meets. Will you be able to follow?',
+ words:{'mâe':['แม่','Mum',''],'nǎi':['ไหน','where?','calf-call'],'yùu':['อยู่','is (somewhere)','','It says where something or somebody is.'],
+  'hěn':['เห็น','see','calf'],'mái':['ไหม','(makes it a yes-or-no question)','','Put it at the end of a sentence to ask yes or no.']},
+ steps:[['meet','mâe'],['meet','nǎi'],['recall','mâe'],['meet','yùu'],['recall','nǎi'],['recall','yùu'],
+  ['build','แม่อยู่ไหน','Mâe yùu nǎi','Where is Mum?','mâe yùu nǎi'],
+  ['meet','hěn'],['meet','mái'],['recall','hěn'],['recall','mâe'],['recall','mái'],
+  ['build','เห็นแม่ไหม','Hěn mâe mái','Have you seen Mum?','hěn mâe mái']]};
 // CONTENT ONLY. "Tell it again": topics for a short story told three times.
 // title and hint are for the player. open: a way to begin (the player's own line). ask: three questions a listener might ask. words: useful words
 MORE.tell={

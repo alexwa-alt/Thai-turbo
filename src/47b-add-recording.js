@@ -11,6 +11,7 @@ const vaDo=async(mode,f)=>{let t;try{t=(await vaOpen()).transaction('x',mode)}ca
  return new Promise((r,n)=>{const q=f(t.objectStore('x'));t.oncomplete=()=>r(q?.result);t.onerror=t.onabort=()=>n(t.error||new Error('not saved'))})};
 const vaAll=p=>IDBKeyRange.bound(p,p+'\uffff'), vaList=p=>vaDo('readonly',s=>s.getAll(vaAll(p)));
 const vaDrop=id=>vaDo('readwrite',s=>{s.delete('who/'+id);s.delete('file/'+id);s.delete(vaAll(`clip/${id}/`))});
+const vaClear=()=>vaDo('readwrite',s=>s.clear());
 const vaRow=v=>{const {id,name,at,step,i,j,P,hist,n}=v;return {id,name,at,step,i,j,P,hist,n}};
 // Saves a step, unless another tab has deleted this recording, finished it or gone further with it
 const vaSave=(v,f)=>{const was=v.step;v.step++;return vaDo('readwrite',s=>{const q=s.get('who/'+v.id);q.onsuccess=()=>{if(q.result?.step!==was||q.result.done){v.lost=1;s.transaction.abort()}else f(s)};return q})};

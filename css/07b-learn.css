@@ -1,6 +1,6 @@
-/* the four home pages: Today, Learn, Explore and My Thai. They stay in reach at the top, because the Claude app puts its own button over the bottom of the page. */
-#tabs{position:sticky;top:-22px;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);padding:22px max(4px,calc(50vw - 360px)) 0;background:light-dark(#7a2118,#4c150e);border-bottom:3px solid #d9a336}
-#tabs button{border:0;border-image:none;background:none;min-height:50px;padding:8px 4px;font-size:18px;font-weight:600;color:#fbe3b4;position:relative}
+/* the five home pages: Today, Learn, Explore, Tales and My Thai. Where they don't all fit, the row slides sideways. They stay in reach at the top, because the Claude app puts its own button over the bottom of the page. */
+#tabs{position:sticky;top:-22px;z-index:2;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:22px max(4px,calc(50vw - 360px)) 0;background:light-dark(#7a2118,#4c150e);border-bottom:3px solid #d9a336}
+#tabs button{flex:1 0 auto;white-space:nowrap;scroll-margin-inline:28px;border:0;border-image:none;background:none;min-height:50px;padding:8px 8px;font-size:18px;font-weight:600;color:#fbe3b4;position:relative}
 #tabs [aria-current]{color:#fff;font-weight:700}#tabs [aria-current]::after{content:'';position:absolute;left:22%;right:22%;bottom:2px;height:4px;border-radius:4px;background:#f6cf6b}
 #tabs button:focus-visible{outline:3px solid #fff6df;outline-offset:-5px}
 #upbox{position:relative;z-index:1}#home .hero[hidden]{display:none}#home.plain .where{margin-top:0;padding-top:18px}

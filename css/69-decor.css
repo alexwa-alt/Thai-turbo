@@ -1,0 +1,14 @@
+/* having the rooms repainted (src/69-decor.js) */
+.dc-pic:not(:empty){margin:0 0 12px}.dc-room{display:block;width:100%;height:auto;max-height:36vh;margin:0;background:#8a7a6a}.dc-prop{background:#eadfc4;max-height:24vh}
+.dc-wall[data-act]{cursor:pointer}.dc-lit{opacity:.62;animation:dc-lit 1.4s ease-in-out 3}.dc-ring{cursor:pointer}.dc-ring:focus-visible circle:first-of-type{stroke:var(--pink);stroke-width:7}
+@keyframes dc-lit{50%{opacity:.25}}
+.dc-keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}.dc-keys button{min-height:58px;padding:4px 2px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}.dc-keys b,.dc-keys small{display:block}.dc-keys b{font-size:22px;line-height:1.2}.dc-keys small{font-size:13px;color:var(--soft)}.dc-keys .no{border-color:var(--pink)}.dc-num{padding:8px 14px}
+.dc-rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}.dc-rooms button{display:block;padding:0 0 8px;overflow:hidden;border:2px solid var(--line);background:var(--paper);color:var(--ink)}.dc-rooms img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:6px}.dc-rooms b,.dc-rooms small{display:block;line-height:1.3}.dc-rooms small{color:var(--soft);font-size:13px}
+.dc-shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}.dc-shelf button{min-height:64px;padding:6px 2px;border:2px solid var(--line);background:var(--paper);color:var(--ink);opacity:1}.dc-shelf svg{display:block;width:62px;max-width:100%;margin:0 auto}.dc-shelf b{display:block;font-size:14px;min-height:1.3em}.dc-shelf.small{grid-template-columns:repeat(auto-fit,minmax(74px,110px));justify-content:center}.dc-shelf .gone{opacity:.35}
+.dc-cols{grid-template-columns:repeat(4,minmax(0,1fr))}.dc-cols button{padding:6px 4px;font-size:16px}.dc-cols i,.dc-got i{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);margin-right:6px;vertical-align:-4px}
+.dc-shades{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.dc-shades button{min-height:52px;min-width:0;padding:0;border:2px solid #fff;border-radius:10px;box-shadow:0 0 0 1.500px #b99a63}.dc-shades [aria-pressed=true]{box-shadow:0 0 0 4px var(--pink)}.dc-ends{display:flex;justify-content:space-between;margin:4px 0 8px}.dc-got{margin-right:14px;white-space:nowrap}
+.dcpot{cursor:pointer}
+@media(max-width:560px){.dc-rooms,.dc-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.dc-lit{animation:none}}
+/* the shades have to be in view with the wall they change */
+.dc:has(.dc-shades) .dc-room{max-height:25vh;background:none}

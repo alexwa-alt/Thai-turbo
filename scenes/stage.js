@@ -15,10 +15,10 @@ const VERT=`#version 300 es
 in vec2 a;out vec2 q,p,u;uniform vec4 uBox,uView;uniform mat3 uM;uniform vec2 uShift;
 void main(){u=a*.5+.5;q=uBox.xy+u*uBox.zw;p=(uM*vec3(q,1)).xy+uShift;gl_Position=vec4((p.x-uView.x)/uView.z*2.,-(p.y-uView.y)/uView.w*2.,0,1);}`;
 const OUT=`in vec2 q,p,u;layout(location=0) out vec4 o0;layout(location=1) out vec4 o1;layout(location=2) out vec4 o2;\n`;
-const F_LAYER=HEAD+OUT+`uniform sampler2D uA,uB;uniform float uWins,uWet,uShade,uAir,uRain;uniform vec4 uPond,uRoad,uG1,uG2,uGk;uniform vec3 uHaze;uniform vec2 uLean;
+const F_LAYER=HEAD+OUT+`uniform sampler2D uA,uB;uniform float uWins,uWet,uShade,uAir,uRain;uniform vec4 uPond,uRoad,uG1,uG2,uGk;uniform vec2 uWide;uniform vec3 uHaze;uniform vec2 uLean;
 float leaf(vec3 c){float r=c.r+1e-3;return smoothstep(.42,.62,c.r)*smoothstep(.6,.7,c.g/r)*(1.-smoothstep(.8,.92,c.g/r))*(1.-smoothstep(.36,.6,c.b/r));}
 float spot(vec2 p,vec4 g,vec2 k){float w=4.+g.y*pow(clamp((p.y-g.z)/(g.w-g.z)*k.x,0.,1.),k.y);return step(1.,g.y)*smoothstep(w+6.,w,abs(p.x-g.x))*smoothstep(g.z,g.z+10.,p.y)*smoothstep(g.w,g.w-10.,p.y);}
-void main(){float m=washAt(p);vec4 k=mix(texture(uA,u),texture(uB,u),m);float n=mix(uNA,uNB,m);if(k.a<.003)discard;vec3 c=k.rgb/k.a;
+void main(){float m=washAt(p);vec2 v=vec2((q.x-uWide.x)/uWide.y,u.y);vec4 k=mix(texture(uA,v),texture(uB,v),m);float n=mix(uNA,uNB,m);if(k.a<.003)discard;vec3 c=k.rgb/k.a;
  float w=uWins*max(n,.6*uRain)*smoothstep(.55,.76,c.r)*smoothstep(.2,.36,c.r-c.b)*smoothstep(.56,.7,c.g/(c.r+.001))*(.72+.4*ns(floor(q/26.)*13.+vec2(floor(uT*.1),0)));
  float cl=smoothstep(.44,.64,ns(vec2(q.x*.011+uT*.35,q.y*.02+uT*.05))*.75+ns(vec2(q.x*.03+uT*.5,q.y*.05))*.25)*uShade*(1.-n)*(1.-uRain);c*=1.-cl*uFx*vec3(.13,.1,.05);c+=(1.-cl)*uShade*(1.-n)*uFx*vec3(.022,.015,.0);
  float gd=max(spot(q,uG1,uGk.xy),spot(q,uG2,uGk.zw));vec3 e=w*vec3(1.,.66,.28)*.95*uFx;
@@ -88,20 +88,30 @@ function Stage(cv,area,from){
  let L=null,SP=null,atlas=null,A=null,B=null,want='';const sets=new Map;
  const begin=f=>{const me=area;return R.load=Promise.all([f.layers(),f.parts(),f.sheet()]).then(([l,s,i])=>{if(area!==me)return;L=l;SP=s;if(atlas)gl.deleteTexture(atlas);atlas=upload(i,1);R.layers=L})};
  R.set=(a,f)=>{area=a;from=f;for(const x of sets.values())Object.values(x).forEach(t=>gl.deleteTexture(t));sets.clear();A=B=null;want='';R.ready=false;R.look=null;R.cam=now.cam=a.start||1000;begin(f)};if(area)begin(from);
+ // Layers painted from edge to edge carry on past both ends as a mirror image, so a hard pull never shows where the paint stops.
+ // loop: the other end of the layer instead, for one with writing at its edge
+ const EXTRA_W=420,wide=l=>l.x<=-200&&l.x+l.w>=2100;
  // One set of paintings for each time of day, fetched when it's first asked for. Only the last two are kept.
- const fetchLook=async k=>{if(sets.has(k))return sets.get(k);const me=area,names=Object.keys(L);let done=0;const ims=await Promise.all(names.map(async n=>{const i=await from.layer(n,k);await i.decode?.().catch(()=>{});R.onload?.(++done,names.length);return i}));if(area!==me)return;const s={};names.forEach((n,i)=>s[n]=upload(ims[i]));sets.set(k,s);return s};
+ const fetchLook=async k=>{if(sets.has(k))return sets.get(k);const me=area,names=Object.keys(L);let done=0;const ims=await Promise.all(names.map(async n=>{const i=await from.layer(n,k);await i.decode?.().catch(()=>{});R.onload?.(++done,names.length);return i}));if(area!==me)return;const s={};names.forEach((n,i)=>{s[n]=upload(ims[i]);if(wide(L[n]))gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,L[n].loop?gl.REPEAT:gl.MIRRORED_REPEAT)});sets.set(k,s);return s};
  R.show=async(k,quick)=>{want=k;await R.load;const me=area,s=await fetchLook(k);if(want!==k||area!==me||!s)return;if(!B||quick){A=B=k;now.mix=1}else if(B!==k){A=B;B=k;now.mix=0}R.look=k;R.ready=true;for(const [n,x] of sets)if(n!==A&&n!==B){Object.values(x).forEach(t=>gl.deleteTexture(t));sets.delete(n)}return s};
  const fbo=(w,h,n)=>{const f=gl.createFramebuffer(),t=[];gl.bindFramebuffer(gl.FRAMEBUFFER,f);for(let i=0;i<n;i++){const x=gl.createTexture();bind(7,x);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);par(gl.CLAMP_TO_EDGE);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0+i,gl.TEXTURE_2D,x,0);t.push(x)}gl.drawBuffers(t.map((_,i)=>gl.COLOR_ATTACHMENT0+i));return {f,t,w,h}};
  let S1=null,S2=null,bl=null,view=[0,0,1,1];
  const size=()=>{const d=Math.min(devicePixelRatio||1,2)*R.scale,w=Math.max(2,Math.round(cv.clientWidth*d)),h=Math.max(2,Math.round(cv.clientHeight*d));if(S1&&cv.width===w&&cv.height===h)return;cv.width=w;cv.height=h;for(const x of [S1,S2,...(bl||[])])if(x){gl.deleteFramebuffer(x.f);x.t.forEach(t=>gl.deleteTexture(t))}S1=fbo(w,h,3);S2=fbo(w,h,3);const q=k=>fbo(Math.max(2,w/k|0),Math.max(2,h/k|0),1);bl=[q(4),q(4),q(12),q(12)]};
- const measure=()=>{const a=cv.clientWidth/cv.clientHeight;let h=R.tall||1090,w=h*a;if(w>1860){w=1860;h=w/a}const half=w/2+34;R.cam=half>1000?1000:Math.max(half,Math.min(2000-half,R.cam));view=[now.cam,(area.foot||1114)-h/2,w,h]};
+ // How far you can look: area.ends, or the usual [34,1966]. While a finger pulls past that (R.held) the picture gives a little, never more than GIVE, and then comes back.
+ const GIVE=90;let aim=R.cam;
+ const fit=()=>{const a=cv.clientWidth/cv.clientHeight||1;let h=R.tall||1090,w=h*a;if(w>1860){w=1860;h=w/a}const [e0,e1]=area.ends||[34,1966],lo=Math.min(e0+w/2,(e0+e1)/2),hi=Math.max(e1-w/2,(e0+e1)/2),c=Math.max(lo,Math.min(hi,R.cam)),d=R.cam-c;
+  aim=R.held?c+Math.sign(d)*GIVE*(1-Math.exp(-Math.abs(d)/240)):R.cam=c;now.cam=Math.max(lo-GIVE,Math.min(hi+GIVE,now.cam));return [w,h]};
+ const measure=()=>{const [w,h]=fit();view=[now.cam,(area.foot||1114)-h/2,w,h]};
  R.span=()=>view[2];R.toScene=(x,y)=>{const r=cv.getBoundingClientRect();return [view[0]+((x-r.left)/r.width-.5)*view[2],view[1]+((y-r.top)/r.height-.5)*view[3]]};
  // where a point on one of the layers is on the screen, for the name labels
  R.toScreen=(x,y,k)=>{const s=shift(k),r=cv.getBoundingClientRect();return [((x+s[0]-view[0])/view[2]+.5)*r.width,((y+s[1]-view[1])/view[3]+.5)*r.height]};
+ // What you'd go into at this point of the screen: a place from area.doors, [place, left, top, right, bottom, layer] or something that gives one for this moment. The first that fits counts; one with no place is only in the way.
+ R.door=(x,y)=>{if(!R.ready)return null;const [X,Y]=R.toScene(x,y);for(const o of area.doors||[]){const d=typeof o==='function'?o(R.t):o,s=shift(d[5]||0);if(X>=d[1]+s[0]&&X<=d[3]+s[0]&&Y>=d[2]+s[1]&&Y<=d[4]+s[1])return d[0]?d:null}return null};
  R.tap=(x,y)=>{taps[tapN++%6]=[x,y,0,1]};
- R.jump=()=>{for(const k of ['rain','fest','cam','depth'])now[k]=R[k];now.lean=[...R.lean];now.mix=1};
+ R.jump=()=>{fit();for(const k of ['rain','fest','depth'])now[k]=R[k];now.cam=aim;now.lean=[...R.lean];now.mix=1};
  // how far a layer slides: k is 1 for the sky, 0 for the ground you look at, below 0 for things nearer than that
- const shift=k=>R.fx?[((now.cam-1000)*k+now.lean[0]*k*-34)*now.depth,now.lean[1]*k*-12*now.depth]:[0,0];
+ // The sky, and the sun in it, stays where it is however you look around: it only cancels the camera, and doesn't lean with the mouse
+ const shift=k=>k===1?[now.cam-1000,0]:R.fx?[((now.cam-1000)*k+now.lean[0]*k*-34)*now.depth,now.lean[1]*k*-12*now.depth]:[0,0];
  const ID=[1,0,0,0,1,0,0,0,1];let P=null,K=0;
  const use=(p,box,k=0,M=ID)=>{P=p;gl.useProgram(p.P);const u=p.u;gl.uniform4f(u('uBox'),...box);gl.uniform4f(u('uView'),...view);gl.uniformMatrix3fv(u('uM'),false,M);const s=shift(k);gl.uniform2f(u('uShift'),s[0],s[1]);
   gl.uniform1i(u('uNoise'),0);gl.uniform1f(u('uT'),R.t);gl.uniform1f(u('uFx'),R.fx);gl.uniform1f(u('uMix'),now.mix);gl.uniform1f(u('uNA'),LOOKS[A].night);gl.uniform1f(u('uNB'),LOOKS[B].night);return u};
@@ -110,7 +120,7 @@ function Stage(cv,area,from){
  // ---- what a scene can ask for ----
  R.size=id=>SP[id];
  const g={R,get t(){return R.t},get night(){return LOOKS[A].night*(1-now.mix)+LOOKS[B].night*now.mix},get rain(){return R.fx?now.rain:0},get fest(){return R.fx?now.fest:0},
-  layer(n){const l=L[n];if(!l||l.off)return;K=l.k;const u=use(PR.layer,[l.x,l.y,l.w,l.h],l.k);bind(1,sets.get(A)[n]);bind(2,sets.get(B)[n]);gl.uniform1i(u('uA'),1);gl.uniform1i(u('uB'),2);gl.uniform1f(u('uWins'),l.wins||0);gl.uniform1f(u('uRain'),g.rain);gl.uniform1f(u('uWet'),l.wet?1:0);gl.uniform1f(u('uShade'),l.solid||l.k>.3||l.k<-.2||l.indoors?0:1);gl.uniform1f(u('uAir'),l.air||0);gl.uniform3f(u('uHaze'),...blend('haze'));gl.uniform4f(u('uPond'),...(l.pond?[l.x,l.y,l.x+l.w,l.y+l.h]:[0,0,0,0]));gl.uniform4f(u('uRoad'),...(l.road||[0,0]),...(l.sign||[9e3,9e3]));gl.uniform2f(u('uLean'),...now.lean);
+  layer(n){const l=L[n];if(!l||l.off)return;K=l.k;const X=wide(l)?EXTRA_W:0,u=use(PR.layer,[l.x-X,l.y,l.w+2*X,l.h],l.k);gl.uniform2f(u('uWide'),l.x,l.w);bind(1,sets.get(A)[n]);bind(2,sets.get(B)[n]);gl.uniform1i(u('uA'),1);gl.uniform1i(u('uB'),2);gl.uniform1f(u('uWins'),l.wins||0);gl.uniform1f(u('uRain'),g.rain);gl.uniform1f(u('uWet'),l.wet?1:0);gl.uniform1f(u('uShade'),l.solid||l.k>.3||l.k<-.2||l.indoors?0:1);gl.uniform1f(u('uAir'),l.air||0);gl.uniform3f(u('uHaze'),...blend('haze'));gl.uniform4f(u('uPond'),...(l.pond?[l.x-X,l.y,l.x+l.w+X,l.y+l.h]:[0,0,0,0]));gl.uniform4f(u('uRoad'),...(l.road||[0,0]),...(l.sign||[9e3,9e3]));gl.uniform2f(u('uLean'),...now.lean);
    const [G,H]=[0,1].map(i=>l.gold?.[i]||[0,0,0,1,1,1]);gl.uniform4f(u('uG1'),...G.slice(0,4));gl.uniform4f(u('uG2'),...H.slice(0,4));gl.uniform4f(u('uGk'),...G.slice(4),...H.slice(4));quad();
    if(l.palmsAt)for(const [x,y,s] of l.palmsAt)g.palm(x,y,s)},
   at(k){K=k},
@@ -141,7 +151,7 @@ function Stage(cv,area,from){
  const target=x=>{gl.bindFramebuffer(gl.FRAMEBUFFER,x?x.f:null);gl.viewport(0,0,x?x.w:cv.width,x?x.h:cv.height)};
  const full=()=>[view[0]-view[2]/2,view[1]-view[3]/2,view[2],view[3]];
  function post(){gl.disable(gl.BLEND);target(S2);const u=use(PR.water,full());S1.t.forEach((t,i)=>bind(1+i,t));['uS','uE','uK'].forEach((n,i)=>gl.uniform1i(u(n),1+i));gl.uniform4fv(u('uTap'),taps.flat());const s=shift(1);gl.uniform4f(u('uOrb'),area.orb[0]+s[0],area.orb[1],area.orb[2],0);gl.uniform1f(u('uLine'),area.line||1e4);gl.uniform1f(u('uKind'),area.pool?2:1);gl.uniform1f(u('uRoadY'),area.roadY||1e4);gl.uniform1f(u('uRain'),g.rain);gl.uniform3f(u('uWater'),...blend('water'));gl.uniform3f(u('uGlow'),...blend('glow'));gl.uniform2f(u('uShift'),0,0);quad();gl.enable(gl.BLEND)}
- R.draw=dt=>{if(!R.ready||gl.isContextLost())return;if(!R.still)R.t+=dt;const e=k=>1-Math.exp(-dt*k);now.cam+=(R.cam-now.cam)*e(7);size();measure();
+ R.draw=dt=>{if(!R.ready||gl.isContextLost())return;if(!R.still)R.t+=dt;const e=k=>1-Math.exp(-dt*k);size();fit();now.cam+=(aim-now.cam)*e(7);measure();
   now.rain+=(R.rain-now.rain)*e(1.6);now.fest+=(R.fest-now.fest)*e(1.8);now.depth+=(R.depth-now.depth)*e(4);for(const i of [0,1])now.lean[i]+=(R.lean[i]-now.lean[i])*e(4);if(now.mix<1)now.mix=Math.min(1,now.mix+dt*(R.calm?9:.95));for(const t of taps)if(t[2]>=0&&(t[2]+=dt)>4)t[2]=-1;
   bind(0,R.noise);target(S1);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);over();area.draw(g);gl.disable(gl.BLEND);
   const blur=(from,to,x,y)=>{target(to);const u=use(PR.blur,full());bind(1,from);gl.uniform1i(u('uA'),1);gl.uniform2f(u('uStep'),x/to.w,y/to.h);gl.uniform2f(u('uShift'),0,0);quad()};

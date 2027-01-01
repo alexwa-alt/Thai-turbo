@@ -392,7 +392,7 @@ paai-nai|ภายใน|within
 tǎew|แถว|row; area; loaf (counting word)
 pǎeng|แผง|market stall; strip (of pills)
 dtûu-yen|ตู้เย็น|fridge
-taa|ทา|put on; rub on
+taa|ทา|put on; rub on; paint
 dùem|ดื่ม|drink
 kǎen|แขน|arm
 sohng|ซอง|sachet; envelope

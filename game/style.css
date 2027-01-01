@@ -9,7 +9,7 @@ button:disabled{cursor:default;opacity:.6}:focus-visible{outline:3px solid var(-
 header{display:flex;align-items:center;gap:14px;padding:4px max(16px,3vw);background:var(--paper)}
 h1{margin:0;font:700 34px/1.6 Charm,Mali,serif;color:var(--thai);white-space:nowrap}header p{margin:0;flex:1;color:var(--soft);font-size:15px;line-height:1.3}#read span{display:inline-block;white-space:nowrap;margin-right:16px}#read b{color:var(--ink)}
 .purse{display:flex;align-items:center;gap:8px;font-size:18px}.purse i{width:22px;height:22px;border-radius:50%;background:#f4b51e;border:4px double #a8700a}
-.pan{overflow-x:auto;background:var(--bg)}#scene{background:center/100% 100%}.shopsign{font:700 27px Charm,Mali;fill:#fff1cf}#scene{width:max(100%,820px);max-width:1240px;margin:auto}#scene svg{display:block;width:100%;height:auto}
+.pan{overflow-x:auto;overscroll-behavior-x:none;background:var(--bg)}#scene{background:center/100% 100%}.shopsign{font:700 27px Charm,Mali;fill:#fff1cf}#scene{width:max(100%,820px);max-width:1240px;margin:auto}#scene svg{display:block;width:100%;height:auto}
 .sign{font:700 20px Mali;fill:#3a2413}.sign .th{fill:#a8281d}.bloom{font:600 19px "Noto Sans Thai Looped";fill:#a8281d}
 .hit{cursor:pointer;outline:none}.hit:focus-visible{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 3px #c9225f)}.dry{opacity:.55;transform:scaleY(.8)}
 main{max-width:1240px;margin:auto;padding:16px max(16px,3vw) 28px}
@@ -120,6 +120,8 @@ button.w[aria-expanded=true]{background:var(--pink);color:var(--onpink);text-dec
 /* areas: the screens between home and the places */
 header h1 [lang=th]{font-size:.74em;position:relative;top:.12em}/* tall letters: ไ would be cut off */
 header h1 button{all:unset;cursor:pointer;font:inherit;color:inherit}header h1 button:focus-visible{outline:3px solid var(--pink);outline-offset:4px;border-radius:6px}#home h2:focus{outline:none}
+@media(max-width:430px){header h1 button{font-size:28px}}@media(max-width:380px){header h1 button{font-size:22px}}@media(max-width:350px){header h1 button{font-size:18px}}/* the name keeps clear of the Shop button on a small phone */
+.where .q h2{text-wrap:balance}/* two even lines on a phone, not one word left over */
 #home{position:relative}#home .up{position:absolute;z-index:1;left:max(12px,2vw);top:14px;background:var(--paper);border:3px solid #d9a336;border-radius:99px;padding:6px 16px 6px 12px;font-size:16px}#home .up::before{content:'';display:inline-block;width:9px;height:9px;border:solid currentColor;border-width:0 0 3px 3px;rotate:45deg;margin:0 8px 1px 3px}
 .cards.areas{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}.areas strong{font-size:21px}.areas span{padding:12px 16px 14px}.cards .pv{overflow:hidden}
 @media(min-width:561px){.cards.areas:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:960px){.cards.areas:has(>:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -153,6 +155,15 @@ header h1 button{all:unset;cursor:pointer;font:inherit;color:inherit}header h1 b
 .help .wlist{margin:8px 0}.help .ex{margin:10px 0 4px}.help .soft{margin-top:8px}.fix summary{cursor:pointer;padding:8px 0;font-weight:600}
 #body textarea{width:100%;box-sizing:border-box;font:13px/1.4 monospace;padding:10px;border:1.5px solid var(--edge,#999);border-radius:4px;background:var(--paper);color:inherit;resize:vertical;overflow-wrap:anywhere}
 .alive .flick{animation:flick .9s ease-in-out var(--w,0s) infinite alternate}@keyframes flick{0%{scale:1 1;rotate:-2deg}30%{scale:.93 1.09;rotate:2deg}60%{scale:1.05 .94;rotate:-1deg}100%{scale:.96 1.05;rotate:3deg}}.alive .spin.slow{animation-duration:2.6s}
+/* The fonts travel with the game (game/fonts/, made by tools/fonts.py), so opening it asks nobody else for anything. Until one has arrived, the words show in the device's own font. */
+@font-face{font-family:Mali;font-weight:400;font-display:swap;src:url(fonts/mali-400.woff2) format("woff2")}
+@font-face{font-family:Mali;font-weight:600;font-display:swap;src:url(fonts/mali-600.woff2) format("woff2")}
+@font-face{font-family:Mali;font-weight:700;font-display:swap;src:url(fonts/mali-700.woff2) format("woff2")}
+@font-face{font-family:Charm;font-weight:700;font-display:swap;src:url(fonts/charm-700.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Thai Looped";font-weight:400;font-display:swap;src:url(fonts/noto-sans-thai-looped-400.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Thai Looped";font-weight:600;font-display:swap;src:url(fonts/noto-sans-thai-looped-600.woff2) format("woff2")}
+@font-face{font-family:Kanit;font-weight:500;font-display:swap;src:url(fonts/kanit-500.woff2) format("woff2")}
+@font-face{font-family:"Noto Serif Thai";font-weight:500;font-display:swap;src:url(fonts/noto-serif-thai-500.woff2) format("woff2")}
 /* extra activities */
 .unchk{display:inline-block;font:400 12.5px/1.3 inherit;font-size:12.5px;color:inherit;opacity:.8;background:none;border:0;border-bottom:1.5px dotted currentColor;border-radius:0;padding:3px 0;margin:2px 0 4px;min-height:0;box-shadow:none;cursor:pointer;position:relative}button.unchk::after{content:"";position:absolute;inset:-4px -6px -10px}
 span.unchk{border:0;cursor:auto}
@@ -167,9 +178,9 @@ span.unchk{border:0;cursor:auto}
 .qlist .again{min-height:44px;margin-top:8px;padding:8px 16px;font-size:15px}
 button.w.th{display:inline-flex;flex-direction:column;align-items:center;vertical-align:baseline;text-decoration:none;line-height:1.35;border-bottom:1.5px dotted currentColor}button.w.th [lang=th]{font-size:1.25em;font-weight:500}button.w.th small{font-size:12.5px;font-weight:400;line-height:1.1;margin:0;opacity:.85}
 .lf{flex:1;min-width:0}
-/* the four home pages: Today, Learn, Explore and My Thai. They stay in reach at the top, because the Claude app puts its own button over the bottom of the page. */
-#tabs{position:sticky;top:-22px;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);padding:22px max(4px,calc(50vw - 360px)) 0;background:light-dark(#7a2118,#4c150e);border-bottom:3px solid #d9a336}
-#tabs button{border:0;border-image:none;background:none;min-height:50px;padding:8px 4px;font-size:18px;font-weight:600;color:#fbe3b4;position:relative}
+/* the five home pages: Today, Learn, Explore, Tales and My Thai. Where they don't all fit, the row slides sideways. They stay in reach at the top, because the Claude app puts its own button over the bottom of the page. */
+#tabs{position:sticky;top:-22px;z-index:2;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:22px max(4px,calc(50vw - 360px)) 0;background:light-dark(#7a2118,#4c150e);border-bottom:3px solid #d9a336}
+#tabs button{flex:1 0 auto;white-space:nowrap;scroll-margin-inline:28px;border:0;border-image:none;background:none;min-height:50px;padding:8px 8px;font-size:18px;font-weight:600;color:#fbe3b4;position:relative}
 #tabs [aria-current]{color:#fff;font-weight:700}#tabs [aria-current]::after{content:'';position:absolute;left:22%;right:22%;bottom:2px;height:4px;border-radius:4px;background:#f6cf6b}
 #tabs button:focus-visible{outline:3px solid #fff6df;outline-offset:-5px}
 #upbox{position:relative;z-index:1}#home .hero[hidden]{display:none}#home.plain .where{margin-top:0;padding-top:18px}
@@ -501,6 +512,9 @@ body:has(#sheet[open]) :is(.folk,.bg-under) *,.unseen :is(.folk,.bg-under) *{ani
 .wel-wait{margin:0;text-align:center;min-height:1.5em}.wel [data-held]{outline:3px solid #f6cf6b;outline-offset:2px}
 .way-why{margin:6px 0 10px;font-size:16px;line-height:1.5}.wel h3{margin:4px 0 -6px}
 .where :is(.way-why,.wel-wait){color:#f6ead0}
+/* the coffee cup: a small card while they save, then the next step */
+.wel-save{display:flex;align-items:center;gap:14px;text-align:left;padding:10px 16px}.wel-save>span{flex:1;display:grid;gap:3px}.wel-save .bar{margin:5px 0 0;display:block}
+.wel-buy .thumb{display:block;width:100%;height:132px;padding:14px 0 0}
 /* day one: the spellings, two phrases and the numbers (src/60-day-one.js) */
 .meet-l{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:8px 0 0}
 .ears{list-style:none;padding:0;margin:0 0 14px}.ears li{display:grid;grid-template-columns:auto minmax(84px,1fr) 74px minmax(0,1.6fr);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.ears.two li{grid-template-columns:auto minmax(84px,1fr) minmax(0,2fr)}.ears em{font-style:normal;font-size:15px;line-height:1.35}.ears small,#eartry .opts small{display:block}.ears .tn-curve{height:36px}
@@ -549,6 +563,16 @@ body:has(#sheet[open]) :is(.folk,.bg-under) *,.unseen :is(.folk,.bg-under) *{ani
 @media(prefers-reduced-motion:reduce){.hd-thump,.hd-swing,.hd-roll,.hd-bob,.hd-raise{animation:none}}
 /* Moving water, light and gold (src/62-glow.js). It fades in over the painting. */
 .live .glow{inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}.live .glow.on{opacity:1}
+/* the fisherman on the home picture. 1 of the picture's own units is .05cqw */
+.live .rower{left:0;top:86.6%;width:0;height:0;translate:113cqw}.rower *{position:absolute}.rclip{left:-10cqw;top:-13cqw;width:21cqw;height:13.7cqw;overflow:hidden}
+.rower .rb,.rower .rm{top:2.75cqw;height:12.5cqw;background:url(art/v-rower.webp) 0 0/27cqw 12.5cqw no-repeat}.rower .rb{left:1cqw;width:18cqw}.rower .rm{left:10.8cqw;width:9cqw;background-position:-18cqw 0;transform-origin:4.35cqw 5.85cqw}
+.rflip{transform:scaleY(-.5);transform-origin:50% 100%;opacity:.2}.rower.n .rclip i{filter:brightness(.74) saturate(.9)}
+.rwake{left:-7cqw;top:.55cqw;width:15.5cqw;height:.55cqw;border-radius:50%;border-bottom:.12cqw solid #eaf6ee;opacity:.45}.rwake.b{left:4cqw;top:1cqw;width:9cqw;opacity:.25}
+.rlamp{left:-10.2cqw;top:-7.6cqw;width:8cqw;height:8cqw;border-radius:50%;background:radial-gradient(closest-side,#ffd98acc,#ffb84a44 45%,transparent)}
+.alive .rower .rm{animation:rowing 3.8s ease-in-out infinite}@keyframes rowing{0%,100%{transform:translateY(-.2cqw) rotate(4deg)}14%{transform:translateY(.2cqw) rotate(4deg)}56%{transform:translateY(.2cqw) rotate(-8deg)}70%{transform:translateY(-.2cqw) rotate(-8deg)}}
+.alive .rsurge{animation:rsurge 3.8s ease-in-out infinite}@keyframes rsurge{0%,14%,100%{translate:.35cqw;rotate:-.5deg}56%{translate:-.35cqw;rotate:.5deg}}
+.alive .rwake{animation:rwake 3.8s ease-in-out infinite}@keyframes rwake{50%{scale:1.06 1.2}}
+.alive .rlamp{animation:rlamp 2.6s ease-in-out infinite}@keyframes rlamp{50%{opacity:.82}}
 /* Day or night, rain and the festival (src/63-sky.js) */
 #home{--skytop:46px}#home .up{z-index:2}#upbox{z-index:2}
 #skybar{display:grid;gap:8px}#skybar>div{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -576,10 +600,17 @@ body:has(#sheet[open]) :is(.folk,.bg-under) *,.unseen :is(.folk,.bg-under) *{ani
 .stagecv{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}.stagecv:active{cursor:grabbing}.stagecv:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 .lookhint{position:absolute;left:50%;bottom:34px;translate:-50% 0;margin:0;padding:5px 16px;background:var(--paper);color:var(--ink);border:2px solid #d9a336;font-weight:600;font-size:15px;pointer-events:none;white-space:nowrap}
 .live .drops.dry{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,18.4% 18.2%,92.5% 18.2%,92.5% 52.6%,18.4% 52.6%,18.4% 18.2%)}
+.doortag{position:absolute;translate:-50% calc(-100% - 6px);margin:0;padding:4px 14px;background:var(--paper);color:var(--ink);border:2px solid #d9a336;border-radius:12px;font-size:15px;line-height:1.35;pointer-events:none;white-space:nowrap;z-index:2}.doortag span{color:var(--soft,inherit)}
 /* The welcome sign hangs below the picture, with only the tip of its roof over the water, so the river, the pool and the canal can be seen */
 #home:not(.inarea) .hero{height:clamp(270px,min(50vw,65vh),720px)}#home:not(.inarea) .hero :is(.live,.poster){top:66%;translate:-50% -66%}
 #home .where>.q{margin-top:34px}#home .where>.q::before{width:min(200px,60%)}
 @media(max-width:700px){#home .where>.q{margin-top:28px}#home .where>.q::before{width:170px}}
+/* Light in the rooms (src/65-rooms.js). The lit picture is wider and taller than the painting, by the side walls and the ceiling, so what lies over the painting moves in to match. */
+#scene .litcv{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}#scene .litcv.on{opacity:1;transition:opacity .3s}
+#scene.roomlit{display:flow-root;background-size:90.498% 95.076%;background-position:50% 100%;background-repeat:no-repeat;background-color:#4b2f24;width:max(100%,906px);max-width:1370px}
+#scene.roomlit>.live{inset:4.924% 4.751% 0;width:auto;height:auto}
+#scene.roomlit>.bg-under{display:none} /* the lit picture sways its own curtains */
+#scene.roomlit>.fg{margin:2.625% 4.751% 0}
 /* the shop, and everything that points to it: the purse, the note under coins you have earned, and your home on the first screen */
 .purse b{font-size:16px}
 .coinnote{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:10px 14px;border:2px solid #d9a336;border-radius:16px;background:var(--paper);text-align:left}.coinnote p{flex:1;margin:0;line-height:1.35}.coinnote .thumb{width:52px;height:48px}
@@ -589,3 +620,125 @@ body:has(#sheet[open]) :is(.folk,.bg-under) *,.unseen :is(.folk,.bg-under) *{ani
 .wares{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
 .wares li{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 10px 10px;border:2px solid var(--line);border-radius:18px;background:var(--paper);text-align:center;line-height:1.25}.wares .thumb{width:100%;height:104px;margin-bottom:6px}.wares small{color:var(--soft)}.wares button{margin-top:auto;width:100%;min-height:44px}.wares li>small{margin-bottom:8px}.wares .bar{width:100%;margin:0 0 8px}.wares .own{border-color:#d9a336}
 #body h3>small{font-weight:400;color:var(--soft)}
+
+/* My home, on the Explore page: apart from the areas, and wider */
+.myhome{margin:26px 0 38px;padding:18px;background:var(--paper);border:3px solid #d9a336;border-radius:18px;line-height:1.3}.myhome>button{display:block;width:100%;padding:0;border:0;border-image:none;background:none;color:inherit;text-align:left}.myhome .pv{overflow:hidden;border-radius:10px;border:3px solid #d9a336}.myhome .pv img{display:block;width:100%;height:auto;aspect-ratio:2.7;object-fit:cover;object-position:50% 38%}.myhome>button>span{display:block;padding:10px 6px 2px}.myhome strong,.myhome small{display:block}.myhome strong{font-size:24px}.myhome small{font-weight:400;font-size:15px;color:var(--soft)}
+.mythings{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:8px;padding:10px 6px 2px;border-top:2px dashed var(--line)}.mythings p{flex:1 1 150px;margin:0}.mythings .shelf{display:flex;gap:6px}.mythings .thumb{width:46px;height:46px;flex:0 1 46px;min-width:0}
+@media(max-width:560px){.myhome{margin:18px 0 22px}.myhome .pv img{aspect-ratio:2}.mythings .shelf{flex:1 1 100%;justify-content:space-between}.mythings .shelf .thumb{max-width:15%}.mythings .shelf:not(:has(:nth-child(4))){justify-content:flex-start}}
+@media(hover:hover){.myhome>button:hover strong{color:var(--thai)}}
+@media(min-width:940px){.myhome{display:grid;grid-template-columns:1fr;position:relative}.myhome>button{display:grid;grid-template-columns:64% 1fr;gap:20px}.myhome .pv img{aspect-ratio:2.35}.myhome>button>span{padding-top:18px}.mythings{position:absolute;right:20px;bottom:18px;width:calc(36% - 36px);padding:12px 0 0}.mythings .shelf{flex:1 1 100%}.mythings p{flex:1 1 100%}}
+@media(max-width:560px){.mythings .yes{width:100%}}
+/* painting the things you buy: src/67-paint.js. The paper and the paints are the same by day and by night */
+.wares .mine{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;margin-top:auto}.wares .mine button{padding:4px 0;font-size:15px}
+.ptword{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 12px;text-align:center}.ptword .note{flex:1 1 100%;margin:0}
+.ptways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.ptways button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 10px;border:2px solid #d9a336;border-radius:18px;background:var(--paper);line-height:1.25}.ptways small{font-weight:400;color:var(--soft);font-size:14px}.ptways canvas,.ptplain{display:block;box-sizing:border-box;width:100%;height:auto;aspect-ratio:300/230;object-fit:contain;margin-bottom:6px;border-radius:10px;background:#efe0bd}.ptplain{position:relative}.ptplain .thumb,.ptplain img{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain}.low canvas,.low .ptplain{aspect-ratio:300/178}#sheet:has(.low){max-height:min(860px,100dvh - 10px - var(--ask))}
+.ptpics{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:0 -4px 4px;scrollbar-width:thin}.ptpics button{flex:1 0 112px;display:flex;flex-direction:column;align-items:center;padding:6px 4px;border:2px solid var(--line);border-radius:14px;background:var(--paper);line-height:1.2;font-size:14px;white-space:nowrap}.ptpics small{font-weight:400;font-size:14px;color:var(--soft)}.ptpics canvas{width:66px;height:46px}.ptpics [aria-pressed=true]{border-color:#d9a336;background:var(--tint);box-shadow:inset 0 0 0 1px #d9a336}
+#sheet:has(.ptbox){width:min(1080px,100vw - 20px);max-height:min(860px,100dvh - 10px - var(--ask))}
+.ptbox{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}.ptbox .ptpics{grid-column:1/-1}.ptbox>*{min-width:0}
+.ptstage{position:relative;overflow:hidden;border:3px solid #d9a336;border-radius:14px;background:#efe0bd;height:min(54vh,500px);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.ptview{position:absolute;left:0;top:0;transform-origin:0 0;cursor:none}.ptstage[data-tool=fill] .ptview{cursor:pointer}.ptview:focus{outline:none}.ptstage:has(.ptview:focus-visible){outline:3px solid var(--thai);outline-offset:2px}
+.pics .ptstage{height:min(42vh,420px)}
+.pthome{position:absolute;inset:0}.pthome svg{width:100%;height:100%;display:block}.pttip{position:absolute;left:0;top:0;display:none;border:2px solid #3b231d;outline:1.5px solid #fff;border-radius:50%;pointer-events:none}
+.ptsay{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;margin-top:4px}.ptsay p{display:flex;align-items:center;gap:8px;margin:0;line-height:1.3}.ptsay .spk{flex:none}.ptsay b{color:var(--thai)}.ptsay .link{flex:none;min-height:44px}
+.ptrow{display:flex;flex-wrap:wrap;gap:8px}.ptrow button{min-height:46px;padding:4px 14px}.ptrow .sq{width:46px;padding:0;font-size:22px}.ptrow .yes{margin-left:auto}
+.ptbox aside{display:grid;gap:14px}.pttools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.pttools button{display:grid;justify-items:center;align-content:end;gap:4px;height:72px;padding:6px 1px;border:2px solid #e2cf9f;border-radius:12px;background:#fffdf6;color:#3b231d;font-size:14px;line-height:1.1}.pttools i{width:var(--d);height:var(--d);border-radius:50%;background:#3b231d}.pttools svg{width:28px;height:28px}.pttools [aria-pressed=true]{border-color:#8c211b;background:#fbe3c2;box-shadow:inset 0 0 0 1px #8c211b}
+.ptpans{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.ptpans button{aspect-ratio:1;min-height:40px;min-width:0;padding:0;border:2px solid #fff;border-radius:10px;box-shadow:0 0 0 1.5px #b99a63;background:var(--c)}.ptpans [aria-pressed=true]{box-shadow:0 0 0 4px var(--pink)}.ptpans .water{--c:#e4f3f6}.ptpans svg{width:60%;height:60%;display:block;margin:auto}
+.ptany{display:flex;align-items:center;gap:10px;margin-top:10px;padding:4px 12px;min-height:48px;border:2px dashed #d9a336;border-radius:12px;font-weight:600;cursor:pointer}.ptany input{width:44px;height:36px;padding:0;border:0;background:none;cursor:pointer}
+.ptmix{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;min-height:44px;font-size:15px}.ptmix input{width:100%;height:32px;accent-color:#b93a2a}.ptbox aside .set,.ptbox aside .hint{margin:0}
+@media(max-width:800px){#sheet:has(.ptbox) #body{padding:8px 14px 20px}.ptbox{grid-template-columns:minmax(0,1fr);gap:10px}.ptbox .easel{position:sticky;top:-8px;z-index:3;background:var(--paper);padding:4px 0 8px}.ptstage{height:min(38dvh,330px)}.pics .ptstage{height:min(31dvh,262px)}.ptsay{font-size:15px;min-height:44px;margin-top:0}.ptbox aside{gap:12px}.pttools button{height:60px;padding:4px 1px}.pttools i{max-width:28px;max-height:28px}}
+/* pencil outlines and the paint button in the rooms at home: src/68-room-touches.js */
+.pencil image{opacity:.92}.pencil:is(:hover,:focus-visible) image{opacity:1}
+.pcbrush text{font:700 20px Mali;fill:#3a2413}.pcbrush:hover{filter:brightness(1.05)}
+.wares .pointed{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink)}
+/* having the rooms repainted (src/69-decor.js) */
+.dc-pic:not(:empty){margin:0 0 12px}.dc-room{display:block;width:100%;height:auto;max-height:36vh;margin:0;background:#8a7a6a}.dc-prop{background:#eadfc4;max-height:24vh}
+.dc-wall[data-act]{cursor:pointer}.dc-lit{opacity:.62;animation:dc-lit 1.4s ease-in-out 3}.dc-ring{cursor:pointer}.dc-ring:focus-visible circle:first-of-type{stroke:var(--pink);stroke-width:7}
+@keyframes dc-lit{50%{opacity:.25}}
+.dc-keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}.dc-keys button{min-height:58px;padding:4px 2px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}.dc-keys b,.dc-keys small{display:block}.dc-keys b{font-size:22px;line-height:1.2}.dc-keys small{font-size:13px;color:var(--soft)}.dc-keys .no{border-color:var(--pink)}.dc-num{padding:8px 14px}
+.dc-rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}.dc-rooms button{display:block;padding:0 0 8px;overflow:hidden;border:2px solid var(--line);background:var(--paper);color:var(--ink)}.dc-rooms img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:6px}.dc-rooms b,.dc-rooms small{display:block;line-height:1.3}.dc-rooms small{color:var(--soft);font-size:13px}
+.dc-shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}.dc-shelf button{min-height:64px;padding:6px 2px;border:2px solid var(--line);background:var(--paper);color:var(--ink);opacity:1}.dc-shelf svg{display:block;width:62px;max-width:100%;margin:0 auto}.dc-shelf b{display:block;font-size:14px;min-height:1.3em}.dc-shelf.small{grid-template-columns:repeat(auto-fit,minmax(74px,110px));justify-content:center}.dc-shelf .gone{opacity:.35}
+.dc-cols{grid-template-columns:repeat(4,minmax(0,1fr))}.dc-cols button{padding:6px 4px;font-size:16px}.dc-cols i,.dc-got i{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);margin-right:6px;vertical-align:-4px}
+.dc-shades{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.dc-shades button{min-height:52px;min-width:0;padding:0;border:2px solid #fff;border-radius:10px;box-shadow:0 0 0 1.500px #b99a63}.dc-shades [aria-pressed=true]{box-shadow:0 0 0 4px var(--pink)}.dc-ends{display:flex;justify-content:space-between;margin:4px 0 8px}.dc-got{margin-right:14px;white-space:nowrap}
+.dcpot{cursor:pointer}
+@media(max-width:560px){.dc-rooms,.dc-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.dc-lit{animation:none}}
+/* the shades have to be in view with the wall they change */
+.dc:has(.dc-shades) .dc-room{max-height:25vh;background:none}
+/* Ink that spreads when you go somewhere, the sheet of paper over the pictures, and the small visitors (src/70-ink-and-paper.js) */
+#home .hero,.stage{position:relative;isolation:isolate}
+/* No z-index on the layer itself: that would cut the paper off from the picture it has to mix with. What must stay readable sits above it. */
+.fxlayer{position:absolute;inset:0;pointer-events:none;overflow:hidden}.fxlayer>*{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.fxpaper{mix-blend-mode:multiply;opacity:.4;background-size:256px 256px}[data-theme=dark] .fxpaper{mix-blend-mode:soft-light;opacity:.6}
+#home .hero :is(button,.lookhint),.doortag,.stage .aim{z-index:4}
+/* The page itself isn't part of the change, so it can be used all the while */
+:root{view-transition-name:none}::view-transition{pointer-events:none}
+::view-transition-group(fxpic){animation-duration:1ms;overflow:hidden}
+::view-transition-old(fxpic),::view-transition-new(fxpic){animation:none;mix-blend-mode:normal;width:100%;height:100%;object-fit:cover}
+/* what overlaps the picture stays in front of it */
+.blooming #upbox .up{view-transition-name:fxup}.blooming #home:not(.plain) .where>.q{view-transition-name:fxsign}
+::view-transition-group(fxup),::view-transition-group(fxsign){animation-duration:1ms}::view-transition-old(fxup),::view-transition-old(fxsign){display:none}::view-transition-new(fxup),::view-transition-new(fxsign){animation:none}
+/* the phrasebook, Words by topic, and the lists you can print */
+.phrs{display:grid;gap:4px;margin:14px 0}.phrs .ex{align-items:flex-start}.phen{margin:2px 0}.takeaway{margin-top:18px}
+.topicw{margin-top:14px}.tpic{flex:none;width:52px;height:52px;display:grid;place-items:center}.tpic svg,.tpic img{max-width:100%;max-height:100%}
+#takesay textarea{width:100%;margin-top:8px}.repoffer{margin-top:18px}
+#printout{display:none}
+@media print{body:has(#printout)>:not(#printout){display:none!important}body:has(#printout){background:#fff}
+#printout{display:block;color:#000;font:12pt/1.5 sans-serif}#printout h1{font-size:18pt}#printout table{width:100%;border-collapse:collapse}#printout td{padding:6pt 8pt 6pt 0;border-bottom:1px solid #999;vertical-align:top}#printout tr{break-inside:avoid}}
+/* the questions that come before everything else (src/74-safety.js), and the pages behind them in the Menu */
+#gate h2{font:700 28px/1.25 Charm,Mali,serif;color:var(--thai)}#gbody{overflow-y:auto;margin:0 8px 9px;padding:14px 20px 20px}#gbody:focus{outline:none}
+#gate::backdrop{background:#0b1f1bd9}:is(#gbody,#body) .center{text-align:center}:is(#gbody,#body)>ul,.policy ul{margin:8px 0 14px;padding-left:22px}:is(#gbody,#body)>ul li,.policy li{margin:5px 0}
+.policy h3{margin:22px 0 6px}.policy p{margin:0 0 10px;overflow-wrap:anywhere}.policy li{overflow-wrap:anywhere}
+.ai-note{margin:12px 0;padding:9px 12px;border:1.5px dashed var(--line);border-radius:8px;font-size:15px;line-height:1.4;color:var(--soft)}
+/* Both answers stay in sight, side by side and the same size, however long the page above them is */
+#gbody .pair{position:sticky;bottom:-16px;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 -12px -16px;padding:10px 12px 14px;background:var(--pf);border-top:2px solid var(--line)}#gbody .pair button{margin:0;padding:12px 8px;font-weight:700}
+#gate .link,.flagit{min-height:44px}.flagq{margin:0 0 6px;padding:10px 14px;background:var(--tint);border-radius:8px;white-space:pre-line;max-height:180px;overflow-y:auto;overflow-wrap:anywhere}#flagmsg:empty,#wipemsg:empty{display:none}
+#gbody textarea{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;font-size:17px}.licence{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,monospace;max-height:300px;overflow-y:auto;background:var(--tint);padding:12px;border-radius:8px}
+@media(max-width:560px){#gate h2{font-size:25px}#gbody{padding:12px 12px 16px;margin-inline:9px}}
+
+/* Phones with a notch, rounded corners or a bar along the bottom. On a page that doesn't reach under them, these are all nought. */
+:root{--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px)}
+/* claude.ai lays a bar of its own over the bottom of the page. The app has none, only the phone's. */
+:root[data-app]{--ask:calc(8px + var(--sb))}
+body{padding-left:var(--sl);padding-right:var(--sr)}:root header{padding-top:calc(4px + var(--st))}
+:root #tabs{top:calc(var(--st) - 22px);box-shadow:0 calc(-1*var(--st)) 0 light-dark(#7a2118,#4c150e)}:root #hunt{top:var(--st);box-shadow:0 calc(-1*var(--st)) 0 #8f281d}
+:root dialog{inset:calc(var(--rf) + var(--st)) var(--sr) var(--ask) var(--sl);width:min(600px,100vw - 20px - var(--sl) - var(--sr));max-height:min(780px,100dvh - var(--rf) - var(--st) - var(--ask) - 4px)}
+:root #sheet:has(.ptbox){width:min(1080px,100vw - 20px - var(--sl) - var(--sr));max-height:min(860px,100dvh - 10px - var(--st) - var(--ask))}
+/* the Tales shelf */
+.tales{list-style:none;margin:10px auto 0;padding:0;max-width:860px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tales li{display:flex}.tales button,.tales li>div{display:flex;flex-direction:column;gap:6px;width:100%;margin:0;padding:14px 14px 20px;text-align:left;font-weight:400;border:1px solid transparent;border-radius:0;background:none;border-image:var(--frame) 30 fill/30px round;color:var(--ink)}
+.tale-pic{display:block;position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden}.tale-pic img,.tale-pic svg{display:block;width:100%;height:100%;object-fit:cover}
+.tales strong{font-size:16px;line-height:1.25}.tales small{font-size:14px;line-height:1.3}
+.tales .soon svg{filter:grayscale(1);opacity:.45}.tales .soon strong{opacity:.75}
+.tale-pic em{position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap;background:var(--paper);color:var(--ink);border:2px solid currentColor;border-radius:20px;padding:2px 10px;font-style:normal;font-size:14px;font-weight:600}
+.where .tale-you{display:inline-block;margin-left:8px;font:600 14px/1.3 Mali,cursive;border:2px solid currentColor;border-radius:20px;padding:1px 10px;vertical-align:middle}
+@media(max-width:420px){.tales{grid-template-columns:1fr 1fr}.tales button,.tales li>div{padding:11px 11px 18px}}
+/* how you are reading: four choices above the shelf */
+.tale-how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;max-width:860px;margin:8px auto}
+.tale-how button{display:flex;flex-direction:column;gap:4px;margin:0;padding:12px 14px;text-align:left;font-weight:400;border:3px solid var(--line);border-image:none;border-radius:12px;background:var(--paper);color:var(--ink)}
+.tale-how button[aria-pressed=true]{border-color:var(--pink);background:var(--tint)}.tale-how button[aria-pressed=true] strong::before{content:"✓ "}.tale-how small{font-size:14px;line-height:1.35}
+.tales button:disabled{opacity:.55;cursor:default}#body audio{width:100%;margin:8px 0}
+.tw-pic{display:block;height:130px;max-width:100%;object-fit:contain;margin:0 auto 8px}.tw-tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.tw-tiles button{flex:1;min-width:90px;margin:0}.tw-built{min-height:1.6em;text-align:center;font-size:22px;font-weight:700}
+/* the open book: one full-screen picture on its own paper colour. These are the trial page's styles, kept as approved */
+dialog#tale{position:fixed;inset:0;margin:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;border-radius:0;background:#faf1e8;color:#4a372b;color-scheme:light;overflow:hidden}
+.tale-view{position:absolute;inset:0;background:#faf1e8;touch-action:none;user-select:none;-webkit-user-select:none;outline:0}.tale-view canvas{display:block;width:100%;height:100%}
+.tale-wait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;margin:0;text-align:center;pointer-events:none}.tale-wait button{pointer-events:auto;margin-top:10px}
+.tale-bar{position:absolute;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));display:flex;gap:6px;transition:opacity .5s}.tale-bar.away:not(:focus-within){opacity:0;pointer-events:none}
+.tale-view button:not(.go){font:600 14px Mali,cursive;min-width:44px;min-height:44px;padding:0 14px;border:0;border-image:none;border-radius:22px;background:#000a;color:#fff;cursor:pointer}
+.tale-view button:focus-visible{outline:3px solid #e0a52e}.tale-view button[aria-pressed=true]{outline:2px solid #fff;outline-offset:-4px}
+.tale-left{position:absolute;left:max(8px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom));display:flex;gap:6px}.tale-view .tale-help[hidden]{display:none}.tale-view .tale-help:disabled{opacity:.4;cursor:default}
+.tale-view button[data-act=tale-rec].on{background:#a8301f}
+.tale-view .tale-x{position:absolute;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));padding:0;background:#0007}
+@media(orientation:portrait) and (max-width:700px){.tale-view{inset:auto;left:0;top:0;width:100vh;width:100dvh;height:100vw;height:100dvw;transform-origin:top left;transform:rotate(90deg) translateY(-100%)}
+ dialog#sheet.tale-side{position:fixed;inset:auto;left:50%;top:50%;margin:0;width:min(600px,100dvh - 16px);max-width:none;max-height:calc(100dvw - 12px);transform:translate(-50%,-50%) rotate(90deg)}}
+/* the words on the page: a see-through button over each painted word, and its meaning on a card above the buttons */
+.tale-view .tale-words button.w{position:absolute;display:block;min-width:0;min-height:0;margin:0;padding:0;border:0;border-bottom:2px dotted #5b473a99;border-radius:6px;background:none;outline-offset:1px}
+.tale-view .tale-words button.w[hidden]{display:none}.tale-view .tale-words button.w[aria-expanded=true]{background:#d6336c33;border-bottom:3px solid #d6336c;outline:0}
+.tale-words .tale-gl{position:absolute;left:50%;bottom:max(62px,env(safe-area-inset-bottom));translate:-50% 0;width:max-content;max-width:min(520px,92%);padding:10px 16px;background:#fffaf2;border:2px solid #d9a336;border-radius:14px;box-shadow:0 4px 18px #0004;user-select:text;font-size:17px;line-height:1.4}
+.tale-words .tale-gl:has(.gl[hidden]){display:none}.tale-words .gl{margin:0}.tale-words .gx{display:flex;flex-wrap:wrap;gap:0 18px;margin:4px 0 0}
+.tale-view .tale-words .gx button.link{min-width:0;padding:0;border-radius:4px;background:none;color:#8f281d;text-decoration:underline}
+/* the practice panel */
+.tale-say{margin:0;padding-left:20px;text-align:left}.tale-say li{margin:6px 0}
+.tale-lines{display:flex;gap:8px;margin-bottom:8px}.tale-lines button{flex:1;min-height:44px}.tale-lines [aria-pressed=true]{border:3px solid var(--pink);border-image:none;border-radius:8px}
+.tale-line{flex:1;min-width:0;text-align:left}
+/* the app's pop-up roof, frame and garlands stay off the storybook, and the panel over it keeps its room for the line */
+dialog#tale::before,dialog#tale::after{display:none}
+dialog#sheet.tale-side::after,dialog#sheet.tale-side .garland{display:none}

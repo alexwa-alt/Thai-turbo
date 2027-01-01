@@ -52,7 +52,7 @@ function gqPaint(){const s=gqStep(),done=gram.at==='right',b=$('#body'),L=gram.l
   h=`${gqLog(L)}${s.clue?`<p class="hint">${tidyClue(s.clue)}</p>`:''}${s.k==='spot'?`<p class="ask">${esc(s.ask)}</p>${s.ex.map(l=>patLine(asHer(l),l)).join('')}`:''}<div class="opts ${s.k==='pick'?'one':''}">${gram.o.map(([t,ok],i)=>`<button data-act="gq-pick" data-ok="${ok?1:0}" ${done?`disabled class="${ok?'yes':''}"`:''}>${t}</button>`).join('')}</div><div id="after" role="status">${done?`<div class="card gq-rule"><p><b>${esc(s.rule)}</b></p><p class="note">${esc(s.more)}</p></div>${s.k==='pick'?s.opts.map(([l])=>patLine(asHer(l),l)).join(''):''}<button class="go" data-act="gq-next">Now build one</button>`:''}</div>`}
  else if(s.k==='who'){gram.o??=shuffle(s.opts.map((_,i)=>i));
   h=`<div class="who-p gq-who">${gqFace(s.face)}<div><strong>${esc(gqOf(gram.id).who[s.face])}</strong><ul>${s.facts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>${s.clue?`<p class="hint">${tidyClue(s.clue)}</p>`:''}<p class="ask">${esc(s.ask)}</p><div class="opts one">${gram.o.map(i=>{const [l,ok]=s.opts[i];return `<button data-act="gq-pick" data-ok="${ok?1:0}" data-i="${i}" ${done?`disabled class="${ok?'yes':''}"`:''}><b class="ez-w">${esc(asHer(l).rom)}</b></button>`}).join('')}</div><div id="after" role="status">${done?`<div class="card gq-rule"><p><b>${esc(s.rule)}</b></p><p class="note">${esc(s.more)}</p></div>${s.opts.filter(o=>o[1]).map(([l])=>patLine(asHer(l),l)).join('')}<button class="go" data-act="gq-next">Carry on</button>`:''}</div>`}
- else if(done)h=`${gqLog(L)}${s.rule?`<div class="card gq-rule"><p><b>${esc(s.rule)}</b></p></div>`:''}${s.then?`<p class="lead">${esc(s.then)}</p>`:''}<button class="go" data-act="gq-next">Carry on</button>`;
+ else if(done)h=`${gqLog(L)}${s.rule?`<div class="card gq-rule"><p><b>${esc(s.rule)}</b></p></div>`:''}${s.then?`<p class="lead">${esc(s.then)}</p>`:''}${s.how==='build'?'':hearMine(gqMe(s))}<button class="go" data-act="gq-next">Carry on</button>`;
  else h=`${gqLog(L)}<p class="ask">${s.how==='free'&&!gram.hint?esc(s.ask):s.how==='build'?'Put the words in order':'Say this in Thai'}</p>${s.how!=='free'||gram.hint?`<p class="ans gq-want">${esc(s.want)}</p>`:''}${(gram.hint||s.how!=='free')&&s.clue?`<p class="hint">${tidyClue(s.clue)}</p>`:''}${gram.tiles?gqTiles():`${sayBox()}<button class="go" data-act="gq-said">Check my sentence</button>`}<div id="after" role="status">${gram.note?`<p class="note">${gram.note}</p>`:''}</div>${gqHelp(s)}`;
  const same=gram.shown===gram.i&&!done,typing=document.activeElement?.id==='try',y=b.scrollTop;sheet('gq',gram.check?'Quick check':gqOf(gram.id).title,`${gqHead(s)}${gram.check?'':gqPic(s,s.k!=='hear'&&!done&&!s.tall)}${gqShape(s)}${s.set&&!done?`<p class="gq-set">${esc(s.set)}</p>`:''}${h}`);gram.shown=gram.i;
  const t=$('#try');if(t){t.value=gram.text;t.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&!e.repeat){e.preventDefault();gqSaid()}}}b.scrollTop=same?y:0;if(!same)steady('#body button');
@@ -74,12 +74,12 @@ async function gqSaid(){const me=gram,s=gqStep();if(!me||me.at!=='ask'||me.busy)
  const text=me.text=$('#try')?.value.trim()||'';if(!text){me.note='Say it or type it first. If you’re stuck, there’s help below.';return gqPaint()}
  const k=gqCheck(s,text);if(k==='ok')return gqRight(s);
  if(s.again&&gqCheck(s.again,text)==='ok'){me.log.push(['me',gqMe(gqStepBefore())],s.again.them);me.note=esc(s.again.note);me.text='';gqPaint();return say(s.again.them[1].th)}
- if(/order|wrong/.test(k)||!sample)return gqWrong(s,gqTip(s,k));
+ if(/order|wrong/.test(k)||!sample||aiNo())return gqWrong(s,gqTip(s,k));
  // the page isn't sure, so Claude has a look before anything is called wrong
  me.busy=1;const at=me.i,box=$('#try');if(box)box.readOnly=true;const b=$('[data-act=gq-said]'),a=$('#after');if(b)b.disabled=true;if(a)a.innerHTML='<p class="note">Having a closer look…</p>';
  let r=null;try{r=await sample.json(gqAsk(s,text),{cache:false,effort:'low'})}catch{}
  if(gram!==me||me.i!==at||me.at!=='ask')return;me.busy=0;if(screen!=='gq'||!$('#sheet').open)return;
- r?.ok===true?gqRight(s):gqWrong(s,r&&str(r.tip,160)?esc(str(r.tip,160)):gqTip(s,k))}
+ r?.ok===true?gqRight(s):gqWrong(s,r&&str(r.tip,160)?`${esc(str(r.tip,160))} ${flagBtn('A tip in a Grammar Quest',str(r.tip,160))}`:gqTip(s,k))}
 const gqStepBefore=()=>gqSteps()[gram.i-1];
 // The words this quest teaches stand out in a tip
 const gqKey=q=>new RegExp(`(?<![\\p{L}-])(${q.frame.join('|')})(?![\\p{L}\\p{M}-])`,'gu');

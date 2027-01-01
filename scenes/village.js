@@ -1,6 +1,7 @@
 // Out in the village
 const TT={pickup:{D:46,t0:38,at:[[0,-420,1],[6,1180,1],[14,1180,1],[19,2420,1],[46,2420,1]]},bike:{D:44,t0:8,at:[[0,-260,1],[18,2220,1],[22,2220,1],[22.01,2220,-1],[40,-260,-1],[44,-260,-1]]},sampan:{D:80,t0:16,at:[[0,-360,1],[62,2360,1],[80,2360,1]]},ducks:{D:70,t0:14,at:[[0,1560,-1],[32,520,-1],[34,520,-1],[34.01,520,1],[66,1560,1],[70,1560,1]]},flock:{D:44,t0:10,at:[[0,-300,1],[26,2100,1],[44,2100,1]]},two:{D:36,t0:20,at:[[0,-300,1],[30,2100,1],[36,2100,1]]}};
-const AREA={name:'Out in the village',stars:270,orb:[1600,200,105],line:906,foot:1114,
+// The two wooden houses and the shelter aren't places, so they only stand in front of the fields.
+const AREA={name:'Out in the village',doors:[['temple',30,320,470,768],['market',1335,545,1598,768],['kitchen',1598,525,1870,768],[null,535,430,870,768],[null,912,430,1240,768],[null,1866,470,2160,768],['farm',980,740,1170,900],['farm',-620,586,2620,692,.13]],stars:270,orb:[1600,200,105],line:906,foot:1114,
  names:[['Blue far hills',860,260,.42],['Purple hills',480,370,.28],['Rice fields',508,640,.13],['Golden chedi',928,420,.13],['Temple',250,470,0],['Stilt houses',700,560,0],['Fruit stall',1480,650,0],['Noodle stall',1732,625,0],['Buffalo',1060,850,0],['Earth road',1500,810,0],['Canal',520,1080,0],['Fishing net',1210,900,-.07],['Pier',390,900,-.07],['Banana leaves at the front',20,900,-.42]],
  draw(g){const t=g.t,S=Math.sin;
   g.sky(this.orb);g.clouds([[320,130,1.05,1,7],[1080,110,.9,2,5],[2050,250,.8,1,6]],.85);g.lanterns(12,600,-60,2060,.16,.2);

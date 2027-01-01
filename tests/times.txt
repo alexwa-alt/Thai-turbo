@@ -1,0 +1,186 @@
+196 node -r ./hier.js party.js d
+179 node -r ./hier.js party.js m
+178 node -r ./hier.js r_play.js shortest
+175 node -r ./hier.js r_play.js swapping
+164 node -r ./hier.js ladder.js
+146 node areas.js doors-laptop
+113 node cafe.js
+107 node friends.js
+105 env PART=1 node letters2.js
+99 node litrooms.js phone
+98 node loose.js
+96 node easy.js chats
+94 node -r ./hier.js r_play.js skipping
+94 node hands.js drag
+93 env PART=2 node letters2.js
+89 node litrooms.js laptop
+89 node r_fuzz.js
+88 node script2.js
+80 node glow.js
+80 node loops.js b
+79 node loops.js a
+78 node loops.js g
+72 node cafe.js m
+64 node voices.js
+64 node areas.js rest
+64 node areas.js laptop
+64 node cafe.js solo
+61 node cafe.js m solo
+61 node signs.js
+60 node situation.js
+58 node loops.js f
+57 env PART=3 node -r ./hier.js mk.js
+56 node -r ./hier.js shoptest4.js 2
+56 node reader.js
+55 node -r ./hier.js shoptest4.js 1
+54 node r_extra1.js
+54 node -r ./hier.js shoptest4.js 3
+53 node loops.js d
+53 node easy.js pats
+53 node -r ./hier.js shoptest4.js 0
+52 node areas.js doors-phone
+51 node loops.js c
+50 node loops.js e
+50 node welcome.js
+50 node fast.js
+49 node hands.js tap
+46 env PART=0 node -r ./hier.js mk.js
+46 node inlaws.js m
+46 node -r ./hier.js r_core.js 2
+45 node -r ./hier.js r_play.js odd
+43 node tutor.js
+43 node hands.js keys
+41 node loop.js
+41 node r_talk.js
+41 node tones.js
+40 env PART=2 node -r ./hier.js mk.js
+40 node inlaws.js m solo
+40 node inlaws.js
+39 env PART=1 node -r ./hier.js mk.js
+39 node inlaws.js solo
+37 node lessons.js
+37 node insound.js
+36 node levels.js
+35 node gaps.js
+35 node -r ./start.js quiz.js
+35 node -r ./hier.js r_core.js 1
+35 node decor.js
+32 node wordtones.js
+32 node -r ./hier.js play2.js
+31 node hear.js laptop
+31 node tell.js
+31 node hear.js phone
+30 node pace.js
+30 node together.js
+29 node tr.js
+29 node mission.js
+28 node -r ./start.js story.js
+28 node -r ./hier.js playh.js
+28 node check.js
+27 node trip.js
+27 node trip.js m
+27 node flaky.js
+27 node count.js
+27 node family.js
+27 node beginner.js
+26 node -r ./start.js old.js
+26 node -r ./hier.js play.js
+25 node formal.js
+25 node addvoice.js
+25 node -r ./hier.js live.js
+25 node r_second.js
+25 node litrooms.js rest
+25 node hub.js
+24 node r_extra2.js
+24 node areas.js phone
+23 node -r ./hier.js playr.js
+23 node quests2.js
+23 node -r ./hier.js house.js
+22 node background.js
+21 node who.js
+20 node small.js
+20 node faces.js
+20 node paint.js
+20 node remember.js
+19 node navtest.js
+19 node moves.js
+19 node -r ./hier.js house2.js
+19 node litrooms.js out
+19 node phrases.js laptop
+19 node -r ./hier.js enough.js
+18 node -r ./hier.js link.js
+18 node hardwords.js
+17 node core.js
+17 node r_tools.js
+17 node quests.js
+17 node sky.js
+17 node -r ./hier.js win.js
+17 node fisherman.js
+17 node upper.js
+16 node loops.js words
+15 node hands.js scene
+15 node hands.js party
+15 node -r ./start.js taps.js
+15 node second.js
+14 node addvoice2.js
+14 node save.js
+14 node upcountry.js
+14 node skin.js
+14 node wayout.js
+14 node phrases.js phone
+14 node -r ./hier.js pan.js
+13 node reviewed.js
+13 node report.js
+13 node bgkinds.js
+13 node r_look.js
+12 node heard.js
+12 node again.js play
+12 node bgclear.js
+11 node readlevel.js
+11 node threepages.js
+11 node walk.js
+11 node easy.js story
+10 node keep.js
+10 node roomtouches.js
+10 node first.js
+10 node common2.js
+10 node commonwords.js
+10 node easy.js story 3
+10 node shop.js
+10 node goal.js
+10 node framework.js
+10 node navfull.js
+9 node -r ./hier.js ask.js
+9 node find.js
+9 node hands.js rest
+9 node again.js look
+8 node hello.js
+8 node -r ./hier.js nav.js
+8 node easy.js story 4
+8 node own.js
+8 node easy.js story 2
+8 node -r ./hier.js party2.js
+7 node tr2.js
+7 node again.js all
+7 node common3.js
+7 node easy.js story 5
+7 node starters.js
+7 node -r ./hier.js ways.js
+7 node -r ./hier.js fo.js
+6 node rooms.js
+5 node -r ./hier.js home.js
+4 node r_content.js
+4 node tidy.js
+4 node -r ./start.js phone2.js
+4 node -r ./hier.js short.js
+4 node keep2.js
+3 node -r ./hier.js role.js
+3 node daily.js
+3 node first-steps.js
+1 node pt.js
+1 node shegl.js
+1 node content.js
+1 node sentences.js
+1 node words2.js
+1 node rom.js
+1 node gl.js

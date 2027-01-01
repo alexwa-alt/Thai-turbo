@@ -1,6 +1,6 @@
-# How to add to Bai Nai
+# How to add to Yak Rian
 
-The game used to be called Naa Dee. Saved progress still sits under `naa-dee-v1`, and that must never be renamed. In the story, Naa Dee is the name of the farm.
+The game used to be called Naa Dee. Saved progress still sits under `naa-dee-v1`, and recordings on a device under `bai-nai-voices`, from a later working name. Players never see either, and neither may ever be renamed: people would lose what they have saved. In the story, Naa Dee is the name of the farm.
 
 Read this before writing anything. The player is an adult in Bangkok whose spoken Thai is quite good, whose vocabulary is limited, and who barely reads Thai script. A few friends, some of them beginners, play too. They use an iPhone and a laptop trackpad.
 
@@ -20,7 +20,10 @@ Run `./build.sh` after every change. Never edit `game/app.js`, `game/style.css` 
 `src/06a-features.js` explains `feature({...})`. `src/06b-drill.js` is a ready-made run of tap-the-answer questions: use it unless you have a good reason not to. `src/20-progress-check.js` is a complete small example. Useful helpers: `esc()` (escape all text), `sheet(name,title,html)`, `spk(thai,big)` (speaker button), `say(thai)`, `tapLine({th,rom,en})` (a romanised line whose words can be tapped), `hy(word)`, `BY[id]`/`word(id)`, `known(id)`, `knows(symbol)`, `readable(word)`, `shuffle`, `others(pool,f,right,n)` (wrong answers), `placeAt(id)`, `PLACES`, `PEOPLE`, `FACE(personId)` (portrait), `keep(key)`/`setKeep(key,obj)` (your own saved facts), `unsure({th,rom,en})` (the "Not checked yet" mark), `gets(name)` (what this speaking level gets, from the table in `src/05b-levels.js`: never check the level itself), `me()` (how the player speaks), `asShe(th,rom)` (turns a phǒm/khráb line into the chǎn/khâ version: use it for every line the player would say, when `S.set.me==='f'`).
 
 Rules:
-- Saved progress only grows. Never rename or delete saved keys.
+- Saved progress only grows. Never rename or delete saved keys. The one exception is a player who chooses Delete my data. A new key must begin with `naa-dee-`, so that it goes too.
+- Ask the AI only through `sample`, never another way: `src/01a-services.js` makes sure the player has agreed first. Put `flagBtn(what, text)` beside anything it wrote, so that it can be reported.
+- If something new is saved, sent or recorded, change the privacy policy (`src/74b-privacy.js`) and `docs/store-privacy-answers.md` in the same commit. If it's sent to the AI, add one to `AI_TERMS` in `src/74-safety.js` too.
+- Words that name Claude, the browser or this page need words for the app version as well: `wd('here','in the app')`. `node tests/safety.js app menu` finds the ones you missed.
 - Every screen works at 390 and 1100 px wide, light and dark, by tap and by keyboard, and with no sound (show the line if `silent()`).
 - Show Thai script only where reading is the point. Romanised Thai is the default.
 - Where new Thai is shown after an answer or in a list, add `unsure(line)` beside it.
@@ -45,6 +48,8 @@ Plain British English, short sentences, second person, sentence case, curly apos
 Write `tests/<name>.js` with `tests/lib.js`, covering phone and laptop: opening, right and wrong answers, finishing, what is saved, and that the page doesn't scroll sideways. Prove it can fail: break the feature on purpose once and see the test go red. Look at your own screenshots and fix what looks wrong. Several agents share this machine, so run only your own test plus `content.js`, `rom.js` and `gl.js`, not the whole suite, and never leave processes running.
 
 ## Finishing
+
+If the change adds, removes or alters anything that teaches or practises grammar (a Grammar Quest, a sentence pattern, a small-word question, a lesson or a side quest), check `docs/grammar-checklist.md` and update it in the same commit: the marks, where each point is taught, the “Planned” column, the totals and the date. Follow the rules at the top of that file. If nothing in it needs to change, say so in your report.
 
 Commit on your branch with a clear message ending with the two attribution lines in `.gitmessage`. Don't push, don't touch other branches, don't publish anything. Report briefly: files changed, how it works, test results, doubts about the Thai.
 

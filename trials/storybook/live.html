@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Little buffalo moving page</title>
+<meta name="claude:search" content="Trial of one animated picture-book page: a watercolour buffalo calf that blinks and breathes, swaying grass and palms, a glowing sun, and Mum hidden in a mud pool.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@500&family=Sarabun:wght@600&display=swap">
+<style>/* one full-screen picture on its own paper colour; one button that fades */
+:root{color-scheme:light}html,body{height:100%;margin:0;overflow:hidden;background:#faf1e8}
+#view{position:fixed;inset:0;touch-action:none}canvas{display:block;width:100%;height:100%}
+button{position:absolute;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));font:600 14px Sarabun,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#000a;color:#fff;transition:opacity .5s}
+button.away:not(:focus-visible){opacity:0;pointer-events:none}button:focus-visible{outline:3px solid #e0a52e}
+@media(orientation:portrait) and (max-width:700px){#view{inset:auto;left:0;top:0;width:100vh;width:100dvh;height:100vw;height:100dvw;transform-origin:top left;transform:rotate(90deg) translateY(-100%)}}
+</style></head><body>
+<div id="view"><canvas id="c" role="img" aria-label="Dtùen láew. Mâe yùu nǎi. A buffalo calf stands in a rice field. Its mum rests in a mud pool behind it."></canvas><button id="paint">Paint again</button></div>
+<script src="art/seeds.js"></script><script src="live.js"></script></body></html>

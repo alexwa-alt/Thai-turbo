@@ -21,7 +21,7 @@ const earsDone=()=>{const f=ear?.from;ear=null;f==='meet'&&meet?meetCard():f==='
 
 /* what to say when you're stuck */
 const STUCK=[[L('ไม่เข้าใจครับ','mâi kâo-jai khráb','I don’t understand.'),'c_kaojai'],[L('อีกทีได้ไหมครับ','ìig tee dâai mái khráb?','Could you say that again?'),'c_iig']];
-function stuckPage(){sheet('stuck','When you’re stuck',`<p class="lead">You’ll need these two before anything else. Tap each one, and say it with the voice.</p>${STUCK.map(([l])=>{const s=asHer(l);return `<div class="ex">${spk(s.th,1)}<div>${tapLine(s)}${esc(l.en)}</div></div>`}).join('')}<p class="note">With either of these, a conversation carries on in Thai. It doesn’t have to stop and switch to English.</p><button class="go" data-act="day-stuck-done">I can say them</button>`);say(asHer(STUCK[0][0]).th)}
+function stuckPage(){sheet('stuck','When you’re stuck',`<p class="lead">You’ll need these two before anything else. Tap each one, and say it with the voice.</p>${STUCK.map(([l])=>{const s=asHer(l);return `<div class="ex">${spk(s.th,1)}<div>${tapLine(s)}${esc(l.en)}${hearMine(s)}</div></div>`}).join('')}<p class="note">With either of these, a conversation carries on in Thai. It doesn’t have to stop and switch to English.</p><button class="go" data-act="day-stuck-done">I can say them</button>`);say(asHer(STUCK[0][0]).th)}
 function stuckEnd(){const had=stuckDone();if(!had){for(const [,id] of STUCK)introduce(word(id));reward(5)}setKeep('dayone',{...dayOne(),stuck:1});save();render();closeSheet();if(!had)toast('You earned 5 coins. Both phrases will come back in your reviews.')}
 
 /* one to ten: look and listen, then ten quick questions */
