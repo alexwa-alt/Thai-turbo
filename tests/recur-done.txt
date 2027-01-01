@@ -36,3 +36,5 @@ t_room
 t_ill
 t_jumper
 t_fire
+f_rehearse
+f_yaai
