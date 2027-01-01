@@ -42,8 +42,8 @@ Suggestions only, and not checked by a Thai speaker.
 | # | Conversation | Title | Teaches: everyday | Teaches: rarer | Bring back | Keep |
 |---|---|---|---|---|---|---|
 | 1 | hdoor | The rider is lost | ตึก dtùeg · ชั้น chán · เลขห้อง lâyg-hôhng · หาไม่เจอ hǎa-mâi-joe · ฝาก fàag · ไม่ mâi · ได้ dâai · หนึ่ง nùeng · สอง sǒng |  |  |  |
-| 2 | taxi | Are we there yet? | รถติด ród-dtìd · จอด jòhd · ใช่ châi · ซ้าย sáai · ขวา kwǎa | ทางด่วน taang-dùan · เลี้ยว líaw · ไฟแดง fai-daeng | ตึก dtùeg · ชั้น chán · เลขห้อง lâyg-hôhng · หาไม่เจอ hǎa-mâi-joe | ไม่ mâi |
-| 3 | cafe | Your usual, or something new | หวานน้อย wǎan-nói · น้ำแข็ง nám-kǎeng · กลับบ้าน glàb-bâan · รหัส rá-hàd · ร้อน róhn · เย็น yen · ที่นี่ têe-nêe | ปั่น bpàn | รถติด ród-dtìd · จอด jòhd · ซ้าย sáai · ขวา kwǎa |  |
+| 2 | taxi | Are we there yet? | ไป bpai · รถติด ród-dtìd · จอด jòhd · ใช่ châi · ซ้าย sáai · ขวา kwǎa · ตรงนี้ dtrong-née | ทางด่วน taang-dùan · เลี้ยว líaw | ตึก dtùeg · ชั้น chán · เลขห้อง lâyg-hôhng · หาไม่เจอ hǎa-mâi-joe | ไม่ mâi |
+| 3 | cafe | Your usual, or something new | ขอ kǒh · หวานน้อย wǎan-nói · น้ำแข็ง nám-kǎeng · กลับบ้าน glàb-bâan · รหัส rá-hàd · ร้อน róhn · เย็น yen · ที่นี่ têe-nêe | ปั่น bpàn | รถติด ród-dtìd · จอด jòhd · ซ้าย sáai · ขวา kwǎa |  |
 | 4 | food | Dinner for four | สั่ง sàng · แพ้ páe · โต๊ะ dtó · ห่อ hòh · เช็คบิล chég-bin · คน khon · สี่ sèe | เผ็ด pèd | หวานน้อย wǎan-nói · น้ำแข็ง nám-kǎeng · กลับบ้าน glàb-bâan · รหัส rá-hàd | ไม่ mâi · สอง sǒng |
 | 5 | super | At the check-out | จ่าย jàai · เงินสด ngoen-sòd · รับ ráb · ถุง tǔng · บัตร bàd | ถุงผ้า tǔng-pâa · ใบเสร็จ bai-sèd · หมดอายุ mòd-aa-yú | แพ้ páe · โต๊ะ dtó · เช็คบิล chég-bin · น้ำแข็ง nám-kǎeng |  |
 | 6 | condo | Trouble upstairs | แอร์ ae · ค่าไฟ kâa-fai · ไฟ fai · วันนี้ wan-née · เมื่อวาน mûea-waan | ล้างแอร์ láang-ae · เสียงดัง sǐang-dang · พัสดุ pád-sà-dù | จ่าย jàai · รับ ráb · โต๊ะ dtó · รหัส rá-hàd |  |
