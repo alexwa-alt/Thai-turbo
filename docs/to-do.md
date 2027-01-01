@@ -2,7 +2,7 @@
 
 Things we said we’d do and haven’t, as of 1 January 2027.
 
-This list comes from one long chat: the one that built most of the game. Other chats have their own unfinished work, and the last section says where to find what’s already written down. Each item was checked against the code before it went in.
+Most of this list comes from one long chat: the one that built most of the game. The section on voices and packaging comes from a second one. Other chats have their own unfinished work, and the last section says where to find what’s already written down. Each item was checked against the code before it went in.
 
 ## At a glance
 
@@ -118,6 +118,18 @@ You haven’t said yes or no to these.
 - **The iPhone test app:** the game has an app version, but nothing has been packaged for a phone with Expo (the tool that turns a web game into a phone app).
 - **Sign-in with Google or Apple,** with progress kept in Supabase (an online database service).
 - **Extras only an app can do:** tilt to look around, a small vibration on a tap, and sharper stored paintings.
+
+## Voices and packaging the app
+
+Suggested in a chat about the phone app, and not agreed unless it says so.
+
+- **Thai voice listening test:** one page to open on an iPhone and an Android phone, covering tones (ใหม่, ไม้, ไม่, ไหม), vowel length, numbers and tricky word breaks, for a Thai speaker to mark. Neither phone’s built-in voice has been listened to.
+- **Checked audio for fixed lines:** make the lessons’ and phrases’ audio once with a good cloud voice, have a Thai speaker check it, and ship the files. Check that the provider’s licence allows it.
+- **Pick the best voice on the phone:** the game takes the first Thai voice listed. Prefer an “Enhanced” one where there is one.
+- **Help when there’s no Thai voice:** a short screen showing how to download one. No Thai keyboard is needed. On iPhone, say that silent mode may mute the voice.
+- **The app’s own server (agreed):** needed for the AI in the packaged app. The placeholder is in `src/01a-services.js`. It keeps the key private, limits use per person and receives reported replies.
+- **Speech input in the app:** it’s left out of the app version. Try speech recognition on real phones before adding it.
+- **Android, when packaging:** handle the Back button, and supply a voice from outside the web page (the app’s built-in browser may have none).
 
 ## Small loose ends
 
