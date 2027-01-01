@@ -148,7 +148,8 @@ You haven’t said yes or no to these.
 
 | Idea | What it would do | Size |
 |---|---|---|
-| More wonder in the Mekhala and Ramasun tale | A new opening and more of an ending, small finds on tapping, birds and fish between scenes, and a child who covers their ears. The fuller list is in a private page from the chat that built the tale | Medium to large |
+| New opening for the Mekhala and Ramasun tale (agreed) | A closed folding manuscript opens, the theatre stands up out of it like a pop-up, and lightning writes the Thai title in gold on black lacquer. Needs new art | Large |
+| More wonder in the Mekhala and Ramasun tale | More of an ending, small finds on tapping, birds and fish between scenes, and a child who covers their ears. The fuller list is in a private page from the chat that built the tale | Medium to large |
 | Half-price story art | Tries Google’s Batch service (results within a day) for making story pictures | Small |
 | “Not checked yet” for beginners | At the two easiest levels, the mark is hidden on the game’s own Thai. Beginners are told once that it’s a draft. This would show it beside each line | Tiny |
 | “Make this easier” | Paste in a Thai message and get a simpler version. It needs a warning about private messages | Large |
