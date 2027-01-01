@@ -158,9 +158,9 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 8.1 | “Let/allow” | 135 | 🟡 partly | hâi as a word card |  |
 | 8.2 | “Cause” | 137 | 🟡 partly | tam-hâi as a word card |  |
 | 8.3 | “Have/make someone do something” | 139 | ⬜ not yet |  |  |
-| 8.4 | “For me/for you” | 140 | ✅ covered | Quest: Donut Is Asleep; sentence pattern: hâi nòi | Moving Day |
+| 8.4 | “For me/for you” | 140 | ✅ covered | Quest: Donut Is Asleep; sentence pattern: hâi nòi; quest: Moving Day |  |
 | 8.5 | Expressions with hai | 141 | 🟡 partly | Examples only (gin hâi mòd, lâo hâi fang) |  |
-| 8.6 | Requests | 142 | ✅ covered | Quests: Donut Is Asleep, The Boss Is Listening; kǒh + a thing in the essential “Your usual, or something new” | Moving Day |
+| 8.6 | Requests | 142 | ✅ covered | Quests: Donut Is Asleep, The Boss Is Listening; kǒh + a thing in the essential “Your usual, or something new”; quest: Moving Day (chûay … nòi) |  |
 
 ## 9. Conjunctions
 
