@@ -27,3 +27,6 @@ shop
 soup
 truck
 t_plan
+t_pack
+t_ticket
+t_stop
