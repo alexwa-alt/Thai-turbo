@@ -41,3 +41,48 @@ klohn|โคลน|mud
 ná|นะ|(softens the sentence)
 kwaai|ควาย|buffalo
 hǎa|หา|look for`);
+
+// How each word in the books sounds, beside British English, for the Practise panel. Each reads after “Sounds like”. The tone isn't written here: src/78 reads it off the word's own marks.
+// romanised|sound
+MORE.tales.sounds=Object.fromEntries(`lûug|“Luke”. Stop the k at the back of your mouth, with no puff of air
+kwaai|the “qu” in “queen”, then “eye” with a long “ah”
+hǎa|“ha”, with a long “a” as in “father”
+mâe|“mare”, with no r sound at all
+dtùen|the t in “stop”, then “oo” said with your lips spread as if smiling (English has no vowel like it), then n
+láew|“lair” with no r, sliding into a w
+yùu|“you”
+nǎi|“nigh”
+pêe|“pee”
+bpèd|“bed”, but start with the p in “spot”. Don’t let the d pop
+hěn|“hen”, a female chicken
+mái|“my”
+mâi|“my”
+duu|“do”, held a little longer
+nai|“nigh”, said quickly
+náam|“n”, then the “a” in “father” held long, then “m”
+sì|“sit” without the t
+gâab|“garb” with no r, starting with the k in “skin”. Close your lips for the b and keep the air in
+gòb|“gob”, starting with the k in “skin”. Close your lips for the b and keep the air in
+dtâi|“tie”, with the t in “stop”
+bâan|“barn”, with no r
+ób|the “ob” in “job”. Close your lips for the b and keep the air in
+mǎa|“ma”, with a long “a” as in “father”
+bon|the start of “bonfire”
+tà-nǒn|“ta” as in “ta-ta”, then “non” as in “nonsense”
+hôhng|“hoe” with “ng” on the end
+bpâa|“pa”, with the p in “spot”
+gài|“guy”, but start with the k in “skin”
+lohng|“long”, with a longer vowel, as in “law”
+rîag|a lightly rolled r, then “ear” with no r, stopping on a k with no puff of air
+gúg|“cook”, but start with the k in “skin” and don’t let the last k pop
+yen|“yen”, the Japanese money
+nǔu|the “noo” in “noodle”
+kíd-tǔeng|“kid”, then t with “oo” said with your lips spread, then “ng”
+moh|“more” with no r
+jǎa|“jar” with no r
+krai|“cry”, with a lightly rolled r
+ná|“nah”, said quickly
+klohn|“clone”
+nêe|“knee”
+sà-nùg|the “su” in “sun”, then “nook”, without letting the k pop
+jang|the “jung” in “jungle”`.split('\n').map(r=>r.split('|')));

@@ -15,7 +15,15 @@ run(async({open,ok})=>{for(const [name,phone,dark] of [['phone',1,0],['laptop',0
  const open_=async()=>{await p.click('[data-act=tale-open]');await p.waitForSelector('.tale-view[data-ready]',{timeout:20000})},at=()=>p.getAttribute('.tale-view','data-page');
  const next=async()=>{await p.locator('[data-tale=next]').evaluate(b=>b.click());await wait(120)};
  await open_();ok(name+': it opens on the cover, with no Practise button',await at()==='0'&&await p.locator('[data-tale=help]').isHidden());
- await next();await next();await next();ok(name+': pages turn',await at()==='3');
+ const tapWord=async k=>{const b=p.locator(`.tale-words .w[data-k="${k}"]`);await b.waitFor({timeout:12000});await b.click();await wait(150);return p.locator('.tale-words .gl:not([hidden])').allInnerTexts()};
+ ok(name+': a word in the title can be tapped, and stays on the cover',/buffalo/.test((await tapWord('kwaai')).join())&&await at()==='0');
+ await next();await next();await next();
+ ok(name+': a word on the page gives its meaning without turning it',/frog/.test((await tapWord('gòb')).join())&&await at()==='3');
+ const two=await tapWord('dtâi');ok(name+': one meaning at a time, across lines',two.length===1&&/under/.test(two[0]),two.join());await g.shot('tales-word-'+name);
+ await p.locator('#tale canvas').click({position:{x:5,y:5}});await wait(200);ok(name+': a tap elsewhere puts the meaning away and the page stays',await p.locator('.tale-words .gl:not([hidden])').count()===0&&await at()==='3');
+ await tapWord('gòb');await p.locator('.tale-words [data-act=keep]').click();ok(name+': a tapped word can go into reviews',await ev(()=>Object.values(S.mine).some(m=>m.th==='กบ'))&&/review|come/.test(await p.locator('.tale-words .gx').innerText()));
+ await ev(()=>{for(const k in S.mine)if(S.mine[k].th==='กบ')delete S.mine[k]});
+ ok(name+': pages turn',await at()==='3');
  await p.evaluate(()=>{window.OLD=document.querySelector('#tale canvas')});await p.click('[data-act=tale-close]');await wait(300);
  ok(name+': closing takes the book away and gives the canvas back',await p.locator('#tale').count()===0&&await p.evaluate(()=>OLD.width===0));
  ok(name+': the shelf says where you were',/Carry on at page 3/.test(await p.innerText('.tales')));
@@ -25,6 +33,7 @@ run(async({open,ok})=>{for(const [name,phone,dark] of [['phone',1,0],['laptop',0
  ok(name+': it says the Thai is not checked',/No Thai speaker has checked/.test(await p.innerText('#sheet')));
  const none=await ev(()=>{const b=MORE.tales.books['1A2'];return [b.title,...b.pages.flat()].flatMap(l=>{const t=l[3].split(' '),r=l[1].match(/\p{L}[\p{L}\p{M}-]*/gu);if(t.length!==r.length||t.join('')!==l[0].replace(/[ …]/g,''))return ['split '+l[0]];return r.map((x,i)=>meaning(wkey(x),t[i])?'':x).filter(Boolean)})});
  ok(name+': every word in the book has a meaning, and lines up with its Thai',!none.length,none.join());
+ ok(name+': each word has a sound-alike, with the tone its mark shows',await p.locator('#sheet .tale-say li').count()>=4&&await ev(()=>/“hen”.*rising/.test(tlSay('hěn'))&&Object.keys(MORE.tales.sounds).length&&[...new Set([MORE.tales.books['1A2'].title,...MORE.tales.books['1A2'].pages.flat()].flatMap(l=>l[1].match(/\p{L}[\p{L}\p{M}-]*/gu)))].every(w=>tlSay(w))));
  await p.locator('#sheet .taps .w').nth(1).click();ok(name+': a tapped word gives its meaning',/frog/.test(await p.innerText('#sheet .gl')));
  const rec=p.locator('#sheet .hm');await rec.locator('[data-act=hm-rec]').click();await rec.locator('[data-act=hm-stop]').filter({hasText:/^Stop$/}).waitFor();await wait(900);await rec.locator('[data-act=hm-stop]').click();await rec.locator('[data-act=hm-both]').waitFor();
  ok(name+': you can record the line and play it back',await rec.locator('button').count()===3);

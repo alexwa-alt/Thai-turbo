@@ -55,7 +55,7 @@ function talesPage(){const head='<h2 class="pg">Tales</h2><p class="secsub">Pict
 /* the open book: a full-screen dialog of its own, so the practice panel can open over it */
 function tlOpen(id){const book=MORE.tales.books[id];if(!book||tl)return;hush();
  const d=document.createElement('dialog');d.id='tale';d.setAttribute('aria-label',book.title[2]);
- d.innerHTML=`<div class="tale-view" tabindex="-1"><canvas role="img"></canvas><p class="tale-wait" role="status">Mixing the paints…</p>
+ d.innerHTML=`<div class="tale-view" tabindex="-1"><canvas role="img"></canvas><div class="tale-words"></div><p class="tale-wait" role="status">Mixing the paints…</p>
   <div class="tale-bar"><button data-tale="prev" aria-label="Previous page">‹</button><button data-tale="next" aria-label="Next page">›</button><button data-tale="en">English</button><button data-tale="again">Replay page</button></div>
   <button class="tale-help" data-tale="help" data-act="tale-help" hidden>Practise</button><button class="tale-x" data-act="tale-close" aria-label="Close the story">✕</button></div>`;
  document.body.append(d);d.showModal();d.querySelector('.tale-view').focus({preventScroll:true});
@@ -67,9 +67,11 @@ function tlOpen(id){const book=MORE.tales.books[id];if(!book||tl)return;hush();
   try{window.screen.orientation?.unlock?.();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch{}render();$(`[data-act="tale-open"][data-id="${id}"]`)?.focus({preventScroll:true})})}
 Object.assign(EXTRA,{'tale-open':b=>tlOpen(b.dataset.id),'tale-close':()=>tl?.d.close(),'tale-again':()=>{const id=tl.id;tl.d.close();setTimeout(()=>tlOpen(id),50)}});
 // A line as the reader sees it: Thai letters for each word they can read (the same rule as Stories to read), romanised otherwise. Thai puts no space between the words of a phrase.
-function tlShown(l){const th=l[3].split(' ');let i=0;
+const tlShown=l=>tlParts(l).join('');
+// The same line in pieces: every second piece is a word, in the order of the line's words, so each one can be found and tapped
+function tlParts(l){const th=l[3].split(' ');let i=0;
  return l[1].split(/(\p{L}[\p{L}\p{M}-]*)/u).map((p,n,a)=>{if(n%2){const w=th[i++];return inThai(w)?w:p}
   // Thai uses no commas or full stops, and puts no space between the words of a phrase: between two words both in Thai, only the Thai line's own space is kept
-  if(i&&inThai(th[i-1])){if(i<th.length&&inThai(th[i]))return tlSpaced(l[0],th,i)?' ':'';return p.replace(/^[.,]/,'')}return p}).join('')}
+  if(i&&inThai(th[i-1])){if(i<th.length&&inThai(th[i]))return tlSpaced(l[0],th,i)?' ':'';return p.replace(/^[.,]/,'')}return p})}
 // Is there a space in the Thai line before its i-th word?
 function tlSpaced(line,th,i){let at=0;for(let k=0;k<i;k++)at=line.indexOf(th[k],at)+th[k].length;return line.indexOf(th[i],at)>at}

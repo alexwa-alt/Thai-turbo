@@ -5676,7 +5676,7 @@ function talesPage(){const head='<h2 class="pg">Tales</h2><p class="secsub">Pict
 /* the open book: a full-screen dialog of its own, so the practice panel can open over it */
 function tlOpen(id){const book=MORE.tales.books[id];if(!book||tl)return;hush();
  const d=document.createElement('dialog');d.id='tale';d.setAttribute('aria-label',book.title[2]);
- d.innerHTML=`<div class="tale-view" tabindex="-1"><canvas role="img"></canvas><p class="tale-wait" role="status">Mixing the paints…</p>
+ d.innerHTML=`<div class="tale-view" tabindex="-1"><canvas role="img"></canvas><div class="tale-words"></div><p class="tale-wait" role="status">Mixing the paints…</p>
   <div class="tale-bar"><button data-tale="prev" aria-label="Previous page">‹</button><button data-tale="next" aria-label="Next page">›</button><button data-tale="en">English</button><button data-tale="again">Replay page</button></div>
   <button class="tale-help" data-tale="help" data-act="tale-help" hidden>Practise</button><button class="tale-x" data-act="tale-close" aria-label="Close the story">✕</button></div>`;
  document.body.append(d);d.showModal();d.querySelector('.tale-view').focus({preventScroll:true});
@@ -5688,10 +5688,12 @@ function tlOpen(id){const book=MORE.tales.books[id];if(!book||tl)return;hush();
   try{window.screen.orientation?.unlock?.();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch{}render();$(`[data-act="tale-open"][data-id="${id}"]`)?.focus({preventScroll:true})})}
 Object.assign(EXTRA,{'tale-open':b=>tlOpen(b.dataset.id),'tale-close':()=>tl?.d.close(),'tale-again':()=>{const id=tl.id;tl.d.close();setTimeout(()=>tlOpen(id),50)}});
 // A line as the reader sees it: Thai letters for each word they can read (the same rule as Stories to read), romanised otherwise. Thai puts no space between the words of a phrase.
-function tlShown(l){const th=l[3].split(' ');let i=0;
+const tlShown=l=>tlParts(l).join('');
+// The same line in pieces: every second piece is a word, in the order of the line's words, so each one can be found and tapped
+function tlParts(l){const th=l[3].split(' ');let i=0;
  return l[1].split(/(\p{L}[\p{L}\p{M}-]*)/u).map((p,n,a)=>{if(n%2){const w=th[i++];return inThai(w)?w:p}
   // Thai uses no commas or full stops, and puts no space between the words of a phrase: between two words both in Thai, only the Thai line's own space is kept
-  if(i&&inThai(th[i-1])){if(i<th.length&&inThai(th[i]))return tlSpaced(l[0],th,i)?' ':'';return p.replace(/^[.,]/,'')}return p}).join('')}
+  if(i&&inThai(th[i-1])){if(i<th.length&&inThai(th[i]))return tlSpaced(l[0],th,i)?' ':'';return p.replace(/^[.,]/,'')}return p})}
 // Is there a space in the Thai line before its i-th word?
 function tlSpaced(line,th,i){let at=0;for(let k=0;k<i;k++)at=line.indexOf(th[k],at)+th[k].length;return line.indexOf(th[i],at)>at}
 /* ---------- the Tales player: a storybook painted on a canvas. Ported from trials/storybook/play.js, whose look was approved: don't restyle it ---------- */
@@ -5763,7 +5765,7 @@ function go(i,how){i=Math.max(0,Math.min(PAGES.length-1,i));if(i===page&&how!=='
  if(how!=='fade-in'){page=i;entry=how;start=now()+LEAD[how];hop=act=splashAt=-9;blinkAt=(i===1?7:2);blinkUntil=0;setup(i)}
  if(how==='fade')start=now()-SETTLED;
  if(how==='splash')splashAt=now()+LEAD.splash;
- c.setAttribute('aria-label',LINES(i).map(tlShown).join('. '));btn('prev').disabled=!i;btn('next').disabled=i===PAGES.length-1;btn('help').hidden=!i;view.dataset.page=i;onPage(i)}
+ lay(i);c.setAttribute('aria-label',LINES(i).map(tlShown).join('. '));btn('prev').disabled=!i;btn('next').disabled=i===PAGES.length-1;btn('help').hidden=!i;view.dataset.page=i;onPage(i)}
 
 /* ---------- drawing ---------- */
 /* a picture standing on (cx, base); lean bends the top and leaves the foot where it is */
@@ -5825,10 +5827,22 @@ function drops(s,cx,cy,age,n,seed){if(age<0||age>1.1)return;for(let k=0;k<n;k++)
   s.fillStyle=k%3?'rgba(118,82,52,.9)':'rgba(150,113,76,.85)';s.globalAlpha=1-clamp((age-.8)/.3);s.beginPath();s.ellipse(px,py,r,r*1.25,Math.atan2(vy+1800*age,vx)+1.57,0,7);s.fill()}s.globalAlpha=1}
 
 /* ---------- words ---------- */
+// The words are painted into the picture. Over each one lies a see-through button, so it can be tapped for its meaning like a word anywhere else in the game (gloss in src/07)
+const layer=view.querySelector('.tale-words');let laid='';
+function lay(i){laid='';layer.innerHTML=LINES(i).map(([th,rom,en])=>`<div class="taps" data-th="${esc(th)}" data-rom="${esc(rom)}" data-en="${esc(en)}">${rom.match(/\p{L}[\p{L}\p{M}-]*/gu).map(w=>`<button class="w" data-act="gloss" data-k="${esc(w)}" aria-label="${esc(w)}" aria-expanded="false" hidden></button>`).join('')}<div class="tale-gl"><p class="gl" role="status" hidden></p></div></div>`).join('')}
+// Closes the meaning that is showing, except in one line. True if there was one
+function unlook(keep){let had=false;for(const box of layer.children){if(box===keep)continue;const out=box.querySelector('.gl');had||=!out.hidden;out.hidden=true;box.querySelector('.gx')?.remove();box.querySelectorAll('.w').forEach(w=>w.setAttribute('aria-expanded',false))}return had}
+layer.addEventListener('click',e=>{const w=e.target.closest('.w');if(w)unlook(w.closest('.taps'))});
+// at: for each line, where it was painted, in the picture's own pixels, and how far it has appeared
+function place(s,at){const vw=c.clientWidth,vh=c.clientHeight,key=[vw,vh,...at.flatMap(a=>[a.x,a.top,a.a>.5])].join();if(key===laid)return;laid=key;
+ const k=Math.min(vw/W,vh/H),ox=(vw-W*k)/2,oy=(vh-H*k)/2;
+ at.forEach((a,n)=>{const ws=layer.children[n].querySelectorAll('.w'),parts=tlParts(LINES(page)[n]);s.font=a.font;let before='',j=0;
+  parts.forEach((p,m)=>{if(m%2){const b=ws[j++],x0=a.x+s.measureText(before).width;b.hidden=a.a<=.5;Object.assign(b.style,{left:ox+x0*k+'px',top:oy+a.top*k+'px',width:s.measureText(p).width*k+'px',height:a.h*k+'px'})}before+=p})})}
 const appear=(i,t)=>{const at=i===0?[1.8]:PAGES[i].at;return LINES(i).map((_,k)=>ease((t-(at[k]??at[at.length-1]))/.6))};
 function words(s,i,t){const al=appear(i,t),ls=LINES(i);s.textBaseline='alphabetic';
- if(i===0){const a=al[0];if(!a)return;s.globalAlpha=a;s.textAlign='center';halo(s,800,230,760,210,a);s.fillStyle=INK;s.font=`700 124px ${FONT}`;s.fillText(tlShown(ls[0]),800,235);s.font=`400 40px ${FONT}`;s.fillText(ls[0][2]+' · tap to start',800,320);s.textAlign='left';s.globalAlpha=1;return}
+ if(i===0){const a=al[0],font=`700 124px ${FONT}`;s.font=font;place(s,[{x:800-s.measureText(tlShown(ls[0])).width/2,top:125,h:150,a,font}]);if(!a)return;s.globalAlpha=a;s.textAlign='center';halo(s,800,230,760,210,a);s.fillStyle=INK;s.font=`700 124px ${FONT}`;s.fillText(tlShown(ls[0]),800,235);s.font=`400 40px ${FONT}`;s.fillText(ls[0][2]+' · tap to start',800,320);s.textAlign='left';s.globalAlpha=1;return}
  let y=190;s.font=`600 58px ${FONT}`;const shown=ls.map(tlShown),widest=Math.max(...shown.map(l=>s.measureText(l).width)),step=english?118:88,left=PAGES[i].textX||190;
+ place(s,shown.map((l,k)=>({x:left,top:190+k*step-60,h:84,a:al[k],font:`600 58px ${FONT}`})));
  if(al[0])halo(s,left+widest/2,y+(ls.length-1)*step/2-10,widest/2+150,ls.length*step/2+80,al[0]);
  ls.forEach((l,k)=>{s.globalAlpha=al[k];s.fillStyle=INK;s.font=`600 58px ${FONT}`;s.fillText(shown[k],left,y+(1-al[k])*14);if(english){s.font=`400 34px ${FONT}`;s.fillStyle='#5b473a';s.fillText(l[2],left,y+46)}y+=step});s.globalAlpha=1}
 function halo(s,cx,cy,rx,ry,a){s.save();s.globalAlpha=a;s.translate(cx,cy);s.scale(rx,ry);const f=s.createRadialGradient(0,0,0,0,0,1);f.addColorStop(0,'rgba(253,248,238,.93)');f.addColorStop(.62,'rgba(253,248,238,.82)');f.addColorStop(1,'rgba(253,248,238,0)');s.fillStyle=f;s.fillRect(-1,-1,2,2);s.restore()}
@@ -5881,7 +5895,8 @@ function sound(){hop=-9;act=now();if(PAGES[page].roll)splashAt=now();else if(!PA
 let soundDue=true;const beat=setInterval(()=>{const t=now()-start,P=PAGES[page];if(P.who){if(t<1)soundDue=true;else if(soundDue&&t>P.at[2]&&t<SETTLED){soundDue=false;act=now()}}},100);
 const forward=()=>page?go(page+1):go(1,'fade-in');
 let down;c.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
-c.addEventListener('pointerup',e=>{if(!down||!ready)return;const r=tlSideways.matches,dx=r?e.clientY-down[1]:e.clientX-down[0],at=r?e.clientY/innerHeight:e.clientX/innerWidth,py=r?1-e.clientX/innerWidth:e.clientY/innerHeight;down=null;wake();
+c.addEventListener('pointerup',e=>{if(!down||!ready)return;if(unlook()){down=null;return} // a tap away from a meaning only puts it away
+ const r=tlSideways.matches,dx=r?e.clientY-down[1]:e.clientX-down[0],at=r?e.clientY/innerHeight:e.clientX/innerWidth,py=r?1-e.clientX/innerWidth:e.clientY/innerHeight;down=null;wake();
  tlFull(view);
  if(Math.abs(dx)>40){go(page+(dx<0?1:-1));return}
  if(!page){go(1,'fade-in');return}
@@ -5918,6 +5933,9 @@ function tlMatch(text,words){let s=text.replace(/[^\u0e01-\u0e3a\u0e40-\u0e4e]/g
  return best(0,0).got}
 // The tone a romanised syllable is written with
 const tlTone=rom=>{const m=rom.normalize('NFD').match(/[\u0300\u0301\u0302\u030c]/)?.[0];return {'\u0300':'l','\u0301':'h','\u0302':'f','\u030c':'r'}[m]||'m'};
+// “Sounds like “hen”, a female chicken, with a rising tone: …” for a word of a book. The tone comes from the word's marks, so the two can't disagree
+function tlSay(rom){const k=wkey(rom),like=MORE.tales.sounds[k];if(!like)return '';const t=k.split('-').map(p=>tlTone(p)),name=x=>({m:'mid',l:'low',f:'falling',h:'high',r:'rising'}[x]);
+ return `Sounds like ${like}. `+(t.length===1?`Say it with a ${name(t[0])} tone: ${HC_TONE[t[0]].replace(/^./,c=>c.toLowerCase())}`:`Tones: ${t.map(name).join(', then ')}.`)}
 // Words of one syllable, each once: the tone line draws one shape at a time
 const tlToneWords=l=>l.words.map((th,i)=>({th,rom:wkey(l.roms[i])})).filter((w,i,a)=>!w.rom.includes('-')&&a.findIndex(x=>x.th===w.th)===i).map(w=>({...w,en:meaning(w.rom,w.th),t:tlTone(w.rom)}));
 function tlHelp(n=0){const page=tl.player.page();if(!page)return;tp={id:tl.id,page,n:Math.min(n,tl.book.pages[page-1].length-1)};tlPaint()}
@@ -5925,6 +5943,7 @@ function tlPaint(){const L=tl.book.pages[tp.page-1],l=tlLine(),shown=tlShown(L[t
  sheet('tale-help','Practise this page',`${L.length>1?`<div class="tale-lines">${L.map((x,i)=>`<button data-act="tale-line" data-n="${i}" aria-pressed="${i===tp.n}">Line ${i+1}</button>`).join('')}</div>`:''}
   <div class="ex">${spk(l.th)}<div class="tale-line">${tapLine(l)}</div></div><p class="hint">Tap a word for its meaning.</p>
   <p><button class="link" data-act="flip" data-t="${esc(l.en)}">Show the English</button></p>${checked(l.th)?'':`<p class="hint">No Thai speaker has checked this story yet. ${unsure(l)}</p>`}
+  <h3>How to say it</h3><ul class="tale-say">${l.roms.map(r=>wkey(r)).filter((r,i,a)=>a.indexOf(r)===i).map(r=>`<li><b>${esc(r)}</b> ${esc(tlSay(r))}</li>`).join('')}</ul><p class="hint">Compared with British English. This gets you close: listen to the Thai to copy it exactly.</p>
   <h3>Say it, then listen back</h3>${hearMine(l,Math.min(20,Math.max(6,Math.ceil(2+.5*l.roms.length))))||'<p class="hint">Recording needs a microphone and a Thai voice on this device.</p>'}
   ${canListen()?`<h3>Which words come through?</h3><p class="hint">Press a microphone, say the line, then press it again. Speech-to-text guesses, so it can miss a word you said well, or accept a wrong tone.</p>
   <div class="say"><input id="tale-heard" readonly aria-label="What was heard" placeholder="What was heard">${dict?'<button data-act="mic" data-for="tale-heard" data-e="claude" aria-pressed="false">Claude</button>':''}${SR?'<button data-act="mic" data-for="tale-heard" data-e="device" aria-pressed="false">Browser</button>':''}</div><button class="go" data-act="tale-check">Check</button><div id="tale-result" role="status"></div>`:''}
@@ -5937,7 +5956,7 @@ async function tlCheck(){const box=$('#tale-heard');if(!box)return;if(mic.on){st
  if(!/[\u0e01-\u0e2e]/.test(box.value))return void(out.innerHTML='<p>That didn’t come out as Thai. Try again, a little slower and close to the microphone.</p>');
  const got=tlMatch(box.value,l.words),n=got.filter(Boolean).length,missed=l.words.map((th,i)=>({th,rom:wkey(l.roms[i])})).filter((w,i)=>!got[i]).filter((w,i,a)=>a.findIndex(x=>x.th===w.th)===i);
  out.innerHTML=n===l.words.length?'<p><b>All the words came through.</b></p>'
-  :`<p><b>${n} of ${l.words.length} words came through.</b> Listen to these and try again.</p>${missed.map(w=>`<div class="ex">${spk(w.th)}<div><b>${esc(w.rom)}</b> <small>${esc(meaning(w.rom,w.th))}</small>${tapped(w.rom,w.th)?`<br><button class="link" data-act="tale-keep" data-th="${esc(w.th)}" data-rom="${esc(w.rom)}">Practise this word</button>`:''}</div></div>`).join('')}`;
+  :`<p><b>${n} of ${l.words.length} words came through.</b> Listen to these and try again.</p>${missed.map(w=>`<div class="ex">${spk(w.th)}<div><b>${esc(w.rom)}</b> <small>${esc(meaning(w.rom,w.th))}</small><br><span class="hint">${esc(tlSay(w.rom))}</span>${tapped(w.rom,w.th)?`<br><button class="link" data-act="tale-keep" data-th="${esc(w.th)}" data-rom="${esc(w.rom)}">Practise this word</button>`:''}</div></div>`).join('')}`;
  out.scrollIntoView({block:'nearest'})}
 function tlKeep(b){const l=tlLine(),x=tapped(b.dataset.rom,b.dataset.th);if(x)b.outerHTML=`<span class="hint">${addToReviews(x,b.dataset.rom,l)}</span>`}
 Object.assign(EXTRA,{'tale-help':()=>tlHelp(),'tale-line':b=>{tp.n=+b.dataset.n;tlPaint();$('#sheet .tale-lines [aria-pressed=true]')?.focus({preventScroll:true})},'tale-check':tlCheck,'tale-keep':tlKeep,

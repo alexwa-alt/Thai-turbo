@@ -67,7 +67,7 @@ function go(i,how){i=Math.max(0,Math.min(PAGES.length-1,i));if(i===page&&how!=='
  if(how!=='fade-in'){page=i;entry=how;start=now()+LEAD[how];hop=act=splashAt=-9;blinkAt=(i===1?7:2);blinkUntil=0;setup(i)}
  if(how==='fade')start=now()-SETTLED;
  if(how==='splash')splashAt=now()+LEAD.splash;
- c.setAttribute('aria-label',LINES(i).map(tlShown).join('. '));btn('prev').disabled=!i;btn('next').disabled=i===PAGES.length-1;btn('help').hidden=!i;view.dataset.page=i;onPage(i)}
+ lay(i);c.setAttribute('aria-label',LINES(i).map(tlShown).join('. '));btn('prev').disabled=!i;btn('next').disabled=i===PAGES.length-1;btn('help').hidden=!i;view.dataset.page=i;onPage(i)}
 
 /* ---------- drawing ---------- */
 /* a picture standing on (cx, base); lean bends the top and leaves the foot where it is */
@@ -129,10 +129,22 @@ function drops(s,cx,cy,age,n,seed){if(age<0||age>1.1)return;for(let k=0;k<n;k++)
   s.fillStyle=k%3?'rgba(118,82,52,.9)':'rgba(150,113,76,.85)';s.globalAlpha=1-clamp((age-.8)/.3);s.beginPath();s.ellipse(px,py,r,r*1.25,Math.atan2(vy+1800*age,vx)+1.57,0,7);s.fill()}s.globalAlpha=1}
 
 /* ---------- words ---------- */
+// The words are painted into the picture. Over each one lies a see-through button, so it can be tapped for its meaning like a word anywhere else in the game (gloss in src/07)
+const layer=view.querySelector('.tale-words');let laid='';
+function lay(i){laid='';layer.innerHTML=LINES(i).map(([th,rom,en])=>`<div class="taps" data-th="${esc(th)}" data-rom="${esc(rom)}" data-en="${esc(en)}">${rom.match(/\p{L}[\p{L}\p{M}-]*/gu).map(w=>`<button class="w" data-act="gloss" data-k="${esc(w)}" aria-label="${esc(w)}" aria-expanded="false" hidden></button>`).join('')}<div class="tale-gl"><p class="gl" role="status" hidden></p></div></div>`).join('')}
+// Closes the meaning that is showing, except in one line. True if there was one
+function unlook(keep){let had=false;for(const box of layer.children){if(box===keep)continue;const out=box.querySelector('.gl');had||=!out.hidden;out.hidden=true;box.querySelector('.gx')?.remove();box.querySelectorAll('.w').forEach(w=>w.setAttribute('aria-expanded',false))}return had}
+layer.addEventListener('click',e=>{const w=e.target.closest('.w');if(w)unlook(w.closest('.taps'))});
+// at: for each line, where it was painted, in the picture's own pixels, and how far it has appeared
+function place(s,at){const vw=c.clientWidth,vh=c.clientHeight,key=[vw,vh,...at.flatMap(a=>[a.x,a.top,a.a>.5])].join();if(key===laid)return;laid=key;
+ const k=Math.min(vw/W,vh/H),ox=(vw-W*k)/2,oy=(vh-H*k)/2;
+ at.forEach((a,n)=>{const ws=layer.children[n].querySelectorAll('.w'),parts=tlParts(LINES(page)[n]);s.font=a.font;let before='',j=0;
+  parts.forEach((p,m)=>{if(m%2){const b=ws[j++],x0=a.x+s.measureText(before).width;b.hidden=a.a<=.5;Object.assign(b.style,{left:ox+x0*k+'px',top:oy+a.top*k+'px',width:s.measureText(p).width*k+'px',height:a.h*k+'px'})}before+=p})})}
 const appear=(i,t)=>{const at=i===0?[1.8]:PAGES[i].at;return LINES(i).map((_,k)=>ease((t-(at[k]??at[at.length-1]))/.6))};
 function words(s,i,t){const al=appear(i,t),ls=LINES(i);s.textBaseline='alphabetic';
- if(i===0){const a=al[0];if(!a)return;s.globalAlpha=a;s.textAlign='center';halo(s,800,230,760,210,a);s.fillStyle=INK;s.font=`700 124px ${FONT}`;s.fillText(tlShown(ls[0]),800,235);s.font=`400 40px ${FONT}`;s.fillText(ls[0][2]+' · tap to start',800,320);s.textAlign='left';s.globalAlpha=1;return}
+ if(i===0){const a=al[0],font=`700 124px ${FONT}`;s.font=font;place(s,[{x:800-s.measureText(tlShown(ls[0])).width/2,top:125,h:150,a,font}]);if(!a)return;s.globalAlpha=a;s.textAlign='center';halo(s,800,230,760,210,a);s.fillStyle=INK;s.font=`700 124px ${FONT}`;s.fillText(tlShown(ls[0]),800,235);s.font=`400 40px ${FONT}`;s.fillText(ls[0][2]+' · tap to start',800,320);s.textAlign='left';s.globalAlpha=1;return}
  let y=190;s.font=`600 58px ${FONT}`;const shown=ls.map(tlShown),widest=Math.max(...shown.map(l=>s.measureText(l).width)),step=english?118:88,left=PAGES[i].textX||190;
+ place(s,shown.map((l,k)=>({x:left,top:190+k*step-60,h:84,a:al[k],font:`600 58px ${FONT}`})));
  if(al[0])halo(s,left+widest/2,y+(ls.length-1)*step/2-10,widest/2+150,ls.length*step/2+80,al[0]);
  ls.forEach((l,k)=>{s.globalAlpha=al[k];s.fillStyle=INK;s.font=`600 58px ${FONT}`;s.fillText(shown[k],left,y+(1-al[k])*14);if(english){s.font=`400 34px ${FONT}`;s.fillStyle='#5b473a';s.fillText(l[2],left,y+46)}y+=step});s.globalAlpha=1}
 function halo(s,cx,cy,rx,ry,a){s.save();s.globalAlpha=a;s.translate(cx,cy);s.scale(rx,ry);const f=s.createRadialGradient(0,0,0,0,0,1);f.addColorStop(0,'rgba(253,248,238,.93)');f.addColorStop(.62,'rgba(253,248,238,.82)');f.addColorStop(1,'rgba(253,248,238,0)');s.fillStyle=f;s.fillRect(-1,-1,2,2);s.restore()}
@@ -185,7 +197,8 @@ function sound(){hop=-9;act=now();if(PAGES[page].roll)splashAt=now();else if(!PA
 let soundDue=true;const beat=setInterval(()=>{const t=now()-start,P=PAGES[page];if(P.who){if(t<1)soundDue=true;else if(soundDue&&t>P.at[2]&&t<SETTLED){soundDue=false;act=now()}}},100);
 const forward=()=>page?go(page+1):go(1,'fade-in');
 let down;c.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
-c.addEventListener('pointerup',e=>{if(!down||!ready)return;const r=tlSideways.matches,dx=r?e.clientY-down[1]:e.clientX-down[0],at=r?e.clientY/innerHeight:e.clientX/innerWidth,py=r?1-e.clientX/innerWidth:e.clientY/innerHeight;down=null;wake();
+c.addEventListener('pointerup',e=>{if(!down||!ready)return;if(unlook()){down=null;return} // a tap away from a meaning only puts it away
+ const r=tlSideways.matches,dx=r?e.clientY-down[1]:e.clientX-down[0],at=r?e.clientY/innerHeight:e.clientX/innerWidth,py=r?1-e.clientX/innerWidth:e.clientY/innerHeight;down=null;wake();
  tlFull(view);
  if(Math.abs(dx)>40){go(page+(dx<0?1:-1));return}
  if(!page){go(1,'fade-in');return}

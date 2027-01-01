@@ -18,7 +18,14 @@ dialog#tale{position:fixed;inset:0;margin:0;width:100vw;max-width:none;height:10
 .tale-view .tale-x{position:absolute;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));padding:0;background:#0007}
 @media(orientation:portrait) and (max-width:700px){.tale-view{inset:auto;left:0;top:0;width:100vh;width:100dvh;height:100vw;height:100dvw;transform-origin:top left;transform:rotate(90deg) translateY(-100%)}
  dialog#sheet.tale-side{position:fixed;inset:auto;left:50%;top:50%;margin:0;width:min(600px,100dvh - 16px);max-width:none;max-height:calc(100dvw - 12px);transform:translate(-50%,-50%) rotate(90deg)}}
+/* the words on the page: a see-through button over each painted word, and its meaning on a card above the buttons */
+.tale-view .tale-words button.w{position:absolute;display:block;min-width:0;min-height:0;margin:0;padding:0;border:0;border-bottom:2px dotted #5b473a99;border-radius:6px;background:none;outline-offset:1px}
+.tale-view .tale-words button.w[hidden]{display:none}.tale-view .tale-words button.w[aria-expanded=true]{background:#d6336c33;border-bottom:3px solid #d6336c;outline:0}
+.tale-words .tale-gl{position:absolute;left:50%;bottom:max(62px,env(safe-area-inset-bottom));translate:-50% 0;width:max-content;max-width:min(520px,92%);padding:10px 16px;background:#fffaf2;border:2px solid #d9a336;border-radius:14px;box-shadow:0 4px 18px #0004;user-select:text;font-size:17px;line-height:1.4}
+.tale-words .tale-gl:has(.gl[hidden]){display:none}.tale-words .gl{margin:0}.tale-words .gx{display:flex;flex-wrap:wrap;gap:0 18px;margin:4px 0 0}
+.tale-view .tale-words .gx button.link{min-width:0;padding:0;border-radius:4px;background:none;color:#8f281d;text-decoration:underline}
 /* the practice panel */
+.tale-say{margin:0;padding-left:20px;text-align:left}.tale-say li{margin:6px 0}
 .tale-lines{display:flex;gap:8px;margin-bottom:8px}.tale-lines button{flex:1;min-height:44px}.tale-lines [aria-pressed=true]{border:3px solid var(--pink);border-image:none;border-radius:8px}
 .tale-line{flex:1;min-width:0;text-align:left}
 /* the app's pop-up roof, frame and garlands stay off the storybook, and the panel over it keeps its room for the line */
