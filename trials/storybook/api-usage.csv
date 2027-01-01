@@ -56,3 +56,9 @@ time_utc,piece,model,aspect,size,reference_images,prompt_characters,input_tokens
 2027-01-01T10:46:56Z,sheet-lite,gemini-3.1-flash-lite-image,16:9,1K,1,640,1263,1120,313,,image (GEMINI_API_KEY3),3
 2027-01-01T10:47:07Z,sheet-nb3,gemini-nano-banana-3,16:9,2K,1,640,1263,1680,0,1277,image (GEMINI_API_KEY3),13
 2027-01-01T10:47:10Z,plate-nb3,gemini-nano-banana-3,16:9,2K,1,822,1303,1680,0,2403,image (GEMINI_API_KEY3),23
+2027-01-01T11:12:27Z,w8x1,gemini-nano-banana-3,8:1,2K,0,686,,,,,error 402 (GEMINI_API_KEY1),0
+2027-01-01T11:12:28Z,w8x1,gemini-nano-banana-3,8:1,2K,0,686,,,,,error 429 (GEMINI_API_KEY2),0
+2027-01-01T11:12:41Z,w8x1,gemini-nano-banana-3,8:1,2K,0,686,145,1680,0,1411,image (GEMINI_API_KEY3),13
+2027-01-01T11:12:42Z,w4x1,gemini-nano-banana-3,4:1,2K,0,686,,,,,error 402 (GEMINI_API_KEY1),0
+2027-01-01T11:12:42Z,w4x1,gemini-nano-banana-3,4:1,2K,0,686,,,,,error 429 (GEMINI_API_KEY2),0
+2027-01-01T11:12:53Z,w4x1,gemini-nano-banana-3,4:1,2K,0,686,145,1680,0,836,image (GEMINI_API_KEY3),11
