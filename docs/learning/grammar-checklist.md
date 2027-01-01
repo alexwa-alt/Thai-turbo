@@ -2,7 +2,7 @@
 
 Every topic in the contents pages of *Thai Reference Grammar*, and whether Yak Rian teaches it yet. This file is the master copy: update it here, in the same commit as the change to the game.
 
-On 2 January 2027: **67 covered, 154 partly, 24 not yet**, out of 245.
+On 2 January 2027: **68 covered, 153 partly, 24 not yet**, out of 245.
 
 ## What the marks mean
 
@@ -55,7 +55,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 |---|---|---|---|---|---|
 | 2.1 | “It” | 23 | 🟡 partly | man as a word card |  |
 | 2.2 | “This/that” | 24 | ✅ covered | Small-word questions: née, nán, nân, nêe |  |
-| 2.3 | “That” (relative pronoun) | 27 | ✅ covered | Sentence pattern: têe | The One in the Hat |
+| 2.3 | “That” (relative pronoun) | 27 | ✅ covered | Sentence pattern: têe; quest: The One in the Hat |  |
 | 2.4 | Possessive | 28 | ✅ covered | Quest: The Wrong Party (kǒhng krai); small-word question: kǒhng; quest: Lost Property (kǒhng + person) |  |
 | 2.5 | Numbers of things | 29 | ✅ covered | Quest: Two of Everything |  |
 | 2.6 | “Kind/style” | 30 | 🟡 partly | Small-word question: yàang; bàeb only in examples |  |
@@ -70,7 +70,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | No. | Topic | Page | Mark | Where, or what’s missing | Planned |
 |---|---|---|---|---|---|
 | 3.1 | “This person/that person” | 41 | 🟡 partly | khon née in examples only |  |
-| 3.2 | “Who” (relative pronoun) | 43 | ✅ covered | Small-word question: têe (“the person I met”) | The One in the Hat |
+| 3.2 | “Who” (relative pronoun) | 43 | ✅ covered | Small-word question: têe (“the person I met”); quest: The One in the Hat |  |
 | 3.3 | Numbers of people | 44 | ✅ covered | Quest: Two of Everything (khon) |  |
 | 3.4 | “Someone” | 47 | 🟡 partly | Examples only (mee khon …, “someone …”) |  |
 | 3.5 | “Anybody/nobody” | 49 | 🟡 partly | mâi mee krai in examples only |  |
@@ -91,7 +91,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 4.4 | Confirmation questions | 62 | ✅ covered | Quest: Nothing Too Spicy (châi mái); practised again in the Side Quest Redecorate your home |  |
 | 4.5 | Reuh: variations | 64 | ✅ covered | Small word: rǒe; small-word question: bplào; quest: Ten Minutes to Go (rǔe yang) |  |
 | 4.6 | “What?” | 66 | ✅ covered | Quest: The Wrong Party; sentence pattern: à-rai |  |
-| 4.7 | “Which?” | 67 | 🟡 partly | nǎi met inside têe-nǎi and khon nǎi |  |
+| 4.7 | “Which?” | 67 | ✅ covered | Quest: The One in the Hat (khon nǎi); also met inside têe-nǎi |  |
 | 4.8 | “Who?/Which person?” | 68 | ✅ covered | Quest: The Wrong Party (krai) |  |
 | 4.9 | “Why?” | 68 | ✅ covered | Quest: The Worst Excuses (tam-mai at the front) |  |
 | 4.10 | “When?” | 70 | ✅ covered | Quest: Three Invitations (mûea-rài, at the end) |  |
