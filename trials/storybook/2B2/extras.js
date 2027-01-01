@@ -7,7 +7,9 @@ function resetWonder(){puffs=[];tornAt=null;spot=spotFrom=hops=0;leapT=-9;night=
 const nightFor=(p,l)=>p<3?0:p===3?(l>=2?.18:0):[.34,.52,.52,.3,.4,.52][p-4];
 function nightfall(){if(night<.01)return;X.setTransform(view());X.globalCompositeOperation='multiply';X.globalAlpha=Math.min(1,night*1.15);X.fillStyle='#333f78';X.fillRect(0,0,W,H);X.globalAlpha=1;X.globalCompositeOperation='source-over'}
 /* the lamp by Grandma, once they are home again */
-function lamp(f,lean=0){const im=img.lamp,lw=110,lh=lw*im.height/im.width,lx=690,ly=790,fx=lx,fy=ly-lh+6,fl=1+.12*Math.sin(T*17)+.07*Math.sin(T*29);X.drawImage(im,lx-lw/2,ly-lh,lw,lh);if(f<=.02)return;
+const brass=document.createElement('canvas');   // the lamp, in whatever light there is
+function lampShade(im,dim){brass.width=im.width;brass.height=im.height;const g=brass.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-atop';g.fillStyle=`rgba(16,20,44,${dim})`;g.fillRect(0,0,im.width,im.height);return brass}
+function lamp(f,lean=0){const im=img.lamp,lw=110,lh=lw*im.height/im.width,lx=690,ly=790,fx=lx,fy=ly-lh+6,fl=1+.12*Math.sin(T*17)+.07*Math.sin(T*29);X.drawImage(lampShade(im,.82*(1-clamp(f))),lx-lw/2,ly-lh,lw,lh);if(f<=.02)return;
  X.globalCompositeOperation='screen';const q=X.createRadialGradient(fx,fy-20,0,fx,fy-20,190);q.addColorStop(0,`rgba(255,200,110,${.75*f})`);q.addColorStop(1,'rgba(255,170,80,0)');X.fillStyle=q;X.fillRect(fx-190,fy-210,380,380);X.globalCompositeOperation='source-over';
  X.fillStyle='#ffd36a';X.beginPath();X.moveTo(fx-lean,fy-48*f*fl);X.quadraticCurveTo(fx+15*f,fy-12,fx,fy);X.quadraticCurveTo(fx-15*f,fy-12,fx-lean,fy-48*f*fl);X.fill();
  X.fillStyle='#fff6d0';X.beginPath();X.ellipse(fx-lean*.2,fy-10,5*f,11*f,0,0,7);X.fill()}
