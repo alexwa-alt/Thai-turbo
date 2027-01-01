@@ -159,7 +159,11 @@ const FACES={Child:['childHead',.55,.55,.5,'#55563a'],Grandma:['granHead',.42,.5
 function face(who){const c=$('face'),f=FACES[who];c.hidden=!f;$('words').classList.toggle('said',!!f);$('th').style.color=f?f[4]:'';if(!f)return;
  const [n,fx,fy,fr,ink]=f,i=img[n],r=fr*i.width,g=c.getContext('2d');c.setAttribute('aria-label',who);g.clearRect(0,0,128,128);g.save();g.beginPath();g.arc(64,64,60,0,7);g.fillStyle='#fffaf0';g.fill();g.clip();
  g.drawImage(i,fx*i.width-r,fy*i.height-r,2*r,2*r,4,4,120,120);g.restore();g.beginPath();g.arc(64,64,60,0,7);g.lineWidth=7;g.strokeStyle=ink;g.stroke()}
-function words(){const l=PAGES[page].lines[line];$('words').hidden=mode!=='book'||!!walk;$('words').className=PAGES[page].at;
+/* each speaker gets the top corner on their own side of the picture; the narrator stays where the page puts it.
+   Ramasun stands on the left on the chase and axe pages, and Mekhala on the right */
+function corner(who){if(!who||page===1)return '';const swapped=page===4||page===6;
+ return who==='Grandma'||(who==='Ramasun'&&!swapped)||(who==='Mekhala'&&swapped)?'right':'left'}
+function words(){const l=PAGES[page].lines[line];$('words').hidden=mode!=='book'||!!walk;$('words').className=corner(l.who)||PAGES[page].at;
  face(l.who);$('th').textContent=l.th;$('rom').textContent=l.rom;$('en').textContent=l.en;
  $('back').hidden=mode!=='book'||!!walk||(!page&&!line);$('next').hidden=mode!=='book'||!!walk;
  const end=page===PAGES.length-1&&line===PAGES[page].lines.length-1;$('next').textContent=end?'The end ▸':'Next ▸'}
@@ -239,12 +243,6 @@ let camX=0,bobY=0,stopX=0;
 function actor(pu,x,y,sc,{flip=false,hide}={}){put(pu,stopX+x-camX,y+bobY,sc,flip,pu===ram?RAM_FEET:MEK_FEET);
  const order=pu.order;if(hide)pu.order=order.filter(o=>o[0]!==hide);pu.draw();pu.order=order}
 function onCloud(pu,x,feet,sc,o){actor(pu,x,feet,sc,o);layer(1);X.translate(0,bobY);cloud(PAGES[o.i].cam+x,feet+62*sc/.6,2*sc)}
-function moon(x,y,r){const b=still?1:1+.05*Math.sin(T*1.4);
- X.save();X.globalCompositeOperation='screen';const g=X.createRadialGradient(x,y,r*.6,x,y,r*3.4*b);g.addColorStop(0,'rgba(255,240,190,.75)');g.addColorStop(.35,'rgba(255,232,170,.3)');g.addColorStop(1,'rgba(255,232,170,0)');X.fillStyle=g;X.fillRect(x-r*4,y-r*4,r*8,r*8);X.restore();
- const ring=(rr,n,fill,turn)=>{X.save();X.shadowColor='rgba(41,37,30,.35)';X.shadowBlur=8*V.s;X.shadowOffsetX=4*V.s;X.shadowOffsetY=6*V.s;X.beginPath();for(let i=0;i<=n*2;i++){const a=turn+i*Math.PI/n,q=i%2?rr*.86:rr;X[i?'lineTo':'moveTo'](x+q*Math.cos(a),y+q*Math.sin(a))}X.fillStyle=fill;X.fill();X.restore()};
- ring(r*1.55*b,20,'rgba(214,190,128,.85)',still?0:T*.06);ring(r*1.25,16,'#e9d9a4',still?0:-T*.08);
- X.save();X.shadowColor='rgba(41,37,30,.35)';X.shadowBlur=6*V.s;X.shadowOffsetX=X.shadowOffsetY=4*V.s;X.beginPath();X.arc(x,y,r,0,7);X.fillStyle='#fbf0c4';X.fill();X.shadowColor='transparent';
- X.fillStyle='rgba(182,154,94,.32)';for(const [dx,dy,rr] of [[-.34,-.2,.22],[.24,.16,.3],[.14,-.44,.12],[-.22,.42,.14]]){X.beginPath();X.arc(x+dx*r,y+dy*r,rr*r,0,7);X.fill()}X.restore()}
 function flyingAxe(x,y,turn,h,side=1){ /* turned about the grip, so it leaves the hand and lands in it without a jump */const n='r_axe',i=img[n],w=h*i.width/i.height;X.save();X.translate(x,y);X.rotate(turn);X.scale(side,1);X.shadowColor='rgba(41,37,30,.45)';X.shadowBlur=8*V.s;X.shadowOffsetX=8*V.s;X.shadowOffsetY=10*V.s;const g=onSheet(n,1697,505);X.drawImage(i,-g[0]*w/i.width,-g[1]*h/i.height,w,h);X.restore()}
 const bank=(x0)=>{layer(1);X.translate(x0,bobY);X.scale(W/1220,1);ground(true)};
 function village(x0,slope){layer(1);X.translate(x0,bobY);prop('banana',-30,710,400,still?0:Math.sin(T*.7)*.012);prop('bamboo',430,700,350,still?0:Math.sin(T*.9+1)*.014);prop('house',60,722,440);
@@ -257,7 +255,7 @@ const STOPS=[
  (x0,i)=>{const mx=W*.58,y=425+float(0);layer(1);cloud(x0+mx-470,190,.7);cloud(x0+mx+420,380,.9);onCloud(mek,mx,y+(MEK_FEET-640)*.6,.6,{i})},
  (x0,i)=>{layer(1);cloud(x0+W*.5,300,.6);onCloud(mek,W*.13,660+float(0),.42,{i});
    actor(ram,W*.82,990+float(2)*.5,.55);layer(1);X.translate(0,bobY);cloud(x0+W*.8,905,1.7);cloud(x0+W*.92,930,1.3)},
- (x0,i)=>{layer(1);moon(x0+W*.29,350,74);onCloud(mek,W*.17,700+float(0),.48,{i});onCloud(ram,W*.82,790+float(2),.46,{i})},
+ (x0,i)=>{layer(1);onCloud(mek,W*.17,700+float(0),.48,{i});onCloud(ram,W*.82,790+float(2),.46,{i})},
  (x0,i)=>{layer(1);for(const [fx,y,s] of [[.08,800,1],[.5,840,.8],[.93,560,.7]])cloud(x0+W*fx,y,s);
    onCloud(ram,W*.17,780+float(2),.45,{i,flip:true});onCloud(mek,W*.8,700+float(0)*2,.44,{i})},
  (x0,i)=>{onCloud(mek,W*.16,710+float(0),.5,{i});onCloud(ram,W*.83,790+float(2),.46,{i})},
@@ -276,15 +274,16 @@ const STOPS=[
 let farAt=-9,farNext=1.5;
 const rnd=k=>{const v=Math.sin(k*127.1+31.7)*43758.5453;return v-Math.floor(v)};   // the same scatter every frame
 function farStorm(){
- const x=W-330,y=255,u=T-farAt,a=still||u<0||u>.9?0:Math.sin(Math.PI*u/.9);
+ const x=W-330,y=255,q=Math.max(0,1-Math.max(0,cam)/(STEP*.8)),   // shrinks away as the reader walks on
+      u=T-farAt,a=still||u<0||u>.9?0:Math.sin(Math.PI*u/.9);
  layer(.45);
  /* each drop has its own speed, slant, length and start, and takes a new place across every time it falls */
  X.save();X.lineCap='round';
  for(let k=0;k<170;k++){const top=y+25+rnd(k)*55,drop=190+rnd(k+9)*80,t=(still?0:T*(1.5+rnd(k+3)*1.1))+rnd(k+5),n=Math.floor(t),f=t-n,
    px=x-250+rnd(k+n*13.7)*520-f*(14+rnd(k+7)*22),py=top+f*drop,len=6+rnd(k+2)*8;
-  X.strokeStyle=`rgba(58,72,98,${(.35+rnd(k+4)*.45)*Math.min(1,(1-f)*3)})`;X.lineWidth=1+rnd(k+6)*.9;X.beginPath();X.moveTo(px,py);X.lineTo(px-len*.22,py+len);X.stroke()}
+  X.strokeStyle=`rgba(58,72,98,${(.35+rnd(k+4)*.45)*Math.min(1,(1-f)*3)*q*q})`;X.lineWidth=1+rnd(k+6)*.9;X.beginPath();X.moveTo(px,py);X.lineTo(px-len*.22,py+len);X.stroke()}
  X.restore();
- const cloudlet=(cx,cy,s,fill,tex,lit)=>{const path=()=>{X.beginPath();for(const [dx,dy,q] of [[-92,20,34],[-48,-4,48],[8,-18,58],[62,2,44],[104,22,30],[-40,28,34],[22,30,36],[70,30,28]]){X.moveTo(cx+(dx+q)*s,cy+dy*s);X.arc(cx+dx*s,cy+dy*s,q*s,0,7)}};
+ const cloudlet=(cx,cy,s,fill,tex,lit)=>{s*=q;const path=()=>{X.beginPath();for(const [dx,dy,q] of [[-92,20,34],[-48,-4,48],[8,-18,58],[62,2,44],[104,22,30],[-40,28,34],[22,30,36],[70,30,28]]){X.moveTo(cx+(dx+q)*s,cy+dy*s);X.arc(cx+dx*s,cy+dy*s,q*s,0,7)}};
   X.save();X.shadowColor='rgba(41,37,30,.38)';X.shadowBlur=8*V.s;X.shadowOffsetX=4*V.s;X.shadowOffsetY=7*V.s;path();X.fillStyle=fill;X.fill();X.shadowColor='transparent';X.clip();
   X.globalCompositeOperation='multiply';X.globalAlpha=.55;X.drawImage(img.sky,img.sky.width*tex,0,img.sky.width*.2,img.sky.height,cx-140*s,cy-90*s,290*s,165*s);
   if(lit>0){X.globalCompositeOperation='screen';X.globalAlpha=lit*.85;const g=X.createRadialGradient(cx,cy,4,cx,cy,140*s);g.addColorStop(0,'#fff3c4');g.addColorStop(1,'rgba(255,243,196,0)');X.fillStyle=g;X.fillRect(cx-140*s,cy-90*s,290*s,165*s)}
@@ -294,7 +293,7 @@ function farStorm(){
  cloudlet(x-175+sway(0),y-28,.72,'#a3a4a8',.55,a*.3); cloudlet(x+50+sway(1),y-55,.8,'#999ba2',.7,a*.4); cloudlet(x+235+sway(2),y-20,.68,'#a3a4a8',.62,0);
  cloudlet(x-80+sway(3),y+2,.9,'#7b7f8c',.66,a*.7); cloudlet(x+145+sway(4),y+6,.86,'#747887',.75,a*.5);
  cloudlet(x-200+sway(5),y+38,.6,'#636879',.6,0); cloudlet(x+35+sway(6),y+34,.94,'#575c6d',.8,a); cloudlet(x+230+sway(7),y+40,.62,'#636879',.72,0);
- if(a>.25){X.save();X.globalAlpha=a;X.strokeStyle='#fff6cf';X.shadowColor='#fff0a8';X.shadowBlur=14*V.s;X.lineWidth=4;X.lineJoin='round';X.beginPath();
+ if(a>.25){X.save();X.globalAlpha=a*q*q;X.strokeStyle='#fff6cf';X.shadowColor='#fff0a8';X.shadowBlur=14*V.s;X.lineWidth=4;X.lineJoin='round';X.beginPath();
   [[38,66],[18,104],[38,108],[12,152],[26,154],[8,190]].forEach(([dx,dy],i)=>X[i?'lineTo':'moveTo'](x+dx,y+dy));X.stroke();X.restore()}}
 function weather(){ /* the storm darkens the wall as the chase goes on */
  const f=Math.max(0,Math.min(PAGES.length-1,cam/STEP)),i=Math.floor(f),j=Math.min(PAGES.length-1,i+1),mix=k=>(PAGES[i][k]||0)*(1-(f-i))+(PAGES[j][k]||0)*(f-i);
@@ -306,7 +305,7 @@ function drawWall(){
  X.setTransform(1,0,0,1,0,0);X.fillStyle='#0d0a08';X.fillRect(0,0,cv.width,cv.height);
  X.save();X.setTransform(view());X.beginPath();X.rect(0,0,W,H);X.clip();
  layer(.08);X.drawImage(img.sky,0,0,3600,H);
- if(cam<W)farStorm();
+ if(cam<STEP*.8)farStorm();
  layer(.45);for(let x=0;x<9300;x+=2000){prop('rockTall',x+1260,668,190);prop('spire',x+1310,505,150);prop('rockTall',x+2120,668,120)}
  layer(.6);X.translate(0,bob);const sw=390*img.sea.width/img.sea.height,sx=-60+wob(0);
  for(let k=0;k*sw<14000;k++){X.save();X.translate(sx+k*sw+(k%2?sw:0),H-372+wob(2));if(k%2)X.scale(-1,1);if(sx+k*sw-cam*.6<W&&sx+(k+1)*sw-cam*.6>0)X.drawImage(img.sea,0,0,sw+1,390);X.restore()}
