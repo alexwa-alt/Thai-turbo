@@ -2,11 +2,13 @@
 
 Tests run on 1 January 2027, using story 1A2 (the little buffalo) as the quality mark. Scripts and comparison pictures are in [`trials/storybook/cost-tests/`](../../trials/storybook/cost-tests/).
 
-**Result:** a mix of Google’s mid-priced picture models and a little code gets very close to the book’s quality, for about a third of the price. This was judged by eye by Claude. The owner has not approved it yet.
+**Result:** a mix of Google’s mid-priced picture models and a little code gets very close to the book’s quality, for about a third of the price. This was judged by eye by Claude. On 1 January 2027 the owner asked for it to be added to the storybook skill.
 
 ![The same page made four ways](../../trials/storybook/cost-tests/scenes-compared.jpg)
 
-## The recipe being suggested
+## The recipe
+
+The working instructions, including when to retry and when to use the expensive model, are in the skill’s [`pictures.md`](../../.claude/skills/new-storybook/pictures.md).
 
 | Piece | Made with | About, each |
 |---|---|---|

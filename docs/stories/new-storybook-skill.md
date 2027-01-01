@@ -52,8 +52,8 @@ Each stage ends with the owner's yes before the next starts. Small, visible step
 1. **Ask.** Which story (or propose one from the register), and anything the brief leaves open: page count, sound, anything special.
 2. **Design.** Propose, in a short table: the look as feature codes (`W -W6 TK2`), a palette, the signature transition, how pages and characters arrive, and one device that belongs to this story's plot. Run `python3 story-assets/assets.py find <family>` and say which library pictures could be reused. Check each against the register: the look differs from every story sharing its family (W, M, P, N, T) in at least the sub-style, palette and composition; the signature transition and arrival are new. Say what you are borrowing and from where, and open the reference pictures before claiming a likeness.
 3. **Words.** Page by page: romanised Thai (SPELLING in `game/words.js`), Thai script, English, who says it (one speaker a line; the narrator is blank), and what the picture shows. Tier controls vocabulary and grammar. Flag every line as unchecked until a Thai speaker has read it.
-4. **Anchors.** Generate only the main characters (each needs a clear face, for the portrait beside its lines) and one full scene, with the best model. Offer two options if the style is unproven. Once approved, do not restyle it.
-5. **Cost.** List every picture. **Search the library first** (`assets.py find <family> <word> --sheet …`), compare candidates side by side with the approved anchor, and never cross families. Mark reused and new, and give a price for the new ones before generating.
+4. **Anchors.** Generate only the main characters (each needs a clear face, for the portrait beside its lines) and one full scene, with the models in [pictures.md](#which-model). Offer two options if the style is unproven. Once approved, do not restyle it.
+5. **Cost.** List every picture. **Search the library first** (`assets.py find <family> <word> --sheet …`), compare candidates side by side with the approved anchor, and never cross families. Mark reused and new, and give a price for the new ones before generating. Retries under [pictures.md](#when-a-picture-underwhelms) are already approved: allow about a quarter extra for them.
 6. **One page.** Build page 1 with its arrival, idle movement and signature transition, to the standard in wonder.md. Publish it. Tune until the owner is happy: this is the standard for the rest.
 7. **The book.** Generate the rest, check each on a contact sheet, build all pages and transitions.
 8. **Check.** Screenshot every page and the middle of every transition, at 844×390. Look at them all.
@@ -76,9 +76,9 @@ If stories ever change what the game itself teaches, update `docs/learning/gramm
 
 `play.js` is written around 1A2. **Before the second story**, split it into a shared player (painting, drawing, words, taps, rotation) and a per-story file (pages, positions, transitions), and check 1A2 still looks the same. Put each new story in its own folder.
 
-### Parked
+### Not yet tested
 
-Trial cheaper picture models against 1A2 (`cheap.py` is ready, unrun). Raise it when there is credit and before making many stories. Detail: `trials/storybook/api-usage.md`.
+The cheap models on styles other than watercolour, blinks and walking frames made by editing, and Google's half-price Batch service. Say so when a story depends on one of them.
 
 ---
 
@@ -133,12 +133,39 @@ Download the art document's `index.html` (read_file with `paths`), then:
 
 It prints the STYLE and DO NOT INCLUDE blocks from the owner's feature codes. A leading `-` removes a feature. `TK-a` borrows one reference picture's treatment. Never send an artist, film or character name to Gemini.
 
-### The key and the model
+### The key
 
-- `GEMINI_API_KEY` is an environment variable in the **Thai-turbo** cloud environment. Check it is set without printing it. A network secret does not work for pictures.
-- A changed variable loads only after the session has been left idle for about 10 minutes.
-- Errors: 402 means prepaid credit has run out; 429 with `limit: 0` means a free-tier key, which makes no pictures. Neither is fixed by waiting.
-- 1A2 used gemini-3-pro-image (about US$0.134 per 1K or 2K picture). Check current prices; `ai.google.dev` was not reachable from the environment, so prices came from web search.
+- The keys are the environment variables `GEMINI_API_KEY1`, `GEMINI_API_KEY2` and `GEMINI_API_KEY3`. Try them in that order. Never print or commit a value.
+- `gem.py` takes the variable's **name**: `GEMINI_KEY_VAR=GEMINI_API_KEY1`.
+- A changed variable loads only after the session has been left idle for about 10 minutes. A network secret does not work for pictures.
+- Errors: 402 means prepaid credit has run out; 429 means the key is over its limit or has no picture allowance. Move to the next key.
+
+### Which model
+
+Use the cheap recipe. It was tested on watercolour only ([tales-art-costs.md](tales-art-costs.md)). Set the model and size every time, because `gem.py` on its own uses the expensive model.
+
+| Piece | `GEMINI_IMAGE_MODEL` and `SIZE` | About, each |
+|---|---|---|
+| Sun, moon, ripples, fireflies, splashes, shadows, time-of-day tint, movement | none: draw in code | free |
+| Plants, jars, mud and other props | `gemini-nano-banana-3`, 2K, as a prop sheet | US$0.065 a sheet |
+| Backgrounds | `gemini-nano-banana-3`, 2K | US$0.07 |
+| Characters and their poses | `gemini-nano-banana-2.1`, 1K | US$0.043 |
+| Last resort (below) | `gemini-3-pro-image` | US$0.14 |
+
+Do not use `gemini-3.1-flash-lite-image`: it saves about 1 cent a picture and did noticeably worse. Check prices are current before quoting them.
+
+A **prop sheet** is one picture holding eight separate items, two rows of four, on flat magenta, widely spaced and not touching. `trials/storybook/cost-tests/run.py` has the prompt (`SHEET`), and `compose.py` beside it cuts the sheet up (`sheet`) and shaves any pink rim (`trim`).
+
+### When a picture underwhelms
+
+The owner has given standing permission for this (1 January 2027): no need to ask before a retry.
+
+1. **Redo only the piece that falls short**, never the whole set. From a prop sheet, remake just that item on its own.
+2. **Refine the prompt on every attempt.** Say what was wrong with the last picture and change the wording or the reference to fix it (see the prompt rules below). Never resend the same prompt unchanged.
+3. Stay on the cheap model for up to **three attempts** in all.
+4. **Last resort:** if the cheap model still consistently underwhelms on that piece, make it with `gemini-3-pro-image`, starting from the best refined prompt. Keep refining if that needs another go.
+
+Tell the owner in the delivery which pieces were retried, how many times, and which needed the expensive model. Put what fixed a prompt in [lessons.md](#lessons-from-building-1a2).
 
 ### Look in the library before generating
 
@@ -149,7 +176,7 @@ It prints the STYLE and DO NOT INCLUDE blocks from the owner's feature codes. A 
 Gemini returns flat pictures, never layers.
 
 - **Backgrounds** (16:9, 2K): landscape only, on cream paper with a ragged margin. Make other times of day and settings by editing the first one, so hills and horizon stay put.
-- **Characters and props** (1:1, 1K is enough): one subject, "completely uncropped", on "perfectly flat solid magenta #FF00FF, edge to edge; no ground, shadow or scenery". Pick another key colour if the subject is pink or purple.
+- **Characters**, and any prop made on its own (1:1, 1K is enough): one subject, "completely uncropped", on "perfectly flat solid magenta #FF00FF, edge to edge; no ground, shadow or scenery". Pick another key colour if the subject is pink or purple.
 - **Poses**: each is a new picture from the same anchor. A blink or second walking step is an EDIT of one picture: "change ONLY …, everything else identical".
 - Draw sun, moon, ripples, fireflies, splashes and rings in code.
 

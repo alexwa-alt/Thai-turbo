@@ -31,7 +31,7 @@ An index of the project’s plans and notes. All paths start at the top of the r
 |---|---|
 | [`story-briefs.md`](stories/story-briefs.md) | The plot, cast, level and look of each chosen story, and the writing rules |
 | [`story-register.md`](stories/story-register.md) | What each finished story used, so the next one can be different |
-| [`tales-art-costs.md`](stories/tales-art-costs.md) | Tests of cheaper ways to make story pictures, and the recipe suggested |
+| [`tales-art-costs.md`](stories/tales-art-costs.md) | Tests of cheaper ways to make story pictures, and the recipe now in use |
 | [`story-style-guide.md`](stories/story-style-guide.md) | Art styles and their short codes, for making pictures with Gemini (Google’s AI) |
 | [`storybook-in-the-app.md`](stories/storybook-in-the-app.md) | How a story is set up inside the game: files, speakers, warm-up |
 | [`new-storybook-skill.md`](stories/new-storybook-skill.md) | A readable copy of the skill (saved instructions) Claude follows to make a storybook. Made by a script: don’t edit it by hand. To remake it after changing the skill: `python3 tools/export-skill.py` |

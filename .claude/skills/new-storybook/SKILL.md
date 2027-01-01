@@ -39,8 +39,8 @@ Each stage ends with the owner's yes before the next starts. Small, visible step
 1. **Ask.** Which story (or propose one from the register), and anything the brief leaves open: page count, sound, anything special.
 2. **Design.** Propose, in a short table: the look as feature codes (`W -W6 TK2`), a palette, the signature transition, how pages and characters arrive, and one device that belongs to this story's plot. Run `python3 story-assets/assets.py find <family>` and say which library pictures could be reused. Check each against the register: the look differs from every story sharing its family (W, M, P, N, T) in at least the sub-style, palette and composition; the signature transition and arrival are new. Say what you are borrowing and from where, and open the reference pictures before claiming a likeness.
 3. **Words.** Page by page: romanised Thai (SPELLING in `game/words.js`), Thai script, English, who says it (one speaker a line; the narrator is blank), and what the picture shows. Tier controls vocabulary and grammar. Flag every line as unchecked until a Thai speaker has read it.
-4. **Anchors.** Generate only the main characters (each needs a clear face, for the portrait beside its lines) and one full scene, with the best model. Offer two options if the style is unproven. Once approved, do not restyle it.
-5. **Cost.** List every picture. **Search the library first** (`assets.py find <family> <word> --sheet …`), compare candidates side by side with the approved anchor, and never cross families. Mark reused and new, and give a price for the new ones before generating.
+4. **Anchors.** Generate only the main characters (each needs a clear face, for the portrait beside its lines) and one full scene, with the models in [pictures.md](pictures.md#which-model). Offer two options if the style is unproven. Once approved, do not restyle it.
+5. **Cost.** List every picture. **Search the library first** (`assets.py find <family> <word> --sheet …`), compare candidates side by side with the approved anchor, and never cross families. Mark reused and new, and give a price for the new ones before generating. Retries under [pictures.md](pictures.md#when-a-picture-underwhelms) are already approved: allow about a quarter extra for them.
 6. **One page.** Build page 1 with its arrival, idle movement and signature transition, to the standard in wonder.md. Publish it. Tune until the owner is happy: this is the standard for the rest.
 7. **The book.** Generate the rest, check each on a contact sheet, build all pages and transitions.
 8. **Check.** Screenshot every page and the middle of every transition, at 844×390. Look at them all.
@@ -63,6 +63,6 @@ If stories ever change what the game itself teaches, update `docs/learning/gramm
 
 `play.js` is written around 1A2. **Before the second story**, split it into a shared player (painting, drawing, words, taps, rotation) and a per-story file (pages, positions, transitions), and check 1A2 still looks the same. Put each new story in its own folder.
 
-## Parked
+## Not yet tested
 
-Trial cheaper picture models against 1A2 (`cheap.py` is ready, unrun). Raise it when there is credit and before making many stories. Detail: `trials/storybook/api-usage.md`.
+The cheap models on styles other than watercolour, blinks and walking frames made by editing, and Google's half-price Batch service. Say so when a story depends on one of them.
