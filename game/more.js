@@ -5067,11 +5067,14 @@ p_toast:{who:'dtay',kind:'place',set:'toast',how:'Everybody has a glass of somet
 Object.assign(MORE.handAlso,{'bpám':'stamp','dtrong':'on; at','sěe':'colour','dam':'black','líaw':'turn','sáai':'left','kwǎa':'right','dtrong-bpai':'go straight on','fohng':'(counts eggs)','sǎam':'three','sǒng':'two','sèe':'four','hâa':'five','bao':'quiet','playng':'song; music','dang-dang':'loud','chon':'touch; bump','têe':'who'});
 // CONTENT ONLY. The learning loop of a story part (src/61-loop.js): the problem first, then its words one or two at a time, an activity that uses them, the reply, the conversation, and once more with a twist.
 // One entry for each conversation that has a loop. The engine makes the turns; this says what they are about. The pictures are in src/61b-loop-pictures.js.
+//  can, why: shown before anything is taught. can finishes the sentence “After this you can …” (and “You can now …” at the end), so it starts with a small letter and ends with a full stop. It must be true at every level. why says why it matters now, in a sentence or two. Every lesson needs both
 //  who, place: who asks, and where.   see: what has happened, in English.   q: what they ask, at level 1 and from level 2.   art: how the picture starts
 //  words: the word ids to teach at levels 1, 2 and 3 and up. One in {} has no card of its own.   how: what to do with each when it's new: {tap: something in the picture} or {art: what the picture then shows, do: the button, say: a line to hear}
 //  play: the activity. title, how: what you do.   kind: say (choose what to say), ride (stay on or get off), out (tap what can't be yours).   at: 'twist' if it comes after the conversation
 //   rounds, at level 1 and from level 2: art, see: what's in front of you, q, who, o: what you could say, is: which is true, ok: what happens then, no: what happens if you say the other.   any: both are fine, and this is what happens after each.   done, bad: the picture afterwards, right or wrong.   mem: remembers what you did, for a line in back later   end: how it turns out
 //  tips: a note on how something works, before the words (see) or after one of them: a heading, the note, and lines to hear
+//  ear: 1 if they're on the phone. What they say is hidden until it's asked for, up to the twist, where you meet them (src/61g-by-ear.js).   short: 1 for a short lesson: the conversation first, then only the words you were missing (src/61h-short-lessons.js)
+//  batch: which file the lesson belongs to, for the tests. Lessons added since these are in data/new-lessons-*.js, one file for each batch. How to write one is in docs/handovers/handover-lesson-writing.md
 //  reply: the line you'll need in the conversation, at level 1 and from level 2. gap: the word left out of it. ask: what to say, in English
 //  then: the other thing the conversation asks at that level. new: a heading, if the line has something in it that hasn't been taught
 //  twist: the same words in a new place, with less help. all is the longer version, from level 3
@@ -5086,7 +5089,8 @@ Object.assign(MORE.handAlso,{'bpám':'stamp','dtrong':'on; at','sěe':'colour','
  ATE=[L('กินครับ','gin khráb','Yes, I ate some.'),L('ไม่ได้กินครับ','mâi dâai gin khráb','No, I didn’t eat any.')],ITCH=[L('คันมากครับ','kan mâag khráb','Yes, very itchy.'),L('ไม่คันครับ','mâi kan khráb','No, I’m not itchy.')];
  const KAN={th:'คัน',rom:'kan',en:'itchy'},GUNG={th:'กุ้ง',rom:'gûng',en:'prawn, shrimp'},JEB={th:'เจ็บ',rom:'jèb',en:'hurt'},NOTD={th:'ไม่ได้',rom:'mâi dâai',en:'didn’t; am not'};
 MORE.loops={
-p_key:{who:'naen',place:'condo',art:'stuck',see:'Your new key is stuck in the door. Khun Naen comes over to help.',say:['Find out what’s wrong, and learn the words for it','Try the whole ring of keys','Tell a neighbour what works'],
+p_key:{can:'say that something works, or doesn’t.',why:'Chái mâi dâai covers a key, a card, a lift and the wifi. It’s the first thing you need when anything at home goes wrong.',
+ who:'naen',place:'condo',art:'stuck',see:'Your new key is stuck in the door. Khun Naen comes over to help.',say:['Find out what’s wrong, and learn the words for it','Try the whole ring of keys','Tell a neighbour what works'],
  q:[L('กุญแจใช้ได้ไหมคะ','gun-jae chái dâai mái khá?','Does the key work?')],
  tips:{see:['Polite endings','Nearly every line ends in khráb, khâ or khá. They make it polite, and mean nothing by themselves. Men say khráb. Women say khâ, or khá when they ask something. Auntie Jíab says já or jâ, which are warmer. Close friends often leave them off.']},
  words:[['gunjae','c_dai','mai'],['gunjae','c_dai','mai','c_use','laeghohng'],['gunjae','bpradtuu','laeghohng','keegaad','lif']],
@@ -5114,7 +5118,8 @@ p_key:{who:'naen',place:'condo',art:'stuck',see:'Your new key is stuck in the do
   all:{art:'lift',q:L('คีย์การ์ดกับลิฟต์ใช้ได้ไหมจ๊ะ','kee-gáad gàb líb chái dâai mái já?','Do the key card and the lift work?'),look:'Your card opened the door downstairs, but the lift isn’t moving.',l:L('คีย์การ์ดใช้ได้ แต่ลิฟต์ใช้ไม่ได้ครับ','kee-gáad chái dâai, dtàe líb chái mâi dâai khráb','The key card works, but the lift doesn’t.')},
   end:'Auntie Jíab is glad it isn’t only her. She’s off to tell Khun Naen about the lift, and you’re home.'}},
 
-p_parcel:{who:'gohf',place:'hdoor',art:'boxmu',see:'A parcel has come, but the label says Khun Mǔu. That isn’t you. You ring the rider, and he sounds very sure.',say:['Read the label, and learn the words for it','Ask round the building','Go through the lost property'],
+p_parcel:{can:'say what’s yours, and what isn’t.',why:'Parcels, drinks and dinners get handed to the wrong person every day. One small word, mâi, turns “it’s mine” into “it isn’t”.',
+ who:'gohf',place:'hdoor',art:'boxmu',see:'A parcel has come, but the label says Khun Mǔu. That isn’t you. You ring the rider, and he sounds very sure.',say:['Read the label, and learn the words for it','Ask round the building','Go through the lost property'],
  q:[L('พัสดุของพี่ใช่ไหมครับ','pád-sà-dù kǒhng pêe châi mái khráb?','This parcel is yours, isn’t it?'),L('ได้ของแล้วใช่ไหมครับพี่','dâai kǒhng láew châi mái khráb pêe?','You’ve got your parcel, haven’t you?')],
  words:[['pasadu','c_yesright','mai'],['pasadu','c_yesright','mai','c_kohngof','chan','c_yuu'],['pasadu','laeghohng','chan','haamaijoe','faag']],
  how:{pasadu:{tap:'pasadu'},laeghohng:{tap:'laeghohng'},
@@ -5143,7 +5148,8 @@ p_parcel:{who:'gohf',place:'hdoor',art:'boxmu',see:'A parcel has come, but the l
   all:{art:'lostbag',q:L('กุญแจกับกระเป๋าของคุณใช่ไหมคะ','gun-jae gàb grà-bpǎo kǒhng khun châi mái khá?','The key and the bag are yours, aren’t they?'),look:'The key has 818 on it. You’ve never seen the bag before.',l:L('กุญแจของผมครับ แต่กระเป๋าไม่ใช่','gun-jae kǒhng phǒm khráb, dtàe grà-bpǎo mâi châi','The key’s mine, but the bag isn’t.')},
   end:'You have a spare key at last. Khun Naen shuts the bag in the drawer, sandwich and all.'}},
 
-p_train:{who:'mana',place:'bts',art:'gate',see:'You got on the wrong train. Now the gate won’t let you out, and Khun Maa-ná comes over.',say:['Look at the gate, and learn the words for it','Say where you’re going','Ride back to Siam'],
+p_train:{can:'say where you’re going, and check that a train is going there.',why:'Every trip in Bangkok starts with somebody asking where you’re going. The same few words work on a train, in a taxi and on a motorbike.',
+ who:'mana',place:'bts',art:'gate',see:'You got on the wrong train. Now the gate won’t let you out, and Khun Maa-ná comes over.',say:['Look at the gate, and learn the words for it','Say where you’re going','Ride back to Siam'],
  q:[L('ไปสยามไหมครับ','bpai sà-yǎam mái khráb?','Are you going to Siam?'),L('จะไปไหนครับ','jà bpai nǎi khráb?','Where are you trying to go?')],
  tips:{see:['Saying yes','Thai doesn’t have one word for yes. You say the main word of the question back. For no, you put mâi in front of it.',[L('ไปไหม','bpai mái?','are you going?'),L('ไป','bpai','yes'),L('ไม่ไป','mâi bpai','no')]]},
  words:[['bpai','mai','c_money','mee','bad'],['bpai','c_ja','sathaanii','mee','c_dtong','dtoemngoen'],['saai','sathaanii','paentii','taangohg','dtoemngoen']],
@@ -5172,7 +5178,8 @@ p_train:{who:'mana',place:'bts',art:'gate',see:'You got on the wrong train. Now 
  then:[{see:'He’ll ask if there’s money on your card, too. There isn’t.',art:'cardempty',ask:'Tell him there isn’t any.',l:MEE[1]},{see:'He’ll tell you to top up your card.',art:'topup',new:'What to ask for',ask:'Ask him to top it up by two hundred.',l:L('เติมเงินสองร้อยครับ','dtoem-ngoen sǒng rói khráb','Top it up by two hundred, please.')}],
  twist:{who:'mana',see:'Your card has money on it again.',t:[],all:null,end:'You’re where you meant to be, two hours late. Now you can buy a few things for the flat.'}},
 
-p_leak:{who:'eg',place:'hbath',art:'flood',see:'Water was running out from under the bathroom door. The shower has come off the wall. The plumber, Châang Èg, is here.',say:['Look at the damage, and learn the words for it','Tell the plumber which taps to turn','Get the room dry'],
+p_leak:{can:'ask somebody to turn something on or off.',why:'Bpòed and bpìd are for far more than taps. You’ll use them for doors, lights, shops and the air conditioning.',
+ who:'eg',place:'hbath',art:'flood',see:'Water was running out from under the bathroom door. The shower has come off the wall. The plumber, Châang Èg, is here.',say:['Look at the damage, and learn the words for it','Tell the plumber which taps to turn','Get the room dry'],
  q:[L('น้ำมากไหมครับ','náam mâag mái khráb?','Is there a lot of water?'),L('น้ำมาจากตรงไหนครับ','náam maa jàag dtrong nǎi khráb?','Where is the water coming from?')],
  words:[['naam','maag','bpoed','bpid','mai'],['naam','bpoed','bpid','fagbua','c_from','c_under'],['fagbua','toh','leak','bpid','tuam']],
  how:{naam:{art:'flood',do:'Look at the floor',say:L('น้ำ','náam','water')},maag:{art:'flood',do:'Look at the floor',say:L('น้ำมาก','náam mâag','a lot of water')},
@@ -5199,7 +5206,8 @@ p_leak:{who:'eg',place:'hbath',art:'flood',see:'Water was running out from under
   all:{art:'fan',q:L('เปิดพัดลมแล้วปิดประตูไหมจ๊ะ','bpòed pád-lom láew bpìd bprà-dtuu mái já?','Shall I put the fan on and shut the door?'),look:'The floor’s wet, and you’d like some air in here.',l:L('เปิดพัดลมครับ แต่ไม่ต้องปิดประตู','bpòed pád-lom khráb, dtàe mâi dtông bpìd bprà-dtuu','Put the fan on, please, but there’s no need to shut the door.')},
   end:'The floor’s dry. Châang Èg goes home in one of your T-shirts, and Auntie Jíab takes the cat.'}},
 
-p_pink:{who:'dtim',place:'hlaundry',art:'shirt',see:'Your best white shirt went into the machine white. Bpâa Dtǐm is holding it up, and it isn’t white now.',say:['Look at the shirt, and learn the words for it','Look through the rest of the washing','Wear it out'],
+p_pink:{can:'say what you like, say sorry, and say it doesn’t matter.',why:'Somebody will say sorry to you most days. Mâi-bpen-rai is the kind answer, and it’s worth having ready.',
+ who:'dtim',place:'hlaundry',art:'shirt',see:'Your best white shirt went into the machine white. Bpâa Dtǐm is holding it up, and it isn’t white now.',say:['Look at the shirt, and learn the words for it','Look through the rest of the washing','Wear it out'],
  q:[L('เสื้อเป็นสีชมพูไปแล้ว ขอโทษนะคะ','sûea bpen sěe-chom-puu bpai láew. kǒh-tôhd ná khá','Your shirt has gone pink. I’m sorry.'),L('เสื้อคุณเป็นสีชมพูไปแล้วค่ะ','sûea khun bpen sěe-chom-puu bpai láew khâ','Your shirt has turned pink.')],
  words:[['c_chohb','mai','c_sorry','c_maibpenrai','maag'],['suea','c_colour','siadaai','c_sorry','c_maibpenrai','c_chohb'],['suea','tungtaao','krueangsagpaa','siadaai','sagpaa']],
  how:{c_sorry:{art:'shirt',do:'Listen to her',say:L('ขอโทษค่ะ','kǒh-tôhd khâ','I’m sorry.')},c_maibpenrai:{art:'shirt',do:'Smile at her',say:L('ไม่เป็นไรครับ','mâi-bpen-rai khráb','Never mind.')},
@@ -5224,7 +5232,8 @@ p_pink:{who:'dtim',place:'hlaundry',art:'shirt',see:'Your best white shirt went 
   all:{art:'shirt',q:L('ขอโทษค่ะ ชอบเสื้อสีชมพูไหมคะ','kǒh-tôhd khâ. chôhb sûea sěe-chom-puu mái khá?','Sorry. Do you like pink shirts?'),look:'She bumps your arm, and then she sees what you’re wearing.',l:L('ไม่เป็นไรครับ ชอบมากครับ','mâi-bpen-rai khráb. chôhb mâag khráb','Never mind. Yes, I like them a lot.')},
   end:'She says it goes well with the coffee. Nobody asks if it used to be white.'}},
 
-p_card:{who:'pim',place:'bank',art:'atm',see:'This morning the cash machine took your card, thought about it, and wished you a pleasant day. Khun Pim can help.',say:['Work out what happened, and learn the words for it','Go back through your day','Help Khun Naen with her parcel book'],
+p_card:{can:'say when something happened: today, yesterday or just now.',why:'It’s the first thing you’re asked at a bank, a clinic or a front desk. Until you can say when, nobody can help.',
+ who:'pim',place:'bank',art:'atm',see:'This morning the cash machine took your card, thought about it, and wished you a pleasant day. Khun Pim can help.',say:['Work out what happened, and learn the words for it','Go back through your day','Help Khun Naen with her parcel book'],
  q:[L('บัตรหายวันนี้หรือเมื่อวานคะ','bàd hǎai wan-née rǔe mûea-waan khá?','Did you lose the card today or yesterday?'),L('เชิญค่ะ บัตรหายไปตอนไหนคะ','choen khâ. bàd hǎai bpai dtohn nǎi khá?','Come in. When did your card disappear?')],
  words:[['c_yesterday','c_today','c_ao','mai','ngoensod'],['dtuuatm','bad','c_eat','c_yesterday','c_mueagee','c_ja','tohnngoen'],['dtuuatm','tohnngoen','ngoensod','paadbpohd','sensign']],
  how:{c_today:{art:'today',do:'Look at the calendar',say:L('วันนี้','wan-née','today')},c_yesterday:{art:'yesterday',do:'Go back one day',say:L('เมื่อวาน','mûea-waan','yesterday')},
@@ -5251,7 +5260,8 @@ p_card:{who:'pim',place:'bank',art:'atm',see:'This morning the cash machine took
   all:{art:'boxcat',q:L('พัสดุมาวันนี้หรือเมื่อวานคะ แล้วเอากาแฟไหม','pád-sà-dù maa wan-née rǔe mûea-waan khá? láew ao gaa-fae mái?','Did the parcel come today or yesterday? And would you like a coffee?'),look:'It was there last night, with the cat on it. She’s made one coffee too many.',l:L('มาเมื่อวานครับ เอากาแฟครับ','maa mûea-waan khráb. ao gaa-fae khráb','It came yesterday. And yes, a coffee, please.')},
   end:'She writes it down in her best handwriting. You have cash, a coffee, and still no lantern for the party.'}},
 
-p_chair:{who:'dtay',place:'hliving',art:'broken',see:'Dtây came to see the flat, and sat down on your only chair, instead of the sofa. Now it’s in pieces, and Dtây is on the floor.',say:['Look at the chair, and learn the words for it','Try out some other chairs','Walk to the shops'],
+p_chair:{can:'say what’s old and what’s new, and talk about buying another.',why:'You’ll want to buy something nearly every day, and old, new and buy will do most of the talking.',
+ who:'dtay',place:'hliving',art:'broken',see:'Dtây came to see the flat, and sat down on your only chair, instead of the sofa. Now it’s in pieces, and Dtây is on the floor.',say:['Look at the chair, and learn the words for it','Try out some other chairs','Walk to the shops'],
  q:[L('เก้าอี้เก่าหรือใหม่','gâo-êe gào rǔe mài?','Was the chair old or new?'),L('โอ๊ย ขอโทษนะ เก้าอี้หักแล้ว','óhy, kǒh-tôhd ná. gâo-êe hàg láew','Ow! Sorry, the chair’s broken.')],
  tips:{c_new:['Three that sound alike','Only the tune is different. Listen to each one a few times.',[L('ใหม่','mài','new, and low'),L('ไม่','mâi','not, and falling'),L('ไหม','mái','makes it a question, and high')]]},
  words:[['gaoii','c_old_thing','c_new','sue','bpai','mai'],['gaoii','hag',JEB,'c_old_thing','c_new','sue'],['gaoii','hag','sohfaa','sohm','sue']],
@@ -5277,7 +5287,8 @@ p_chair:{who:'dtay',place:'hliving',art:'broken',see:'Dtây came to see the flat
   all:{art:'sofa',q:L('เสื้อใหม่เหรอ ซื้อโซฟาไหม','sûea mài rǒe? súe soh-faa mái?','Is that a new shirt? Shall we buy a sofa?'),look:'The shirt’s the one that used to be white. The sofa costs ninety thousand baht.',l:L('เปล่าครับ เสื้อเก่า ไม่ซื้อโซฟาครับ','bplào khráb. sûea gào. mâi súe soh-faa khráb','No, it’s an old shirt. And we’re not buying a sofa.')},
   end:'The sofa stays in the shop. There isn’t a chair in the place you can afford, so you look for something else to cheer the flat up.'}},
 
-hbed:{also:{'hǎai':'gone, so better','bpùay':'ill'},who:'jiab',place:'hbed',art:'fever',see:'You were going to send out the invitations tonight. Instead you’re in bed, shivering. Auntie Jíab from next door rings.',say:['Work out how you feel, and learn the words for it','Get it across to Auntie Jíab','Talk to Dtây the next morning'],
+hbed:{can:'say you’re ill, and say what you’ve done and what you haven’t yet.',why:'People ask if you’ve eaten almost as often as they say hello. You’ll want láew and yang long after you’re better.',
+ also:{'hǎai':'gone, so better','bpùay':'ill'},who:'jiab',place:'hbed',art:'fever',see:'You were going to send out the invitations tonight. Instead you’re in bed, shivering. Auntie Jíab from next door rings.',say:['Work out how you feel, and learn the words for it','Get it across to Auntie Jíab','Talk to Dtây the next morning'],
  q:[L('ป่วยเหรอลูก','bpùay rǒe lûug?','Are you ill, dear?'),L('เป็นยังไงบ้างลูก ไม่สบายเหรอ','bpen yang-ngai bâang lûug? mâi sà-baai rǒe?','How are you, dear? Not feeling well?')],
  tips:{[NOTD.rom]:['Two jobs for mâi dâai','By itself it’s “it doesn’t” or “can’t”. In front of another word it’s “didn’t” or “am not”.',[L('ไม่ได้','mâi dâai','it doesn’t; can’t'),L('ไม่ได้กิน','mâi dâai gin','didn’t eat'),L('ไม่ได้ป่วย','mâi dâai bpùay','am not ill')]]},
  words:[['c_ill',NOTD,'c_eat','c_yang','c_laewalready'],['bpenkai','c_ill','c_eat','c_yang','c_laewalready',NOTD],['bpenkai','jebkoh','naammuuglai','nohnmailab','pagpohn']],
@@ -5303,7 +5314,8 @@ hbed:{also:{'hǎai':'gone, so better','bpùay':'ill'},who:'jiab',place:'hbed',ar
   all:{art:'fever',q:L('กินข้าวหรือยัง หายป่วยหรือยัง','gin kâaw rǔe yang? hǎai bpùay rǔe yang?','Have you eaten yet? Are you better yet?'),look:'The bowl’s empty, but your thermometer still says 38.9.',l:L('กินข้าวแล้ว แต่ยังไม่หายครับ','gin kâaw láew, dtàe yang mâi hǎai khráb','I’ve eaten, but I’m not better yet.')},
   end:'You try to say goodbye, and cough instead. That’s new. Dtây will send the invitations. You’ll need some cough medicine.'}},
 
-p_med:{also:{'hǔa':'head','fan':'tooth'},who:'aem',place:'pharm',art:'box',see:'You asked for cough medicine, paid, and went home. Then Dtây read you the box. It’s for an upset stomach, so here you are again.',say:['Read the box, and learn the words for it','Find the right box','Help Auntie Jíab at the counter'],
+p_med:{can:'say what hurts, and ask for the right medicine.',why:'A Thai chemist can sort out most small things without a doctor, if you can say what’s wrong.',
+ also:{'hǔa':'head','fan':'tooth'},who:'aem',place:'pharm',art:'box',see:'You asked for cough medicine, paid, and went home. Then Dtây read you the box. It’s for an upset stomach, so here you are again.',say:['Read the box, and learn the words for it','Find the right box','Help Auntie Jíab at the counter'],
  q:[L('ไอหรือปวดท้องคะ','ai rǔe bpùad tóhng khá?','Is it a cough or a stomach ache?'),L('อ้าว ใครท้องเสียคะ','âaw, krai tóhng-sǐa khá?','Oh, who has the upset stomach?')],
  words:[['aicough','c_ache','c_belly','c_medicine','c_eat','c_yang'],['aicough','tohngsia','c_ache','c_medicine','c_eat','mai','mee'],['aicough','yaagaeai','tohngsia','kuenkohng','langaahaan']],
  how:{aicough:{art:'cough',do:'Try to explain',say:L('ไอ','ai','cough')},c_belly:{art:'belly',do:'Look at the box',say:L('ท้อง','tóhng','belly')},c_ache:{art:'belly',do:'Look at the box',say:L('ปวดท้อง','bpùad tóhng','a stomach ache')},c_medicine:{art:'box',do:'Pick up the box',say:L('ยา','yaa','medicine')},
@@ -5328,7 +5340,8 @@ p_med:{also:{'hǔa':'head','fan':'tooth'},who:'aem',place:'pharm',art:'box',see:
   all:{art:'spoon',q:L('ปวดท้องเหรอ กินยาหรือยังจ๊ะ','bpùad tóhng rǒe? gin yaa rǔe yang já?','Is it your stomach? Have you taken your medicine yet?'),look:'It’s a cough, not your stomach. You’ve just had a spoonful of the new bottle.',l:L('ไม่ได้ปวดท้องครับ ผมไอ กินยาแล้วครับ','mâi dâai bpùad tóhng khráb. phǒm ai. gin yaa láew khráb','It isn’t my stomach. I’ve got a cough. I’ve taken my medicine.')},
   end:'She says what you need is more porridge. She’ll bring some round tonight, with something special in it.'}},
 
-p_rash:{who:'ploi',place:'clinic',art:'spots',see:'Auntie Jíab’s rice porridge was delicious, and you ate nearly all of it. An hour later you’re covered in red spots.',say:['Look at the spots, and learn the words for it','Go back over what you ate','Face Auntie Jíab'],
+p_rash:{can:'say what you ate, and how you feel now.',why:'Sooner or later something you eat won’t agree with you. Any doctor will ask the same two things: what you ate, and what’s wrong now.',
+ who:'ploi',place:'clinic',art:'spots',see:'Auntie Jíab’s rice porridge was delicious, and you ate nearly all of it. An hour later you’re covered in red spots.',say:['Look at the spots, and learn the words for it','Go back over what you ate','Face Auntie Jíab'],
  q:[L('คันไหมคะ','kan mái khá?','Are you itchy?'),L('คันมากไหมคะ','kan mâag mái khá?','Is it very itchy?')],
  tips:{[NOTD.rom]:['Did you, or will you?','dâai in front of a word asks if it happened. Without it, somebody may be offering.',[L('ได้กินไหม','dâai gin mái?','did you eat it?'),L('กินไหม','gin mái?','will you have some?'),L('ไม่ได้กิน','mâi dâai gin','didn’t eat')]]},
  words:[['c_eat','kai',KAN,NOTD,GUNG,'maag'],[KAN,'maag','c_eat','gunghaeng','pae',NOTD],['pueen','pae','gunghaeng','pill','pagpohn']],
@@ -5374,7 +5387,8 @@ MORE.also={'mái':'makes it a question','rǒe':'makes it a question','rǔe':'or'
   FRILL=['She does up the bow for you. You can’t see over it.','She puts it back, and strokes it. It’s been here since she started.'],EGG=['Bee fries it, in its shell. You didn’t say to take it out.','Bee puts it back in the box, and tells it goodnight.'],
   PHOTO=['He nods. You’re the first person today to say so.','He says that means it’s a good one.'];
 Object.assign(MORE.loops,{
-p_visa:{also:{'dâai':0},who:'wichai',place:'immig',art:'visa_smile',see:'Your visa runs out today, and the counter closes at half past four. Khun Wí-chai looks at your photo for some time.',say:['Find out what’s wrong, and learn the words for it','Get your papers together before he closes','Help Khun Naen with a form'],
+p_visa:{can:'ask politely for what you need, such as a pen or a new photo.',why:'Kǒh is how you ask for anything, from a form to a glass of water. Offices are only where you’ll need it most.',
+ also:{'dâai':0},who:'wichai',place:'immig',art:'visa_smile',see:'Your visa runs out today, and the counter closes at half past four. Khun Wí-chai looks at your photo for some time.',say:['Find out what’s wrong, and learn the words for it','Get your papers together before he closes','Help Khun Naen with a form'],
  q:[L('รูปนี้ใช้ไม่ได้ครับ','rûub née chái mâi dâai khráb','This photo won’t do.')],
  words:[['c_askfor','bpaaggaa','c_takephoto','teeyuu'],['c_takephoto','samnao','teeyuu','bpaaggaa','c_askfor'],['ruubtaai','samnao','baebfohm','teeyuu','paadbpohd']],
  how:{c_askfor:{art:'passport',do:'Ask nicely',say:L('ขอปากกาครับ','kǒh bpàag-gaa khráb','Could I have a pen, please?')},bpaaggaa:{art:'passport',do:'Look at the desk',say:L('ปากกา','bpàag-gaa','pen')},
@@ -5401,7 +5415,8 @@ p_visa:{also:{'dâai':0},who:'wichai',place:'immig',art:'visa_smile',see:'Your v
   all:{art:'visa_photo2',q:L('มีรูปถ่ายไหมคะ ขอที่อยู่ด้วยค่ะ','mee rûub-tàai mái khá? kǒh têe-yùu dûay khâ','Have you got a photo? And I need your address, please.'),look:'You have three photos left, and you live upstairs from her, in 818.',l:L('มีรูปถ่ายครับ ที่อยู่ห้องแปดหนึ่งแปดครับ','mee rûub-tàai khráb. têe-yùu hôhng bpàed nùeng bpàed khráb','Yes, I have a photo. My address is room 818.')},
   end:'That’s two forms in one day, and you filled in both. The pen will have to go back to its desk.'}},
 
-p_hair:{also:{'phǒm':'hair','dtàd-phǒm':'cut hair'},who:'nog',place:'salon',art:'hair_long',see:'All you want is a trim, before the party. Pêe Nóg is telling you what happened in last night’s soap opera, and she’s holding the scissors.',say:['Sit down, and learn the words you’ll need','Tell her what to cut','See what Dtây thinks'],
+p_hair:{can:'say how short you want it, and say when it’s too short.',why:'You can’t put hair back. “A little” and “too short” work for more than hair, too.',
+ also:{'phǒm':'hair','dtàd-phǒm':'cut hair'},who:'nog',place:'salon',art:'hair_long',see:'All you want is a trim, before the party. Pêe Nóg is telling you what happened in last night’s soap opera, and she’s holding the scissors.',say:['Sit down, and learn the words you’ll need','Tell her what to cut','See what Dtây thinks'],
  q:[L('ตัดผมไหมคะ','dtàd-phǒm mái khá?','Shall I cut your hair?'),L('ตัดสั้นไหมคะ','dtàd sân mái khá?','Shall I cut it short?')],
  tips:{c_cut:['One word, two jobs','phǒm is your hair. It’s also what men say for “I”. You can tell which from the rest of the line.',[L('ตัดผม','dtàd-phǒm','cut hair'),L('ของผม','kǒhng phǒm','mine, when a man says it')]]},
  words:[['c_cut','san','c_putin','muag'],['c_cut','san','grajog','c_putin','muag'],['naamaa','san','grajog','siadaai','muag']],
@@ -5428,7 +5443,8 @@ p_hair:{also:{'phǒm':'hair','dtàd-phǒm':'cut hair'},who:'nog',place:'salon',a
   all:{art:'hair_short',q:L('หน้าม้าสั้นจัง ใส่หมวกไหม','nâa-máa sân jang. sài mùag mái?','Your fringe is so short. Do you want to wear a hat?'),look:'You know. You’ve seen it. You’d love a hat.',l:L('รู้ครับ เสียดายมาก ใส่หมวกครับ','rúu khráb. sǐa-daai mâag. sài mùag khráb','I know. It’s such a shame. Yes, I’ll wear a hat.')},
   end:'Hair grows about a centimetre a month. The party’s on Saturday.'}},
 
-mall:{also:{'dâai':0,'nǎi':'which'},who:'mint',place:'mall',art:'mall_sizes',see:'You have a pink shirt and a very short fringe. You can do something about the shirt. Nóhng Mín would love to help.',say:['Look along the rails, and learn the words for it','Try some things on, and be honest','Show Auntie Jíab'],
+mall:{can:'ask for the size and colour you want.',why:'Sizes here often run small, so you’ll be asking for a bigger one. Big and small are useful everywhere else as well.',
+ also:{'dâai':0,'nǎi':'which'},who:'mint',place:'mall',art:'mall_sizes',see:'You have a pink shirt and a very short fringe. You can do something about the shirt. Nóhng Mín would love to help.',say:['Look along the rails, and learn the words for it','Try some things on, and be honest','Show Auntie Jíab'],
  q:[L('เอาตัวไหนคะ','ao dtua nǎi khá?','Which one would you like?'),L('สนใจตัวไหนคะ ลองได้นะคะ','sǒn-jai dtua nǎi khá? lohng dâai ná khá','Is there one you like? You’re welcome to try it on.')],
  words:[[DTUA,'c_big','c_small','c_white'],[DTUA,'lohng','kab','c_big','c_small','c_white'],['lohng','kab','sai','hohnglohng','kuenkohng']],
  how:{[DTUA.th]:{art:'mall_sizes',do:'Look at the shirts',say:L('ตัวนี้','dtua née','this one')},c_big:{art:'mall_sizes',do:'Look at the one on the left',say:L('ตัวใหญ่','dtua yài','the big one')},c_small:{art:'mall_sizes',do:'Look at the other one',say:L('ตัวเล็ก','dtua lég','the small one')},c_white:{art:'mall_sizes',do:'Think of your old shirt',say:L('ตัวขาว','dtua kǎaw','the white one')},
@@ -5452,7 +5468,8 @@ mall:{also:{'dâai':0,'nǎi':'which'},who:'mint',place:'mall',art:'mall_sizes',s
   all:{art:'mall_tag',q:L('เสื้อใหม่เหรอลูก คับไหม','sûea mài rǒe lûug? káb mái?','Is that a new shirt, dear? Is it tight?'),look:'You’ve just bought it, and it fits.',l:L('เสื้อใหม่ครับ ไม่คับ ใส่พอดีครับ','sûea mài khráb. mâi káb. sài poh-dee khráb','Yes, it’s new. It isn’t tight. It fits just right.')},
   end:'She takes the tag off with her knitting scissors. You hang the shirt up a long way from the washing machine.'}},
 
-p_short:{also:{'kài':0,'láew':0,'mòd':0,'à-rai':0},who:'fon',place:'super',art:'short_none',see:'It’s the morning of the party, and it’s a holiday. All of Bangkok has the same shopping list as you.',say:['Look at the shelves, and learn the words for it','Get what’s left before it goes','Try Jéh Mài at the market'],
+p_short:{can:'say what you’re looking for, and understand when it’s sold out.',why:'Mòd láew means it’s all gone. You’ll hear it in shops, at food stalls and about the last train.',
+ also:{'kài':0,'láew':0,'mòd':0,'à-rai':0},who:'fon',place:'super',art:'short_none',see:'It’s the morning of the party, and it’s a holiday. All of Bangkok has the same shopping list as you.',say:['Look at the shelves, and learn the words for it','Get what’s left before it goes','Try Jéh Mài at the market'],
  q:[L('หาอะไรคะ','hǎa à-rai khá?','What are you looking for?'),L('คืนนี้จะทำอะไรกินคะ','kuen-née jà tam à-rai gin khá?','What are you going to cook tonight?')],
  words:[['c_lookfor','manaao','c_mod','dtalaad'],['c_lookfor','manaao','c_mod','gratiam','nambplaa','dtalaad'],['manaao','gratiam','nambplaa','modaayu','rodken']],
  how:{c_lookfor:{art:'short_none',do:'Look along the shelf',say:L('หามะนาว','hǎa má-naao','look for limes')},manaao:{art:'short_net',do:'Think of better days',say:L('มะนาว','má-naao','lime')},c_mod:{art:'short_none',do:'Look in the crate',say:L('หมดแล้ว','mòd láew','It’s all gone.')},dtalaad:{art:'short_net',do:'Think of somewhere else',say:L('ไปตลาด','bpai dtà-làad','go to the market')},
@@ -5478,7 +5495,8 @@ p_short:{also:{'kài':0,'láew':0,'mòd':0,'à-rai':0},who:'fon',place:'super',a
   all:{art:'short_net',q:L('หาอะไรจ๊ะ มะนาวหรือกระเทียม','hǎa à-rai já? má-naao rǔe grà-tiam?','What are you after, limes or garlic?'),look:'You need both. The supermarket had neither.',l:L('เอามะนาวกับกระเทียมครับ ที่ร้านหมดแล้ว','ao má-naao gàb grà-tiam khráb. têe ráan mòd láew','Limes and garlic, please. The shop had sold out.')},
   end:'Limes, garlic and thirty eggs, and not one of them broken. All that’s left to do is cook some rice.'}},
 
-p_burnt:{also:{ao:0,'kài':0},who:'bee',place:'hkitchen',art:'burnt_pot',see:'One hour to go. You thought Bee was watching the rice. Bee thought you were.',say:['Look in the pot, and learn the words for it','Tell Bee what to do','Help Nóhng Góhf with the delivery'],
+p_burnt:{can:'order some food, and say how you want it cooked.',why:'Sàng is the word for ordering anything, from one plate of rice to dinner for ten.',
+ also:{ao:0,'kài':0},who:'bee',place:'hkitchen',art:'burnt_pot',see:'One hour to go. You thought Bee was watching the rice. Bee thought you were.',say:['Look in the pot, and learn the words for it','Tell Bee what to do','Help Nóhng Góhf with the delivery'],
  q:[L('ข้าวไหม้แล้ว','kâaw mâi láew','The rice is burnt.'),L('ข้าวไหม้หมดเลย ทำยังไงดี','kâaw mâi mòd loei! tam yang-ngai dee?','The rice is completely burnt! What do we do?')],
  tips:{burnt:['Burnt, or not?','“Burnt” sounds just like “not”. In front of a word it’s “not”. After the rice, it’s bad news.',[L('ไม่ดี','mâi dee','not good'),L('ข้าวไหม้','kâaw mâi','burnt rice'),L('ไม่ไหม้','mâi mâi','not burnt')]]},
  words:[['burnt','tohd','sang','c_food'],['burnt','tohd','sang','c_food','kaeg'],['burnt','mohhungkaaw','dtaogaed','sang','tohd']],
@@ -5504,7 +5522,8 @@ p_burnt:{also:{ao:0,'kài':0},who:'bee',place:'hkitchen',art:'burnt_pot',see:'On
   all:{art:'burnt_eggs',q:L('พี่สั่งอาหารใช่ไหมครับ เอาไข่ทอดด้วยไหม','pêe sàng aa-hǎan châi mái khráb? ao kài tôhd dûay mái?','You ordered some food, didn’t you? Do you want fried eggs as well?'),look:'You ordered plenty. You also have a mountain of fried eggs.',l:L('ใช่ครับ แต่ไม่เอาไข่ ผมทอดแล้วครับ','châi khráb, dtàe mâi ao kài. phǒm tôhd láew khráb','Yes, but no eggs, thank you. I’ve fried some already.')},
   end:'He carries it all up to the eighth floor. The lift works tonight. He asks what smells so good, and he means the smoke.'}},
 
-p_noise:{go:['Answer the door','at the door'],also:{khun:KHUN,'bpòed':0},who:'dtay',place:'hdoor',art:'noise_door',see:'The flat is full and the music’s on. Dtây has brought nine of the ten chairs, and is sitting on one of them. People keep knocking.',say:['Hear who’s knocking, and learn the words for it','Turn the music down, and let them in','Open the other parcel'],
+p_noise:{can:'ask people in, and talk to somebody at your door.',why:'Sooner or later somebody knocks, and you’ll have to find out who it is and what they want.',
+ go:['Answer the door','at the door'],also:{khun:KHUN,'bpòed':0},who:'dtay',place:'hdoor',art:'noise_door',see:'The flat is full and the music’s on. Dtây has brought nine of the ten chairs, and is sitting on one of them. People keep knocking.',say:['Hear who’s knocking, and learn the words for it','Turn the music down, and let them in','Open the other parcel'],
  q:[L('ใครมา','krai maa?','Who’s that?'),L('ใครอยู่หน้าประตู','krai yùu nâa bprà-dtuu?','Who’s at the door?')],
  words:[['c_enter','maa',CHOEN,PARTY],['siangdang','c_enter','maa',CHOEN,PARTY,'kaeg'],['siangdang','kaeg','chan','laeghohng','pasadu']],
  how:{c_enter:{art:'noise_open',do:'Open the door',say:L('เข้ามา','kâo maa','come in')},maa:{art:'noise_party',do:'Look round the room',say:L('มาแล้ว','maa láew','They’ve come.')},[CHOEN.th]:{art:'noise_open',do:'Hold out your hand',say:L('เชิญครับ','choen khráb','Please, do.')},[PARTY.th]:{art:'noise_party',do:'Look round the room',say:L('มีปาร์ตี้','mee bpaa-dtêe','There’s a party.')},
@@ -5529,7 +5548,8 @@ p_noise:{go:['Answer the door','at the door'],also:{khun:KHUN,'bpòed':0},who:'d
   all:{art:'noise_mic',q:L('นี่พัสดุของผมใช่ไหมครับ ร้องเพลงด้วยกันไหมครับ','nêe pád-sà-dù kǒhng phǒm châi mái khráb? róhng-playng dûay-gan mái khráb?','Is this my parcel? Shall we sing together?'),look:'The label said Khun Mǔu. There was a microphone in the box.',l:L('ใช่ครับคุณหมู ร้องด้วยกันครับ','châi khráb khun Mǔu. róhng dûay-gan khráb','Yes, it is, Khun Mǔu. Let’s sing together.')},
   end:'He’s very good. Nobody at the office knows about the singing, he says, or the name. You promise.'}},
 
-p_toast:{also:{khun:KHUN,'phǒm':'hair; I','mái':0,'lûug':0},who:'dtay',place:'hliving',art:'toast_room',see:'The room has gone quiet. Everybody who helped you is here, and they’re all looking at you.',say:['Look round the room, and learn the words for it','Thank everybody for their part','Clear up the next morning'],
+p_toast:{can:'thank people for what they did for you.',why:'Everybody here has helped you. Saying what each of them did means more than a thank you by itself.',
+ also:{khun:KHUN,'phǒm':'hair; I','mái':0,'lûug':0},who:'dtay',place:'hliving',art:'toast_room',see:'The room has gone quiet. Everybody who helped you is here, and they’re all looking at you.',say:['Look round the room, and learn the words for it','Thank everybody for their part','Clear up the next morning'],
  q:[L('ใครช่วย','krai chûay?','Who helped you?'),L('เงียบๆ หน่อย เล่าให้ฟังหน่อยสิ','ngîab-ngîab nòi! lâo hâi fang nòi sì','Quiet, everyone! Go on, tell us the story.')],
  words:[['c_chuay','c_home','c_tug','c_person'],['c_chuay','tuam','c_tug','c_person','c_home'],['kaeg','leak','burnt','pasadu','naamjai']],
  how:{c_chuay:{art:'flood',do:'Think back to the bathroom',say:L('ช่วยปิดน้ำ','chûay bpìd náam','help turn the water off')},c_home:{art:'toast_home',do:'Think of your front door',say:L('บ้านใหม่','bâan mài','a new home')},c_tug:{art:'toast_room',do:'Look at everybody',say:L('ทุกคน','túg khon','everybody')},c_person:{art:'toast_room',do:'Look at one of them',say:L('คนนี้','khon née','this person')},
@@ -5629,6 +5649,61 @@ bplae|แปล|translate; (bplae wâa = it means)
 kâe-née|แค่นี้|just this; that’s all
 bâan-gòed|บ้านเกิด|home town
 têe-nân|ที่นั่น|there`);
+// CONTENT ONLY. One new-style lesson, with everything about it in this file: "The rider is lost" (hdoor), the first of the everyday essentials. docs/handovers/handover-lesson-writing.md explains every part.
+// You order dinner, and the rider phones because he can't find you. ear:1 makes it a phone call: his words are heard, and stay hidden until you ask (src/61g-by-ear.js). Then you meet him at the door downstairs, and see who he is.
+// Most of what you could answer is true of you: building one, floor eight, room 818. Only his question says which he wants, so it takes listening to choose.
+{const YOU=[L('ชั้นแปดครับ','chán bpàed khráb','The eighth floor.'),L('ตึกหนึ่งครับ','dtùeg nùeng khráb','Building one.'),L('แปดหนึ่งแปดครับ','bpàed nùeng bpàed khráb','Eight one eight.')],CAN=[L('ได้ครับ','dâai khráb','Yes, I can.'),L('ไม่ได้ครับ','mâi dâai khráb','No, I can’t.')],
+ TEN=[L('ชั้นสิบครับ','chán sìb khráb','The tenth floor.'),L('ชั้นแปดครับ','chán bpàed khráb','The eighth floor.')],
+ MAP='The map on your phone has stopped moving. Listen for where he says he is, and put him there.',WRONG='“Ah,” he says. He’s in building two. He’s just woken up somebody in the other 818.';
+MORE.loops.hdoor={batch:'delivery',ear:1,who:'gohf',place:'hdoor',art:'call',
+ can:'understand a delivery rider on the phone, and tell him where you are.',why:'It’s the call you’ll get most often in Bangkok, and there’s no face or picture to help. It’s only a few words, and nearly always the same ones.',
+ see:'You’ve ordered dinner, and your phone rings. He can’t find you. You can’t see him, so all you have is his voice.',say:['Find out what the rider wants, and learn the words for it','Help him find the right building','Meet him at the door'],
+ q:[L('อยู่ชั้นไหนครับ','yùu chán nǎi khráb?','Which floor are you on?'),L('ถึงแล้วครับ อยู่ชั้นไหนครับ','tǔeng láew khráb. yùu chán nǎi khráb?','I’m here. Which floor are you on?')],
+ tips:{see:MORE.loops.p_key.tips.see,
+  chan:['Three numbers','You live in building one, on the eighth floor. The rider may be in building two.',[L('หนึ่ง','nùeng','one'),L('สอง','sǒng','two'),L('แปด','bpàed','eight')]],
+  c_dai:['Can you?','Put mái on the end, and it’s a question. Say dâai for yes, and put mâi in front of it for no. This tells a rider what he can and can’t do.',[L('ได้ไหม','dâai mái?','can you?'),L('ได้','dâai','yes'),L('ไม่ได้','mâi dâai','no')]]},
+ also:{'nǎi':'which','nùeng':'one','sǒng':'two','bpòed':'open','long maa':'come down','hôhng':'room','aa-hǎan':'food','sòng':'deliver','mâi':'not','mâi châi':'isn’t','khon':'person','yang':'still','dtàe':'but','nâa':'in front of','an-née':'this one','bprà-dtuu':'door; gate','dtohn-née':'now','dǐaw':'(a) moment'},
+ words:[['chan','dtueg','c_tueng','c_dai','mai'],['chan','dtueg','c_tueng','c_dai','c_godown','c_wait'],['dtueg','chan','laeghohng','c_wait','faag']],
+ how:{chan:{art:'floor8',do:'Look at the lift',say:L('ชั้นแปด','chán bpàed','the eighth floor')},
+  dtueg:{art:'towers',do:'Look out of the window',say:L('ตึกหนึ่ง','dtùeg nùeng','building one')},
+  c_tueng:{art:'arrived',do:'Look down at the street',say:L('ถึงแล้ว','tǔeng láew','I’m here. (I’ve arrived.)')},
+  c_dai:{art:'dooropen',do:'Try the door with your card',say:L('เปิดได้','bpòed dâai','It opens. (It can be opened.)')},
+  mai:{art:'doorshut',do:'Try the door without your card',say:L('ไม่ได้','mâi dâai','No, it doesn’t.')},
+  c_godown:{art:'down',do:'Press the button for the lift',say:L('ลงมาได้ไหม','long maa dâai mái?','Can you come down?')},
+  c_wait:{art:'shoes',do:'Put your shoes on',say:L('รอเดี๋ยวนะครับ','roh dǐaw ná khráb','Wait a moment, please.')},
+  laeghohng:{art:'plate',do:'Look at your door',say:L('เลขห้องแปดหนึ่งแปด','lâyg-hôhng bpàed nùeng bpàed','room number eight one eight')},
+  faag:{art:'desk',do:'Look at the guard’s desk',say:L('ฝากไว้ข้างล่าง','fàag wái kâang-lâang','leave it downstairs')}},
+ play:{title:'Only his voice',how:'He’s somewhere in one of the two buildings, and he keeps ringing. Your address is beside the phone. Listen for what he’s asking, and tell him that.',kind:'say',end:'He’s on his way down again, with your noodles. You keep the phone in your hand.',
+  rounds:[[{art:'call',see:'He sounds as if he’s in a lift.',q:L('อยู่ชั้นไหนครับ','yùu chán nǎi khráb?','Which floor are you on?'),o:[YOU[0],YOU[1]],is:0,ok:'You hear the lift go up, and somebody humming.',no:'He knows there’s a building. He’s in it. Listen for the word after yùu.'},
+    {art:'call',see:'The humming stops, and he rings again.',q:L('ถึงแล้วครับ เปิดประตูได้ไหมครับ','tǔeng láew khráb. bpòed bprà-dtuu dâai mái khráb?','I’m here. Can you open the door?'),o:CAN,any:['You open your door. There’s nobody there. On the phone, somebody says they didn’t order any noodles.','It’s just as well. You can hear him knocking on the phone, and nobody has knocked on your door.']},
+    {art:'call',see:'He says sorry to somebody, and comes back to you.',q:L('อยู่ตึกไหนครับ','yùu dtùeg nǎi khráb?','Which building are you in?'),o:[YOU[1],YOU[0]],is:0,ok:WRONG,no:'“Yes,” he says, “I’m on the eighth floor.” He is, too. Listen for the word after yùu.'}],
+   [{art:'call',see:'He sounds as if he’s in a lift.',q:L('ถึงแล้วครับ อยู่ชั้นไหนครับ','tǔeng láew khráb. yùu chán nǎi khráb?','I’m here. Which floor are you on?'),o:[YOU[0],YOU[1]],is:0,ok:'You hear the lift go up, and somebody humming.',no:'He knows there’s a building. He’s in it. Listen for the word after yùu.'},
+    {art:'call',see:'The humming stops, and he rings again.',q:L('ถึงชั้นแปดแล้วครับ ห้องไหนครับ','tǔeng chán bpàed láew khráb. hôhng nǎi khráb?','I’ve got to the eighth floor. Which room?'),o:[YOU[2],YOU[0]],is:0,ok:'He knocks. You can hear it on the phone, but not on your door.',no:'“I’m on the eighth floor,” he says. “There are twenty doors.”'},
+    {art:'call',see:'He says sorry to somebody, and comes back to you.',q:L('ไม่ใช่ห้องนี้ครับ อยู่ตึกไหนครับ','mâi châi hôhng née khráb. yùu dtùeg nǎi khráb?','It isn’t this room. Which building are you in?'),o:[YOU[1],YOU[2]],is:0,ok:WRONG,no:'He’s standing outside 818. Somebody in there is telling him they didn’t order any noodles.'}],
+   [{art:'call',see:'He’s out of breath. Your address is beside the phone.',q:L('ถึงแล้วครับ แต่ยังหาห้องไม่เจอ อยู่ตึกไหนครับ','tǔeng láew khráb, dtàe yang hǎa hôhng mâi joe. yùu dtùeg nǎi khráb?','I’m here, but I still can’t find the room. Which building are you in?'),o:[L('ตึกหนึ่ง ชั้นแปดครับ','dtùeg nùeng, chán bpàed khráb','Building one, eighth floor.'),L('เลขห้องแปดหนึ่งแปดครับ','lâyg-hôhng bpàed nùeng bpàed khráb','Room number eight one eight.')],is:0,ok:WRONG,no:'He’s outside an 818. Somebody in there is telling him they didn’t order any noodles.'},
+    {art:'call',see:'He’s in the right building now, but the lift needs a card.',q:L('ขึ้นไปไม่ได้ครับ ฝากไว้ข้างล่างได้ไหมครับ','kûen bpai mâi dâai khráb. fàag wái kâang-lâang dâai mái khráb?','I can’t go up. Can I leave it downstairs?'),o:[L('ฝากไว้ได้ครับ','fàag wái dâai khráb','Yes, you can leave it.'),L('รอเดี๋ยวนะครับ','roh dǐaw ná khráb','Wait a moment, please.')],any:['The guard looks at the bag. Then he looks for a fork. Góhf decides to hold on to it.','“No problem,” he says, and you hear him sit down on the step.']},
+    {art:'call',see:'You can hear the guard talking to him.',q:L('ให้ผมรอตรงไหนครับ','hâi phǒm roh dtrong nǎi khráb?','Where shall I wait?'),o:[L('รอหน้าตึกหนึ่งครับ','roh nâa dtùeg nùeng khráb','Wait in front of building one.'),L('รอห้านาทีครับ','roh hâa naa-tee khráb','Wait five minutes.')],is:0,ok:'He goes and stands in front of it. The guard waves.',no:'That’s how long. He asked where.'}]]},
+ reply:[{art:'call',l:YOU[1],gap:'dtùeg',not:['chán','tǔeng'],ask:'He’ll ask which building you’re in. Tell him building one.'},{art:'call',l:L('ตึกหนึ่ง ชั้นแปดครับ','dtùeg nùeng, chán bpàed khráb','Building one, eighth floor.'),gap:'chán',not:['roh','tǔeng'],ask:'Tell him your building and your floor.'}],
+ then:[{see:'Then he’ll ask if you can come down and meet him. You can.',art:'down',ask:'Tell him you can.',l:CAN[0]},{see:'Then he’ll ask if you can come down. You need a moment to put your shoes on.',art:'shoes',new:'Asking somebody to wait',ask:'Say you can, and ask him to wait a moment.',l:L('ได้ครับ รอเดี๋ยวนะครับ','dâai khráb. roh dǐaw ná khráb','Yes, I can. Wait a moment, please.')}],
+ twist:{who:'gohf',art:'doorrider',see:'You go down in the lift, with your key card. Somebody is outside the glass door, holding your dinner in both hands. So that’s who the voice was.',
+  t:[{art:'doorrider',done:'doorin',q:L('ถึงแล้วครับ เปิดประตูได้ไหมครับ','tǔeng láew khráb. bpòed bprà-dtuu dâai mái khráb?','I’m here. Can you open the door?'),o:[CAN,CAN],is:0,look:'The door only opens with a card, and the card is in your pocket.',ok:'It slides open. The noodles are still warm, more or less.',no:'He looks at you through the glass. You both look at the noodles.'},
+   {art:'bag10',q:L('อันนี้ชั้นไหนครับ','an-née chán nǎi khráb?','Which floor is this one?'),o:[TEN,TEN],is:0,look:'He has one more bag for your building, and the rain has got into his phone. The bag says 1 / 10.',ok:'“Floor ten,” he says, twice, so that he won’t forget.',no:'That’s your floor. You’d have two dinners. Look at the number after the line.'}],
+  all:{art:'bag10',q:L('อันนี้ตึกไหน ชั้นไหนครับ','an-née dtùeg nǎi, chán nǎi khráb?','Which building and which floor is this one?'),look:'He hands you your dinner. He has one more bag, and the rain has got into his phone. The bag says 1 / 10.',l:L('ตึกหนึ่ง ชั้นสิบครับ','dtùeg nùeng, chán sìb khráb','Building one, tenth floor.')},
+  end:'You carry your dinner up to the eighth floor. He found you with nothing to go on but your voice.'}};
+MORE.hands.hdoor={who:'gohf',kind:'place',set:'map',how:MAP,
+ at:[[{things:['rider'],is:{rider:'two'},q:L('ผมอยู่ตึกสองครับ','phǒm yùu dtùeg sǒng khráb','I’m in building two.'),ok:'He’s still there, waiting for the lift.',no:{_:'“No,” he says, and tells you again. Listen for the number.'}},
+   {things:['rider'],is:{rider:'one'},see:'You hear him running, and then you don’t.',q:L('ถึงตึกหนึ่งแล้วครับ','tǔeng dtùeg nùeng láew khráb','I’ve got to building one.'),ok:'He’s at the bottom of your building, getting his breath back.',no:{_:'He’s been running. He isn’t there any more. Listen for the number.'}}],
+  [{things:['rider'],is:{rider:'two'},q:L('ผมยังอยู่ตึกสองครับ','phǒm yang yùu dtùeg sǒng khráb','I’m still in building two.'),ok:'He’s waiting for the lift. So are two dogs and a fridge.',no:{_:'“No,” he says, and tells you again. Listen for the number.'}},
+   {things:['rider'],is:{rider:'gate'},see:'You hear him running, and then you don’t.',q:L('ถึงประตูแล้วครับ แต่ยังไม่ถึงตึกหนึ่ง','tǔeng bprà-dtuu láew khráb, dtàe yang mâi tǔeng dtùeg nùeng','I’ve got to the gate, but not to building one yet.'),ok:'He can see building one from there. He sounds pleased.',no:{_:'He’s on his way, but he isn’t there yet. Listen to the first half again.'}}],
+  [{things:['rider'],is:{rider:'gate'},q:L('ออกจากตึกสองแล้วครับ ตอนนี้อยู่หน้าประตู','òhg jàag dtùeg sǒng láew khráb. dtohn-née yùu nâa bprà-dtuu','I’ve left building two. I’m in front of the gate now.'),ok:'There he is. He waves, in case you can see him.',no:{_:'Listen for where he is now, not where he was.'}},
+   {things:['rider'],is:{rider:'one'},see:'You hear him running, and then you don’t.',q:L('ถึงแล้วครับ ตึกหนึ่งนะครับ ไม่ใช่ตึกสอง','tǔeng láew khráb. dtùeg nùeng ná khráb, mâi châi dtùeg sǒng','I’m here. Building one, not building two.'),ok:'He’s at the bottom of your building, getting his breath back.',no:{_:'“Not that one,” he says. He said both numbers. Listen for the one he’s at.'}}]]};
+// The conversation after the lesson, at levels 1 and 2. These replace the lines in data/easy_first.js and data/easy_more.js
+MORE.begin.hdoor={step:2,learn:['mai','dtueg','c_dai'],extra:[L('หนึ่ง','nùeng','one'),L('สอง','sǒng','two')],you:'You’re at home in building one, hungry, and your phone is ringing. You’re happy to go down.',
+ t:[{q:L('ตึกหนึ่งหรือตึกสองครับ','dtùeg nùeng rǔe dtùeg sǒng khráb?','Building one or building two?'),yes:YOU[1],no:L('ตึกสองครับ','dtùeg sǒng khráb','Building two.'),slip:'He goes back to building two. Somebody there tells him, again, that they didn’t order any noodles.'},
+  {q:L('ลงมาได้ไหมครับ','long maa dâai mái khráb?','Can you come down?'),yes:CAN[0],no:CAN[1],slip:'He says he’ll have to eat it himself, then. He’s joking, probably.'}],end:'You take your key card, and press the button for the lift.'};
+MORE.easy.hdoor={a:L('ตึกหนึ่ง ชั้นแปดครับ','dtùeg nùeng, chán bpàed khráb','Building one, eighth floor.'),ga:'chán',na:'shop.a',v:L('ขึ้นไปไม่ได้ครับ ลงมาได้ไหมครับ','kûen bpai mâi dâai khráb. long maa dâai mái khráb?','I can’t go up. Can you come down?'),b:L('ได้ครับ รอเดี๋ยวนะครับ','dâai khráb. roh dǐaw ná khráb','Yes, I can. Wait a moment, please.'),gb:'roh',nb:'mall.b',p:'maidai',
+ end:'You put your shoes on, take your key card, and press the button for the lift.'};
+}
 // Outlines you can paint. MADE BY art/outlines.py. id: [sheet, x, y, width, height, the colour each part comes in]
 MORE.outlines={
  'buarodnaam':["hlaundry",0,560,560,406,["#1f5a4a","#3f9a45","#f4b51e","#3f9a45","#1f5a4a","#f4b51e","#fff"]],
