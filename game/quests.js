@@ -107,7 +107,7 @@ const QUESTS = [
   outro:L('ดีมาก แต่ยายได้ยินว่าคืนนี้พายุจะเข้า รีบกลับไปดูไร่นานะ','dee mâag. dtàe yaai dâai-yin wâa kuen-née paa-yú jà kâo. rêeb glàb bpai duu râi-naa ná','Very good. But I hear a storm is coming tonight. Hurry home and see to your fields.')},
  {id:'storm', who:'daeng', title:'Before the storm', coins:90, story:'Dark clouds are rolling in. Protect both farms before nightfall.',
   intro:L('ฟ้ามืดแล้ว พายุกำลังมา เราต้องทำอะไรก่อนดี','fáa mûed láew. paa-yú gam-lang maa. rao dtông tam à-rai gòhn dee?','The sky’s gone dark. The storm is coming. What should we do first?'),
-  steps:[{t:'talk',id:'storm'},{t:'order',who:'daeng',lv:3,n:3},{t:'water',n:8}],
+  steps:[{t:'loop',id:'storm',part:'words',place:'farm'},{t:'loop',id:'storm',part:'join',place:'farm'},{t:'talk',id:'storm'},{t:'loop',id:'storm',part:'twist',place:'farm'},{t:'order',who:'daeng',lv:3,n:3},{t:'water',n:8}],
   outro:L('โชคดีนะ น้ำไม่ท่วม ไปงานวัดกันเถอะ','chôhg-dee ná. náam mâi tûam. bpai ngaan-wád gan tòe','We were lucky, it didn’t flood. Let’s go to the fair!')},
  {id:'fair', who:'saa', title:'The night of the fair', coins:150, story:'The lanterns are lit. One last push, then tell Grandma the whole story.',
   intro:L('มาแล้วเหรอลูก เหลืออีกนิดเดียวก็เสร็จแล้ว','maa láew rǒe lûug? lǔea ìig níd-diaw gôh sèd láew','You’re here, dear! There’s just a little left to do.'),
