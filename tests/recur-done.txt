@@ -29,3 +29,5 @@ truck
 c_keys
 c_beans
 c_permit
+c_sign
+c_menu
