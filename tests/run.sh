@@ -1,11 +1,11 @@
 #!/bin/bash
-# Runs the automatic play-throughs, four at a time.   ./run.sh  runs everything (several minutes).   ./run.sh story shop  runs only tests whose line matches.   ./run.sh --list  prints them.   tools/near.sh  runs only those a change touches.
+# Runs the automatic play-throughs, eight at a time (SLOTS=4 ./run.sh for fewer).   ./run.sh  runs everything (several minutes).   ./run.sh story shop  runs only tests whose line matches.   ./run.sh --list  prints them.   tools/near.sh  runs only those a change touches.
 # One line per test. Ends with the number that failed. A failed test is tried once more alone, in case the machine was just busy.
 cd "$(dirname "$0")";export NODE_OPTIONS="-r $PWD/pages.js";export OUT="${OUT:-/tmp/naadee-tests.txt}"
 # Words the older tests print when something is wrong. They only print it, so it is looked for here.
 export TROUBLE='NO ?HUNT|LOOP|STUCK|HIDDEN|NOSPOT|NOTHOME|MEET LEFT|COVERED|TAGHIT|TAUGHT TWICE|ONE OPTION|NOTBOUGHT|PRICE\?|BADBACK|BADUP|[a-z] BAD [a-z]|BAD \[ *[^] ]|NOGLOSS|(^|[^A-Za-z])(ORDER|OVER|OFF|HIT|WIDE|GAP|ERR|LEFT|TAGS)( |$|:)|(wide|WIDE) true|broken( imgs)? \[ *[^] ]|"cov":\[[^]]'
 one(){ o=$(TIMEFORMAT='TOOK %R %U %S';{ time timeout 900 ./slot.sh $1; } 2>&1);c=$?;[ -z "$TIMES" ]||echo "$(echo "$o"|grep ^TOOK) $1">>"$TIMES";o=$(echo "$o"|grep -v ^TOOK);b=$(echo "$o"|grep -E "^ *FAIL|^BAD|$TROUBLE"|cut -c1-300|head -3);e=$(echo "$o"|grep ERRORS|grep -v 'ERRORS \[\]');[ $c = 0 ]&&[ -z "$b$e" ]&&echo "ok    $1"||{ [ -z "$2" ]&&{ one "$1" again;return;};echo "FAIL  $1 (exit $c) $b $e"|cut -c1-400;}; };export -f one
-go(){ if [ "$1" = --list ];then cat;exit;fi;xargs -P ${SLOTS:-4} -d '\n' -I{} bash -c 'one "$1"' _ {} | tee "$OUT"; }
+go(){ if [ "$1" = --list ];then cat;exit;fi;xargs -P ${SLOTS:-8} -d '\n' -I{} bash -c 'one "$1"' _ {} | tee "$OUT"; }
 # LIST=lines runs exactly those, in that order: how GitHub shares them between machines (tools/plan.js, .github/workflows/tests.yml).
 if [ -n "$LIST" ];then L="$LIST";unset LIST;printf '%s\n' "$L"|go;else
 { for n in 0 1 2 3;do echo "env PART=$n node -r ./hier.js mk.js";done

@@ -1,4 +1,4 @@
-# Runs the tests on GitHub's machines, up to ten at once. It starts when one of these branches is pushed, or from the Actions page ("Tests", then "Run workflow"):
+# Runs the tests on GitHub's machines, up to ten at once. It runs every test for each pull request. It also starts when one of these branches is pushed, or from the Actions page ("Tests", then "Run workflow"):
 #   quick/...  only the tests a change touches. For while you're working.
 #   check/...  every test. Always do this before the live game is updated. After a failure it repeats only what failed or has changed, as long as the game itself is the same.
 # It can only read the repo, and uses no passwords or keys.
@@ -6,6 +6,7 @@ name: Tests
 on:
   push:
     branches: ['check/**', 'quick/**']
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read

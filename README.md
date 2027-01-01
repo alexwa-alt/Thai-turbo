@@ -91,7 +91,7 @@ A Thai friend can read thirty lines aloud, and Fast ears then plays them instead
 
 ## Checking a change
 
-You need Node.js and Playwright. This joins the pieces, then runs every test, four at a time. It ends with an error if any fail:
+You need Node.js and Playwright. This joins the pieces, then runs every test, eight at a time (put `SLOTS=4` in front for fewer on a slower computer). It ends with an error if any fail:
 
 ```bash
 ./build.sh && tests/run.sh
@@ -103,7 +103,7 @@ While you work, this is quicker. It runs only the tests your change touches, goi
 ./build.sh && tools/near.sh
 ```
 
-Both also run on GitHub, on up to ten machines at once. Push to a branch with one of these names, then look on the Actions page:
+GitHub runs every test by itself for each pull request, on up to ten machines at once. That takes a few minutes, much less than a full run on one computer, so use it for the full run before the game is updated. You can also push to a branch with one of these names, then look on the Actions page:
 
 - `quick/anything` runs only what your change touches.
 - `check/anything` runs every test. Do this before the live game is updated. If something fails, fix it and push again: as long as the game itself is the same, only what failed or changed is repeated.
