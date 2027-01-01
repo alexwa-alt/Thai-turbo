@@ -33,7 +33,7 @@ run(async({open,ok})=>{for(const [name,phone,dark] of [['phone',1,0],['laptop',0
    const line=await ev(()=>tw.line.words);for(const k of line)await p.locator(`#sheet [data-act=tale-warm-tile][data-k="${k}"]`).click()}
   await wait(60)}
  ok(name+': the warm-up ends with its words, and they are in the reviews',await ev(()=>['แม่','เห็น','ไหน'].every(th=>Object.values(S.mine).some(m=>m.th===th)||allWords().some(w=>w.th===th&&S.intro[w.id]))));
- await p.click('#sheet [data-act=tale-warm-skip]');await p.waitForSelector('.tale-view[data-ready]',{timeout:20000});await p.click('[data-act=tale-close]');await wait(200);
+ await p.click('#sheet [data-act=tale-warm-skip]');await p.waitForSelector('.tale-view[data-ready]',{timeout:20000});await p.click('.tale-x');await wait(200);
  await open_();ok(name+': it opens on the cover, with no Practise button',await at()==='0'&&await p.locator('[data-tale=help]').isHidden());
  const tapWord=async k=>{const b=p.locator(`.tale-words .w[data-k="${k}"]`);await b.waitFor({timeout:12000});await b.click();await wait(150);return p.locator('.tale-words .gl:not([hidden])').allInnerTexts()};
  ok(name+': a word in the title can be tapped, and stays on the cover',/buffalo/.test((await tapWord('kwaai')).join())&&await at()==='0');
@@ -44,7 +44,7 @@ run(async({open,ok})=>{for(const [name,phone,dark] of [['phone',1,0],['laptop',0
  await tapWord('gòb');await p.locator('.tale-words [data-act=keep]').click();ok(name+': a tapped word can go into reviews',await ev(()=>Object.values(S.mine).some(m=>m.th==='กบ'))&&/review|come/.test(await p.locator('.tale-words .gx').innerText()));
  await ev(()=>{for(const k in S.mine)if(S.mine[k].th==='กบ')delete S.mine[k]});
  ok(name+': pages turn',await at()==='3');
- await p.evaluate(()=>{window.OLD=document.querySelector('#tale canvas')});await p.click('[data-act=tale-close]');await wait(300);
+ await p.evaluate(()=>{window.OLD=document.querySelector('#tale canvas')});await p.click('.tale-x');await wait(300);
  ok(name+': closing takes the book away and gives the canvas back',await p.locator('#tale').count()===0&&await p.evaluate(()=>OLD.width===0));
  ok(name+': the shelf says where you were',/Carry on at page 3/.test(await p.innerText('.tales')));
  await open_();ok(name+': it opens again on that page',await at()==='3');
@@ -77,20 +77,27 @@ run(async({open,ok})=>{for(const [name,phone,dark] of [['phone',1,0],['laptop',0
  await ev(()=>{window.heardSaid=[];window.oldSay=say;say=t=>heardSaid.push(t)});await p.locator('#sheet button.tale-who').click();
  ok(name+': the face in the panel reads the line too',await ev(()=>heardSaid.length===1&&heardSaid[0]===MORE.tales.books['1A2'].pages[2][tp.n][0]));await ev(()=>{say=oldSay});
  await p.click('#sheet .top [data-act=close]');await wait(300);ok(name+': closing the panel leaves the book open',await p.locator('#tale[open]').count()===1&&await at()==='3');
- for(let i=0;i<6;i++)await next();ok(name+': to the last page',await at()==='9');await p.keyboard.press('Escape');await wait(300);
+ for(let i=0;i<5;i++)await next();const end=p.locator('.tale-end');ok(name+': no ending before the last page',await at()==='8'&&await end.isHidden());
+ await next();ok(name+': to the last page',await at()==='9'&&await end.isHidden());
+ await end.waitFor({timeout:15000}).catch(async e=>{console.log('FAIL',name,'no ending:',await p.evaluate(()=>{const c=document.querySelector('.tale-end'),r=c?.getBoundingClientRect();return JSON.stringify({page:document.querySelector('.tale-view')?.dataset.page,hidden:c?.hidden,box:r&&[r.x,r.y,r.width,r.height].map(Math.round),still:matchMedia('(prefers-reduced-motion:reduce)').matches,focus:document.activeElement?.className,seen:document.visibilityState})}));throw e});await wait(600);await g.shot('tales-end-'+name);
+ ok(name+': The End comes up in Thai by itself',/จบแล้ว[\s\S]*Jòb láew[\s\S]*The End/.test(await end.innerText())&&await p.locator('[data-tale=next]').isDisabled());
+ ok(name+': it leaves the words, the faces and the close button clear',await p.evaluate(()=>{const e=document.querySelector('.tale-end').getBoundingClientRect(),hit=q=>{const r=q.getBoundingClientRect();return r.width&&r.left<e.right&&r.right>e.left&&r.top<e.bottom&&r.bottom>e.top};return ![...document.querySelectorAll('.tale-words .w,.tale-words .f,.tale-x,.tale-bar button')].some(hit)&&e.left>=0&&e.right<=innerWidth&&e.top>=0&&e.bottom<=innerHeight}));
+ await p.click('[data-tale=prev]',{force:true});await wait(200);ok(name+': going back puts it away',await at()==='8'&&await end.isHidden());
+ await next();await p.keyboard.press('ArrowRight');await wait(200);ok(name+': going on from the last page brings it at once',await end.isVisible());
+ await end.locator('[data-act=tale-close]').click();await wait(300);ok(name+': its button goes back to the Tales tab',await p.locator('#tale').count()===0&&await p.locator('#tabs [data-id=tales][aria-current]').count()===1&&await p.locator('.tales').first().isVisible());
  const k=(await g.st()).x.tales;ok(name+': finishing is saved, and the next read starts at the cover',k.done_1A2===1&&k.at_1A2===0&&/Read\. Open it again/.test(await p.innerText('.tales')),JSON.stringify(k));
  // Thai letters for a reader who can read them
  await ev(()=>{S.set.rd=5;S.set.readrom=0});const shown=await ev(()=>tlShown(MORE.tales.books['1A2'].pages[1][0]));ok(name+': a reader sees Thai, spaced as Thai is',shown==='“พี่เป็ด เห็นแม่ไหม”',shown);
- await open_();await next();await wait(phone?2500:2500);await g.shot('tales-thai-'+name);await p.click('[data-act=tale-close]');
+ await open_();await next();await wait(phone?2500:2500);await g.shot('tales-thai-'+name);await p.click('.tale-x');
  // Thai above the words: nothing until a symbol is known, then a button in the book, and a switch in the Menu that takes the button away
- await open_();await next();ok(name+': with no symbols known there is no Thai-letters button',await p.locator('[data-tale=thai]').isHidden());await p.click('[data-act=tale-close]');
+ await open_();await next();ok(name+': with no symbols known there is no Thai-letters button',await p.locator('[data-tale=thai]').isHidden());await p.click('.tale-x');
  await ev(()=>{setS('rd',1);for(const c of ['ม','า','น','ก','ี','ด','่'])S.gr[c]={ok:5,met:1}});await open_();await next();await wait(2500);await next();await wait(6000);await g.shot('tales-above-'+name);
  const thai=p.locator('[data-tale=thai]');ok(name+': once some are, the Thai shows above the words, with a button for it',await thai.isVisible()&&await thai.getAttribute('aria-pressed')==='true');
- await thai.evaluate(b=>b.click());ok(name+': which turns it off, and it stays off',await thai.getAttribute('aria-pressed')==='false'&&(await g.st()).set.talehide===1);await thai.evaluate(b=>b.click());await p.click('[data-act=tale-close]');
- await ev(()=>menu());await act('tale-above');ok(name+': the Menu switches it off altogether',(await g.st()).set.noabove===1);await ev(()=>closeSheet());await open_();await next();ok(name+': and then the button is gone',await p.locator('[data-tale=thai]').isHidden());await p.click('[data-act=tale-close]');
+ await thai.evaluate(b=>b.click());ok(name+': which turns it off, and it stays off',await thai.getAttribute('aria-pressed')==='false'&&(await g.st()).set.talehide===1);await thai.evaluate(b=>b.click());await p.click('.tale-x');
+ await ev(()=>menu());await act('tale-above');ok(name+': the Menu switches it off altogether',(await g.st()).set.noabove===1);await ev(()=>closeSheet());await open_();await next();ok(name+': and then the button is gone',await p.locator('[data-tale=thai]').isHidden());await p.click('.tale-x');
  await ev(()=>{setS('noabove',0)});
  // reading to a friend in the room: no Practise
- await p.click('[data-act=tale-how][data-k=friend]');await open_();await next();ok(name+': reading to a friend switches Practise off',await p.locator('[data-tale=help]').isDisabled());await p.click('[data-act=tale-close]');
+ await p.click('[data-act=tale-how][data-k=friend]');await open_();await next();ok(name+': reading to a friend switches Practise off',await p.locator('[data-tale=help]').isDisabled());await p.click('.tale-x');
  // an MP3 for a friend. The maker is served from a local copy, so nothing is fetched from outside
  if(LAME){await p.route('**/lame.min.js',r=>r.fulfill({body:LAME,contentType:'text/javascript',headers:{'access-control-allow-origin':'*'}}));
   await p.click('[data-act=tale-how][data-k=mp3]');await open_();await p.click('[data-act=tale-rec]');await p.waitForSelector('[data-act=tale-rec].on');await wait(1500);await next();ok(name+': the recording carries on across pages',await p.locator('[data-act=tale-rec].on').count()===1&&await p.locator('[data-tale=help]').isDisabled());
@@ -98,7 +105,7 @@ run(async({open,ok})=>{for(const [name,phone,dark] of [['phone',1,0],['laptop',0
   await p.evaluate(()=>{const use=claude.use;claude.use=async n=>n==='downloads'?{save:async o=>{window.saved={name:o.filename,bytes:[...new Uint8Array(await o.data.arrayBuffer())]}}}:use(n)});
   await p.click('[data-act=tale-save]');await p.waitForFunction(()=>window.saved);const {name:file,bytes}=await p.evaluate(()=>window.saved);
   ok(name+': it saves a real MP3',/^yak-rian-little-buffalo.*\.mp3$/.test(file)&&bytes.length>4000&&bytes[0]===255&&(bytes[1]&224)===224,file+' '+bytes.length);
-  await p.click('#sheet .top [data-act=close]');await p.click('[data-act=tale-close]')}
+  await p.click('#sheet .top [data-act=close]');await p.click('.tale-x')}
  // read to the AI
  await p.click('[data-act=tale-how][data-k=ai]');await open_();await next();await wait(300);await p.click('[data-act=tale-help]');await wait(400);
  ok(name+': the AI panel says it cannot listen, and waits for a reading',/can’t listen/.test(await p.innerText('#sheet'))&&await p.locator('[data-act=tale-feedback]').isDisabled());
