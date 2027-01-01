@@ -112,15 +112,6 @@ MORE.patterns=[
 สั่งอาหาร|sàng aa-hǎan|I’m going to order some food.
 ถอนเงิน|tǒhn-ngoen|I’m going to withdraw money.
 ทอดไข่|tôhd kài|I’m going to fry an egg.`},
-{id:'baang',lv:3,th:'…อะไรบ้าง',rom:'… à-rai bâang',key:'à-rai bâang',what:'It asks for the whole list, not just one thing',rule:'Ask the question, then add bâang to show you expect more than one answer.',ex:[L('กินอะไรบ้าง','gin à-rai bâang','What did you eat?'),L('ใครไปบ้าง','krai bpai bâang','Who’s going?'),L('เป็นยังไงบ้าง','bpen yang-ngai bâang','How are things?')],swap:`
-ซื้อ|súe|What are you buying, altogether?
-สั่ง|sàng|What did you order, altogether?
-ทำ|tam|What are all the things you do?
-ชอบกิน|chôhb gin|What sort of things do you like to eat?
-อยากได้|yàag dâai|What are all the things you’d like?
-ต้องใช้|dtông chái|What are all the things I need?
-มี|mee|What have you got?
-เอา|ao|What would you like, altogether?`},
 {id:'count',lv:2,th:'เอาสอง…ครับ',rom:'ao sǒng … khráb',key:'ao sǒng',what:'It says how many you’ll take',rule:'Say ao, then the number, then the counting word for that kind of thing.',ex:[L('เอาสองอันครับ','ao sǒng an khráb','I’ll take two.'),L('เอาสองขวดครับ','ao sǒng kùad khráb','Two bottles, please.'),L('เอาสองกำครับ','ao sǒng gam khráb','Two bunches, please.')],swap:`
 แก้ว|gâew|Two glasses, please.
 จาน|jaan|Two plates, please.
@@ -148,6 +139,15 @@ MORE.patterns=[
 ซักผ้า|ság-pâa|I’m doing the laundry.
 ดูหนัง|duu nǎng|I’m watching a film.
 ต่อคิว|dtòh-kiw|I’m queuing.`},
+{id:'baang',lv:3,th:'…อะไรบ้าง',rom:'… à-rai bâang',key:'à-rai bâang',what:'It asks for the whole list, not just one thing',rule:'Ask the question, then add bâang to show you expect more than one answer.',ex:[L('กินอะไรบ้าง','gin à-rai bâang','What did you eat?'),L('ใครไปบ้าง','krai bpai bâang','Who’s going?'),L('เป็นยังไงบ้าง','bpen yang-ngai bâang','How are things?')],swap:`
+ซื้อ|súe|What are you buying, altogether?
+สั่ง|sàng|What did you order, altogether?
+ทำ|tam|What are all the things you do?
+ชอบกิน|chôhb gin|What sort of things do you like to eat?
+อยากได้|yàag dâai|What are all the things you’d like?
+ต้องใช้|dtông chái|What are all the things I need?
+มี|mee|What have you got?
+เอา|ao|What would you like, altogether?`},
 {id:'gwaa',lv:3,th:'อันนี้…กว่า',rom:'an-née … gwàa',key:'gwàa',what:'It compares two things',rule:'Say what it’s like, then gwàa to say “more”.',ex:[L('ร้านนี้ถูกกว่า','ráan née tùug gwàa','This shop is cheaper.'),L('วิวจากข้างบนสวยกว่า','wiw jàag kâang-bon sǔay gwàa','The view is better from up there.'),L('ห้องเล็กอุ่นกว่า','hôhng lég ùn gwàa','The small room is warmer.')],swap:`
 แพง|paeng|This one’s more expensive.
 ถูก|tùug|This one’s cheaper.
