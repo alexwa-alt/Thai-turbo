@@ -91,7 +91,7 @@ const QUESTS = [
   outro:L('ของครบแล้ว เอาไปส่งที่ร้านพี่นิดนะ','kǒhng krób láew. ao bpai sòng têe ráan pêe níd ná','That’s everything. Take it over to Pêe Níd’s shop.')},
  {id:'soup', who:'nit', title:'Save the soup', coins:60, story:'Pêe Níd is making noodles for the whole fair, but today’s broth tastes wrong.',
   intro:L('มาพอดีเลย น้ำซุปวันนี้รสชาติแปลกๆ มาช่วยชิมหน่อย','maa poh-dee loei. nám-súb wan-née ród-châad bplàeg-bplàeg. maa chûay chim nòi','Perfect timing. The broth tastes odd today. Come and try it.'),
-  steps:[{t:'meet',place:'kitchen',n:5},{t:'hunt',place:'kitchen',n:5},{t:'talk',id:'soup'},{t:'order',who:'nit',lv:2,n:3}],
+  steps:[{t:'loop',id:'soup',part:'words',place:'kitchen'},{t:'loop',id:'soup',part:'join',place:'kitchen'},{t:'talk',id:'soup'},{t:'loop',id:'soup',part:'twist',place:'kitchen'},{t:'hunt',place:'kitchen',n:5},{t:'order',who:'nit',lv:2,n:3}],
   outro:L('อร่อยแล้ว แต่รถส่งของเสียอีกแล้ว ไปหาช่างต้อมให้หน่อยได้ไหม','à-ròi láew. dtàe ród sòng kǒhng sǐa ìig láew. bpai hǎa châang dtôhm hâi nòi dâai mái?','It’s delicious now. But the delivery truck has broken down again. Could you go and see Châang Dtôhm for me?')},
  {id:'truck', who:'dtom', title:'The truck won’t start', coins:70, story:'No truck means no noodles at the fair. Describe the problem to the mechanic.',
   intro:L('รถเป็นอะไรครับ เล่าให้ช่างฟังหน่อย','ród bpen à-rai khráb? lâo hâi châang fang nòi','What’s wrong with the truck? Tell me about it.'),

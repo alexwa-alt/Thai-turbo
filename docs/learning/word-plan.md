@@ -102,7 +102,7 @@ Suggestions only, and not checked by a Thai speaker.
 | 59 | bpui | Haggle over fertiliser | คุ้ม kúm · เมล็ด má-léd | ปุ๋ย bpǔi | สุก sùg · ดิบ dìb · กี่ gèe · แรง raeng · แอบ àeb · ตัวอย่าง dtua-yàang | ถุง tǔng · เล็ก lég |
 | 60 | kwaai | The buffalo and the fence | รั้ว rúa | พัง pang | คุ้ม kúm · เมล็ด má-léd · ดิบ dìb · กี่ gèe | ควาย kwaai |
 | 61 | shop | Shopping for the soup | พริก príg · กำ gam · แถม tǎem · เหมา mǎo · ด้วย dûay |  | รั้ว rúa · คุ้ม kúm · เมล็ด má-léd · สุก sùg · โอน ohn · ลูกค้า lûug-káa |  |
-| 62 | soup | Something is wrong with the soup | พอ poh | กลมกล่อม glom-glòhm · เลี่ยน lîan · สับ sàb | พริก príg · กำ gam · แถม tǎem · เหมา mǎo · รสชาติ ród-châad · เจ้าของ jâo-kǒhng |  |
+| 62 | soup | Something is wrong with the soup | พอ poh |  | พริก príg · กำ gam · แถม tǎem · เหมา mǎo · รสชาติ ród-châad · เจ้าของ jâo-kǒhng |  |
 | 63 | truck | The truck that won’t start | ดับ dàb · เสีย sǐa · เปลี่ยน bplìan | แบต bàed · อะไหล่ à-lài | พอ poh · พริก príg · กำ gam · แถม tǎem · แบบ bàeb · ตรง dtrong | เมื่อวาน mûea-waan |
 | 64 | back | Explain Uncle’s bad back | ยก yóg · หนัก nàg | เคล็ด kléd · บวม buam · เวียนหัว wian-hǔa | ดับ dàb · เสีย sǐa · เปลี่ยน bplìan · พอ poh · กล้ามเนื้อ glâam-núea · ยืด yûed | ขา kǎa · หลัง lǎng |
 | 65 | plan | Plan the temple fair | เวที way-tee · ขบวน kà-buan · หน้า nâa | แขวน kwǎen · โคมไฟ kohm-fai · กลอง glohng | ยก yóg · หนัก nàg · ดับ dàb · เปลี่ยน bplìan · ไหว้ wâi · ใกล้ glâi | ก่อน gòhn · หลัง lǎng |
