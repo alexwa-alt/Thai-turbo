@@ -321,7 +321,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 |---|---|---|---|---|
 | 16.1 | “Before” | 331 | 🟡 partly | gòhn as a word card |
 | 16.2 | “Before this/before that” | 333 | ⬜ not yet |  |
-| 16.3 | “First, before something else” | 334 | 🟡 partly | gòhn as a word card, and explained with a tip in the lesson “Get the fair ready”; no quest |
+| 16.3 | “First, before something else” | 334 | 🟡 partly | gòhn as a word card, and explained with a tip in the lesson “Plan the temple fair”; no quest |
 | 16.4 | “Then” | 334 | ✅ covered | Words that go together: other uses of láew |
 | 16.5 | “After” | 336 | 🟡 partly | One example (lǎng-jàag nán) |
 | 16.6 | “After this/from now on” | 338 | 🟡 partly | dtòh-bpai as a word card |
