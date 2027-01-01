@@ -68,6 +68,7 @@ const Boxes=(()=>{
    Object.assign(w.style,{maxWidth:'none',width:W+'px',height:H+'px',padding:`${t*H+spare}px ${r*W}px ${b*H+spare}px ${l*W}px`})}
   w.dataset.fit=w.style.cssText}
  addEventListener('resize',fit);
+ document.fonts.addEventListener('loadingdone',fit);   // a font that arrives late changes the line lengths
  return {
   fit,
   /* call before the text changes: sends the old box away. True when a new one should arrive */

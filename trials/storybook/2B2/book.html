@@ -36,6 +36,9 @@ button{font:inherit;padding:8px 14px;border-radius:20px;border:1px solid #a58d63
 #end{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#17130f99}
 #end .card{display:flex;flex-direction:column;align-items:center;gap:6px;background:#e4d2a4;border:3px double #704b32;border-radius:14px;padding:14px 40px 18px;box-shadow:6px 10px 20px #000a}
 #end [lang=th],#end b{font-family:Charm,Mali,serif}
+#end#end{align-items:flex-start;background:none;pointer-events:none}
+#end#end .card{pointer-events:auto;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:8px;padding:4px 18px 8px;max-width:96vw}
+#end#end [lang=th]{font-size:34px}#end#end button{min-width:0}
 #end b{font-size:24px}
 #end [lang=th]{font-size:52px;font-weight:700;line-height:1.2}#end button{min-width:180px}
 [hidden]{display:none!important}
@@ -46,5 +49,5 @@ button{font:inherit;padding:8px 14px;border-radius:20px;border:1px solid #a58d63
 <button id="start">Tap to begin</button>
 <button id="back" hidden>◂ Back</button><button id="next" hidden>Next ▸</button><button id="mute" aria-pressed="false">Sound on</button>
 <div id="turn">Turn your phone sideways</div>
-<script src="pieces.js"></script><script src="art.js"></script><script src="boxes.js"></script><script src="book.js"></script>
+<script src="pieces.js"></script><script src="art.js"></script><script src="boxes.js"></script><script src="extras.js"></script><script src="book.js"></script>
 </body></html>
