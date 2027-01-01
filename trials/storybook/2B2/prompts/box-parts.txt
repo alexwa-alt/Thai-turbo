@@ -1,0 +1,9 @@
+Make a prop sheet of six separate BLANK paper objects that will hold lines of text in a paper theatre.
+
+LAYOUT: a grid of 2 columns by 3 rows, one object per cell, each object wide and landscape, about two and a half times as wide as it is tall, filling most of its cell. Top row: a Thai folding manuscript opened flat, three cream panels side by side with visible folds and a narrow dark lacquer cover edge at each end; a wide unfolded hand fan of cream paper on dark wooden ribs, spread very flat and wide. Middle row: a horizontal scroll of pale blue-white cloud paper, rolled at both ends, with small curled cloud shapes only along its edges; a rough slab torn from thick dark-edged ochre-green card, jagged broken outline. Bottom row: a sheet of cream child's paper that was folded and opened again, soft crease lines; a small folded paper plane seen from the side.
+
+Every object has a large plain pale middle with nothing drawn on it, so that dark text can be read there. Absolutely no writing, symbols or patterns in the middle. Background is perfectly flat solid magenta #FF00FF edge to edge, with no shadows on it. Objects are widely spaced, completely separate, never touching or overlapping, all uncropped.
+
+ART STYLE (match the attached reference scene exactly): a photograph of real handcrafted miniature paper theatre; individually hand-cut painted card pieces with irregular edges showing their thickness; aged parchment and painted card with visible grain, scratches and stains; bold irregular charcoal outlines; muted earthy palette (ochre, parchment, burnt umber, olive, oxidised rust, charcoal, slate blue); soft warm light from one side; flat frontal view.
+
+DO NOT INCLUDE: photorealism; smooth vector art; glossy digital painting or 3D rendering; cartoon or anime style; vivid colours; text, lettering or watermarks.

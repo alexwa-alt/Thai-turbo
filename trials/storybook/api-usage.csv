@@ -83,3 +83,5 @@ time_utc,piece,model,aspect,size,reference_images,prompt_characters,input_tokens
 2027-01-01T11:53:33Z,2B2-ramasun-parts,gemini-nano-banana-3,4:3,2K,1,1736,1522,1680,0,3207,image (GEMINI_API_KEY3),26
 2027-01-01T11:53:34Z,2B2-farmer-parts,gemini-nano-banana-3,3:2,2K,1,1500,1464,1680,0,2777,image (GEMINI_API_KEY3),27
 2027-01-01T11:54:29Z,2B2-ramasun-parts2,gemini-nano-banana-3,4:3,2K,1,1878,1555,1680,0,3909,image (GEMINI_API_KEY3),35
+2027-01-01T12:46:01Z,2B2-box-parts,gemini-nano-banana-3,16:9,2K,1,1838,1513,1680,0,765,image (GEMINI_API_KEY3),13
+2027-01-01T12:46:14Z,2B2-rice-parts,gemini-nano-banana-3,16:9,2K,1,1329,1410,1680,0,2618,image (GEMINI_API_KEY3),26

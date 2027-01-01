@@ -141,6 +141,9 @@ The cheap models on styles other than watercolour, blinks and walking frames mad
 - Put the portrait inside the text box and let the box fit its words. With two characters, give each speaker the top corner on their own side.
 - Weather that explains a line (distant thunder) is several small layered clouds with fine, fast, scattered rain, and it shrinks away as the reader walks on. Never cut it off at a scene change.
 - Use the app's own fonts from `game/fonts/`, put inside the one-file book (`trials/storybook/2B2/build.py`): Mali for romanised Thai, English and buttons, Charm for titles, Noto Sans Thai Looped for story lines.
+- Dialogue boxes are objects, one per speaker, with their own way in and out (`trials/storybook/2B2/boxes.js`): the text stays real text and copies of the box do the moving. Give a fan or other odd shape its own layout.
+- A 2 by 3 sheet of blank paper objects on magenta made all the box art in one first-try request. Rice ages and frogs came first try on a 4 by 2 sheet.
+- A lightning moment in the medium's own materials (gold leaf on black lacquer) is drawn by rendering the scene without its sky to a spare canvas and tinting it.
 - Leave out scenery that does no narrative work, such as a moon that appears for one scene only.
 - A held object lies across the fist at a right angle to the forearm, drawn behind the hand, with its butt showing below.
 - Check each character's gender before writing their lines (a male speaker says ผม phǒm), and check romanisation against SPELLING in `game/words.js`.
