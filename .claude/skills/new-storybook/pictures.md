@@ -8,12 +8,39 @@ Download the art document's `index.html` (read_file with `paths`), then:
 
 It prints the STYLE and DO NOT INCLUDE blocks from the owner's feature codes. A leading `-` removes a feature. `TK-a` borrows one reference picture's treatment. Never send an artist, film or character name to Gemini.
 
-## The key and the model
+## The key
 
-- `GEMINI_API_KEY` is an environment variable in the **Thai-turbo** cloud environment. Check it is set without printing it. A network secret does not work for pictures.
-- A changed variable loads only after the session has been left idle for about 10 minutes.
-- Errors: 402 means prepaid credit has run out; 429 with `limit: 0` means a free-tier key, which makes no pictures. Neither is fixed by waiting.
-- 1A2 used gemini-3-pro-image (about US$0.134 per 1K or 2K picture). Check current prices; `ai.google.dev` was not reachable from the environment, so prices came from web search.
+- The keys are the environment variables `GEMINI_API_KEY1`, `GEMINI_API_KEY2` and `GEMINI_API_KEY3`. Try them in that order. Never print or commit a value.
+- `gem.py` takes the variable's **name**: `GEMINI_KEY_VAR=GEMINI_API_KEY1`.
+- A changed variable loads only after the session has been left idle for about 10 minutes. A network secret does not work for pictures.
+- Errors: 402 means prepaid credit has run out; 429 means the key is over its limit or has no picture allowance. Move to the next key.
+
+## Which model
+
+Use the cheap recipe. It was tested on watercolour only ([tales-art-costs.md](../../../docs/stories/tales-art-costs.md)). Set the model and size every time, because `gem.py` on its own uses the expensive model.
+
+| Piece | `GEMINI_IMAGE_MODEL` and `SIZE` | About, each |
+|---|---|---|
+| Sun, moon, ripples, fireflies, splashes, shadows, time-of-day tint, movement | none: draw in code | free |
+| Plants, jars, mud and other props | `gemini-nano-banana-3`, 2K, as a prop sheet | US$0.065 a sheet |
+| Backgrounds | `gemini-nano-banana-3`, 2K | US$0.07 |
+| Characters and their poses | `gemini-nano-banana-2.1`, 1K | US$0.043 |
+| Last resort (below) | `gemini-3-pro-image` | US$0.14 |
+
+Do not use `gemini-3.1-flash-lite-image`: it saves about 1 cent a picture and did noticeably worse. Check prices are current before quoting them.
+
+A **prop sheet** is one picture holding eight separate items, two rows of four, on flat magenta, widely spaced and not touching. `trials/storybook/cost-tests/run.py` has the prompt (`SHEET`), and `compose.py` beside it cuts the sheet up (`sheet`) and shaves any pink rim (`trim`).
+
+## When a picture underwhelms
+
+The owner has given standing permission for this (1 January 2027): no need to ask before a retry.
+
+1. **Redo only the piece that falls short**, never the whole set. From a prop sheet, remake just that item on its own.
+2. **Refine the prompt on every attempt.** Say what was wrong with the last picture and change the wording or the reference to fix it (see the prompt rules below). Never resend the same prompt unchanged.
+3. Stay on the cheap model for up to **three attempts** in all.
+4. **Last resort:** if the cheap model still consistently underwhelms on that piece, make it with `gemini-3-pro-image`, starting from the best refined prompt. Keep refining if that needs another go.
+
+Tell the owner in the delivery which pieces were retried, how many times, and which needed the expensive model. Put what fixed a prompt in [lessons.md](lessons.md).
 
 ## Look in the library before generating
 
@@ -24,7 +51,7 @@ It prints the STYLE and DO NOT INCLUDE blocks from the owner's feature codes. A 
 Gemini returns flat pictures, never layers.
 
 - **Backgrounds** (16:9, 2K): landscape only, on cream paper with a ragged margin. Make other times of day and settings by editing the first one, so hills and horizon stay put.
-- **Characters and props** (1:1, 1K is enough): one subject, "completely uncropped", on "perfectly flat solid magenta #FF00FF, edge to edge; no ground, shadow or scenery". Pick another key colour if the subject is pink or purple.
+- **Characters**, and any prop made on its own (1:1, 1K is enough): one subject, "completely uncropped", on "perfectly flat solid magenta #FF00FF, edge to edge; no ground, shadow or scenery". Pick another key colour if the subject is pink or purple.
 - **Poses**: each is a new picture from the same anchor. A blink or second walking step is an EDIT of one picture: "change ONLY …, everything else identical".
 - Draw sun, moon, ripples, fireflies, splashes and rings in code.
 
