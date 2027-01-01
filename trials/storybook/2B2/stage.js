@@ -1,27 +1,47 @@
-/* The way in and the way out. A folding manuscript lies closed; it opens, the theatre stands up from its fold,
-   and lightning writes the title in gold on black lacquer. At the end: night falls and the lamp is blown out,
-   the wall is seen whole, everyone bows on the boards, and the theatre folds back into the book. */
-const OPEN=3.4,NIGHT=4.6,FOLD=10.2,SHUT=NIGHT+FOLD+2;   // seconds: the book's opening, the night, when the theatre folds, when the book is shut
-const card=document.createElement('canvas');
-/* the empty theatre on its own, to stand up from the book or fold back into it */
-function stageCard(){const w=1224,h=689;if(card.width===w)return card;card.width=w;card.height=h;const g=card.getContext('2d');
- g.drawImage(img.sky,img.sky.width*.52,0,img.sky.width*.3,img.sky.height,w*.17,h*.28,w*.66,h*.62);g.fillStyle='rgba(30,20,14,.45)';g.fillRect(w*.17,h*.28,w*.66,h*.62);g.drawImage(img.theatre,0,0,w,h);return card}
-/* the manuscript: open is 0 shut to 1 open; drop moves it down off the picture */
-function book(open,drop){const a=img.mbOpen,c=img.mbCover,bw=Math.min(W*.86,1400),bh=bw*a.height/a.width,cy=H*.74+drop,cw=bw*.9,ch=cw*c.height/c.width;
- X.save();X.shadowColor='#000c';X.shadowBlur=26*V.s;X.shadowOffsetY=16*V.s;
+/* The way in and the way out, with no theatre: a folding manuscript opens and the first scene stands up
+   out of it as a pop-up, lightning writes the title, and the picture grows into page one. At the end night
+   deepens, the lamp is blown out, the wall is seen whole, everyone bows in a pop-up, and it folds shut. */
+const NIGHT=4.6,FOLD=10.2,SHUT=NIGHT+FOLD+2.3,ZOOM=7.6,ENTER=9;
+/* the manuscript: open is 0 shut to 1 open; drop moves it down the picture */
+function book(open,drop){const a=img.mbOpen,c=img.mbCover,bw=Math.min(W*.94,1700),bh=bw*a.height/a.width,cy=H*.76+drop,cw=bw*.86,ch=cw*c.height/c.width;
+ X.save();X.setTransform(view());X.shadowColor='#000c';X.shadowBlur=26*V.s;X.shadowOffsetY=16*V.s;
  if(open>0)X.drawImage(a,(W-bw)/2,cy-bh/2,bw,bh);
- if(open<1){const k=1-open,shut=Math.max(bh*.9,ch*k);  /* the cover lifts away over its top edge */
-  X.translate(W/2,cy-ch/2);X.scale(1,Math.max(.02,k));X.globalAlpha=Math.min(1,k*4);X.drawImage(c,-cw/2,0,cw,ch)}
- X.restore();return {cy,ch,cw}}
-/* the theatre standing on the book's fold; up is 0 flat to 1 standing, near is 0 on the book to 1 filling the view */
-function standing(up,near){if(up<=.005)return;const o=opening(),w=W*.56+(o.w-W*.56)*near,h=w*o.h/o.w,foot=H*.76+(o.y+o.h-H*.76)*near;
- X.save();X.translate(W/2,foot);X.scale(1,up);X.shadowColor='#000a';X.shadowBlur=20*V.s;X.filter=up<.999?`brightness(${.35+.65*Math.min(1,up)})`:'none';X.drawImage(stageCard(),-w/2,-h,w,h);X.restore()}
+ if(open<1){const k=1-open;X.translate(W/2,cy-ch/2);X.scale(1,Math.max(.02,k));X.globalAlpha=Math.min(1,k*4);X.drawImage(c,-cw/2,0,cw,ch)}   // the cover lifts away over its top edge
+ X.restore()}
+/* one piece of the pop-up stands up from its foot; n is its turn */
+function popUp(p,n,foot,draw){const k=p===null?1:clamp((p-n*.17)/.6);if(k<=0)return;popM=k>=1?null:new DOMMatrix().translate(0,foot).scale(1,Math.max(.02,spring(k))).translate(0,-foot);
+ layer(1);X.save();draw();X.restore();popM=null;layer(1)}
+/* the sky is a card with a torn top edge that stands at the back */
+function skyCard(bottom,z){X.save();X.beginPath();X.moveTo(0,bottom);for(let i=0;i<=40;i++)X.lineTo(W*i/40,(1-z)*(30+rnd(i+3)*34)-2);X.lineTo(W,bottom);X.closePath();X.shadowColor='#000b';X.shadowBlur=18*V.s;X.fillStyle='#b9a582';X.fill();X.shadowColor='transparent';X.clip();X.drawImage(img.sky,0,0,3600,H);X.restore()}
+/* page one, piece by piece; at p=null and z=1 it is the page itself */
+function popVillage(p,z){
+ X.save();if(z<1){X.setTransform(view());X.beginPath();X.rect(0,-H,W,3*H);X.clip()}
+ popUp(p,0,700,()=>skyCard(700+(H-700)*z,z));
+ popUp(p,2,690,()=>{farStorm()});
+ popUp(p,3,H,()=>scenery(0));
+ popUp(p,6,760,()=>{prop('palm',1010,760,470,still?0:Math.sin(T*.6)*.018)});
+ popUp(p,7,710,()=>{prop('banana',-30,710,400);prop('bamboo',430,700,350)});
+ popUp(p,5,H,()=>ground());
+ popUp(p,8,722,()=>prop('house',60,722,440));
+ popUp(p,9,800,()=>{prop('jar',65,800,120);prop('shrub',1040,800,105)});
+ for(const [pu,n] of [[gran,10],[child,11]])popUp(p,n,800,()=>{pu.base=new DOMMatrix();pu.draw()});
+ popUp(p,12,915,()=>{prop('riceShort',-40,915,130);prop('riceTall',1110,915,230);prop('fence',130,915,110)});X.restore()}
+/* draw with the scene shrunk onto the book; z=1 is full size */
+function shrunk(s,drop,draw){const keep=V;V={s:keep.s*s,x:keep.x+keep.s*W/2*(1-s),y:keep.y+keep.s*drop};draw();V=keep}
+function drawOpening(t){
+ X.setTransform(1,0,0,1,0,0);X.fillStyle='#0d0a08';X.fillRect(0,0,cv.width,cv.height);
+ X.save();X.setTransform(view());X.beginPath();X.rect(0,0,W,H);X.clip();
+ const land=ease(clamp(t/.6)),open=ease(clamp((t-.8)/.8)),z=ease(clamp((t-ZOOM)/1.3)),keepCam=cam;cam=0;
+ X.globalAlpha=land;book(open,(1-open)*-H*.24+(1-land)*-50+z*H*.6);X.globalAlpha=1;
+ if(t>1.5)shrunk(.7+.3*z,88*(1-z),()=>popVillage(t-1.5,z));
+ cam=keepCam;
+ /* the title hangs in the popped-up sky, and lifts away as the picture grows */
+ X.setTransform(view());X.translate(0,-z*H*.55);
+ boltTitle(W/2,215,640,130,t-4.3);
+ [['Mêek-kà-lǎa gàb Raam-má-sǔun','700 38px Charm,Mali,serif',640,76,340,5.5],['Mekhala and Ramasun','400 32px Mali,cursive',450,68,432,6]].forEach(([text,font,w,h,y,at],i)=>{
+  const u=t-at;if(u<0)return;const d=ease(clamp(u/.45)),turn=still?0:.2*Math.exp(-u*1.8)*Math.sin(u*7+i*2);X.setTransform(view());X.translate(0,-z*H*.55);plaque(W/2,y-(1-d)*H*.5,w,h,turn,[[text,font,1]])});
+ X.restore()}
 function dark(){X.setTransform(1,0,0,1,0,0);X.fillStyle='#0d0a08';X.fillRect(0,0,cv.width,cv.height);X.setTransform(view())}
-function drawOpening(t){if(t>=OPEN||still){drawTitle(still?t:t-OPEN);return}
- X.save();dark();X.beginPath();X.rect(0,0,W,H);X.clip();
- const near=ease(clamp((t-2.5)/.9)),up=t<1.6?0:spring(clamp((t-1.6)/1));
- const land=ease(clamp(t/.6));X.globalAlpha=land;book(ease(clamp((t-.9)/.8)),(1-land)*-60+near*H*.55);X.globalAlpha=1;
- standing(up,near);X.restore()}
 /* O5: the Thai title, written left to right by a fork of lightning on a black lacquer board */
 function boltTitle(cx,cy,w,h,u){if(u<0)return;const p=still?1:clamp(u/1.2),x=cx-w/2,y=cy-h/2;
  X.save();X.globalAlpha=still?1:clamp(u/.25);X.shadowColor='#000c';X.shadowBlur=14*V.s;X.shadowOffsetY=8*V.s;X.fillStyle='#16100c';X.fillRect(x,y,w,h);X.shadowColor='transparent';
@@ -39,13 +59,26 @@ function drawNight(t){cam=PAGES[9].cam;page=9;drawWall();
  gran.pose2=blow;for(const [pu,k] of [[gran,-1],[child,.4]]){pu.p.head.goal=k*14*blow*Math.PI/180;pu.p.body.goal=k*7*blow*Math.PI/180}
  X.save();X.setTransform(view());X.globalCompositeOperation='multiply';X.globalAlpha=n;const g=X.createRadialGradient(700,720,30,700,720,900);
  g.addColorStop(0,lit?'#ffd9a0':'#4a5478');g.addColorStop(.25,lit?'#8a6a5c':'#3c456a');g.addColorStop(1,'#1e2546');X.fillStyle=g;X.fillRect(0,0,W,H);X.globalCompositeOperation='source-over';X.globalAlpha=1;
- const im=img.lamp,lw=110,lh=lw*im.height/im.width,lx=690,ly=790;X.drawImage(im,lx-lw/2,ly-lh,lw,lh);
- const fx=lx,fy=ly-lh+6,f=lit*clamp((t-.2)/.4),lean=blow*26,fl=1+.12*Math.sin(T*17)+.07*Math.sin(T*29);
- if(f>.02){X.globalCompositeOperation='screen';const q=X.createRadialGradient(fx,fy-20,0,fx,fy-20,150);q.addColorStop(0,`rgba(255,200,110,${.7*f})`);q.addColorStop(1,'rgba(255,170,80,0)');X.fillStyle=q;X.fillRect(fx-150,fy-170,300,300);X.globalCompositeOperation='source-over';
-  X.fillStyle='#ffd36a';X.beginPath();X.moveTo(fx-lean,fy-48*f*fl);X.quadraticCurveTo(fx+15*f,fy-12,fx,fy);X.quadraticCurveTo(fx-15*f,fy-12,fx-lean,fy-48*f*fl);X.fill();
-  X.fillStyle='#fff6d0';X.beginPath();X.ellipse(fx-lean*.2,fy-10,5*f,11*f,0,0,7);X.fill()}
+ lamp(lit,blow*26);const fx=690,fy=790-110*img.lamp.height/img.lamp.width+6;
  const u=t-2.25;if(u>0&&u<2.2){const s=img.smoke,sh=90+u*90,sw=sh*s.width/s.height;X.globalAlpha=Math.min(1,u*4)*(1-clamp((u-1)/1.2));X.drawImage(s,fx-sw/2+Math.sin(u*3)*14,fy-sh-u*50,sw,sh);X.globalAlpha=1}
  /* the far flash: one only */
  const a=bell(t,3.2,3.3,3.7,4.5);if(a>0){const sx=W*.72,sy=230;X.globalCompositeOperation='screen';const q=X.createRadialGradient(sx,sy,10,sx,sy,330);q.addColorStop(0,`rgba(255,238,180,${.9*a})`);q.addColorStop(1,'rgba(255,238,180,0)');X.fillStyle=q;X.fillRect(sx-330,sy-330,660,660);X.globalCompositeOperation='source-over';X.restore();X.save();
   const keep=[mek.base,ram.base,cam];cam=0;shapes(sx,sy-40,a);[mek.base,ram.base,cam]=keep}
  X.restore();return n}
+/* the cast take their bows on a pop-up shore, the two from the sky out in front */
+function curtainCall(t,folding){
+ const shut=ease(clamp((folding-1.2)/.8)),z=0,keepCam=cam;cam=0;
+ book(1-shut,shut*-H*.24);
+ let p=folding<0?t-4.6:Math.max(0,3.4*(1-folding/1.2));
+ if(folding<1.2)shrunk(.9,40,()=>{X.save();X.setTransform(view());X.beginPath();X.rect(0,-H,W,3*H);X.clip();
+  popUp(p,0,720,()=>{skyCard(720,0);X.globalCompositeOperation='multiply';X.globalAlpha=.5;X.fillStyle='#333f78';X.fillRect(0,40,W,680)});
+  popUp(p,2,300,()=>{cloud(W*.2,230,.9);cloud(W*.8,200,1.1)});
+  popUp(p,3,H,()=>scenery(0));
+  popUp(p,5,H,()=>{X.scale(W/1220,1);ground()});
+  [[man,.11,315,760,7],[woman,.24,300,760,8],[child,.76,210,760,9],[gran,.89,255,760,10],[mek,.4,515,870,11],[ram,.61,545,870,12]].forEach(([pu,f,h,floor,n])=>{
+   popUp(p,n,floor,()=>{pu.fold=0;const m=extent(pu),s=h/m.h;pu.base=new DOMMatrix().translate(W*f,floor).scale(s).translate(-m.cx,-m.foot);
+    pu.fold=ease(bell(t,7,7.45,7.8,8.25))+ease(bell(t,8.45,8.9,9.25,9.7));
+    X.fillStyle='rgba(20,10,4,.38)';X.beginPath();X.ellipse(W*f,floor,h*.22,h*.04,0,0,7);X.fill();pu.draw();pu.fold=0})});X.restore()});
+ cam=keepCam;
+ if(t>7.2&&folding<1.2){X.setTransform(view());X.globalAlpha=1-clamp((folding-.4)/.8);for(let i=0;i<90;i++){const u=(t-7.2)*(.18+rnd(i)*.16)+rnd(i+1)*.9-.9;if(u<0||u>1)continue;const x=rnd(i+2)*W+Math.sin(t*2+i)*30,y=u*H*.9;
+   X.save();X.translate(x,y);X.rotate(t*3+i);X.scale(1,Math.cos(t*5+i));X.fillStyle=i%3?'#e8b444':'#fff0ae';X.fillRect(-9,-5,18,10);X.restore()}X.globalAlpha=1}}

@@ -58,6 +58,11 @@
 - Curtain calls: measure feet from the painted pixels, stand the cast on the floor boards, and put the main characters in front.
 - A character who breaks the picture (a tear, a slash) should be seen doing it.
 - A layer that scrolls must be tiled from where the camera is, not from zero, or it runs out after other motion has slid it.
+- A pop-up should be built from the story's own paper pieces standing up one by one. A single picture of a stage rising out of a book reads as a flat image, and the owner rejected it.
+- A character breaking in through the page must be hidden until the cut exists, then visibly climb out.
+- Scenery left behind in a chase must move faster than the characters and leave the picture, with new pieces arriving.
+- Let chases play themselves; the owner preferred that to a swipe control.
+- Darkening the story gradually makes a later light effect and a lamp at bedtime make sense.
 - Leave out scenery that does no narrative work, such as a moon that appears for one scene only.
 - A held object lies across the fist at a right angle to the forearm, drawn behind the hand, with its butt showing below.
 - Check each character's gender before writing their lines (a male speaker says ผม phǒm), and check romanisation against SPELLING in `game/words.js`.

@@ -6,7 +6,8 @@ const H=900;let W=1600,V={s:1,x:0,y:0};
 function size(){const d=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*d;cv.height=innerHeight*d;
  W=Math.max(1600,Math.min(1950,H*cv.width/cv.height));V.s=Math.min(cv.width/W,cv.height/H);V.x=(cv.width-W*V.s)/2;V.y=(cv.height-H*V.s)/2}
 let drawn=0;   // counts frames, to know which puppets are on the picture now
-const view=()=>new DOMMatrix().translate(V.x,V.y).scale(V.s);
+let popM=null;   // a pop-up piece standing up
+const view=()=>{const m=new DOMMatrix().translate(V.x,V.y).scale(V.s);return popM?m.multiply(popM):m};
 
 /* ---------- puppets: card pieces on split pins ---------- */
 class Puppet{
@@ -194,12 +195,10 @@ function go(to){const dir=Math.sign(to.page-page);page=to.page;line=to.line;
 function next(){if(mode!=='book'||walk)return;const p=PAGES[page];
  if(line<p.lines.length-1)go({page,line:line+1});else if(page<PAGES.length-1){thunder(.5,1.8);go({page:page+1,line:0})}else{startEnd();words()}}
 function back(){if(mode!=='book'||walk)return;if(line)go({page,line:line-1});else if(page)go({page:page-1,line:PAGES[page-1].lines.length-1})}
-function begin(){resetWonder();$('end').hidden=true;mode='title';title=still?6.9+OPEN:0;page=line=0;cam=0;walk=null;heard={};calm();rainSound(0);thrown=-1;dance=0;danceT=0;words();$('start').hidden=true}
-function enter(){mode='book';veil=still?0:1;farNext=T+.8;speak()}
+function begin(){resetWonder();$('end').hidden=true;mode='title';title=still?7:0;page=line=0;cam=0;walk=null;heard={};calm();rainSound(0);thrown=-1;dance=0;danceT=0;words();$('start').hidden=true}
+function enter(){mode='book';veil=0;farNext=T+.8;speak()}
 
-/* ---------- the title card: a dark toy theatre ---------- */
-function opening(){ /* the theatre fills the view; S is the opening of its stage */
- const s=Math.min(W/1632,H/918),w=1632*s,h=918*s,x=(W-w)/2,y=(H-h)/2;return {x,y,w,h,S:{x:x+w*.19,y:y+h*.3,w:w*.62,h:h*.57}}}
+/* ---------- the title plaques ---------- */
 function plaque(cx,cy,w,h,turn,lines){X.save();X.translate(cx,cy-h/2-34);X.rotate(turn);
  X.strokeStyle='#3a3025';X.lineWidth=3;for(const dx of [-w*.38,w*.38]){X.beginPath();X.moveTo(dx,0);X.lineTo(dx,44);X.stroke()}
  X.shadowColor='#000a';X.shadowBlur=12*V.s;X.shadowOffsetY=8*V.s;X.fillStyle='#dcc795';X.beginPath();
@@ -207,39 +206,6 @@ function plaque(cx,cy,w,h,turn,lines){X.save();X.translate(cx,cy-h/2-34);X.rotat
  X.strokeStyle='#704b32';X.lineWidth=4;X.strokeRect(-w/2+9,34+10,w-18,h-20);X.fillStyle='#29251e';X.textAlign='center';X.textBaseline='middle';
  lines.forEach(([t,f,dy])=>{X.font=f;X.fillText(t,0,34+h/2+dy)});
  for(const dx of [-w*.38,w*.38]){X.drawImage(img.pin,dx-9,35,18,18);X.drawImage(img.pin,dx-7,-7,14,14)}X.restore()}
-const off=document.createElement('canvas');
-function drawTitle(t){const o=opening(),S=o.S,cx=S.x+S.w/2;
- const f1=still?0:bell(t,1,1.5,2.1,2.9),f2=still?0:bell(t,3,3.5,4,4.7),lit=still?1:clamp((t-4.6)/.8);
- const mx=S.x+S.w*.76,my=S.y+S.h*.2,ms=.22;mek.base=new DOMMatrix().translate(mx-450*ms,my-300*ms).scale(ms);
- const cr=mek.point('foreB',1655*SHEET_W/2000-PIECES.foreB.x,885*SHEET_W/2000-PIECES.foreB.y);
- const z=still?0:ease(clamp((t-7.2)/1.5)),zoom=1+z*z*14;
- X.setTransform(1,0,0,1,0,0);X.fillStyle='#0d0a08';X.fillRect(0,0,cv.width,cv.height);X.globalAlpha=.2;X.drawImage(img.sky,img.sky.width*.55,0,img.sky.width*.45,img.sky.height,0,0,cv.width,cv.height);X.globalAlpha=1;
- X.save();X.setTransform(view());X.beginPath();X.rect(0,0,W,H);X.clip();
- const V0={...V};V={s:V.s*zoom,x:V.x+V.s*cr.x*(1-zoom),y:V.y+V.s*cr.y*(1-zoom)};
- X.setTransform(view());
- const B=[S.x-40,S.y-60,S.w+80,S.h+100],sw=img.sky.width,sh=img.sky.height;
- X.drawImage(img.sky,sw*.52,0,sh*B[2]/B[3],sh,...B);
- X.globalCompositeOperation='multiply';const g=X.createRadialGradient(cx,S.y+S.h*.25,40,cx,S.y+S.h*.5,S.w*.72);g.addColorStop(0,'#77767c');g.addColorStop(1,'#2e2924');X.fillStyle=g;X.fillRect(...B);
- /* a flash lights the painted clouds from behind, so their torn edges show */
- const glow=(a,c,mode)=>{if(a<=0)return;X.globalCompositeOperation=mode;X.globalAlpha=a;X.fillStyle=c;X.fillRect(...B);X.globalAlpha=1};
- glow(f1,'#b9a878','screen');glow(f2*.75,'#8d9aa6','screen');X.globalCompositeOperation='source-over';
- const shadowA=Math.max(f1,lit*.5);if(shadowA>0){X.globalAlpha=shadowA;const h=S.h*.98,w=h*img.shadow.width/img.shadow.height;X.drawImage(img.shadow,S.x+S.w*.1,S.y+S.h-h+8,w,h);X.globalAlpha=1}
- const mekA=still?1:Math.max(f2,lit);
- if(mekA>0){ /* a moonlit patch behind her, then her shape in one dark colour */
-  X.setTransform(view());const hy=my+30,m=X.createRadialGradient(mx,hy,10,mx,hy,150);m.addColorStop(0,`rgba(205,196,160,${.6*mekA})`);m.addColorStop(1,'rgba(205,196,160,0)');X.fillStyle=m;X.fillRect(mx-150,hy-150,300,300);
-  off.width=cv.width;off.height=cv.height;const o2=off.getContext('2d');mek.draw(false,o2,false);
-  o2.setTransform(1,0,0,1,0,0);o2.globalCompositeOperation='source-in';o2.fillStyle='#18120e';o2.fillRect(0,0,off.width,off.height);
-  X.setTransform(1,0,0,1,0,0);X.globalAlpha=mekA;X.drawImage(off,0,0);X.globalAlpha=1}
- const gem=Math.max(lit,f2);if(gem>0){X.setTransform(view());X.globalCompositeOperation='screen';const r=52+12*Math.sin(t*3)*(still?0:1)+z*40,q=X.createRadialGradient(cr.x,cr.y,0,cr.x,cr.y,r*2);q.addColorStop(0,`rgba(255,250,220,${gem})`);q.addColorStop(1,'rgba(255,230,150,0)');X.fillStyle=q;X.fillRect(cr.x-r*2,cr.y-r*2,r*4,r*4);X.globalCompositeOperation='source-over'}
- X.setTransform(view());X.drawImage(img.theatre,o.x,o.y,o.w,o.h);
- [[0,[['เมขลากับรามสูร','700 66px Charm,Mali,serif',2]],500,112,.3,4.8],[1,[['Mêek-kà-lǎa gàb Raam-má-sǔun','700 38px Charm,Mali,serif',1]],580,76,.58,5.5],[2,[['Mekhala and Ramasun','400 32px Mali,cursive',1]],430,70,.83,6.2]].forEach(([i,ls,w,h,fy,at])=>{
-  const u=still?9:t-at;if(u<0)return;
-  if(i===0){X.setTransform(view());boltTitle(cx,S.y+S.h*fy+4,w+40,h+24,u);return}const drop=still?1:ease(clamp(u/.45)),turn=still?0:.22*Math.exp(-u*1.8)*Math.sin(u*7+i*2.1)*(i%2?-1:1);
-  X.setTransform(view());plaque(cx,S.y+S.h*fy-(1-drop)*S.h,w,h,turn,ls)});
- X.restore();V=V0;
- if(z>0){X.setTransform(1,0,0,1,0,0);X.globalAlpha=clamp((z-.45)/.55);X.fillStyle='#f3e4b4';X.fillRect(0,0,cv.width,cv.height);X.globalAlpha=1}
-}
-
 /* ---------- the wall ---------- */
 let groundFill;
 function prop(n,x,bottom,h,turn=0){const i=img[n],w=h*i.width/i.height;X.save();X.translate(x+w/2,bottom);X.rotate(turn);
@@ -305,8 +271,8 @@ const float=k=>still?0:Math.sin(T*1.3+k)*10;
 const STOPS=[
  (x0)=>village(x0),
  (x0,i)=>{const mx=W*.58,y=425+float(0);layer(1);cloud(x0+mx-470,190,.7);cloud(x0+mx+420,380,.9);if(i===page)drawPuffs();onCloud(mek,mx,y+(MEK_FEET-640)*.6,.6,{i})},
- (x0,i)=>{layer(1);cloud(x0+W*.5,300,.6);const u=tear(x0),out=u<0?0:clamp(u/.35);if(i===page)drawPuffs();onCloud(mek,W*.13,660+float(0),.42,{i});
-   if(out>0){X.save();X.globalAlpha=out;actor(ram,W*RAM_AT[0],RAM_AT[1]+(u<2.3?0:float(2)*.5)+70*(1-ease(out)),.55);X.restore()}layer(1);X.translate(0,bobY);cloud(x0+W*.8,905,1.7);cloud(x0+W*.92,930,1.3)},
+ (x0,i)=>{layer(1);cloud(x0+W*.5,300,.6);arrive(x0);if(i===page)drawPuffs();onCloud(mek,W*.13,660+float(0),.42,{i});
+   layer(1);X.translate(0,bobY);cloud(x0+W*.735,872,1.4);cloud(x0+W*.9,935,1.3)},
  (x0,i)=>{layer(1);onCloud(mek,W*.17,700+float(0),.48,{i});onCloud(ram,W*.82,790+float(2),.46,{i})},
  (x0,i)=>{layer(1);cloud(x0+W*.08,800,1);
    onCloud(ram,W*.17,780+float(2),.45,{i,flip:true});chase(x0,i)},
@@ -443,6 +409,7 @@ function drawWall(){
  /* draw the stops in view, the one being read last so touches find its puppets */
  const seen=PAGES.map((p,i)=>i).filter(i=>Math.abs(PAGES[i].cam-cam)<W+400).sort((a,b)=>(a===page)-(b===page));
  for(const i of seen){stopX=PAGES[i].cam;STOPS[i](stopX,i)}
+ if(page===9&&mode==='book'){layer(1);X.translate(PAGES[9].cam,bobY);nightfall();layer(1);X.translate(PAGES[9].cam,bobY);lamp(1)}else nightfall();
  const gold=gilded();if(gold>0)lacquer(gold,seen);
  drawRain(wx.rain*(1-gold)*rainRamp());spots();
  if(flash>0){const a=Math.min(1,flash),q=mek.point('foreB',1655*SHEET_W/2000-PIECES.foreB.x,885*SHEET_W/2000-PIECES.foreB.y);X.setTransform(view());X.globalCompositeOperation='screen';
@@ -455,8 +422,8 @@ function tick(dt){T+=dt;
  if(mode==='book'&&page===0&&!still&&!walk&&T>farNext){farAt=T;farNext=T+5.5;thunder(.3,2.2)}flash=Math.max(0,flash-dt*1.6);veil=Math.max(0,veil-dt*1.1);
  for(const p of [child,gran,mek,ram,man,woman])p.tick(dt);
  Boxes.tick(dt);wonderTick(dt);
- if(mode==='title'){title+=dt;for(const [at,v,len] of [[OPEN+.3,.8,2.6],[OPEN+1.3,1,2.4],[OPEN+3.3,.7,2],[OPEN+4.8,.6,1.6]])if(!still&&title>=at&&!heard[at]){heard[at]=1;thunder(v,len)}
-  if(!still&&title>=8.7+OPEN)enter()}
+ if(mode==='title'){title+=dt;for(const [at,v,len] of [[4.3,1,2.6],[5.5,.5,1.6]])if(!still&&title>=at&&!heard[at]){heard[at]=1;thunder(v,len);if(at<5)farAt=T}
+  if(!still&&title>=ENTER)enter()}
  if(walk){walk.t+=dt/3.2;cam=walk.from+(walk.to-walk.from)*ease(clamp(walk.t));if(walk.t>=1){walk=null;speak()}}
  if(mode==='book'&&!still&&!drag&&!walk){danceT+=dt;
   if((page===1||page===2)&&danceT>2.1){danceT=0;dance=(dance+1)%MEK_POSES.length;mek.pose(MEK_POSES[dance]);puff()}
@@ -477,13 +444,13 @@ cv.addEventListener('pointerdown',e=>{if(mode==='end'){endT=Math.max(endT,SHUT);
 cv.addEventListener('pointermove',e=>{if(!drag)return;const [x,y]=world(e),p=drag.p,a=ang(drag,x,y),now=performance.now();let d=a-drag.last;d=Math.atan2(Math.sin(d),Math.cos(d))*drag.flip;
  const na=Math.max(-p.lim,Math.min(p.lim,p.a+d)),dt=Math.max(.008,(now-drag.t)/1000);p.v=p.v*.4+.6*(na-p.a)/dt;p.a=na;drag.last=a;drag.t=now;
  if(drag.pu===mek&&(p.n==='foreB'||p.n==='upperB')&&Math.abs(p.v)>7&&T-lastFlash>1.5){flash=still?0:1.1;lastFlash=T;thunder(.9,2)}});
-cv.addEventListener('pointerup',e=>{if(page===4&&mode==='book'&&down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>40){drag=null;down=null;leapNow();return}if(drag){if(performance.now()-drag.t>90)drag.p.v=0;drag.p.v=Math.max(-18,Math.min(18,drag.p.v));drag=null}else if(down&&!Boxes.finish()&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<12)next();down=null});
+cv.addEventListener('pointerup',e=>{if(drag){if(performance.now()-drag.t>90)drag.p.v=0;drag.p.v=Math.max(-18,Math.min(18,drag.p.v));drag=null}else if(down&&!Boxes.finish()&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<12)next();down=null});
 cv.addEventListener('pointercancel',()=>{drag=null;down=null});
 $('next').onclick=next;$('back').onclick=back;
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'Sound off':'Sound on';$('mute').setAttribute('aria-pressed',muted);if(AC)muted?AC.suspend():AC.resume()};
 $('again').onclick=$('tales').onclick=()=>begin();
 $('start').onclick=()=>{try{AC=AC||new AudioContext();AC.resume()}catch(e){}begin()};
-addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')back();if(e.key==='ArrowUp')leapNow()});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')back()});
 
 Promise.all([...Object.entries(ART).map(([n,a])=>load(n,a.src)),...Object.entries(PIECES).map(([n,a])=>load(n==='pin'?'pin':'m_'+n,a.src)),
   ...['700 20px Charm','400 20px Mali','600 20px Mali','700 20px Mali','400 20px "Noto Sans Thai Looped"','600 20px "Noto Sans Thai Looped"'].map(f=>document.fonts.load(f,'aเ'))]).then(()=>{
@@ -509,4 +476,4 @@ Boxes.faces(()=>{const d=cv.width/cv.getBoundingClientRect().width,out=[];
   if(x+R>0&&x-R<innerWidth)out.push({l:x-R,r:x+R,t:y-R,b:y+R})}
  return out});
 Boxes.from(()=>{if(page===1||page===2||page===3||page===4||page===5||page===8){const q=mek.point('foreB',1655*SHEET_W/2000-PIECES.foreB.x,885*SHEET_W/2000-PIECES.foreB.y),d=cv.width/cv.getBoundingClientRect().width;return [(V.x+V.s*q.x)/d,(V.y+V.s*q.y)/d]}return null});
-window.at={end:t=>{at.page(9,1);startEnd();words();endT=t},leap:()=>leapNow(),far:()=>{farAt=T-.45},throwAt:u=>{thrown=T-.65-u*1.5},title:t=>{begin();title=t},page:(p,l)=>{mode='book';page=p;line=l;cam=PAGES[p].cam;veil=0;walk=null;$('start').hidden=true;speak()},walk:t=>{at.page(0,1);next();walk.t=t},get mode(){return mode}};
+window.at={end:t=>{at.page(9,1);startEnd();words();endT=t},far:()=>{farAt=T-.45},throwAt:u=>{thrown=T-.65-u*1.5},title:t=>{begin();title=t},page:(p,l)=>{mode='book';page=p;line=l;cam=PAGES[p].cam;veil=0;walk=null;$('start').hidden=true;speak()},walk:t=>{at.page(0,1);next();walk.t=t},get mode(){return mode}};
