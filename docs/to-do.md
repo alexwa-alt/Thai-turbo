@@ -2,7 +2,7 @@
 
 Things we said we’d do and haven’t, as of 1 January 2027.
 
-This list comes from three long chats: the one that built most of the game, the one that built the Tales tab, and one about a phone app (the section on voices and packaging). Other chats have their own unfinished work, and the last section says where to find what’s already written down. Each item was checked against the code before it went in.
+This list comes from four long chats: the one that built most of the game, the one that built the Tales tab, one about a phone app (the section on voices and packaging), and one that checked the game’s grammar against a reference book. Other chats have their own unfinished work, and the last section says where to find what’s already written down. Each item was checked against the code before it went in.
 
 ## At a glance
 
@@ -68,7 +68,7 @@ Nine are in the game. The numbers are places in the teaching order.
   - Which come first? The suggestion is 4, 7, 10 and 11.
   - Is *koei* the spelling to keep? The game already uses it.
   - Can quests teach bag, hat and room, which don’t sound like English?
-- These would fill many of the gaps in the [grammar checklist](grammar-checklist.md), which has 24 topics not taught and 160 only partly taught.
+- These are named as the plan for 12 of the 184 unfinished topics in the [grammar checklist](grammar-checklist.md). For the rest, see [Grammar to include eventually](#grammar-to-include-eventually).
 
 ### 4. Your own business
 
@@ -104,6 +104,18 @@ The shelf shows 29 stories. Only “Little buffalo looks for Mum” can be opene
 - **Decided:** each new story gets tap-to-translate, faces for its speakers, how each word sounds, a warm-up that doesn’t give the story away, and tags for the filter. The [guide](storybook-in-the-app.md) says how.
 - **Do first:** before a second story, move the buffalo story’s page staging out of the shared player, so each story has its own.
 - **Not built yet, for stories that need it:** overlapped faces for characters speaking together, a faded face for a thought, and narration and speech on the same row.
+
+## Grammar to include eventually
+
+The [grammar checklist](grammar-checklist.md) is a separate list, and its items aren’t copied here. It takes every topic in the contents of *Thai Reference Grammar* and says whether the game teaches it, where, and what’s missing. Anything marked “partly” or “not yet” there is something to include eventually.
+
+- **Where it stands (1 January 2027):** 61 topics covered, 160 partly and 24 not yet. Of the 184 unfinished, 172 have no quest planned.
+- **How to use it:** look there when choosing what a new quest, pattern or lesson should teach. The chapters follow the book, so the order isn’t a teaching order.
+- **Good places to start (suggested, not decided):** things players already meet but never have explained.
+  - *yàa* (“don’t”), first of all, together with *mâi dtông* (“don’t have to”)
+  - *dee gwàa* (“I’d rather”, “I’d better”)
+  - *koei* as “used to”
+  - *yang … yùu* (“still”)
 
 ## Suggested, but never decided
 
@@ -150,6 +162,7 @@ Suggested in a chat about the phone app, and not agreed unless it says so.
 - **English in the pictures:** a few signs still have English on them, such as “Tickets” at the BTS station.
 - **The Tales work isn’t on `main`:** it is in the live game and on the branch `claude/laughing-noether-egq1n2`.
 - **Full test run:** the whole set hasn’t been run since faces, the shelf filter and Thai above the words were added. The tests nearest to those changes passed.
+- **The clickable grammar checklist:** a private page with the same topics was made before the file. It isn’t linked to the file, so its marks are already slightly out of date. Either retire it or update it from the file. The file is the master.
 
 ## Waiting for a person
 
@@ -164,6 +177,7 @@ These can’t be done by Claude.
 - [ ] A Thai speaker checks the buffalo story, and the English sound-alikes given for its words
 - [ ] On your iPhone, in Tales: is the Thai above the words big enough, and do recording, AI feedback and saving the MP3 work?
 - [ ] Look over the tags on the 29 stories, especially which folk tales are marked for children
+- [ ] In GitHub’s settings, make `main` the default branch. It’s still `claude/busy-euler-zp2zat`, which is 90 commits behind, so visitors see an old version first
 - [ ] On the taller cards under “Every day”, have the thin lines gone?
 
 ## From other chats
