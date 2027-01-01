@@ -2,7 +2,7 @@
 
 Every topic in the contents pages of *Thai Reference Grammar*, and whether Yak Rian teaches it yet. This file is the master copy: update it here, in the same commit as the change to the game.
 
-On 2 January 2027: **66 covered, 155 partly, 24 not yet**, out of 245.
+On 2 January 2027: **67 covered, 154 partly, 24 not yet**, out of 245.
 
 ## What the marks mean
 
@@ -219,7 +219,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 11.16 | Other phrases with “enough” | 206 | 🟡 partly | Examples only (poh-dee, poh láew) |  |
 | 11.17 | “Only/just” | 208 | ✅ covered | Small-word question: tâo-nán; word card: kâe |  |
 | 11.18 | Quantifiers with requests and suggestions | 212 | ✅ covered | Small word: nòi |  |
-| 11.19 | “More/less” | 214 | 🟡 partly | gwàa is taught, amounts aren’t | The Better Room |
+| 11.19 | “More/less” | 214 | 🟡 partly | gwàa is taught, and mâag gwàa after “like” (quest: The Better Room). Amounts aren’t |  |
 | 11.20 | “Increase/decrease” | 218 | 🟡 partly | Word cards only |  |
 | 11.21 | “Up to an amount/to this extent” | 221 | 🟡 partly | kà-nàad-née and kâe-née in word lists and examples only |  |
 | 11.22 | Using numbers | 224 | 🟡 partly | 1–10 are taught; bigger numbers are word cards |  |
@@ -233,10 +233,10 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 12.2 | “The same”: other phrases | 231 | 🟡 partly | Examples only (mǔean doem, … diaw gan) |  |
 | 12.3 | “Similar” | 233 | ⬜ not yet |  |  |
 | 12.4 | “Different” | 234 | 🟡 partly | dtàang-gan as a word card | The Taste Test |
-| 12.5 | Comparative: “bigger/better” | 237 | ✅ covered | Sentence pattern: gwàa | The Better Room |
-| 12.6 | Comparative: other phrases | 238 | 🟡 partly | Examples only (gwàa doem, gwàa née, mâag gwàa) |  |
+| 12.5 | Comparative: “bigger/better” | 237 | ✅ covered | Sentence pattern: gwàa; quest: The Better Room |  |
+| 12.6 | Comparative: other phrases | 238 | 🟡 partly | Quest: The Better Room teaches chôhb … mâag gwàa. gwàa doem and gwàa née are in examples only |  |
 | 12.7 | “Even” | 240 | ✅ covered | Small-word question: máe-dtàe |  |
-| 12.8 | Superlative: “the biggest/the best” | 241 | 🟡 partly | têe-sùd as a word card | The Better Room |
+| 12.8 | Superlative: “the biggest/the best” | 241 | ✅ covered | Quest: The Better Room (têe-sùd) |  |
 | 12.9 | Other patterns: comparative and superlative | 242 | 🟡 partly | Small-word question: yîng … yîng |  |
 | 12.10 | “Become bigger/better” | 243 | 🟡 partly | Examples only (dee kûen) |  |
 | 12.11 | “Equal” | 245 | 🟡 partly | tâo-gan as a word card | The Taste Test |
