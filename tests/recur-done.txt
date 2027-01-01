@@ -68,3 +68,13 @@ roadside
 waterfall
 guest
 stars
+c_opening
+c_review
+c_sums
+c_party
+f_lunch
+f_album
+f_fan
+cafe_step
+cafe_bag
+f_sunday
