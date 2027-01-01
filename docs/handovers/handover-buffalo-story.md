@@ -1,6 +1,6 @@
 # Handover: putting "Little buffalo looks for Mum" into Yak Rian
 
-**Done:** the story is in the game. For how it is set up now, see [storybook-in-the-app.md](storybook-in-the-app.md). What follows is the original note.
+**Done:** the story is in the game. For how it is set up now, see [storybook-in-the-app.md](../stories/storybook-in-the-app.md). What follows is the original note.
 
 For the agent doing the port. Written 31 December 2026 by the agent that made the story.
 
@@ -9,7 +9,7 @@ The story (id 1A2, level "Just starting") is finished as a stand-alone trial pag
 ## Before you start
 
 1. Read `CLAUDE.md` and `CONTRIBUTING.md`. They bind.
-2. Ask the owner what is in scope. This story was built as **pictures, words and movement only**. The wider feature (reading aloud, recording, AI feedback) is planned in `docs/read-aloud-plan.md` but **not built**.
+2. Ask the owner what is in scope. This story was built as **pictures, words and movement only**. The wider feature (reading aloud, recording, AI feedback) is planned in `docs/stories/read-aloud-plan.md` but **not built**.
 
 ## Files
 
@@ -20,11 +20,11 @@ The story (id 1A2, level "Just starting") is finished as a stand-alone trial pag
 | `trials/storybook/story.js` | all the words, `STORY={title,pages:[{art,lines:[[romanised,Thai,English]]}]}` |
 | `trials/storybook/art/*.webp` | the pictures, about 3.7 MB in all. `*-line.webp` are outlines used for the sketch-in |
 | `trials/storybook/art/seeds.js` | the order in which each outlined picture paints itself (made by `cut.py`) |
-| `docs/story-briefs.md` | the brief (search `1A2 |`) and the writing rules (`META`) |
-| `docs/story-register.md` | the style and devices used, so later stories differ |
+| `docs/stories/story-briefs.md` | the brief (search `1A2 |`) and the writing rules (`META`) |
+| `docs/stories/story-register.md` | the style and devices used, so later stories differ |
 | `.claude/skills/new-storybook/` | how stories are made; read `lessons.md` before changing anything visual |
 
-Also in `trials/storybook/`, but **not part of the finished book**: `index.html`, `book.*`, `live.*`, `page*.js`, `mural.js`, `puppet.js`, `watercolour.js`, `cast.js`, `brush.js` (earlier experiments) and `transitions/` (demos for other stories: see [making-demos.md](making-demos.md)).
+Also in `trials/storybook/`, but **not part of the finished book**: `index.html`, `book.*`, `live.*`, `page*.js`, `mural.js`, `puppet.js`, `watercolour.js`, `cast.js`, `brush.js` (earlier experiments) and `transitions/` (demos for other stories: see [making-demos.md](../guides/making-demos.md)).
 
 To run the trial, serve the `trials/storybook` folder over a local web server and open `play.html`. The owner's private copy is at https://claude.ai/artifact/Dmq6hczigh9DoWPN1NYPdH. It predates the two spelling fixes below.
 
@@ -98,5 +98,5 @@ Made with Google's `gemini-3-pro-image` (the stilt house with `gemini-3.1-flash-
 
 - Add tests as CONTRIBUTING.md describes, including opening, leaving part-way and reopening. Run `./build.sh`.
 - Words with a meaning: run `node tests/rom.js` and `node tests/gl.js` once the lines are in the app.
-- Grammar: the story uses patterns (ไหม, ไม่, สิ, ลอง). Check `docs/grammar-checklist.md` and tell the owner what changed or that nothing needed to.
+- Grammar: the story uses patterns (ไหม, ไม่, สิ, ลอง). Check `docs/learning/grammar-checklist.md` and tell the owner what changed or that nothing needed to.
 - If you save anything new (such as which page was reached), follow the saved-progress and privacy rules.

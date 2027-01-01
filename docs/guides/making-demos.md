@@ -2,7 +2,7 @@
 
 A demo is a small stand-alone page for trying out an idea (a page transition, an animation, an art style, a new look for a place) before it goes into the game. This page only says where things are. The linked files hold the method.
 
-**In a hurry?** For a storybook transition, read [wonder.md](../.claude/skills/new-storybook/wonder.md), then open [`trials/storybook/transitions/`](../trials/storybook/transitions/).
+**In a hurry?** For a storybook transition, read [wonder.md](../../.claude/skills/new-storybook/wonder.md), then open [`trials/storybook/transitions/`](../../trials/storybook/transitions/).
 
 ## Storybook transitions
 
@@ -10,7 +10,7 @@ The six demos the owner called "stunningly beautiful": lamps out, lifted shell, 
 
 | To find | Look in |
 |---|---|
-| The method, each of the six beat by beat, flashing limits, traps, a code skeleton | [`wonder.md`](../.claude/skills/new-storybook/wonder.md) |
+| The method, each of the six beat by beat, flashing limits, traps, a code skeleton | [`wonder.md`](../../.claude/skills/new-storybook/wonder.md) |
 | The six demos and the page that plays them (list `D`, near the end) | `trials/storybook/transitions/index.html` |
 | Drawing tools: light, paint, water, particles, camera (listed at the top of the file) | `trials/storybook/transitions/fx.js` |
 | Screenshot checker: stills at chosen moments, errors, drawing time | `trials/storybook/transitions/shots.js` |
@@ -20,13 +20,13 @@ The six demos the owner called "stunningly beautiful": lamps out, lifted shell, 
 
 | To find | Look in |
 |---|---|
-| Ideas not built yet: transitions, arrivals, small movement, taps | [`motion-catalogue.md`](../.claude/skills/new-storybook/motion-catalogue.md) |
-| What is already used or reserved for a story, so each feels different | [`story-register.md`](story-register.md) |
-| What happens in each story | [`story-briefs.md`](story-briefs.md) |
-| Art styles and their codes, in words | [`story-style-guide.md`](story-style-guide.md) |
-| What this owner liked and rejected | [`lessons.md`](../.claude/skills/new-storybook/lessons.md), [`motion.md`](../.claude/skills/new-storybook/motion.md) |
-| Ready-made pictures, and the rule to declare any reuse | [`story-assets/README.md`](../story-assets/README.md) |
-| Making new pictures (costs money: agree it first) | [`pictures.md`](../.claude/skills/new-storybook/pictures.md) |
+| Ideas not built yet: transitions, arrivals, small movement, taps | [`motion-catalogue.md`](../../.claude/skills/new-storybook/motion-catalogue.md) |
+| What is already used or reserved for a story, so each feels different | [`story-register.md`](../stories/story-register.md) |
+| What happens in each story | [`story-briefs.md`](../stories/story-briefs.md) |
+| Art styles and their codes, in words | [`story-style-guide.md`](../stories/story-style-guide.md) |
+| What this owner liked and rejected | [`lessons.md`](../../.claude/skills/new-storybook/lessons.md), [`motion.md`](../../.claude/skills/new-storybook/motion.md) |
+| Ready-made pictures, and the rule to declare any reuse | [`story-assets/README.md`](../../story-assets/README.md) |
+| Making new pictures (costs money: agree it first) | [`pictures.md`](../../.claude/skills/new-storybook/pictures.md) |
 
 ## Earlier storybook trials
 
@@ -39,7 +39,7 @@ All in `trials/storybook/`. Useful as examples.
 | `book.html` | An earlier book drawn entirely in code | `book.js`, `pages.js`, `story.js`, `brush.js`, `cast.js`, `watercolour.js`, `mural.js`, `puppet.js` |
 | `index.html` | One scene in three styles: watercolour, temple mural, shadow puppet | `page.js`, `brush.js`, `cast.js`, `watercolour.js`, `mural.js`, `puppet.js` |
 
-`play.html` is the trial. The version in the game is separate: see [storybook-in-the-app.md](storybook-in-the-app.md).
+`play.html` is the trial. The version in the game is separate: see [storybook-in-the-app.md](../stories/storybook-in-the-app.md).
 
 ## Demos of places in the game
 

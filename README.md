@@ -11,7 +11,7 @@ Yak Rian (อยากเรียน, “want to learn”) is a game for learni
 | `scenes/` | The four area pictures (Around Bangkok, My home, Out in the village, Upcountry): what is in each, and what draws and moves it. `build.sh` joins them into `game/areas.js` |
 | `trials/` | Trial versions of bigger ideas, separate from the game |
 | `art/` | The scripts and word list that generate the pictures and the generated files listed below |
-| `docs/` | [The to-do list](docs/to-do.md): what’s agreed but not built yet. [The grammar checklist](docs/grammar-checklist.md): which points of Thai grammar the game teaches so far, and where. [Making demos](docs/making-demos.md): where to find everything for building a trial animation or look. [Draft answers for the app stores](docs/store-privacy-answers.md) |
+| `docs/` | [An index of everything here](docs/README.md). [The to-do list](docs/to-do.md): what’s agreed but not built yet. [The grammar checklist](docs/learning/grammar-checklist.md): which points of Thai grammar the game teaches so far, and where. [Making demos](docs/guides/making-demos.md): where to find everything for building a trial animation or look. [Draft answers for the app stores](docs/app-store/store-privacy-answers.md) |
 | `store/` | For the App Store and Google Play: the privacy policy as a page to put on a website, and an example of the details to fill in |
 | `tests/` | Automatic play-throughs on phone and laptop sizes |
 | `tools/` | Short scripts for combining and checking changes, and `lesson-audio.py`, which plans the say-it-first lessons and turns recorded lines into sound files |

@@ -69,7 +69,7 @@ Nine are in the game. The numbers are places in the teaching order.
   - Which come first? The suggestion is 4, 7, 10 and 11.
   - Is *koei* the spelling to keep? The game already uses it.
   - Can quests teach bag, hat and room, which don’t sound like English?
-- These are named as the plan for 12 of the 184 unfinished topics in the [grammar checklist](grammar-checklist.md). For the rest, see [Grammar to include eventually](#grammar-to-include-eventually).
+- These are named as the plan for 12 of the 184 unfinished topics in the [grammar checklist](learning/grammar-checklist.md). For the rest, see [Grammar to include eventually](#grammar-to-include-eventually).
 
 ### 4. Your own business
 
@@ -102,7 +102,7 @@ More things near and far in the home page and the four area pictures, so they fe
 
 The shelf shows 29 stories. Only “Little buffalo looks for Mum” can be opened; the rest say “Coming soon”.
 
-- **Decided:** each new story gets tap-to-translate, faces for its speakers, how each word sounds, a warm-up that doesn’t give the story away, and tags for the filter. The [guide](storybook-in-the-app.md) says how.
+- **Decided:** each new story gets tap-to-translate, faces for its speakers, how each word sounds, a warm-up that doesn’t give the story away, and tags for the filter. The [guide](stories/storybook-in-the-app.md) says how.
 - **Do first:** before a second story, move the buffalo story’s page staging out of the shared player, so each story has its own.
 - **Not built yet, for stories that need it:** overlapped faces for characters speaking together, a faded face for a thought, and narration and speech on the same row.
 
@@ -118,7 +118,7 @@ The game marks the holidays people in Thailand celebrate with a special event, a
 
 ## Grammar to include eventually
 
-The [grammar checklist](grammar-checklist.md) is a separate list, and its items aren’t copied here. It takes every topic in the contents of *Thai Reference Grammar* and says whether the game teaches it, where, and what’s missing. Anything marked “partly” or “not yet” there is something to include eventually.
+The [grammar checklist](learning/grammar-checklist.md) is a separate list, and its items aren’t copied here. It takes every topic in the contents of *Thai Reference Grammar* and says whether the game teaches it, where, and what’s missing. Anything marked “partly” or “not yet” there is something to include eventually.
 
 - **Where it stands (1 January 2027):** 61 topics covered, 160 partly and 24 not yet. Of the 184 unfinished, 172 have no quest planned.
 - **How to use it:** look there when choosing what a new quest, pattern or lesson should teach. The chapters follow the book, so the order isn’t a teaching order.
@@ -166,7 +166,7 @@ Suggested in a chat about the phone app, and not agreed unless it says so.
 ## Small loose ends
 
 - **Real voices:** the game can record and use them, but there are no recordings yet. It needs three to five Thai speakers, about 30 lines each. Recordings stay out of this public repository.
-- **The trial lesson’s computer voice:** its tones are often wrong. The [feature handover](handover-features.md) compares replacements.
+- **The trial lesson’s computer voice:** its tones are often wrong. The [feature handover](handovers/handover-features.md) compares replacements.
 - **Faces that react:** 23 people have them. Everyone else keeps one expression.
 - **The sun in outdoor places:** on a phone it slides sideways with the picture in places like the farm and market, because it’s painted in. Fixing it means repainting those pictures.
 - **English in the pictures:** a few signs still have English on them, such as “Tickets” at the BTS station.
@@ -195,7 +195,7 @@ These can’t be done by Claude.
 
 Not checked in detail here.
 
-- **Read-aloud storybooks:** for what’s left, see [item 7](#7-more-stories-on-the-tales-tab), the [plan](read-aloud-plan.md), the [story briefs](story-briefs.md) and the [register of finished stories](story-register.md).
+- **Read-aloud storybooks:** for what’s left, see [item 7](#7-more-stories-on-the-tales-tab), the [plan](stories/read-aloud-plan.md), the [story briefs](stories/story-briefs.md) and the [register of finished stories](stories/story-register.md).
 
 ## Keeping this list useful
 

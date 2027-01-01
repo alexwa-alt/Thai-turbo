@@ -10,7 +10,7 @@ A transition is a short scene with a feeling in it, not a change of picture. Aim
 
 ## Just a transition demo?
 
-If asked only for a transition or animation demo, not a story: skip the story stages and owner approvals in SKILL.md, spend nothing on pictures, and follow this file. Read the brief and check `docs/story-register.md` so the idea is new. Build a page beside a copy of `fx.js`, look at it, then deliver it privately.
+If asked only for a transition or animation demo, not a story: skip the story stages and owner approvals in SKILL.md, spend nothing on pictures, and follow this file. Read the brief and check `docs/stories/story-register.md` so the idea is new. Build a page beside a copy of `fx.js`, look at it, then deliver it privately.
 
 ## When the art style says "flat"
 

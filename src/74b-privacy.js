@@ -1,6 +1,6 @@
 /* ---------- the privacy policy, as facts about what the code does ---------- */
 // The same words are shown in the game and written to a page of their own (tools/privacy.js), so there is only one copy to keep true.
-// Change it whenever something new is saved, sent or recorded, and docs/store-privacy-answers.md with it.
+// Change it whenever something new is saved, sent or recorded, and docs/app-store/store-privacy-answers.md with it.
 // app: the version for the App Store and Google Play. o: OWNER from src/01a-services.js. Each part is [heading, paragraph or [list], ...]. Plain words only: everything is escaped when shown.
 const POLICY=(app,o)=>app?[
  ['The short version',['Your progress stays on your phone. There is no account and no sign-in.','Some parts of the app use AI. What you write in them is sent away, but only after you agree.','There are no adverts, and nothing counts or follows what you do.','You can delete everything on your phone from the Menu.']],

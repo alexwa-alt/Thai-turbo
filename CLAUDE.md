@@ -1,6 +1,7 @@
 # Working on Yak Rian
 
 - Read `CONTRIBUTING.md` before changing the game.
-- **Grammar checklist:** every time the grammar a player learns changes (for example, a new Grammar Quest), check `docs/grammar-checklist.md` and update it in the same commit. Tell the user what changed in it, or that nothing needed to. This is the user's standing request.
+- **Documents:** before adding, moving or renaming anything in `docs/`, read `docs/README.md`. It says where each document goes, and its table must be updated in the same commit.
+- **Grammar checklist:** every time the grammar a player learns changes (for example, a new Grammar Quest), check `docs/learning/grammar-checklist.md` and update it in the same commit. Tell the user what changed in it, or that nothing needed to. This is the user's standing request.
 - **Packaging with Expo:** when work on packaging the app with Expo properly starts, remind the user to complete `store/details.json` (copy `store/details.example.json`). Until then, don't mention it, and leave store, legal and regulatory matters out of reports and suggestions: the app isn't going near a public app store yet. This is the user's standing request.
 - **To-do list:** `docs/to-do.md` lists ideas and promises that aren’t built yet. Whenever an idea comes up and isn’t acted on promptly, whoever suggested it, add it there automatically and push it to `main`, without asking. Say whether the user agreed to it or it was only suggested, and mention in your reply that you added it. Keep out anything personal, because the repository is public. Take an item out in the same commit that finishes it. Adding an idea is not permission to build it. This is the user’s standing request.
