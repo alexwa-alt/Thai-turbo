@@ -84,12 +84,12 @@ The farm story has the same kind of steps, in `QUESTS` in `game/quests.js`. It h
 MORE.loops.gifts={batch:'short',short:1,who:'…',place:'…',can:'…',why:'…',words:[[…],[…],[…]],reply:[…]};
 ```
 
-- `can`, `why`, `who`, `place` and `words` are needed. `reply` is worth having: the learner says it at the end. `how` (a picture for each word) is optional.
+- `can`, `why`, `who`, `place` and `words` are needed. `reply` is worth having: the learner says it at the end. `how` is optional: an example for a word (`{say:L(…)}`), shown to somebody who didn’t know it. Put the older words you’re bringing back there and in the two questions.
 - The first button is always “Talk to …”. “Learn the words first” is under it.
 - Afterwards it offers “Learn what was missing”: each word the player hasn’t met is asked first, and taught only if they don’t know it. If nothing was missing, it goes straight to “You can now …”.
 - At levels 1 and 2 the talk is the usual two-question one, so `MORE.begin` and `MORE.easy` still matter.
 
-The mechanism is in `src/61h-short-lessons.js`, and `tests/essentials.js` plays a made-up short lesson at levels 1, 2 and 4. No real one exists yet.
+The mechanism is in `src/61h-short-lessons.js`, and `tests/essentials.js` plays a made-up short lesson at levels 1, 2 and 4. All 19 real ones are in `data/new-lessons-short-town.js`, `-home.js` and `-away.js`.
 
 ## Activities and hand actions
 

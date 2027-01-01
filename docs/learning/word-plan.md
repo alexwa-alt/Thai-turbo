@@ -90,16 +90,16 @@ Suggestions only, and not checked by a Thai speaker.
 | 47 | f_lunch | The fourth helping | กับข้าว gàb-kâaw · ตัก dtàg · ฝีมือ fěe-mue · ชม chom · อิ่ม ìm | น้ำพริก nám-príg · ปลาร้า bplaa-ráa · เกลี้ยง glîang · ช้อนกลาง chóhn-glaang | ถอด tòhd · เคารพ kao-rób · ก้ม gôm · นิดหน่อย níd-nòi · ฉลอง chà-lǒhng · สูตร sùud | ห่อ hòh · บ้าน bâan · อร่อย à-ròi · หวาน wǎan |
 | 48 | f_album | The photo album | หลาน lǎan · จริงจัง jing-jang · อนาคต à-naa-kód · รู้ rúu · น่ารัก nâa-rág | ตอนเด็ก dtohn-dèg · ขี้อาย kêe-aai · แซว saew · ความลับ kwaam-láb · เปลี่ยนเรื่อง bplìan-rûeang · โสด sòhd | กับข้าว gàb-kâaw · ตัก dtàg · ฝีมือ fěe-mue · ชม chom · ถอด tòhd · ก้ม gôm | เงิน ngoen · ก่อน gòhn |
 | 49 | f_fan | Hold this | หมุน mǔn · ภูมิใจ puum-jai · คราวหน้า kraao-nâa | ใบพัด bai-pád · สนิม sà-nǐm | หลาน lǎan · จริงจัง jing-jang · อนาคต à-naa-kód · รู้ rúu · ชม chom · เคารพ kao-rób | ซ่อม sôhm · ซ้อม sóhm |
-| 50 | bts | Getting across town | แน่น nâen |  | หมุน mǔn · ภูมิใจ puum-jai · อนาคต à-naa-kód · น่ารัก nâa-rág · บรรยากาศ ban-yaa-gàad · ตรง dtrong |  |
-| 51 | salon | A haircut, not a disaster |  | ตัดผม dtàd-phǒm · เล็ม lem | แน่น nâen · คราวหน้า kraao-nâa · จริงจัง jing-jang · ตัก dtàg · พร้อม próhm · เอกสาร àyg-gà-sǎan | สั้น sân · ตัด dtàd |
-| 52 | pharm | Something for my stomach | หัว hǔa |  | แน่น nâen · ภูมิใจ puum-jai · หลาน lǎan · กับข้าว gàb-kâaw · เจ็บ jèb · ติดต่อ dtìd-dtòh | แพ้ páe · ปวด bpùad · ท้อง tóhng · ยา yaa |
-| 53 | hospital | A fall on the stairs | ประกัน bprà-gan · โรงพยาบาล rohng-pá-yaa-baan · แขน kǎen · ขา kǎa | นัดหมอ nád-mǒh · เอกซเรย์ èg-sá-ray · ใบสั่งยา bai-sàng-yaa | หัว hǔa · หมุน mǔn · คราวหน้า kraao-nâa · น่ารัก nâa-rág · พูด pûud · บริการ boh-rí-gaan | เจ็บ jèb |
-| 54 | bank | Opening an account | บัญชี ban-chee · โอน ohn · ค่าธรรมเนียม kâa-tam-niam | ใบสมัคร bai-sà-màg · บัตรคิว bàd-kiw | ประกัน bprà-gan · โรงพยาบาล rohng-pá-yaa-baan · แขน kǎen · ขา kǎa · สาขา sǎa-kǎa · พนักงาน pá-nág-ngaan |  |
-| 55 | gym | First day at the gym | ออกกำลังกาย òhg-gam-lang-gaai · กล้ามเนื้อ glâam-núea · ยืด yûed | ลู่วิ่ง lûu-wîng · ดัมเบล dam-ben | บัญชี ban-chee · โอน ohn · ค่าธรรมเนียม kâa-tam-niam · ประกัน bprà-gan · แขน kǎen · กฎ gòd |  |
-| 56 | massage | Not so hard! | นวด nûad · ไหล่ lài · เบา bao · แรง raeng · หลัง lǎng | เมื่อย mûeay · ลูกประคบ lûug-bprà-kób | ออกกำลังกาย òhg-gam-lang-gaai · กล้ามเนื้อ glâam-núea · ยืด yûed · บัญชี ban-chee · โรงพยาบาล rohng-pá-yaa-baan · หัว hǔa |  |
-| 57 | immig | One more document |  | ต่อวีซ่า dtòh-wee-sâa · ใบอนุญาตทำงาน bai-à-nú-yâad-tam-ngaan | นวด nûad · ไหล่ lài · เบา bao · แรง raeng · พร้อม próhm · ยื่น yûen | เซ็น sen |
+| 50 | bts | Getting across town | แน่น nâen |  | พูด pûud · บริการ boh-rí-gaan · พนักงาน pá-nág-ngaan · ลง long |  |
+| 51 | salon | A haircut, not a disaster |  | ตัดผม dtàd-phǒm · เล็ม lem | ตรง dtrong · คราวหน้า kraao-nâa · พร้อม próhm | สั้น sân · ตัด dtàd |
+| 52 | pharm | Something for my stomach | หัว hǔa |  |  | แพ้ páe · ปวด bpùad · ท้อง tóhng · ยา yaa |
+| 53 | hospital | A fall on the stairs | ประกัน bprà-gan · โรงพยาบาล rohng-pá-yaa-baan · แขน kǎen · ขา kǎa | นัดหมอ nád-mǒh · เอกซเรย์ èg-sá-ray · ใบสั่งยา bai-sàng-yaa | หมุน mǔn · หัว hǔa · บันได ban-dai | เจ็บ jèb |
+| 54 | bank | Opening an account | บัญชี ban-chee · โอน ohn · ค่าธรรมเนียม kâa-tam-niam | ใบสมัคร bai-sà-màg · บัตรคิว bàd-kiw | อนาคต à-naa-kód · ประกัน bprà-gan · โรงพยาบาล rohng-pá-yaa-baan · สาขา sǎa-kǎa |  |
+| 55 | gym | First day at the gym | ออกกำลังกาย òhg-gam-lang-gaai · กล้ามเนื้อ glâam-núea · ยืด yûed | ลู่วิ่ง lûu-wîng · ดัมเบล dam-ben | หมุน mǔn · ภูมิใจ puum-jai · จริงจัง jing-jang · แขน kǎen · บัญชี ban-chee · โอน ohn · ค่าธรรมเนียม kâa-tam-niam · กฎ gòd |  |
+| 56 | massage | Not so hard! | นวด nûad · ไหล่ lài · เบา bao · แรง raeng · หลัง lǎng | เมื่อย mûeay · ลูกประคบ lûug-bprà-kób | แน่น nâen · เจ็บ jèb · หัว hǔa · แขน kǎen · ขา kǎa · ออกกำลังกาย òhg-gam-lang-gaai · กล้ามเนื้อ glâam-núea · ยืด yûed |  |
+| 57 | immig | One more document |  | ต่อวีซ่า dtòh-wee-sâa · ใบอนุญาตทำงาน bai-à-nú-yâad-tam-ngaan | พร้อม próhm · เอกสาร àyg-gà-sǎan · ติดต่อ dtìd-dtòh · ค่าธรรมเนียม kâa-tam-niam · ยื่น yûen | เซ็น sen |
 | 58 | mango | Mangoes for Auntie | สุก sùg · ดิบ dìb · กี่ gèe | ตะกร้า dtà-grâa · ชั่ง châng | นวด nûad · ไหล่ lài · เบา bao · ออกกำลังกาย òhg-gam-lang-gaai · อิ่ม ìm · กลิ่น glìn | แพง paeng |
-| 59 | bpui | Haggle over fertiliser | คุ้ม kúm · เมล็ด má-léd | ปุ๋ย bpǔi | สุก sùg · ดิบ dìb · กี่ gèe · แรง raeng · แอบ àeb · ตัวอย่าง dtua-yàang | ถุง tǔng · เล็ก lég |
+| 59 | bpui | Haggle over fertiliser | คุ้ม kúm · เมล็ด má-léd | ปุ๋ย bpǔi | แรง raeng · กี่ gèe · ตัวอย่าง dtua-yàang | ถุง tǔng · เล็ก lég |
 | 60 | kwaai | The buffalo and the fence | รั้ว rúa | พัง pang | คุ้ม kúm · เมล็ด má-léd · ดิบ dìb · กี่ gèe | ควาย kwaai |
 | 61 | shop | Shopping for the soup | พริก príg · กำ gam · แถม tǎem · เหมา mǎo · ด้วย dûay |  | รั้ว rúa · คุ้ม kúm · เมล็ด má-léd · สุก sùg · โอน ohn · ลูกค้า lûug-káa |  |
 | 62 | soup | Something is wrong with the soup | พอ poh |  | พริก príg · กำ gam · แถม tǎem · เหมา mǎo · รสชาติ ród-châad · เจ้าของ jâo-kǒhng |  |
@@ -108,16 +108,16 @@ Suggestions only, and not checked by a Thai speaker.
 | 65 | plan | Plan the temple fair | เวที way-tee · ขบวน kà-buan · หน้า nâa | แขวน kwǎen · โคมไฟ kohm-fai · กลอง glohng | ยก yóg · หนัก nàg · ดับ dàb · เปลี่ยน bplìan · ไหว้ wâi · ใกล้ glâi | ก่อน gòhn · หลัง lǎng |
 | 66 | storm | Before the storm | ยืม yuem · ฝน fǒn · ตก dtòg | พายุ paa-yú · เก็บเกี่ยว gèb-gìaw | เวที way-tee · ขบวน kà-buan · หน้า nâa · ยก yóg · รั้ว rúa |  |
 | 67 | fair | The night of the fair | ทำบุญ tam-bun · บริจาค boh-rí-jàag |  | ยืม yuem · ฝน fǒn · ตก dtòg · เวที way-tee · ขบวน kà-buan · หน้า nâa · คบ kób |  |
-| 68 | hbath | The plumber is here | ตัน dtan · ห้องน้ำ hôhng-náam · พรุ่งนี้ prûng-née · ห้องครัว hôhng-krua | ก๊อกน้ำ góhg-náam · หยด yòd · เครื่องทำน้ำอุ่น krûeang-tam-nám-ùn | ทำบุญ tam-bun · บริจาค boh-rí-jàag · ยืม yuem · ฝน fǒn · ด้วย dûay · ฝุ่น fùn |  |
-| 69 | hkitchen | Cooking together | ผัด pàd · ล้างจาน láang-jaan · หิว hǐu · ผัก pàg | ตู้เย็น dtûu-yen · หั่น hàn · ชิม chim | ตัน dtan · ห้องน้ำ hôhng-náam · พรุ่งนี้ prûng-née · ห้องครัว hôhng-krua · เกลือ gluea · ผนัง pà-nǎng |  |
-| 70 | hliving | A friend comes round | ดู duu · หนัง nǎng | นั่งเล่น nâng-lên · พัดลม pád-lom | ล้างจาน láang-jaan · หิว hǐu · ผัก pàg · ห้องน้ำ hôhng-náam · ผู้ใหญ่ pûu-yài · มารยาท maa-rá-yâad | ร้อน róhn |
-| 71 | hlaundry | Sorting the laundry | รีด rêed · เปื้อน bpûean · กางเกง gaang-gayng | พับ páb | ดู duu · หนัง nǎng · ล้างจาน láang-jaan · ตัน dtan · หนัก nàg · ฝุ่น fùn |  |
-| 72 | vans | A seat by the window | ทะเล tá-lay · วันเสาร์ wan-sǎo · วันอาทิตย์ wan-aa-tíd | ตารางเวลา dtaa-raang-way-laa · ต่อรถ dtòh-ród | รีด rêed · เปื้อน bpûean · ผัก pàg · บริจาค boh-rí-jàag · เหมา mǎo · ขึ้น kûen | ภูเขา puu-kǎo |
-| 73 | gifts | Something to take home |  | ของฝาก kǒhng-fàag | ทะเล tá-lay · กางเกง gaang-gayng · ผัด pàd · หิว hǐu · ค่าธรรมเนียม kâa-tam-niam · ลง long |  |
-| 74 | roadside | A noise from the engine | สัญญาณ sǎn-yaan · น้ำมัน nám-man | น้ำมันเครื่อง nám-man-krûeang | ทะเล tá-lay · เปื้อน bpûean · หนัง nǎng · พรุ่งนี้ prûng-née · ด้วย dûay | เสีย sǐa |
-| 75 | waterfall | The way to the waterfall | ป้าย bpâai · ทาง taang |  | สัญญาณ sǎn-yaan · น้ำมัน nám-man · ดู duu · ห้องครัว hôhng-krua · ตก dtòg | รู้ rúu |
-| 76 | guest | A room with a view | คืน kuen | วิว wiw | ป้าย bpâai · ทาง taang · น้ำมัน nám-man · รีด rêed · บันได ban-dai · ลง long |  |
-| 77 | stars | Too many stars to sleep | ชา chaa | ไฟฉาย fai-chǎai · กาน้ำ gaa-náam | คืน kuen · ทาง taang · วันเสาร์ wan-sǎo · ทำบุญ tam-bun · กฎ gòd · ใจดี jai-dee | ร้อน róhn · หนาว nǎao |
+| 68 | hbath | The plumber is here | ตัน dtan · ห้องน้ำ hôhng-náam · พรุ่งนี้ prûng-née · ห้องครัว hôhng-krua | ก๊อกน้ำ góhg-náam · หยด yòd · เครื่องทำน้ำอุ่น krûeang-tam-nám-ùn | บัญชี ban-chee · โอน ohn · ด้วย dûay |  |
+| 69 | hkitchen | Cooking together | ผัด pàd · ล้างจาน láang-jaan · หิว hǐu · ผัก pàg | ตู้เย็น dtûu-yen · หั่น hàn · ชิม chim | ตัก dtàg · กับข้าว gàb-kâaw · สุก sùg · ดิบ dìb · แอบ àeb · ตัน dtan · ห้องครัว hôhng-krua · เกลือ gluea |  |
+| 70 | hliving | A friend comes round | ดู duu · หนัง nǎng | นั่งเล่น nâng-lên · พัดลม pád-lom | น่ารัก nâa-rág · เบา bao · ห้องน้ำ hôhng-náam · ผนัง pà-nǎng · ล้างจาน láang-jaan · หิว hǐu · ผัก pàg · ผัด pàd | ร้อน róhn |
+| 71 | hlaundry | Sorting the laundry | รีด rêed · เปื้อน bpûean · กางเกง gaang-gayng | พับ páb | นวด nûad · ไหล่ lài · บริจาค boh-rí-jàag · ด้วย dûay · ฝุ่น fùn · พรุ่งนี้ prûng-née · ห้องครัว hôhng-krua · ล้างจาน láang-jaan · หนัง nǎng |  |
+| 72 | vans | A seat by the window | ทะเล tá-lay · วันเสาร์ wan-sǎo · วันอาทิตย์ wan-aa-tíd | ตารางเวลา dtaa-raang-way-laa · ต่อรถ dtòh-ród | แน่น nâen · โรงพยาบาล rohng-pá-yaa-baan · ทำบุญ tam-bun · ห้องน้ำ hôhng-náam · พรุ่งนี้ prûng-née · ผู้ใหญ่ pûu-yài · เหมา mǎo · ขึ้น kûen | ภูเขา puu-kǎo |
+| 73 | gifts | Something to take home |  | ของฝาก kǒhng-fàag | ภูมิใจ puum-jai · น่ารัก nâa-rág · แน่น nâen · หลาน lǎan · หิว hǐu · ผัก pàg · หนัก nàg · รีด rêed · ทะเล tá-lay · กางเกง gaang-gayng |  |
+| 74 | roadside | A noise from the engine | สัญญาณ sǎn-yaan · น้ำมัน nám-man | น้ำมันเครื่อง nám-man-krûeang | ประกัน bprà-gan · ยืม yuem · ฝุ่น fùn · ตัน dtan · ดู duu · เปื้อน bpûean | เสีย sǐa |
+| 75 | waterfall | The way to the waterfall | ป้าย bpâai · ทาง taang |  | คราวหน้า kraao-nâa · ฝน fǒn · ดู duu · เปื้อน bpûean · ลง long · สัญญาณ sǎn-yaan · น้ำมัน nám-man · ตก dtòg | รู้ rúu |
+| 76 | guest | A room with a view | คืน kuen | วิว wiw | บรรยากาศ ban-yaa-gàad · กฎ gòd · มารยาท maa-rá-yâad · ดู duu · หนัง nǎng · รีด rêed · ป้าย bpâai · ทาง taang · วันเสาร์ wan-sǎo |  |
+| 77 | stars | Too many stars to sleep | ชา chaa | ไฟฉาย fai-chǎai · กาน้ำ gaa-náam | แรง raeng · ทำบุญ tam-bun · บริจาค boh-rí-jàag · ด้วย dûay · ทะเล tá-lay · น้ำมัน nám-man · ทาง taang · คืน kuen · ใจดี jai-dee | ร้อน róhn · หนาว nǎao |
 | 78 | cafe_step | Two teas on the step | เหนื่อย nùeay |  | ชา chaa · ป้าย bpâai · วันเสาร์ wan-sǎo · วันอาทิตย์ wan-aa-tíd · ตกลง dtòg-long · ลงทุน long-tun | นิดหน่อย níd-nòi |
 | 79 | cafe_bag | A small bag for home |  |  | เหนื่อย nùeay · คืน kuen · กางเกง gaang-gayng · ผัด pàd · แนะนำ náe-nam · จริงๆ jing-jing | ถุง tǔng · เล็ก lég |
 | 80 | f_sunday | Just passing |  |  | เหนื่อย nùeay · ชา chaa · สัญญาณ sǎn-yaan · วันอาทิตย์ wan-aa-tíd · ฝีมือ fěe-mue · อิ่ม ìm |  |
