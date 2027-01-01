@@ -262,7 +262,25 @@ Pattern grows through clouds, water and leaves; colour carries the feeling.
 
 Angular card puppets pinned together on a shallow, crowded stage, in aged earth colours.
 
-No story in the brief uses this look yet, and there are no reference pictures. The wording comes from the owner’s specification of 1 January 2027. The specification doesn’t say where the people are from, so put South-East Asian features and clothes in the scene description if you want them.
+No story in the brief uses this look yet. The feature wording comes from the owner’s specification, and the pictures were supplied by the owner on 1 January 2027. They show it with Thai dress, headdresses, temples and gold patterned cloth, which the whole style T does not ask for: name these in the scene description, or also tick a picture code.
+
+#### Reference pictures
+
+- `T-a` The prince faces the ogre.
+  - **Shows:** A prince with a sword and three companions on the left, facing a huge ogre lunging from the right, a temple and a round moon behind.
+  - **Look:** Wide, almost flat confrontation: a row of small profile figures on the left and one giant figure filling the right, leaning in across a dark gap. Very dark, low-contrast ground of olive-black and umber torn-paper shapes, one pale parchment sky panel with a round paper moon. Figures in pale buff card with gilded patterned collars and cloth, brass pins at every joint. Worn, scratched, grainy surface; shallow relief with faint shadows.
+- `T-b` Flute and giantess by the sea.
+  - **Shows:** A young man playing a flute on a rock and a green ogress resting their chin on their hands in the waves.
+  - **Look:** Two large figures facing each other across the frame, one small and one huge, with the sea between. Layered scroll-shaped card waves in slate blue and cream, a red-sailed junk and a big gold paper moon in a pale sky. Strong raised relief with clear cast shadows, warm light; pale buff and moss green figures, rust cloth, brass pins.
+- `T-c` Winged maiden and prince in the forest.
+  - **Shows:** A winged, bird-tailed maiden and a prince holding hands, with deer and a pavilion among trees.
+  - **Look:** Quiet two-figure profile composition meeting at the hands in the centre. Deep indigo-black night with rounded layered treetops, small gold moon. Scales, feathers and flame-shaped tail built from many small overlapping card pieces; gilded headdresses; soft warm light and distinct shadows.
+- `T-d` Monkey warrior fights the ogre.
+  - **Shows:** A white monkey with a dagger leaping at a green ogre with a club, temple spires and tiny silhouette soldiers behind.
+  - **Look:** Crowded action on strong diagonals: crossed limbs and weapons fill the frame. Cream swirl-patterned monkey against a large moss-green ogre; behind them flat black silhouette soldiers, spires and a wall in muted red and ochre. Raised pieces, brass pins, heavy gold patterned collars.
+- `T-e` Mermaid-child offers a shell.
+  - **Shows:** A kneeling woman on a rock reaching to a mermaid child who holds up a shell, with a junk and temple skyline beyond.
+  - **Look:** Gentle low composition: the two figures make a shallow arc with the shell near the centre and much open sea and sky. Rows of layered card waves with curled crests, slate blue and grey; parchment sky, large gold moon, dark spire silhouettes on a headland. Calm, warm, clearly dimensional.
 
 #### Surface and paint
 
