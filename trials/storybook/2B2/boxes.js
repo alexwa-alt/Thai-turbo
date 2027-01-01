@@ -11,7 +11,7 @@ const Boxes=(()=>{
  function end(a){a.step(1);a.done&&a.done();running.splice(running.indexOf(a),1)}
  /* a copy of the box as it looks now, for pieces of it to move on their own */
  function copy(){const w=el(),c=w.cloneNode(true);c.removeAttribute('aria-live');c.setAttribute('aria-hidden','true');c.classList.add('ghost');
-  c.querySelector('canvas').getContext('2d').drawImage(w.querySelector('canvas'),0,0);c.style.cssText='';document.body.insertBefore(c,document.getElementById('end'));return c}
+  c.querySelector('canvas').getContext('2d').drawImage(w.querySelector('canvas'),0,0);c.style.cssText=w.dataset.fit||'';document.body.insertBefore(c,document.getElementById('end'));return c}
  function prop(name,w){const i=new Image();i.src=ART[name].src;i.alt='';i.className='ghost';i.style.cssText=`position:fixed;left:0;top:0;width:${w}px;filter:drop-shadow(3px 5px 5px #0008)`;document.body.insertBefore(i,document.getElementById('end'));return i}
  const place=(i,x,y,turn=0,s=1)=>{i.style.translate=`${x-i.offsetWidth/2}px ${y-i.offsetHeight/2}px`;i.style.rotate=turn+'deg';i.style.scale=s};
  const strips=(edges)=>edges.slice(1).map((b,i)=>{const c=copy(),a=edges[i];c.style.clipPath=`inset(-20px ${i===edges.length-2?'-20px':(100-b*100)+'%'} -20px ${i?a*100+'%':'-20px'})`;return {c,a,b}});
@@ -56,7 +56,20 @@ const Boxes=(()=>{
    run(.6,p=>{[[g,-1],[h,1]].forEach(([e,d])=>{e.style.translate=`${d*50*p}px ${200*p*p}px`;e.style.rotate=d*26*p+'deg';e.style.opacity=1-cl(p*2-1)})},()=>{g.remove();h.remove()})},
  };
  let crystal=()=>null;
+ /* the clear part of each piece of art, as shares of its size: left, right, top, bottom */
+ const SAFE={ms:[.09,.09,.12,.12],paper:[.06,.06,.11,.11],scroll:[.11,.19,.17,.17],slab:[.1,.1,.2,.21]};
+ function fit(){const w=el();if(w.hidden)return;w.style.cssText='';const k=w.dataset.k;
+  if(k==='fan'){ /* the words must stay on the paper, above the ribs: widen the fan until they do */
+   for(let W=360;;W+=20){w.style.width=W+'px';w.style.height=Math.round(W*.55)+'px';
+    const text=['th','rom','en'].reduce((n,i)=>n+w.querySelector('#'+i).offsetHeight,0);if(text+24<=W*.55*.57||W>=440)break}}
+  else{const [l,r,t,b]=SAFE[k],max=parseFloat(getComputedStyle(w).maxWidth);
+   w.style.padding='0';w.style.minHeight='0';w.style.maxWidth=max*(1-l-r)+'px';
+   const cw=w.offsetWidth+2,ch=w.offsetHeight,W=cw/(1-l-r),H=Math.max(ch/(1-t-b),W/4.6),spare=(H*(1-t-b)-ch)/2;
+   Object.assign(w.style,{maxWidth:'none',width:W+'px',height:H+'px',padding:`${t*H+spare}px ${r*W}px ${b*H+spare}px ${l*W}px`})}
+  w.dataset.fit=w.style.cssText}
+ addEventListener('resize',fit);
  return {
+  fit,
   /* call before the text changes: sends the old box away. True when a new one should arrive */
   leave(next){if(next===key)return false;const w=el();
    for(const a of [...running])end(a);

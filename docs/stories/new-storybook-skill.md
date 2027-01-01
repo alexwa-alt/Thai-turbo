@@ -144,6 +144,8 @@ The cheap models on styles other than watercolour, blinks and walking frames mad
 - Dialogue boxes are objects, one per speaker, with their own way in and out (`trials/storybook/2B2/boxes.js`): the text stays real text and copies of the box do the moving. Give a fan or other odd shape its own layout.
 - A 2 by 3 sheet of blank paper objects on magenta made all the box art in one first-try request. Rice ages and frogs came first try on a 4 by 2 sheet.
 - A lightning moment in the medium's own materials (gold leaf on black lacquer) is drawn by rendering the scene without its sky to a spare canvas and tinting it.
+- Size each dialogue box from its words and the clear middle of its art (`SAFE` in `boxes.js`), and keep ornaments off that middle. Check all the boxes on one contact sheet.
+- A lightning moment wants one bright rise: gold outlines from a difference of the picture with a shifted copy, a bloom, rays, then moving bands of shine. Keep the resting gold darker than you think.
 - Leave out scenery that does no narrative work, such as a moon that appears for one scene only.
 - A held object lies across the fist at a right angle to the forearm, drawn behind the hand, with its butt showing below.
 - Check each character's gender before writing their lines (a male speaker says ผม phǒm), and check romanisation against SPELLING in `game/words.js`.

@@ -21,12 +21,9 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 #words.mid #th{font-size:21px}#words.mid #rom{font-size:14px}#words.mid #en{font-size:13px}
 #face{position:static;grid-column:1;grid-row:1/span 3;align-self:center;margin:0 10px 0 0;width:58px;height:58px;border-radius:50%;filter:drop-shadow(3px 4px 4px #0007)}
 /* each speaker's words arrive on their own paper object; the padding keeps the text on its pale middle */
-#words[data-k=ms]{padding:14px 40px;min-height:84px}
-#words[data-k=paper]{padding:14px 30px 14px 20px;min-height:88px}
-#words[data-k=scroll],#words.left[data-k=scroll],#words.right[data-k=scroll]{max-width:50vw}
-#words[data-k=scroll]{padding:18px 50px 20px 46px;min-height:100px}
-#words[data-k=slab]{padding:18px 36px 18px 30px;min-height:104px}
-#words[data-k=fan]{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:336px;height:184px;max-width:none;padding:15px 50px 0;text-shadow:0 0 4px #f6ecd0,0 0 7px #f6ecd0,0 0 10px #f6ecd0}
+#words.left[data-k=scroll],#words.right[data-k=scroll],#words[data-k=scroll]{max-width:58vw}
+#words[data-k=ms],#words.mid[data-k=ms],#words.side[data-k=ms]{max-width:min(520px,66vw)}
+#words[data-k=fan]{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;max-width:none;padding:30px 62px 0;text-shadow:0 0 4px #f6ecd0,0 0 7px #f6ecd0,0 0 10px #f6ecd0}
 #words[data-k=fan] #th{font-size:20px}#words[data-k=fan] #rom{font-size:14px;line-height:1.2}#words[data-k=fan] #en{font-size:12.5px;line-height:1.2}
 #words[data-k=fan] #face{order:9;width:48px;height:48px;margin:auto 0 4px}
 .ghost{pointer-events:none}

@@ -168,7 +168,7 @@ function words(){const l=PAGES[page].lines[line];const fresh=Boxes.leave(mode!==
  face(l.who);$('th').textContent=l.th;$('rom').textContent=l.rom;$('en').textContent=l.en;
  $('back').hidden=mode!=='book'||!!walk||(!page&&!line);$('next').hidden=mode!=='book'||!!walk;
  const end=page===PAGES.length-1&&line===PAGES[page].lines.length-1;$('next').textContent=end?'The end ▸':'Next ▸';
- if(fresh)Boxes.enter()}
+ Boxes.fit();if(fresh)Boxes.enter()}
 function speak(){const l=PAGES[page].lines[line];grownAt=T;(l.act||(()=>{}))();rainSound(mode==='book'?PAGES[page].rain||0:0);words()}
 function go(to){const dir=Math.sign(to.page-page);page=to.page;line=to.line;
  if(dir)calm();if(dir&&!still){walk={from:cam,to:PAGES[page].cam,t:0};words();rainSound(PAGES[page].rain||0)}else{cam=PAGES[page].cam;speak()}}
@@ -253,7 +253,7 @@ function village(x0,slope){layer(1);X.translate(x0,bobY);prop('banana',-30,710,4
   layer(1);X.translate(x0,bobY);prop('riceShort',-40,915,130);prop('riceTall',1110,915,230);prop('fence',130,915,110)}
 /* the paddy: each line of the rain page unfolds the rice one age further */
 let grownAt=0;
-const PADDY=[[60,792],[250,762],[445,806],[640,750],[990,772],[1150,828],[1345,896],[1520,876]],FRONT=[[-10,935],[320,925],[640,935],[930,925],[1210,935]];
+const PADDY=[[60,792],[250,762],[445,806],[640,750],[990,772],[1150,828],[1345,896],[1520,876]],FRONT=[[-10,935],[320,925],[1210,935],[1430,940]];
 const riceStage=()=>page>7?2:page<7?-1:walk?(walk.from<walk.to?-1:2):line;   // -1 bare, 0 sprouts, 1 green, 2 golden
 const AGES=[['rice0',92],['rice2',190],['rice3',225]];
 function clump(st,x,y,k){if(st<0)return;
@@ -272,11 +272,15 @@ function water(st){if(st<0)return;const p=still||page!==7?1:clamp(((st>0?9:T-gro
  for(const [x,y,rx] of [[170,800,230],[520,848,300],[1000,812,250],[1390,890,260],[760,900,330],[120,900,240]]){X.beginPath();X.ellipse(x,y,rx*(.3+.7*p),rx*.11*p,0,0,7);X.fill()}
  X.strokeStyle='#dbe8ee';X.lineWidth=2;for(let k=0;k<26;k++){const t=(still?0:T*.6)+rnd(k),f=t-Math.floor(t);X.globalAlpha=p*.5*(1-f);X.beginPath();X.ellipse(rnd(k+4)*1500,790+rnd(k+9)*110,6+f*24,2+f*6,0,0,7);X.stroke()}
  X.restore()}
-function frogs(st){if(st<2)return;const t=still||page!==7?9:T-grownAt;
- const frog=(n,x,y,h,at,turn=0,flip=1)=>{const p=clamp((t-at)/.35);if(p<=0)return;const im=img[n],w=h*im.width/im.height,pop=p<.7?p/.7*1.18:1.18-.18*(p-.7)/.3;
-  X.save();X.translate(x,y);X.rotate(turn);X.scale(flip*pop,pop*(1+(still?0:.03*Math.sin(T*5+x))));X.shadowColor='rgba(41,37,30,.45)';X.shadowBlur=6*V.s;X.shadowOffsetX=X.shadowOffsetY=4*V.s;X.drawImage(im,-w/2,-h,w,h);X.restore()};
- frog('lily',400,898,120,.4);frog('frogSit',345,892,96,.9);frog('frogFront',1075,884,104,1.5);frog('frogSit',1470,900,84,2.1,0,-1);
- const u=((t-2.6)%3.4)/1.1;if(t>2.6&&u<1&&!still)frog('frogLeap',650+300*u,900-190*Math.sin(Math.PI*u),96,0,(u-.5)*.9);else if(t>2.6)frog('frogSit',960,900,86,0)}
+function frog(t,n,x,y,h,at,turn=0,flip=1){const p=clamp((t-at)/.35);if(p<=0)return;const im=img[n],w=h*im.width/im.height,pop=p<.7?p/.7*1.18:1.18-.18*(p-.7)/.3;
+ X.save();X.translate(x,y);X.rotate(turn);X.scale(flip*pop,pop*(1+(still?0:.03*Math.sin(T*5+x))));X.shadowColor='rgba(41,37,30,.45)';X.shadowBlur=6*V.s;X.shadowOffsetX=X.shadowOffsetY=4*V.s;X.drawImage(im,-w/2,-h,w,h);X.restore()}
+const frogTime=()=>still||page!==7?9:T-grownAt;
+/* one frog jumps there and back, turning round between jumps. Drawn before the farmers, so it passes behind them */
+function leaper(st){if(st<2)return;const t=frogTime(),A=740,B=1110,y=900,c=still?0:Math.max(0,t-2.6)%4,half=c<2?0:1,u=(c-half*2)/1.1,dir=half?-1:1;
+ if(t>2.6&&!still&&u<1)frog(t,'frogLeap',(half?B:A)+dir*(B-A)*u,y-200*Math.sin(Math.PI*u),100,0,dir*(u-.5)*.9,dir);
+ else{const turned=c-half*2>1.65;frog(t,'frogSit',(half?A:B)-(still||t<=2.6?B-A:0),y,88,2,0,still||t<=2.6?1:turned?-dir:dir)}}
+function frogs(st){if(st<2)return;const t=frogTime();
+ frog(t,'lily',400,898,120,.4);frog(t,'frogSit',345,892,96,.9);frog(t,'frogFront',1300,884,104,1.5);frog(t,'frogSit',1500,900,84,2.1,0,-1)}
 const float=k=>still?0:Math.sin(T*1.3+k)*10;
 const STOPS=[
  (x0)=>village(x0),
@@ -294,7 +298,7 @@ const STOPS=[
      layer(1);flyingAxe(hx+(tx-hx)*k,hy+(ty-hy)*k-150*Math.sin(2*Math.PI*u),ang+side*u*Math.PI*8,size,side)}},
  (x0,i)=>{actor(mek,W*.88,390+float(0),.26,{});layer(1);cloud(x0+W*.88,405,.6);bank(x0);layer(1);X.translate(x0,bobY);
    const st=riceStage();water(st);
-   PADDY.forEach(([x,y],k)=>clump(st,x,y,k));
+   PADDY.forEach(([x,y],k)=>clump(st,x,y,k));leaper(st);
    for(const p of [man,woman]){p.base=new DOMMatrix().translate(x0-camX,bobY);p.draw()}
    layer(1);X.translate(x0,bobY);FRONT.forEach(([x,y],k)=>clump(st,x,y,k+20));frogs(st)},
  (x0,i)=>{onCloud(mek,W*.14,600+float(0),.4,{i});layer(1);X.translate(x0+W-1350,bobY);ground(true);prop('rockTall',330,790,300);prop('rockSmall',520,815,120);prop('shrub',760,795,110);actor(ram,W*.83,825,.44);layer(1);X.translate(x0,bobY);prop('riceShort',W*.5,930,130)},
@@ -335,24 +339,51 @@ function shapes(x,y,a){const g=dim.getContext('2d');if(dim.width!==cv.width||dim
 
 /* lightning: for a moment the whole wall is gold leaf on black lacquer */
 let lacqAt=-9;
-const lay1=document.createElement('canvas'),lay2=document.createElement('canvas');
-function gilded(){const u=T-lacqAt;return still||u<.2||u>3.8?0:u<.55?(u-.2)/.35:u<2.8?1:3.8-u}
+const lay1=document.createElement('canvas'),lay2=document.createElement('canvas'),lay3=document.createElement('canvas'),lay4=document.createElement('canvas'),lay5=document.createElement('canvas');
+/* the black ground: comes in behind the white flash, holds, and fades */
+function gilded(){const u=T-lacqAt;return still||u<.1||u>4.8?0:u<.3?(u-.1)/.2:u<3.9?1:(4.8-u)/.9}
 function lacquer(k,seen){
- for(const c of [lay1,lay2])if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height}
- const main=X,g=lay1.getContext('2d'),h=lay2.getContext('2d');
- g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,lay1.width,lay1.height);
+ const u=T-lacqAt,w=cv.width,hh=cv.height;
+ for(const c of [lay1,lay2,lay3,lay5])if(c.width!==w||c.height!==hh){c.width=w;c.height=hh}
+ if(lay4.width!==w>>3){lay4.width=w>>3;lay4.height=hh>>3}
+ /* the scene without its sky */
+ const main=X,g=lay1.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,hh);
  X=g;X.save();X.setTransform(view());X.beginPath();X.rect(0,0,W,H);X.clip();
  scenery(0);for(const i of seen){stopX=PAGES[i].cam;STOPS[i](stopX,i)}X.restore();X=main;
- h.setTransform(1,0,0,1,0,0);h.globalCompositeOperation='source-over';h.clearRect(0,0,lay2.width,lay2.height);h.drawImage(lay1,0,0);
- const paint=(mode,fill)=>{h.globalCompositeOperation=mode;h.fillStyle=fill;h.fillRect(0,0,lay2.width,lay2.height)};
- paint('saturation','#777');
- const m=h.createLinearGradient(0,0,lay2.width,lay2.height);[[0,'#c98f28'],[.35,'#ffe08a'],[.55,'#d79c30'],[.8,'#ffd873'],[1,'#b87d1e']].forEach(([a,c])=>m.addColorStop(a,c));
- paint('multiply',m);h.globalCompositeOperation='destination-in';h.drawImage(lay1,0,0);
- X.save();X.setTransform(view());X.globalAlpha=k*.97;X.fillStyle='#100b07';X.fillRect(0,0,W,H);
- X.setTransform(1,0,0,1,0,0);X.globalAlpha=k;X.drawImage(lay2,0,0);X.globalCompositeOperation='screen';X.globalAlpha=k*.4;X.drawImage(lay2,0,0);X.globalCompositeOperation='source-over';
- /* flecks of gold leaf in the black, and the painter's double border */
- X.setTransform(view());X.fillStyle='#e9b94e';for(let i=0;i<260;i++){X.globalAlpha=k*(.15+.6*rnd(i+3)*(.6+.4*Math.sin(T*6+i)));const r=1+rnd(i+7)*2.6;X.fillRect(rnd(i)*W,rnd(i+500)*H*.62,r,r)}
- X.globalAlpha=k;X.strokeStyle='#d9a63c';X.lineWidth=5;X.strokeRect(14,14,W-28,H-28);X.lineWidth=1.5;X.strokeRect(27,27,W-54,H-54);
+ const ctx=c=>{const q=c.getContext('2d');q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation='source-over';q.clearRect(0,0,c.width,c.height);return q};
+ const paint=(q,mode,fill)=>{q.globalCompositeOperation=mode;q.fillStyle=fill;q.fillRect(0,0,w,hh)};
+ /* the same scene in gold */
+ const h=ctx(lay2);h.drawImage(lay1,0,0);paint(h,'saturation','#777');
+ const m=h.createLinearGradient(0,0,w,hh);[[0,'#96661a'],[.3,'#f2cf6a'],[.5,'#8a5c14'],[.72,'#e9bd52'],[1,'#704a10']].forEach(([a,c])=>m.addColorStop(a,c));
+ paint(h,'multiply',m);h.globalCompositeOperation='destination-in';h.drawImage(lay1,0,0);
+ /* every edge in it: what is left when the picture is taken from a copy of itself moved a little */
+ const e=ctx(lay3),d=Math.max(2,Math.round(2.4*V.s));paint(e,'source-over','#000');e.drawImage(lay1,0,0);e.globalCompositeOperation='difference';e.drawImage(lay1,d,d);
+ paint(e,'saturation','#777');e.globalCompositeOperation='lighter';e.drawImage(lay3,0,0);e.drawImage(lay3,0,0);paint(e,'multiply','#ffd66b');
+ const glow=ctx(lay4);glow.drawImage(lay3,0,0,lay4.width,lay4.height);
+ const blaze=u<.2?0:u<.55?(u-.2)/.35:u<1.7?1-.65*(u-.55)/1.15:.35,fill=clamp((u-.75)/.8);
+ const add=(img2,a,...box)=>{if(a<=0)return;X.globalCompositeOperation='lighter';X.globalAlpha=Math.min(1,a);X.drawImage(img2,...(box.length?box:[0,0]));X.globalCompositeOperation='source-over';X.globalAlpha=1};
+ X.save();X.setTransform(view());X.globalAlpha=k*.98;X.fillStyle='#0c0805';X.fillRect(0,0,W,H);
+ X.setTransform(1,0,0,1,0,0);X.globalAlpha=k*fill;X.drawImage(lay2,0,0);X.globalAlpha=1;
+ /* light bursts from the crystal: turning rays and one spreading ring */
+ const q=mek.point('foreB',1655*SHEET_W/2000-PIECES.foreB.x,885*SHEET_W/2000-PIECES.foreB.y),burst=k*bell(u,.2,.5,1.1,2.4);
+ if(burst>0){X.setTransform(view());X.globalCompositeOperation='lighter';const rg=X.createRadialGradient(q.x,q.y,10,q.x,q.y,1100);rg.addColorStop(0,`rgba(255,240,180,${.75*burst})`);rg.addColorStop(.4,`rgba(240,180,60,${.25*burst})`);rg.addColorStop(1,'rgba(240,180,60,0)');X.fillStyle=rg;
+  for(let i=0;i<22;i++){const an=i/22*6.283+u*.25,half=.025+.05*rnd(i+11);X.beginPath();X.moveTo(q.x,q.y);X.lineTo(q.x+1500*Math.cos(an-half),q.y+1500*Math.sin(an-half));X.lineTo(q.x+1500*Math.cos(an+half),q.y+1500*Math.sin(an+half));X.fill()}
+  const ring=clamp((u-.25)/1.1);X.strokeStyle=`rgba(255,232,150,${(1-ring)*burst})`;X.lineWidth=30*(1-ring)+3;X.beginPath();X.arc(q.x,q.y,40+1100*ring,0,7);X.stroke();X.globalCompositeOperation='source-over'}
+ /* the gold outlines: they blaze first, then stay as bright edges on the leaf */
+ X.setTransform(1,0,0,1,0,0);add(lay3,k*(blaze*.75+.1));add(lay3,k*(blaze-.4)*1.5);const halo=.08+Math.max(0,blaze-.35)*1.5;add(lay4,k*halo,0,0,w,hh);add(lay4,k*halo*.8,-w*.004,-hh*.004,w*1.008,hh*1.008);
+ /* metal catching the light: two bright bands sweep across the gold and its edges */
+ const band=ctx(lay5);band.drawImage(lay2,0,0);band.globalAlpha=.8;band.drawImage(lay3,0,0);band.globalAlpha=1;band.globalCompositeOperation='source-in';
+ const at=((u*.55)%1.5)-.25,sg=band.createLinearGradient(0,0,w,hh*.9),stop=(p,c)=>sg.addColorStop(clamp(p),c);
+ stop(at-.09,'rgba(255,250,220,0)');stop(at,'rgba(255,250,220,1)');stop(at+.09,'rgba(255,250,220,0)');stop(at+.22,'rgba(255,240,190,0)');stop(at+.25,'rgba(255,240,190,.8)');stop(at+.28,'rgba(255,240,190,0)');
+ band.fillStyle=sg;band.fillRect(0,0,w,hh);add(lay5,k*fill*.65);
+ /* flecks of gold leaf in the black, star glints on crown, crystal, axe and spire, and the painter's double border */
+ X.setTransform(view());X.fillStyle='#ffd978';for(let i=0;i<340;i++){X.globalAlpha=k*(.12+.7*rnd(i+3)*(.5+.5*Math.sin(T*6+i)));const r=1+rnd(i+7)*2.8;X.fillRect(rnd(i)*W,rnd(i+500)*H*.65,r,r)}
+ const star=(x,y,r,i)=>{const a=k*Math.max(0,Math.sin(u*4.2+i*2.3))**3;if(a<=0||u<.5)return;X.save();X.globalCompositeOperation='lighter';X.globalAlpha=a;X.translate(x,y);X.fillStyle='#fff6cf';X.shadowColor='#ffd45a';X.shadowBlur=14*V.s;
+  X.beginPath();for(let j=0;j<8;j++){const an=j*Math.PI/4,q2=j%2?r*.14:r*(j%4?.62:1);X.lineTo(q2*Math.cos(an),q2*Math.sin(an))}X.fill();X.restore()};
+ const pt=(pu,n,fx,fy)=>{const im=img[pu.p[n].im];return pu.point(n,im.width*fx,im.height*fy)};
+ [[q,46],[pt(mek,'head',.5,.08),34],[pt(ram,'head',.5,.08),34],[pt(ram,'axe',.25,.15),40],[pt(mek,'torso',.5,.2),22],[pt(ram,'torso',.5,.25),24]].forEach(([p,r],i)=>star(p.x,p.y,r,i));
+ for(let i=0;i<9;i++)star(rnd(i+70)*W,H*(.66+.3*rnd(i+80)),14+rnd(i+90)*16,i+6);
+ X.globalAlpha=k;X.strokeStyle='#e8b444';X.lineWidth=5;X.strokeRect(14,14,W-28,H-28);X.lineWidth=1.5;X.strokeRect(27,27,W-54,H-54);
  X.restore()}
 function scenery(bob){
  const wob=k=>still?0:Math.sin(T*1.1+k)*6;
