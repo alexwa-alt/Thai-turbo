@@ -90,10 +90,10 @@ for(const t of TRIP_TALKS){TALKS.push(t);ROLES[t.id]={you:t.you,idea:t.idea}}
 
 // Conversations that belong to the story. They join the lists once you reach them.
 const TRIP_STORY_TALKS=[
- {id:'t_plan',who:'dtay',title:'A week off',words:['pukao','rodtuu','rodtua','maorod','naao'],goal:'Agree where you’re going, when you’ll leave and how you’ll get there.',
+ {id:'t_plan',who:'dtay',title:'A week off',words:['pukao','c_gooutfun','naao','c_train','rodtuu','maorod'],goal:'Agree where you’re going, when you’ll leave and how you’ll get there.',
   you:'Dtây has a week off, a map and a lot of enthusiasm.',idea:'Say whether you’re free, or ask where in the hills it is.',
-  brief:'You are Dtây, the learner’s easy-going friend, in their living room. You have a week off, and your aunt Gâew has a guesthouse in the hills at Pǎa-daeng (ผาแดง). You want the learner to come. Your friend Bee is coming too and has already packed. Ask if they are free. You would like to leave at six in the morning, so be ready to give way. Discuss going by van or by coach. Only once they choose the van do you admit that you get carsick. If they ask whether your aunt knows, say you told her Friday, a little too quickly. Speak casually, as friends do.',
-  open:L('อาทิตย์หน้าว่างไหม ไปเที่ยวดอยกัน','aa-tíd nâa wâang mái? bpai tîaw doi gan!','Are you free next week? Let’s go to the hills!')},
+  brief:'You are Dtây, the learner’s easy-going friend, in their living room. You have a week off, and your aunt Gâew has a guesthouse in the hills at Pǎa-daeng (ผาแดง). You want the learner to come. Your friend Bee is coming too and has already packed. Ask if they are free. You would like to leave at six in the morning, so be ready to give way. Discuss going by van or by train. Only once they choose the van do you admit that you get carsick. If they ask whether your aunt knows, say you told her Friday, a little too quickly. Speak casually, as friends do.',
+  open:L('อาทิตย์หน้าว่างไหม ไปเที่ยวภูเขากัน','aa-tíd nâa wâang mái? bpai tîaw puu-kǎo gan!','Are you free next week? Let’s go to the mountains!')},
  {id:'t_pack',who:'mint',title:'The last jumper in Bangkok',words:['sueagannao','naao','sai','lohng','lod'],goal:'Find out whether the jumper will do, and get a fair price for it.',
   you:'It’s thirty-three degrees outside, and you’re shopping for a jumper.',idea:'Say where you’re going, and how cold it will be.',
   brief:'You are a stylish, honest young shop assistant in a Bangkok clothes shop. It is the cool season, which in Bangkok means thirty-three degrees, and you have exactly one jumper left: bright orange, one size too big, with a large smiling buffalo on the front. It has hung there for two years and you have grown fond of it. Ask where the learner is going, how cold it gets and for how many days. Get them to try it on. If they hesitate, be honest that it is not elegant but it is very warm. It is 590 baht and you are allowed to take something off.',
@@ -144,7 +144,7 @@ STORIES.push({id:'trip',title:'The road trip',face:'dtay',hook:'A new story',ask
   {id:'plan',who:'dtay',title:'A week off',coins:60,so:'Dtây invited you to an aunt’s guesthouse in the hills, and said she knew you were coming on Friday.',
    story:'Dtây comes in without knocking, puts a map on your floor and stands on Bangkok to stop it rolling up. There’s a week off to be used, and a plan. It’s a very short plan.',
    intro:L('ลางานได้แล้ว ป้าเรามีที่พักบนดอย ไปด้วยกันนะ','laa-ngaan dâai láew! bpâa rao mee têe-pág bon doi. bpai dûay-gan ná','I’ve got the week off! My aunt has a guesthouse in the hills. Come with me!'),
-   steps:[{t:'hunt',place:'hliving',n:4,again:1},{t:'talk',id:'t_plan'}],
+   steps:[{t:'hunt',place:'hliving',n:4,again:1},{t:'loop',id:'t_plan',part:'words',place:'hliving'},{t:'loop',id:'t_plan',part:'join',place:'hliving'},{t:'talk',id:'t_plan'},{t:'loop',id:'t_plan',part:'twist',place:'hliving'}],
    outro:L('ตกลงนะ วันศุกร์เจอกันที่ท่ารถ เราบอกป้าไว้แล้ว','dtòg-long ná. wan-sùg joe gan têe tâa-ród. rao bòhg bpâa wái láew','That’s settled, then. See you at the van station on Friday. I’ve told my aunt.')},
   {id:'pack',who:'mint',title:'Something warm',coins:60,so:'The only jumper left in the shop was bright orange, with a buffalo on the front. You bought it.',
    story:'At night it’s six degrees at the guesthouse. You own eleven T-shirts. Look through your bedroom first, then try the shops.',
