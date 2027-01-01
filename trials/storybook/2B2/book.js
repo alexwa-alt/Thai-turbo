@@ -195,17 +195,9 @@ function go(to){const dir=Math.sign(to.page-page);page=to.page;line=to.line;
 function next(){if(mode!=='book'||walk)return;const p=PAGES[page];
  if(line<p.lines.length-1)go({page,line:line+1});else if(page<PAGES.length-1){thunder(.5,1.8);go({page:page+1,line:0})}else{startEnd();words()}}
 function back(){if(mode!=='book'||walk)return;if(line)go({page,line:line-1});else if(page)go({page:page-1,line:PAGES[page-1].lines.length-1})}
-function begin(){resetWonder();$('end').hidden=true;mode='title';title=still?7:0;page=line=0;cam=0;walk=null;heard={};calm();rainSound(0);thrown=-1;dance=0;danceT=0;words();$('start').hidden=true}
+function begin(){resetWonder();$('end').hidden=true;mode='title';title=still?ZOOM:0;page=line=0;cam=0;walk=null;heard={};calm();rainSound(0);thrown=-1;dance=0;danceT=0;words();$('start').hidden=true}
 function enter(){mode='book';veil=0;farNext=T+.8;speak()}
 
-/* ---------- the title plaques ---------- */
-function plaque(cx,cy,w,h,turn,lines){X.save();X.translate(cx,cy-h/2-34);X.rotate(turn);
- X.strokeStyle='#3a3025';X.lineWidth=3;for(const dx of [-w*.38,w*.38]){X.beginPath();X.moveTo(dx,0);X.lineTo(dx,44);X.stroke()}
- X.shadowColor='#000a';X.shadowBlur=12*V.s;X.shadowOffsetY=8*V.s;X.fillStyle='#dcc795';X.beginPath();
- const n=18;for(let i=0;i<=n;i++)X.lineTo(-w/2+w*i/n,34+(i%2?4:0));for(let i=n;i>=0;i--)X.lineTo(-w/2+w*i/n,34+h-(i%3?0:5));X.fill();X.shadowColor='transparent';
- X.strokeStyle='#704b32';X.lineWidth=4;X.strokeRect(-w/2+9,34+10,w-18,h-20);X.fillStyle='#29251e';X.textAlign='center';X.textBaseline='middle';
- lines.forEach(([t,f,dy])=>{X.font=f;X.fillText(t,0,34+h/2+dy)});
- for(const dx of [-w*.38,w*.38]){X.drawImage(img.pin,dx-9,35,18,18);X.drawImage(img.pin,dx-7,-7,14,14)}X.restore()}
 /* ---------- the wall ---------- */
 let groundFill;
 function prop(n,x,bottom,h,turn=0){const i=img[n],w=h*i.width/i.height;X.save();X.translate(x+w/2,bottom);X.rotate(turn);
@@ -422,7 +414,8 @@ function tick(dt){T+=dt;
  if(mode==='book'&&page===0&&!still&&!walk&&T>farNext){farAt=T;farNext=T+5.5;thunder(.3,2.2)}flash=Math.max(0,flash-dt*1.6);veil=Math.max(0,veil-dt*1.1);
  for(const p of [child,gran,mek,ram,man,woman])p.tick(dt);
  Boxes.tick(dt);wonderTick(dt);
- if(mode==='title'){title+=dt;for(const [at,v,len] of [[4.3,1,2.6],[5.5,.5,1.6]])if(!still&&title>=at&&!heard[at]){heard[at]=1;thunder(v,len);if(at<5)farAt=T}
+ if(mode==='title'){title+=dt;for(const [at,v,len] of [[.9,1,2.6],[2.4,.5,1.6]])if(!still&&title>=at&&!heard[at]){heard[at]=1;thunder(v,len)}
+  if(!still&&title>=LIFT+2.4&&!heard.far){heard.far=1;farAt=T}
   if(!still&&title>=ENTER)enter()}
  if(walk){walk.t+=dt/3.2;cam=walk.from+(walk.to-walk.from)*ease(clamp(walk.t));if(walk.t>=1){walk=null;speak()}}
  if(mode==='book'&&!still&&!drag&&!walk){danceT+=dt;
