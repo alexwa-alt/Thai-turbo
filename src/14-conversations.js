@@ -32,9 +32,13 @@ function exposure(t){const p=talkAt(t),f=w=>(w=tWord(t,w),`${w.th} (${w.rom}, ${
 const MANNER={friend:'casual and warm, as to someone close: everyday words, hardly any ครับ or ค่ะ',everyday:'friendly and polite, as to a customer: ครับ or ค่ะ on most lines, everyday words',formal:'correct and a little distant, as an official at work: ครับ or ค่ะ on every line, polite but not bookish words, no slang'};
 const mannerOf=t=>t.level||PEOPLE[t.who].level;
 const MINDS={friend:'If the learner says something far too formal for a friend, tease them lightly, once.',formal:'If the learner is far too casual with you, make your next line shorter and more official, once: กรุณา or ขอ, no warm-up word, no small talk. Then go back to your usual manner. Never scold.'};
-// The words you are steadiest at, those from here first, so that somebody with few words isn't met with new ones all the time.
-function knownWords(t){if(!gets('known'))return '';const at=talkAt(t),l=allWords().filter(w=>known(w.id)&&!t.words.includes(w.id)).sort((a,b)=>(b.place===at)-(a.place===at)||(S.cards[b.id+'.hear']?.s||0)-(S.cards[a.id+'.hear']?.s||0)).slice(0,60);
- return l.length?`WORDS THE LEARNER KNOWS. Build your lines from these, the target words and the very commonest words: ${l.map(w=>w.th).join(' ')}\n`:''}
+// Words due for review come first, at every level, so a chat can stand in for some of the reviewing. Then, for a beginner, the words you are steadiest at,
+// those from here first, so that somebody with few words isn't met with new ones all the time.
+const dueAt=id=>Math.min(...skillsOf(id).map(s=>{const c=S.cards[id+'.'+s];return c&&c.due<=now()?c.due:Infinity}));
+function knownWords(t){const at=talkAt(t),all=[...allWords(),...lessonIds.map(id=>BY[id])].filter(w=>known(w.id)&&!t.words.includes(w.id)),due=all.filter(w=>dueAt(w.id)<Infinity).sort((a,b)=>dueAt(a.id)-dueAt(b.id)).slice(0,8);
+ const first=due.length?`WORDS DUE FOR REVIEW. Work these in first, where they fit the scene: ${due.map(w=>w.th).join(' ')}\n`:'';if(!gets('known'))return first;
+ const l=[...due,...all.filter(w=>!due.includes(w)).sort((a,b)=>(b.place===at)-(a.place===at)||(S.cards[b.id+'.hear']?.stability||0)-(S.cards[a.id+'.hear']?.stability||0))].slice(0,60);
+ return first+(l.length?`WORDS THE LEARNER KNOWS. Build your lines from these, the target words and the very commonest words: ${l.map(w=>w.th).join(' ')}\n`:'')}
 const levelNote=()=>gets('words')>9?'Speak naturally and do not simplify.':`Short line: at most ${gets('words')} words, all very common apart from the target words.`;
 function rules(t){const p=PEOPLE[t.who];return `You are playing a character in a cosy game about everyday life in Thailand that helps an adult learner of Thai widen their vocabulary. ${learnerIs()} ${me().rule} Where your character would address or describe them differently depending on that, match it.
 CHARACTER: ${p.name}, ${t.role||p.role}. ${t.brief}${taleNotes(t)}

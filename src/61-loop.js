@@ -61,7 +61,7 @@ function loopAlso(L,q,o,lv,seen=keep('loop.also')){if(lv>2||!q)return [];const k
 const alsoLine=l=>l?.length?`<p class="lp-also">New here: ${l.map(([w,e])=>`<span><b>${w}</b> ${e}</span>`).join(' ')}</p>`:'';
 // Kinds of turn that live in their own files. LOOPDO[kind] = {paint: b => what goes under the picture, say: b => the line to read out, art: 1 if it draws its own picture, bare: 1 to leave out the links at the foot, on: b => called once it's on the page}. It calls loopShown() when it's been done, and paints again with lp.at==='shown'
 const LOOPDO={};
-function loopShow(){const b=loopNow();if(!b)return loopNext();lp.at='ask';lp.miss=0;if(b.k==='new'&&!b.kick){if(b.w.th)setKeep('loop.met',{[b.w.rom]:1});else introduce(word(b.w),loopOf(lp.id).place);save()}
+function loopShow(){const b=loopNow();if(!b)return loopNext();lp.at='ask';lp.miss=0;if(b.k==='new'&&!b.kick){if(b.w.th){lessonCard(b.w);setKeep('loop.met',{[b.w.rom]:1})}else introduce(word(b.w),loopOf(lp.id).place);save()}
  if(b.k==='hear'&&!b.tap)b.o=loopChoices(b);else if(b.k==='play'||b.k==='see')b.also??=loopAlso(loopOf(lp.id),b.q||b.l,b.o,lp.lv);else if(b.k==='tip')setKeep('loop.tips',{[b.h]:1});
  if(b.k==='play'&&b.o){b.oo??=shuffle(b.o.map((l,i)=>[loopLine(l),!!b.any||i===b.is,i]));if(lp.lv===3&&b.p?.kind!=='who')lp.at='first'}else if(b.k==='gap')b.oo=shuffle([b.gap,...b.not]);
  loopPaint();const w=b.w&&loopW(b.w);if(LOOPDO[b.k]){const x=LOOPDO[b.k].say?.(b);if(x)say(x.th)}else if(b.k==='see'&&b.l)say(b.l.th);else if(b.q)say(b.q.th);else if(b.k==='new'||b.k==='hear')say(w.th)}
@@ -108,7 +108,7 @@ function loopPick(el){const b=loopNow(),ok=el.dataset.ok==='1';if(lp.at!=='ask')
 function loopTap(el){const b=loopNow(),id=el.dataset.id;if(lp.at!=='ask')return;if(b.k==='play'){if(id!==b.hit){say(b.q.th);return loopSlip(b,id===b.p.left?'That one has a cough on it. Keep it.':b.no||'She didn’t mean that one. Listen again, and look at what’s on each box.')}tried(!lp.miss);loopScore(b,!lp.miss,'hear');return loopShown()}if(id===b.tap){if(b.k==='hear'){tried(!lp.miss);loopScore(b,!lp.miss,'hear')}return loopShown()}
  lp.miss++;$('#after').innerHTML=`<p class="note">${BY[id]?`That’s <b>${esc(BY[id].rom)}</b>, ${esc(BY[id].en)}. `:'Not that one. '}Look for <b>${esc(loopW(b.w).rom)}</b>.</p>`;say(loopW(b.w).th);showAfter()}
 function loopHad(el){const b=loopNow(),ok=el.dataset.v==='1',L=loopOf(lp.id);
- if(b.k==='try'){if(ok){introduce(word(b.w),L.place);loopScore(b,1,'say')}else{lp.l.splice(lp.i+1,0,{k:'new',w:b.w,...loopHow(L,b.w)});lp.l.push({k:'say',w:b.w})}save()}else loopScore(b,ok,'say');loopNext()}
+ if(b.k==='try'){if(ok){if(b.w.th)lessonCard(b.w);else introduce(word(b.w),L.place);loopScore(b,1,'say')}else{lp.l.splice(lp.i+1,0,{k:'new',w:b.w,...loopHow(L,b.w)});lp.l.push({k:'say',w:b.w})}save()}else loopScore(b,ok,'say');loopNext()}
 function loopNext(){lp.i++;const b=loopNow();if(b?.k==='gap'&&lp.lv===2&&!lp.slips)return loopNext();if(b)return loopShow();
  const {id,part,then,lv,slips}=lp;loopMark(id,part);if(part==='words'&&lp.fast){loopMark(id,'join');lp=null;goalTick('loop');tellTale('loop-done',id,0);render();return loopReady(id,lv,1)}if(part==='words'){loopOpen(id,'join',then,1,1);if(lp){lp.slips=slips;if(loopNow().k==='gap'&&lv===2&&!slips)loopNext()}return}
  lp=null;goalTick('loop');bump('drill');tellTale('loop-done',id,0);render();
