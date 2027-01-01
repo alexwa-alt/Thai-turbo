@@ -63,6 +63,7 @@ function setup(i){rand=7+i;const P=PAGES[i];paint={};
  if(P.house&&P.house.sketch){paint.houseLine=sketchOf('house',0,.9,true);paint.house=sketchOf('house',.5,1.2)}}
 function go(i,how){i=Math.max(0,Math.min(PAGES.length-1,i));if(i===page&&how!=='first')return;
  const P=PAGES[i];how=how||(i===page+1?P.enter||'fade':'fade');if(still&&how!=='first')how='fade';
+ if(how!=='first')hush();
  if(how==='fade-in'){from=make(W,H);renderPage(from.getContext('2d'),0,SETTLED,now());entry='hop';page=i;start=now();act=hop=-9;blinkAt=7;setup(i);}
  else if(how!=='first'){from=make(W,H);renderPage(from.getContext('2d'),page,SETTLED,now(),{noCalf:how==='trot'||how==='hop'});from.calf=PAGES[page].calf;from.index=page}
  if(how!=='fade-in'){page=i;entry=how;start=now()+LEAD[how];hop=act=splashAt=-9;blinkAt=(i===1?7:2);blinkUntil=0;setup(i)}
@@ -132,14 +133,19 @@ function drops(s,cx,cy,age,n,seed){if(age<0||age>1.1)return;for(let k=0;k<n;k++)
 /* ---------- words ---------- */
 // The words are painted into the picture. Over each one lies a see-through button, so it can be tapped for its meaning like a word anywhere else in the game (gloss in src/07)
 const layer=view.querySelector('.tale-words');let laid='';
-function lay(i){laid='';layer.innerHTML=LINES(i).map(([th,rom,en])=>`<div class="taps" data-th="${esc(th)}" data-rom="${esc(rom)}" data-en="${esc(en)}">${rom.match(/\p{L}[\p{L}\p{M}-]*/gu).map(w=>`<button class="w" data-act="gloss" data-k="${esc(w)}" aria-label="${esc(w)}" aria-expanded="false" hidden></button>`).join('')}<div class="tale-gl"><p class="gl" role="status" hidden></p></div></div>`).join('')}
+// Just practising, a tap on a face has the computer voice read everything said beside it: that line, and any more the same speaker says straight after
+function tlFaceBtn(i,n){const w=tlWho(book,i,n);if(tlHow!=='solo'||!w||w===tlWho(book,i,n-1))return '';const l=LINES(i);let end=n+1;while(end<l.length&&tlWho(book,i,end)===w)end++;
+ return `<button class="f" data-act="speak" data-t="${esc(l.slice(n,end).map(x=>x[0]).join(' '))}" aria-label="Hear ${esc(w[0])}" hidden></button>`}
+function lay(i){laid='';layer.innerHTML=LINES(i).map(([th,rom,en],n)=>`<div class="taps" data-th="${esc(th)}" data-rom="${esc(rom)}" data-en="${esc(en)}">${rom.match(/\p{L}[\p{L}\p{M}-]*/gu).map(w=>`<button class="w" data-act="gloss" data-k="${esc(w)}" aria-label="${esc(w)}" aria-expanded="false" hidden></button>`).join('')}${tlFaceBtn(i,n)}<div class="tale-gl"><p class="gl" role="status" hidden></p></div></div>`).join('')}
 // Closes the meaning that is showing, except in one line. True if there was one
 function unlook(keep){let had=false;for(const box of layer.children){if(box===keep)continue;const out=box.querySelector('.gl');had||=!out.hidden;out.hidden=true;box.querySelector('.gx')?.remove();box.querySelectorAll('.w').forEach(w=>w.setAttribute('aria-expanded',false))}return had}
 layer.addEventListener('click',e=>{const w=e.target.closest('.w');if(w)unlook(w.closest('.taps'))});
 // at: for each line, where it was painted, in the picture's own pixels, and how far it has appeared
 function place(s,at){const vw=c.clientWidth,vh=c.clientHeight,key=[vw,vh,...at.flatMap(a=>[a.x,a.top,a.a>.5])].join();if(key===laid)return;laid=key;
  const k=Math.min(vw/W,vh/H),ox=(vw-W*k)/2,oy=(vh-H*k)/2;
- at.forEach((a,n)=>{const ws=layer.children[n].querySelectorAll('.w'),parts=tlParts(LINES(page)[n]);s.font=a.font;let before='',j=0;
+ at.forEach((a,n)=>{const ws=layer.children[n].querySelectorAll('.w'),f=layer.children[n].querySelector('.f'),parts=tlParts(LINES(page)[n]);s.font=a.font;
+  // the face is painted with its middle 80 to the left of the words and 40 below the top of their buttons, 112 across. A finger needs at least 44 on screen
+  if(f){const d=Math.max(44,112*k);f.hidden=a.a<=.5;Object.assign(f.style,{left:ox+(a.x-80)*k-d/2+'px',top:oy+(a.top+40)*k-d/2+'px',width:d+'px',height:d+'px'})}let before='',j=0;
   parts.forEach((p,m)=>{if(m%2){const b=ws[j++],x0=a.x+s.measureText(before).width;b.hidden=a.a<=.5;Object.assign(b.style,{left:ox+x0*k+'px',top:oy+a.top*k+'px',width:s.measureText(p).width*k+'px',height:a.h*k+'px'})}before+=p})})}
 const appear=(i,t)=>{const at=i===0?[1.8]:PAGES[i].at;return LINES(i).map((_,k)=>ease((t-(at[k]??at[at.length-1]))/.6))};
 function words(s,i,t){const al=appear(i,t),ls=LINES(i);s.textBaseline='alphabetic';
