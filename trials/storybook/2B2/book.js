@@ -170,7 +170,7 @@ function next(){if(mode!=='book'||walk)return;const p=PAGES[page];
  if(line<p.lines.length-1)go({page,line:line+1});else if(page<PAGES.length-1){thunder(.5,1.8);go({page:page+1,line:0})}else{mode='end';rainSound(0);words();$('end').hidden=false}}
 function back(){if(mode!=='book'||walk)return;if(line)go({page,line:line-1});else if(page)go({page:page-1,line:PAGES[page-1].lines.length-1})}
 function begin(){$('end').hidden=true;mode='title';title=still?6.9:0;page=line=0;cam=0;walk=null;heard={};calm();rainSound(0);thrown=-1;dance=0;danceT=0;words();$('start').hidden=true}
-function enter(){mode='book';veil=still?0:1;speak()}
+function enter(){mode='book';veil=still?0:1;farNext=T+.8;speak()}
 
 /* ---------- the title card: a dark toy theatre ---------- */
 function opening(){ /* the theatre fills the view; S is the opening of its stage */
@@ -272,6 +272,20 @@ const STOPS=[
    layer(1);X.translate(x0,bobY);for(const [x,h] of [[-30,130],[300,120],[610,105],[900,140],[1180,120]])prop('riceShort',x,930,h,still?0:Math.sin(T*1.6+x)*.03)},
  (x0,i)=>{onCloud(mek,W*.14,600+float(0),.4,{i});layer(1);X.translate(x0+W-1350,bobY);ground(true);prop('rockTall',330,790,300);prop('rockSmall',520,815,120);prop('shrub',760,795,110);actor(ram,W*.83,825,.44);layer(1);X.translate(x0,bobY);prop('riceShort',W*.5,930,130)},
  (x0)=>village(x0,true)];
+/* page 1: a storm far out to sea, with its own rain and a soft flicker, so the child hears thunder while it is dry here */
+let farAt=-9,farNext=1.5;
+function farStorm(){
+ const x=W-340,y=365,blobs=[[-250,60,80],[-150,10,115],[-20,-35,135],[120,0,110],[230,45,95],[290,80,58],[-190,88,48],[-105,80,62],[-10,85,58],[90,78,64],[185,88,52]];
+ layer(.45);
+ X.save();X.strokeStyle='rgba(62,76,100,.85)';X.lineWidth=3.5;X.beginPath();for(let k=0;k<46;k++){const px=x-260+(k*97%560),py=y+130+((k*53+(still?0:T*120))%90);X.moveTo(px,py);X.lineTo(px-10,py+26)}X.stroke();X.restore();
+ const shape=()=>{X.beginPath();for(const [dx,dy,q] of blobs){X.moveTo(x+dx+q,y+dy);X.arc(x+dx,y+dy,q,0,7)}X.rect(x-240,y+40,500,55)};
+ X.save();X.shadowColor='rgba(41,37,30,.4)';X.shadowBlur=12*V.s;X.shadowOffsetX=6*V.s;X.shadowOffsetY=9*V.s;shape();X.fillStyle='#656b7a';X.fill();X.shadowColor='transparent';X.clip();
+ X.globalCompositeOperation='multiply';X.globalAlpha=.75;X.drawImage(img.sky,img.sky.width*.6,0,img.sky.width*.3,img.sky.height,x-320,y-180,680,350);
+ const u=T-farAt,a=still||u<0||u>.9?0:Math.sin(Math.PI*u/.9);
+ if(a>0){X.globalCompositeOperation='screen';X.globalAlpha=a*.85;const g=X.createRadialGradient(x+40,y,10,x+40,y,260);g.addColorStop(0,'#fff3c4');g.addColorStop(1,'rgba(255,243,196,0)');X.fillStyle=g;X.fillRect(x-320,y-180,680,350)}
+ X.restore();
+ if(a>.25){X.save();X.globalAlpha=a;X.strokeStyle='#fff6cf';X.shadowColor='#fff0a8';X.shadowBlur=18*V.s;X.lineWidth=6;X.lineJoin='round';X.beginPath();
+  [[20,60],[-8,112],[18,116],[-14,175],[2,178],[-20,220]].forEach(([dx,dy],i)=>X[i?'lineTo':'moveTo'](x+dx,y+dy));X.stroke();X.restore()}}
 function weather(){ /* the storm darkens the wall as the chase goes on */
  const f=Math.max(0,Math.min(PAGES.length-1,cam/STEP)),i=Math.floor(f),j=Math.min(PAGES.length-1,i+1),mix=k=>(PAGES[i][k]||0)*(1-(f-i))+(PAGES[j][k]||0)*(f-i);
  return {dark:mix('dark'),rain:mix('rain')}}
@@ -282,6 +296,7 @@ function drawWall(){
  X.setTransform(1,0,0,1,0,0);X.fillStyle='#0d0a08';X.fillRect(0,0,cv.width,cv.height);
  X.save();X.setTransform(view());X.beginPath();X.rect(0,0,W,H);X.clip();
  layer(.08);X.drawImage(img.sky,0,0,3600,H);
+ if(cam<W)farStorm();
  layer(.45);for(let x=0;x<9300;x+=2000){prop('rockTall',x+1260,668,190);prop('spire',x+1310,505,150);prop('rockTall',x+2120,668,120)}
  layer(.6);X.translate(0,bob);const sw=390*img.sea.width/img.sea.height,sx=-60+wob(0);
  for(let k=0;k*sw<14000;k++){X.save();X.translate(sx+k*sw+(k%2?sw:0),H-372+wob(2));if(k%2)X.scale(-1,1);if(sx+k*sw-cam*.6<W&&sx+(k+1)*sw-cam*.6>0)X.drawImage(img.sea,0,0,sw+1,390);X.restore()}
@@ -298,7 +313,8 @@ function drawWall(){
  X.restore()}
 
 /* ---------- time ---------- */
-function tick(dt){T+=dt;flash=Math.max(0,flash-dt*1.6);veil=Math.max(0,veil-dt*1.1);
+function tick(dt){T+=dt;
+ if(mode==='book'&&page===0&&!still&&!walk&&T>farNext){farAt=T;farNext=T+5.5;thunder(.3,2.2)}flash=Math.max(0,flash-dt*1.6);veil=Math.max(0,veil-dt*1.1);
  for(const p of [child,gran,mek,ram,man,woman])p.tick(dt);
  if(mode==='title'){title+=dt;for(const [at,v,len] of [[.3,.8,2.6],[1.3,1,2.4],[3.3,.7,2]])if(!still&&title>=at&&!heard[at]){heard[at]=1;thunder(v,len)}
   if(!still&&title>=8.7)enter()}
@@ -340,4 +356,4 @@ Promise.all([...Object.entries(ART).map(([n,a])=>load(n,a.src)),...Object.entrie
  size();addEventListener('resize',size);
  let last=performance.now();const loop=now=>{tick(Math.min(.033,(now-last)/1000));last=now;draw();requestAnimationFrame(loop)};requestAnimationFrame(loop);window.ready=true});
 /* for screenshots */
-window.at={throwAt:u=>{thrown=T-.65-u*1.5},title:t=>{begin();title=t},page:(p,l)=>{mode='book';page=p;line=l;cam=PAGES[p].cam;veil=0;walk=null;$('start').hidden=true;speak()},walk:t=>{at.page(0,1);next();walk.t=t},get mode(){return mode}};
+window.at={far:()=>{farAt=T-.45},throwAt:u=>{thrown=T-.65-u*1.5},title:t=>{begin();title=t},page:(p,l)=>{mode='book';page=p;line=l;cam=PAGES[p].cam;veil=0;walk=null;$('start').hidden=true;speak()},walk:t=>{at.page(0,1);next();walk.t=t},get mode(){return mode}};
