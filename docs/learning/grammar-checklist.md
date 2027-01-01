@@ -96,7 +96,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 4.9 | “Why?” | 68 | 🟡 partly | tam-mai as a word card | The Worst Excuses |
 | 4.10 | “When?” | 70 | 🟡 partly | mûea-rài as a word card | Three Invitations |
 | 4.11 | “Where?” | 70 | ✅ covered | Quest: Lost in the Ancient City (têe-nǎi). Lesson at levels 1 and 2: Water everywhere (yùu têe-nǎi, and short yùu nǎi) |  |
-| 4.12 | “How much?” | 71 | 🟡 partly | tâo-rài as a word card |  |
+| 4.12 | “How much?” | 71 | 🟡 partly | Essential “At the check-out”: what it is, then tâo-rài, asked in the lesson. “How long” and “how far” aren’t practised |  |
 | 4.13 | “How many?” | 72 | 🟡 partly | Quest: Two of Everything. The learner answers gèe but doesn’t ask it |  |
 | 4.14 | “To what extent?/to what point?” | 72 | 🟡 partly | kâe-nǎi in examples only |  |
 | 4.15 | “How?/in what way?” | 73 | 🟡 partly | yang-ngai as a word card |  |
@@ -160,7 +160,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 8.3 | “Have/make someone do something” | 139 | ⬜ not yet |  |  |
 | 8.4 | “For me/for you” | 140 | ✅ covered | Quest: Donut Is Asleep; sentence pattern: hâi nòi | Moving Day |
 | 8.5 | Expressions with hai | 141 | 🟡 partly | Examples only (gin hâi mòd, lâo hâi fang) |  |
-| 8.6 | Requests | 142 | ✅ covered | Quests: Donut Is Asleep, The Boss Is Listening | Moving Day |
+| 8.6 | Requests | 142 | ✅ covered | Quests: Donut Is Asleep, The Boss Is Listening; kǒh + a thing in the essential “Your usual, or something new” | Moving Day |
 
 ## 9. Conjunctions
 

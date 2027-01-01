@@ -16,7 +16,7 @@ For each conversation, in the order a level 1 player meets them: what it teaches
 
 ## Limits
 
-- The plan asks for 418 bring-backs. 57 of the 80 conversations have more than 4, and none more than 6.
+- The plan asks for 423 bring-backs. 63 of the 80 conversations have more than 4, and none more than 6.
 - Fit was judged by topic only (home, food, travel and so on). 124 bring-backs are outside their word’s topic, so check each against the scene.
 - 0 everyday words can’t reach three, because too few conversations come after the one that teaches them. Teach them earlier, or accept it: none.
 
@@ -42,11 +42,11 @@ Suggestions only, and not checked by a Thai speaker.
 | # | Conversation | Title | Teaches: everyday | Teaches: rarer | Bring back | Keep |
 |---|---|---|---|---|---|---|
 | 1 | hdoor | The rider is lost | ตึก dtùeg · ชั้น chán · เลขห้อง lâyg-hôhng · หาไม่เจอ hǎa-mâi-joe · ฝาก fàag · ไม่ mâi · ได้ dâai · หนึ่ง nùeng · สอง sǒng |  |  |  |
-| 2 | taxi | Are we there yet? | รถติด ród-dtìd · จอด jòhd · ใช่ châi · ซ้าย sáai · ขวา kwǎa | ทางด่วน taang-dùan · เลี้ยว líaw · ไฟแดง fai-daeng | ตึก dtùeg · ชั้น chán · เลขห้อง lâyg-hôhng · หาไม่เจอ hǎa-mâi-joe | ไม่ mâi |
-| 3 | cafe | Your usual, or something new | หวานน้อย wǎan-nói · น้ำแข็ง nám-kǎeng · กลับบ้าน glàb-bâan · รหัส rá-hàd · ร้อน róhn · เย็น yen · ที่นี่ têe-nêe | ปั่น bpàn | รถติด ród-dtìd · จอด jòhd · ซ้าย sáai · ขวา kwǎa |  |
-| 4 | food | Dinner for four | สั่ง sàng · แพ้ páe · โต๊ะ dtó · ห่อ hòh · เช็คบิล chég-bin · คน khon · สี่ sèe | เผ็ด pèd | หวานน้อย wǎan-nói · น้ำแข็ง nám-kǎeng · กลับบ้าน glàb-bâan · รหัส rá-hàd | ไม่ mâi · สอง sǒng |
-| 5 | super | At the check-out | จ่าย jàai · เงินสด ngoen-sòd · รับ ráb · ถุง tǔng · บัตร bàd | ถุงผ้า tǔng-pâa · ใบเสร็จ bai-sèd · หมดอายุ mòd-aa-yú | แพ้ páe · โต๊ะ dtó · เช็คบิล chég-bin · น้ำแข็ง nám-kǎeng |  |
-| 6 | condo | Trouble upstairs | แอร์ ae · ค่าไฟ kâa-fai · ไฟ fai · วันนี้ wan-née · เมื่อวาน mûea-waan | ล้างแอร์ láang-ae · เสียงดัง sǐang-dang · พัสดุ pád-sà-dù | จ่าย jàai · รับ ráb · โต๊ะ dtó · รหัส rá-hàd |  |
+| 2 | taxi | Are we there yet? | ไป bpai · รถติด ród-dtìd · จอด jòhd · ใช่ châi · ซ้าย sáai · ขวา kwǎa · ตรงนี้ dtrong-née | ทางด่วน taang-dùan · เลี้ยว líaw | ตึก dtùeg · ชั้น chán · เลขห้อง lâyg-hôhng · หาไม่เจอ hǎa-mâi-joe | ไม่ mâi |
+| 3 | cafe | Your usual, or something new | ขอ kǒh · หวานน้อย wǎan-nói · น้ำแข็ง nám-kǎeng · กลับบ้าน glàb-bâan · รหัส rá-hàd · ร้อน róhn · เย็น yen · ที่นี่ têe-nêe | ปั่น bpàn | รถติด ród-dtìd · จอด jòhd · ซ้าย sáai · ขวา kwǎa |  |
+| 4 | food | Dinner for four | สั่ง sàng · แพ้ páe · โต๊ะ dtó · ห่อ hòh · เช็คบิล chég-bin · คน khon · สี่ sèe · กุ้ง gûng | เผ็ด pèd | หวานน้อย wǎan-nói · น้ำแข็ง nám-kǎeng · กลับบ้าน glàb-bâan | ไม่ mâi · สอง sǒng |
+| 5 | super | At the check-out | จ่าย jàai · เงินสด ngoen-sòd · รับ ráb · ถุง tǔng · บัตร bàd · เท่าไหร่ tâo-rài | ถุงผ้า tǔng-pâa · ใบเสร็จ bai-sèd · หมดอายุ mòd-aa-yú | แพ้ páe · โต๊ะ dtó · น้ำแข็ง nám-kǎeng · กุ้ง gûng |  |
+| 6 | condo | Trouble upstairs | แอร์ ae · ค่าไฟ kâa-fai · ไฟ fai · วันนี้ wan-née · เมื่อวาน mûea-waan · เสีย sǐa | เสียงดัง sǐang-dang · พัสดุ pád-sà-dù | จ่าย jàai · รับ ráb · โต๊ะ dtó · รหัส rá-hàd |  |
 | 7 | p_key | The key won’t turn | กุญแจ gun-jae · ประตู bprà-dtuu · แปด bpàed · สิบ sìb | คีย์การ์ด kee-gáad · ลิฟต์ líb | แอร์ ae · ค่าไฟ kâa-fai · ไฟ fai | ชั้น chán · ได้ dâai |
 | 8 | p_parcel | This isn’t my parcel | หาไม่เจอ hǎa-mâi-joe |  | ค่าไฟ kâa-fai · จ่าย jàai · เงินสด ngoen-sòd · ตึก dtùeg · เลขห้อง lâyg-hôhng · ฝาก fàag | ใช่ châi · กุญแจ gun-jae |
 | 9 | p_train | On the wrong train | สาย sǎai · สถานี sà-tǎa-nee · แผนที่ pǎen-têe · ทางออก taang-òhg · เติมเงิน dtoem-ngoen · ไป bpai · มี mee · เงิน ngoen |  | แปด bpàed · เย็น yen | บัตร bàd |
@@ -66,11 +66,11 @@ Suggestions only, and not checked by a Thai speaker.
 | 23 | p_toast | Say a few words | น้ำใจ náam-jai · บ้าน bâan · ทุก túg · ช่วย chûay |  | แขก kàeg · เข้า kâo · อาหาร aa-hǎan · คืนของ kuen-kǒhng · ท่อ tôh · รั่ว rûa · ท้องเสีย tóhng-sǐa | คน khon · กุญแจ gun-jae · เปิด bpòed · ไม่เป็นไร mâi-bpen-rai · คัน kan · สั้น sân · หา hǎa |
 | 24 | t_plan | A week off | ภูเขา puu-kǎo · หนาว nǎao · เที่ยว tîaw · รถไฟ ród-fai | รถตู้ ród-dtûu · รถทัวร์ ród-tua · เมารถ mao-ród | น้ำใจ náam-jai · แขก kàeg · ปาร์ตี้ bpaa-dtêe · ที่อยู่ têe-yùu · รถติด ród-dtìd |  |
 | 25 | t_pack | The last jumper in Bangkok | ลด lód · เกิน goen | เสื้อกันหนาว sûea-gan-nǎao | เที่ยว tîaw · รถไฟ ród-fai · ไหม้ mâi · ห้องลอง hôhng-lohng · จอด jòhd | ใหญ่ yài · ตัว dtua · หนาว nǎao |
-| 26 | t_ticket | Red cliff or red forest? | รอบ rôhb · เต็ม dtem · ที่นั่ง têe-nâng · เช้า cháo · บ่าย bàai | ตั๋ว dtǔa | ลด lód · เกิน goen · รถไฟ ród-fai · ตลาด dtà-làad |  |
-| 27 | t_stop | The van has gone | ศาลา sǎa-laa · รอ roh | ตกรถ dtòg-ród · ปั๊มน้ำมัน bpám-nám-man · กระเป๋าเป้ grà-bpǎo-bpây | รอบ rôhb · ที่นั่ง têe-nâng · บ่าย bàai · ถ่ายรูป tàai-rûub |  |
+| 26 | t_ticket | Red cliff or red forest? | รอบ rôhb · เต็ม dtem · ที่นั่ง têe-nâng · เช้า cháo · บ่าย bàai | ตั๋ว dtǔa | ลด lód · เกิน goen · รถไฟ ród-fai · ตลาด dtà-làad · เท่าไหร่ tâo-rài |  |
+| 27 | t_stop | The van has gone | ศาลา sǎa-laa · รอ roh | ตกรถ dtòg-ród · ปั๊มน้ำมัน bpám-nám-man · กระเป๋าเป้ grà-bpǎo-bpây | รอบ rôhb · ที่นั่ง têe-nâng · บ่าย bàai · ถ่ายรูป tàai-rûub · ตรงนี้ dtrong-née |  |
 | 28 | t_flat | One nail, twelve passengers | ลาก lâag · ยาง yaang | รถเสีย ród-sǐa · เครื่องยนต์ krûeang-yon · ยางอะไหล่ yaang-à-lài · แม่แรง mâe-raeng · แบน baen | ศาลา sǎa-laa · เต็ม dtem · ที่นั่ง têe-nâng · เจ็บคอ jèb-koh | ช่วย chûay |
 | 29 | t_lost | Left at the buffalo | ตรงข้าม dtrong-kâam · เห็น hěn · ควาย kwaai | หลงทาง lǒng-taang · ทางแยก taang-yâeg · ตรงไป dtrong-bpai | ลาก lâag · ยาง yaang · ศาลา sǎa-laa · ภูเขา puu-kǎo |  |
-| 30 | t_room | Dinner for three, last Friday | นอน nohn · ข้างนอก kâang-nôhg | เช็คอิน chég-in · ระเบียง rá-biang · เปล bplay · มุ้ง múng · ผ้าห่ม pâa-hòm | ตรงข้าม dtrong-kâam · ลาก lâag · ยาง yaang · น้ำใจ náam-jai | เต็ม dtem |
+| 30 | t_room | Dinner for three, last Friday | นอน nohn · ข้างนอก kâang-nôhg | เช็คอิน chég-in · ระเบียง rá-biang · เปล bplay · มุ้ง múng · ผ้าห่ม pâa-hòm | ตรงข้าม dtrong-kâam · ลาก lâag · ยาง yaang · น้ำใจ náam-jai · เช็คบิล chég-bin | เต็ม dtem |
 | 31 | t_ill | It wasn’t the insects | อาการ aa-gaan · แมลง má-laeng | แมลงทอด má-laeng-tôhd · เกลือแร่ gluea-râe · มะม่วง má-mûang | ข้างนอก kâang-nôhg · เห็น hěn · เช้า cháo · ทอด tôhd · ป่วย bpùay | ปวด bpùad · ท้อง tóhng |
 | 32 | t_jumper | The buffalo’s new clothes | ให้ hâi | กองไฟ gohng-fai | อาการ aa-gaan · แมลง má-laeng · นอน nohn · บ่าย bàai | ตัว dtua · ควาย kwaai |
 | 33 | t_fire | Tell us everything | สนุก sà-nùg · ใจดี jai-dee | เล่าเรื่อง lâo-rûeang · ดูดาว duu-daao | อาการ aa-gaan · นอน nohn · ข้างนอก kâang-nôhg · ตรงข้าม dtrong-kâam | เที่ยว tîaw |

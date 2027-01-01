@@ -16,3 +16,8 @@ p_short
 p_burnt
 p_noise
 p_toast
+taxi
+cafe
+food
+super
+condo

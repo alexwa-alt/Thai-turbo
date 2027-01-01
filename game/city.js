@@ -328,13 +328,13 @@ TALKS.unshift(
  {id:'food', who:'ohi', title:'Dinner for four', words:['sang','pae','dto','hoh','chegbin'], goal:'Get a table, order for a friend with an allergy, and ask for the bill.',
   brief:'You are a cheerful, busy waitress at an Isaan restaurant in Bangkok. Ask how many people and whether they booked. Recommend the papaya salad and the tom yam. Ask how spicy, and take any allergy seriously by suggesting something else. At the end offer to wrap up the leftovers and bring the bill.',
   open:L('สวัสดีค่ะ กี่ที่คะ','sà-wàd-dee khâ. gèe têe khá?','Hello. How many of you?')},
- {id:'taxi', who:'chai', title:'Are we there yet?', words:['roddtid','taangduan','liaw','faidaeng','johd'], goal:'Get home by the best route and tell the driver where to stop.',
+ {id:'taxi', who:'chai', title:'Are we there yet?', words:['roddtid','taangduan','liaw','johd','c_here'], goal:'Get home by the best route and tell the driver where to stop.',
   brief:'You are an easy-going Bangkok taxi driver who enjoys a chat and calls himself lung. Ask where they are going and whether to take the expressway, which costs 50 baht more. The traffic is heavy. As you get close you need directions: which soi, left or right, and where exactly to stop.',
   open:L('ไปไหนครับ ตอนนี้รถติดมากเลยนะ','bpai nǎi khráb? dtohn-née ród-dtìd mâag loei ná','Where to? The traffic is really bad right now.')},
  {id:'mall', who:'mint', title:'Something to wear', words:['lohng','kab','sai','hohnglohng','kuenkohng'], goal:'Find a shirt that fits, and check you can bring it back.',
   brief:'You are a stylish, honest young shop assistant in a Bangkok shopping centre. Ask what the outfit is for, the colour and the size. The first shirt they try is too tight and the bigger size comes only in another colour. There is a discount for buying two. Things can be returned within seven days with the receipt.',
   open:L('สนใจตัวไหนคะ ลองได้นะคะ','sǒn-jai dtua nǎi khá? lohng dâai ná khá','Is there one you like? You’re welcome to try it on.')},
- {id:'condo', who:'naen', title:'Trouble upstairs', words:['ae','laangae','siangdang','pasadu','kaafai'], goal:'Report two problems with your flat and collect your parcel.',
+ {id:'condo', who:'naen', title:'Trouble upstairs', words:['ae','sia','siangdang','pasadu','kaafai'], goal:'Report two problems with your flat and collect your parcel.',
   brief:'You are the polite, organised manager of a condo building in Bangkok. The learner lives on the eighth floor. Find out what is wrong: the air con, noise, or the electricity bill. Ask since when, suggest a time for the technician, and remember that a parcel is waiting for them, for which you need their room number.',
   open:L('สวัสดีค่ะ มีอะไรให้ช่วยไหมคะ','sà-wàd-dee khâ. mee à-rai hâi chûay mái khá?','Hello. Is there anything I can help you with?')});
 for(const r of `icecoffee|กาแฟเย็น|gaa-fae-yen|iced coffees|แก้ว|gâew
