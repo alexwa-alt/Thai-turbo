@@ -144,3 +144,51 @@ Object.assign(LOOPPIC,{
  ks_bigglass:{say:'Two empty glasses, one small and one very large',draw:()=>ksBar(ksGlass(120,196,.8,'#e6f4f6')+ksGlass(276,196,1.75,'#e6f4f6'))}});
 {const K=HDKIND.pour,{draw,say,ask}=K,is=b=>b.set==='cocoa';Object.assign(K,{ask:b=>is(b)?'Hold the jug, and let go when there’s enough. Or tap a glass':typeof ask==='function'?ask(b):ask,say:b=>is(b)?'A jug of cocoa, and a glass':say(b),
  draw(b,open){const h=draw(b,open);return !is(b)?h:h.replace(pic('mohn',30,214,1.2),pic('bee',34,250,1.2)).replaceAll('#6fb7d0',KSCOCOA).replaceAll('#4fa3c4',KSCOCOA).replaceAll('#1f4d66','#3a1d10').replaceAll('#e6f7fc','#c99a7a').replace('#4a5078','#cfe0d6')}})}
+
+/* A hundred and twenty */
+// A cardboard box with what's in it on the front, standing on y
+const ksBox=(x,y,s,art='',r=0)=>lpAt(x,y,s,lpTurn(0,0,r,`<path d="M-50-64H50V0H-50Z" fill="#d9a868" ${lpInk}/><path d="M-50-64L-40-78H60L50-64ZM50-64L60-78V-14L50 0Z" fill="#c08a4b" ${lpInk}/><path d="M-12-64L-2-78M12-64L22-78" stroke="#f3e2c0" stroke-width="5"/>${art}`));
+const ksPile=(n,x,y,s=.62,dx=66)=>Array.from({length:n},(_,i)=>ksBox(x+(i%5)*dx,y-Math.floor(i/5)*41,s)).join('');
+const ksOn=id=>pic(id,0,-6,.62);
+Object.assign(LOOPPIC,{
+ ks_nuan:{say:'Bpâa Nuan in front of a wall of boxes',draw:()=>ksRoom(ksPile(20,38,216,.78,86)+pic('nuan',210,250,1.6),'#cfe0d6',206)},
+ ks_box:{say:'One cardboard box',draw:()=>ksBar(ksBox(206,194,1.9))},
+ ks_ten:{say:'Ten boxes. On a note beside them it says: order, 10',draw:()=>ksBar(ksPile(10,46,196,.6,58)+ksPaper(352,96,4,108,118,lpText('ORDER',0,-22,23,'#5a3522')+lpText('10',0,34,52,'#3f8f5a')))},
+ ks_cakeyes:{say:'A tray of cakes, and a very happy face',draw:()=>ksBar(pic('k_kukgii',110,196,1.5)+pic('k_kruasohng',210,196,1.5)+ksHappy(330,100,1.5))},
+ ks_four:{say:'An almost empty tray, with four croissants left on it',draw:()=>ksBar(`<ellipse cx="210" cy="176" rx="180" ry="26" fill="#c9ced1" ${lpInk}/>`+[90,170,250,330].map(x=>pic('k_kruasohng',x,178,.8)).join(''))},
+ ks_cancel:{say:'An order for cakes with a big cross through it',draw:()=>ksBar(ksPaper(210,106,-2,210,176,lpText('ORDER',0,-44,30,'#5a3522')+['biscuits','pies','croissants'].map((w,i)=>lpText(w,0,-8+i*30,22,'#8a7a68')).join('')+'<path d="M-76-66L76 70M76-66L-76 70" stroke="#b93a2a" stroke-width="12" stroke-linecap="round"/>'),'#cfe0d6',214)},
+ ks_flour:{say:'A bag of flour',draw:()=>ksBar(pic('k_bpaeng',210,196,2.6))},
+ ks_croissant:{say:'A croissant',draw:()=>ksBar(pic('k_kruasohng',210,196,2.8))},
+ ks_each:{say:'Ten biscuits, ten pies and ten croissants, each on its own plate',draw:()=>ksBar([['k_kukgii',80],['k_paai',210],['k_kruasohng',340]].map(([id,x])=>pic(id,x,196,1.2)+lpText('× 10',x,96,32,'#b93a2a')).join(''))},
+ ks_count:{say:'A wall of boxes, and a note: 30 boxes, 120 pieces',draw:()=>ksBar(ksPile(15,38,196,.56,54)+ksPaper(348,100,3,124,128,lpText('30 boxes',0,-14,23,'#5a3522')+lpText('120 pcs',0,26,26,'#b93a2a')))},
+ ks_wat:{say:'The temple in the morning, with two monks walking past',draw:()=>ksStreet(`<path d="M80 200V120H340V200Z" fill="#fff3d6" ${lpInk}/><path d="M50 124Q130 96 210 20Q290 96 370 124Z" fill="#c9502f" ${lpInk}/><path d="M104 118Q160 96 210 50Q260 96 316 118Z" fill="#e8a33a" ${lpInk}/><path d="M184 200V146Q210 122 236 146V200Z" fill="#8f2f22" ${lpInk}/>`+[[120,1],[300,1]].map(([x])=>lpAt(x,226,1,`<path d="M-22 0Q-26-58 0-64Q26-58 22 0Z" fill="#e8862a" ${lpInk}/><path d="M-14-54Q12-40 20-10" fill="none" stroke="#b9601a" stroke-width="4"/><circle cy="-78" r="17" fill="#d9a06a" ${lpInk}/>`)).join(''))},
+ ks_stack:{say:'Four boxes in front of the fridge: one with a biscuit on it, one with a croissant, one with a pie and one with a bag of flour',draw:ksTaps([
+  ['flour','The box with a bag of flour on it',78,120,()=>ksBox(0,0,1,ksOn('k_bpaeng')),[-56,-82,120,86]],['cookie','The box with a biscuit on it',78,206,()=>ksBox(0,0,1,ksOn('k_kukgii')),[-56,-82,120,86]],
+  ['pie','The box with a pie on it',208,206,()=>ksBox(0,0,1,ksOn('k_paai')),[-56,-82,120,86]],['crois','The box with a croissant on it',338,206,()=>ksBox(0,0,1,ksOn('k_kruasohng')),[-56,-82,120,86]]],
+  ksRoom(`<rect x="170" y="-10" width="96" height="206" rx="10" fill="#e6f0f1" ${lpInk}/><path d="M170 66H266" stroke="#2b1c18" stroke-width="4"/><path d="M182 28V54M182 78V116" stroke="#8e9799" stroke-width="7" stroke-linecap="round"/>`,'#cfe0d6',190))},
+ ks_taxi:{say:'Lung Chai beside his taxi, with its boot open',draw:()=>ksStreet(pic('tagsii',270,214,1.25)+pic('chai',76,244,1.5))},
+ ks_tilt:{say:'A pile of four boxes, leaning a long way over',draw:()=>ksStreet([0,1,2,3].map(i=>ksBox(170+i*i*6,214-i*50,.78,'',i*5)).join('')+pic('tagsii',350,214,.8))},
+ ks_piebite:{say:'A pie',draw:()=>ksBar(pic('k_paai',210,196,2.8))},
+ ks_fourbox:{say:'Four boxes left in the shop',draw:()=>ksRoom(ksPile(4,66,222,.9,96))}});
+
+/* Exactly on time */
+const ksSmoke=(x,y,s)=>lpAt(x,y,s,`<circle r="30" fill="#fffaf0" stroke="#b93a2a" stroke-width="8"/><path d="M-18 3H12V11H-18Z" fill="#fffdf6" stroke="#2b1c18" stroke-width="2.500"/><path d="M12 3H19V11H12Z" fill="#e8862a"/><path d="M14-2q8-7 0-13" fill="none" stroke="#8a7a68" stroke-width="3"/><path d="M-21-21L21 21" stroke="#b93a2a" stroke-width="8"/>`);
+const ksSparkle=(x,y,s)=>lpAt(x,y,s,`<path d="M0-16Q3-3 16 0Q3 3 0 16Q-3 3-16 0Q-3-3 0-16Z" fill="#fff8e6" ${lpInk}/>`);
+const ksKitchen=(more='')=>ksRoom(`<path d="M-400 128H820V210H-400Z" fill="#c9ced1" ${lpInk}/><path d="M-400 120H820V134H-400Z" fill="#e6eaeb" ${lpInk}/>${more}`,'#dfeeee',208);
+Object.assign(HDTHING,{kssmoke:['The no-smoking sign',()=>ksSmoke(0,0,1)],kscert:['The form with the result on it',()=>ksForm(0,0,0,.52,'PASS')]});
+Object.assign(LOOPPIC,{
+ ks_inspector:{say:'Khun Sù-daa in the doorway of the shop, with a clipboard',draw:()=>ksRoom(`<path d="M120 4H300V210H120Z" fill="#bfe3e6" ${lpInk}/>`+pic('suda',210,244,1.6)+lpAt(366,70,1,`<circle r="34" fill="#fffaf0" ${lpInk}/><path d="M0 0V-24M0 0L-18-4" stroke="#2b1c18" stroke-width="5" stroke-linecap="round"/>`),'#cfe0d6',206)},
+ ks_clean:{say:'The kitchen, so clean that it shines',draw:()=>ksKitchen(`<path d="M150 120V84Q150 66 168 66H186" fill="none" stroke="#2b1c18" stroke-width="13"/><path d="M150 120V84Q150 66 168 66H186" fill="none" stroke="#c9ced1" stroke-width="7"/>`+ksSparkle(70,80,1.5)+ksSparkle(260,62,1.1)+ksSparkle(340,96,1.7)+ksSparkle(220,168,1.2))},
+ ks_notyet:{say:'An empty hook on the wall, where a sign should be',draw:()=>ksRoom(`<rect x="140" y="36" width="140" height="110" rx="8" fill="none" stroke="#8a7a68" stroke-width="5" stroke-dasharray="4 13" stroke-linecap="round"/><path d="M210 50v12q0 9 9 7" fill="none" stroke="#2b1c18" stroke-width="6" stroke-linecap="round"/>${lpText('?',210,122,52,'#8a7a68')}`)},
+ ks_already:{say:'A list with every line ticked',draw:()=>ksBar(ksPaper(210,106,-2,180,176,[0,1,2,3].map(i=>`<path d="M-14 ${-58+i*38}H62" stroke="#c9bda2" stroke-width="7"/>${ksYes(-48,-60+i*38,.7)}`).join('')),'#cfe0d6',214)},
+ ks_check:{say:'Khun Sù-daa looking very closely at the counter through a magnifying glass',draw:()=>ksKitchen(pic('suda',120,262,1.6)+lpTurn(250,96,-30,`<path d="M0 30V76" stroke="#2b1c18" stroke-width="15" stroke-linecap="round"/><path d="M0 30V76" stroke="#c98a4b" stroke-width="9" stroke-linecap="round"/><circle r="32" fill="#e6f4f6" fill-opacity=".8" ${lpInk}/>`))},
+ ks_pass:{say:'A form with a big green tick on it, and the word PASS',draw:()=>ksBar(ksForm(150,110,-4,1.35,'PASS')+ksYes(302,106,2.4),'#dbe3d2',214)},
+ ks_gloves:{say:'A pair of rubber gloves, hanging over the sink',draw:()=>ksKitchen(pic('k_tungmue',210,150,2.1))},
+ ks_nosmoke:{say:'A no-smoking sign',draw:()=>ksRoom(ksSmoke(210,100,2.3))},
+ ks_better:{say:'A cracked wall, and the same wall mended',draw:()=>`<path d="M-400-200H820V460H-400Z" fill="#efe0c2"/><path d="M-400-200H196V460H-400Z" fill="#d8c8a8"/><path d="M90 20l16 40-24 30 30 36-14 44" fill="none" ${lpInk}/><path d="M196-200V460" stroke="#2b1c18" stroke-width="5"/>${ksSparkle(262,60,1.3)}${ksSparkle(352,110,1.7)}${ksSparkle(284,164,1.1)}${ksArrow(196,110,90,1.1)}`},
+ ks_cert:{say:'A doctor’s certificate',draw:()=>ksBar(ksPaper(210,106,-3,190,176,lpText('DOCTOR’S',0,-52,22,'#5a3522')+lpText('CERTIFICATE',0,-28,22,'#5a3522')+'<path d="M-66-6H66M-66 14H30" stroke="#c9bda2" stroke-width="6"/><path d="M-14 34H14V44H24V62H14V72H-14V62H-24V44H-14Z" fill="#3f8f5a"/>'),'#dbe3d2',214)},
+ ks_trap:{say:'A grease trap under the sink',draw:()=>ksKitchen(pic('k_tangdak',210,212,1.8))},
+ ks_staff:{say:'Pêe Wǎan, standing very straight, and next to her the shop dummy, standing even straighter',draw:()=>ksRoom(pic('wan',140,246,1.55)+pic('k_hun',290,246,1.45),'#cfe0d6',206)},
+ ks_onthewall:{say:'The form that says PASS, in a frame on the wall',draw:()=>ksRoom(`<path d="M134 12H286V178H134Z" fill="#c98a4b" ${lpInk}/>`+ksForm(210,95,0,1.1,'PASS')+ksYes(330,96,1.3))},
+ ks_flourbag:{say:'A box with a bag of flour on the front',draw:()=>ksBar(ksBox(206,194,1.9,ksOn('k_bpaeng')))},
+ ks_trolley:{say:'Bpâa Nuan at the door with a trolley of boxes',draw:()=>ksRoom(`<path d="M30 4H190V210H30Z" fill="#bfe3e6" ${lpInk}/>`+pic('nuan',110,244,1.5)+ksPile(1,250,200,.9)+ksPile(1,340,200,.9)+ksPile(1,296,143,.9)+`<path d="M196 204H396" stroke="#2b1c18" stroke-width="10" stroke-linecap="round"/><circle cx="226" cy="222" r="13" fill="#3a2b24"/><circle cx="366" cy="222" r="13" fill="#3a2b24"/>`,'#cfe0d6',206)}});

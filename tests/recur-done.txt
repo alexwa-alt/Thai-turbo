@@ -31,3 +31,5 @@ c_beans
 c_permit
 c_sign
 c_menu
+c_cakes
+c_inspect
