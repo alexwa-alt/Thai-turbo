@@ -1,0 +1,438 @@
+# The new-storybook skill, in one document
+
+A skill is a set of saved instructions that Claude follows for one kind of job. This one: Make a new illustrated, animated Thai read-aloud storybook for Yak Rian, from story brief to a finished artifact, including its page transitions and animations. Use when the owner asks for a new story or storybook, the next story, a transition or animation effect, or changes to how stories are made.
+
+**This is a copy for reading.** The working version is the folder [`.claude/skills/new-storybook/`](../../.claude/skills/new-storybook/). Change that, not this page, then remake the page with `python3 tools/export-skill.py`.
+
+## Contents
+
+- [Make a new storybook](#make-a-new-storybook) (`SKILL.md`)
+- [Lessons from building 1A2](#lessons-from-building-1a2) (`lessons.md`)
+- [Making the pictures](#making-the-pictures) (`pictures.md`)
+- [Movement and transitions](#movement-and-transitions) (`motion.md`)
+- [Motion catalogue](#motion-catalogue) (`motion-catalogue.md`)
+- [Making a transition wondrous](#making-a-transition-wondrous) (`wonder.md`)
+- [The style script](#the-style-script) (`style.py`)
+
+---
+
+## Make a new storybook
+
+The standard to match is story 1A2, "Little buffalo looks for Mum" (`trials/storybook/play.html`), which the owner called perfect. Match its **quality**, not its look: every story should feel like its own book.
+
+### Read first
+
+1. `docs/stories/story-briefs.md`: the story and the writing rules. Its META section binds.
+2. `docs/stories/story-register.md`: the styles, transitions and devices already used.
+3. `story-assets/README.md`: the shared picture library and its rules.
+4. [lessons.md](#lessons-from-building-1a2): what has worked and what has failed with this owner and these tools.
+5. [pictures.md](#making-the-pictures) before making any picture; [motion.md](#movement-and-transitions) and [wonder.md](#making-a-transition-wondrous) before writing any animation.
+6. `docs/stories/storybook-in-the-app.md` when the story is going into the game: who is speaking, the warm-up and where each part lives.
+7. The art document, fresh each time because the owner keeps improving it: https://claude.ai/artifact/Hw1ENWq9jAJUhJ3TCd7599 (ask for the link if it will not open).
+
+### Talking to the owner
+
+The owner is new to web development: explain each technical term the first time. Report what was not tested (real phone, sound, Thai) in plain words.
+
+### Always declare reuse
+
+The owner judges whether a reused picture suits the story, so never slip one in. Whenever any picture is not newly generated for this story (from the library or another story's folder):
+
+- **Before using it:** show it on a contact sheet beside this story's approved anchor, and list each one with its id, the story it came from, the pages it would appear on, and any change (flip, resize, recolour). Ask for a yes or no on each; a no means generate a new one.
+- **In every delivery** (first page and whole book): repeat the list of reused pictures, or say that everything is new.
+
+A swap or a new reuse made later, to fix something, needs declaring too.
+
+### Stages
+
+Asked only for a transition or animation demo? These stages do not apply: see the top of [wonder.md](#making-a-transition-wondrous), and `docs/guides/making-demos.md` for where every file is.
+
+Each stage ends with the owner's yes before the next starts. Small, visible steps are what worked.
+
+1. **Ask.** Which story (or propose one from the register), and anything the brief leaves open: page count, sound, anything special.
+2. **Design.** Propose, in a short table: the look as feature codes (`W -W6 TK2`), a palette, the signature transition, how pages and characters arrive, and one device that belongs to this story's plot. Run `python3 story-assets/assets.py find <family>` and say which library pictures could be reused. Check each against the register: the look differs from every story sharing its family (W, M, P, N) in at least the sub-style, palette and composition; the signature transition and arrival are new. Say what you are borrowing and from where, and open the reference pictures before claiming a likeness.
+3. **Words.** Page by page: romanised Thai (SPELLING in `game/words.js`), Thai script, English, who says it (one speaker a line; the narrator is blank), and what the picture shows. Tier controls vocabulary and grammar. Flag every line as unchecked until a Thai speaker has read it.
+4. **Anchors.** Generate only the main characters (each needs a clear face, for the portrait beside its lines) and one full scene, with the best model. Offer two options if the style is unproven. Once approved, do not restyle it.
+5. **Cost.** List every picture. **Search the library first** (`assets.py find <family> <word> --sheet …`), compare candidates side by side with the approved anchor, and never cross families. Mark reused and new, and give a price for the new ones before generating.
+6. **One page.** Build page 1 with its arrival, idle movement and signature transition, to the standard in wonder.md. Publish it. Tune until the owner is happy: this is the standard for the rest.
+7. **The book.** Generate the rest, check each on a contact sheet, build all pages and transitions.
+8. **Check.** Screenshot every page and the middle of every transition, at 844×390. Look at them all.
+9. **Deliver.** A private artifact, the cost, what to judge, what is untested.
+10. **Record.** Add new reusable pictures to the library (`assets.py add`), note reuses (`assets.py used`), run `assets.py check`. Update `docs/stories/story-register.md`, add to lessons.md whatever surprised you, run `python3 tools/export-skill.py` (it remakes the readable copy of this skill in `docs/`), commit and push.
+
+If stories ever change what the game itself teaches, update `docs/learning/grammar-checklist.md` (see CLAUDE.md).
+
+### Code to start from (`trials/storybook/`)
+
+| File | Does |
+|---|---|
+| `gem.py` | one Gemini picture; logs model, tokens and result to `api-usage.csv`. Prefix output names with the story id (`2A2-elephant`) |
+| `gen.py`, `cheap.py`, `prompts/` | the 1A2 requests, as worked examples |
+| `cut.py`, `cut_page1.py` | cut the magenta away, make outlines and painting order |
+| `play.js`, `play.html`, `story.js` | the player |
+| `transitions/fx.js` | light, paint, water, particle and camera tools for transitions |
+| `transitions/index.html` | six worked transitions the owner called stunningly beautiful |
+| `transitions/shots.js` | contact sheets at chosen moments, errors and draw time |
+
+`play.js` is written around 1A2. **Before the second story**, split it into a shared player (painting, drawing, words, taps, rotation) and a per-story file (pages, positions, transitions), and check 1A2 still looks the same. Put each new story in its own folder.
+
+### Parked
+
+Trial cheaper picture models against 1A2 (`cheap.py` is ready, unrun). Raise it when there is credit and before making many stories. Detail: `trials/storybook/api-usage.md`.
+
+---
+
+## Lessons from building 1A2
+
+### Worked
+
+- Asking before starting, then one exemplar story rather than a general system.
+- Offering art styles to choose between before writing the whole story.
+- The owner trying a detailed prompt in the Gemini app first: it showed the quality gap at once.
+- Splitting every scene into separate pictures, cut out in code.
+- One page first, tuned with the owner, then the rest. "Feel free to take creative licence" after that produced transitions the owner called perfect.
+- Character references cropped tight: all 15 later pictures were right first time (the first batch needed 6 redos).
+- Contact sheets and screenshots at every step: they caught the frown on a happy page, the straight edges, the tiles.
+- Logging every request with its model and cost.
+
+### Transitions, two passes
+
+- The first pass of six ideas moved correctly but was judged flat and crude. The second added light, depth, texture, particles, a camera, the subject's reaction and a wonder moment felt by the viewer: "stunningly beautiful". Go straight to that standard ([wonder.md](#making-a-transition-wondrous)).
+- The owner's one example ("eyes adjusting to the light") was a model for all six, not a fix for one.
+- A fresh agent, given only these files, built a good lightning transition (2B2). It was slowed by figures, a clash between flat mural style and painted lighting, and hidden slow moments; wonder.md now covers these.
+- Code drawing lost to Gemini for still illustration, but with light and atmosphere it carries transitions well.
+
+### Did not work
+
+- **Code-drawn art**: charming but simple. Generated art was "clearly better". Use code for movement, Gemini for pictures.
+- **Redrawing a look the owner liked.** A repaint of the watercolour was rejected in favour of the earlier version. Change only what was asked.
+- **Claiming influence from a document's text alone.** The first mock-ups had not looked at its pictures, and the owner asked which artists they referenced.
+- A first set of flat pictures could not be animated. Plan the layers before prompting.
+- The first paint-in (a plain brush wipe).
+- Ways of holding the key: a network secret accepted the key but could not return pictures; the free tier allows no pictures; prepaid credit ran out mid-trial. Test the key with one request before planning a session round it.
+- Words like "hear it again" with no sound installed led the owner to ask where the sounds were.
+- Work kept only in the temporary folder. Scripts and prompts now go in the repository; raw full-size pictures are still not kept.
+
+### Cost of 1A2
+
+29 pictures, about US$3.90, plus a few early requests that may have been billed. 22 are in the book. See `trials/storybook/api-usage.md`.
+
+### Not yet verified
+
+A real phone; the Thai (native speaker); sound; reading aloud and recording (the original aim of the feature, not built).
+
+---
+
+## Making the pictures
+
+### Style text
+
+Download the art document's `index.html` (read_file with `paths`), then:
+
+    python3 .claude/skills/new-storybook/style.py <that index.html> "W -W6 TK2"
+
+It prints the STYLE and DO NOT INCLUDE blocks from the owner's feature codes. A leading `-` removes a feature. `TK-a` borrows one reference picture's treatment. Never send an artist, film or character name to Gemini.
+
+### The key and the model
+
+- `GEMINI_API_KEY` is an environment variable in the **Thai-turbo** cloud environment. Check it is set without printing it. A network secret does not work for pictures.
+- A changed variable loads only after the session has been left idle for about 10 minutes.
+- Errors: 402 means prepaid credit has run out; 429 with `limit: 0` means a free-tier key, which makes no pictures. Neither is fixed by waiting.
+- 1A2 used gemini-3-pro-image (about US$0.134 per 1K or 2K picture). Check current prices; `ai.google.dev` was not reachable from the environment, so prices came from web search.
+
+### Look in the library before generating
+
+`story-assets/` holds reusable pictures tagged by style (see its README). Reuse costs nothing. Never take one from another family, and check even a same-family picture against the story's anchor. When a set is reused, use its `_reference.jpg` as the style reference for new props, so they match it. A new look gets a new set folder and catalogue entry.
+
+### One picture per moving thing
+
+Gemini returns flat pictures, never layers.
+
+- **Backgrounds** (16:9, 2K): landscape only, on cream paper with a ragged margin. Make other times of day and settings by editing the first one, so hills and horizon stay put.
+- **Characters and props** (1:1, 1K is enough): one subject, "completely uncropped", on "perfectly flat solid magenta #FF00FF, edge to edge; no ground, shadow or scenery". Pick another key colour if the subject is pink or purple.
+- **Poses**: each is a new picture from the same anchor. A blink or second walking step is an EDIT of one picture: "change ONLY …, everything else identical".
+- Draw sun, moon, ripples, fireflies, splashes and rings in code.
+
+### Prompt rules that made the difference
+
+- Attach a **crop of the character alone** as reference, and say: "a completely NEW picture; the attached image is only a style and character reference". Attaching a whole scene leaves bits of it behind.
+- State identity colours and age in words, and what they must not be ("slate grey-violet, NOT beige; a very young calf").
+- Attach no reference at all for simple objects (the mud pool only worked this way).
+- To make something smaller or move it, do it in code. Asking Gemini to shrink or shift an object was ignored.
+- Check which way each character faces; direction requests are often ignored. Flip in code.
+- Do not ask for a transparency checkerboard.
+
+### After generating
+
+Look at every picture on one contact sheet before cutting, then the cut-outs on a dark ground. Faults to fix in code rather than pay to redo: leftovers at an edge (crop), a straight cut side or foot (fade it out), a stray strip (crop), brown or clashing grass (recolour).
+
+---
+
+## Movement and transitions
+
+How to make them beautiful, with worked examples: [wonder.md](#making-a-transition-wondrous).
+
+Canvas, landscape, phones first. All of this is free: it is code, not pictures.
+
+### The bar (what the owner rejected and approved)
+
+- Rejected: one wipe that reveals the finished page ("a bit rubbish", like a PowerPoint transition).
+- Approved: **stages**. Background washes quickly; things that grow come up from the ground; characters arrive separately and slowly, as an outline then colour spreading from the face; then they come alive (breathe, blink); then the words.
+- **Depth**: a slow camera push where nearer layers grow more.
+- Transitions belong to the story: in 1A2 the calf travels, the day ends, the mud flies.
+
+### May repeat in any story (the house manner)
+
+Tap to go on; a tap while arriving finishes the page; tap a character to replay its action; words appear line by line on a soft paper halo; English on request; idle breathing, blinking and swaying; crossfade when going back; buttons that fade; portrait phones turn the page sideways; reduced-motion setting respected.
+
+### Must be fresh in each story
+
+The signature page-to-page transition, the way characters arrive, and the plot device. Check the register.
+
+### Ideas
+
+Choose from [motion-catalogue.md](#motion-catalogue), then check the register so nothing repeats.
+
+### Traps already met
+
+- A straight seam between two sliding pages: overlap them with a soft edge.
+- A repeated texture looks like bathroom tiles: paint one large texture.
+- Pieces look pasted on: give them shadow, ripples, grass in front, and tint them to the time of day.
+- A walk cycle of two pictures reads, but may look jerky; try three or four if walking matters.
+- Outlines for the sketch-in are derived from the finished picture (`cut.py`), so they line up exactly.
+- Draw animals' sounds as movement; say plainly that there is no audio unless there is.
+- Screenshots show layout, not smoothness. Say the owner is the first to judge movement.
+
+---
+
+## Motion catalogue
+
+Ideas to choose from at the Design stage. Nothing here is built unless the story register says so. Code = drawn by the player, free. Art = needs extra pictures. Effort: S, M, L.
+
+### Page to page
+
+| Idea | What the reader sees | Suits | Needs |
+|---|---|---|---|
+| Ink bloom | the next page spreads from a tapped spot like a drop in water | ink wash, 1B1 | code S |
+| Lamp out, lamp on | each light goes out; the dark opens on the next room | 1A3, 1C3 | code S, art: lit and unlit |
+| Tilt down the ladder | the view travels down or up one tall painting | 1A3, 3B2 dive | art: tall picture, code S |
+| Lifted lid | the small world's ceiling rises and a huge sky floods in | 1B1 | code M |
+| Long scroll | pages are one painting; the reader slides along it, figures repeat as time passes | murals: 3A1, 4A1 | art: wide pictures, code M |
+| Zigzag band | a gold sinthao band sweeps the old scene away | M stories | code S |
+| Through the rooftops | a mural panel's roof lifts to show the next room | 2C3, 5B1 | art M, code M |
+| Rising water | water climbs the page; what is under it is the next scene, seen rippling | 4A3, 2A2 | code M |
+| River sweep | the current carries the scene away like floating paint | 2B1, 4B1 | code M |
+| Lightning | a white flash; the next scene is there as the after-image fades | 2B2 | code S |
+| Curtain of rain | rain thickens until it hides the page, then thins on the next | 2B3, 5C1 | code M |
+| Passing shape | a trunk, bus or elephant crosses close to the lens and wipes the page | 2A2, 2C2, 5C2 | art S, code S |
+| Window of the bus | scenery streaks past the glass and settles somewhere new | 2C2 | art S, code S |
+| Turning letter | the sheet folds up; the next scene is on its back | 4C1 | code M |
+| Notebook page lifts | a real page curl, with writing that becomes the picture | 5C1 | code M |
+| Screen change | puppets leave the lamp-lit screen; new ones arrive, huge then sharp | P stories | code M |
+| Map line | a drawn line travels a map and the place opens from its end | 5C2, 3C3 | art S, code M |
+| Colour drains, colour returns | the page fades to line, the next fills with colour | 3A3, 2B3 | code S |
+
+### Arrivals (how a page builds)
+
+| Idea | Suits |
+|---|---|
+| Staged paint: washes, plants grow, outline then colour (**used: 1A2**) | do not reuse as the signature |
+| Ink strokes land one at a time, a creature per stroke | ink wash |
+| Gold first: gold leaf presses on, colour follows | M |
+| Silhouettes slide up on rods from below the screen, joints swinging | P |
+| Lantern or torch: only what the light touches exists | 2A3, 3A3, 1C3 |
+| Pop-up book: flat pieces stand up from the fold | 3C1, 4C3 |
+| Paper cut-outs dropped and settling, with shadows | 5A3, 3C1 |
+| Pattern first: curls of cloud and water grow, the scene fills the gaps | N |
+| Memory: faint pencil, then only the remembered thing takes colour | 3C3, 5C1 |
+| Card puppets pinned together: pieces are laid down one by one, then joined at their brads | T (paper theatre) |
+
+### Life on the page
+
+Wind crossing grass, washing and hair; rain and rings on water; reflections that wobble; fireflies; smoke and steam curling; lamp flicker with swinging shadows; clouds drifting; birds crossing; fish shadows; a gecko that turns up everywhere; breathing and blinking; hair-thin "boiling line" shimmer; parallax as the phone tilts (needs permission on iPhone).
+
+For the T (paper theatre) look: limbs and heads swing round visible pins in small, stiff stop-motion steps, and the front, middle and back layers shift by different amounts. The rules are under “How it moves” in `docs/stories/story-style-guide.md`. Not built yet.
+
+### Taps and reading
+
+- Tap a thing: it answers (moves, glows, grows its word).
+- Tap a word: the thing it names lights up.
+- Drag to lift, pour, wipe fog off a window, or hold to blow out a lamp.
+- Read a line aloud: the picture answers when the line is done (needs the recording feature).
+
+### Devices tied to a plot
+
+| Story | Device |
+|---|---|
+| 1A3 | one lamp goes out per goodnight; the gecko to find |
+| 1B1 | the world is a small circle that widens each time the frog peeks |
+| 1C3 | the reader flips the switch at the end |
+| 2A2 | splashes get bigger until one wets the screen |
+| 2C2 | clues collect in the bag and can be re-opened |
+| 2C3 | gold leaves pile in a tin; the shrine brightens with cleaning |
+| 3A3 | each colour found returns to the whole picture |
+| 3C1 | a painted line splits the stall, and fades as they join |
+| 4C3 | each fib stays on screen, piling up until the confession |
+| 5A1 | the child's changes redraw the puppets as they watch |
+| 5C1 | the notebook's words appear just before they happen |
+| 5C2 | today's street fades to show the canal underneath |
+
+### Where to look for more
+
+GL Transitions (npm `gl-transitions`, about 500 ready-made picture-to-picture effects, nearly all MIT licence): for example InkBleed, WatercolorDissolve, FoldedInk, PaperTear, InvertedPageCurl, RainPuddle, ShadowPlay, SkyLanterns, PetalGust, LeafWipe. Check the licence of each before use.
+
+Six of these are built as full demos in `trials/storybook/transitions/` and approved by the owner (lamps out, lifted lid, lantern light, rising water, turning letter, the old canal). None is in a story yet. See [wonder.md](#making-a-transition-wondrous).
+
+---
+
+## Making a transition wondrous
+
+Read this before writing any transition or animation. The owner's verdicts on the same six ideas: first pass "all fall a bit flat... a bit crude"; second pass "stunningly beautiful". The ideas did not change. This is what did.
+
+See it: `trials/storybook/transitions/index.html` (published privately as "Storybook transition demos"). Its drawing tools are in `trials/storybook/transitions/fx.js`; use them, do not rewrite them.
+
+### The bar
+
+A transition is a short scene with a feeling in it, not a change of picture. Aim for the reader to *experience* what the character does: dazzled, underwater, remembering. The owner asked for "that storybook sense of wonder" and "a bit more sparkle". Do not show a first pass that only moves shapes correctly.
+
+### Just a transition demo?
+
+If asked only for a transition or animation demo, not a story: skip the story stages and owner approvals in SKILL.md, spend nothing on pictures, and follow this file. Read the brief and check `docs/stories/story-register.md` so the idea is new. Build a page beside a copy of `fx.js`, look at it, then deliver it privately.
+
+### When the art style says "flat"
+
+The story's art style decides **how things are drawn**; this file decides **what happens**. A mural, shadow puppet or woodcut keeps its flat shapes, its outlines and its lack of shading. Do not add side lighting, soft shadows or depth blur to it. Get the wonder from events that suit the medium: the lightning turns the whole mural into gold-on-black lacquer for a few seconds; a shadow theatre's lamp moves. The reader's own experience (dazzle, blink), particles, camera and the subject's reaction work in any style. The table below is for painted looks.
+
+### Method, in order
+
+1. **Name the feeling and the one wonder moment** in a sentence. "He has never seen daylight: we are blinded, then the world comes into focus."
+2. **Storyboard in beats** with times, 10–16 s: quiet life → a small warning → anticipation → the change → the peak (the wonder moment) → an after-life that keeps moving. The peak never comes before a warning (two knocks and cracks of light before the shell lifts).
+3. **Make both pictures good while still.** Screenshot the start and end before animating. If a frozen frame looks flat, motion will not save it.
+4. **Light it.** Decide where light comes from and let the change be a change of light where possible.
+5. **Add three speeds of life**: slow (camera, clouds), medium (subject, water), fast and tiny (sparks, fireflies, ripples).
+6. **Put the subject's reaction in**: eyes follow, widen or blink; a creature wakes; a head turns to look at the reader.
+7. **Finish every frame** with `finish()` (grain and soft dark edges).
+8. **Look at contact sheets** at the start, the middle of each beat and the end (`shots.js`). Fix, look again. Expect two rounds after the first full build.
+
+### What turned flat into beautiful
+
+| Flat (first pass) | Beautiful (second pass) | Tool |
+|---|---|---|
+| One flat colour per shape | gradients lit from one side, a highlight, a contact shadow | `lin`, `rad`, soft oval under feet |
+| Smooth shapes | hundreds of small translucent strokes, leaves drawn blade by blade | `dabs`, `wash`, `leaf`, `palm` |
+| Background and subject | 3–6 layers: sky, far (pale, hazy), middle, near (dark), foreground, moving at different rates | prerender with `make`, then `cam` |
+| Fade or wipe | the world's own light or matter makes the change: lamps die, water climbs, light spreads | |
+| Darkness as a see-through black layer | a light map multiplied over the scene, or a dark veil with soft holes; then warm glows added on top | `light(..., 'destination-out')`, `'multiply'`, `'lighter'` |
+| Lamps as yellow ovals | layered flame shapes, halo, flicker; smoke and embers when it dies | `light`, `bezierCurveTo` |
+| Empty air | dust, fireflies, stars that twinkle, petals, bubbles, sparks | `fireflies`, `stars`, `sparkle` |
+| Water as a coloured band | mirror image with ripples, bright crest line, things bobbing, shafts and nets of light below | `mirror` |
+| Camera still | slow push or pull the whole time, a bigger move at the peak | `cam` |
+| Linear motion | eased, arcing, with overshoot or bob; nothing starts or stops dead | `ease`, `span`, `pulse` |
+| Effect happens to the picture | effect happens to the **viewer**: eyes adjusting, blinking, droplets on the lens | `blurred`, `bloom` |
+
+### The six, beat by beat
+
+Function names are in `transitions/index.html`. Copy the technique, not the scene: the owner wants each story to feel its own.
+
+**Lamps out** (`goodnight`, 1A3). Each lamp flares down, smoke curls, embers fall, the gecko scurries, the cat falls asleep. Light map: a multiplied layer whose base colour slides from warm to deep blue, with a warm pool per burning lamp. As lamps die, moonbeams (`'lighter'` gradient quadrilaterals) and dust appear: **darkness brings something new**. Then `view()` grows the window to fill the screen. It is **one picture**, drawn in screen coordinates and clipped to a rectangle that interpolates from window to full screen. Crossfading a small window scene into a big one gave two moons.
+
+**Lifted shell** (`shellT`, 1B1). Knocks shake the shell, dust falls, jagged cracks glow and throw shafts of light. The shell swings up with light flooding under the rim. Then the eyes adjust: copy the frame to `snap`, lay its blurred copy (plus two offset ghosts) over it, add `bloom`, a cream white-out that fades with a power curve, lens flares, and **two blinks** drawn as curved eyelids. Focus returns over about 3 s while the camera pulls back from 2.15× to 1×. Peak white is meant to be almost total.
+
+**Lantern light** (`lanternT`, 2A3). Shadow theatre: woven screen, black cut-outs with punched holes showing the glow, jointed parts. A near-black veil has soft holes punched round the lantern. Each creature **wakes** when lit (head rises, ears, eyes open), sparks burst, and it keeps a little light. The lantern travels on arcs and leaves a spark trail. Finale: darkness lifts and 64 lanterns of three sizes rise. A payoff bigger than anything before it.
+
+**Rising flood** (`floodT`, 4A3). Lit shopfronts, rain, ripple rings, wet-road reflections. The waterline is three added sine waves; above it the dry street, below it an underwater world drawn separately (tint, light shafts, caustic lines, weed, coral, fish, bubbles, motes). A band under the surface mirrors the street; things float on the crest. When the water passes the top, droplets run down the "lens". Then the naga turns, looks at the reader, blinks, and its jewel lights.
+
+**Folding letter** (`letterT`, 4C1). The page shrinks onto a dark table with a shadow and fireflies, so it reads as an object. Each third folds in **50 strips that widen as they come forward** (false perspective), with shading that follows the angle, a lit edge and a cast shadow. The paper back has grain. A wax seal pops on, the packet lifts, tilts and turns over, the seal breaks in a burst of sparks. The memory **draws itself in ink**, then colour spreads from the important places, then it comes alive: reflections, petals, birds.
+
+**Canal underneath** (`canalT`, 5C2). Both cities are full of life before they meet (neon, headlights, wet reflections). The pointing hand sends rings; an irregular, breathing circle opens on the old canal, edged by three widths of additive light, outer echo rings and sparks. The old window lights **lift off as fireflies**, so the new world is made from the old one.
+
+### People, faces and patterns
+
+Most of the time goes here, and the library has little help. What has worked:
+
+- A limb is one smooth tapered outline through shoulder, elbow and wrist points, not separate ovals.
+- A hand is a single closed shape with the fingers drawn into its edge; turn and mirror it as needed.
+- Patterned cloth: clip to the garment's outline, then repeat a small motif.
+- A face needs eyes that can widen, shut and look. One highlight dot in each eye.
+- Draw each figure as a function with options (`dazzled`, `smile`), so reactions are a number that changes.
+- Check figures on a full-size picture, not the thumbnails.
+
+### Flashing and reduced motion
+
+- **Never more than three flashes in any one second**, and prefer one. Ramp a white-out up over at least 0.1 s and fade it slowly. Flashing can trigger seizures; tell the owner when a story has a bright flash.
+- If the device asks for reduced motion (`matchMedia('(prefers-reduced-motion:reduce)')`), show a still of the finished scene and play only when tapped.
+
+### The kit (`fx.js`)
+
+The page needs `<canvas id="c" width="1280" height="600">` before `<script src="fx.js">`. Colours for light are `'r,g,b'` strings; other colours are ordinary CSS. `X` is the screen; `g` is any canvas. Each function is listed at the top of the file. When you publish the page as an artifact, publish `fx.js` with it.
+
+### Speed
+
+Aim for under 25 ms a frame on the build machine, **including the worst moment**. Costly: hundreds of `dabs`, `leaf` or `palm` calls, full-screen gradients, several full-screen blends, redrawing figures' patterns. Paint anything that holds still once with `make()` (palms included; to sway one, draw its picture tilted). Cheap: `light()`, `drawImage` of a prepared layer.
+
+### Traps
+
+- `ctx.filter` (built-in blur) is not reliable on iPhones. Use `blurred()`.
+- Reflections cut in tall slices with large waves look like broken pixels. `mirror()` uses 3 px slices and small waves; keep it so.
+- Stacked triangles for a temple read as Christmas trees. Use `chedi()`.
+- `light()` adds light; on a pale picture it washes out. Pass `'source-over'` for mist and cloud.
+- Effects drawn in the wrong order leak across the change (lamp smoke over the night sky). Fade each old effect out before the peak.
+- Make every frame depend only on the time `T` (seeded `rnd`, never `Math.random`). Then replay, screenshots and `seek` all work.
+- Paint still layers once with `make()`; per frame only move and add. Real phones are untested: say so.
+
+### Skeleton
+
+```js
+const back=make(g=>{ /* still painting, once */ });
+function scene(T){                       // T = seconds since the start
+  const change=span(T,4,7), wonder=pulse(T,6,7,9,10);
+  X.save(); cam(1.05-.05*span(T,0,12));  // slow camera
+  X.drawImage(back,0,0); /* subject, reaction, the change, particles */
+  X.restore(); finish(.45);
+}
+window.seek=(i,t)=>...; window.render=t=>...;   // needed by shots.js; copy the player from index.html
+```
+
+Check with (`full` as a fourth word saves each moment at full size too):
+
+    NODE_PATH=$(npm root -g) node trials/storybook/transitions/shots.js page.html '[[0,[1,4,5.5,7,11]]]' /tmp/shots
+
+### With painted artwork
+
+These demos are drawn entirely in code, to prove movement and atmosphere. For a finished book, the plan is Gemini pictures (see pictures.md) with this light, water and particle work over them, each moving part a separate picture. That combination has not been tried yet: build one page and get the owner's verdict first.
+
+---
+
+## The style script
+
+`style.py` turns style codes into wording for Gemini.
+
+```python
+"""python3 style.py <art document index.html> "W -W6 TK2"  -> the style text to put in a Gemini prompt.
+Reads the owner's art document each time, so nothing is copied into the repository."""
+import sys,re
+from html.parser import HTMLParser
+class P(HTMLParser):
+    feats={}
+    def handle_starttag(self,t,a):
+        a=dict(a)
+        if 'data-code' in a: self.feats[a['data-code']]=a
+p=P();p.feed(open(sys.argv[1],encoding='utf-8').read());F=p.feats
+want,bad={},[]
+for raw in re.split(r'[\s,;]+',sys.argv[2].strip()):
+    neg,c=raw.startswith('-'),raw.lstrip('+-')
+    hit=[k for k in F if k.lower()==c.lower()] or [k for k in F if re.fullmatch(re.escape(c)+r'(\d+|-HEX|-X\d+)',k,re.I)]
+    if not hit: bad.append(raw)
+    for k in hit:
+        if neg: want.pop(k,None);F[k]['off']=True
+        elif not F[k].get('off'): want[k]=F[k]
+if bad: sys.exit('No such code: '+', '.join(bad))
+avoid=lambda k:'-X' in k
+groups={}
+for k,f in want.items():
+    if not avoid(k): groups.setdefault(f['data-group'],[]).append(f['data-send'])
+print('ART STYLE (follow closely):')
+for g,l in groups.items(): print(f'\n{g}:');print('\n'.join('- '+x for x in l))
+no=[f['data-send'] for k,f in want.items() if avoid(k)]+[f['data-name'].lower() for k,f in F.items() if f.get('off') and not avoid(k)]
+if no: print('\nDO NOT INCLUDE:');print('\n'.join('- '+x for x in dict.fromkeys(no)))
+```

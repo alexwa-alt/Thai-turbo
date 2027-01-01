@@ -19,7 +19,7 @@ The standard to match is story 1A2, "Little buffalo looks for Mum" (`trials/stor
 
 ## Talking to the owner
 
-A Physics teacher, new to web development: explain each technical term the first time. Report what was not tested (real phone, sound, Thai) in plain words.
+The owner is new to web development: explain each technical term the first time. Report what was not tested (real phone, sound, Thai) in plain words.
 
 ## Always declare reuse
 
@@ -45,7 +45,7 @@ Each stage ends with the owner's yes before the next starts. Small, visible step
 7. **The book.** Generate the rest, check each on a contact sheet, build all pages and transitions.
 8. **Check.** Screenshot every page and the middle of every transition, at 844×390. Look at them all.
 9. **Deliver.** A private artifact, the cost, what to judge, what is untested.
-10. **Record.** Add new reusable pictures to the library (`assets.py add`), note reuses (`assets.py used`), run `assets.py check`. Update `docs/stories/story-register.md`, add to lessons.md whatever surprised you, commit and push.
+10. **Record.** Add new reusable pictures to the library (`assets.py add`), note reuses (`assets.py used`), run `assets.py check`. Update `docs/stories/story-register.md`, add to lessons.md whatever surprised you, run `python3 tools/export-skill.py` (it remakes the readable copy of this skill in `docs/`), commit and push.
 
 If stories ever change what the game itself teaches, update `docs/learning/grammar-checklist.md` (see CLAUDE.md).
 
