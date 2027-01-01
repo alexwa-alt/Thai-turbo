@@ -30,6 +30,8 @@ Give your batch a one-word name, such as `taxi` or `cafe-story`. Everything new 
 - **Keep the `new-lessons-` part of the name.** Data files are joined in alphabetical order, and `loops.js` starts `MORE.loops` afresh. A file called `loops-taxi.js` would come first and be wiped.
 - **All of `src/` shares one set of names.** Start the names of your helpers with your batch, or wrap the file in `{ }`. The same goes for keys in `LOOPPIC`: check yours isn’t taken (`grep -n " yourkey:" src/61*.js`). Wrap the data file in `{ }` too.
 
+**Words that come back in the housewarming** are in `data/loops4.js`: extra goes in the last part of its 17 lessons, at levels 1 and 2. A new word in one is explained there by the lesson’s `also`.
+
 ### Files that several writers need
 
 Make small edits, on your own lines, and expect to merge them:

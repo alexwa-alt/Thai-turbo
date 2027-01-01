@@ -1,1 +1,18 @@
 # Conversations whose lines have been written to their row in docs/learning/word-plan.md. One id to a line. tests/recur.js checks them.
+p_key
+p_parcel
+p_train
+p_leak
+p_pink
+p_card
+p_chair
+hbed
+p_med
+p_rash
+p_visa
+p_hair
+mall
+p_short
+p_burnt
+p_noise
+p_toast
