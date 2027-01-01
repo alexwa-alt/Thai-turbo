@@ -2,7 +2,7 @@
 
 Every topic in the contents pages of *Thai Reference Grammar*, and whether Yak Rian teaches it yet. This file is the master copy: update it here, in the same commit as the change to the game.
 
-On 2 January 2027: **62 covered, 159 partly, 24 not yet**, out of 245.
+On 2 January 2027: **63 covered, 158 partly, 24 not yet**, out of 245.
 
 ## What the marks mean
 
@@ -94,7 +94,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 4.7 | “Which?” | 67 | 🟡 partly | nǎi met inside têe-nǎi and khon nǎi |  |
 | 4.8 | “Who?/Which person?” | 68 | ✅ covered | Quest: The Wrong Party (krai) |  |
 | 4.9 | “Why?” | 68 | 🟡 partly | tam-mai as a word card | The Worst Excuses |
-| 4.10 | “When?” | 70 | 🟡 partly | mûea-rài as a word card | Three Invitations |
+| 4.10 | “When?” | 70 | ✅ covered | Quest: Three Invitations (mûea-rài, at the end) |  |
 | 4.11 | “Where?” | 70 | ✅ covered | Quest: Lost in the Ancient City (têe-nǎi). Lesson at levels 1 and 2: Water everywhere (yùu têe-nǎi, and short yùu nǎi) |  |
 | 4.12 | “How much?” | 71 | 🟡 partly | Essential “At the check-out”: what it is, then tâo-rài, asked in the lesson. “How long” and “how far” aren’t practised |  |
 | 4.13 | “How many?” | 72 | 🟡 partly | Quest: Two of Everything. The learner answers gèe but doesn’t ask it |  |
@@ -118,7 +118,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | No. | Topic | Page | Mark | Where, or what’s missing | Planned |
 |---|---|---|---|---|---|
 | 6.1 | Present | 87 | ✅ covered | Sentence pattern: gam-lang | Where Is Everybody? |
-| 6.2 | Future | 88 | ✅ covered | Sentence pattern: jà; small-word question: jà | Three Invitations |
+| 6.2 | Future | 88 | ✅ covered | Sentence pattern: jà; small-word question: jà; quest: Three Invitations (time word first, and when jà can be left out) |  |
 | 6.3 | Past † | 91 | 🟡 partly | láew, rǔe yang and yesterday-type words are taught. bpai/maa before láew is in examples only. “Was doing” (gam-lang in the past) wasn’t found |  |
 | 6.4 | Dai before verbs † | 93 | 🟡 partly | dâai (“got to”), mâi dâai (“didn’t”) and yang mâi dâai are taught. “Not as you thought” and “as you told me to” aren’t |  |
 | 6.5 | “Ever/never/used to” † | 96 | 🟡 partly | “Ever” and “never” are taught (sentence pattern: koei). “Used to” is in examples only | Two Truths and a Lie |
@@ -309,7 +309,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 15.7 | Present time phrases | 311 | 🟡 partly | Word cards only |
 | 15.8 | Past time phrases | 312 | 🟡 partly | Word cards only |
 | 15.9 | Past phrases with phan ma | 318 | ⬜ not yet |  |
-| 15.10 | Future time phrases | 318 | 🟡 partly | Word cards only |
+| 15.10 | Future time phrases | 318 | 🟡 partly | Quest: Three Invitations uses prûng-née and kuen-née. The others are word cards only |
 | 15.11 | “When” (as a conjunction) | 323 | ✅ covered | Small-word question: dtohn |
 | 15.12 | Other words for “when” | 325 | 🟡 partly | mûea with a time in examples only |
 | 15.13 | Talking about time | 326 | 🟡 partly | Examples only (mâi mee way-laa) |
