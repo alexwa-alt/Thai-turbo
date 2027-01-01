@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mekhala and Ramasun: title card and page 1</title>
+<meta name="claude:search" content="The opening of a Thai picture story told as a paper theatre: a title card in a wooden toy theatre, a child and grandmother by the sea, and a walk along a mural to the goddess Mekhala dancing on a cloud. Puppets are joined with split pins and can be flicked.">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0d0a08;font:16px/1.35 system-ui,sans-serif;color:#29251e}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#words{position:fixed;left:50%;top:10px;transform:translateX(-50%);width:min(460px,70vw);background:#e4d2a4;border:2px solid #704b32;border-radius:10px;box-shadow:4px 6px 12px #0008;padding:6px 14px;text-align:center}
+#words.side{left:10px;transform:none;width:min(360px,44vw)}
+#who{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#874d38;min-height:1em}
+#th{font-size:24px}#rom{font-size:16px;font-weight:600}#en{font-size:14px;color:#55563a}
+button{font:inherit;padding:8px 14px;border-radius:20px;border:1px solid #a58d63;background:#3a3025e6;color:#efe2c0}
+#back{position:fixed;left:8px;bottom:8px}#next{position:fixed;right:8px;bottom:8px}#mute{position:fixed;right:8px;top:8px}
+#start{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-size:20px;padding:14px 26px}
+#turn{display:none;position:fixed;left:0;right:0;bottom:64px;text-align:center;color:#efe2c0}
+@media (orientation:portrait){#turn{display:block}#words,#words.side{left:50%;transform:translateX(-50%);width:84vw;top:60px}}
+[hidden]{display:none!important}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="words" hidden aria-live="polite"><div id="who"></div><div id="th" lang="th"></div><div id="rom"></div><div id="en"></div></div>
+<button id="start">Tap to begin</button>
+<button id="back" hidden>◂ Back</button><button id="next" hidden>Next ▸</button><button id="mute" aria-pressed="false">Sound on</button>
+<div id="turn">Turn your phone sideways</div>
+<script src="pieces.js"></script><script src="art.js"></script><script src="book.js"></script>
+</body></html>
