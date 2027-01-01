@@ -15,6 +15,7 @@ This list comes from five chats: the one that built most of the game, the one th
 | 5 | [A pet at home](#5-a-pet-at-home) | Pictures painted, lines drafted | Three decisions |
 | 6 | [More objects at different distances](#6-more-objects-at-different-distances) | List written | You to pick from it |
 | 7 | [More stories on the Tales tab](#7-more-stories-on-the-tales-tab) | One of 29 in the game | A story to be chosen |
+| 8 | [Holiday events](#8-holiday-events) | Agreed, not started | The master list of holidays |
 
 ## Agreed, but not started
 
@@ -104,6 +105,16 @@ The shelf shows 29 stories. Only “Little buffalo looks for Mum” can be opene
 - **Decided:** each new story gets tap-to-translate, faces for its speakers, how each word sounds, a warm-up that doesn’t give the story away, and tags for the filter. The [guide](storybook-in-the-app.md) says how.
 - **Do first:** before a second story, move the buffalo story’s page staging out of the shared player, so each story has its own.
 - **Not built yet, for stories that need it:** overlapped faces for characters speaking together, a faded face for a thought, and narration and speech on the same row.
+
+### 8. Holiday events
+
+The game marks the holidays people in Thailand celebrate with a special event, and teaches the words that go with each one before it arrives.
+
+- **First step:** a master list of every holiday that’s recognised in Thailand in some way, including ones that aren’t traditionally Thai, such as Christmas and Halloween.
+- **Then:** a special event in the game for each one.
+- **Teaching:** the event’s vocabulary starts to appear about one or two weeks beforehand.
+- **Perhaps:** a story about the history of the holiday to go with it.
+- **Related:** the “Festival items” idea under [Suggested, but never decided](#suggested-but-never-decided), which hasn’t been agreed.
 
 ## Grammar to include eventually
 
