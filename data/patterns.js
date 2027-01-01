@@ -112,6 +112,15 @@ MORE.patterns=[
 สั่งอาหาร|sàng aa-hǎan|I’m going to order some food.
 ถอนเงิน|tǒhn-ngoen|I’m going to withdraw money.
 ทอดไข่|tôhd kài|I’m going to fry an egg.`},
+{id:'baang',lv:3,th:'…อะไรบ้าง',rom:'… à-rai bâang',key:'à-rai bâang',what:'It asks for the whole list, not just one thing',rule:'Ask the question, then add bâang to show you expect more than one answer.',ex:[L('กินอะไรบ้าง','gin à-rai bâang','What did you eat?'),L('ใครไปบ้าง','krai bpai bâang','Who’s going?'),L('เป็นยังไงบ้าง','bpen yang-ngai bâang','How are things?')],swap:`
+ซื้อ|súe|What are you buying, altogether?
+สั่ง|sàng|What did you order, altogether?
+ทำ|tam|What are all the things you do?
+ชอบกิน|chôhb gin|What sort of things do you like to eat?
+อยากได้|yàag dâai|What are all the things you’d like?
+ต้องใช้|dtông chái|What are all the things I need?
+มี|mee|What have you got?
+เอา|ao|What would you like, altogether?`},
 {id:'count',lv:2,th:'เอาสอง…ครับ',rom:'ao sǒng … khráb',key:'ao sǒng',what:'It says how many you’ll take',rule:'Say ao, then the number, then the counting word for that kind of thing.',ex:[L('เอาสองอันครับ','ao sǒng an khráb','I’ll take two.'),L('เอาสองขวดครับ','ao sǒng kùad khráb','Two bottles, please.'),L('เอาสองกำครับ','ao sǒng gam khráb','Two bunches, please.')],swap:`
 แก้ว|gâew|Two glasses, please.
 จาน|jaan|Two plates, please.
@@ -148,6 +157,15 @@ MORE.patterns=[
 เผ็ด|pèd|This one’s spicier.
 หนัก|nàg|This one’s heavier.
 เบา|bao|This one’s lighter.`},
+{id:'same',lv:3,th:'…เหมือนกันไหม',rom:'… mǔean-gan mái',key:'mǔean-gan',what:'It asks if two things are the same',rule:'Name what you’re comparing, then say mǔean-gan. For the same amount or the same price, say tâo-gan instead.',ex:[L('กาแฟเหมือนกันไหม','gaa-fae mǔean-gan mái','Are the coffees the same?'),L('ไม่เหมือนกัน','mâi mǔean-gan','They aren’t the same.'),L('ราคาเท่ากัน','raa-kaa tâo-gan','They’re the same price.')],swap:`
+เค้ก|kég|Are the cakes the same?
+โซฟา|soh-faa|Are the sofas the same?
+กระเป๋า|grà-bpǎo|Are the bags the same?
+สี|sěe|Are the colours the same?
+ห้อง|hôhng|Are the rooms the same?
+เมนู|may-nuu|Are the menus the same?
+สองอันนี้|sǒng an née|Are these two the same?
+ตั๋ว|dtǔa|Are the tickets the same?`},
 {id:'proh',lv:3,th:'ผมมาช้าเพราะ…',rom:'phǒm maa cháa próh …',key:'próh',what:'It gives the reason',rule:'Say what happened, then próh and the reason.',ex:[L('มาช้าเพราะรถเสีย','maa cháa próh ród-sǐa','I’m late because my car broke down.'),L('ยอดขายตกเพราะฝน','yôhd-kǎai dtòg próh fǒn','Sales are down because of the rain.'),L('รั้วพังเพราะควาย','rúa pang próh kwaai','The fence broke because of the buffalo.')],swap:`
 รถติด|ród-dtìd|I’m late because of the traffic.
 ฝนตก|fǒn dtòg|I’m late because it was raining.

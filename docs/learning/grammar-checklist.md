@@ -101,7 +101,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 4.14 | “To what extent?/to what point?” | 72 | 🟡 partly | kâe-nǎi in examples only |  |
 | 4.15 | “How?/in what way?” | 73 | 🟡 partly | yang-ngai as a word card |  |
 | 4.16 | “What kind?” | 75 | 🟡 partly | Examples only |  |
-| 4.17 | “Some” with questions | 75 | ✅ covered | Small-word question: bâang | Who Ate the Pizza? |
+| 4.17 | “Some” with questions | 75 | ✅ covered | Small-word question: bâang; quest: Who Ate the Pizza?; sentence pattern: à-rai bâang |  |
 
 ## 5. Expanded sentences
 
