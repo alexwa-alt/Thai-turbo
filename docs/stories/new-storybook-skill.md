@@ -183,6 +183,7 @@ A flat picture dropped onto a book drawn in perspective was rejected. What was a
 - The ending was changed from a wall of all the scenes (it fought the folding) to a fade to black and the lights coming up on the open book (a pan across showed the flat cut edge of the pop-up scenery), one lead's blaze of light that reveals the cast, bows, and the book folding shut. In software browsers it draws only a few frames a second, so check it by setting the time, not by waiting.
 - The first pop-up crashed a phone. Draw pieces no bigger than the screen can show and trim them to their art, size the 3D stage in screen pixels rather than scaling a large one down, free the pieces while the book is read, and avoid masks and per-frame filters over 3D.
 - The owner wants thunder only where the story calls for it. Do not put a sound on every page turn or flash.
+- The Claude iPhone app keeps its own bar above an artifact when the phone rotates, which pushes a landscape story off-centre. With rotation lock on, a page that turns itself a quarter in portrait fills the screen better: turn `body` with CSS and measure with the helpers at the top of `trials/storybook/2B2/boxes.js`.
 
 ---
 

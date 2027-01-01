@@ -5,10 +5,9 @@ const load=(n,src)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{img[
 const H=900;let W=1600,V={s:1,x:0,y:0};
 /* A phone app can put its own bar above the page, so the tale sits low on the screen. Leave some room
    underneath to even it up, but never so much that the scene stops filling the width. */
-let VH=innerHeight;
-function foot(){const gap=Math.min(screen.width,screen.height)-innerHeight;
+function foot(){const gap=Math.min(screen.width,screen.height)-innerHeight;if(side)return 0;
  return matchMedia('(pointer:coarse)').matches&&innerWidth>innerHeight&&gap>40&&gap<130?Math.round(Math.max(0,Math.min(gap*.65,innerHeight-innerWidth*900/2500))):0}
-function size(){const d=Math.min(2,devicePixelRatio||1),f=foot();VH=innerHeight-f;document.documentElement.style.setProperty('--foot',f+'px');cv.width=innerWidth*d;cv.height=VH*d;
+function size(){measure();const d=Math.min(2,devicePixelRatio||1),f=foot();VH-=f;document.documentElement.style.setProperty('--foot',f+'px');cv.width=VW*d;cv.height=VH*d;
  W=Math.max(1600,Math.min(2500,H*cv.width/cv.height));V.s=Math.min(cv.width/W,cv.height/H);V.x=(cv.width-W*V.s)/2;V.y=(cv.height-H*V.s)/2}
 let drawn=0;   // counts frames, to know which puppets are on the picture now
 let popM=null;   // a pop-up piece standing up
@@ -435,7 +434,7 @@ function tick(dt){T+=dt;
 function draw(){if(mode!=='end')Popup.show(mode==='title'?title:null);if(mode==='title')drawOpening(title);else if(mode==='book')drawWall();else if(mode==='end')drawEnd();else{X.setTransform(1,0,0,1,0,0);X.fillStyle='#0d0a08';X.fillRect(0,0,cv.width,cv.height)}}
 
 /* ---------- touch: flick a piece on its pin, or tap elsewhere to go on ---------- */
-const world=e=>{const d=cv.width/cv.getBoundingClientRect().width;return [(e.clientX*d-V.x)/V.s,(e.clientY*d-V.y)/V.s]};
+const world=e=>{const d=cv.width/cv.offsetWidth,[x,y]=local(e);return [(x*d-V.x)/V.s,(y*d-V.y)/V.s]};
 const CAST=[['gran','child'],['mek'],['ram','mek'],['ram','mek'],['mek','ram'],['ram','mek'],['mek','ram'],['woman','man','mek'],['ram','mek'],['gran','child']];
 function hit(x,y){const who={child,gran,mek,ram,man,woman};for(const pu of CAST[page].map(n=>who[n])){const M=pu.matrices();
   for(let i=pu.order.length-1;i>=0;i--){const n=[].concat(pu.order[i])[0];if(!n||n==='hips'||n==='body'||n==='torso'||!(n in pu.p))continue;const l=M[n].inverse().transformPoint({x,y});
@@ -469,14 +468,14 @@ Promise.all([...Object.entries(ART).map(([n,a])=>load(n,a.src)),...Object.entrie
 /* where Mekhala's crystal is on the screen, for her scroll to fly out of */
 /* every face on the picture, in screen pixels, so the words can keep off them */
 const HEADS={manHead:[.5,.62,.42],womanHead:[.5,.62,.42],childHead:[.55,.55,.46],granHead:[.45,.55,.46],m_head:[.62,.62,.46],r_head:[.4,.62,.5]};
-Boxes.faces(()=>{const d=cv.width/cv.getBoundingClientRect().width,out=[];
+Boxes.faces(()=>{const d=cv.width/cv.offsetWidth,out=[];
  for(const pu of [child,gran,mek,ram,man,woman]){const h=pu&&pu.p.head;if(!h||pu.seen!==drawn)continue;
   const was={};for(const n in pu.p){was[n]=pu.p[n].goal;if(pu.to)pu.p[n].goal=(pu.to[n]||0)*Math.PI/180}   // where the pose will leave it
   const i=img[h.im],[fx,fy,fr]=HEADS[h.im]||[.5,.6,.45],M=pu.matrices().head,c=M.transformPoint({x:fx*i.width,y:fy*i.height}),r=fr*i.width*Math.hypot(M.a,M.b);
   for(const n in pu.p)pu.p[n].goal=was[n];
   const x=(V.x+V.s*c.x)/d,y=(V.y+V.s*c.y)/d,R=V.s*r/d;
   if(pu===mek&&page===4){const a=pu.base.transformPoint({x:450,y:MEK_FEET});for(const [f,sy] of SPOTS){const sx=(V.x+V.s*(W*f+c.x-a.x))/d,yy=(V.y+V.s*(sy+c.y-a.y))/d;out.push({l:sx-R,r:sx+R,t:yy-R-V.s*90/d,b:yy+R})}continue}
-  if(x+R>0&&x-R<innerWidth)out.push({l:x-R,r:x+R,t:y-R,b:y+R})}
+  if(x+R>0&&x-R<VW)out.push({l:x-R,r:x+R,t:y-R,b:y+R})}
  return out});
-Boxes.from(()=>{if(page===1||page===2||page===3||page===4||page===5||page===8){const q=mek.point('foreB',1655*SHEET_W/2000-PIECES.foreB.x,885*SHEET_W/2000-PIECES.foreB.y),d=cv.width/cv.getBoundingClientRect().width;return [(V.x+V.s*q.x)/d,(V.y+V.s*q.y)/d]}return null});
+Boxes.from(()=>{if(page===1||page===2||page===3||page===4||page===5||page===8){const q=mek.point('foreB',1655*SHEET_W/2000-PIECES.foreB.x,885*SHEET_W/2000-PIECES.foreB.y),d=cv.width/cv.offsetWidth;return [(V.x+V.s*q.x)/d,(V.y+V.s*q.y)/d]}return null});
 window.at={end:t=>{at.page(9,1);startEnd();words();endT=t},far:()=>{farAt=T-.45},throwAt:u=>{thrown=T-.65-u*1.5},title:t=>{begin();title=t},page:(p,l)=>{mode='book';page=p;line=l;cam=PAGES[p].cam;veil=0;walk=null;$('start').hidden=true;speak()},walk:t=>{at.page(0,1);next();walk.t=t},get mode(){return mode}};

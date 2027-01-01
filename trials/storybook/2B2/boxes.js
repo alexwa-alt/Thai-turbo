@@ -1,3 +1,14 @@
+/* An upright phone gets the tale drawn sideways, as the buffalo story does: with rotation locked, the reader
+   just turns the phone. Everything inside works in the sideways page's own measurements, from these. */
+const upright=matchMedia('(orientation:portrait) and (max-width:700px)');
+let side=false,VW=innerWidth,VH=innerHeight;
+function measure(){side=upright.matches;VW=side?innerHeight:innerWidth;VH=side?innerWidth:innerHeight;
+ const h=document.documentElement;h.classList.toggle('side',side);h.style.setProperty('--w',VW+'px');h.style.setProperty('--h',VH+'px')}
+/* where an element or a tap is, on the (possibly turned) page */
+function rect(e){const r=e.getBoundingClientRect();if(!side)return r;const top=innerWidth-r.right;
+ return {left:r.top,right:r.bottom,top,bottom:top+r.width,width:r.height,height:r.width}}
+const local=e=>side?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY];
+measure();addEventListener('resize',measure);
 /* The words arrive as things in the theatre: a folding manuscript (narrator), a paper aeroplane (child),
    a fan (Grandma), a cloud scroll (Mekhala) and a slab the axe chops out (Ramasun). The text stays real text. */
 const Boxes=(()=>{
@@ -19,19 +30,19 @@ const Boxes=(()=>{
     be late painting text inside moving copies of an element, which left the panels blank until they stopped. */
  const seg=new Intl.Segmenter('th'),paint={};
  for(const k of ['ms','scroll']){paint[k]=new Image();paint[k].src=ART['bx_'+k].src}
- function picture(w){const r=w.getBoundingClientRect(),d=Math.min(3,devicePixelRatio||1),c=document.createElement('canvas');c.width=Math.ceil(r.width*d);c.height=Math.ceil(r.height*d);
+ function picture(w){const r=rect(w),d=Math.min(3,devicePixelRatio||1),c=document.createElement('canvas');c.width=Math.ceil(r.width*d);c.height=Math.ceil(r.height*d);
   const g=c.getContext('2d');g.scale(d,d);g.drawImage(paint[w.dataset.k],0,0,r.width,r.height);
-  const f=w.querySelector('canvas'),fr=f.getBoundingClientRect();if(fr.width&&!f.hidden)g.drawImage(f,fr.left-r.left,fr.top-r.top,fr.width,fr.height);
+  const f=w.querySelector('canvas'),fr=rect(f);if(fr.width&&!f.hidden)g.drawImage(f,fr.left-r.left,fr.top-r.top,fr.width,fr.height);
   for(const id of ['th','rom','en']){const e=w.querySelector('#'+id),node=e.firstChild;if(!node)continue;const cs=getComputedStyle(e);
    g.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;g.fillStyle=cs.color;g.textBaseline='alphabetic';
    const up=g.measureText('ก').fontBoundingBoxAscent,range=document.createRange(),lines=[];
    for(const {segment,index} of seg.segment(node.data)){ /* find where the browser broke the lines */
-    range.setStart(node,index);range.setEnd(node,index+segment.length);const b=range.getBoundingClientRect();if(!b.width)continue;
+    range.setStart(node,index);range.setEnd(node,index+segment.length);const b=rect(range);if(!b.width)continue;
     const l=lines[lines.length-1];if(l&&Math.abs(l.top-b.top)<b.height/2){l.text+=segment;l.left=Math.min(l.left,b.left)}else lines.push({text:segment,left:b.left,top:b.top})}
    for(const l of lines)g.fillText(l.text,l.left-r.left,l.top-r.top+up)}
   return {c,r}}
  /* a canvas over the box, with room round it for panels that tilt or fly */
- function sheet(){const c=document.createElement('canvas'),d=Math.min(3,devicePixelRatio||1);c.className='ghost';c.width=innerWidth*d;c.height=VH*d;
+ function sheet(){const c=document.createElement('canvas'),d=Math.min(3,devicePixelRatio||1);c.className='ghost';c.width=VW*d;c.height=VH*d;
   c.style.cssText='position:fixed;inset:0;width:100%;height:100%;filter:drop-shadow(3px 5px 5px #0008)';document.body.insertBefore(c,document.getElementById('end'));
   const g=c.getContext('2d');return {c,g,clear(){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(d,0,0,d,0,0)}}}
  /* one upright slice of the picture, from share a to share b, drawn dw wide at x,y */
@@ -44,7 +55,7 @@ const Boxes=(()=>{
      slice(g,P,E[i],E[i+1],0,-r.height/2,dw+.6);
      if(dark>.01){g.globalCompositeOperation='source-atop';g.fillStyle=`rgba(0,0,0,${dark})`;g.fillRect(0,-r.height/2,dw+.6,r.height)}g.restore();x+=dw})},()=>{S.c.remove();done()})},
   /* a paper aeroplane loops in, and opens flat */
-  paper(w,r,done){const plane=prop('bx_plane',110),cx=r.left+r.width/2,cy=r.top+r.height/2,from=cx<innerWidth/2?-90:innerWidth+90,dir=from<cx?1:-1;w.style.opacity=0;
+  paper(w,r,done){const plane=prop('bx_plane',110),cx=r.left+r.width/2,cy=r.top+r.height/2,from=cx<VW/2?-90:VW+90,dir=from<cx?1:-1;w.style.opacity=0;
    run(1,p=>{const f=cl(p/.6),q=out(cl((p-.55)/.45));
     const x=from+(cx-from)*out(f),y=cy+170*(1-f)-110*Math.sin(Math.PI*f);
     place(plane,x,y,dir*(-22+44*f),1-q*.4);plane.style.transform=dir<0?'':'scaleX(-1)';plane.style.opacity=p<.55?1:1-cl((p-.55)/.15);
@@ -58,7 +69,7 @@ const Boxes=(()=>{
     S.clear();const g=S.g;g.save();g.translate(r.left+half+dx,r.top+r.height/2+dy);g.scale(s,s);g.translate(-half,-r.height/2);
     slice(g,P,lo,1-lo,lo*r.width,0,(1-2*lo)*r.width);slice(g,P,0,.14,shut,0,.14*r.width+.6);slice(g,P,.86,1,.86*r.width-shut,0,.14*r.width);g.restore()},()=>{S.c.remove();done()})},
   /* the axe spins in and chops the slab out of the sky */
-  slab(w,r,done){const axe=prop('r_axe',44),cx=r.left+r.width/2,cy=r.top+r.height/2,from=cx<innerWidth/2?innerWidth+60:-60;w.style.opacity=0;
+  slab(w,r,done){const axe=prop('r_axe',44),cx=r.left+r.width/2,cy=r.top+r.height/2,from=cx<VW/2?VW+60:-60;w.style.opacity=0;
    run(.95,p=>{const f=cl(p/.38),q=cl((p-.38)/.62);
     place(axe,from+(cx-from)*f+(q?(from-cx)*q*.9:0),cy+60-90*Math.sin(Math.PI*f*.6)-(q?160*q:0),(from<cx?1:-1)*720*p);axe.style.opacity=p<.75?1:1-cl((p-.75)/.2);
     w.style.opacity=p<.38?0:1;w.style.scale=1+.22*(1-back(cl(q*2.2)));const shake=q>0?Math.sin(q*38)*7*(1-q)**2:0;w.style.translate=`${shake}px ${Math.abs(shake)*.6}px`;w.style.rotate=shake*.4+'deg'},()=>{axe.remove();done()})},
@@ -66,8 +77,8 @@ const Boxes=(()=>{
  const OUT={
   ms(g,r){const P=picture(g),S=sheet();g.remove();
    run(.4,p=>{S.clear();const x=S.g,dw=r.width*(1-p*.9);x.globalAlpha=1-cl(p*3-2);slice(x,P,0,1,r.left+(r.width-dw)/2,r.top,dw)},()=>S.c.remove())},
-  paper(g,r){const plane=prop('bx_plane',100),cx=r.left+r.width/2,cy=r.top+r.height/2,dir=cx<innerWidth/2?-1:1;
-   run(.6,p=>{const f=cl(p/.4);g.style.scale=`${1-f*.75} ${1-f*.94}`;g.style.opacity=f<1?1:0;const q=cl((p-.3)/.7);place(plane,cx+dir*q*q*innerWidth*.7,cy-90*q,dir*-18*q);plane.style.transform=dir<0?'':'scaleX(-1)';plane.style.opacity=p>.3?1:0},()=>{g.remove();plane.remove()})},
+  paper(g,r){const plane=prop('bx_plane',100),cx=r.left+r.width/2,cy=r.top+r.height/2,dir=cx<VW/2?-1:1;
+   run(.6,p=>{const f=cl(p/.4);g.style.scale=`${1-f*.75} ${1-f*.94}`;g.style.opacity=f<1?1:0;const q=cl((p-.3)/.7);place(plane,cx+dir*q*q*VW*.7,cy-90*q,dir*-18*q);plane.style.transform=dir<0?'':'scaleX(-1)';plane.style.opacity=p>.3?1:0},()=>{g.remove();plane.remove()})},
   fan(g){run(.35,p=>{const a=-32+232*p,pts=[[50,88]];for(let i=0;i<=24;i++){const t=(200-(200-a)*i/24)*Math.PI/180;pts.push([50+110*Math.cos(t),88-170*Math.sin(t)])}
     g.style.clipPath=`polygon(${pts.map(([x,y])=>x+'% '+y+'%').join(',')})`;g.style.transformOrigin='50% 88%';g.style.rotate=9*p+'deg'},()=>g.remove())},
   scroll(g,r){const P=picture(g),S=sheet();g.remove();
@@ -90,13 +101,13 @@ const Boxes=(()=>{
    Object.assign(w.style,{maxWidth:'none',width:W+'px',height:H+'px',padding:`${t*H+spare}px ${r*W}px ${b*H+spare}px ${l*W}px`})}}
  /* put the box where it covers no face: as near its usual corner as it can, shrinking it if there is no room */
  let faces=()=>[];
- function clear(w){const r=w.getBoundingClientRect(),m=10,no=faces().map(f=>({l:f.l-m,r:f.r+m,t:f.t-m,b:f.b+m}));
-  for(const id of ['mute','back','next']){const b=document.getElementById(id);if(!b.hidden){const q=b.getBoundingClientRect();no.push({l:q.left-4,r:q.right+4,t:q.top-4,b:q.bottom+4})}}
+ function clear(w){const r=rect(w),m=10,no=faces().map(f=>({l:f.l-m,r:f.r+m,t:f.t-m,b:f.b+m}));
+  for(const id of ['mute','back','next']){const b=document.getElementById(id);if(!b.hidden){const q=rect(b);no.push({l:q.left-4,r:q.right+4,t:q.top-4,b:q.bottom+4})}}
   const covered=(x,y)=>no.reduce((n,f)=>n+Math.max(0,Math.min(x+r.width,f.r)-Math.max(x,f.l))*Math.max(0,Math.min(y+r.height,f.b)-Math.max(y,f.t)),0);
-  const xs=[r.left,4,innerWidth-r.width-4],ys=[r.top,4,VH-r.height-4];
+  const xs=[r.left,4,VW-r.width-4],ys=[r.top,4,VH-r.height-4];
   for(const f of no){xs.push(f.l-r.width,f.r);ys.push(f.t-r.height,f.b)}
-  for(let x=4;x<=innerWidth-r.width-4;x+=24)xs.push(x);
-  let best=null;for(const y of ys)for(const x of xs){if(x<0||y<0||x+r.width>innerWidth||y+r.height>VH)continue;
+  for(let x=4;x<=VW-r.width-4;x+=24)xs.push(x);
+  let best=null;for(const y of ys)for(const x of xs){if(x<0||y<0||x+r.width>VW||y+r.height>VH)continue;
    const c=covered(x,y),cost=c*1000+Math.abs(x-r.left)+2.5*Math.abs(y-r.top);if(!best||cost<best.cost)best={x,y,c,cost}}
   if(best&&(Math.abs(best.x-r.left)>1||Math.abs(best.y-r.top)>1))Object.assign(w.style,{left:best.x+'px',top:best.y+'px',right:'auto',margin:'0'});
   return best?best.c:1e9}
@@ -111,9 +122,9 @@ const Boxes=(()=>{
   /* call before the text changes: sends the old box away. True when a new one should arrive */
   leave(next){if(next===key)return false;const w=el();
    for(const a of [...running])end(a);
-   if(key&&!w.hidden&&!calm){const r=w.getBoundingClientRect();OUT[w.dataset.k](copy(),r)}
+   if(key&&!w.hidden&&!calm){const r=rect(w);OUT[w.dataset.k](copy(),r)}
    key=next;return !!next},
-  enter(){const w=el();late=1.1;if(calm)return;const r=w.getBoundingClientRect();
+  enter(){const w=el();late=1.1;if(calm)return;const r=rect(w);
    IN[w.dataset.k](w,r,()=>{for(const p of ['visibility','opacity','scale','translate','rotate','clip-path','transform-origin'])w.style.removeProperty(p)})},
   /* a tap on the picture finishes an arrival instead of turning the page */
   finish(){const busy=running.length>0;for(const a of [...running])end(a);return busy},
