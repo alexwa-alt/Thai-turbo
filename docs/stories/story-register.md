@@ -42,7 +42,7 @@ Approved demos in `trials/storybook/transitions/`. Keep each for the story named
 
 ## All stories
 
-Family: W watercolour, M temple mural, P shadow puppet, N living nature (from the brief). "Artists" are those the art document marks as good for that story: choose a different lead artist from neighbouring stories of the same family.
+Family: W watercolour, M temple mural, P shadow puppet, N living nature (from the brief), T paper theatre (paper puppets, approved later: no story in the brief uses it yet). "Artists" are those the art document marks as good for that story: choose a different lead artist from neighbouring stories of the same family.
 
 | Id | Title | Family | Artists (codes) | Status |
 |---|---|---|---|---|

@@ -6,7 +6,7 @@ This is a text copy, made on 1 January 2027, of the [Watercolour in motion page]
 
 ## How to use
 
-1. Start with one of the four [story looks](#the-five-story-looks), or pick single features from any artist further down.
+1. Start with one of the five [story looks](#the-five-story-looks), or pick single features from any artist further down.
 2. Write the choice as codes. `M -M3 TK2` means the whole Mural look, without feature 3, plus feature 2 from Takahata.
 3. Build the prompt as set out below and paste it into Gemini.
 
@@ -262,7 +262,7 @@ Pattern grows through clouds, water and leaves; colour carries the feeling.
 
 Angular card puppets pinned together on a shallow, crowded stage, in aged earth colours.
 
-No story in the brief uses this look yet. The feature wording comes from the owner’s specification, and the pictures were supplied by the owner on 1 January 2027. They show it with Thai dress, headdresses, temples and gold patterned cloth, which the whole style T does not ask for: name these in the scene description, or also tick a picture code.
+This is an approved art style. No story in the brief uses this look yet. The feature wording comes from the owner’s specification, and the pictures were supplied by the owner on 1 January 2027. They show it with Thai dress, headdresses, temples and gold patterned cloth, which the whole style T does not ask for: name these in the scene description, or also tick a picture code.
 
 #### Reference pictures
 

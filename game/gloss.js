@@ -318,6 +318,8 @@ mâi-bpen-rai|ไม่เป็นไร|never mind; it’s fine
 bpen-rai|เป็นไร|what’s wrong; (mâi bpen-rai = never mind)
 dtòh|ต่อ|continue; haggle; per
 raa-kaa|ราคา|price
+ród|รถ|car; traffic
+ród-fai-fáa|รถไฟฟ้า|the Skytrain; electric train
 bprà-maan|ประมาณ|about; roughly
 séd|เสร็จ|finished
 lék|เล็ก|small
