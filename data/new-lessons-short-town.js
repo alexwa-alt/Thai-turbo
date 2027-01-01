@@ -53,7 +53,7 @@ short('immig',{who:'wichai',place:'immig',can:'tell an immigration officer what 
 
 short('salon',{who:'nog',place:'salon',can:'stop a haircut before it goes too far.',why:'A hairdresser asks as she goes, and a nod counts as yes. Hair takes months to grow back, so “not short” is worth learning before you sit down.',
  words:[['mai','c_cut','san','naamaa'],['mai','c_ao','lem','san','naamaa'],['dtadphom','lem','san','naamaa','grajog']],
- how:{mai:['ไม่ตัดครับ','mâi dtàd khráb','Don’t cut it, please.'],c_cut:['ตัดให้ตรงนะครับ','dtàd hâi dtrong ná khráb','Cut it straight, please.'],san:['คราวหน้าตัดสั้นได้','kraao-nâa dtàd sân dâai','Next time you can cut it short.'],naamaa:['หน้าม้าสั้นมาก','nâa-máa sân mâag','The fringe is very short.'],
+ how:{mai:['ไม่ตัดครับ สาขาอื่นตัดสั้นมาก','mâi dtàd khráb. sǎa-kǎa ùen dtàd sân mâag','Don’t cut it, please. Your other branch cut it very short.'],c_cut:['ตัดให้ตรงนะครับ','dtàd hâi dtrong ná khráb','Cut it straight, please.'],san:['คราวหน้าตัดสั้นได้','kraao-nâa dtàd sân dâai','Next time you can cut it short.'],naamaa:['หน้าม้าสั้นมาก','nâa-máa sân mâag','The fringe is very short.'],
   c_ao:['เอาแบบนี้','ao bàeb née','I’d like it like this.'],lem:['เล็มนิดหน่อย','lem níd-nòi','Just a little trim.']},
  reply:[{l:L('ไม่สั้นครับ','mâi sân khráb','Not short.'),ask:'She picks the scissors up again. Tell her: not short.'},{l:L('เล็มครับ ไม่เอาหน้าม้า','lem khráb. mâi ao nâa-máa','A trim, please. No fringe.'),ask:'Ask for a trim, and turn down the fringe.'}]},
  {step:1,learn:['mai','c_cut','san','naamaa'],you:'You’re in the chair for a haircut. You don’t want it short, and you don’t want a fringe.',
