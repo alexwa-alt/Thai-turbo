@@ -22,6 +22,17 @@ books:{'1A2':{art:'art/books/1a2/',blurb:'A buffalo calf asks everyone where Mum
   [['มอ สนุกจัง','“Moh! Sà-nùg jang”','“Moo! This is fun.”','มอ สนุก จัง']]]}}};
 // The card that comes up when a story has been read to the end, with the button back to the shelf (src/77). Every story gets it; a book may give its own `end`.
 MORE.tales.end={th:'จบแล้ว',rom:'Jòb láew',en:'The End'};
+// The child who asks you to read to her between two parts of the main story (src/79b-story-child.js). book: the one she's holding. try: the questions that book is made of, each with a wrong meaning beside it and a note on how it works
+MORE.tales.child={book:'1A2',name:'Nóhng Bai-bua',
+ see:'Bpâa Dtǐm’s granddaughter is sitting on a laundry basket outside your door. Her name is Nóhng Bai-bua, and Bpâa Dtǐm still has three floors to clean. She holds up her book.',
+ ask:L('อ่านให้หนูฟังได้ไหมคะ','àan hâi nǔu fang dâai mái khá?','Can you read to me?'),also:[['àan','read'],['nǔu','me (when a child says it)'],['fang','listen']],
+ answers:[L('ได้ครับ','dâai khráb','Yes, I can.'),L('พรุ่งนี้ครับ','prûng-née khráb','Tomorrow.')],
+ wait:L('ได้ค่ะ หนูรอนะคะ','dâai khâ. nǔu roh ná khá','All right. I’ll wait.'),later:'She opens the book again, upside down, and reads it to the basket. You’ll find her at the top of the Tales tab whenever you’re ready.',
+ try:[{see:'A little buffalo has woken up by himself. This is the first thing he says.',l:L('แม่อยู่ไหน','mâe yùu nǎi','Where is Mum?'),not:'This is Mum.',hint:'<b>mâe</b> is “Mum”. <b>yùu nǎi</b> asks where somebody or something is, and it goes at the end.'},
+  {see:'Then he asks everybody he meets.',l:L('เห็นแม่ไหม','hěn mâe mái','Have you seen Mum?'),not:'Where is Mum?',hint:'<b>hěn</b> is “see”. <b>mái</b> at the end makes it a yes-or-no question. He asks these two things all the way through, so you can follow the whole story.'}],
+ how:[['Turn the page','with the arrows, or by swiping.'],['Tap any word','to see what it means. Tap a face to hear what they say.'],['Press Practise','to take a page one line at a time. Listen, say it, and hear yourself.']],
+ thanks:L('สนุกมากค่ะ ขอบคุณค่ะ','sà-nùg mâag khâ. kòhb-khun khâ','That was fun. Thank you.'),end:'Bpâa Dtǐm is back for her basket, and for her granddaughter. You’ve just read a whole book in Thai, out loud, to somebody who would have told you if it was wrong.',
+ card:'She has a book about a little buffalo. It needs only “where” and questions with mái.'};
 // Meanings for the words in the book that the game didn't have. A meaning that starts with a bracket is a sound or a small word, with nothing to practise.
 (MORE.gloss??=[]).push(`dtùen|ตื่น|wake up
 láew|แล้ว|already; now

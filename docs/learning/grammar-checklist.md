@@ -2,7 +2,7 @@
 
 Every topic in the contents pages of *Thai Reference Grammar*, and whether Yak Rian teaches it yet. This file is the master copy: update it here, in the same commit as the change to the game.
 
-On 31 December 2026: **61 covered, 160 partly, 24 not yet**, out of 245.
+On 1 January 2027: **61 covered, 160 partly, 24 not yet**, out of 245.
 
 ## What the marks mean
 
@@ -95,7 +95,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 4.8 | “Who?/Which person?” | 68 | ✅ covered | Quest: The Wrong Party (krai) |  |
 | 4.9 | “Why?” | 68 | 🟡 partly | tam-mai as a word card | The Worst Excuses |
 | 4.10 | “When?” | 70 | 🟡 partly | mûea-rài as a word card | Three Invitations |
-| 4.11 | “Where?” | 70 | ✅ covered | Quest: Lost in the Ancient City (têe-nǎi) |  |
+| 4.11 | “Where?” | 70 | ✅ covered | Quest: Lost in the Ancient City (têe-nǎi). Lesson at levels 1 and 2: Water everywhere (yùu têe-nǎi, and short yùu nǎi) |  |
 | 4.12 | “How much?” | 71 | 🟡 partly | tâo-rài as a word card |  |
 | 4.13 | “How many?” | 72 | 🟡 partly | Quest: Two of Everything. The learner answers gèe but doesn’t ask it |  |
 | 4.14 | “To what extent?/to what point?” | 72 | 🟡 partly | kâe-nǎi in examples only |  |

@@ -11,6 +11,7 @@
 //  reply: the line you'll need in the conversation, at level 1 and from level 2. gap: the word left out of it. ask: what to say, in English
 //  then: the other thing the conversation asks at that level. new: a heading, if the line has something in it that hasn't been taught
 //  twist: the same words in a new place, with less help. all is the longer version, from level 3
+// data/loops4.js adds more goes to the last part of these lessons, to bring older words back
 {const DAI=[L('ได้ครับ','dâai khráb','Yes, it does.'),L('ไม่ได้ครับ','mâi dâai khráb','No, it doesn’t.')],CHAIDAI=[L('ใช้ได้ครับ','chái dâai khráb','It works.'),L('ใช้ไม่ได้ครับ','chái mâi dâai khráb','It doesn’t work.')],
  CHAI=[L('ใช่ครับ','châi khráb','Yes, it is.'),L('ไม่ใช่ครับ','mâi châi khráb','No, it isn’t.')],MINE=[L('ของผมครับ','kǒhng phǒm khráb','It’s mine.'),L('ไม่ใช่ของผมครับ','mâi châi kǒhng phǒm khráb','It isn’t mine.')],
  BPAI=[L('ไปครับ','bpai khráb','Yes, I am.'),L('ไม่ไปครับ','mâi bpai khráb','No, I’m not.')],MEE=[L('มีครับ','mee khráb','Yes, there is.'),L('ไม่มีครับ','mâi mee khráb','No, there isn’t.')],
@@ -114,8 +115,9 @@ p_train:{can:'say where you’re going, and check that a train is going there.',
 p_leak:{can:'ask somebody to turn something on or off.',why:'Bpòed and bpìd are for far more than taps. You’ll use them for doors, lights, shops and the air conditioning.',
  who:'eg',place:'hbath',art:'flood',see:'Water was running out from under the bathroom door. The shower has come off the wall. The plumber, Châang Èg, is here.',say:['Look at the damage, and learn the words for it','Tell the plumber which taps to turn','Get the room dry'],
  q:[L('น้ำมากไหมครับ','náam mâag mái khráb?','Is there a lot of water?'),L('น้ำมาจากตรงไหนครับ','náam maa jàag dtrong nǎi khráb?','Where is the water coming from?')],
- words:[['naam','maag','bpoed','bpid','mai'],['naam','bpoed','bpid','fagbua','c_from','c_under'],['fagbua','toh','leak','bpid','tuam']],
- how:{naam:{art:'flood',do:'Look at the floor',say:L('น้ำ','náam','water')},maag:{art:'flood',do:'Look at the floor',say:L('น้ำมาก','náam mâag','a lot of water')},
+ tips:{c_where:['Asking where','Say the thing first, then yùu têe-nǎi. People often shorten it to yùu nǎi. For a question with a yes or a no, it’s mái that goes at the end.',[L('น้ำอยู่ที่ไหน','náam yùu têe-nǎi?','where is the water?'),L('น้ำอยู่ไหน','náam yùu nǎi?','where’s the water?'),L('มีน้ำไหม','mee náam mái?','is there any water?')]]},
+ words:[['naam','c_where','bpoed','bpid','maag','mai'],['naam','c_where','bpoed','bpid','fagbua','c_from','c_under'],['fagbua','toh','leak','bpid','tuam']],
+ how:{naam:{art:'flood',do:'Look at the floor',say:L('น้ำ','náam','water')},c_where:{art:'flood',do:'Look for the tap',say:L('ก๊อกน้ำอยู่ที่ไหน','góhg-náam yùu têe-nǎi?','Where’s the tap?')},maag:{art:'flood',do:'Look at the floor',say:L('น้ำมาก','náam mâag','a lot of water')},
   bpoed:{art:'tapon',do:'Turn the tap',say:L('เปิดน้ำ','bpòed náam','turn the water on')},bpid:{art:'tapoff',do:'Turn the tap',say:L('ปิดน้ำ','bpìd náam','turn the water off')},
   mai:{art:'drip',do:'Look at the tap',say:L('ไม่มาก','mâi mâag','not a lot')},fagbua:{tap:'fagbua'},toh:{tap:'toh'},
   c_from:{art:'shower',do:'Look up',say:L('น้ำมาจากฝักบัว','náam maa jàag fàg-bua','The water’s coming from the shower.')},c_under:{art:'under',do:'Look under the basin',say:L('ใต้อ่าง','dtâi àang','under the basin')},

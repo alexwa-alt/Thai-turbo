@@ -1,0 +1,5 @@
+/* the child with the storybook (src/79b-story-child.js) */
+.ch-pic{display:block;width:100%;max-height:min(24vh,210px);height:auto;object-fit:cover;border:3px solid #d9a336;border-radius:14px;margin:0 0 12px;background:#eadfc4}svg.ch-pic{object-fit:contain}
+.ch-say{text-align:center;margin:0 0 12px}.ch-say p{margin:6px 0 0}.ch-how{margin:0 0 12px;padding-left:24px;text-align:left}.ch-how li{margin:8px 0}
+.ch-card{margin-bottom:14px}
+#body .ch-say~.opts small{display:block;margin-top:2px}.where .ch-card{max-width:860px;margin-inline:auto}
