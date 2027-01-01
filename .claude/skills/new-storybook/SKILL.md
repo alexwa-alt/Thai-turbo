@@ -32,7 +32,7 @@ A swap or a new reuse made later, to fix something, needs declaring too.
 
 ## Stages
 
-Asked only for a transition or animation demo? These stages do not apply: see the top of [wonder.md](wonder.md).
+Asked only for a transition or animation demo? These stages do not apply: see the top of [wonder.md](wonder.md), and `docs/making-demos.md` for where every file is.
 
 Each stage ends with the owner's yes before the next starts. Small, visible steps are what worked.
 
