@@ -38,10 +38,13 @@ Ideas to choose from at the Design stage. Nothing here is built unless the story
 | Paper cut-outs dropped and settling, with shadows | 5A3, 3C1 |
 | Pattern first: curls of cloud and water grow, the scene fills the gaps | N |
 | Memory: faint pencil, then only the remembered thing takes colour | 3C3, 5C1 |
+| Card puppets pinned together: pieces are laid down one by one, then joined at their brads | T (paper theatre) |
 
 ## Life on the page
 
 Wind crossing grass, washing and hair; rain and rings on water; reflections that wobble; fireflies; smoke and steam curling; lamp flicker with swinging shadows; clouds drifting; birds crossing; fish shadows; a gecko that turns up everywhere; breathing and blinking; hair-thin "boiling line" shimmer; parallax as the phone tilts (needs permission on iPhone).
+
+For the T (paper theatre) look: limbs and heads swing round visible pins in small, stiff stop-motion steps, and the front, middle and back layers shift by different amounts. The rules are under “How it moves” in `docs/story-style-guide.md`. Not built yet.
 
 ## Taps and reading
 
