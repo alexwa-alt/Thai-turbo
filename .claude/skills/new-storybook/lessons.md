@@ -29,6 +29,15 @@
 - Words like "hear it again" with no sound installed led the owner to ask where the sounds were.
 - Work kept only in the temporary folder. Scripts and prompts now go in the repository; raw full-size pictures are still not kept.
 
+## Paper theatre puppets (2B2)
+
+- One parts sheet (pieces on flat magenta, no pins drawn) cuts cleanly; draw the pins in code. Say that every bare skin piece is the same colour, or a torso can come out a different colour.
+- Put the head behind the body and cut off the body's bare neck stub, so the neck tucks into the collar. The owner saw heads laid on top straight away.
+- Heads drawn for a parts sheet come out large: scale them to about 0.9.
+- A bent arm swung from the shoulder looks unnatural; give it an elbow. Check which way the body faces, not only the face.
+- A flat card shape (a cloud) reads as backing card until a second, different layer is glued on it.
+- Title card: silhouettes only during lightning; no plain black anywhere, or it looks unloaded. Clear the whole canvas each frame, or pieces leave copies outside the picture on tall screens.
+
 ## Cost of 1A2
 
 29 pictures, about US$3.90, plus a few early requests that may have been billed. 22 are in the book. See `trials/storybook/api-usage.md`.

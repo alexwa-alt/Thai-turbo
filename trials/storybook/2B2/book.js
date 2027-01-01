@@ -65,10 +65,62 @@ let child,gran,mek;
 const MEK_POSES=[{},{head:-6,torso:-4,upperB:-28,foreB:-22,upperA:24,foreA:30,thighB:-14,shinB:22},{head:5,torso:5,upperB:14,foreB:10,upperA:-22,foreA:-30,thighA:12,shinA:-10},
  {head:8,torso:8,upperB:38,foreB:34,upperA:40,foreA:-12,thighA:-10,shinA:24,thighB:-6,shinB:8},{head:-4,torso:-7,upperB:-14,foreB:18,upperA:-36,foreA:18,thighB:10}];
 
+/* Ramasun and the farmers: pins measured on their sheets shown 2000 wide */
+const onSheet=(n,x,y)=>[x*ART[n].f-ART[n].ox,y*ART[n].f-ART[n].oy];
+function ramasun(){
+ const R=[['hips',null,[1235,270],[450,730],0,.2],['torso','hips',[760,540],[450,750],0,.3],['head','torso',[365,560],[450,440],0,.4],
+  ['upperA','torso',[543,705],[335,505],[[543,910],[228,625]],2.4],['foreA','upperA',[848,697],[228,625],[[835,945],[95,645]],2.2],
+  ['upperB','torso',[1140,710],[575,505],[[1145,910],[705,425]],2.4],['foreB','upperB',[1455,697],[705,425],[[1445,945],[735,235]],2.2],
+  ['axe','foreB',[1697,520],[733,250],-.22,1.2],
+  ['thighA','hips',[533,1100],[360,880],[[520,1345],[300,1085]],1],['shinA','thighA',[838,1100],[300,1085],[[840,1350],[290,1300]],1.3],
+  ['thighB','hips',[1152,1105],[540,880],[[1140,1350],[610,1085]],1],['shinB','thighB',[1448,1105],[610,1085],[[1450,1350],[615,1300]],1.3]];
+ const rig=R.map(([n,par,pv,at,turn,lim])=>{const rot=Array.isArray(turn)?Math.atan2(turn[1][1]-at[1],turn[1][0]-at[0])-Math.atan2(turn[0][1]-pv[1],turn[0][0]-pv[0]):turn;
+  return [n,par,'r_'+n,onSheet('r_'+n,...pv),at,.78,rot,lim]});
+ const collar=[[500,100],[670,100],[680,196],[840,196],[860,100],[1000,100],[1000,650],[500,650]].map(p=>onSheet('r_torso',...p));
+ return new Puppet(rig,[['axe'],['upperB'],['foreB',null,['upperB','foreB']],['thighB'],['shinB',null,['thighB','shinB']],['thighA'],['shinA',null,['thighA','shinA']],
+  ['hips',null,['hips']],['head'],['torso',collar,['head']],['upperA'],['foreA',null,['upperA','foreA']]],{pin:1,kick:1.2});
+}
+/* a standing farmer: head behind the body, one arm; the card tab on the arm is cut off */
+function farmer(who,x,y,s,neck,headPin,sh,armSh,stubY,tabX){
+ const k=ART[who+'Body'].f,at=p=>[x+(p[0]-neck[0])*k*s,y+(p[1]-neck[1])*k*s];
+ const clip=(n,pts)=>{const c=new Path2D();pts.forEach((p,i)=>c[i?'lineTo':'moveTo'](...onSheet(n,...p)));return c};
+ return new Puppet([['body',null,who+'Body',onSheet(who+'Body',...neck),[x,y],s,0,.08],['head','body',who+'Head',onSheet(who+'Head',...headPin),at([neck[0],neck[1]+12]),s*.82,0,.3],
+   ['arm','body',who+'Arm',onSheet(who+'Arm',...armSh),at(sh),s,0,2.6]],
+  [['head'],['body',clip(who+'Body',[[800,stubY-70],[968,stubY-70],[975,stubY],[1040,stubY],[1045,stubY-70],[1200,stubY-70],[1200,1400],[800,1400]])],
+   ['arm',clip(who+'Arm',[[tabX,0],[1900,0],[1900,1400],[1450,1400],[1450,stubY+110],[tabX,stubY+110]]),['arm']]],{pin:1,kick:.5});
+}
+let ram,man,woman;
+
 /* ---------- the words ---------- */
+const STEP=2000;
+/* each stop on the wall: where the words sit, how dark the storm is, and each line with what the puppets do */
+const L=(who,th,rom,en,act)=>({who,th,rom,en,act});
+const calm=()=>{for(const p of [child,gran,mek,ram,man,woman])p.pose({})};
 const PAGES=[
- {cam:0,lines:[['Child','ยาย เสียงอะไร','Yaai, sǐang à-rai','Grandma, what’s that noise?','child'],['Grandma','ฟังนะ ยายจะเล่า','Fang ná, yaai jà lâo','Listen. I’ll tell you.','gran']]},
- {cam:1700,lines:[['','เมขลาเต้นรำบนเมฆ','Mêek-kà-lǎa dtên-ram bon mêek','Mekhala dances on the clouds.',''],['Mekhala','ลูกแก้วของฉันสวยไหม','Lûug-gâew kǒhng chǎn sǔai mái','Is my crystal pretty?','mek']]}];
+ {at:'',dark:0,lines:[L('Child','ยาย เสียงอะไร','Yaai, sǐang à-rai','Grandma, what’s that noise?',()=>{child.pose({upper:-36,fore:-22,head:-6});gran.pose({head:-3})}),
+   L('Grandma','ฟังนะ ยายจะเล่า','Fang ná, yaai jà lâo','Listen. I’ll tell you.',()=>{child.pose({head:4});gran.pose({upper:14,fore:68,head:5})})]},
+ {at:'side',dark:0,lines:[L('','เมขลาเต้นรำบนเมฆ','Mêek-kà-lǎa dtên-ram bon mêek','Mekhala dances on the clouds.'),
+   L('Mekhala','ลูกแก้วของฉันสวยไหม','Lûug-gâew kǒhng chǎn sǔai mái','Is my crystal pretty?',()=>mek.pose(MEK_POSES[1]))]},
+ {at:'mid',dark:.18,lines:[L('','ยักษ์รามสูรเห็นลูกแก้ว','Yág Raam-má-sǔun hěn lûug-gâew','The giant Ramasun sees the crystal.',()=>{ram.pose({head:-8});mek.pose(MEK_POSES[2])}),
+   L('Ramasun','สวยจัง ฉันอยากได้','Sǔai jang. Chǎn yàag dâai','So pretty! I want it.',()=>ram.pose({head:8,upperA:35,foreA:10}))]},
+ {at:'mid',dark:.28,lines:[L('Ramasun','ให้ฉันได้ไหม','Hâi chǎn dâai mái','Will you give it to me?',()=>{ram.pose({head:6,upperA:28,foreA:-10,torso:-6});mek.pose({})}),
+   L('Mekhala','ไม่ให้ นี่ของฉัน','Mâi hâi. Nêe kǒhng chǎn','No. It’s mine.',()=>{mek.pose({head:12,torso:-7,upperB:26,foreB:-40,upperA:-18});ram.pose({head:-5})})]},
+ {at:'mid',dark:.4,lines:[L('Ramasun','รอด้วย','Roh dûai','Wait for me!'),L('Mekhala','จับฉันสิ','Jàb chǎn sì','Catch me!')]},
+ {at:'mid',dark:.48,lines:[L('Mekhala','ดูสิ สว่างไหม','Duu sì. Sà-wàang mái','Look! Is it bright?',()=>{mek.pose({upperB:-22,foreB:-8,head:-6});ram.pose({head:-6});strike(1.1)}),
+   L('Ramasun','โอ๊ย ฉันมองไม่เห็น','Óhi, chǎn mohng mâi hěn','Ow! I can’t see.',()=>ram.pose({upperA:55,foreA:100,head:14,torso:10,upperB:25})),
+   L('Grandma','นั่นคือฟ้าแลบ','Nân kue fáa-lâeb','That’s lightning.',()=>strike(.9))]},
+ {at:'mid',dark:.55,lines:[L('','รามสูรขว้างขวาน','Raam-má-sǔun kwâang kwǎan','Ramasun throws his axe.',()=>throwAxe()),
+   L('Child','ดังมาก','Dang mâag','So loud!',()=>throwAxe()),L('Grandma','นั่นคือฟ้าร้อง','Nân kue fáa-róhng','That’s thunder.',()=>thunder(1,2.6))]},
+ {at:'mid',dark:.45,rain:1,lines:[L('','ฝนตกแล้ว','Fǒn dtòg láew','Now it’s raining.',()=>{man.pose({head:10});woman.pose({head:12})}),
+   L('','ชาวนาดีใจ','Chaao-naa dii-jai','The farmers are happy.',()=>{man.pose({arm:118,head:8});woman.pose({arm:100,head:6})})]},
+ {at:'mid',dark:.22,rain:.35,lines:[L('Ramasun','ครั้งหน้าฉันจะจับได้','Kráng nâa chǎn jà jàb dâai','Next time I’ll catch you.',()=>{ram.pose({head:10,upperA:30,foreA:20});mek.pose({})}),
+   L('Mekhala','ลองดูสิ','Lohng duu sì','Just try!',()=>{mek.pose(MEK_POSES[3]);ram.pose({head:-6})})]},
+ {at:'',dark:0,lines:[L('Child','พรุ่งนี้มาอีกไหม','Prûng-née maa ìig mái','Will they come again tomorrow?',()=>{child.pose({upper:-36,fore:-22,head:-8});gran.pose({head:-3})}),
+   L('Grandma','ฝนมา เขาก็มา','Fǒn maa, káo gôh maa','When the rain comes, they come.',()=>{child.pose({head:4});gran.pose({upper:14,fore:68,head:6})})]}];
+PAGES.forEach((p,i)=>p.cam=i*STEP);
+let thrown=-1;
+function strike(a){if(!still){flash=a;lastFlash=T}thunder(.9,2.2)}
+function throwAxe(){thrown=T;ram.pose({upperB:28,foreB:30,torso:8});setTimeout(()=>{if(page===6)ram.pose({upperB:-80,foreB:-45,torso:-10,upperA:-25})},still?0:600);thunder(1,2.6)}
 
 /* ---------- sound: thunder made in code ---------- */
 let AC,muted=false;
@@ -76,26 +128,27 @@ function thunder(vol=1,len=2.4){if(muted||!AC)return;const n=AC.sampleRate*len|0
  for(let i=0;i<n;i++){const t=i/AC.sampleRate;l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5*Math.min(1,t*12)*Math.exp(-t*1.7)*(.7+.3*Math.sin(t*23)*Math.sin(t*7.3))}
  const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=420;g.gain.value=vol;s.connect(f).connect(g).connect(AC.destination);s.start()}
 
+let rain;
+function rainSound(v){if(!AC)return;if(!rain){const n=AC.sampleRate*2,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(Math.random()<.004?1:.25);
+  const s=AC.createBufferSource(),f=AC.createBiquadFilter();rain=AC.createGain();rain.gain.value=0;s.buffer=b;s.loop=true;f.type='bandpass';f.frequency.value=2600;f.Q.value=.5;s.connect(f).connect(rain).connect(AC.destination);s.start()}
+ rain.gain.setTargetAtTime(v*.16,AC.currentTime,.5)}
+
 /* ---------- state ---------- */
 let mode='wait',T=0,title=0,page=0,line=0,cam=0,walk=null,flash=0,lastFlash=-9,veil=0,danceT=0,dance=0,drag=null,heard={};
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,clamp=t=>Math.max(0,Math.min(1,t));
 const bell=(t,a,b,c,d)=>t<a||t>d?0:t<b?(t-a)/(b-a):t<c?1:1-(t-c)/(d-c);   // fade in, hold, fade out
 
-function words(){const l=PAGES[page].lines[line];$('words').hidden=mode!=='book'||!!walk;$('words').className=page?'side':'';
- $('who').textContent=l[0];$('th').textContent=l[1];$('rom').textContent=l[2];$('en').textContent=l[3];
+function words(){const l=PAGES[page].lines[line];$('words').hidden=mode!=='book'||!!walk;$('words').className=PAGES[page].at;
+ $('who').textContent=l.who;$('th').textContent=l.th;$('rom').textContent=l.rom;$('en').textContent=l.en;
  $('back').hidden=mode!=='book'||!!walk||(!page&&!line);$('next').hidden=mode!=='book'||!!walk;
  const end=page===PAGES.length-1&&line===PAGES[page].lines.length-1;$('next').textContent=end?'Start again':'Next ▸'}
-function speak(){const who=PAGES[page].lines[line][4];
- if(who==='child'){child.pose({upper:-36,fore:-22,head:-6});gran.pose({head:-3})}
- else if(who==='gran'){child.pose({head:4});gran.pose({upper:14,fore:68,head:5})}
- else if(who==='mek'){mek.pose(MEK_POSES[1]);danceT=-1.2}
- words()}
+function speak(){const l=PAGES[page].lines[line];(l.act||(()=>{}))();rainSound(mode==='book'?PAGES[page].rain||0:0);words()}
 function go(to){const dir=Math.sign(to.page-page);page=to.page;line=to.line;
- if(dir&&!still){walk={from:cam,to:PAGES[page].cam,t:0};words()}else{cam=PAGES[page].cam;speak()}}
+ if(dir)calm();if(dir&&!still){walk={from:cam,to:PAGES[page].cam,t:0};words();rainSound(PAGES[page].rain||0)}else{cam=PAGES[page].cam;speak()}}
 function next(){if(mode!=='book'||walk)return;const p=PAGES[page];
  if(line<p.lines.length-1)go({page,line:line+1});else if(page<PAGES.length-1){thunder(.5,1.8);go({page:page+1,line:0})}else begin()}
 function back(){if(mode!=='book'||walk)return;if(line)go({page,line:line-1});else if(page)go({page:page-1,line:PAGES[page-1].lines.length-1})}
-function begin(){mode='title';title=still?6.9:0;page=line=0;cam=0;walk=null;heard={};child.pose({});gran.pose({});mek.pose({});dance=0;danceT=0;words();$('start').hidden=true}
+function begin(){mode='title';title=still?6.9:0;page=line=0;cam=0;walk=null;heard={};calm();rainSound(0);thrown=-1;dance=0;danceT=0;words();$('start').hidden=true}
 function enter(){mode='book';veil=still?0:1;speak()}
 
 /* ---------- the title card: a dark toy theatre ---------- */
@@ -153,53 +206,93 @@ function cloud(x,y,s){ /* tan backing card, with a pale layer glued on top and c
  X.save();X.strokeStyle='#6f8290';X.lineWidth=4*s;X.lineCap='round';
  for(const [cx,cy,r,d] of [[-40,-6,30,1],[34,2,25,-1],[-84,18,18,1],[82,20,17,-1]]){X.beginPath();for(let i=0;i<=40;i++){const t=i/40,a=Math.PI+d*t*9,q=r*(1-t*.75);X[i?'lineTo':'moveTo'](x+(cx+q*Math.cos(a))*s,y+(cy+q*Math.sin(a))*s)}X.stroke()}
  X.restore()}
-function ground(){ /* a bank of torn card under the house */
- X.beginPath();X.moveTo(-100,H);const top=[[-100,700],[80,682],[230,694],[420,678],[600,700],[780,712],[950,704],[1100,728],[1220,770],[1300,840],[1350,H]];
+function ground(slope){ /* a bank of torn card under the house */
+ X.beginPath();X.moveTo(slope?-45:-100,H);const top=[...(slope?[[-30,870],[5,790],[75,722],[140,700]]:[[-100,700],[80,682]]),[230,694],[420,678],[600,700],[780,712],[950,704],[1100,728],[1220,770],[1300,840],[1350,H]];
  top.forEach(([x,y],i)=>{X.lineTo(x,y);if(i<top.length-1){const [a,b]=top[i+1];for(let k=1;k<6;k++)X.lineTo(x+(a-x)*k/6,y+(b-y)*k/6+((k*37+i*11)%9-4))}});
  X.save();X.shadowColor='rgba(41,37,30,.55)';X.shadowBlur=14*V.s;X.shadowOffsetY=-4*V.s;X.fillStyle='#8b6a43';X.fill();X.shadowColor='transparent';
  X.clip();X.globalAlpha=.55;X.globalCompositeOperation='multiply';X.drawImage(img.sky,1700,0,1300,700,-100,660,1450,300);X.restore()}
+const put=(pu,x,y,sc,flip,anchor)=>{pu.base=new DOMMatrix().translate(x,y).scale(flip?-sc:sc,sc).translate(-450,-(anchor||640))};
+const MEK_FEET=1115,RAM_FEET=1330;
+/* sc is the screen position inside a stop; the camera and walking bob are added here */
+let camX=0,bobY=0,stopX=0;
+function actor(pu,x,y,sc,{flip=false,hide}={}){put(pu,stopX+x-camX,y+bobY,sc,flip,pu===ram?RAM_FEET:MEK_FEET);
+ const order=pu.order;if(hide)pu.order=order.filter(o=>o[0]!==hide);pu.draw();pu.order=order}
+function onCloud(pu,x,feet,sc,o){actor(pu,x,feet,sc,o);layer(1);X.translate(0,bobY);cloud(PAGES[o.i].cam+x,feet+62*sc/.6,2*sc)}
+function moon(x,y,r){X.save();X.shadowColor='rgba(41,37,30,.4)';X.shadowBlur=16*V.s;X.shadowOffsetX=8*V.s;X.shadowOffsetY=10*V.s;X.beginPath();X.arc(x,y,r,0,7);X.fillStyle='#b69a5e';X.fill();
+ X.shadowBlur=5*V.s;X.shadowOffsetX=X.shadowOffsetY=3*V.s;X.beginPath();X.arc(x,y,r*.8,0,7);X.fillStyle='#d9bd74';X.fill();X.restore()}
+function flyingAxe(x,y,turn,h){const n='r_axe',i=img[n],w=h*i.width/i.height;X.save();X.translate(x,y);X.rotate(turn);X.shadowColor='rgba(41,37,30,.45)';X.shadowBlur=8*V.s;X.shadowOffsetX=8*V.s;X.shadowOffsetY=10*V.s;X.drawImage(i,-w/2,-h/2,w,h);X.restore()}
+const bank=(x0)=>{layer(1);X.translate(x0,bobY);X.scale(W/1220,1);ground(true)};
+function village(x0,slope){layer(1);X.translate(x0,bobY);prop('banana',-30,710,400,still?0:Math.sin(T*.7)*.012);prop('bamboo',430,700,350,still?0:Math.sin(T*.9+1)*.014);prop('house',60,722,440);
+  prop('palm',1010,760,470,still?0:Math.sin(T*.6)*.018);ground(slope);prop('jar',65,800,120);prop('shrub',1040,800,105);
+  for(const p of [child,gran]){p.base=new DOMMatrix().translate(x0-camX,bobY);p.draw()}
+  layer(1);X.translate(x0,bobY);prop('riceShort',-40,915,130);prop('riceTall',1110,915,230);prop('fence',130,915,110)}
+const float=k=>still?0:Math.sin(T*1.3+k)*10;
+const STOPS=[
+ (x0)=>village(x0),
+ (x0,i)=>{const mx=W*.58,y=425+float(0);layer(1);cloud(x0+mx-470,190,.7);cloud(x0+mx+420,380,.9);onCloud(mek,mx,y+(MEK_FEET-640)*.6,.6,{i})},
+ (x0,i)=>{layer(1);cloud(x0+W*.5,300,.6);onCloud(mek,W*.13,660+float(0),.42,{i});
+   actor(ram,W*.83,1150+float(2)*.5,.6);layer(1);X.translate(0,bobY);cloud(x0+W*.81,865,2.4);cloud(x0+W*.95,900,1.8)},
+ (x0,i)=>{layer(1);moon(x0+W*.5,420,105);onCloud(mek,W*.17,700+float(0),.48,{i});onCloud(ram,W*.82,790+float(2),.46,{i})},
+ (x0,i)=>{layer(1);for(const [fx,y,s] of [[.08,800,1],[.5,840,.8],[.93,560,.7]])cloud(x0+W*fx,y,s);
+   onCloud(ram,W*.17,780+float(2),.45,{i,flip:true});onCloud(mek,W*.8,700+float(0)*2,.44,{i})},
+ (x0,i)=>{onCloud(mek,W*.16,710+float(0),.5,{i});onCloud(ram,W*.83,790+float(2),.46,{i})},
+ (x0,i)=>{const t=thrown<0?-1:still?.62:(T-thrown-.65)/1.5,out=t>=0&&i===page;onCloud(ram,W*.16,785+float(2),.46,{i,flip:true,hide:out||i!==page?'axe':undefined});
+   onCloud(mek,W*.85,680+float(0),.42,{i});
+   if(out){const u=still?.62:t%1.6;if(u<1.25){layer(1);flyingAxe(x0+W*(.24+.76*u),500-170*Math.sin(Math.PI*u*.8),still?.7:u*13,270)}}},
+ (x0,i)=>{actor(mek,W*.88,390+float(0),.26,{});layer(1);cloud(x0+W*.88,405,.6);bank(x0);layer(1);X.translate(x0,bobY);
+   for(const [x,y,h] of [[40,790,190],[230,760,150],[420,800,210],[960,770,160],[1120,830,220],[1330,900,200],[1500,880,240]])prop(h>170?'riceTall':'riceShort',x,y,h,still?0:Math.sin(T*1.4+x)*.03);
+   for(const p of [man,woman]){p.base=new DOMMatrix().translate(x0-camX,bobY);p.draw()}
+   layer(1);X.translate(x0,bobY);for(const [x,h] of [[-30,130],[300,120],[610,105],[900,140],[1180,120]])prop('riceShort',x,930,h,still?0:Math.sin(T*1.6+x)*.03)},
+ (x0,i)=>{onCloud(mek,W*.14,600+float(0),.4,{i});layer(1);X.translate(x0+W-1350,bobY);prop('rockTall',1240,800,330);ground(true);prop('shrub',560,790,110);prop('rockSmall',1180,860,120);actor(ram,W*.83,825,.44);layer(1);X.translate(x0,bobY);prop('riceShort',W*.5,930,130)},
+ (x0)=>village(x0,true)];
+function weather(){ /* the storm darkens the wall as the chase goes on */
+ const f=Math.max(0,Math.min(PAGES.length-1,cam/STEP)),i=Math.floor(f),j=Math.min(PAGES.length-1,i+1),mix=k=>(PAGES[i][k]||0)*(1-(f-i))+(PAGES[j][k]||0)*(f-i);
+ return {dark:mix('dark'),rain:mix('rain')}}
+function drawRain(a){if(a<=0)return;X.setTransform(view());X.strokeStyle=`rgba(232,238,242,${.5*a})`;X.lineWidth=2.5;X.beginPath();
+ for(let k=0;k<230*a;k++){const x=(k*137.5+(still?0:-T*90))%(W+200),y=(k*89.3+(still?0:T*900*(1+(k%3)*.18)))%(H+60)-30,px=(x+W+200)%(W+200)-60;X.moveTo(px,y);X.lineTo(px-9,y+34)}X.stroke()}
 function drawWall(){
- const bob=walk?Math.sin(walk.t*22)*4:0,wob=k=>still?0:Math.sin(T*1.1+k)*6;
- X.setTransform(1,0,0,1,0,0);X.fillStyle='#0d0a08';X.fillRect(0,0,cv.width,cv.height);X.globalAlpha=.2;X.drawImage(img.sky,img.sky.width*.55,0,img.sky.width*.45,img.sky.height,0,0,cv.width,cv.height);X.globalAlpha=1;
+ const bob=walk?Math.sin(walk.t*22)*4:0,wob=k=>still?0:Math.sin(T*1.1+k)*6,wx=weather();camX=cam;bobY=bob;
+ X.setTransform(1,0,0,1,0,0);X.fillStyle='#0d0a08';X.fillRect(0,0,cv.width,cv.height);
  X.save();X.setTransform(view());X.beginPath();X.rect(0,0,W,H);X.clip();
- layer(.25);X.drawImage(img.sky,0,0,3600,H);
- layer(.45);prop('rockTall',1260,668,190);prop('spire',1310,505,150);prop('rockTall',2120,668,120);
- layer(.6);X.translate(0,bob); const sw=390*img.sea.width/img.sea.height;X.drawImage(img.sea,-60+wob(0),H-372+wob(2),sw,390);
- /* the boat rides on the sea: a wavy waterline cuts off the bottom of its hull */
+ layer(.08);X.drawImage(img.sky,0,0,3600,H);
+ layer(.45);for(let x=0;x<9300;x+=2000){prop('rockTall',x+1260,668,190);prop('spire',x+1310,505,150);prop('rockTall',x+2120,668,120)}
+ layer(.6);X.translate(0,bob);const sw=390*img.sea.width/img.sea.height,sx=-60+wob(0);
+ for(let k=0;k*sw<14000;k++){X.save();X.translate(sx+k*sw+(k%2?sw:0),H-372+wob(2));if(k%2)X.scale(-1,1);if(sx+k*sw-cam*.6<W&&sx+(k+1)*sw-cam*.6>0)X.drawImage(img.sea,0,0,sw+1,390);X.restore()}
  {const by=626+wob(1);X.save();X.beginPath();X.moveTo(1300,300);X.lineTo(1740,300);for(let x=1740;x>=1300;x-=10)X.lineTo(x,by-16+Math.sin(x*.07+(still?0:T*2))*5);X.clip();
   prop('boat',1390,by,190,still?0:Math.sin(T*.8)*.04);X.restore()}
- layer(1);X.translate(0,bob);
- if(cam<1500){prop('banana',-30,710,400,still?0:Math.sin(T*.7)*.012);prop('bamboo',430,700,350,still?0:Math.sin(T*.9+1)*.014);prop('house',60,722,440);
-  prop('palm',1010,760,470,still?0:Math.sin(T*.6)*.018);ground();prop('jar',65,800,120);prop('shrub',1040,800,105);
-  for(const p of [child,gran]){p.base=new DOMMatrix().translate(-cam,bob);p.draw()}
-  layer(1);X.translate(0,bob);prop('riceShort',-40,915,130);prop('riceTall',1110,915,230);prop('fence',130,915,110)}
- const mx=PAGES[1].cam+W*.58,my=425+(still?0:Math.sin(T*1.3)*10),ms=.6;
- if(mx-cam<W+400){layer(1);cloud(mx-470,190,.7);cloud(mx+420,380,.9);
-  mek.base=new DOMMatrix().translate(-cam,bob).translate(mx-450*ms,my-640*ms).scale(ms);mek.draw();layer(1);X.translate(0,bob);cloud(mx-20,my+(1115-640)*ms+62,1.2)}
+ if(wx.dark>0){X.setTransform(view());X.globalCompositeOperation='multiply';X.globalAlpha=wx.dark;X.fillStyle='#4a5266';X.fillRect(0,0,W,H);X.globalAlpha=1;X.globalCompositeOperation='source-over'}
+ /* draw the stops in view, the one being read last so touches find its puppets */
+ const seen=PAGES.map((p,i)=>i).filter(i=>Math.abs(PAGES[i].cam-cam)<W+400).sort((a,b)=>(a===page)-(b===page));
+ for(const i of seen){stopX=PAGES[i].cam;STOPS[i](stopX,i)}
+ drawRain(wx.rain);
  if(flash>0){const a=Math.min(1,flash),q=mek.point('foreB',1655*SHEET_W/2000-PIECES.foreB.x,885*SHEET_W/2000-PIECES.foreB.y);X.setTransform(view());X.globalCompositeOperation='screen';
-  const g=X.createRadialGradient(q.x,q.y,0,q.x,q.y,800);g.addColorStop(0,`rgba(255,252,225,${a})`);g.addColorStop(.15,`rgba(255,236,170,${.7*a})`);g.addColorStop(1,'rgba(255,236,170,0)');X.fillStyle=g;X.fillRect(0,0,W,H);X.globalCompositeOperation='source-over'}
+  const g=X.createRadialGradient(q.x,q.y,0,q.x,q.y,1000);g.addColorStop(0,`rgba(255,252,225,${a})`);g.addColorStop(.15,`rgba(255,236,170,${.7*a})`);g.addColorStop(1,`rgba(255,236,170,${.1*a})`);X.fillStyle=g;X.fillRect(0,0,W,H);X.globalCompositeOperation='source-over'}
  if(veil>0){X.setTransform(view());X.globalAlpha=veil;X.fillStyle='#f3e4b4';X.fillRect(0,0,W,H);X.globalAlpha=1}
  X.restore()}
 
 /* ---------- time ---------- */
 function tick(dt){T+=dt;flash=Math.max(0,flash-dt*1.6);veil=Math.max(0,veil-dt*1.1);
- for(const p of [child,gran,mek])p.tick(dt);
+ for(const p of [child,gran,mek,ram,man,woman])p.tick(dt);
  if(mode==='title'){title+=dt;for(const [at,v,len] of [[.3,.8,2.6],[1.3,1,2.4],[3.3,.7,2]])if(!still&&title>=at&&!heard[at]){heard[at]=1;thunder(v,len)}
   if(!still&&title>=8.7)enter()}
  if(walk){walk.t+=dt/3.2;cam=walk.from+(walk.to-walk.from)*ease(clamp(walk.t));if(walk.t>=1){walk=null;speak()}}
- if(mode==='book'&&page===1&&!still&&!drag){danceT+=dt;if(danceT>2.1){danceT=0;dance=(dance+1)%MEK_POSES.length;mek.pose(MEK_POSES[dance])}}}
+ if(mode==='book'&&!still&&!drag&&!walk){danceT+=dt;
+  if((page===1||page===2)&&danceT>2.1){danceT=0;dance=(dance+1)%MEK_POSES.length;mek.pose(MEK_POSES[dance])}
+  if(page===4&&danceT>.55){danceT=0;dance^=1;mek.pose(dance?{thighA:-34,shinA:28,thighB:26,shinB:12,torso:7,upperA:30,foreA:10}:{thighA:24,shinA:8,thighB:-30,shinB:30,torso:4,upperA:-15,upperB:-12});
+    ram.pose(dance?{thighA:34,shinA:-12,thighB:-28,shinB:-25,torso:-9,upperA:35,upperB:-14}:{thighA:-24,shinA:-22,thighB:30,shinB:-10,torso:-6,upperA:-10,upperB:8})}}}
 function draw(){if(mode==='title')drawTitle(title);else if(mode==='book')drawWall();else{X.setTransform(1,0,0,1,0,0);X.fillStyle='#0d0a08';X.fillRect(0,0,cv.width,cv.height)}}
 
 /* ---------- touch: flick a piece on its pin, or tap elsewhere to go on ---------- */
 const world=e=>{const d=cv.width/cv.getBoundingClientRect().width;return [(e.clientX*d-V.x)/V.s,(e.clientY*d-V.y)/V.s]};
-function hit(x,y){for(const pu of page?[mek]:[gran,child]){const M=pu.matrices();
-  for(let i=pu.order.length-1;i>=0;i--){const n=[].concat(pu.order[i])[0];if(!n||n==='hips'||n==='body')continue;const l=M[n].inverse().transformPoint({x,y});
-   for(const [dx,dy] of [[0,0],[24,0],[-24,0],[0,24],[0,-24]])if(solid(pu.p[n].im,l.x+dx,l.y+dy))return {pu,p:pu.p[n],M}}}return null}
+const CAST=[['gran','child'],['mek'],['ram','mek'],['ram','mek'],['mek','ram'],['ram','mek'],['mek','ram'],['woman','man','mek'],['ram','mek'],['gran','child']];
+function hit(x,y){const who={child,gran,mek,ram,man,woman};for(const pu of CAST[page].map(n=>who[n])){const M=pu.matrices();
+  for(let i=pu.order.length-1;i>=0;i--){const n=[].concat(pu.order[i])[0];if(!n||n==='hips'||n==='body'||n==='torso'||!(n in pu.p))continue;const l=M[n].inverse().transformPoint({x,y});
+   for(const [dx,dy] of [[0,0],[24,0],[-24,0],[0,24],[0,-24]])if(solid(pu.p[n].im,l.x+dx,l.y+dy))return {pu,p:pu.p[n],M,flip:M[n].a*M[n].d-M[n].b*M[n].c<0?-1:1}}}return null}
 const ang=(h,x,y)=>{const q=h.M[h.p.n].transformPoint({x:h.p.pivot[0],y:h.p.pivot[1]});return Math.atan2(y-q.y,x-q.x)};
 let down=null;
 cv.addEventListener('pointerdown',e=>{if(mode==='title'){if(still||title>.5)enter();return}if(mode!=='book'||walk)return;const [x,y]=world(e),h=hit(x,y);down={x:e.clientX,y:e.clientY};
  if(h){cv.setPointerCapture(e.pointerId);drag={...h,last:ang(h,x,y),t:performance.now()};h.p.v=0}});
-cv.addEventListener('pointermove',e=>{if(!drag)return;const [x,y]=world(e),p=drag.p,a=ang(drag,x,y),now=performance.now();let d=a-drag.last;d=Math.atan2(Math.sin(d),Math.cos(d));
+cv.addEventListener('pointermove',e=>{if(!drag)return;const [x,y]=world(e),p=drag.p,a=ang(drag,x,y),now=performance.now();let d=a-drag.last;d=Math.atan2(Math.sin(d),Math.cos(d))*drag.flip;
  const na=Math.max(-p.lim,Math.min(p.lim,p.a+d)),dt=Math.max(.008,(now-drag.t)/1000);p.v=p.v*.4+.6*(na-p.a)/dt;p.a=na;drag.last=a;drag.t=now;
  if(drag.pu===mek&&(p.n==='foreB'||p.n==='upperB')&&Math.abs(p.v)>7&&T-lastFlash>1.5){flash=still?0:1.1;lastFlash=T;thunder(.9,2)}});
 cv.addEventListener('pointerup',e=>{if(drag){if(performance.now()-drag.t>90)drag.p.v=0;drag.p.v=Math.max(-18,Math.min(18,drag.p.v));drag=null}else if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<12)next();down=null});
@@ -214,7 +307,9 @@ Promise.all([...Object.entries(ART).map(([n,a])=>load(n,a.src)),...Object.entrie
   collar:[[372,70],[167,58],[147,70],[130,84],[106,66],[84,48],[-28,40],[-28,420],[372,420]]});
  gran=seated('gran',870,545,.56,{neck:[238,40],seat:[251,68],headPin:[142,305],sh:[335,95],arm:[85,40],elbow:[118,190],r:42,
   collar:[[-20,60],[205,48],[228,66],[255,76],[278,52],[295,38],[420,30],[420,460],[-20,460]]});
- mek=mekhala();size();addEventListener('resize',size);
+ mek=mekhala();ram=ramasun();
+ man=farmer('man',560,610,.8,[1005,115],[470,505],[1070,170],[1580,165],112,1540);woman=farmer('woman',900,640,.8,[1008,745],[465,1135],[1072,795],[1590,785],740,1550);
+ size();addEventListener('resize',size);
  let last=performance.now();const loop=now=>{tick(Math.min(.033,(now-last)/1000));last=now;draw();requestAnimationFrame(loop)};requestAnimationFrame(loop);window.ready=true});
 /* for screenshots */
-window.at={title:t=>{begin();title=t},page:(p,l)=>{mode='book';page=p;line=l;cam=PAGES[p].cam;veil=0;walk=null;$('start').hidden=true;speak()},walk:t=>{at.page(0,1);next();walk.t=t},get mode(){return mode}};
+window.at={throwAt:u=>{thrown=T-.65-u*1.5},title:t=>{begin();title=t},page:(p,l)=>{mode='book';page=p;line=l;cam=PAGES[p].cam;veil=0;walk=null;$('start').hidden=true;speak()},walk:t=>{at.page(0,1);next();walk.t=t},get mode(){return mode}};

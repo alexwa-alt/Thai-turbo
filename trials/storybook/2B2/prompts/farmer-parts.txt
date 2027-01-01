@@ -1,0 +1,7 @@
+Make a parts sheet of two paper puppets for a Thai picture story: two rice farmers, a man and a woman, in wide woven bamboo hats, simple faded indigo work clothes with sleeves rolled, trousers rolled to the knee, bare feet, quietly happy faces. Both STAND and face LEFT.
+
+LAYOUT: a grid of 3 columns by 2 rows, one piece per cell. Top row, the man: (1) head with hat and neck tab; (2) whole standing body and legs, no head, no near arm; (3) the near arm, whole, straight, from shoulder to hand. Bottom row, the woman: (4) head with hat and neck tab; (5) whole standing body and legs, no head, no near arm; (6) the near arm, whole, straight, from shoulder to hand. Background is perfectly flat solid magenta #FF00FF edge to edge, with no shadows on it. Pieces are widely spaced, completely separate, never touching or overlapping, all uncropped. Do not draw any pins or fasteners.
+
+ART STYLE (match the attached reference scene exactly): a photograph of real handcrafted miniature paper theatre; individually hand-cut painted card pieces with irregular edges showing their thickness; aged parchment and painted card with visible grain, scratches and stains; bold irregular charcoal outlines; muted earthy palette (ochre, parchment, burnt umber, olive, oxidised rust, charcoal, slate blue); soft warm light from one side; flat frontal view.
+
+DO NOT INCLUDE: photorealism; smooth vector art; glossy digital painting or 3D rendering; cartoon or anime style; vivid colours; text, lettering or watermarks.

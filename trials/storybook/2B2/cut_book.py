@@ -19,19 +19,25 @@ def uri(a,scale=1,q=86):
     b=io.BytesIO(); p.save(b,'WEBP',quality=q)
     return {'w':p.width,'h':p.height,'src':'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()}
 out={}
-def sheet(file,cols,rows,names,scale):
+def sheet(file,cols,rows,names,scale,by_order=False):
     im=load(file); rgba,m=keyed(im); H,W=m.shape
     lab,n=nd.label(m); size=nd.sum(m,lab,range(1,n+1)); cells={}
     for i,sl in enumerate(nd.find_objects(lab)):
         if size[i]<300: continue
         cy=(sl[0].start+sl[0].stop)/2; cx=(sl[1].start+sl[1].stop)/2
         cells.setdefault(int(cy/(H/rows))*cols+int(cx/(W/cols)),[]).append(i+1)
+    if by_order:  # pieces not on an even grid: take each row's largest pieces, left to right
+        got=[]
+        for row in range(rows):
+            ids=[i for v in cells.values() for i in v if int(np.mean(np.where(lab==i)[0])/(H/rows))==row]
+            got+=sorted(sorted(ids,key=lambda i:-size[i-1])[:cols],key=lambda i:np.mean(np.where(lab==i)[1]))
+        cells={c:[i] for c,i in enumerate(got)}
     assert sorted(cells)==list(range(cols*rows)),(file,sorted(cells))
     for c,ids in cells.items():
         ys,xs=np.where(np.isin(lab,ids)); y0,y1,x0,x1=max(0,ys.min()-3),ys.max()+4,max(0,xs.min()-3),xs.max()+4
         piece=rgba[y0:y1,x0:x1].copy()
         keep=nd.binary_dilation(np.isin(lab[y0:y1,x0:x1],ids),iterations=3); piece[...,3]*=keep
-        out[names[c]]=uri(piece,scale)
+        out[names[c]]=uri(piece,scale); out[names[c]].update(f=W/2000*scale,ox=int(x0)*scale,oy=int(y0)*scale)
 sheet(f'{art}/2B2-frame-parts.jpg',3,2,'childHead childBody childArm granHead granBody granArm'.split(),0.6)
 def mirror(n):
     """The child's body was drawn turned away from Grandma, so flip it."""
@@ -39,6 +45,9 @@ def mirror(n):
 mirror('childBody')
 sheet(f'{art}/2B2-village-props.jpg',4,2,'house banana bamboo jar riceTall riceShort fence spire'.split(),0.65)
 sheet(f'{art}/2B2-sea-props.jpg',4,2,'waveTall waveLow spray rockTall rockSmall boat palm shrub'.split(),0.65)
+book=art.replace('page1','book')
+sheet(f'{book}/2B2-ramasun-parts2.jpg',4,3,['r_'+n for n in 'head torso hips axe upperA foreA upperB foreB thighA shinA thighB shinB'.split()],0.72,by_order=True)
+sheet(f'{book}/2B2-farmer-parts.jpg',3,2,'manHead manBody manArm womanHead womanBody womanArm'.split(),0.6)
 rgba,m=keyed(load(f'{art}/2B2-strip-sea.jpg')); out['sea']=uri(rgba[:,:,:],0.6,82)
 out['sky']=uri(load(f'{art}/2B2-strip-sky.jpg').astype(np.uint8),0.75,80)
 rgba,m=keyed(load(f'{art}/2B2-theatre.jpg')); out['theatre']=uri(rgba,0.6,82)

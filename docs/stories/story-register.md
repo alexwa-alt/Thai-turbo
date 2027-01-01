@@ -16,6 +16,18 @@ What each finished story used, so the next one can be different. Update it when 
 - **Library set:** `W-softwash` (see `story-assets/`).
 - **Sound:** none.
 
+### 2B2 · Mekhala and Ramasun · whole book built, awaiting the owner's view and a Thai check
+
+- **Look:** T (paper theatre): cut card, split pins, torn-paper storm sky, card sea, Thai dress, calm faces. Used instead of the M in the brief, at the owner's request.
+- **Palette:** parchment, ochre, umber, rust, slate blue; gold on headdresses and crystal; the storm darkens the wall as the chase goes on.
+- **Composition:** one long wall in layers (sky, sea, props, puppets); words at the top; small figure against a giant.
+- **Signature transition:** walking left to right along a temple mural.
+- **Arrival:** a toy theatre title card: two lightning flashes show shadows, then title cards swing down on pins.
+- **Plot devices:** flick the crystal arm for lightning; the axe spins across the sky.
+- **Small movement:** posed stop-motion steps with a loose swing on each pin; any limb can be flicked.
+- **Sound:** thunder and rain made in code, with a mute button.
+- **Files:** `trials/storybook/2B2/` (`python3 cut_book.py` remakes `art.js`).
+
 ## Built and waiting for their story
 
 Approved demos in `trials/storybook/transitions/`. Keep each for the story named; other stories need something else.
@@ -39,10 +51,13 @@ Approved demos in `trials/storybook/transitions/`. Keep each for the story named
 | Splash wipe | 1A2 |
 | Outline then colour arrival | 1A2 |
 | Hidden character to spot | 1A2 |
+| Walking along a mural | 2B2 |
+| Toy theatre title card with lightning shadows | 2B2 |
+| Split-pin puppets that can be flicked | 2B2 |
 
 ## All stories
 
-Family: W watercolour, M temple mural, P shadow puppet, N living nature (from the brief), T paper theatre (paper puppets, approved later: no story in the brief uses it yet). "Artists" are those the art document marks as good for that story: choose a different lead artist from neighbouring stories of the same family.
+Family: W watercolour, M temple mural, P shadow puppet, N living nature (from the brief), T paper theatre (paper puppets, approved later; first used by 2B2). "Artists" are those the art document marks as good for that story: choose a different lead artist from neighbouring stories of the same family.
 
 | Id | Title | Family | Artists (codes) | Status |
 |---|---|---|---|---|
@@ -54,7 +69,7 @@ Family: W watercolour, M temple mural, P shadow puppet, N living nature (from th
 | 2A2 | The elephant who would not get wet | W | SH, LS, HM |  |
 | 2A3 | The lantern that lit the way | P | ER, DW, CL |  |
 | 2B1 | Ta In and Ta Na share a fish | W | SH, LS |  |
-| 2B2 | Mekhala and Ramasun | M | MB, EE, HV, TM |  |
+| 2B2 | Mekhala and Ramasun | T | MB, EE, HV, TM | built, not in the app |
 | 2B3 | Toad King brings the rain | N | CS, GR, MB |  |
 | 2C2 | Wrong bag on the night bus | W | HM, MS |  |
 | 2C3 | The golden-leaf customer | M | KO, HV |  |
