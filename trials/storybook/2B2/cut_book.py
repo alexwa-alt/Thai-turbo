@@ -4,7 +4,10 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 art,anchors=sys.argv[1:]
-def load(p): return np.array(Image.open(p).convert('RGB')).astype(float)
+def load(p):
+    import os
+    if not os.path.exists(p): p=p[:-4]+'.webp'   # the copies kept in story-assets/T-papercard/_sheets
+    return np.array(Image.open(p).convert('RGB')).astype(float)
 def keyed(im):
     """RGBA with the magenta removed and the pink rim taken off."""
     m=(np.minimum(im[...,0],im[...,2])-im[...,1])<90

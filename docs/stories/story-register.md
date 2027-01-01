@@ -16,17 +16,18 @@ What each finished story used, so the next one can be different. Update it when 
 - **Library set:** `W-softwash` (see `story-assets/`).
 - **Sound:** none.
 
-### 2B2 · Mekhala and Ramasun · whole book built, awaiting the owner's view and a Thai check
+### 2B2 · Mekhala and Ramasun · finished as a standalone page, to be moved into the app; Thai unchecked
 
 - **Look:** T (paper theatre): cut card, split pins, torn-paper storm sky, card sea, Thai dress, calm faces. Used instead of the M in the brief, at the owner's request.
 - **Palette:** parchment, ochre, umber, rust, slate blue; gold on headdresses and crystal; the storm darkens the wall as the chase goes on.
 - **Composition:** one long wall in layers (sky, sea, props, puppets); words at the top; small figure against a giant.
 - **Signature transition:** walking left to right along a temple mural.
-- **Arrival:** a toy theatre title card: two lightning flashes show shadows, then title cards swing down on pins.
+- **Opening and ending:** a pop-up manuscript book opens into page one; the ending goes to black, then a curtain call on the same book, lit by the crystal, which folds shut.
+- **Arrival:** the title writes itself in gold on the closed book, then the scene stands up from the pages.
 - **Plot devices:** flick the crystal arm for lightning; the axe spins across the sky.
 - **Small movement:** posed stop-motion steps with a loose swing on each pin; any limb can be flicked.
 - **Sound:** thunder and rain made in code, with a mute button.
-- **Files:** `trials/storybook/2B2/` (`python3 cut_book.py` remakes `art.js`).
+- **Files:** `trials/storybook/2B2/`; pictures in `story-assets/T-papercard/`; how to work with it in `paper-theatre-guide.md`.
 
 ## Built and waiting for their story
 
@@ -52,7 +53,8 @@ Approved demos in `trials/storybook/transitions/`. Keep each for the story named
 | Outline then colour arrival | 1A2 |
 | Hidden character to spot | 1A2 |
 | Walking along a mural | 2B2 |
-| Toy theatre title card with lightning shadows | 2B2 |
+| Pop-up book opening and curtain call | 2B2 |
+| Dialogue in paper objects, one per speaker | 2B2 |
 | Split-pin puppets that can be flicked | 2B2 |
 
 ## All stories

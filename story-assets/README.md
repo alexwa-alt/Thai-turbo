@@ -2,7 +2,7 @@
 
 Pictures that other stories may reuse. One folder per **style set** (pictures that visibly belong together), named `<family>-<look>`. The family is W watercolour, M temple mural, P shadow puppet, N living nature or T paper theatre (paper puppets). `catalogue.json` tags every picture.
 
-All five are approved art styles. What each looks like is set out in the [story style guide](../docs/stories/story-style-guide.md#the-five-story-looks). P and T are both puppets but separate families: shadow puppets are black cut-outs on a lit screen, and paper theatre is painted card pieces pinned together. There is no T set yet.
+All five are approved art styles. What each looks like is set out in the [story style guide](../docs/stories/story-style-guide.md#the-five-story-looks). P and T are both puppets but separate families: shadow puppets are black cut-outs on a lit screen, and paper theatre is painted card pieces pinned together. The T set is `T-papercard`, made for 2B2. Its `_sheets/` folder keeps the source pictures, which `assets.py` leaves alone.
 
 ## Rules
 
@@ -12,7 +12,7 @@ All five are approved art styles. What each looks like is set out in the [story 
    - `free`: plants, objects, buildings. Use wherever they fit.
    - `extra`: animals. A background or minor part only, never another story's lead.
    - `sparing`: backgrounds. Readers recognise them; prefer a new one, or reuse for a deliberate link between stories.
-4. Lead characters are not kept here (1A2's calf and Mum stay with their story). A sequel can take them from that story's folder.
+4. Lead characters are not normally kept here (1A2's calf and Mum stay with their story). The exception is 2B2: the owner asked for every paid picture to be kept, so Mekhala and Ramasun are in `T-papercard`, marked `sparing`, for a sequel only.
 5. **Tell the owner about every reuse**, shown beside the new story's anchor, and wait for their yes. See the skill's "Always declare reuse".
 6. A story copies what it uses into its own folder, so changing the library never changes a finished book.
 

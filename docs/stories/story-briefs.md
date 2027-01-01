@@ -75,6 +75,7 @@ adaptation: original calls Ta Yu แขนคอก (crooked arm); omit.
 language: head/tail/middle, mine/yours, give/take, promise.
 
 ### 2B2 | Mekhala and Ramasun | tier2 | MURAL | TRAD
+BUILT: as PAPER THEATRE (owner's choice), 1 January 2027. The approved lines are in trials/storybook/2B2/book.js. See paper-theatre-guide.md.
 SRC: weather myth นางเมขลา / รามสูร (naang mêek-kà-lǎa, raam-má-sǔun). Beats (read): https://www.finearts.go.th/museumstorage/view/42638-นางเมขลาล่อแก้ว ; https://culturio.sac.or.th/content/1838 ; Rama I Ramakien, สมุดไทยเล่มที่ ๕, on vajirayana.org (บทละครเรื่องรามเกียรติ์; includes Arjuna episode). Book (catalogue only): เสฐียรโกเศศ และ นาคะประทีป, เมขลา-รามสูร, การพิมพ์พาณิชย์, 2507 https://www.finearts.go.th/chiangmailibrary/view/18064-เมขลา---รามสูร
 beats: 1 rainy season, clouds gather. 2 Mekhala, goddess of the sea, dances holding her crystal jewel. 3 giant Ramasun (with axe) wants it. 4 asks, she refuses. 5 chase across clouds. 6 she flashes jewel = lightning, he is dazzled. 7 throws axe, misses = thunder. 8 rain falls, farmers happy. 9 he fetches axe; next storm they start again. Frame option: child/farmer asking what that noise is.
 adaptation: OMIT the literary episode where Ramasun kills Arjuna (พระอรชุน). Keep the chase playful; no romantic pursuit.

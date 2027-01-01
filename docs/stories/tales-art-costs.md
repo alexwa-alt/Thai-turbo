@@ -62,3 +62,7 @@ Flash Lite is **not** worth using: it charges the same for the picture itself as
 `GEMINI_KEY_VAR` is the name of the variable holding the key, never the key itself. On the day, only the third key could make pictures: the first had no prepaid credit and the second was over its limit.
 
 Prices are from [Google’s price list](https://ai.google.dev/gemini-api/docs/pricing) on the day, worked out from the tokens each request used (`trials/storybook/api-usage.csv`).
+
+## Paper theatre (2B2)
+
+The cheap models held the paper theatre look: `gemini-nano-banana-2.1` for the two lead anchors, `gemini-nano-banana-3` for parts sheets, props and scenery. The book used 19 pictures (including two trial wide strips), about US$1.30 at the prices above, with one parts sheet redone. Parts sheets make a jointed character for the price of one picture. Reading the table above, this also covers “styles other than watercolour” for T.

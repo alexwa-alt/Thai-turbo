@@ -7,6 +7,14 @@
    "reference": "story-assets/W-softwash/_reference.jpg",
    "model": "gemini-3-pro-image",
    "first_story": "1A2"
+  },
+  "T-papercard": {
+   "family": "T",
+   "look": "Paper theatre: hand-cut painted card, brass split pins, torn-paper storm sky, card waves, Thai dress, calm faces, aged earth colours.",
+   "closest_codes": "T, with Thai dress and temples named in the scene",
+   "reference": "story-assets/T-papercard/_reference.jpg",
+   "model": "gemini-nano-banana-3 (parts, props, scenery); gemini-nano-banana-2.1 (character anchors)",
+   "first_story": "2B2"
   }
  },
  "assets": [
@@ -312,6 +320,651 @@
    ],
    "used_in": [
     "1A2"
+   ]
+  },
+  {
+   "id": "T-papercard/mekhala",
+   "set": "T-papercard",
+   "kind": "character",
+   "reuse": "sparing",
+   "time": "any",
+   "description": "Mekhala, sea goddess, as split-pin parts (lead: sequels only)",
+   "tags": [
+    "puppet",
+    "parts",
+    "thai",
+    "dress",
+    "lead"
+   ],
+   "files": [
+    "mekhala-head.webp",
+    "mekhala-torso.webp",
+    "mekhala-hips.webp",
+    "mekhala-pin.webp",
+    "mekhala-fore-b.webp",
+    "mekhala-fore-a.webp",
+    "mekhala-upper-a.webp",
+    "mekhala-upper-b.webp",
+    "mekhala-shin-a.webp",
+    "mekhala-shin-b.webp",
+    "mekhala-thigh-b.webp",
+    "mekhala-thigh-a.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/ramasun",
+   "set": "T-papercard",
+   "kind": "character",
+   "reuse": "sparing",
+   "time": "any",
+   "description": "Ramasun, the giant with an axe, as split-pin parts and his silhouette (lead: sequels only)",
+   "tags": [
+    "puppet",
+    "parts",
+    "giant",
+    "axe",
+    "lead"
+   ],
+   "files": [
+    "r-head.webp",
+    "r-torso.webp",
+    "r-hips.webp",
+    "r-axe.webp",
+    "r-upper-a.webp",
+    "r-fore-a.webp",
+    "r-upper-b.webp",
+    "r-fore-b.webp",
+    "r-thigh-a.webp",
+    "r-shin-a.webp",
+    "r-thigh-b.webp",
+    "r-shin-b.webp",
+    "shadow.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/child",
+   "set": "T-papercard",
+   "kind": "character",
+   "reuse": "sparing",
+   "time": "any",
+   "description": "seated child: head, body, arm",
+   "tags": [
+    "puppet",
+    "parts",
+    "child",
+    "seated"
+   ],
+   "files": [
+    "child-head.webp",
+    "child-body.webp",
+    "child-arm.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/grandmother",
+   "set": "T-papercard",
+   "kind": "character",
+   "reuse": "sparing",
+   "time": "any",
+   "description": "seated grandmother: head, body, arm",
+   "tags": [
+    "puppet",
+    "parts",
+    "elder",
+    "seated"
+   ],
+   "files": [
+    "gran-head.webp",
+    "gran-body.webp",
+    "gran-arm.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/farmer-man",
+   "set": "T-papercard",
+   "kind": "character",
+   "reuse": "sparing",
+   "time": "any",
+   "description": "standing farmer, man: head, body, arm",
+   "tags": [
+    "puppet",
+    "parts",
+    "farmer"
+   ],
+   "files": [
+    "man-head.webp",
+    "man-body.webp",
+    "man-arm.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/farmer-woman",
+   "set": "T-papercard",
+   "kind": "character",
+   "reuse": "sparing",
+   "time": "any",
+   "description": "standing farmer, woman: head, body, arm",
+   "tags": [
+    "puppet",
+    "parts",
+    "farmer"
+   ],
+   "files": [
+    "woman-head.webp",
+    "woman-body.webp",
+    "woman-arm.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/house",
+   "set": "T-papercard",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "stilt house",
+   "tags": [
+    "house",
+    "village"
+   ],
+   "files": [
+    "house.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/banana",
+   "set": "T-papercard",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "banana plant",
+   "tags": [
+    "plant",
+    "tree"
+   ],
+   "files": [
+    "banana.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/bamboo",
+   "set": "T-papercard",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "bamboo clump",
+   "tags": [
+    "plant"
+   ],
+   "files": [
+    "bamboo.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/jar",
+   "set": "T-papercard",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "clay water jar",
+   "tags": [
+    "village"
+   ],
+   "files": [
+    "jar.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/fence",
+   "set": "T-papercard",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "bamboo fence",
+   "tags": [
+    "village",
+    "foreground"
+   ],
+   "files": [
+    "fence.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/spire",
+   "set": "T-papercard",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "temple spire",
+   "tags": [
+    "temple",
+    "background"
+   ],
+   "files": [
+    "spire.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/palm",
+   "set": "T-papercard",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "coconut palm",
+   "tags": [
+    "tree",
+    "sea"
+   ],
+   "files": [
+    "palm.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/shrub",
+   "set": "T-papercard",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "shrub",
+   "tags": [
+    "plant"
+   ],
+   "files": [
+    "shrub.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/rice-tall",
+   "set": "T-papercard",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "tall rice clump",
+   "tags": [
+    "rice",
+    "foreground"
+   ],
+   "files": [
+    "rice-tall.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/rice-short",
+   "set": "T-papercard",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "short rice clump",
+   "tags": [
+    "rice",
+    "foreground"
+   ],
+   "files": [
+    "rice-short.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/wave-tall",
+   "set": "T-papercard",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "tall card wave",
+   "tags": [
+    "sea"
+   ],
+   "files": [
+    "wave-tall.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/wave-low",
+   "set": "T-papercard",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "low card wave",
+   "tags": [
+    "sea"
+   ],
+   "files": [
+    "wave-low.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/spray",
+   "set": "T-papercard",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "sea spray",
+   "tags": [
+    "sea"
+   ],
+   "files": [
+    "spray.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/rock-tall",
+   "set": "T-papercard",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "tall rock",
+   "tags": [
+    "sea",
+    "rock"
+   ],
+   "files": [
+    "rock-tall.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/rock-small",
+   "set": "T-papercard",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "small rock",
+   "tags": [
+    "sea",
+    "rock"
+   ],
+   "files": [
+    "rock-small.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/boat",
+   "set": "T-papercard",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "red-sailed boat",
+   "tags": [
+    "sea"
+   ],
+   "files": [
+    "boat.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/lily",
+   "set": "T-papercard",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "lily pad",
+   "tags": [
+    "pond"
+   ],
+   "files": [
+    "lily.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/lamp",
+   "set": "T-papercard",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "brass oil lamp",
+   "tags": [
+    "home",
+    "night"
+   ],
+   "files": [
+    "lamp.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/smoke",
+   "set": "T-papercard",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "curl of smoke",
+   "tags": [
+    "night"
+   ],
+   "files": [
+    "smoke.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/rice-ages",
+   "set": "T-papercard",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "rice at four ages, for growing on screen",
+   "tags": [
+    "rice",
+    "growth"
+   ],
+   "files": [
+    "rice-0.webp",
+    "rice-1.webp",
+    "rice-2.webp",
+    "rice-3.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/frogs",
+   "set": "T-papercard",
+   "kind": "animal",
+   "reuse": "extra",
+   "time": "any",
+   "description": "frog sitting, leaping and facing front",
+   "tags": [
+    "frog",
+    "pond"
+   ],
+   "files": [
+    "frog-sit.webp",
+    "frog-leap.webp",
+    "frog-front.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/word-boxes",
+   "set": "T-papercard",
+   "kind": "prop",
+   "reuse": "sparing",
+   "time": "any",
+   "description": "blank paper objects that hold dialogue: folding book, fan, cloud scroll, torn slab, paper sheet, paper plane",
+   "tags": [
+    "dialogue",
+    "box",
+    "text"
+   ],
+   "files": [
+    "bx-ms.webp",
+    "bx-fan.webp",
+    "bx-scroll.webp",
+    "bx-slab.webp",
+    "bx-paper.webp",
+    "bx-plane.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/manuscript-book",
+   "set": "T-papercard",
+   "kind": "prop",
+   "reuse": "sparing",
+   "time": "any",
+   "description": "closed gold lacquer manuscript cover and open blank pages, for a pop-up book",
+   "tags": [
+    "book",
+    "cover",
+    "popup"
+   ],
+   "files": [
+    "mb-cover.webp",
+    "mb-open.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/sea-strip",
+   "set": "T-papercard",
+   "kind": "background",
+   "reuse": "sparing",
+   "time": "any",
+   "description": "long strip of layered card sea",
+   "tags": [
+    "sea",
+    "wide",
+    "parallax"
+   ],
+   "files": [
+    "sea.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/storm-sky-strip",
+   "set": "T-papercard",
+   "kind": "background",
+   "reuse": "sparing",
+   "time": "any",
+   "description": "long torn-paper storm sky",
+   "tags": [
+    "sky",
+    "storm",
+    "wide",
+    "parallax"
+   ],
+   "files": [
+    "sky.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/toy-theatre",
+   "set": "T-papercard",
+   "kind": "background",
+   "reuse": "sparing",
+   "time": "any",
+   "description": "toy theatre frame",
+   "tags": [
+    "theatre",
+    "title"
+   ],
+   "files": [
+    "theatre.webp"
+   ],
+   "used_in": [
+    "2B2"
+   ]
+  },
+  {
+   "id": "T-papercard/split-pin",
+   "set": "T-papercard",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "brass split pin for puppet joints (drawn over each joint)",
+   "tags": [
+    "pin",
+    "brad",
+    "joint"
+   ],
+   "files": [
+    "split-pin.webp"
+   ],
+   "used_in": [
+    "2B2"
    ]
   }
  ]

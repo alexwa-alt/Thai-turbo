@@ -32,3 +32,5 @@ Choose from [motion-catalogue.md](motion-catalogue.md), then check the register 
 - Outlines for the sketch-in are derived from the finished picture (`cut.py`), so they line up exactly.
 - Draw animals' sounds as movement; say plainly that there is no audio unless there is.
 - Screenshots show layout, not smoothness. Say the owner is the first to judge movement.
+- Test the shape the reader really has. The Claude iPhone app gives 734×315 with rotation unlocked, and an upright page when locked: turn the page in code (see `boxes.js` in 2B2).
+- A desktop browser does not show iPhone faults: clipped or folding elements can paint late or not at all. Draw them on a canvas.

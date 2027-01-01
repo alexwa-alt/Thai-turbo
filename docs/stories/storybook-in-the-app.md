@@ -57,3 +57,20 @@ Check each face by eye after adding it: screenshot every page.
 ## The warm-up
 
 `warm` holds a hook, a few words and the steps. **It must not give the story away:** teach only what the first pages open with, use no picture or line from later on, and say nothing in the hook that the blurb doesn't. Meet a word, recall it later with others between, then build a line from words already met. The reasoning is in the owner's two documents on the learning loop.
+
+## Bringing in a tale built on its own page (2B2)
+
+2B2 was built outside the app, as one page (`trials/storybook/2B2/`). It does not yet fit the way 1A2 is set up. To do when it moves:
+
+| Item | Now | Needed |
+|---|---|---|
+| Back to Tales | Restarts the book | Close the book and return to the shelf |
+| Lines | `L(who, Thai, romanised, English)` in `book.js` | `data/tales.js`, with Thai split into words, meanings and sound-alikes |
+| Thai above words, hear it, practise, recording | Not there | Decide which the tale gets |
+| Pictures | Built into `art.js` and `pieces.js` as text (the page is about 4 MB) | Files under `game/art/books/2B2/` |
+| Fonts | Copied into the page | Use the game’s own |
+| Page styles and names | Styles the whole `body`, and uses global names | Keep inside the book’s own box, so neither breaks the game |
+| Turning an upright phone | Turns `body` | Use the app’s own way if it has one, and keep taps measured to match |
+| Keyboard, screen reader, mute setting | Own mute button only | Follow the app’s settings |
+
+Then screenshot every page on the shapes in the [paper theatre guide](paper-theatre-guide.md#scenes-and-screens), and try it on a real phone.

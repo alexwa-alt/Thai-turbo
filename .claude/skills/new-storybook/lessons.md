@@ -1,4 +1,34 @@
-# Lessons from building 1A2
+# Lessons from building tales
+
+## How to make an effective tale (start here)
+
+From 1A2 and 2B2.
+
+**Do**
+
+1. Ask all open questions before any work, numbered, with a suggestion for each, so one reply settles them.
+2. Approve in small steps on one link: anchors, one moving character, one page, then the book.
+3. Before building, agree the **screen** (which phone and app), the **level**, and a short storyboard of the **opening and ending**.
+4. Make the story clear without pictures moving: introduce each character, say what happens and whether it worked, and say why it ends that way.
+5. Give each story one or two moments of wonder that come from its plot and its material. Use sound and effects where the story asks, not everywhere.
+6. Use code for movement and light, and generated pictures for art. Keep the source pictures in the repository.
+7. Look at every page yourself at the reader’s screen shape, close up, before saying it is done. Then say what was not tested.
+
+**What went wrong on 2B2, and what to do instead**
+
+| What happened | Do instead |
+|---|---|
+| Built for a browser-shaped screen. In the Claude iPhone app the page is far wider and sits under the app’s bar; centring took several rounds | Ask for a screenshot from the reader’s phone with page one, and test that shape ([paper theatre guide](../../../docs/stories/paper-theatre-guide.md#scenes-and-screens)) |
+| Said a screen fix was done from a simulated screen, and it did not look done | Say what was simulated. Measure the reader’s screenshot against the page |
+| The dialogue was written first and simplified at the end (18 of 33 lines changed) | Write to the level from the start: a small set of words used again and again, one pattern at a time |
+| A male giant spoke as ฉัน | Check each speaker’s gender and particles before writing |
+| Heads sat on top of bodies and the axe floated in the fingers; the owner saw it first | Check joints and grips on enlarged screenshots |
+| Opening and ending were rebuilt several times (flat pop-up, wall of scenes, pan, confetti) | Storyboard them and get a yes; prefer one calm idea that belongs to the story |
+| The pop-up crashed a phone | Budget picture memory before adding layers or 3D |
+| Thunder on nearly every page; rain drowned everything | Sound is sparing and quiet by default, and unheard until someone listens |
+| Movement that a desktop browser drew well failed on iPhone | Draw clipped or folding things on a canvas; ask the owner to try animations early |
+
+## From 1A2
 
 ## Worked
 
@@ -27,7 +57,7 @@
 - The first paint-in (a plain brush wipe).
 - Ways of holding the key: a network secret accepted the key but could not return pictures; the free tier allows no pictures; prepaid credit ran out mid-trial. Test the key with one request before planning a session round it.
 - Words like "hear it again" with no sound installed led the owner to ask where the sounds were.
-- Work kept only in the temporary folder. Scripts and prompts now go in the repository; raw full-size pictures are still not kept.
+- Work kept only in the temporary folder. Scripts and prompts now go in the repository. Keep source sheets too, as WebP in `story-assets/<set>/_sheets/`, because the cutting scripts need them.
 
 ## Paper theatre puppets (2B2)
 
@@ -50,7 +80,7 @@
 - A lightning moment in the medium's own materials (gold leaf on black lacquer) is drawn by rendering the scene without its sky to a spare canvas and tinting it.
 - Size each dialogue box from its words and the clear middle of its art (`SAFE` in `boxes.js`), and keep ornaments off that middle. Check all the boxes on one contact sheet.
 - A lightning moment wants one bright rise: gold outlines from a difference of the picture with a shifted copy, a bloom, rays, then moving bands of shine. Keep the resting gold darker than you think.
-- Give the ending an event: pull back to every scene as a wall of panels, then the theatre returns for a curtain call, and only then the end card (`trials/storybook/2B2/extras.js`).
+- Give the ending an event, then the end card. The wall of scenes first tried was replaced by the pop-up curtain call below.
 - Any gesture the reader would not guess, such as a swipe, needs a small hint on screen until they first use it.
 - Preload every font weight the text boxes use before measuring them.
 - Text boxes must keep off every face: work out where the faces will be once the pose lands, and check every line at several window shapes.
@@ -73,7 +103,7 @@
 
 ## Not yet verified
 
-A real phone; the Thai (native speaker); sound; reading aloud and recording (the original aim of the feature, not built).
+The Thai (native speaker); sound (the owner has heard 2B2 on a phone and asked for less; the changes are unheard); reading aloud and recording (the original aim of the feature, not built).
 
 ## Pop-up openings (2B2)
 
