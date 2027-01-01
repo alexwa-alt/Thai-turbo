@@ -31,7 +31,7 @@ const Boxes=(()=>{
    for(const l of lines)g.fillText(l.text,l.left-r.left,l.top-r.top+up)}
   return {c,r}}
  /* a canvas over the box, with room round it for panels that tilt or fly */
- function sheet(){const c=document.createElement('canvas'),d=Math.min(3,devicePixelRatio||1);c.className='ghost';c.width=innerWidth*d;c.height=innerHeight*d;
+ function sheet(){const c=document.createElement('canvas'),d=Math.min(3,devicePixelRatio||1);c.className='ghost';c.width=innerWidth*d;c.height=VH*d;
   c.style.cssText='position:fixed;inset:0;width:100%;height:100%;filter:drop-shadow(3px 5px 5px #0008)';document.body.insertBefore(c,document.getElementById('end'));
   const g=c.getContext('2d');return {c,g,clear(){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(d,0,0,d,0,0)}}}
  /* one upright slice of the picture, from share a to share b, drawn dw wide at x,y */
@@ -93,10 +93,10 @@ const Boxes=(()=>{
  function clear(w){const r=w.getBoundingClientRect(),m=10,no=faces().map(f=>({l:f.l-m,r:f.r+m,t:f.t-m,b:f.b+m}));
   for(const id of ['mute','back','next']){const b=document.getElementById(id);if(!b.hidden){const q=b.getBoundingClientRect();no.push({l:q.left-4,r:q.right+4,t:q.top-4,b:q.bottom+4})}}
   const covered=(x,y)=>no.reduce((n,f)=>n+Math.max(0,Math.min(x+r.width,f.r)-Math.max(x,f.l))*Math.max(0,Math.min(y+r.height,f.b)-Math.max(y,f.t)),0);
-  const xs=[r.left,4,innerWidth-r.width-4],ys=[r.top,4,innerHeight-r.height-4];
+  const xs=[r.left,4,innerWidth-r.width-4],ys=[r.top,4,VH-r.height-4];
   for(const f of no){xs.push(f.l-r.width,f.r);ys.push(f.t-r.height,f.b)}
   for(let x=4;x<=innerWidth-r.width-4;x+=24)xs.push(x);
-  let best=null;for(const y of ys)for(const x of xs){if(x<0||y<0||x+r.width>innerWidth||y+r.height>innerHeight)continue;
+  let best=null;for(const y of ys)for(const x of xs){if(x<0||y<0||x+r.width>innerWidth||y+r.height>VH)continue;
    const c=covered(x,y),cost=c*1000+Math.abs(x-r.left)+2.5*Math.abs(y-r.top);if(!best||cost<best.cost)best={x,y,c,cost}}
   if(best&&(Math.abs(best.x-r.left)>1||Math.abs(best.y-r.top)>1))Object.assign(w.style,{left:best.x+'px',top:best.y+'px',right:'auto',margin:'0'});
   return best?best.c:1e9}

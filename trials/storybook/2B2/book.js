@@ -3,7 +3,12 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const img={};
 const load=(n,src)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{img[n]=i;ok()};i.onerror=no;i.src=src});
 const H=900;let W=1600,V={s:1,x:0,y:0};
-function size(){const d=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*d;cv.height=innerHeight*d;
+/* A phone app can put its own bar above the page, so the tale sits low on the screen. Leave some room
+   underneath to even it up, but never so much that the scene stops filling the width. */
+let VH=innerHeight;
+function foot(){const gap=Math.min(screen.width,screen.height)-innerHeight;
+ return matchMedia('(pointer:coarse)').matches&&innerWidth>innerHeight&&gap>40&&gap<130?Math.round(Math.max(0,Math.min(gap*.65,innerHeight-innerWidth*900/2500))):0}
+function size(){const d=Math.min(2,devicePixelRatio||1),f=foot();VH=innerHeight-f;document.documentElement.style.setProperty('--foot',f+'px');cv.width=innerWidth*d;cv.height=VH*d;
  W=Math.max(1600,Math.min(2500,H*cv.width/cv.height));V.s=Math.min(cv.width/W,cv.height/H);V.x=(cv.width-W*V.s)/2;V.y=(cv.height-H*V.s)/2}
 let drawn=0;   // counts frames, to know which puppets are on the picture now
 let popM=null;   // a pop-up piece standing up

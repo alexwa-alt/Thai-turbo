@@ -67,7 +67,7 @@ function cutCurtain(){stormW=endW=W;gran.pose2=0;for(const pu of [gran,child])pu
 /* two bows; b is 0 upright to 1 bent */
 function bowTo(b){if(b===bow)return;bow=b;for(const c of endCards)if(c.cast){c.c.getContext('2d').clearRect(0,0,c.c.width,c.c.height);onCard(c.c,c.x0,c.y0,()=>stand(c.cast,b))}}
 /* everything drawn over the book: the crystal's rays, the blinding gold, and gold paper over the bows */
-function fx(e){const c=confetti,g=c.getContext('2d');if(c.width!==innerWidth||c.height!==innerHeight){c.width=innerWidth;c.height=innerHeight}g.clearRect(0,0,c.width,c.height);if(e<GOLD)return;
+function fx(e){const c=confetti,g=c.getContext('2d');if(c.width!==innerWidth||c.height!==VH){c.width=innerWidth;c.height=VH}g.clearRect(0,0,c.width,c.height);if(e<GOLD)return;
  const w=c.width,h=c.height,k=h/900,m=mark.getBoundingClientRect(),x=m.left,y=m.top,far=Math.hypot(w,h),
    grow=slow(clamp((e-GOLD)/1.6)),white=e<PEAK?slow(clamp((e-PEAK+1)/1)):1-slow(clamp((e-PEAK-.2)/1.7)),rays=grow*(1-clamp((e-PEAK)/1.6));
  if(rays>0){g.save();g.globalCompositeOperation='lighter';
@@ -97,10 +97,10 @@ const drop=list=>{for(const c of list){c.card.width=c.card.height=c.shade.width=
 function buildEnd(){drop(endCards);bow=-1;endCards=mount(cutCurtain())}
 /* how far the pop-up slides to line up with the page it turns into (nothing, on a screen wider than the book) */
 const across=()=>homeX()+PW/2-W/2;
-const stageUnit=()=>Math.min(innerWidth/1600,innerHeight/800);
+const stageUnit=()=>Math.min(innerWidth/1600,VH/800);
 /* size the stage and the book for this screen; the pieces are cut again when next wanted */
-function layout(){const key=innerWidth+'x'+innerHeight;if(key===sized)return;sized=key;
- const d=Math.min(2,devicePixelRatio||1);U=stageUnit();S=Math.min(1,U*d);R=Math.max(.4,Math.min(1,Math.min(innerWidth/W,innerHeight/900)*d));
+function layout(){const key=innerWidth+'x'+VH;if(key===sized)return;sized=key;
+ const d=Math.min(2,devicePixelRatio||1);U=stageUnit();S=Math.min(1,U*d);R=Math.max(.4,Math.min(1,Math.min(innerWidth/W,VH/900)*d));
  for(const e of [under,view2])Object.assign(e.style,{width:1600*U+'px',height:900*U+'px',margin:`${-450*U}px 0 0 ${-800*U}px`,perspective:2400*U+'px',perspectiveOrigin:`${800*U}px ${450*U}px`});
  for(const e of [floor,world])e.style.transformOrigin=`${800*U}px ${800*U}px 0`;
  for(const c of [pages,cover,lining]){c.width=Math.ceil(BOOK_W*S);c.height=Math.ceil(P*S);put(c,BOOK_W,P,floor)}
@@ -130,8 +130,8 @@ function pose(t,list,end,rise){
  const pitch=mix(mix(52,25,settle),0,flat),lift=mix(mix(-250,-120,settle),0,flat),away=mix(mix(-330,-440,settle),0,flat)-(1-land)*300;
  const place=p=>`translate3d(0,${lift*U}px,${away*U}px) rotateX(${-p}deg) translateZ(${-P/2*(1-open)*U}px)`;   // shut, the book is only the near page
  world.style.transform=place(pitch);floor.style.transform=place(mix(mix(52,25,settle),18,flat));
- const fit=stageUnit(),fill=Math.min(innerWidth/W,innerHeight/900),zoom=mix(.9,1,push)*mix(1,fill/fit/C,push);
- const ty=-Math.max(0,27*fit-(innerHeight-900*fit)/2)*(1-push);
+ const fit=stageUnit(),fill=Math.min(innerWidth/W,VH/900),zoom=mix(.9,1,push)*mix(1,fill/fit/C,push);
+ const ty=-Math.max(0,27*fit-(VH-900*fit)/2)*(1-push);
  under.style.transform=view2.style.transform=`translate(${push*across()*fill}px,${ty}px) scale(${zoom})`;
  at3(pages,800-BOOK_W/2,F+4-P,P,'rotateX(90deg)');
  /* the cover lies on the near page and swings up and over the spine to become the far page */
