@@ -24,7 +24,7 @@ The story (id 1A2, level "Just starting") is finished as a stand-alone trial pag
 | `docs/story-register.md` | the style and devices used, so later stories differ |
 | `.claude/skills/new-storybook/` | how stories are made; read `lessons.md` before changing anything visual |
 
-Also in `trials/storybook/`, but **not part of the finished book**: `index.html`, `book.*`, `live.*`, `page*.js`, `mural.js`, `puppet.js`, `watercolour.js`, `cast.js`, `brush.js` (earlier experiments) and `transitions/` (demos for other stories).
+Also in `trials/storybook/`, but **not part of the finished book**: `index.html`, `book.*`, `live.*`, `page*.js`, `mural.js`, `puppet.js`, `watercolour.js`, `cast.js`, `brush.js` (earlier experiments) and `transitions/` (demos for other stories: see [making-demos.md](making-demos.md)).
 
 To run the trial, serve the `trials/storybook` folder over a local web server and open `play.html`. The owner's private copy is at https://claude.ai/artifact/Dmq6hczigh9DoWPN1NYPdH. It predates the two spelling fixes below.
 
