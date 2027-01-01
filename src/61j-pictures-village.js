@@ -1,7 +1,7 @@
 /* ---------- pictures for the nine village lessons, data/new-lessons-village.js (src/61b-loop-pictures.js explains LOOPPIC, src/61d-loop-hands.js explains HDPLACE) ---------- */
 // The farm: sky, hills and grass. v is for village: all the names in this file start with it
 const vField=(more='')=>`<path d="M-400-200H820V140H-400Z" fill="#cfe6e4"/><path d="M-400 120Q-60 70 150 104T520 88T820 104V460H-400Z" fill="#a8c98a"/><path d="M-400 158Q0 140 420 156T820 150V460H-400Z" fill="#8fb86a"/>${more}`;
-const vMango=(x,y,s=1,ripe=1)=>lpAt(x,y,s,`<path d="M-3-20Q-20-20-22 0Q-22 22 0 22Q22 20 21-3Q18-22-3-20Z" fill="${ripe?'#f2b233':'#7fae52'}" ${lpInk}/><path d="M-3-20Q0-28 4-31M4-29Q18-38 28-28Q16-20 4-29Z" fill="#5f9a45" ${lpInk}/><path d="M-13-4q2-9 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>`);
+const vMango=(x,y,s=1,ripe=1)=>lpAt(x,y,s,`<path d="M-2-20C-17-23-26-8-22 7C-18 22 3 30 15 19C27 6 17-18-2-20Z" fill="${ripe?'#f2b233':'#7fae52'}" ${lpInk}/><path d="M-3-20Q0-28 4-31M4-29Q18-38 28-28Q16-20 4-29Z" fill="#5f9a45" ${lpInk}/><path d="M-13-4q2-9 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>`);
 const vStalks=(y,n=7)=>Array.from({length:n},(_,i)=>`<path d="M${70+i*46} ${y}v-9m0 3l-6-5m6 2l6-4" stroke="#4f7a35" stroke-width="3.500" fill="none" stroke-linecap="round"/>`).join('');
 const vRow=y=>`<path d="M40 ${y}H380" stroke="#8f5a34" stroke-width="13" stroke-linecap="round"/><path d="M44 ${y-3}H376" stroke="#a8713f" stroke-width="5" stroke-linecap="round"/>`;
 const vTracks='<g fill="#5a3522" opacity=".55"><ellipse cx="150" cy="226" rx="8" ry="5"/><ellipse cx="178" cy="238" rx="8" ry="5"/><ellipse cx="206" cy="226" rx="8" ry="5"/><ellipse cx="234" cy="238" rx="8" ry="5"/></g>';
@@ -24,3 +24,27 @@ const vPut=(b,id,x,y,bad)=>bad?`<path d="M${x-38} ${y-20}l-12-9M${x+38} ${y-20}l
 HDPLACE.vfield={ask:'Drag it, or tap it and then the place',say:'The fence seen from your side, with a field behind it and a mango tree',places:{behind:[250,86,120,64,'Behind the fence'],front:[250,206,120,70,'In front of the fence'],tree:[84,182,120,84,'By the mango tree']},
  home:()=>[372,204],spot:(b,id,at)=>HDPLACE.vfield.places[at].slice(0,2),
  back:()=>vField(pic('trees',78,176,1)+vMango(84,110,.45)+vMango(112,86,.45)+vMango(150,76,.45)+`<path d="M160 146H820" stroke="#2b1c18" stroke-width="14"/><path d="M160 146H820" stroke="#a8713f" stroke-width="9"/><path d="M160 126H820" stroke="#2b1c18" stroke-width="12"/><path d="M160 126H820" stroke="#a8713f" stroke-width="7"/>${[166,236,306,376,446].map(x=>`<path d="M${x} 108V164" stroke="#2b1c18" stroke-width="16"/><path d="M${x} 110V162" stroke="#8f5a34" stroke-width="11"/>`).join('')}`),mark:vMark,put:vPut};
+
+/* Mangoes for Auntie */
+const vCounter=(more,y=176)=>`<path d="M-400-200H820V460H-400Z" fill="#f3dfb2"/><path d="M-400-60H820V34H-400Z" fill="#d9503f"/>${[-3,-1,1,3,5,7,9].map(i=>`<path d="M${i*70-35}-60h70V34q-35 26-70 0Z" fill="#fff8e6" ${lpInk}/>`).join('')}<path d="M-400 ${y}H820V460H-400Z" fill="#a8713f"/><path d="M-400 ${y}H820" stroke="#8f5a34" stroke-width="6"/>${more}`;
+const vBasket=(x,y,s,inside='')=>lpAt(x,y,s,`<path d="M-34-22Q-30-70 0-70T34-22" fill="none" stroke="#2b1c18" stroke-width="9"/><path d="M-34-22Q-30-70 0-70T34-22" fill="none" stroke="#c98a4b" stroke-width="5"/>${inside}<path d="M-50-24H50L40 22H-40Z" fill="#c98a4b" ${lpInk}/><path d="M-46-10H46M-43 5H43" stroke="#8f5a28" stroke-width="3" stroke-dasharray="9 6"/>`);
+const vMelon=(x,y,s)=>lpAt(x,y,s,`<ellipse rx="26" ry="22" fill="#4f8a3a" ${lpInk}/><path d="M-12-19q-8 19 0 38M0-22v44M12-19q8 19 0 38" fill="none" stroke="#2c5a26" stroke-width="4"/>`);
+const vScales=(x,y,s,on='')=>lpAt(x,y,s,pic('dtaachang',0,0,1.3))+on;
+Object.assign(LOOPPIC,{
+ v_mstall:{say:'Your stall, with yellow mangoes and green ones on it. A card says 10 baht',draw:()=>vCounter([70,122,96].map((x,i)=>vMango(x,i===2?124:158,1.1)).join('')+[250,302,276].map((x,i)=>vMango(x,i===2?124:158,1.1,0)).join('')+lpLabel(360,156,74,34,'10 ฿',20,'#b93a2a')+lpLabel(182,156,64,34,'10 ฿',20,'#b93a2a'))},
+ v_mripe:{say:'A soft, yellow mango',draw:()=>vCounter(vMango(210,140,3.1))},
+ v_mgreen:{say:'A hard, green mango',draw:()=>vCounter(vMango(210,140,3.1,0)+'<path d="M108 92l-18-12M102 124h-22M310 92l18-12M316 124h22" stroke="#b93a2a" stroke-width="6" stroke-linecap="round"/>')},
+ v_msweet:{say:'A mango, with its smell drifting up from it',draw:()=>vCounter(vMango(210,166,2.4)+'<path class="lp-steam" d="M150 92q-12-16 0-30t0-28M210 80q-12-16 0-30t0-28M270 92q-12-16 0-30t0-28" fill="none" stroke="#e8862a" stroke-width="7" stroke-linecap="round"/>')},
+ v_mprice:{say:'One mango in a box with a ribbon on it. The price says 900 baht',draw:()=>vCounter(`<path d="M120 108H300V214H120Z" fill="#fffaf0" ${lpInk}/>${vMango(210,156,1.9)}<path d="M120 196H300" stroke="#8a5a9c" stroke-width="12"/>${lpLabel(330,90,112,52,'900 ฿',30,'#b93a2a')}`)},
+ v_mthree:{say:'Three mangoes in a row',draw:()=>vCounter([100,210,320].map(x=>vMango(x,162,1.9)).join(''))},
+ v_mbasket:{say:'An empty basket beside the stall',draw:()=>vCounter(vBasket(210,196,2.1))},
+ v_mlight:{say:'A basket with one mango in it',draw:()=>vCounter(vBasket(210,196,2.1,vMango(0,-32,.8)))},
+ v_mscales:{say:'A mango on a pair of scales',draw:()=>vCounter(vScales(210,226,1.1,vMango(210,128,1.2)))}});
+// What Auntie can be slid, along the counter
+const VSLIDE={vbripe:['The ripe mangoes',()=>lpAt(0,6,.66,[-24,2,28].map(x=>vMango(x,0,.9)).join(''))],vbgreen:['The unripe mangoes',()=>lpAt(0,6,.66,[-24,2,28].map(x=>vMango(x,0,.9,0)).join(''))],vbmelon:['The watermelons',()=>vMelon(-15,4,.8)+vMelon(18,6,.8)],
+ vblight:['The empty basket',()=>vBasket(0,16,.72)],vbheavy:['The basket full of coconuts',()=>vBasket(0,16,.72,[-22,0,22].map(x=>`<circle cx="${x}" cy="-32" r="17" fill="#7a4f24" ${lpInk}/><circle cx="${x-4}" cy="-37" r="2"/><circle cx="${x+4}" cy="-37" r="2"/>`).join(''))],vbscales:['The scales',()=>pic('dtaachang',0,30,.78)]};
+// A set for HDKIND.pull: things on the right, and somebody on the left who wants one. who is their picture
+const vPull=(who,say,wall,top)=>({ask:'Slide it along, or tap it',say,ids:b=>b.things,far:150,way:[-1,0],at:(b,id)=>[334,b.things.length===2?[78,180][b.things.indexOf(id)]:[44,126,208][b.things.indexOf(id)]],size:[116,74],name:id=>VSLIDE[id][0],
+ back:b=>`<path d="M-400-200H820V460H-400Z" fill="${top}"/><path d="M-400-200H120V460H-400Z" fill="${wall}"/><path d="M120-200V460" stroke="#2b1c18" stroke-width="5"/>${pic(who,58,244,who==='noi'||who==='daeng'?1.5:1.15)}${b.things.map(id=>{const y=HDPULL[b.set].at(b,id)[1];return `<path d="M272 ${y}H156m13-9l-13 9 13 9" fill="none" stroke="#5a3522" stroke-width="4" stroke-linecap="round" opacity=".55"/>`}).join('')}`,
+ art:id=>VSLIDE[id][1]()});
+HDPULL.vbaskets=vPull('noi','Your stall, with Auntie Nói on the other side of it','#cfe6e4','#e3c08f');

@@ -83,7 +83,7 @@ const QUESTS = [
   outro:L('ขอบคุณมากนะ รั้วใหม่แข็งแรงกว่าเดิมเยอะเลย','kòhb-khun mâag ná. rúa mài kǎeng-raeng gwàa doem yóe loei','Thank you so much. The new fence is far stronger than the old one.')},
  {id:'sale', who:'noi', title:'Your first sale', coins:50, story:'Auntie Nói is cooking for the fair. Sell her what she needs and she’ll introduce you at the market.',
   intro:L('อีกไม่นานจะมีงานวัดแล้วนะ ป้าต้องเตรียมของเยอะเลย ช่วยป้าหน่อยได้ไหม','ìig mâi naan jà mee ngaan-wád láew ná. bpâa dtông dtriam kǒhng yóe loei. chûay bpâa nòi dâai mái?','The temple fair is coming soon. Auntie has so much to get ready. Can you help me?'),
-  steps:[{t:'meet',place:'farm',n:4},{t:'talk',id:'mango'},{t:'order',who:'noi',lv:1,n:3}],
+  steps:[{t:'loop',id:'mango',part:'words',place:'farm'},{t:'loop',id:'mango',part:'join',place:'farm'},{t:'talk',id:'mango'},{t:'loop',id:'mango',part:'twist',place:'farm'},{t:'order',who:'noi',lv:1,n:3}],
   outro:L('เก่งมาก พรุ่งนี้ไปหาเจ๊ใหม่ที่ตลาดนะ บอกว่าป้าน้อยส่งมา','gèng mâag. prûng-née bpai hǎa jéh mài têe dtà-làad ná. bòhg wâa bpâa nói sòng maa','Well done. Tomorrow, go and see Jéh Mài at the market. Tell her Auntie Nói sent you.')},
  {id:'market', who:'mai', title:'Market morning', coins:60, story:'Jéh Mài is run off her feet. Learn her stall, then buy what the noodle shop needs.',
   intro:L('อ๋อ คนที่ป้าน้อยส่งมาใช่ไหม วันนี้ยุ่งมาก มาช่วยเจ๊หน่อย','ǒh, khon têe bpâa nói sòng maa châi mái? wan-née yûng mâag. maa chûay jéh nòi','Ah, you’re the one Auntie Nói sent? It’s so busy today. Come and help me.'),
