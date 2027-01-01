@@ -311,4 +311,4 @@ This was a brief search. For every study, only the abstract (the published summa
 | [Gentner, Loewenstein and Thompson, 2003](https://doi.org/10.1037/0022-0663.95.2.393) | General, 18, 22 | Learning by comparing two cases (negotiation, not language) |
 | [Pan and others, 2019](https://doi.org/10.1016/j.jarmac.2019.07.004) | General | Mixed practice with Spanish verbs |
 
-The titles and settings for quests 4, 7, 10, 12, 15, 17, 18, 20 and 21 come from the earlier plan, [Bai Nai: grammar quests](https://claude.ai/artifact/AgNU2nUGd6PvzFWTbpaa9L).
+The titles and settings for quests 4, 7, 10, 12, 15, 17, 18, 20 and 21 come from the earlier plan, “Bai Nai: grammar quests” (a private page, not copied here).
