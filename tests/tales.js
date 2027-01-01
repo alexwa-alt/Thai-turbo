@@ -48,6 +48,12 @@ run(async({open,ok})=>{for(const [name,phone,dark] of [['phone',1,0],['laptop',0
  ok(name+': closing takes the book away and gives the canvas back',await p.locator('#tale').count()===0&&await p.evaluate(()=>OLD.width===0));
  ok(name+': the shelf says where you were',/Carry on at page 3/.test(await p.innerText('.tales')));
  await open_();ok(name+': it opens again on that page',await at()==='3');
+ // a face reads its lines
+ await ev(()=>{window.heardSaid=[];window.oldSay=say;say=t=>heardSaid.push(t)});
+ const faces=p.locator('.tale-words .f');await faces.first().waitFor({timeout:12000});await faces.first().click();await wait(150);
+ ok(name+': tapping a face reads the whole line, and the page stays',await ev(()=>heardSaid.length===1&&heardSaid[0]===MORE.tales.books['1A2'].pages[2][0][0])&&await at()==='3');
+ ok(name+': the button covers a finger and sits left of the words',await faces.first().evaluate(b=>{const r=b.getBoundingClientRect(),w=b.parentElement.querySelector('.w').getBoundingClientRect();return Math.min(r.width,r.height)>=44&&(r.right<=w.left+6||r.bottom<=w.top+6)}));
+ await g.shot('tales-face-'+name);await ev(()=>{say=oldSay});
  // practising a line
  await p.click('[data-act=tale-help]');await wait(400);ok(name+': the panel opens over the book, one line at a time',await p.locator('#sheet .tale-lines button').count()===3&&await p.locator('#sheet .taps').count()===1);
  ok(name+': it says the Thai is not checked',/No Thai speaker has checked/.test(await p.innerText('#sheet')));
@@ -68,6 +74,8 @@ run(async({open,ok})=>{for(const [name,phone,dark] of [['phone',1,0],['laptop',0
  await p.locator('#sheet [data-act=tale-tone]').first().click();await wait(400);ok(name+': the tone line takes the line’s words',await p.locator('#mirror .tn-pick button').count()===5&&await p.locator('#plot path.model').count()===1);
  await act('tale-back');ok(name+': and comes back to the line',await p.locator('#sheet .tale-lines').count()===1);
  await act('tale-line','[data-n="1"]');ok(name+': another line',/dtâi/.test(await p.innerText('#sheet .taps')));
+ await ev(()=>{window.heardSaid=[];window.oldSay=say;say=t=>heardSaid.push(t)});await p.locator('#sheet button.tale-who').click();
+ ok(name+': the face in the panel reads the line too',await ev(()=>heardSaid.length===1&&heardSaid[0]===MORE.tales.books['1A2'].pages[2][tp.n][0]));await ev(()=>{say=oldSay});
  await p.click('#sheet .top [data-act=close]');await wait(300);ok(name+': closing the panel leaves the book open',await p.locator('#tale[open]').count()===1&&await at()==='3');
  for(let i=0;i<6;i++)await next();ok(name+': to the last page',await at()==='9');await p.keyboard.press('Escape');await wait(300);
  const k=(await g.st()).x.tales;ok(name+': finishing is saved, and the next read starts at the cover',k.done_1A2===1&&k.at_1A2===0&&/Read\. Open it again/.test(await p.innerText('.tales')),JSON.stringify(k));

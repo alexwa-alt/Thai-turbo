@@ -81,8 +81,9 @@ Object.assign(EXTRA,{'tale-open':b=>tlHow==='solo'?tlWarmOffer(b.dataset.id):tlO
 const tlShown=l=>tlParts(l).join('');
 // Who says line n of page i (the cover is page 0): [name, colour], or nothing for the title and the storyteller
 const tlWho=(book,i,n)=>book.cast?.[book.who?.[i-1]?.[n]];
+// In the practice panel the face and name are a button too, which reads that line
 const tlTag=(book,i,n)=>{const w=tlWho(book,i,n);if(!w)return '';const [name,ink,pic,x,y,r]=w;
- return `<span class="tale-who" style="color:${ink}"><i aria-hidden="true">${pic?`<img src="${book.art}${pic}.webp" alt="" style="width:${50/r}%;transform:translate(${-x*100}%,${-y*100}%)">`:'?'}</i><b>${esc(name)}</b></span>`};
+ return `<button class="tale-who" data-act="speak" data-t="${esc(book.pages[i-1][n][0])}" aria-label="Hear ${esc(name)}" style="color:${ink}"><i aria-hidden="true">${pic?`<img src="${book.art}${pic}.webp" alt="" style="width:${50/r}%;transform:translate(${-x*100}%,${-y*100}%)">`:'?'}</i><b>${esc(name)}</b></button>`};
 // Thai above the words: each word's Thai over its romanised form, with the symbols this reader knows picked out. The Menu can remove it altogether
 // (S.set.noabove), and a button in the book turns it off and on (S.set.talehide). With no symbol known yet, there's nothing to pick out, so neither shows
 const tlAboveCan=()=>!S.set.noabove&&reads('story')!=='only'&&Object.keys(S.gr).some(knows);

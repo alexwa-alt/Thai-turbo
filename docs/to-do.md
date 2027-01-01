@@ -160,6 +160,7 @@ Suggested in a chat about the phone app, and not agreed unless it says so.
 - **The sun in outdoor places:** on a phone it slides sideways with the picture in places like the farm and market, because it’s painted in. Fixing it means repainting those pictures.
 - **English in the pictures:** a few signs still have English on them, such as “Tickets” at the BTS station.
 - **The clickable grammar checklist:** a private page with the same topics was made before the file. It isn’t linked to the file, so its marks are already slightly out of date. Either retire it or update it from the file. The file is the master.
+- **One test that stalls on GitHub** (suggested, not agreed): `node areas.js rest` has timed out while loading a page on GitHub’s machines, which turns a good run red. It passes on its own elsewhere. Finding the cause would save the reruns.
 
 ## Waiting for a person
 
