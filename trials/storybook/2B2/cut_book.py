@@ -33,6 +33,10 @@ def sheet(file,cols,rows,names,scale):
         keep=nd.binary_dilation(np.isin(lab[y0:y1,x0:x1],ids),iterations=3); piece[...,3]*=keep
         out[names[c]]=uri(piece,scale)
 sheet(f'{art}/2B2-frame-parts.jpg',3,2,'childHead childBody childArm granHead granBody granArm'.split(),0.6)
+def mirror(n):
+    """The child's body was drawn turned away from Grandma, so flip it."""
+    p=Image.open(io.BytesIO(base64.b64decode(out[n]['src'].split(',')[1]))).transpose(Image.FLIP_LEFT_RIGHT); out[n]=uri(np.array(p.convert('RGBA')))
+mirror('childBody')
 sheet(f'{art}/2B2-village-props.jpg',4,2,'house banana bamboo jar riceTall riceShort fence spire'.split(),0.65)
 sheet(f'{art}/2B2-sea-props.jpg',4,2,'waveTall waveLow spray rockTall rockSmall boat palm shrub'.split(),0.65)
 rgba,m=keyed(load(f'{art}/2B2-strip-sea.jpg')); out['sea']=uri(rgba[:,:,:],0.6,82)

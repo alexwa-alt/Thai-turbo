@@ -57,7 +57,7 @@ function seated(who,x,y,s,o){
  const at=(from,to,origin)=>[origin[0]+(to[0]-from[0])*s,origin[1]+(to[1]-from[1])*s];
  const sh=at(o.neck,o.sh,[x,y]),el=at(o.arm,o.elbow,sh);
  const pu=new Puppet([['body',null,who+'Body',o.neck,[x,y],s,0,.08],['head','body',who+'Head',o.headPin,at(o.neck,o.seat,[x,y]),s,0,.3],
-   ['upper','body',who+'Arm',o.arm,sh,s,0,1.6],['fore','upper',who+'Arm',o.elbow,el,s,0,2]],[],{pin:1,kick:.35});
+   ['upper','body',who+'Arm',o.arm,sh,s,(o.rest||[0])[0]*Math.PI/180,1.6],['fore','upper',who+'Arm',o.elbow,el,s,(o.rest||[0,0])[1]*Math.PI/180,2]],[],{pin:1,kick:.35});
  const ey=o.elbow[1],half=up=>{const p=new Path2D();p.rect(-20,up?-20:ey,260,up?ey+20:420);p.moveTo(o.elbow[0]+o.r,ey);p.arc(o.elbow[0],ey,o.r,0,7);return p};
  const collar=new Path2D();o.collar.forEach(([a,b],i)=>collar[i?'lineTo':'moveTo'](a,b));
  pu.order=[['head'],['body',collar],['upper',half(true)],['fore',half(false),['upper','fore']]];return pu}
@@ -86,7 +86,7 @@ function words(){const l=PAGES[page].lines[line];$('words').hidden=mode!=='book'
  $('back').hidden=mode!=='book'||!!walk||(!page&&!line);$('next').hidden=mode!=='book'||!!walk;
  const end=page===PAGES.length-1&&line===PAGES[page].lines.length-1;$('next').textContent=end?'Start again':'Next ▸'}
 function speak(){const who=PAGES[page].lines[line][4];
- if(who==='child'){child.pose({upper:-52,fore:-68,head:-6});gran.pose({head:-3})}
+ if(who==='child'){child.pose({upper:-36,fore:-22,head:-6});gran.pose({head:-3})}
  else if(who==='gran'){child.pose({head:4});gran.pose({upper:14,fore:68,head:5})}
  else if(who==='mek'){mek.pose(MEK_POSES[1]);danceT=-1.2}
  words()}
@@ -208,8 +208,8 @@ $('start').onclick=()=>{try{AC=AC||new AudioContext();AC.resume()}catch(e){}begi
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')back()});
 
 Promise.all([...Object.entries(ART).map(([n,a])=>load(n,a.src)),...Object.entries(PIECES).map(([n,a])=>load(n==='pin'?'pin':'m_'+n,a.src))]).then(()=>{
- child=seated('child',520,590,.52,{neck:[215,40],seat:[230,88],headPin:[130,305],sh:[300,95],arm:[75,35],elbow:[100,168],r:34,
-  collar:[[-20,70],[185,58],[205,70],[222,84],[246,66],[268,48],[380,40],[380,420],[-20,420]]});
+ child=seated('child',520,590,.52,{neck:[137,40],seat:[122,88],headPin:[130,305],sh:[108,108],arm:[75,35],elbow:[100,168],r:34,rest:[-14,-66],
+  collar:[[372,70],[167,58],[147,70],[130,84],[106,66],[84,48],[-28,40],[-28,420],[372,420]]});
  gran=seated('gran',870,545,.56,{neck:[238,40],seat:[251,64],headPin:[142,305],sh:[335,95],arm:[85,40],elbow:[118,190],r:42,
   collar:[[-20,60],[205,48],[228,66],[255,76],[278,52],[295,38],[420,30],[420,460],[-20,460]]});
  mek=mekhala();size();addEventListener('resize',size);
