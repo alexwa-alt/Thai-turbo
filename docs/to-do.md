@@ -25,9 +25,9 @@ This list comes from five chats: the one that built most of the game, the one th
 Think about how often a player meets each word again after the first time. The worry is that words are met once and hardly ever revisited, so they won’t be remembered for long.
 
 - **Already there:** words you meet go into review rounds, timed by a spaced repetition scheduler (it brings each word back after a growing gap).
-- **Measured so far:** the [recurrence report](learning/recurrence-report.md) finds that 293 of the 369 words taught turn up in fewer than 3 conversations.
+- **Measured so far:** the [recurrence report](learning/recurrence-report.md) finds that, for a level 1 player, 230 of the 301 everyday words taught are needed in fewer than 3 conversations. [word-plan.md](learning/word-plan.md) says where each should come back, as lessons are rewritten.
 - **How to measure it again:** [`tools/recurrence.js`](../tools/recurrence.js) remakes the report. It counts conversations and their written lines, not review rounds or lines the AI makes up.
-- **To find out:** how often a player really sees a word again once review rounds are counted too.
+- **Found:** a pretend level 1 player ([`tools/level1.js`](../tools/level1.js): one conversation and one round of 20 reviews a day) soon has more reviews due than one round holds, and some words are never reviewed.
 - **Related:** [item 2](#2-new-style-lessons-for-the-other-stories) includes an unbuilt plan for every word to come back in at least three conversations.
 
 ## Agreed, but not started
