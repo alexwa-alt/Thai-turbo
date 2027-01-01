@@ -11,7 +11,7 @@ This list comes from five chats: the one that built most of the game, the one th
 | 9 | [**High priority:** meeting words again](#9-meeting-words-again) | Agreed, not started | A look at what happens now, then a plan |
 | 1 | [Visitors who notice your things, and presents](#1-visitors-who-notice-your-things-and-presents) | Agreed, not started | Nothing |
 | 2 | [New-style lessons for the other stories](#2-new-style-lessons-for-the-other-stories) | Agreed, paused | You to say go. A beginner trial first would help |
-| 3 | [More Grammar Quests](#3-more-grammar-quests) | 12 of 13 still to build | Nothing |
+| 3 | [More Grammar Quests](#3-more-grammar-quests) | 11 of 13 still to build | Nothing |
 | 4 | [Your own business](#4-your-own-business) | Agreed as an idea | A plan, and which business comes first |
 | 5 | [A pet at home](#5-a-pet-at-home) | Pictures painted, lines drafted | Three decisions |
 | 6 | [More objects at different distances](#6-more-objects-at-different-distances) | List written | You to pick from it |
@@ -59,11 +59,10 @@ The main story’s 17 conversations now teach words by doing things, with a twis
 
 ### 3. More Grammar Quests
 
-Ten are in the game. The numbers are places in the teaching order.
+Eleven are in the game. The numbers are places in the teaching order.
 
 | No. | Quest | Learn how to… |
 |---|---|---|
-| 7 | The House Rules | ask if something is allowed |
 | 10 | Three Invitations | talk about the future and ask when |
 | 11 | The Wish List (new idea) | say what you want and like |
 | 12 | Where Is Everybody? | say what’s happening now |

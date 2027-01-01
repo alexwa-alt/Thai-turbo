@@ -136,7 +136,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 7.7 | “Again/more” with actions | 108 | 🟡 partly | ìig as a word card |  |
 | 7.8 | “Not anymore/never again” | 110 | 🟡 partly | mâi … láew is taught, “never again” isn’t |  |
 | 7.9 | “Want to/would like to” | 111 | 🟡 partly | yàag as a word card. Side Quest: Redecorate your home practises yàag + verb and yàag hâi … bpen … (“I’d like it to be …”) without explaining them | The Wish List |
-| 7.10 | “Can/could/able to” | 112 | ✅ covered | Sentence patterns: dâai mái, mâi dâai; a note in the essential Help a rider find you | The House Rules |
+| 7.10 | “Can/could/able to” | 112 | ✅ covered | Sentence patterns: dâai mái, mâi dâai; a note in the essential Help a rider find you; quest: The House Rules (being allowed, and mâi dâai before or after the action) |  |
 | 7.11 | Expressions with dai | 115 | 🟡 partly | A few in examples |  |
 | 7.12 | “Must/have to” | 116 | 🟡 partly | dtông as a word card |  |
 | 7.13 | “Should/should have” | 117 | 🟡 partly | “Should” as a word card, “should have” missing |  |
