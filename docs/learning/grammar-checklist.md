@@ -172,7 +172,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 9.4 | “Because” | 151 | ✅ covered | Sentence pattern: próh; quest: The Worst Excuses |  |
 | 9.5 | “But” | 153 | 🟡 partly | dtàe as a word card |  |
 | 9.6 | “Except/besides/unless” | 154 | 🟡 partly | Word cards only |  |
-| 9.7 | “If” | 156 | ✅ covered | Sentence pattern: tâa | If the Van Comes |
+| 9.7 | “If” | 156 | ✅ covered | Sentence pattern: tâa; quest: If the Van Comes |  |
 | 9.8 | “In case” | 158 | ✅ covered | Small-word question: pùea |  |
 | 9.9 | “Instead” | 158 | 🟡 partly | taen as a word card |  |
 | 9.10 | “Or” | 159 | 🟡 partly | rǔe as a word card (taught only in questions; practised as “light or dark?” in the Side Quest Redecorate your home) |  |
@@ -186,7 +186,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 
 | No. | Topic | Page | Mark | Where, or what’s missing |
 |---|---|---|---|---|
-| 10.1 | Meanings and functions † | 167 | 🟡 partly | gôh is taught as “also”, “well, all right” and with tâa (“if”). “Still” and “then” aren’t explained |
+| 10.1 | Meanings and functions † | 167 | 🟡 partly | gôh is taught as “also”, “well, all right” and with tâa (“if”), where its place after the person is taught too (quest: If the Van Comes). “Still” and “then” aren’t explained |
 | 10.2 | Gaw at the beginning of sentences | 168 | ✅ covered | Small word: gôh (gôh dee, gôh dâai) |
 | 10.3 | Gaw with repeated words | 169 | 🟡 partly | One example (bpai gôh bpai) |
 | 10.4 | Expressions with gaw | 171 | 🟡 partly | gôh-dâai is taught, others aren’t |
