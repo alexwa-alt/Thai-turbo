@@ -10,7 +10,7 @@ const canSpeak=()=>S.set.voice==='claude'?!!tts:S.set.voice==='device'?voices.le
 // Only the newest line asked for is ever said. A voice can be slow to start, and one asked for a new line may say the old one first,
 // so whatever is under way is stopped, and given a moment to let go, before the next begins
 let sayN=0,sayBusy=null,sayQuiet=null;
-async function say(t){const n=++sayN;stopMic();vcStop();leFile?.pause();const r=voiceRate(), dev=S.set.voice==='device'||(S.set.voice==='auto'&&voices.length>0);
+async function say(t,x=1){const n=++sayN;stopMic();vcStop();leFile?.pause();const r=voiceRate()*x, dev=S.set.voice==='device'||(S.set.voice==='auto'&&voices.length>0);
  if(sayBusy){sayBusy.old=1;sayBusy=null;try{speechSynthesis.cancel()}catch{}
   const q=sayQuiet=Promise.race([Promise.resolve().then(()=>tts?.stop()).catch(()=>{}),new Promise(r=>setTimeout(r,400))]).then(()=>new Promise(r=>setTimeout(r,60))).then(()=>{if(sayQuiet===q)sayQuiet=null})}
  if(sayQuiet)await sayQuiet;
