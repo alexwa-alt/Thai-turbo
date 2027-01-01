@@ -6,7 +6,7 @@ This is a text copy, made on 1 January 2027, of the [Watercolour in motion page]
 
 ## How to use
 
-1. Start with one of the four [story looks](#the-four-story-looks), or pick single features from any artist further down.
+1. Start with one of the four [story looks](#the-five-story-looks), or pick single features from any artist further down.
 2. Write the choice as codes. `M -M3 TK2` means the whole Mural look, without feature 3, plus feature 2 from Takahata.
 3. Build the prompt as set out below and paste it into Gemini.
 
@@ -42,7 +42,7 @@ CONSISTENCY: use exactly this style, palette and line in every picture of the se
 
 The shapes on offer are 4:3 landscape, 16:9 wide, 1:1 square, 3:4 portrait and 9:16 tall (phone).
 
-## The four story looks
+## The five story looks
 
 ### W: Watercolour
 
@@ -257,6 +257,111 @@ Pattern grows through clouds, water and leaves; colour carries the feeling.
 - `N-X2` plain smooth gradients with no grain
 - `N-X3` ornament so dense that the subject is lost
 - `N-X4` neon or plastic colours
+
+### T: Paper theatre
+
+Angular card puppets pinned together on a shallow, crowded stage, in aged earth colours.
+
+No story in the brief uses this look yet. The feature wording comes from the owner’s specification, and the pictures were supplied by the owner on 1 January 2027. They show it with Thai dress, headdresses, temples and gold patterned cloth, which the whole style T does not ask for: name these in the scene description, or also tick a picture code.
+
+#### Reference pictures
+
+- `T-a` The prince faces the ogre.
+  - **Shows:** A prince with a sword and three companions on the left, facing a huge ogre lunging from the right, a temple and a round moon behind.
+  - **Look:** Wide, almost flat confrontation: a row of small profile figures on the left and one giant figure filling the right, leaning in across a dark gap. Very dark, low-contrast ground of olive-black and umber torn-paper shapes, one pale parchment sky panel with a round paper moon. Figures in pale buff card with gilded patterned collars and cloth, brass pins at every joint. Worn, scratched, grainy surface; shallow relief with faint shadows.
+- `T-b` Flute and giantess by the sea.
+  - **Shows:** A young man playing a flute on a rock and a green ogress resting their chin on their hands in the waves.
+  - **Look:** Two large figures facing each other across the frame, one small and one huge, with the sea between. Layered scroll-shaped card waves in slate blue and cream, a red-sailed junk and a big gold paper moon in a pale sky. Strong raised relief with clear cast shadows, warm light; pale buff and moss green figures, rust cloth, brass pins.
+- `T-c` Winged maiden and prince in the forest.
+  - **Shows:** A winged, bird-tailed maiden and a prince holding hands, with deer and a pavilion among trees.
+  - **Look:** Quiet two-figure profile composition meeting at the hands in the centre. Deep indigo-black night with rounded layered treetops, small gold moon. Scales, feathers and flame-shaped tail built from many small overlapping card pieces; gilded headdresses; soft warm light and distinct shadows.
+- `T-d` Monkey warrior fights the ogre.
+  - **Shows:** A white monkey with a dagger leaping at a green ogre with a club, temple spires and tiny silhouette soldiers behind.
+  - **Look:** Crowded action on strong diagonals: crossed limbs and weapons fill the frame. Cream swirl-patterned monkey against a large moss-green ogre; behind them flat black silhouette soldiers, spires and a wall in muted red and ochre. Raised pieces, brass pins, heavy gold patterned collars.
+- `T-e` Mermaid-child offers a shell.
+  - **Shows:** A kneeling woman on a rock reaching to a mermaid child who holds up a shell, with a junk and temple skyline beyond.
+  - **Look:** Gentle low composition: the two figures make a shallow arc with the shell near the centre and much open sea and sky. Rows of layered card waves with curled crests, slate blue and grey; parchment sky, large gold moon, dark spire silhouettes on a headland. Calm, warm, clearly dimensional.
+
+#### Surface and paint
+
+- `T1` **Photographed paper theatre:** Make it look like a photograph of a real handcrafted miniature paper theatre, its figures and objects individually cut, painted, layered and pinned paper and cardboard; not a flat illustration with a paper texture, and not digital 3D.
+- `T2` **Separate cut pieces:** Build each figure from separate hand-cut pieces (head, face, hair, neck, torso, clothing, upper arms, forearms, hands, thighs, lower legs, feet), with irregular edges that show the thickness of the card; details such as eyes, noses, collars, buttons and pockets are painted or stuck-on paper shapes.
+- `T3` **Pins and brads:** Join the pieces with small visible brass paper fasteners, dark pins or rivets at shoulders, elbows, hips and knees, looking like real hardware set into the card, not painted dots.
+- `T4` **Layered relief:** Stack paper and card at slightly different depths, some pieces raised on spacers, with folds, slight warping and uneven surfaces, like a shallow relief between collage, sculpture and stage scenery.
+- `T5` **Aged, worn material:** Use aged parchment, yellowed and weathered printed paper and painted cardboard with visible grain and fibres, faded uneven pigment, scratches, scuffs, stains, abrasion and fine cracks.
+
+#### Line
+
+- `T6` **Charcoal contour:** Draw bold, irregular, dark outlines like charcoal, graphite or imperfect printing ink, varying in thickness, slightly shaky and angular, with little hatching.
+
+#### Colour
+
+- `T7` **Aged earth palette:** Use a restricted, muted, earthy palette that looks naturally aged and pigment-based, low to moderate in saturation, with very little pure white or pure black.
+
+#### Light
+
+- `T8` **Warm light, real shadows:** Light it with soft, warm light from one side, so raised pieces cast small delicate shadows on the layers beneath, with contact shadows along overlaps and round the joints; no glossy highlights or cinematic lighting.
+
+#### Figures
+
+- `T9` **Angular puppet bodies:** Give people angular, geometric bodies made of flat polygons, trapezoids and long triangles: narrow elongated torsos, large heads, narrow necks, angular shoulders, simplified limbs and stiff marionette postures, distorted but clearly human.
+- `T10` **Planar faces:** Build faces from flat intersecting shapes: wedge-shaped profiles, prominent cheekbones, narrow chins, high foreheads, long narrow geometric noses, small mouths and simple brows.
+- `T11` **Quiet, ambiguous eyes:** Give large, darkly outlined almond eyes, often slightly asymmetrical, with small pupils; expressions restrained, melancholy, thoughtful or watchful, never cute or broadly smiling.
+
+#### Space and layout
+
+- `T12` **Crowded shallow stage:** Compose as a shallow stage set: overlapping figures and objects, larger in front and smaller behind, frontal and three-quarter views, depth from overlap and scale and not strict perspective; full and rhythmical but not chaotic.
+
+#### Detail
+
+- `T13` **Ladders and towers:** Where the scene allows, include ladders, scaffolding, towers, angular buildings, machinery, signs and symbolic geometric shapes.
+
+#### Mood
+
+- `T14` **Melancholy theatre:** The mood is historical, theatrical, thoughtful, melancholy and faintly surreal.
+
+#### Suggested palette
+
+- `T-HEX` **Palette:** Use this palette as a guide (hex colour codes): ochre #B69A5E, parchment #D0B77E, burnt umber #704B32, olive #55563A, oxidised rust #874D38, charcoal #29251E, dirty beige #A58D63, faded terracotta #98634C.
+
+#### Keep out
+
+- `T-X1` photorealism, realistic anatomy or realistic skin
+- `T-X2` smooth vector art, clean geometric shapes or crisp machine-cut edges
+- `T-X3` glossy digital painting, polished 3D rendering or cinematic lighting
+- `T-X4` anime, manga, comic-book or contemporary cartoon style, or cute characters
+- `T-X5` vivid, neon or bright primary colours and smooth gradients
+- `T-X6` a flat illustration with only a paper texture on top
+- `T-X7` symmetrical realistic faces or exaggerated expressions
+- `T-X8` realistic perspective
+
+#### How it moves (for the app’s code, not for Gemini)
+
+- Move each piece round its pin. Heads turn separately from bodies; arms and legs swing as separate segments.
+- Move in small, slightly stiff steps, like stop-motion (moving a puppet a little between photographs), with tiny jumps and imperfections.
+- No smooth 3D movement, rubbery bending or melting and changing shape.
+- Let front, middle and back layers shift by different amounts (parallax), nearer ones a little more.
+- Keep each puppet’s shapes, joints, colours, texture, size and lighting the same from frame to frame.
+
+#### If you can’t have everything, keep these first
+
+1. Real-looking depth: separate card pieces, thickness and cast shadows
+2. Jointed puppets with visible pins or brads
+3. Angular figures with hard-to-read faces
+4. The muted earth palette
+5. Aged, distressed paper
+6. A layered, shallow stage
+7. When animated: stop-motion movement and gentle parallax
+
+#### Check each picture or animation
+
+- Do the figures look assembled from cut pieces, not painted digitally?
+- Can you see edges, thickness, overlaps and small shadows?
+- Do the joints look like real pins or brads?
+- Are faces angular, long and restrained?
+- Is the palette earthy, muted and aged?
+- Does it look like a miniature theatre?
+- When animated, do the parts move on their joints without changing shape?
 
 ## Watercolour and close cousins on screen
 
