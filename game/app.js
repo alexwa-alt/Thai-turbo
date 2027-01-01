@@ -5414,7 +5414,10 @@ function hcTip({w,got}){const s=hcSounds(w.th);if(!got)return 'It missed this on
   got.t!==s.t&&`It heard a ${tnName(got.t).toLowerCase()} tone, and this is a ${tnName(s.t).toLowerCase()} one. ${HC_TONE[s.t]}`].filter(Boolean);return l.slice(0,2).join(' ')}
 // The heard word as the game spells it, if it knows it, and its meaning
 const hcName=g=>{const w=RW.find(w=>w.th===g.th),rom=w?bareRom(w.rom):hcRom(g);return {rom,en:w?.en||DICT[wkey(rom)]?.find(x=>x.th===g.th)?.en}};
-const hcMirror=()=>pmCan()?'<button class="soft wide" data-act="pitch">See your tones as a line</button>':'';
+// The page of tone lines, opened from here: the three words first, then its usual ones
+const hcMirror=()=>pmCan()?'<button class="soft wide" data-act="heard-pitch">See your tones as a line</button>':'';
+const hcWords=()=>[['ไก่','gài','chicken','l'],['ดี','dee','good','m'],['มาก','mâag','very','f']].map(([th,rom,en,t])=>({th,rom,en,t}));
+const hcPitch=()=>pmOpen({words:[...hcWords(),...MORE.tones.mirror.map(tnWord)],first:HC_LINE[0].th});
 function hcHtml(text){const m=hcMatch(text),off=m.rows.map(r=>({...r,tip:hcTip(r)})),bad=off.filter(r=>r.tip),polite=text.replace(/\s|ครับ|ค่ะ|คะ|นะ/g,''),more=hcMatch(polite).extra>1;
  if(!m.thai)return '<p>That didn’t come out as Thai. Try again, a little slower and close to the microphone.</p>';
  if(m.rows.filter(r=>!r.got).length>1&&m.extra>2)return `<p>That came out as something quite different. Listen first, then say the three words slowly.</p><div class="ex">${spk(HC_LINE.map(w=>w.th).join(''))}<b>${HC_LINE.map(w=>w.rom).join(' ')}</b></div>`;
@@ -5425,7 +5428,7 @@ const hcShow=h=>{const e=$('#heardsay');if(e)e.innerHTML=h};
 // Pressed while it is still listening: stop, and wait a moment for the last words to arrive
 async function hcCheck(){const box=$('#heard');if(!box)return;if(mic.on){stopMic();for(let i=0;i<25&&mic.on;i++)await new Promise(r=>setTimeout(r,100))}if(!box.isConnected)return;
  hcShow(box.value.trim()?hcHtml(box.value):'<p>Press a microphone and say the three words first.</p>');$('#heardsay').scrollIntoView({block:'nearest'})}
-EXTRA['heard-check']=hcCheck;
+EXTRA['heard-check']=hcCheck;EXTRA['heard-pitch']=hcPitch;
 $('#body').addEventListener('input',e=>{if(e.target.id==='heard')hcShow('')}); // new words: the old advice no longer fits
 // The check itself. It's under Sound and voices, and has a page of its own under Learn, Speak
 const heardBox=()=>`<p>Press a microphone, say <b>gài dee mâag</b>, then press again to stop. It should write ไก่ดีมาก. Press Check to compare them.</p>
