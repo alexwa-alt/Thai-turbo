@@ -86,3 +86,4 @@ time_utc,piece,model,aspect,size,reference_images,prompt_characters,input_tokens
 2027-01-01T12:46:01Z,2B2-box-parts,gemini-nano-banana-3,16:9,2K,1,1838,1513,1680,0,765,image (GEMINI_API_KEY3),13
 2027-01-01T12:46:14Z,2B2-rice-parts,gemini-nano-banana-3,16:9,2K,1,1329,1410,1680,0,2618,image (GEMINI_API_KEY3),26
 2027-01-01T13:01:09Z,2B2-box-scroll,gemini-nano-banana-3,16:9,2K,1,869,1311,1680,0,1530,image (GEMINI_API_KEY3),14
+2027-01-01T13:25:13Z,2B2-book-parts,gemini-nano-banana-3,16:9,2K,1,1854,1517,1680,0,2734,image (GEMINI_API_KEY3),26

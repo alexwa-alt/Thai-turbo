@@ -149,6 +149,11 @@ The cheap models on styles other than watercolour, blinks and walking frames mad
 - Give the ending an event: pull back to every scene as a wall of panels, then the theatre returns for a curtain call, and only then the end card (`trials/storybook/2B2/extras.js`).
 - Any gesture the reader would not guess, such as a swipe, needs a small hint on screen until they first use it.
 - Preload every font weight the text boxes use before measuring them.
+- Text boxes must keep off every face: work out where the faces will be once the pose lands, and check every line at several window shapes.
+- A card that bends or folds while it arrives should be painted to a bitmap with its words first, or some browsers show it blank until it stops.
+- Curtain calls: measure feet from the painted pixels, stand the cast on the floor boards, and put the main characters in front.
+- A character who breaks the picture (a tear, a slash) should be seen doing it.
+- A layer that scrolls must be tiled from where the camera is, not from zero, or it runs out after other motion has slid it.
 - Leave out scenery that does no narrative work, such as a moon that appears for one scene only.
 - A held object lies across the fist at a right angle to the forearm, drawn behind the hand, with its butt showing below.
 - Check each character's gender before writing their lines (a male speaker says ผม phǒm), and check romanisation against SPELLING in `game/words.js`.

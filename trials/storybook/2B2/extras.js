@@ -9,7 +9,7 @@ function wonderLine(){
  if(page<7)wetAt=null;else if(wetAt===null)wetAt=page===7&&line===0?T:-9}
 function wonderTick(dt){
  runSpeed+=((page===4&&mode==='book'&&!walk&&!still?1:0)-runSpeed)*Math.min(1,dt*2);run+=runSpeed*dt*620;
- if(mode==='end'){endT+=dt;if((endT>9.4||still)&&$('end').hidden)$('end').hidden=false}}
+ if(mode==='end'){endT+=dt;if((endT>SHUT||still)&&$('end').hidden)$('end').hidden=false}}
 
 /* S5: a little cloud pops open for each dance step */
 function puff(){const im=img[mek.p.shinA.im],f=mek.point('shinA',im.width*.5,im.height*.95),k=puffK++;
@@ -19,18 +19,31 @@ function drawPuffs(){for(const p of puffs){const u=T-p.t;if(u>3.4)continue;
  if(u<.5){X.strokeStyle=`rgba(255,246,214,${1-u/.5})`;X.lineWidth=5;X.lineCap='round';for(let i=0;i<7;i++){const a=Math.PI+i*Math.PI/6,r=60+u*150;X.beginPath();X.moveTo(p.x+r*Math.cos(a),p.y+r*.6*Math.sin(a));X.lineTo(p.x+(r+26)*Math.cos(a),p.y+(r+26)*.6*Math.sin(a));X.stroke()}}}}
 
 /* S8: the sky rips open and he steps out; it stays torn. Returns how far out he is, 0 to 1 */
-function tear(x0){if(tornAt===null)return 0;const u=still?9:T-tornAt,len=ease(clamp(u/.45)),open=spring(clamp((u-.35)/.7));
- const cx=x0+W*.82,top=250,h=560*len,w=30+330*open;layer(1);X.translate(0,bobY);
- const side=(d)=>Array.from({length:15},(_,j)=>{const t=j/14;return [cx+d*(w/2*Math.pow(Math.sin(Math.PI*(.04+.92*t)),.6)+(rnd(j*2+d)-.5)*46),top+h*t]});
- const L=side(-1),R=side(1),path=()=>{X.beginPath();[...L,...R.slice().reverse()].forEach(([x,y],i)=>X[i?'lineTo':'moveTo'](x,y));X.closePath()};
- X.save();path();X.fillStyle='#231f2b';X.fill();X.clip();X.globalCompositeOperation='screen';X.globalAlpha=.35;X.drawImage(img.sky,img.sky.width*.6,0,img.sky.width*.2,img.sky.height,cx-w/2,top,w,h);X.globalAlpha=1;
- const g=X.createRadialGradient(cx,top+h*.55,10,cx,top+h*.55,h*.55);g.addColorStop(0,`rgba(255,190,90,${.75-.4*clamp((u-1.4)/1.5)})`);g.addColorStop(1,'rgba(255,190,90,0)');X.fillStyle=g;X.fillRect(cx-w,top,2*w,h);X.restore();
+const RAM_AT=[.82,990];
+function swingPose(u){const up=ease(clamp(u/.45)),cut=clamp((u-.6)/.25)**2,home=ease(clamp((u-1.7)/.6)),d=Math.PI/180;
+ return {upperA:(45*up-120*cut)*(1-home)*d,foreA:-40*cut*(1-home)*d,torso:(6*up-14*cut)*(1-home)*d}}
+const setGoals=p=>{for(const n in p){const q=ram.p[n];q.goal=p[n];q.a=q.v=0}};
+/* where the blade goes, on the wall */
+function bladePath(x0){const keep=ram.base,was=['upperA','foreA','torso'].map(n=>[ram.p[n],{...ram.p[n]}]);   // its swing must survive being measured
+ put(ram,x0+W*RAM_AT[0]-cam,RAM_AT[1],.55,false,RAM_FEET);const g=onSheet('r_axe',1697,505);
+ const pts=Array.from({length:15},(_,j)=>{setGoals(swingPose(.6+.25*Math.sqrt(j/14)));const q=ram.point('axe',g[0],g[1]-200);return [q.x+cam,q.y]});
+ for(const [p,{goal,a,v}] of was)Object.assign(p,{goal,a,v});ram.base=keep;return pts}
+/* seconds since he arrived; draws the cut sky behind him */
+function tear(x0){if(tornAt===null)return -1;const u=still?9:T-tornAt;if(u<2.3)setGoals(swingPose(u));
+ const cut=clamp((u-.6)/.25)**2;if(cut<=0)return u;
+ const slash=bladePath(x0),open=spring(clamp((u-.9)/.7)),cx=x0+W*RAM_AT[0],top=250,h=560,wide=360;layer(1);X.translate(0,bobY);
+ const side=d=>slash.map(([sx,sy],j)=>{const t=j/14,hx=cx+d*(wide/2*Math.pow(Math.sin(Math.PI*(.04+.92*t)),.6)+(rnd(j*2+d)-.5)*46),hy=top+h*t;return [sx+(hx-sx)*open,sy+(hy-sy)*open+(rnd(j+d*7)-.5)*14]});
+ const L=side(-1),R=side(1),n=Math.max(2,Math.ceil(cut*15)),path=()=>{X.beginPath();[...L.slice(0,n),...R.slice(0,n).reverse()].forEach(([x,y],i)=>X[i?'lineTo':'moveTo'](x,y));X.closePath()};
+ X.save();path();X.fillStyle='#231f2b';X.fill();X.clip();X.globalCompositeOperation='screen';X.globalAlpha=.35;X.drawImage(img.sky,img.sky.width*.6,0,img.sky.width*.2,img.sky.height,cx-wide/2,top,wide,h);X.globalAlpha=1;
+ const g=X.createRadialGradient(cx,top+h*.55,10,cx,top+h*.55,h*.55);g.addColorStop(0,`rgba(255,190,90,${(.75-.4*clamp((u-1.9)/1.5))*clamp(open)})`);g.addColorStop(1,'rgba(255,190,90,0)');X.fillStyle=g;X.fillRect(cx-wide,top,2*wide,h);X.restore();
  X.save();path();X.strokeStyle='#efe4c4';X.lineWidth=10;X.lineJoin='bevel';X.shadowColor='rgba(41,37,30,.6)';X.shadowBlur=12*V.s;X.shadowOffsetY=6*V.s;X.stroke();
+ if(u<1.15){ /* the blade's bright wake */
+  X.globalAlpha=1-clamp((u-.85)/.3);X.strokeStyle='#fff6d8';X.lineWidth=16;X.lineCap='round';X.shadowColor='#ffd45a';X.shadowBlur=24*V.s;X.beginPath();slash.slice(0,n).forEach(([x,y],i)=>X[i?'lineTo':'moveTo'](x,y));X.stroke();X.globalAlpha=1;X.shadowColor='rgba(41,37,30,.6)';X.shadowBlur=12*V.s}
  /* flaps of torn paper curling outwards */
- for(const [pts,d] of [[L,-1],[R,1]])for(const j of [2,6,10]){const [ax,ay]=pts[j],[bx,by]=pts[j+3],k=clamp((u-.5-rnd(j+d)*.3)/.5);if(k<=0)continue;
+ for(const [pts,d] of [[L,-1],[R,1]])for(const j of [2,6,10]){const [ax,ay]=pts[j],[bx,by]=pts[j+3],k=clamp((u-1.1-rnd(j+d)*.3)/.5);if(k<=0)continue;
   X.beginPath();X.moveTo(ax,ay);X.quadraticCurveTo(ax+d*(44+rnd(j)*36)*k,(ay+by)/2-24,ax+d*(30+rnd(j+5)*44)*k,by+4);X.lineTo(bx,by);X.closePath();X.fillStyle=j%4?'#d9c79d':'#c9b182';X.fill()}
  X.restore();
- return clamp((u-.6)/.8)}
+ return u}
 const spring=t=>1+2.7*(t-1)**3+1.7*(t-1)**2;
 
 /* S11: the chase. The sea races (see scenery), scraps of wind stream past, the boat pitches, and a swipe makes her leap */
@@ -78,33 +91,41 @@ function spots(){if(page!==7||still||wetAt===null||walk)return;const u=T-wetAt;i
 function startEnd(){mode='end';endT=0;rainSound(0);calm();flash=0;lacqAt=-9;thrown=-1;
  const keep=[cam,page,line];panels=PAGES.map((p,i)=>{cam=p.cam;page=i;line=p.lines.length-1;drawWall();const c=document.createElement('canvas');c.height=270;c.width=Math.round(270*W/H);
   c.getContext('2d').drawImage(cv,V.x,V.y,W*V.s,H*V.s,0,0,c.width,c.height);return c});[cam,page,line]=keep}
-/* a puppet's size and foot, measured from its pieces */
+/* a puppet's size and foot, measured from the painted parts of its pieces */
+const painted={};
+function corners(n){if(painted[n])return painted[n];const im=img[n];let a=1e9,b=1e9,c=0,d=0;solid(n,0,0);const al=alpha[n];
+ for(let y=0;y<al.height;y+=2)for(let x=0;x<al.width;x+=2)if(al.data[(y*al.width+x)*4+3]>120){a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)}
+ return painted[n]=[[a,b],[c,b],[a,d],[c,d]]}
 function extent(pu){pu.base=new DOMMatrix();const M=pu.matrices();let a=1e9,b=1e9,c=-1e9,d=-1e9;
- for(const o of pu.order){const n=[].concat(o)[0];if(!n)continue;const im=img[pu.p[n].im];for(const [x,y] of [[0,0],[im.width,0],[0,im.height],[im.width,im.height]]){const q=M[n].transformPoint({x,y});a=Math.min(a,q.x);b=Math.min(b,q.y);c=Math.max(c,q.x);d=Math.max(d,q.y)}}
+ for(const o of pu.order){const n=[].concat(o)[0];if(!n)continue;for(const [x,y] of corners(pu.p[n].im)){const q=M[n].transformPoint({x,y});a=Math.min(a,q.x);b=Math.min(b,q.y);c=Math.max(c,q.x);d=Math.max(d,q.y)}}
  return {cx:(a+c)/2,foot:d,h:d-b}}
-function drawEnd(){const t=still?20:endT;
- X.setTransform(1,0,0,1,0,0);X.fillStyle='#0d0a08';X.fillRect(0,0,cv.width,cv.height);
- X.save();X.setTransform(view());X.beginPath();X.rect(0,0,W,H);X.clip();
+function drawEnd(){const T0=still?40:endT;
+ if(T0<NIGHT){X.save();drawNight(T0);X.restore();return}
+ const t=T0-NIGHT;dark();X.save();X.beginPath();X.rect(0,0,W,H);X.clip();
  if(t<5){ /* the wall, as rows of panels in gold frames */
   const pw=(W-60-3*18)/4,ph=pw*H/W,rows=[4,3,3],y0=(H-3*ph-2*22)/2,R=[];
   rows.forEach((n,r)=>{for(let k=0;k<n;k++)R.push([(W-n*pw-(n-1)*18)/2+k*(pw+18),y0+r*(ph+22)])});
   const e=ease(clamp((t-.3)/2.4)),[lx,ly]=R[9],s0=W/pw,s=Math.pow(s0,1-e);
   X.translate(-lx*s0*(1-e)*(s/s0),-ly*s0*(1-e)*(s/s0));X.scale(s,s);
-  R.forEach(([x,y],i)=>{X.drawImage(panels[i],x,y,pw,ph);const lit=t>2.8?Math.max(0,1-Math.abs(t-2.9-i*.16)*4):0;X.strokeStyle=lit?'#fff0ae':'#c9972f';X.lineWidth=3+5*lit;X.strokeRect(x,y,pw,ph)})}
- const a=clamp((t-4.4)/.6);
- if(a>0){X.setTransform(view());X.globalAlpha=a;X.fillStyle='#0d0a08';X.fillRect(0,0,W,H);const o=opening(),S=o.S;
-  X.drawImage(img.sky,img.sky.width*.52,0,img.sky.width*.3,img.sky.height,S.x-40,S.y-60,S.w+80,S.h+100);
-  const g=X.createRadialGradient(W/2,S.y+S.h*.5,50,W/2,S.y+S.h*.5,S.w*.7);g.addColorStop(0,'rgba(255,214,140,.25)');g.addColorStop(1,'rgba(20,12,8,.7)');X.fillStyle=g;X.fillRect(S.x-40,S.y-60,S.w+80,S.h+100);
-  X.drawImage(img.theatre,o.x,o.y,o.w,o.h);
-  const floor=S.y+S.h*.97,k=S.h/520;
-  /* farmers, the two in the sky, and the family: each rises on its stick, then all bow together twice */
-  [[man,.06,300,1],[woman,.19,290,1],[mek,.37,400,1],[ram,.62,430,1],[child,.8,190,1],[gran,.93,240,1]].forEach(([pu,f,h,dir],i)=>{
-   const p=clamp((t-5-i*.22)/.6);if(p<=0)return;const m=extent(pu),s=h*k/m.h,x=S.x+S.w*f,y=floor+(1-spring(p))*(h+60)*k;
-   const bow=still?0:bell(t,7,7.4,7.8,8.2)+bell(t,8.4,8.8,9.2,9.6),lean=bow*17*(f<.5?1:-1);
-   pu.base=new DOMMatrix().translate(x,y).rotate(lean).scale(s).translate(-m.cx,-m.foot);
-   X.save();X.setTransform(view());X.beginPath();X.rect(0,0,W,floor+30);X.clip();pu.draw();X.restore()});
+  R.forEach(([x,y],i)=>{X.drawImage(panels[i],x,y,pw,ph);if(i===9){X.fillStyle=`rgba(22,28,60,${.72*(1-e)})`;X.fillRect(x,y,pw,ph)}
+   const lit=t>2.8?Math.max(0,1-Math.abs(t-2.9-i*.16)*4):0;X.strokeStyle=lit?'#fff0ae':'#c9972f';X.lineWidth=3+5*lit;X.strokeRect(x,y,pw,ph)})}
+ const a=clamp((t-4.4)/.6),folding=t-FOLD;
+ if(a>0){X.setTransform(view());X.globalAlpha=a;X.fillStyle='#0d0a08';X.fillRect(0,0,W,H);
+  if(folding<0){const o=opening();X.drawImage(stageCard(),o.x,o.y,o.w,o.h);
+   /* humans at the back of the boards, then the two from the sky out in front */
+   const back=o.y+o.h*.89,front=o.y+o.h*.958;
+   [[man,.22,.31,back,0],[woman,.31,.30,back,1],[child,.705,.20,back,4],[gran,.79,.24,back,5],[mek,.42,.52,front,2],[ram,.575,.53,front,3]].forEach(([pu,f,h,floor,i])=>{
+    const p=clamp((t-5-i*.22)/.6);if(p<=0)return;pu.fold=0;const m=extent(pu),s=h*o.h/m.h,x=o.x+o.w*f;
+    pu.base=new DOMMatrix().translate(x,floor+(1-spring(p))*o.h*.5).scale(s).translate(-m.cx,-m.foot);
+    pu.fold=ease(bell(t,7,7.45,7.8,8.25))+ease(bell(t,8.45,8.9,9.25,9.7));
+    X.save();X.setTransform(view());X.beginPath();X.rect(0,0,W,floor+14);X.clip();
+    if(p>=1){X.fillStyle='rgba(20,10,4,.38)';X.beginPath();X.ellipse(x,floor,h*o.h*.2,h*o.h*.035,0,0,7);X.fill()}
+    pu.draw();X.restore();pu.fold=0})}
+  else{ /* E3: back down into the book, which shuts */
+   const near=1-ease(clamp(folding/.6)),up=1-ease(clamp((folding-.55)/.6));
+   book(1-ease(clamp((folding-1.15)/.8)),near*H*.55-ease(clamp((folding-1.15)/.8))*H*.24);standing(up,near)}
   /* gold paper falls */
-  if(t>7.2){X.setTransform(view());for(let i=0;i<90;i++){const u=(t-7.2)*(.18+rnd(i)*.16)+rnd(i+1)*.9-.9;if(u<0||u>1)continue;const x=rnd(i+2)*W+Math.sin(t*2+i)*30,y=u*floor;
+  if(t>7.2&&folding<1.2){X.setTransform(view());X.globalAlpha=1-clamp((folding-.4)/.8);for(let i=0;i<90;i++){const u=(t-7.2)*(.18+rnd(i)*.16)+rnd(i+1)*.9-.9;if(u<0||u>1)continue;const x=rnd(i+2)*W+Math.sin(t*2+i)*30,y=u*H*.9;
     X.save();X.translate(x,y);X.rotate(t*3+i);X.scale(1,Math.cos(t*5+i));X.fillStyle=i%3?'#e8b444':'#fff0ae';X.fillRect(-9,-5,18,10);X.restore()}}
   X.globalAlpha=1}
  X.restore()}

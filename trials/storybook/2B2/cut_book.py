@@ -52,6 +52,7 @@ wonder=art.replace('page1','wonder')
 sheet(f'{wonder}/2B2-rice-parts.jpg',4,2,'rice0 rice1 rice2 rice3 frogSit frogLeap frogFront lily'.split(),0.4)
 sheet(f'{wonder}/2B2-box-parts.jpg',2,3,'bx_ms bx_fan bx_scroll bx_slab bx_paper bx_plane'.split(),0.5)
 sheet(f'{wonder}/2B2-box-scroll.jpg',1,1,['bx_scroll'],0.3)   # clouds only on the rolls, so the words have a clear middle
+sheet(f'{wonder}/2B2-book-parts.jpg',2,2,'mbCover mbOpen lamp smoke'.split(),0.45)
 rgba,m=keyed(load(f'{art}/2B2-strip-sea.jpg')); out['sea']=uri(rgba[:,:,:],0.6,82)
 out['sky']=uri(load(f'{art}/2B2-strip-sky.jpg').astype(np.uint8),0.75,80)
 rgba,m=keyed(load(f'{art}/2B2-theatre.jpg')); out['theatre']=uri(rgba,0.6,82)
