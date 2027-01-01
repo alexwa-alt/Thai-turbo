@@ -111,6 +111,6 @@ const QUESTS = [
   outro:L('โชคดีนะ น้ำไม่ท่วม ไปงานวัดกันเถอะ','chôhg-dee ná. náam mâi tûam. bpai ngaan-wád gan tòe','We were lucky, it didn’t flood. Let’s go to the fair!')},
  {id:'fair', who:'saa', title:'The night of the fair', coins:150, story:'The lanterns are lit. One last push, then tell Grandma the whole story.',
   intro:L('มาแล้วเหรอลูก เหลืออีกนิดเดียวก็เสร็จแล้ว','maa láew rǒe lûug? lǔea ìig níd-diaw gôh sèd láew','You’re here, dear! There’s just a little left to do.'),
-  steps:[{t:'order',who:'saa',lv:3,n:3},{t:'talk',id:'fair'}],
+  steps:[{t:'order',who:'saa',lv:3,n:3},{t:'loop',id:'fair',part:'words',place:'temple'},{t:'loop',id:'fair',part:'join',place:'temple'},{t:'talk',id:'fair'},{t:'loop',id:'fair',part:'twist',place:'temple'}],
   outro:L('ปีนี้งานสวยที่สุดเลย ขอบใจทุกคนที่มีน้ำใจนะ','bpee née ngaan sǔay têe-sùd loei. kòhb-jai túg khon têe mee náam-jai ná','This year’s fair is the most beautiful yet. Thank you all for your kindness.')},
 ];

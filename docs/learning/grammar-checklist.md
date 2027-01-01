@@ -74,7 +74,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 3.3 | Numbers of people | 44 | ✅ covered | Quest: Two of Everything (khon) |  |
 | 3.4 | “Someone” | 47 | 🟡 partly | Examples only (mee khon …, “someone …”) |  |
 | 3.5 | “Anybody/nobody” | 49 | 🟡 partly | mâi mee krai in examples only |  |
-| 3.6 | “Everyone/some people” | 50 | 🟡 partly | baang khon and túg khon in examples and word cards |  |
+| 3.6 | “Everyone/some people” | 50 | 🟡 partly | baang khon and túg khon in examples and word cards; túg explained with a tip in the lesson “The night of the fair” |  |
 | 3.7 | “More people/other people/another person” | 51 | 🟡 partly | ìig and ùen as word cards |  |
 | 3.8 | “Myself/yourself” | 53 | ✅ covered | Small-word question: ayng |  |
 | 3.9 | “Together” | 55 | ✅ covered | Small-word question: gan |  |
@@ -321,7 +321,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 |---|---|---|---|---|
 | 16.1 | “Before” | 331 | 🟡 partly | gòhn as a word card |
 | 16.2 | “Before this/before that” | 333 | ⬜ not yet |  |
-| 16.3 | “First, before something else” | 334 | 🟡 partly | gòhn as a word card |
+| 16.3 | “First, before something else” | 334 | 🟡 partly | gòhn as a word card, and explained with a tip in the lesson “Get the fair ready”; no quest |
 | 16.4 | “Then” | 334 | ✅ covered | Words that go together: other uses of láew |
 | 16.5 | “After” | 336 | 🟡 partly | One example (lǎng-jàag nán) |
 | 16.6 | “After this/from now on” | 338 | 🟡 partly | dtòh-bpai as a word card |
