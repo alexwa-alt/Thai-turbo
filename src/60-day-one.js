@@ -7,22 +7,24 @@ const EARS_AS=[['dt','between a d and a t',L('ตา','dtaa','eye')],['bp','betw
 // Pairs that differ only in the tone, or nearly
 const EARS_TRY=[[L('ไกล','glai','far'),L('ใกล้','glâi','near')],[L('มา','maa','come'),L('หมา','mǎa','dog')],[L('ข้าว','kâaw','rice'),L('ขาว','kǎaw','white')]];
 let ear=null; // {from: where to go back to, i: which pair, n: which of the two is played}
-async function ears(b){const first=!!b?.dataset.first,from=screen==='meet'&&meet?'meet':screen==='loop'&&lp?'loop':first?'first':'';if(!self.MORE){sheet('wait','How to read the spellings','<p class="lead">Fetching it…</p>');try{await more()}catch{}if(screen!=='wait')return;if(!self.MORE)return sheet('wait','How to read the spellings','<p class="err" role="alert">That didn’t load. Check your connection and try again.</p>')}
+async function ears(b){const from=screen==='meet'&&meet?'meet':screen==='loop'&&lp?'loop':'';if(!self.MORE){sheet('wait','How to read the spellings','<p class="lead">Fetching it…</p>');try{await more()}catch{}if(screen!=='wait')return;if(!self.MORE)return sheet('wait','How to read the spellings','<p class="err" role="alert">That didn’t load. Check your connection and try again.</p>')}
  ear={from,i:0,n:Math.random()<.5?0:1};const row=(l,extra)=>`<li>${spk(l.th)}<span><b class="rom sm">${esc(l.rom)}</b> <small>${esc(l.en)}</small></span>${extra}</li>`;
  sheet('ears','How to read the spellings',`<p class="lead">In Thai the tune of a word is part of the word. The mark over a vowel tells you the tune. Tap each one and copy it.</p>
  <ul class="ears">${EARS.map(([t,l,s])=>row(l,`<i>${tnCurve(t)}</i><em>${s}</em>`)).join('')}</ul>
  <h3>Four sounds that English spells differently</h3><ul class="ears two">${EARS_AS.map(([k,s,l])=>`<li>${spk(l.th)}<span><b class="rom sm">${esc(l.rom)}</b> <small>${esc(l.en)}</small></span><em><b>${k}</b>: ${s}</em></li>`).join('')}</ul>
  ${silent()?'':'<h3>Can you hear the difference?</h3><div id="eartry"></div>'}
- <p class="hint">Nobody gets these right on the first day. People will usually understand you from the rest of the sentence.</p><button class="go" data-act="ears-done">${from==='meet'||from==='loop'?'Back to the new word':from==='first'?'Carry on':'Done'}</button>`);earTry()}
+ <p class="hint">Nobody gets these right on the first day. People will usually understand you from the rest of the sentence.</p><button class="go" data-act="ears-done">${from?'Back to the new word':'Done'}</button>`);earTry()}
 function earTry(){const el=$('#eartry');if(!el)return;const p=EARS_TRY[ear.i];el.innerHTML=p?`<p class="ears-q">${spk(p[ear.n].th,1)}<span>Tap to hear one of these. Which is it?</span></p><div class="opts">${p.map((l,i)=>`<button data-act="ears-pick" data-ok="${i===ear.n?1:0}"><b class="ez-w">${esc(l.rom)}</b><small>${esc(l.en)}</small></button>`).join('')}</div><div id="after" role="status"></div>`:'<p class="note">That’s all three. Hearing the difference comes first, and saying it follows.</p>'}
 function earPick(b){const p=EARS_TRY[ear.i],ok=b.dataset.ok==='1';if(!ok){b.disabled=true;b.classList.add('no');$('#after').innerHTML='<p class="note">Not that one. Play it again and listen for where the voice goes.</p>';return say(p[ear.n].th)}
  for(const x of document.querySelectorAll('#eartry .opts button'))x.disabled=true;b.classList.add('yes');$('#after').innerHTML=`<p class="note">Yes, that was <b>${esc(p[ear.n].rom)}</b>, ${esc(p[ear.n].en)}.</p><button class="soft wide" data-act="ears-next">${ear.i<EARS_TRY.length-1?'Another pair':'Finish'}</button>`;$('#after button').focus({preventScroll:true})}
-const earsDone=()=>{const f=ear?.from;ear=null;f==='meet'&&meet?meetCard():f==='loop'&&lp?loopPaint():f==='first'&&!stuckDone()?stuckPage():closeSheet()};
+const earsDone=()=>{const f=ear?.from;ear=null;f==='meet'&&meet?meetCard():f==='loop'&&lp?loopPaint():closeSheet()};
 
 /* what to say when you're stuck */
 const STUCK=[[L('ไม่เข้าใจครับ','mâi kâo-jai khráb','I don’t understand.'),'c_kaojai'],[L('อีกทีได้ไหมครับ','ìig tee dâai mái khráb?','Could you say that again?'),'c_iig']];
 function stuckPage(){sheet('stuck','When you’re stuck',`<p class="lead">You’ll need these two before anything else. Tap each one, and say it with the voice.</p>${STUCK.map(([l])=>{const s=asHer(l);return `<div class="ex">${spk(s.th,1)}<div>${tapLine(s)}${esc(l.en)}${hearMine(s)}</div></div>`}).join('')}<p class="note">With either of these, a conversation carries on in Thai. It doesn’t have to stop and switch to English.</p><button class="go" data-act="day-stuck-done">I can say them</button>`);say(asHer(STUCK[0][0]).th)}
-function stuckEnd(){const had=stuckDone();if(!had){for(const [,id] of STUCK)introduce(word(id));reward(5)}setKeep('dayone',{...dayOne(),stuck:1});save();render();closeSheet();if(!had)toast('You earned 5 coins. Both phrases will come back in your reviews.')}
+// The first visit learns them too (src/59b-first-scenes.js)
+function stuckLearnt(){const had=stuckDone();if(!had){for(const [,id] of STUCK)introduce(word(id));reward(5)}setKeep('dayone',{...dayOne(),stuck:1});save();return had}
+function stuckEnd(){const had=stuckLearnt();render();closeSheet();if(!had)toast('You earned 5 coins. Both phrases will come back in your reviews.')}
 
 /* one to ten: look and listen, then ten quick questions */
 const TEN=[...NUM.map(([th,rom],i)=>({th,rom,en:String(i+1),n:i+1})),{th:'สิบ',rom:'sìb',en:'10',n:10}];
