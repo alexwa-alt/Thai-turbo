@@ -26,7 +26,7 @@ const pic=src=>{const i=new Image();i.src=src;return i};
 /* one page, drawn with the crease along its top edge; the far page is its mirror image */
 const sheet=()=>el('canvas',BOOK_W,P),art=pic(COVER.src),paper=pic(PAGES.src);
 const pages=sheet();
-const cards=LAYERS.map((l,n)=>{const shade=el('img',PW*C,l.foot*C);shade.src=l.src;const card=el('img',PW*C,l.foot*C);card.src=l.src;return {...l,n,card,shade}});
+const cards=LAYERS.map((l,n)=>{const shade=el('img',PW*C,l.foot*C);shade.src=l.src;const card=el('img',PW*C,l.foot*C);card.src=l.src;card.style.transformOrigin=shade.style.transformOrigin=`50% ${l.low*C}px`;const tab=el('div',(l.r-l.l)*C,18);tab.style.background='linear-gradient(#a8916488,#e9dbb6 30%,#d3c095)';tab.style.borderRadius='0 0 7px 7px';tab.style.transformOrigin='50% 0';tab.style.boxShadow='0 2px 4px #2a1c0c77';return {...l,n,card,shade,tab}});
 const cover=sheet(),lining=sheet();
 function page(cv){const g=cv.getContext('2d'),w=BOOK_W,h=P,box=(i,col)=>{g.fillStyle=col;g.beginPath();g.roundRect(i,0,w-2*i,h-i,[0,0,14,14]);g.fill()};
  box(0,'#1b1310');[[20,'#b39a6e'],[25,'#ead9b4'],[30,'#a88f66'],[35,'#e6d3ac'],[41,'#9c845e']].forEach(([i,col])=>box(i,col));
@@ -61,12 +61,15 @@ function frame(t){
  /* level with the scene, the paper settles into page one itself */
  one.style.opacity=slow(cl((t-10.2)/3.4));{const r=mix(35,101,slow(cl((t-10.6)/3.4))),m=r>100?'none':`radial-gradient(ellipse farthest-corner at 50% 55%,#000 ${r-30}%,transparent ${r}%)`;one.style.maskImage=m;one.style.webkitMaskImage=m}
  inscribe(t);
- for(const c of cards){const u=cl((t-4.3-c.n*.38)/1),up=still?1:u<=0?0:spring(u),a=90*(1-up),y=mix(Y0,F-c.foot*C,g),z=Z[c.n]*g;
-  c.card.style.display=c.shade.style.display=u>0||still?'':'none';at3(c.card,800-PW*C/2,y,z+c.n*.6,`rotateX(${a}deg)`);
+ /* nothing rises until the cover is flat; lying down, a piece is foreshortened so it never reaches past the page */
+ for(const c of cards){const d=c.depth,u=cl((t-5-d*.34)/1),up=still?1:u<=0?0:spring(u),a=90*(1-up),y=mix(Y0,F-c.low*C,g),z=Z[d]*g,
+   tall=(c.low-c.top)*C,room=Z[d]+P-50,fit=len=>Math.min(1,room/Math.max(1,len)),sy=fit(tall*Math.sin(a*Math.PI/180)),flatLen=mix(.6,.22,cl(up));
+  c.card.style.display=c.shade.style.display=u>0||still?'':'none';at3(c.card,800-PW*C/2,y,z+c.n*.4,`rotateX(${a}deg) scaleY(${sy})`);
+  at3(c.tab,800-PW*C/2+c.l*C,F-1+flat*240,z,`rotateX(90deg)`);c.tab.style.display=c.card.style.display;c.tab.style.opacity=cl(u*3)*cl(1-flat*2.5);
   /* cards further back are dimmer and cooler */
-  const far=(2-Math.min(2,c.n))*g;c.card.style.filter=`brightness(${(1-.09*far)*(.55+.45*cl(u*1.4))}) saturate(${1-.08*far})`;
+  const far=(2-Math.min(2,d))*g;c.card.style.filter=`brightness(${(1-.09*far)*(.55+.45*cl(u*1.4))}) saturate(${1-.08*far})`;
   /* its shadow on the page, thrown back and to the right, shortening as it stands */
-  at3(c.shade,800-PW*C/2,y+2*g+flat*240,z,`rotateX(90deg) skewX(-14deg) scaleY(${mix(.6,.22,cl(up))})`);c.shade.style.filter='brightness(0) blur(9px)';c.shade.style.opacity=.42*cl(1-flat*1.8)*cl(u*2);if(flat>.56)c.shade.style.display='none'}}
+  at3(c.shade,800-PW*C/2,y+2*g+flat*240,z,`rotateX(90deg) skewX(-14deg) scaleY(${Math.min(flatLen,room/Math.max(1,tall))})`);c.shade.style.filter='brightness(0) blur(9px)';c.shade.style.opacity=.42*cl(1-flat*1.8)*cl(u*2);if(flat>.56)c.shade.style.display='none'}}
 addEventListener('resize',()=>frame(T));
 let T=0,playing=true,last=performance.now();const slider=document.getElementById('time');
 slider.oninput=()=>{playing=false;T=+slider.value;frame(T)};document.getElementById('play').onclick=()=>{T=0;playing=true};
