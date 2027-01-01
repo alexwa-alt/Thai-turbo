@@ -211,7 +211,7 @@ function drawTitle(t){const o=opening(),S=o.S,cx=S.x+S.w/2;
   X.setTransform(1,0,0,1,0,0);X.globalAlpha=mekA;X.drawImage(off,0,0);X.globalAlpha=1}
  const gem=Math.max(lit,f2);if(gem>0){X.setTransform(view());X.globalCompositeOperation='screen';const r=52+12*Math.sin(t*3)*(still?0:1)+z*40,q=X.createRadialGradient(cr.x,cr.y,0,cr.x,cr.y,r*2);q.addColorStop(0,`rgba(255,250,220,${gem})`);q.addColorStop(1,'rgba(255,230,150,0)');X.fillStyle=q;X.fillRect(cr.x-r*2,cr.y-r*2,r*4,r*4);X.globalCompositeOperation='source-over'}
  X.setTransform(view());X.drawImage(img.theatre,o.x,o.y,o.w,o.h);
- [[0,[['เมขลากับรามสูร','600 66px system-ui,sans-serif',2]],500,112,.3,4.8],[1,[['Mêek-kà-lǎa gàb Raam-má-sǔun','600 34px system-ui,sans-serif',1]],580,76,.58,5.5],[2,[['Mekhala and Ramasun','italic 34px Georgia,serif',1]],430,70,.83,6.2]].forEach(([i,ls,w,h,fy,at])=>{
+ [[0,[['เมขลากับรามสูร','700 66px Charm,Mali,serif',2]],500,112,.3,4.8],[1,[['Mêek-kà-lǎa gàb Raam-má-sǔun','700 38px Charm,Mali,serif',1]],580,76,.58,5.5],[2,[['Mekhala and Ramasun','400 32px Mali,cursive',1]],430,70,.83,6.2]].forEach(([i,ls,w,h,fy,at])=>{
   const u=still?9:t-at;if(u<0)return;const drop=still?1:ease(clamp(u/.45)),turn=still?0:.22*Math.exp(-u*1.8)*Math.sin(u*7+i*2.1)*(i%2?-1:1);
   X.setTransform(view());plaque(cx,S.y+S.h*fy-(1-drop)*S.h,w,h,turn,ls)});
  X.restore();V=V0;
@@ -370,7 +370,8 @@ $('again').onclick=$('tales').onclick=()=>begin();
 $('start').onclick=()=>{try{AC=AC||new AudioContext();AC.resume()}catch(e){}begin()};
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')back()});
 
-Promise.all([...Object.entries(ART).map(([n,a])=>load(n,a.src)),...Object.entries(PIECES).map(([n,a])=>load(n==='pin'?'pin':'m_'+n,a.src))]).then(()=>{
+Promise.all([...Object.entries(ART).map(([n,a])=>load(n,a.src)),...Object.entries(PIECES).map(([n,a])=>load(n==='pin'?'pin':'m_'+n,a.src)),
+  ...['700 20px Charm','400 20px Mali','700 20px Mali','600 20px "Noto Sans Thai Looped"'].map(f=>document.fonts.load(f,'aเ'))]).then(()=>{
  child=seated('child',520,590,.52,{neck:[137,40],seat:[122,92],headPin:[130,305],sh:[108,108],arm:[75,35],elbow:[100,168],r:34,rest:[-14,-66],
   collar:[[372,70],[167,58],[147,70],[130,84],[106,66],[84,48],[-28,40],[-28,420],[372,420]]});
  gran=seated('gran',870,545,.56,{neck:[238,40],seat:[251,68],headPin:[142,305],sh:[335,95],arm:[85,40],elbow:[118,190],r:42,
