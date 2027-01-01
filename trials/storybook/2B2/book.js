@@ -272,20 +272,30 @@ const STOPS=[
    layer(1);X.translate(x0,bobY);for(const [x,h] of [[-30,130],[300,120],[610,105],[900,140],[1180,120]])prop('riceShort',x,930,h,still?0:Math.sin(T*1.6+x)*.03)},
  (x0,i)=>{onCloud(mek,W*.14,600+float(0),.4,{i});layer(1);X.translate(x0+W-1350,bobY);ground(true);prop('rockTall',330,790,300);prop('rockSmall',520,815,120);prop('shrub',760,795,110);actor(ram,W*.83,825,.44);layer(1);X.translate(x0,bobY);prop('riceShort',W*.5,930,130)},
  (x0)=>village(x0,true)];
-/* page 1: a storm far out to sea, with its own rain and a soft flicker, so the child hears thunder while it is dry here */
+/* page 1: a storm far out to sea: small clouds layered high up, fine fast rain and a soft flicker */
 let farAt=-9,farNext=1.5;
+const rnd=k=>{const v=Math.sin(k*127.1+31.7)*43758.5453;return v-Math.floor(v)};   // the same scatter every frame
 function farStorm(){
- const x=W-340,y=365,blobs=[[-250,60,80],[-150,10,115],[-20,-35,135],[120,0,110],[230,45,95],[290,80,58],[-190,88,48],[-105,80,62],[-10,85,58],[90,78,64],[185,88,52]];
+ const x=W-330,y=255,u=T-farAt,a=still||u<0||u>.9?0:Math.sin(Math.PI*u/.9);
  layer(.45);
- X.save();X.strokeStyle='rgba(62,76,100,.85)';X.lineWidth=3.5;X.beginPath();for(let k=0;k<46;k++){const px=x-260+(k*97%560),py=y+130+((k*53+(still?0:T*120))%90);X.moveTo(px,py);X.lineTo(px-10,py+26)}X.stroke();X.restore();
- const shape=()=>{X.beginPath();for(const [dx,dy,q] of blobs){X.moveTo(x+dx+q,y+dy);X.arc(x+dx,y+dy,q,0,7)}X.rect(x-240,y+40,500,55)};
- X.save();X.shadowColor='rgba(41,37,30,.4)';X.shadowBlur=12*V.s;X.shadowOffsetX=6*V.s;X.shadowOffsetY=9*V.s;shape();X.fillStyle='#656b7a';X.fill();X.shadowColor='transparent';X.clip();
- X.globalCompositeOperation='multiply';X.globalAlpha=.75;X.drawImage(img.sky,img.sky.width*.6,0,img.sky.width*.3,img.sky.height,x-320,y-180,680,350);
- const u=T-farAt,a=still||u<0||u>.9?0:Math.sin(Math.PI*u/.9);
- if(a>0){X.globalCompositeOperation='screen';X.globalAlpha=a*.85;const g=X.createRadialGradient(x+40,y,10,x+40,y,260);g.addColorStop(0,'#fff3c4');g.addColorStop(1,'rgba(255,243,196,0)');X.fillStyle=g;X.fillRect(x-320,y-180,680,350)}
+ /* each drop has its own speed, slant, length and start, and takes a new place across every time it falls */
+ X.save();X.lineCap='round';
+ for(let k=0;k<170;k++){const top=y+25+rnd(k)*55,drop=190+rnd(k+9)*80,t=(still?0:T*(1.5+rnd(k+3)*1.1))+rnd(k+5),n=Math.floor(t),f=t-n,
+   px=x-250+rnd(k+n*13.7)*520-f*(14+rnd(k+7)*22),py=top+f*drop,len=6+rnd(k+2)*8;
+  X.strokeStyle=`rgba(58,72,98,${(.35+rnd(k+4)*.45)*Math.min(1,(1-f)*3)})`;X.lineWidth=1+rnd(k+6)*.9;X.beginPath();X.moveTo(px,py);X.lineTo(px-len*.22,py+len);X.stroke()}
  X.restore();
- if(a>.25){X.save();X.globalAlpha=a;X.strokeStyle='#fff6cf';X.shadowColor='#fff0a8';X.shadowBlur=18*V.s;X.lineWidth=6;X.lineJoin='round';X.beginPath();
-  [[20,60],[-8,112],[18,116],[-14,175],[2,178],[-20,220]].forEach(([dx,dy],i)=>X[i?'lineTo':'moveTo'](x+dx,y+dy));X.stroke();X.restore()}}
+ const cloudlet=(cx,cy,s,fill,tex,lit)=>{const path=()=>{X.beginPath();for(const [dx,dy,q] of [[-92,20,34],[-48,-4,48],[8,-18,58],[62,2,44],[104,22,30],[-40,28,34],[22,30,36],[70,30,28]]){X.moveTo(cx+(dx+q)*s,cy+dy*s);X.arc(cx+dx*s,cy+dy*s,q*s,0,7)}};
+  X.save();X.shadowColor='rgba(41,37,30,.38)';X.shadowBlur=8*V.s;X.shadowOffsetX=4*V.s;X.shadowOffsetY=7*V.s;path();X.fillStyle=fill;X.fill();X.shadowColor='transparent';X.clip();
+  X.globalCompositeOperation='multiply';X.globalAlpha=.55;X.drawImage(img.sky,img.sky.width*tex,0,img.sky.width*.2,img.sky.height,cx-140*s,cy-90*s,290*s,165*s);
+  if(lit>0){X.globalCompositeOperation='screen';X.globalAlpha=lit*.85;const g=X.createRadialGradient(cx,cy,4,cx,cy,140*s);g.addColorStop(0,'#fff3c4');g.addColorStop(1,'rgba(255,243,196,0)');X.fillStyle=g;X.fillRect(cx-140*s,cy-90*s,290*s,165*s)}
+  X.restore()};
+ const sway=k=>still?0:Math.sin(T*.35+k)*7;
+ /* back row pale, front row dark */
+ cloudlet(x-175+sway(0),y-28,.72,'#a3a4a8',.55,a*.3); cloudlet(x+50+sway(1),y-55,.8,'#999ba2',.7,a*.4); cloudlet(x+235+sway(2),y-20,.68,'#a3a4a8',.62,0);
+ cloudlet(x-80+sway(3),y+2,.9,'#7b7f8c',.66,a*.7); cloudlet(x+145+sway(4),y+6,.86,'#747887',.75,a*.5);
+ cloudlet(x-200+sway(5),y+38,.6,'#636879',.6,0); cloudlet(x+35+sway(6),y+34,.94,'#575c6d',.8,a); cloudlet(x+230+sway(7),y+40,.62,'#636879',.72,0);
+ if(a>.25){X.save();X.globalAlpha=a;X.strokeStyle='#fff6cf';X.shadowColor='#fff0a8';X.shadowBlur=14*V.s;X.lineWidth=4;X.lineJoin='round';X.beginPath();
+  [[38,66],[18,104],[38,108],[12,152],[26,154],[8,190]].forEach(([dx,dy],i)=>X[i?'lineTo':'moveTo'](x+dx,y+dy));X.stroke();X.restore()}}
 function weather(){ /* the storm darkens the wall as the chase goes on */
  const f=Math.max(0,Math.min(PAGES.length-1,cam/STEP)),i=Math.floor(f),j=Math.min(PAGES.length-1,i+1),mix=k=>(PAGES[i][k]||0)*(1-(f-i))+(PAGES[j][k]||0)*(f-i);
  return {dark:mix('dark'),rain:mix('rain')}}
