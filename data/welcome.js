@@ -74,3 +74,12 @@ first:{
  condo:{for:'where you live',ids:['sia','c_chuay','bpoed','bpid','gunjae']},
  salon:{for:'getting to know people',ids:['c_name','c_you','c_friend','c_speak','c_kaojai']},
  pharm:{for:'when you’re ill',ids:['c_medicine','c_ill','c_ache','tohngsia','pae']}}}}
+// The scenes after the first conversation (src/59b-first-scenes.js), with the same person. noisy: a line lost under the traffic. fast: too much at once. nod: what nodding along gets you.
+{const READY=L('ได้แล้วครับ','dâai láew khráb','It’s ready.'),BAG=L('รับถุงไหมคะ','ráb tǔng mái khá?','Would you like a bag?'),MILK=L('นมลดราคาวันนี้ค่ะ เอาอีกไหมคะ','nom lód raa-kaa wan-née khâ. ao ìig mái khá?','Milk’s on offer today. Another one?');
+self.FIRSTSCENES={talks:{
+ coffee:{noisy:READY,fast:L('วันนี้ร้อนมากเลยนะครับ รับอีกแก้วไหมครับ','wan-née róhn mâag loei ná khráb. ráb ìig gâew mái khráb?','It’s really hot today. Another cup?'),nod:'You nod. He asks again, and you nod again. Five cups arrive.',pic:'cups'},
+ ride:{noisy:L('จอดตรงนี้ไหมครับ','jòhd dtrong-née mái khráb?','Stop here?'),fast:L('รถติดมากเลยครับ ไปทางอื่นดีไหมครับ','ród dtìd mâag loei khráb. bpai taang ùen dee mái khráb?','The traffic’s bad. Shall I go another way?'),nod:'You nod. It’s a very long way round. Eventually you see the sea.',pic:'sea'},
+ chat:{noisy:L('มาเที่ยวหรือมาทำงานคะ','maa tîaw rǔe maa tam-ngaan khá?','Are you here on holiday or for work?'),fast:L('ผมยาวแล้วนะคะ ตัดอีกนิดดีไหมคะ','phǒm yaao láew ná khá. dtàd ìig níd dee mái khá?','Your hair’s got long. Shall I take a bit more off?'),nod:'You nod. Snip, snip, snip. There isn’t much left.',pic:'hair'},
+ shop:{noisy:BAG,fast:MILK,nod:'You nod. Then you nod again. You now own five cartons of milk.',pic:'milk'}},
+// Somewhere new, with somebody else: nobody says which phrase you need
+else:{chai:{noisy:L('ไปไหนครับ','bpai nǎi khráb?','Where to?'),fast:L('รถติดมากครับ ไปรถไฟฟ้าดีกว่าครับ','ród dtìd mâag khráb. bpai ród-fai-fáa dee gwàa khráb','The traffic’s bad. You’d better take the train.')},fon:{noisy:BAG,fast:MILK}}};}
