@@ -57,10 +57,10 @@ function cutPieces(){
 /* ---- the curtain call, cut the same way ---- */
 const CURTAIN=()=>[[man,.11,315,760,3],[woman,.24,300,760,3],[child,.76,210,760,3],[gran,.89,255,760,3],[mek,.4,515,870,4],[ram,.61,545,870,4]];
 const HOLD={upperB:-22,foreB:-8,head:-6};
-function stand([pu,f,h,floor],fold){pu.fold=0;if(pu===mek)for(const n in pu.p){const p=pu.p[n];p.goal=(HOLD[n]||0)*Math.PI/180;p.a=p.v=0;if(pu.to)pu.to[n]=HOLD[n]||0}const m=extent(pu),s=h/m.h,x=stormW*f;pu.base=new DOMMatrix().translate(x,floor).scale(s).translate(-m.cx,-m.foot);pu.fold=fold;
+function stand([pu,f,h,floor],fold){pu.fold=0;if(pu===mek)for(const n in pu.p){const p=pu.p[n];p.goal=(HOLD[n]||0)*Math.PI/180;p.a=p.v=0;if(pu.to)pu.to[n]=HOLD[n]||0}const m=extent(pu),s=h/m.h,x=Math.min(stormW,PW)*f;pu.base=new DOMMatrix().translate(x,floor).scale(s).translate(-m.cx,-m.foot);pu.fold=fold;
  X.fillStyle='rgba(20,10,4,.38)';X.beginPath();X.ellipse(x,floor,h*.22,h*.04,0,0,7);X.fill();pu.draw();if(pu===mek)gem=mek.point('foreB',1655*SHEET_W/2000-PIECES.foreB.x,885*SHEET_W/2000-PIECES.foreB.y);pu.fold=0}
 const dusk=()=>{X.drawImage(img.sky,0,0,3600,900);X.globalCompositeOperation='multiply';X.globalAlpha=.5;X.fillStyle='#333f78';X.fillRect(0,0,PW,900);X.globalCompositeOperation='source-over';X.globalAlpha=1;
- cloud(stormW*.2,230,.9);cloud(stormW*.8,200,1.1)};
+ cloud(Math.min(stormW,PW)*.2,230,.9);cloud(Math.min(stormW,PW)*.8,200,1.1)};
 function cutCurtain(){stormW=endW=W;gran.pose2=0;for(const pu of [gran,child])pu.p.head.goal=pu.p.body.goal=0;
  const bank=bankCard([[10,840],[20,745],[160,700],[430,682],[780,712],[1100,690],[1450,712],[1750,690],[1925,740],[1935,840]],2,()=>{});
  return [card(700,0,dusk,skyline),seaCard(),bank,...CURTAIN().map(a=>Object.assign(card(a[3],a[4],()=>stand(a,0)),{cast:a}))]}
@@ -95,9 +95,12 @@ function mount(list){return list.map((l,n)=>{
   const tab=put(document.createElement('div'),(l.r-l.l)*C,18);tab.className='tab';return Object.assign(l,{n,card:l.c,shade,tab})})}
 const drop=list=>{for(const c of list){c.card.width=c.card.height=c.shade.width=c.shade.height=0;c.card.remove();c.shade.remove();c.tab.remove()}list.length=0};
 function buildEnd(){drop(endCards);bow=-1;endCards=mount(cutCurtain())}
+/* how far the pop-up slides to line up with the page it turns into (nothing, on a screen wider than the book) */
+const across=()=>homeX()+PW/2-W/2;
+const stageUnit=()=>Math.min(innerWidth/1600,innerHeight/800);
 /* size the stage and the book for this screen; the pieces are cut again when next wanted */
 function layout(){const key=innerWidth+'x'+innerHeight;if(key===sized)return;sized=key;
- const d=Math.min(2,devicePixelRatio||1);U=Math.min(innerWidth/1600,innerHeight/900);S=Math.min(1,U*d);R=Math.max(.4,Math.min(1,Math.min(innerWidth/W,innerHeight/900)*d));
+ const d=Math.min(2,devicePixelRatio||1);U=stageUnit();S=Math.min(1,U*d);R=Math.max(.4,Math.min(1,Math.min(innerWidth/W,innerHeight/900)*d));
  for(const e of [under,view2])Object.assign(e.style,{width:1600*U+'px',height:900*U+'px',margin:`${-450*U}px 0 0 ${-800*U}px`,perspective:2400*U+'px',perspectiveOrigin:`${800*U}px ${450*U}px`});
  for(const e of [floor,world])e.style.transformOrigin=`${800*U}px ${800*U}px 0`;
  for(const c of [pages,cover,lining]){c.width=Math.ceil(BOOK_W*S);c.height=Math.ceil(P*S);put(c,BOOK_W,P,floor)}
@@ -127,8 +130,9 @@ function pose(t,list,end,rise){
  const pitch=mix(mix(52,25,settle),0,flat),lift=mix(mix(-250,-120,settle),0,flat),away=mix(mix(-330,-440,settle),0,flat)-(1-land)*300;
  const place=p=>`translate3d(0,${lift*U}px,${away*U}px) rotateX(${-p}deg) translateZ(${-P/2*(1-open)*U}px)`;   // shut, the book is only the near page
  world.style.transform=place(pitch);floor.style.transform=place(mix(mix(52,25,settle),18,flat));
- const fit=Math.min(innerWidth/1600,innerHeight/900),fill=Math.min(innerWidth/W,innerHeight/900),zoom=mix(.9,1,push)*mix(1,fill/fit/C,push);
- under.style.transform=view2.style.transform=`translateX(${push*(PW/2-W/2)*fill}px) scale(${zoom})`;
+ const fit=stageUnit(),fill=Math.min(innerWidth/W,innerHeight/900),zoom=mix(.9,1,push)*mix(1,fill/fit/C,push);
+ const ty=-Math.max(0,27*fit-(innerHeight-900*fit)/2)*(1-push);
+ under.style.transform=view2.style.transform=`translate(${push*across()*fill}px,${ty}px) scale(${zoom})`;
  at3(pages,800-BOOK_W/2,F+4-P,P,'rotateX(90deg)');
  /* the cover lies on the near page and swings up and over the spine to become the far page */
  const a=mix(90,270,open);for(const [e,turn] of [[cover,''],[lining,' rotateY(180deg)']])at3(e,800-BOOK_W/2,F-6+6*open,0,`rotateX(${a}deg)${turn}`);
@@ -141,7 +145,7 @@ function pose(t,list,end,rise){
   at3(c.card,800-PW*C/2+c.x0*C,y+c.y0*C,z+c.n*.4,`rotateX(${lie}deg) scaleY(${sy})`);
   at3(c.tab,800-PW*C/2+c.l*C,y+c.low*C-1,z,'rotateX(90deg)');c.tab.style.opacity=clamp(u*3)*clamp(1-(flat-.6)*2.5);
   at3(c.shade,800-PW*C/2+c.x0*C,y+c.y0*C+2*g,z,`rotateX(90deg) skewX(-14deg) scaleY(${Math.min(mix(.6,.22,clamp(up)),room/Math.max(1,tall))})`);c.shade.style.opacity=.42*g*clamp(u*2)}
- return {push,fit,fill,zoom}}
+ return {push,fit,fill,zoom,ty}}
 /* leaving the pop-up: let the pieces' memory go while the book is being read */
 function clear(){if(root.hidden&&!cv.style.transform)return;cv.style.transform='';root.style.transform=root.style.opacity='';dim('');drop(cards);drop(endCards);confetti.width=confetti.height=0}
 const dim=f=>{for(const e of [pages,cover,lining])if(e.style.filter!==f)e.style.filter=f};
@@ -150,9 +154,9 @@ function show(t){if(!root)return;if(t===null){clear();root.hidden=true;return}
  root.hidden=false;root.style.transform='';dim('');drop(endCards);
  layout();if(W!==stormW)drop(cards);if(!cards.length)cards=mount(cutPieces());   // new screen shape, or back for another reading
  fx(-1);
- const {push,fit,fill,zoom}=pose(t,cards,false,c=>clamp(t-5-c.depth*.34));
+ const {push,fit,fill,zoom,ty}=pose(t,cards,false,c=>clamp(t-5-c.depth*.34));
  /* the page underneath is held to the same framing while it shows through, so the two never slip */
- const ratio=fit*zoom*C/fill;cv.style.transform=push<1?`translateX(${(PW/2-W/2)*fill*(push-ratio)}px) scale(${ratio})`:'';
+ const ratio=fit*zoom*C/fill;cv.style.transform=push<1?`translate(${across()*fill*(push-ratio)}px,${ty}px) scale(${ratio})`:'';
  /* then the real page, underneath, shows through (a plain fade: a shaped mask over 3D costs a phone too much) */
  root.style.opacity=1-slow(clamp((t-13.2)/2))}
 /* the way out, e seconds after the lamp is out */

@@ -4,7 +4,7 @@ const img={};
 const load=(n,src)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{img[n]=i;ok()};i.onerror=no;i.src=src});
 const H=900;let W=1600,V={s:1,x:0,y:0};
 function size(){const d=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*d;cv.height=innerHeight*d;
- W=Math.max(1600,Math.min(1950,H*cv.width/cv.height));V.s=Math.min(cv.width/W,cv.height/H);V.x=(cv.width-W*V.s)/2;V.y=(cv.height-H*V.s)/2}
+ W=Math.max(1600,Math.min(2500,H*cv.width/cv.height));V.s=Math.min(cv.width/W,cv.height/H);V.x=(cv.width-W*V.s)/2;V.y=(cv.height-H*V.s)/2}
 let drawn=0;   // counts frames, to know which puppets are on the picture now
 let popM=null;   // a pop-up piece standing up
 const view=()=>{const m=new DOMMatrix().translate(V.x,V.y).scale(V.s);return popM?m.multiply(popM):m};
@@ -110,7 +110,7 @@ function farmer(who,x,y,s,neck,headPin,sh,armSh,stubY,tabX){
 let ram,man,woman;
 
 /* ---------- the words ---------- */
-const STEP=2000;
+const STEP=2600;
 /* each stop on the wall: where the words sit, how dark the storm is, and each line with what the puppets do */
 const L=(who,th,rom,en,act)=>({who,th,rom,en,act});
 const calm=()=>{for(const p of [child,gran,mek,ram,man,woman])p.pose({})};
@@ -166,7 +166,8 @@ function thunder(vol=1,len=2.4){if(muted||!AC)return;const n=AC.sampleRate*len|0
 let rain;
 function rainSound(v){if(!AC)return;if(!rain){const n=AC.sampleRate*2,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(Math.random()<.004?1:.25);
   const s=AC.createBufferSource(),f=AC.createBiquadFilter();rain=AC.createGain();rain.gain.value=0;s.buffer=b;s.loop=true;f.type='bandpass';f.frequency.value=2600;f.Q.value=.5;s.connect(f).connect(rain).connect(AC.destination);s.start()}
- rain.gain.setTargetAtTime(v*.16,AC.currentTime,.5)}
+ rain.gain.setTargetAtTime(v*.04,   // a soft patter under the thunder
+  AC.currentTime,.5)}
 
 /* ---------- state ---------- */
 let mode='wait',T=0,title=0,page=0,line=0,cam=0,walk=null,flash=0,lastFlash=-9,veil=0,danceT=0,dance=0,drag=null,heard={};
@@ -212,10 +213,11 @@ function cloud(x,y,s){ /* tan backing card, with a pale layer glued on top and c
  for(const [cx,cy,r,d] of [[-40,-6,30,1],[34,2,25,-1],[-84,18,18,1],[82,20,17,-1]]){X.beginPath();for(let i=0;i<=40;i++){const t=i/40,a=Math.PI+d*t*9,q=r*(1-t*.75);X[i?'lineTo':'moveTo'](x+(cx+q*Math.cos(a))*s,y+(cy+q*Math.sin(a))*s)}X.stroke()}
  X.restore()}
 function ground(slope){ /* a bank of torn card under the house */
- X.beginPath();X.moveTo(slope?-45:-100,H);const top=[...(slope?[[-30,870],[5,790],[75,722],[140,700]]:[[-100,700],[80,682]]),[230,694],[420,678],[600,700],[780,712],[950,704],[1100,728],[1220,770],[1300,840],[1350,H]];
+ const left=slope?0:homeX();   // on a wide screen the bank still runs off the left edge
+ X.beginPath();X.moveTo(slope?-45:-100-left,H);const top=[...(slope?[[-30,870],[5,790],[75,722],[140,700]]:[[-100-left,700],[80,682]]),[230,694],[420,678],[600,700],[780,712],[950,704],[1100,728],[1220,770],[1300,840],[1350,H]];
  top.forEach(([x,y],i)=>{X.lineTo(x,y);if(i<top.length-1){const [a,b]=top[i+1];for(let k=1;k<6;k++)X.lineTo(x+(a-x)*k/6,y+(b-y)*k/6+((k*37+i*11)%9-4))}});
  X.save();X.shadowColor='rgba(41,37,30,.55)';X.shadowBlur=14*V.s;X.shadowOffsetY=-4*V.s;X.fillStyle='#8b6a43';X.fill();X.shadowColor='transparent';
- X.clip();X.globalAlpha=.55;X.globalCompositeOperation='multiply';X.drawImage(img.sky,1700,0,1300,700,-100,660,1450,300);X.restore()}
+ X.clip();X.globalAlpha=.55;X.globalCompositeOperation='multiply';X.drawImage(img.sky,1700,0,1300,700,-100-left,660,1450+left,300);X.restore()}
 const put=(pu,x,y,sc,flip,anchor)=>{pu.base=new DOMMatrix().translate(x,y).scale(flip?-sc:sc,sc).translate(-450,-(anchor||640))};
 const MEK_FEET=1115,RAM_FEET=1330;
 /* sc is the screen position inside a stop; the camera and walking bob are added here */
@@ -225,7 +227,9 @@ function actor(pu,x,y,sc,{flip=false,hide}={}){put(pu,stopX+x-camX,y+bobY,sc,fli
 function onCloud(pu,x,feet,sc,o){actor(pu,x,feet,sc,o);layer(1);X.translate(0,bobY);cloud(PAGES[o.i].cam+x,feet+62*sc/.6,2*sc)}
 function flyingAxe(x,y,turn,h,side=1){ /* turned about the grip, so it leaves the hand and lands in it without a jump */const n='r_axe',i=img[n],w=h*i.width/i.height;X.save();X.translate(x,y);X.rotate(turn);X.scale(side,1);X.shadowColor='rgba(41,37,30,.45)';X.shadowBlur=8*V.s;X.shadowOffsetX=8*V.s;X.shadowOffsetY=10*V.s;const g=onSheet(n,1697,505);X.drawImage(i,-g[0]*w/i.width,-g[1]*h/i.height,w,h);X.restore()}
 const bank=(x0)=>{layer(1);X.translate(x0,bobY);X.scale(W/1220,1);ground(true)};
-function village(x0,slope){layer(1);X.translate(x0,bobY);prop('banana',-30,710,400,still?0:Math.sin(T*.7)*.012);prop('bamboo',430,700,350,still?0:Math.sin(T*.9+1)*.014);prop('house',60,722,440);
+/* on a screen wider than the pop-up book the house scene sits in the middle */
+const homeX=()=>Math.max(0,(W-1950)/2);
+function village(x0,slope){x0+=homeX();layer(1);X.translate(x0,bobY);prop('banana',-30,710,400,still?0:Math.sin(T*.7)*.012);prop('bamboo',430,700,350,still?0:Math.sin(T*.9+1)*.014);prop('house',60,722,440);
   prop('palm',1010,760,470,still?0:Math.sin(T*.6)*.018);ground(slope);prop('jar',65,800,120);prop('shrub',1040,800,105);
   for(const p of [child,gran]){p.base=new DOMMatrix().translate(x0-camX,bobY);p.draw()}
   layer(1);X.translate(x0,bobY);prop('riceShort',-40,915,130);prop('riceTall',1110,915,230);prop('fence',130,915,110)}
@@ -235,6 +239,7 @@ const PADDY=[[60,792],[250,762],[445,806],[640,750],[990,772],[1150,828],[1345,8
 const riceStage=()=>page>7?2:page<7?-1:walk?(walk.from<walk.to?-1:2):line;   // -1 bare, 0 sprouts, 1 green, 2 golden
 const AGES=[['rice0',92],['rice2',190],['rice3',225]];
 function clump(st,x,y,k){if(st<0)return;
+ x*=Math.max(1,W/1950);   // the paddy spreads across a wide screen
  const u=still||page!==7?9:T-grownAt-.25-rnd(k+60)*1.1-(st?0:2.2),p=clamp(u/.8),sway=still?0:Math.sin(T*1.5+k)*.028,big=.72+(y-750)/500;
  const draw=(s,q)=>{const [n,h]=AGES[s],im=img[n],hh=h*big,w=hh*im.width/im.height,cut=.48;
   X.save();X.translate(x+w/2,y);X.rotate(sway*(s?1:.3));X.shadowColor='rgba(41,37,30,.45)';X.shadowBlur=8*V.s;X.shadowOffsetX=X.shadowOffsetY=6*V.s;
@@ -275,17 +280,17 @@ const STOPS=[
        tx=x0+W*.9,ty=250,k=Math.sin(Math.PI*u),size=img.r_axe.height*.78*.46;
      layer(1);flyingAxe(hx+(tx-hx)*k,hy+(ty-hy)*k-150*Math.sin(2*Math.PI*u),ang+side*u*Math.PI*8,size,side)}},
  (x0,i)=>{actor(mek,W*.88,390+float(0),.26,{});layer(1);cloud(x0+W*.88,405,.6);bank(x0);layer(1);X.translate(x0,bobY);
-   const st=riceStage();water(st);
-   PADDY.forEach(([x,y],k)=>clump(st,x,y,k));leaper(st);
-   for(const p of [man,woman]){p.base=new DOMMatrix().translate(x0-camX,bobY);p.draw()}
-   layer(1);X.translate(x0,bobY);FRONT.forEach(([x,y],k)=>clump(st,x,y,k+20));frogs(st)},
+   const st=riceStage(),dx=homeX();X.translate(dx,0);water(st);X.translate(-dx,0);
+   PADDY.forEach(([x,y],k)=>clump(st,x,y,k));X.translate(dx,0);leaper(st);
+   for(const p of [man,woman]){p.base=new DOMMatrix().translate(x0+dx-camX,bobY);p.draw()}
+   layer(1);X.translate(x0,bobY);FRONT.forEach(([x,y],k)=>clump(st,x,y,k+20));X.translate(dx,0);frogs(st)},
  (x0,i)=>{onCloud(mek,W*.14,600+float(0),.4,{i});layer(1);X.translate(x0+W-1350,bobY);ground(true);prop('rockTall',330,790,300);prop('rockSmall',520,815,120);prop('shrub',760,795,110);actor(ram,W*.83,825,.44);layer(1);X.translate(x0,bobY);prop('riceShort',W*.5,930,130)},
  (x0)=>village(x0,true)];
 /* page 1: a storm far out to sea: small clouds layered high up, fine fast rain and a soft flicker */
 let farAt=-9,farNext=1.5;
 const rnd=k=>{const v=Math.sin(k*127.1+31.7)*43758.5453;return v-Math.floor(v)};   // the same scatter every frame
 function farStorm(){
- const x=W-330,y=255,q=Math.max(0,1-Math.max(0,cam)/(STEP*.8)),   // shrinks away as the reader walks on
+ const x=Math.min(W,1950)-330+homeX(),y=255,q=Math.max(0,1-Math.max(0,cam)/(STEP*.8)),   // shrinks away as the reader walks on
       u=T-farAt,a=still||u<0||u>1.5?0:Math.sin(Math.PI*u/1.5);
  layer(.45);
  /* each drop has its own speed, slant, length and start, and takes a new place across every time it falls */
@@ -365,7 +370,7 @@ function lacquer(k,seen){
  X.restore()}
 function scenery(bob){
  const wob=k=>still?0:Math.sin(T*1.1+k)*6;
- layer(.45);for(let x=0;x<9300;x+=2000){prop('rockTall',x+1260,668,190);prop('spire',x+1310,505,150);prop('rockTall',x+2120,668,120)}
+ layer(.45);for(let x=0;x<14000;x+=2000){prop('rockTall',x+1260,668,190);prop('spire',x+1310,505,150);prop('rockTall',x+2120,668,120)}
  layer(.6);X.translate(0,bob);const sw=390*img.sea.width/img.sea.height,sx=-60+wob(0)-(run%(2*sw));
  for(let k=Math.floor((cam*.6-sx)/sw)-1;sx+k*sw<cam*.6+W;k++){const odd=((k%2)+2)%2;X.save();X.translate(sx+k*sw+(odd?sw:0),H-372+wob(2));if(odd)X.scale(-1,1);X.drawImage(img.sea,0,0,sw+1,390);X.restore()}
  {const by=626+wob(1);X.save();X.beginPath();X.moveTo(1300,300);X.lineTo(1740,300);for(let x=1740;x>=1300;x-=10)X.lineTo(x,by-16+Math.sin(x*.07+(still?0:T*2))*5);X.clip();
@@ -394,14 +399,14 @@ function drawWall(){
  const bob=walk?Math.sin(walk.t*22)*4:0,wob=k=>still?0:Math.sin(T*1.1+k)*6,wx=weather();camX=cam;bobY=bob;
  X.setTransform(1,0,0,1,0,0);X.fillStyle='#0d0a08';X.fillRect(0,0,cv.width,cv.height);
  X.save();X.setTransform(view());X.beginPath();X.rect(0,0,W,H);X.clip();
- layer(.08);X.drawImage(img.sky,0,0,3600,H);
+ layer(.08);X.drawImage(img.sky,0,0,Math.max(3600,W+STEP*9*.08),H);
  if(cam<STEP*.8)farStorm();
  scenery(bob);
  if(wx.dark>0){X.setTransform(view());X.globalCompositeOperation='multiply';X.globalAlpha=wx.dark;X.fillStyle='#4a5266';X.fillRect(0,0,W,H);X.globalAlpha=1;X.globalCompositeOperation='source-over'}
  /* draw the stops in view, the one being read last so touches find its puppets */
  const seen=PAGES.map((p,i)=>i).filter(i=>Math.abs(PAGES[i].cam-cam)<W+400).sort((a,b)=>(a===page)-(b===page));
  for(const i of seen){stopX=PAGES[i].cam;STOPS[i](stopX,i)}
- if(page===9&&mode==='book'){layer(1);X.translate(PAGES[9].cam,bobY);nightfall();layer(1);X.translate(PAGES[9].cam,bobY);lamp(1)}else nightfall();
+ if(page===9&&mode==='book'){layer(1);X.translate(PAGES[9].cam,bobY);nightfall();layer(1);X.translate(PAGES[9].cam+homeX(),bobY);lamp(1)}else nightfall();
  const gold=gilded();if(gold>0)lacquer(gold,seen);
  drawRain(wx.rain*(1-gold)*rainRamp());spots();
  if(flash>0){const a=Math.min(1,flash),q=mek.point('foreB',1655*SHEET_W/2000-PIECES.foreB.x,885*SHEET_W/2000-PIECES.foreB.y);X.setTransform(view());X.globalCompositeOperation='screen';
