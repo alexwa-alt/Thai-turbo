@@ -8,6 +8,7 @@ This list comes from five chats: the one that built most of the game, the one th
 
 | | What | Where it stands | What it’s waiting for |
 |---|---|---|---|
+| 9 | [**High priority:** meeting words again](#9-meeting-words-again) | Agreed, not started | A look at what happens now, then a plan |
 | 1 | [Visitors who notice your things, and presents](#1-visitors-who-notice-your-things-and-presents) | Agreed, not started | Nothing |
 | 2 | [New-style lessons for the other stories](#2-new-style-lessons-for-the-other-stories) | Agreed, paused | You to say go. A beginner trial first would help |
 | 3 | [13 more Grammar Quests](#3-13-more-grammar-quests) | Researched, paused | Four decisions |
@@ -16,6 +17,16 @@ This list comes from five chats: the one that built most of the game, the one th
 | 6 | [More objects at different distances](#6-more-objects-at-different-distances) | List written | You to pick from it |
 | 7 | [More stories on the Tales tab](#7-more-stories-on-the-tales-tab) | One of 29 in the game | A story to be chosen |
 | 8 | [Holiday events](#8-holiday-events) | Agreed, not started | The master list of holidays |
+
+## High priority
+
+### 9. Meeting words again
+
+Think about how often a player meets each word again after the first time. The worry is that words are met once and hardly ever revisited, so they won’t be remembered for long.
+
+- **Already there:** words you meet go into review rounds, timed by a spaced repetition scheduler (it brings each word back after a growing gap).
+- **To find out:** how often players really see a word again, both in reviews and in conversations, lessons and stories. This hasn’t been measured.
+- **Related:** [item 2](#2-new-style-lessons-for-the-other-stories) includes an unbuilt plan for every word to come back in at least three conversations.
 
 ## Agreed, but not started
 
