@@ -15,6 +15,8 @@ An index of the project’s plans and notes. All paths start at the top of the r
 |---|---|
 | [`grammar-checklist.md`](learning/grammar-checklist.md) | Every topic in *Thai Reference Grammar*, and whether and where the game teaches it. Update it in the same commit as any change to the grammar taught |
 | [`recurrence-report.md`](learning/recurrence-report.md) | Words taught in one conversation that hardly come back in others. Made by a script: don’t edit it by hand. To remake it: `./build.sh && OUT=docs/learning/recurrence-report.md node tools/recurrence.js` |
+| [`new-lessons-plan.md`](learning/new-lessons-plan.md) | The plan for giving every conversation the new-style lesson, in batches. Batches 4 to 7 are still to do |
+| [`new-lessons-research.md`](learning/new-lessons-research.md) | The research, the comparison with other apps and the design behind the new-style lessons |
 
 ## `docs/stories/`: the read-aloud storybooks on the Tales tab
 
