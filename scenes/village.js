@@ -16,6 +16,7 @@ const AREA={name:'Out in the village',doors:[['temple',30,320,470,768],['market'
   g.layer('water');g.water();g.layer('edge');g.at(0);
   g.rig(1060,892,.9,1,[['zbtail',-94,-104,1,{r:S(t*2)*12}],['zbuff',0,0],['zbhead',74,-130,1,{r:Math.max(0,S(t*.45))*13}]]);
   [['zhen',1330,884,.8],['zhen2',1420,890,.8],['zchick',1376,894,.9],['zchick',1462,888,.9]].forEach(([id,x,y,s],i)=>g.spr(id,x,y,s,{flip:i%2,r:Math.max(0,S(t*(1.7+i*.3)+i*1.3)*S(t*6+i))*13}));
+  g.layer('pier');g.at(0);
   const boat=[['zmom',-120,-14],['zgoods',0,-6],['zsampan',0,0],['zpaddle',-52,-96,1,{r:S(t*1.6)*13}]],m=when(TT.sampan,t),Y=1000+S(t*1.3)*3;g.rig(m.x,Y+10,.92,1,boat,{mirror:1,op:.26});g.rig(m.x,Y,.92,1,boat);
   const d=when(TT.ducks,t),fam=[['zduck',70,0],['zduck',-20,6,.7],['zduck',-90,4,.7]];g.rig(d.x,1048,.62,d.dir,fam,{mirror:1,op:.24});g.rig(d.x,1044+S(t*1.8)*2,.62,d.dir,fam);
   g.floats(16,950,1090);g.lanterns(9,820,-60,2060,.45,.5);g.layer('front');g.at(-.07);g.flies(18,-60,2060,760,1060);g.layer('near')}};
