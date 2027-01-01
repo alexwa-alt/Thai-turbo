@@ -49,3 +49,13 @@ c_sign
 c_menu
 c_cakes
 c_inspect
+c_opening
+c_review
+c_sums
+c_party
+f_lunch
+f_album
+f_fan
+cafe_step
+cafe_bag
+f_sunday

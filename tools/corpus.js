@@ -16,7 +16,9 @@ const grab=(essentials,allLevels)=>{
   const steps=before[id]||[],scenes=steps.filter(x=>x.t==='scene').map(x=>MORE.cafe.scenes[x.id]||MORE.family.scenes[x.id]),eps=steps.filter(x=>x.t==='scene').map(x=>MORE.cafe.eps[x.id]||MORE.family.eps[x.id]);
   const stepWords=steps.filter(x=>x.t==='words').flatMap(x=>cafeWords(x));
   let lines,l1=[];
-  if(L){const w=L.words[0],n=w.map(x=>x.th?x.rom:x);l1=[...w,...L.then[0].words||[]];
+  // A short lesson has only its words, an example for some of them, and the line you say at the end
+  if(L?.short){l1=L.words[0];lines=pick([...l1,L.reply?.[0].l,...l1.map(x=>L.how?.[x.th||x]?.say)])}
+  else if(L){const w=L.words[0],n=w.map(x=>x.th?x.rom:x);l1=[...w,...L.then[0].words||[]];
    lines=pick([L.q[0],L.warm?.[0],L.play.rounds[0],L.reply[0].l,L.then[0],L.twist.t.map(x=>[x.q,x.o?.[0]]),H?.at[0].map(x=>x.q),C?.at[0],...n.map(k=>L.how[k]?.say),...['see',...n].map(k=>L.tips?.[k]?.[2])])}
   else lines=[];
   lines.push(...pick([B&&B.t,B&&B.extra,scenes,eps,stepWords.map(word)]));
