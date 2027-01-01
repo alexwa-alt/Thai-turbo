@@ -279,7 +279,9 @@ function unlockReads(){let n=0;for(const w of RW)if(readable(w)&&!S.cards[w.id+'
 
 /* ---------- voice out ---------- */
 let noVoiceTold=false, tts=null, dict=null, sample=null, voices=[], audioFailed=false;
-const loadVoices=()=>{try{voices=speechSynthesis.getVoices().filter(v=>/^th/i.test(v.lang))}catch{voices=[]}};
+// Phones can list a basic Thai voice ahead of a better download, so the better one goes first.
+const betterVoice=v=>/enhanced|premium/i.test(v.name+' '+v.voiceURI)?1:0;
+const loadVoices=()=>{try{voices=speechSynthesis.getVoices().filter(v=>/^th/i.test(v.lang)).sort((a,b)=>betterVoice(b)-betterVoice(a))}catch{voices=[]}};
 loadVoices();try{speechSynthesis.addEventListener('voiceschanged',()=>{loadVoices();if($('#sheet').open&&screen==='sound')soundCheck()})}catch{}
 function deviceSay(t,rate){return new Promise((ok,no)=>{if(!voices.length)return no({code:'no_voice'});speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voices[0];u.lang='th-TH';u.rate=rate;u.onend=()=>ok();u.onerror=e=>/cancel|interrupt/.test(e.error)?ok():no({code:e.error});speechSynthesis.speak(u)})}
 const claudeSay=(t,rate)=>tts?tts.speak(t,{language:'th',rate:Math.max(.7,rate)}):Promise.reject({code:'no_voice'});
