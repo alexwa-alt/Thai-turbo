@@ -134,6 +134,10 @@ The cheap models on styles other than watercolour, blinks and walking frames mad
 - A flat card shape (a cloud) reads as backing card until a second, different layer is glued on it.
 - Title card: silhouettes only during lightning; no plain black anywhere, or it looks unloaded. Clear the whole canvas each frame, or pieces leave copies outside the picture on tall screens.
 
+- After a first read-through the owner could not tell what happened. Write narrator lines that introduce each character before saying what they do, say whether a throw hits, and say why the ending matters. A book with only dialogue and actions is not enough.
+- Anything thrown should travel back to the hand that threw it, from the hand on the side facing the target.
+- Finish with an end card that links back to Tales.
+
 ### Cost of 1A2
 
 29 pictures, about US$3.90, plus a few early requests that may have been billed. 22 are in the book. See `trials/storybook/api-usage.md`.

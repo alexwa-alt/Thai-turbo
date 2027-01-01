@@ -68,24 +68,23 @@ const MEK_POSES=[{},{head:-6,torso:-4,upperB:-28,foreB:-22,upperA:24,foreA:30,th
 /* Ramasun and the farmers: pins measured on their sheets shown 2000 wide */
 const onSheet=(n,x,y)=>[x*ART[n].f-ART[n].ox,y*ART[n].f-ART[n].oy];
 function ramasun(){
- const R=[['hips',null,[1235,270],[450,730],0,.2],['torso','hips',[760,540],[450,750],0,.3],['head','torso',[365,560],[450,440],0,.4],
-  ['upperA','torso',[543,705],[335,505],[[543,910],[228,625]],2.4],['foreA','upperA',[848,697],[228,625],[[835,945],[95,645]],2.2],
-  ['upperB','torso',[1140,710],[575,505],[[1145,910],[705,425]],2.4],['foreB','upperB',[1455,697],[705,425],[[1445,945],[735,235]],2.2],
-  ['axe','foreB',[1697,520],[733,250],-.22,1.2],
-  ['thighA','hips',[533,1100],[360,880],[[520,1345],[300,1085]],1],['shinA','thighA',[838,1100],[300,1085],[[840,1350],[290,1300]],1.3],
-  ['thighB','hips',[1152,1105],[540,880],[[1140,1350],[610,1085]],1],['shinB','thighB',[1448,1105],[610,1085],[[1450,1350],[615,1300]],1.3]];
+ const R=[['hips',null,[1250,270],[450,730],0,.2],['torso','hips',[765,540],[450,750],0,.3],['head','torso',[370,560],[450,452],0,.4],
+  ['upperA','torso',[547,703],[345,505],[[545,912],[200,440]],2.4],['foreA','upperA',[847,697],[200,440],[[825,945],[165,250]],2.2],
+  ['axe','foreA',[1697,500],[165,250],-.2,1.2],
+  ['upperB','torso',[1140,709],[560,505],[[1148,912],[690,640]],2.4],['foreB','upperB',[1455,697],[690,640],[[1435,945],[790,795]],2.2],
+  ['thighA','hips',[533,1100],[360,880],[[518,1350],[300,1085]],1],['shinA','thighA',[836,1105],[300,1085],[[840,1360],[290,1300]],1.3],
+  ['thighB','hips',[1153,1105],[540,880],[[1138,1355],[610,1085]],1],['shinB','thighB',[1446,1105],[610,1085],[[1450,1365],[615,1300]],1.3]];
  const rig=R.map(([n,par,pv,at,turn,lim])=>{const rot=Array.isArray(turn)?Math.atan2(turn[1][1]-at[1],turn[1][0]-at[0])-Math.atan2(turn[0][1]-pv[1],turn[0][0]-pv[0]):turn;
   return [n,par,'r_'+n,onSheet('r_'+n,...pv),at,.78,rot,lim]});
- const collar=[[500,100],[670,100],[680,196],[840,196],[860,100],[1000,100],[1000,650],[500,650]].map(p=>onSheet('r_torso',...p));
- return new Puppet(rig,[['axe'],['upperB'],['foreB',null,['upperB','foreB']],['thighB'],['shinB',null,['thighB','shinB']],['thighA'],['shinA',null,['thighA','shinA']],
-  ['hips',null,['hips']],['head'],['torso',collar,['head']],['upperA'],['foreA',null,['upperA','foreA']]],{pin:1,kick:1.2});
+ return new Puppet(rig,[['upperB'],['foreB',null,['upperB','foreB']],['thighB'],['shinB',null,['thighB','shinB']],['thighA'],['shinA',null,['thighA','shinA']],
+  ['hips',null,['hips']],['head'],['torso',null,['head']],['upperA'],['axe'],['foreA',null,['upperA','foreA']]],{pin:1,kick:1.2});
 }
 /* a standing farmer: head behind the body, one arm; the card tab on the arm is cut off */
 function farmer(who,x,y,s,neck,headPin,sh,armSh,stubY,tabX){
  const k=ART[who+'Body'].f,at=p=>[x+(p[0]-neck[0])*k*s,y+(p[1]-neck[1])*k*s];
  const clip=(n,pts)=>{const c=new Path2D();pts.forEach((p,i)=>c[i?'lineTo':'moveTo'](...onSheet(n,...p)));return c};
- return new Puppet([['body',null,who+'Body',onSheet(who+'Body',...neck),[x,y],s,0,.08],['head','body',who+'Head',onSheet(who+'Head',...headPin),at([neck[0],neck[1]+12]),s*.82,0,.3],
-   ['arm','body',who+'Arm',onSheet(who+'Arm',...armSh),at(sh),s,0,2.6]],
+ return new Puppet([['body',null,who+'Body',onSheet(who+'Body',...neck),[x,y],s,0,.08],['head','body',who+'Head',onSheet(who+'Head',...headPin),at([neck[0],neck[1]+12]),s*.42,0,.3],
+   ['arm','body',who+'Arm',onSheet(who+'Arm',...armSh),at(sh),s*.46,0,2.6]],
   [['head'],['body',clip(who+'Body',[[800,stubY-70],[968,stubY-70],[975,stubY],[1040,stubY],[1045,stubY-70],[1200,stubY-70],[1200,1400],[800,1400]])],
    ['arm',clip(who+'Arm',[[tabX,0],[1900,0],[1900,1400],[1450,1400],[1450,stubY+110],[tabX,stubY+110]]),['arm']]],{pin:1,kick:.5});
 }
@@ -96,31 +95,48 @@ const STEP=2000;
 /* each stop on the wall: where the words sit, how dark the storm is, and each line with what the puppets do */
 const L=(who,th,rom,en,act)=>({who,th,rom,en,act});
 const calm=()=>{for(const p of [child,gran,mek,ram,man,woman])p.pose({})};
+const N=(th,rom,en,act)=>L('',th,rom,en,act);
 const PAGES=[
- {at:'',dark:0,lines:[L('Child','ยาย เสียงอะไร','Yaai, sǐang à-rai','Grandma, what’s that noise?',()=>{child.pose({upper:-36,fore:-22,head:-6});gran.pose({head:-3})}),
+ {at:'',dark:0,lines:[N('ยายกับหลานอยู่บ้านริมทะเล','Yaai gàb lǎan yùu bâan rim tá-lee','Grandma and her grandchild are at their house by the sea.'),
+   L('Child','ยาย เสียงอะไร','Yaai, sǐang à-rai','Grandma, what’s that noise?',()=>{child.pose({upper:-36,fore:-22,head:-6});gran.pose({head:-3})}),
    L('Grandma','ฟังนะ ยายจะเล่า','Fang ná, yaai jà lâo','Listen. I’ll tell you.',()=>{child.pose({head:4});gran.pose({upper:14,fore:68,head:5})})]},
- {at:'side',dark:0,lines:[L('','เมขลาเต้นรำบนเมฆ','Mêek-kà-lǎa dtên-ram bon mêek','Mekhala dances on the clouds.'),
+ {at:'side',dark:0,lines:[N('นี่คือเมขลา นางฟ้าแห่งทะเล','Nêe kue Mêek-kà-lǎa, naang-fáa hàeng tá-lee','This is Mekhala, goddess of the sea.'),
+   N('เมขลามีลูกแก้ววิเศษ','Mêek-kà-lǎa mii lûug-gâew wí-sèed','Mekhala has a magic crystal.',()=>mek.pose(MEK_POSES[1])),
+   N('เมขลาเต้นรำบนเมฆ','Mêek-kà-lǎa dtên-ram bon mêek','She dances on the clouds.'),
    L('Mekhala','ลูกแก้วของฉันสวยไหม','Lûug-gâew kǒhng chǎn sǔai mái','Is my crystal pretty?',()=>mek.pose(MEK_POSES[1]))]},
- {at:'mid',dark:.18,lines:[L('','ยักษ์รามสูรเห็นลูกแก้ว','Yág Raam-má-sǔun hěn lûug-gâew','The giant Ramasun sees the crystal.',()=>{ram.pose({head:-8});mek.pose(MEK_POSES[2])}),
-   L('Ramasun','สวยจัง ฉันอยากได้','Sǔai jang. Chǎn yàag dâai','So pretty! I want it.',()=>ram.pose({head:8,upperA:35,foreA:10}))]},
- {at:'mid',dark:.28,lines:[L('Ramasun','ให้ฉันได้ไหม','Hâi chǎn dâai mái','Will you give it to me?',()=>{ram.pose({head:6,upperA:28,foreA:-10,torso:-6});mek.pose({})}),
-   L('Mekhala','ไม่ให้ นี่ของฉัน','Mâi hâi. Nêe kǒhng chǎn','No. It’s mine.',()=>{mek.pose({head:12,torso:-7,upperB:26,foreB:-40,upperA:-18});ram.pose({head:-5})})]},
- {at:'mid',dark:.4,lines:[L('Ramasun','รอด้วย','Roh dûai','Wait for me!'),L('Mekhala','จับฉันสิ','Jàb chǎn sì','Catch me!')]},
- {at:'mid',dark:.48,lines:[L('Mekhala','ดูสิ สว่างไหม','Duu sì. Sà-wàang mái','Look! Is it bright?',()=>{mek.pose({upperB:-22,foreB:-8,head:-6});ram.pose({head:-6});strike(1.1)}),
-   L('Ramasun','โอ๊ย ฉันมองไม่เห็น','Óhi, chǎn mohng mâi hěn','Ow! I can’t see.',()=>ram.pose({upperA:55,foreA:100,head:14,torso:10,upperB:25})),
-   L('Grandma','นั่นคือฟ้าแลบ','Nân kue fáa-lâeb','That’s lightning.',()=>strike(.9))]},
- {at:'mid',dark:.55,lines:[L('','รามสูรขว้างขวาน','Raam-má-sǔun kwâang kwǎan','Ramasun throws his axe.',()=>throwAxe()),
-   L('Child','ดังมาก','Dang mâag','So loud!',()=>throwAxe()),L('Grandma','นั่นคือฟ้าร้อง','Nân kue fáa-róhng','That’s thunder.',()=>thunder(1,2.6))]},
- {at:'mid',dark:.45,rain:1,lines:[L('','ฝนตกแล้ว','Fǒn dtòg láew','Now it’s raining.',()=>{man.pose({head:10});woman.pose({head:12})}),
-   L('','ชาวนาดีใจ','Chaao-naa dii-jai','The farmers are happy.',()=>{man.pose({arm:118,head:8});woman.pose({arm:100,head:6})})]},
- {at:'mid',dark:.22,rain:.35,lines:[L('Ramasun','ครั้งหน้าฉันจะจับได้','Kráng nâa chǎn jà jàb dâai','Next time I’ll catch you.',()=>{ram.pose({head:10,upperA:30,foreA:20});mek.pose({})}),
+ {at:'mid',dark:.18,lines:[N('นี่คือรามสูร ยักษ์ที่มีขวาน','Nêe kue Raam-má-sǔun, yág tîi mii kwǎan','This is Ramasun, a giant with an axe.',()=>{ram.pose({head:-6});mek.pose(MEK_POSES[2])}),
+   N('รามสูรเห็นลูกแก้ว','Raam-má-sǔun hěn lûug-gâew','Ramasun sees the crystal.',()=>ram.pose({head:-10,torso:-4})),
+   L('Ramasun','สวยจัง ฉันอยากได้','Sǔai jang. Chǎn yàag dâai','So pretty! I want it.',()=>ram.pose({head:8,upperA:-14,upperB:-40}))]},
+ {at:'mid',dark:.28,lines:[L('Ramasun','ให้ฉันได้ไหม','Hâi chǎn dâai mái','Will you give it to me?',()=>{ram.pose({head:6,torso:-6,upperB:25,foreB:30});mek.pose({})}),
+   L('Mekhala','ไม่ให้ นี่ของฉัน','Mâi hâi. Nêe kǒhng chǎn','No. It’s mine.',()=>{mek.pose({head:12,torso:-7,upperB:26,foreB:-40,upperA:-18});ram.pose({head:-5})}),
+   N('รามสูรโกรธมาก','Raam-má-sǔun gròod mâag','Ramasun is very angry.',()=>ram.pose({head:14,torso:-10,upperA:18,foreA:14,upperB:-30}))]},
+ {at:'mid',dark:.4,lines:[N('เมขลาหนี รามสูรวิ่งตาม','Mêek-kà-lǎa nǐi. Raam-má-sǔun wîng dtaam','Mekhala flies away. Ramasun runs after her.'),
+   L('Ramasun','รอด้วย','Roh dûai','Wait for me!'),L('Mekhala','จับฉันสิ','Jàb chǎn sì','Catch me!')]},
+ {at:'mid',dark:.48,lines:[N('เมขลายกลูกแก้วขึ้น','Mêek-kà-lǎa yóg lûug-gâew kûen','Mekhala lifts the crystal up.',()=>{mek.pose({upperB:-22,foreB:-8,head:-6});ram.pose({head:-6})}),
+   L('Mekhala','ดูสิ สว่างไหม','Duu sì. Sà-wàang mái','Look! Is it bright?',()=>{mek.pose({upperB:-22,foreB:-8,head:-6});strike(1.1)}),
+   L('Ramasun','โอ๊ย ฉันมองไม่เห็น','Óhi, chǎn mohng mâi hěn','Ow! I can’t see.',()=>ram.pose({upperB:-100,foreB:-105,head:14,torso:10})),
+   L('Grandma','แสงของลูกแก้วคือฟ้าแลบ','Sǎeng kǒhng lûug-gâew kue fáa-lâeb','The light from the crystal is lightning.',()=>strike(.9))]},
+ {at:'mid',dark:.55,lines:[N('รามสูรขว้างขวาน','Raam-má-sǔun kwâang kwǎan','Ramasun throws his axe.',()=>throwAxe()),
+   N('ขวานไม่โดนเมขลา','Kwǎan mâi dohn Mêek-kà-lǎa','The axe misses Mekhala.',()=>throwAxe()),
+   N('ขวานบินกลับมาหารามสูร','Kwǎan bin glàb maa hǎa Raam-má-sǔun','The axe flies back to Ramasun.',()=>throwAxe()),
+   L('Child','ดังมาก','Dang mâag','So loud!',()=>throwAxe()),
+   L('Grandma','เสียงขวานคือฟ้าร้อง','Sǐang kwǎan kue fáa-róhng','The sound of the axe is thunder.',()=>thunder(1,2.6))]},
+ {at:'mid',dark:.45,rain:1,lines:[N('ฟ้าแลบและฟ้าร้องพาฝนมา','Fáa-lâeb láe fáa-róhng paa fǒn maa','Lightning and thunder bring the rain.',()=>{man.pose({head:-6});woman.pose({head:-6})}),
+   N('ชาวนาต้องการฝนเพื่อปลูกข้าว','Chaao-naa dtôhng-gaan fǒn pûea bplùug kâao','Farmers need rain to grow rice.',()=>{man.pose({head:10});woman.pose({head:12})}),
+   N('ชาวนาดีใจ','Chaao-naa dii-jai','The farmers are happy.',()=>{man.pose({arm:125,head:8});woman.pose({arm:105,head:6})})]},
+ {at:'mid',dark:.14,lines:[N('ฝนหยุดแล้ว รามสูรยังไม่ได้ลูกแก้ว','Fǒn yùd láew. Raam-má-sǔun yang mâi dâai lûug-gâew','The rain stops. Ramasun still hasn’t got the crystal.',()=>{ram.pose({head:12});mek.pose({})}),
+   L('Ramasun','ครั้งหน้าฉันจะจับได้','Kráng nâa chǎn jà jàb dâai','Next time I’ll catch you.',()=>ram.pose({head:8,upperA:-20,torso:-4})),
    L('Mekhala','ลองดูสิ','Lohng duu sì','Just try!',()=>{mek.pose(MEK_POSES[3]);ram.pose({head:-6})})]},
  {at:'',dark:0,lines:[L('Child','พรุ่งนี้มาอีกไหม','Prûng-née maa ìig mái','Will they come again tomorrow?',()=>{child.pose({upper:-36,fore:-22,head:-8});gran.pose({head:-3})}),
    L('Grandma','ฝนมา เขาก็มา','Fǒn maa, káo gôh maa','When the rain comes, they come.',()=>{child.pose({head:4});gran.pose({upper:14,fore:68,head:6})})]}];
 PAGES.forEach((p,i)=>p.cam=i*STEP);
 let thrown=-1;
 function strike(a){if(!still){flash=a;lastFlash=T}thunder(.9,2.2)}
-function throwAxe(){thrown=T;ram.pose({upperB:28,foreB:30,torso:8});setTimeout(()=>{if(page===6)ram.pose({upperB:-80,foreB:-45,torso:-10,upperA:-25})},still?0:600);thunder(1,2.6)}
+const FLIGHT=2.1,WIND=.6;
+function throwAxe(){thrown=T;ram.pose({upperA:24,foreA:18,torso:8});setTimeout(()=>{if(page===6)ram.pose({upperA:-42,foreA:-20,torso:-8,upperB:30})},still?0:WIND*1000-150);
+ setTimeout(()=>{if(page===6&&T-thrown>=WIND+FLIGHT-.2)ram.pose({upperA:-6})},still?0:(WIND+FLIGHT)*1000);thunder(1,2.6)}
+/* 0 to 1 while the axe is in the air, otherwise -1 */
+const flight=()=>{if(thrown<0||page!==6)return -1;if(still)return .5;const u=(T-thrown-WIND)/FLIGHT;return u>=0&&u<1?u:-1}
 
 /* ---------- sound: thunder made in code ---------- */
 let AC,muted=false;
@@ -141,14 +157,14 @@ const bell=(t,a,b,c,d)=>t<a||t>d?0:t<b?(t-a)/(b-a):t<c?1:1-(t-c)/(d-c);   // fad
 function words(){const l=PAGES[page].lines[line];$('words').hidden=mode!=='book'||!!walk;$('words').className=PAGES[page].at;
  $('who').textContent=l.who;$('th').textContent=l.th;$('rom').textContent=l.rom;$('en').textContent=l.en;
  $('back').hidden=mode!=='book'||!!walk||(!page&&!line);$('next').hidden=mode!=='book'||!!walk;
- const end=page===PAGES.length-1&&line===PAGES[page].lines.length-1;$('next').textContent=end?'Start again':'Next ▸'}
+ const end=page===PAGES.length-1&&line===PAGES[page].lines.length-1;$('next').textContent=end?'The end ▸':'Next ▸'}
 function speak(){const l=PAGES[page].lines[line];(l.act||(()=>{}))();rainSound(mode==='book'?PAGES[page].rain||0:0);words()}
 function go(to){const dir=Math.sign(to.page-page);page=to.page;line=to.line;
  if(dir)calm();if(dir&&!still){walk={from:cam,to:PAGES[page].cam,t:0};words();rainSound(PAGES[page].rain||0)}else{cam=PAGES[page].cam;speak()}}
 function next(){if(mode!=='book'||walk)return;const p=PAGES[page];
- if(line<p.lines.length-1)go({page,line:line+1});else if(page<PAGES.length-1){thunder(.5,1.8);go({page:page+1,line:0})}else begin()}
+ if(line<p.lines.length-1)go({page,line:line+1});else if(page<PAGES.length-1){thunder(.5,1.8);go({page:page+1,line:0})}else{mode='end';rainSound(0);words();$('end').hidden=false}}
 function back(){if(mode!=='book'||walk)return;if(line)go({page,line:line-1});else if(page)go({page:page-1,line:PAGES[page-1].lines.length-1})}
-function begin(){mode='title';title=still?6.9:0;page=line=0;cam=0;walk=null;heard={};calm();rainSound(0);thrown=-1;dance=0;danceT=0;words();$('start').hidden=true}
+function begin(){$('end').hidden=true;mode='title';title=still?6.9:0;page=line=0;cam=0;walk=null;heard={};calm();rainSound(0);thrown=-1;dance=0;danceT=0;words();$('start').hidden=true}
 function enter(){mode='book';veil=still?0:1;speak()}
 
 /* ---------- the title card: a dark toy theatre ---------- */
@@ -218,9 +234,13 @@ let camX=0,bobY=0,stopX=0;
 function actor(pu,x,y,sc,{flip=false,hide}={}){put(pu,stopX+x-camX,y+bobY,sc,flip,pu===ram?RAM_FEET:MEK_FEET);
  const order=pu.order;if(hide)pu.order=order.filter(o=>o[0]!==hide);pu.draw();pu.order=order}
 function onCloud(pu,x,feet,sc,o){actor(pu,x,feet,sc,o);layer(1);X.translate(0,bobY);cloud(PAGES[o.i].cam+x,feet+62*sc/.6,2*sc)}
-function moon(x,y,r){X.save();X.shadowColor='rgba(41,37,30,.4)';X.shadowBlur=16*V.s;X.shadowOffsetX=8*V.s;X.shadowOffsetY=10*V.s;X.beginPath();X.arc(x,y,r,0,7);X.fillStyle='#b69a5e';X.fill();
- X.shadowBlur=5*V.s;X.shadowOffsetX=X.shadowOffsetY=3*V.s;X.beginPath();X.arc(x,y,r*.8,0,7);X.fillStyle='#d9bd74';X.fill();X.restore()}
-function flyingAxe(x,y,turn,h){const n='r_axe',i=img[n],w=h*i.width/i.height;X.save();X.translate(x,y);X.rotate(turn);X.shadowColor='rgba(41,37,30,.45)';X.shadowBlur=8*V.s;X.shadowOffsetX=8*V.s;X.shadowOffsetY=10*V.s;X.drawImage(i,-w/2,-h/2,w,h);X.restore()}
+function moon(x,y,r){const b=still?1:1+.05*Math.sin(T*1.4);
+ X.save();X.globalCompositeOperation='screen';const g=X.createRadialGradient(x,y,r*.6,x,y,r*3.4*b);g.addColorStop(0,'rgba(255,240,190,.75)');g.addColorStop(.35,'rgba(255,232,170,.3)');g.addColorStop(1,'rgba(255,232,170,0)');X.fillStyle=g;X.fillRect(x-r*4,y-r*4,r*8,r*8);X.restore();
+ const ring=(rr,n,fill,turn)=>{X.save();X.shadowColor='rgba(41,37,30,.35)';X.shadowBlur=8*V.s;X.shadowOffsetX=4*V.s;X.shadowOffsetY=6*V.s;X.beginPath();for(let i=0;i<=n*2;i++){const a=turn+i*Math.PI/n,q=i%2?rr*.86:rr;X[i?'lineTo':'moveTo'](x+q*Math.cos(a),y+q*Math.sin(a))}X.fillStyle=fill;X.fill();X.restore()};
+ ring(r*1.55*b,20,'rgba(214,190,128,.85)',still?0:T*.06);ring(r*1.25,16,'#e9d9a4',still?0:-T*.08);
+ X.save();X.shadowColor='rgba(41,37,30,.35)';X.shadowBlur=6*V.s;X.shadowOffsetX=X.shadowOffsetY=4*V.s;X.beginPath();X.arc(x,y,r,0,7);X.fillStyle='#fbf0c4';X.fill();X.shadowColor='transparent';
+ X.fillStyle='rgba(182,154,94,.32)';for(const [dx,dy,rr] of [[-.34,-.2,.22],[.24,.16,.3],[.14,-.44,.12],[-.22,.42,.14]]){X.beginPath();X.arc(x+dx*r,y+dy*r,rr*r,0,7);X.fill()}X.restore()}
+function flyingAxe(x,y,turn,h){ /* turned about the grip, so it leaves the hand and lands in it without a jump */const n='r_axe',i=img[n],w=h*i.width/i.height;X.save();X.translate(x,y);X.rotate(turn);X.shadowColor='rgba(41,37,30,.45)';X.shadowBlur=8*V.s;X.shadowOffsetX=8*V.s;X.shadowOffsetY=10*V.s;const g=onSheet(n,1697,500);X.drawImage(i,-g[0]*w/i.width,-g[1]*h/i.height,w,h);X.restore()}
 const bank=(x0)=>{layer(1);X.translate(x0,bobY);X.scale(W/1220,1);ground(true)};
 function village(x0,slope){layer(1);X.translate(x0,bobY);prop('banana',-30,710,400,still?0:Math.sin(T*.7)*.012);prop('bamboo',430,700,350,still?0:Math.sin(T*.9+1)*.014);prop('house',60,722,440);
   prop('palm',1010,760,470,still?0:Math.sin(T*.6)*.018);ground(slope);prop('jar',65,800,120);prop('shrub',1040,800,105);
@@ -231,19 +251,21 @@ const STOPS=[
  (x0)=>village(x0),
  (x0,i)=>{const mx=W*.58,y=425+float(0);layer(1);cloud(x0+mx-470,190,.7);cloud(x0+mx+420,380,.9);onCloud(mek,mx,y+(MEK_FEET-640)*.6,.6,{i})},
  (x0,i)=>{layer(1);cloud(x0+W*.5,300,.6);onCloud(mek,W*.13,660+float(0),.42,{i});
-   actor(ram,W*.83,1150+float(2)*.5,.6);layer(1);X.translate(0,bobY);cloud(x0+W*.81,865,2.4);cloud(x0+W*.95,900,1.8)},
- (x0,i)=>{layer(1);moon(x0+W*.5,420,105);onCloud(mek,W*.17,700+float(0),.48,{i});onCloud(ram,W*.82,790+float(2),.46,{i})},
+   actor(ram,W*.82,990+float(2)*.5,.55);layer(1);X.translate(0,bobY);cloud(x0+W*.8,905,1.7);cloud(x0+W*.92,930,1.3)},
+ (x0,i)=>{layer(1);moon(x0+W*.29,350,74);onCloud(mek,W*.17,700+float(0),.48,{i});onCloud(ram,W*.82,790+float(2),.46,{i})},
  (x0,i)=>{layer(1);for(const [fx,y,s] of [[.08,800,1],[.5,840,.8],[.93,560,.7]])cloud(x0+W*fx,y,s);
    onCloud(ram,W*.17,780+float(2),.45,{i,flip:true});onCloud(mek,W*.8,700+float(0)*2,.44,{i})},
  (x0,i)=>{onCloud(mek,W*.16,710+float(0),.5,{i});onCloud(ram,W*.83,790+float(2),.46,{i})},
- (x0,i)=>{const t=thrown<0?-1:still?.62:(T-thrown-.65)/1.5,out=t>=0&&i===page;onCloud(ram,W*.16,785+float(2),.46,{i,flip:true,hide:out||i!==page?'axe':undefined});
-   onCloud(mek,W*.85,680+float(0),.42,{i});
-   if(out){const u=still?.62:t%1.6;if(u<1.25){layer(1);flyingAxe(x0+W*(.24+.76*u),500-170*Math.sin(Math.PI*u*.8),still?.7:u*13,270)}}},
+ (x0,i)=>{const u=i===page?flight():-1;onCloud(ram,W*.16,785+float(2),.46,{i,flip:true,hide:u>=0?'axe':undefined});
+   onCloud(mek,W*.85,690+float(0),.42,{i});
+   if(u>=0){const h=ram.point('axe',...onSheet('r_axe',1697,500)),hx=h.x+cam,hy=h.y,
+       tx=x0+W*.9,ty=250,k=Math.sin(Math.PI*u),size=img.r_axe.height*.78*.46;
+     layer(1);flyingAxe(hx+(tx-hx)*k,hy+(ty-hy)*k-150*Math.sin(2*Math.PI*u),-.2+u*Math.PI*8*1,size)}},
  (x0,i)=>{actor(mek,W*.88,390+float(0),.26,{});layer(1);cloud(x0+W*.88,405,.6);bank(x0);layer(1);X.translate(x0,bobY);
    for(const [x,y,h] of [[40,790,190],[230,760,150],[420,800,210],[960,770,160],[1120,830,220],[1330,900,200],[1500,880,240]])prop(h>170?'riceTall':'riceShort',x,y,h,still?0:Math.sin(T*1.4+x)*.03);
    for(const p of [man,woman]){p.base=new DOMMatrix().translate(x0-camX,bobY);p.draw()}
    layer(1);X.translate(x0,bobY);for(const [x,h] of [[-30,130],[300,120],[610,105],[900,140],[1180,120]])prop('riceShort',x,930,h,still?0:Math.sin(T*1.6+x)*.03)},
- (x0,i)=>{onCloud(mek,W*.14,600+float(0),.4,{i});layer(1);X.translate(x0+W-1350,bobY);prop('rockTall',1240,800,330);ground(true);prop('shrub',560,790,110);prop('rockSmall',1180,860,120);actor(ram,W*.83,825,.44);layer(1);X.translate(x0,bobY);prop('riceShort',W*.5,930,130)},
+ (x0,i)=>{onCloud(mek,W*.14,600+float(0),.4,{i});layer(1);X.translate(x0+W-1350,bobY);ground(true);prop('rockTall',330,790,300);prop('rockSmall',520,815,120);prop('shrub',760,795,110);actor(ram,W*.83,825,.44);layer(1);X.translate(x0,bobY);prop('riceShort',W*.5,930,130)},
  (x0)=>village(x0,true)];
 function weather(){ /* the storm darkens the wall as the chase goes on */
  const f=Math.max(0,Math.min(PAGES.length-1,cam/STEP)),i=Math.floor(f),j=Math.min(PAGES.length-1,i+1),mix=k=>(PAGES[i][k]||0)*(1-(f-i))+(PAGES[j][k]||0)*(f-i);
@@ -279,8 +301,8 @@ function tick(dt){T+=dt;flash=Math.max(0,flash-dt*1.6);veil=Math.max(0,veil-dt*1
  if(mode==='book'&&!still&&!drag&&!walk){danceT+=dt;
   if((page===1||page===2)&&danceT>2.1){danceT=0;dance=(dance+1)%MEK_POSES.length;mek.pose(MEK_POSES[dance])}
   if(page===4&&danceT>.55){danceT=0;dance^=1;mek.pose(dance?{thighA:-34,shinA:28,thighB:26,shinB:12,torso:7,upperA:30,foreA:10}:{thighA:24,shinA:8,thighB:-30,shinB:30,torso:4,upperA:-15,upperB:-12});
-    ram.pose(dance?{thighA:34,shinA:-12,thighB:-28,shinB:-25,torso:-9,upperA:35,upperB:-14}:{thighA:-24,shinA:-22,thighB:30,shinB:-10,torso:-6,upperA:-10,upperB:8})}}}
-function draw(){if(mode==='title')drawTitle(title);else if(mode==='book')drawWall();else{X.setTransform(1,0,0,1,0,0);X.fillStyle='#0d0a08';X.fillRect(0,0,cv.width,cv.height)}}
+    ram.pose(dance?{thighA:34,shinA:-12,thighB:-28,shinB:-25,torso:-9,upperA:-16,upperB:-24}:{thighA:-24,shinA:-22,thighB:30,shinB:-10,torso:-6,upperA:8,upperB:22})}}}
+function draw(){if(mode==='title')drawTitle(title);else if(mode==='book'||mode==='end')drawWall();else{X.setTransform(1,0,0,1,0,0);X.fillStyle='#0d0a08';X.fillRect(0,0,cv.width,cv.height)}}
 
 /* ---------- touch: flick a piece on its pin, or tap elsewhere to go on ---------- */
 const world=e=>{const d=cv.width/cv.getBoundingClientRect().width;return [(e.clientX*d-V.x)/V.s,(e.clientY*d-V.y)/V.s]};
@@ -299,6 +321,7 @@ cv.addEventListener('pointerup',e=>{if(drag){if(performance.now()-drag.t>90)drag
 cv.addEventListener('pointercancel',()=>{drag=null;down=null});
 $('next').onclick=next;$('back').onclick=back;
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'Sound off':'Sound on';$('mute').setAttribute('aria-pressed',muted);if(AC)muted?AC.suspend():AC.resume()};
+$('again').onclick=$('tales').onclick=()=>begin();
 $('start').onclick=()=>{try{AC=AC||new AudioContext();AC.resume()}catch(e){}begin()};
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')back()});
 
@@ -308,7 +331,7 @@ Promise.all([...Object.entries(ART).map(([n,a])=>load(n,a.src)),...Object.entrie
  gran=seated('gran',870,545,.56,{neck:[238,40],seat:[251,68],headPin:[142,305],sh:[335,95],arm:[85,40],elbow:[118,190],r:42,
   collar:[[-20,60],[205,48],[228,66],[255,76],[278,52],[295,38],[420,30],[420,460],[-20,460]]});
  mek=mekhala();ram=ramasun();
- man=farmer('man',560,610,.8,[1005,115],[470,505],[1070,170],[1580,165],112,1540);woman=farmer('woman',900,640,.8,[1008,745],[465,1135],[1072,795],[1590,785],740,1550);
+ man=farmer('man',600,600,1,[1005,115],[470,505],[1070,170],[1580,165],112,1540);woman=farmer('woman',900,630,1,[1008,745],[465,1135],[1072,795],[1590,785],740,1550);
  size();addEventListener('resize',size);
  let last=performance.now();const loop=now=>{tick(Math.min(.033,(now-last)/1000));last=now;draw();requestAnimationFrame(loop)};requestAnimationFrame(loop);window.ready=true});
 /* for screenshots */
