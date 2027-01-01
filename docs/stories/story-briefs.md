@@ -14,7 +14,7 @@ styles (suggested, not owner-mandated; owner said style varies per story):
   MURAL: Thai temple mural + Hem Vejakorn; gold leaf, flat oblique perspective, sinthao zigzag scene wipe, framing arch.
   PUPPET: nang yai / Reiniger; lacy black silhouettes on glowing wash.
   NATURE: Cartoon Saloon + Gris; kranok flame patterns in cloud/water/canopy, colour returning.
-writing_rules: everyday spoken Thai; short lines; one speaker per line, and record who says it (docs/storybook-in-the-app.md); every line must be speakable aloud; new Thai needs native-speaker check. Romanisation must follow SPELLING in game/words.js. See CONTRIBUTING.md (avoid alcohol, politics, real monarchy, sexual content).
+writing_rules: everyday spoken Thai; short lines; one speaker per line, and record who says it (docs/stories/storybook-in-the-app.md); every line must be speakable aloud; new Thai needs native-speaker check. Romanisation must follow SPELLING in game/words.js. See CONTRIBUTING.md (avoid alcohol, politics, real monarchy, sexual content).
 citation_status: entries marked (read) were opened and read; see OPEN_ITEMS for the rest.
 provenance values: NEW (invented for this app) | TRAD (retelling; see SRC).
 

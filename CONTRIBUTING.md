@@ -22,7 +22,7 @@ Run `./build.sh` after every change. Never edit `game/app.js`, `game/style.css` 
 Rules:
 - Saved progress only grows. Never rename or delete saved keys. The one exception is a player who chooses Delete my data. A new key must begin with `naa-dee-`, so that it goes too.
 - Ask the AI only through `sample`, never another way: `src/01a-services.js` makes sure the player has agreed first. Put `flagBtn(what, text)` beside anything it wrote, so that it can be reported.
-- If something new is saved, sent or recorded, change the privacy policy (`src/74b-privacy.js`) and `docs/store-privacy-answers.md` in the same commit. If it's sent to the AI, add one to `AI_TERMS` in `src/74-safety.js` too.
+- If something new is saved, sent or recorded, change the privacy policy (`src/74b-privacy.js`) and `docs/app-store/store-privacy-answers.md` in the same commit. If it's sent to the AI, add one to `AI_TERMS` in `src/74-safety.js` too.
 - Words that name Claude, the browser or this page need words for the app version as well: `wd('here','in the app')`. `node tests/safety.js app menu` finds the ones you missed.
 - Every screen works at 390 and 1100 px wide, light and dark, by tap and by keyboard, and with no sound (show the line if `silent()`).
 - Show Thai script only where reading is the point. Romanised Thai is the default.
@@ -49,7 +49,7 @@ Write `tests/<name>.js` with `tests/lib.js`, covering phone and laptop: opening,
 
 ## Finishing
 
-If the change adds, removes or alters anything that teaches or practises grammar (a Grammar Quest, a sentence pattern, a small-word question, a lesson or a side quest), check `docs/grammar-checklist.md` and update it in the same commit: the marks, where each point is taught, the “Planned” column, the totals and the date. Follow the rules at the top of that file. If nothing in it needs to change, say so in your report.
+If the change adds, removes or alters anything that teaches or practises grammar (a Grammar Quest, a sentence pattern, a small-word question, a lesson or a side quest), check `docs/learning/grammar-checklist.md` and update it in the same commit: the marks, where each point is taught, the “Planned” column, the totals and the date. Follow the rules at the top of that file. If nothing in it needs to change, say so in your report.
 
 Commit on your branch with a clear message ending with the two attribution lines in `.gitmessage`. Don't push, don't touch other branches, don't publish anything. Report briefly: files changed, how it works, test results, doubts about the Thai.
 

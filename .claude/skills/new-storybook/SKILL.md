@@ -9,12 +9,12 @@ The standard to match is story 1A2, "Little buffalo looks for Mum" (`trials/stor
 
 ## Read first
 
-1. `docs/story-briefs.md`: the story and the writing rules. Its META section binds.
-2. `docs/story-register.md`: the styles, transitions and devices already used.
+1. `docs/stories/story-briefs.md`: the story and the writing rules. Its META section binds.
+2. `docs/stories/story-register.md`: the styles, transitions and devices already used.
 3. `story-assets/README.md`: the shared picture library and its rules.
 4. [lessons.md](lessons.md): what has worked and what has failed with this owner and these tools.
 5. [pictures.md](pictures.md) before making any picture; [motion.md](motion.md) and [wonder.md](wonder.md) before writing any animation.
-6. `docs/storybook-in-the-app.md` when the story is going into the game: who is speaking, the warm-up and where each part lives.
+6. `docs/stories/storybook-in-the-app.md` when the story is going into the game: who is speaking, the warm-up and where each part lives.
 7. The art document, fresh each time because the owner keeps improving it: https://claude.ai/artifact/Hw1ENWq9jAJUhJ3TCd7599 (ask for the link if it will not open).
 
 ## Talking to the owner
@@ -32,7 +32,7 @@ A swap or a new reuse made later, to fix something, needs declaring too.
 
 ## Stages
 
-Asked only for a transition or animation demo? These stages do not apply: see the top of [wonder.md](wonder.md), and `docs/making-demos.md` for where every file is.
+Asked only for a transition or animation demo? These stages do not apply: see the top of [wonder.md](wonder.md), and `docs/guides/making-demos.md` for where every file is.
 
 Each stage ends with the owner's yes before the next starts. Small, visible steps are what worked.
 
@@ -45,9 +45,9 @@ Each stage ends with the owner's yes before the next starts. Small, visible step
 7. **The book.** Generate the rest, check each on a contact sheet, build all pages and transitions.
 8. **Check.** Screenshot every page and the middle of every transition, at 844×390. Look at them all.
 9. **Deliver.** A private artifact, the cost, what to judge, what is untested.
-10. **Record.** Add new reusable pictures to the library (`assets.py add`), note reuses (`assets.py used`), run `assets.py check`. Update `docs/story-register.md`, add to lessons.md whatever surprised you, commit and push.
+10. **Record.** Add new reusable pictures to the library (`assets.py add`), note reuses (`assets.py used`), run `assets.py check`. Update `docs/stories/story-register.md`, add to lessons.md whatever surprised you, commit and push.
 
-If stories ever change what the game itself teaches, update `docs/grammar-checklist.md` (see CLAUDE.md).
+If stories ever change what the game itself teaches, update `docs/learning/grammar-checklist.md` (see CLAUDE.md).
 
 ## Code to start from (`trials/storybook/`)
 

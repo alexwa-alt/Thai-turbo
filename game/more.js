@@ -8735,7 +8735,7 @@ dee-dee|ดีๆ|well; carefully
 nám-bplào|น้ำเปล่า|plain water
 máng|มั้ง|(I’m guessing: “probably”)
 làe|แหละ|(“that very one”)`);
-// The Tales tab (src/76 to 78): read-aloud storybooks. Ids, levels and titles come from docs/story-briefs.md.
+// The Tales tab (src/76 to 78): read-aloud storybooks. Ids, levels and titles come from docs/stories/story-briefs.md.
 // MORE.tales.shelf: [id, speaking level, title, who it's for (c children, a adults), topics for the filter (TL_TOPICS in src/76)]. A story with a book in MORE.tales.books can be opened; the others are shown as coming soon.
 // A book's line: [Thai, romanised, English, its Thai words in order, split by spaces]. There is one Thai word for each romanised word, so each can be shown in script on its own.
 // The Thai is NOT checked: each line carries the "Not checked yet" mark until it is in data/checked.js.
@@ -8835,7 +8835,7 @@ MORE.tales.books['1A2'].warm={hook:'A little buffalo wakes up and can’t find M
   ['meet','hěn'],['meet','mái'],['recall','hěn'],['recall','mâe'],['recall','mái'],
   ['build','เห็นแม่ไหม','Hěn mâe mái','Have you seen Mum?','hěn mâe mái']]};
 
-// Who says each line, so that the book can show it with a face beside the words (docs/storybook-in-the-app.md).
+// Who says each line, so that the book can show it with a face beside the words (docs/stories/storybook-in-the-app.md).
 // cast: [name, colour (dark enough to read on the page), the book's picture the face is cut from, then where the face is in it: centre across, centre down
 // and half its width, each as a share of the picture]. No picture: a "?" face, for a voice the reader mustn't know yet.
 // who: a list for each page with one entry a line. '' is the narrator, shown in plain ink with no face.
