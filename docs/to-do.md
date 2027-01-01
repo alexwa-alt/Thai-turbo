@@ -77,7 +77,7 @@ Nine are in the game. The numbers are places in the teaching order.
 | 21 | The One in the Hat | say which one you mean |
 | 22 | The Taste Test (new idea) | say if things are the same |
 
-- **Already there:** research and draft Thai for all 13, in the Claude document “Bai Nai: research for the next 13 grammar quests”. It was written before the new lesson style, so it needs updating first.
+- **Already there:** research and draft Thai for all 13, in [grammar-quests-research.md](learning/grammar-quests-research.md). It was written before the new lesson style, so it needs updating first.
 - **To decide:**
   - Do you like the four new story ideas?
   - Which come first? The suggestion is 4, 7, 10 and 11.
@@ -98,7 +98,7 @@ After the main story, you spend your savings on opening a farm, a café or a gif
 
 A cat or a dog lives in your condo, and you talk to it in short, everyday Thai.
 
-- **Already there:** both are painted in four moods (`art/pets.js`), and short lines are drafted in the Claude document “Bai Nai: a cat or a dog”. Nothing is in the game. The cat that now wanders through some scenes is only scenery.
+- **Already there:** both are painted in four moods (`art/pets.js`), and short lines are drafted in [pet-cat-or-dog.md](features/pet-cat-or-dog.md). Nothing is in the game. The cat that now wanders through some scenes is only scenery.
 - **To decide:**
   - Are you happy with the pictures?
   - Should it ever be sad if you stay away? The suggestion is no.
