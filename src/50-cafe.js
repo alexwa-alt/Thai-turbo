@@ -6,7 +6,7 @@ let cafeHere=false;
 // The last episode you have opened: 0 before the story starts. The shop, its words and its pictures follow it.
 const cafeAt=()=>{const p=S.st.cafe;return !p?0:Math.min(CAFE.eps.length-1,p.s<0?Math.max(0,p.e-1):p.e)}, cafeOpen=()=>cafeAt()>=4;
 const later=w=>w.place==='newcafe'&&!known(w.id)&&CAFE_IDS.indexOf(w.id)>=12*(cafeAt()+1); // a word that belongs to an episode still to come
-const cafeWords=s=>{if(s.in)return WORDS.filter(w=>w.place===s.in).slice(s.from,s.from+s.n).map(w=>w.id);const i=CAFE.eps.findIndex(e=>e.id===s.id)*12+s.h*6;return CAFE_IDS.slice(i,i+6)};
+const cafeWords=s=>{if(s.in)return WORDS.filter(w=>w.place===s.in).slice(s.from,s.from+s.n).map(w=>w.id);const i=CAFE.eps.findIndex(e=>e.id===s.id)*12+(s.h||0)*6;return CAFE_IDS.slice(i,i+(s.rest?12:6))};
 const serving=who=>SELLS[who]&&(PEOPLE[who].place!=='newcafe'||cafeAt()>={leng:1,wan:4,nuan:5}[who])&&SELLS[who]; // nobody at the café sells anything before their part in it
 const CAFE_ROWS=CAFE_ROOM.trim().split('\n').map(r=>r.split(',').map(x=>{const [id,a,b]=x.split(' ');return ['k_'+id,+a,+b]}));
 Object.defineProperty(PLACED,'newcafe',{enumerable:true,get:()=>({list:CAFE_ROWS[cafeAt()],who:CAFE_WHO[cafeAt()].split(' ').map((w,i)=>[w,i?688:800,i?508:504])})});
@@ -14,7 +14,7 @@ LOOKS.newcafe=()=>cafeOpen()?'cafeopen':'newcafe';
 
 // Each step: what it says, whether it is done, and what its button does. The story card, the list of steps and storyGo ask here.
 const STEPS={
- words:{text:s=>`Learn ${['four','five','six'][(s.n||6)-4]} words for ${s.of}`,done:s=>cafeWords(s).every(known),go:s=>{travel(stepAt(s));meet={q:cafeWords(s).filter(id=>!known(id)).map(word),i:0,p:s.in||'newcafe'};meetCard()}},
+ words:{text:s=>s.rest?`Meet the other words for ${s.of}`:`Learn ${['four','five','six'][(s.n||6)-4]} words for ${s.of}`,done:s=>cafeWords(s).every(known),go:s=>{travel(stepAt(s));meet={q:cafeWords(s).filter(id=>!known(id)).map(word),i:0,p:s.in||'newcafe'};meetCard()}},
  scene:{text:s=>s.with==='chai'?'Get through the first morning':`Decide what to say to ${PEOPLE[s.with].name}`,done:s=>!!keep('cafe.scene')[s.id],go:s=>sceneOpen(s.id)},
  read:{text:()=>`${reads('story')==='hear'?'Listen to':'Read'} the next page of Pêe Wǎan’s notebook`,done:s=>keep('read.done')[s.id]!==undefined,go:s=>{travel('newcafe');readOpen(s.id);if(reads('story')==='hear')playFrom(0)}}};
 const notePages=()=>{const p=S.st.cafe;if(!p)return 0;return p.e+(p.s>=0&&CAFE.eps[p.e]?.steps.findIndex(s=>s.t==='read')<=p.s?1:0)};

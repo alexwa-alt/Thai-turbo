@@ -26,3 +26,6 @@ mango
 shop
 soup
 truck
+c_keys
+c_beans
+c_permit

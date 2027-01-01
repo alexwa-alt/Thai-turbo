@@ -139,9 +139,9 @@ Object.assign(SELLS,{wan:['k_chaayen','k_gaafaedam','k_googoo'],nuan:['k_kukgii'
 
 // Conversations. What each character knows is in data/cafe.js.
 const CAFE_TALKS=[
- {id:'c_keys',who:'wan',title:'What have I done?',words:['k_laaohg','k_tun','k_tamleh','k_sanyaa','k_matjam','k_rok'],goal:'Find out why Pêe Wǎan left her job, and talk her through her first bad moment.'},
- {id:'c_beans',who:'leng',title:'A price for a neighbour',words:['k_mled','k_kom','k_briao','k_kaisong','k_dtohraakaa','k_jadsong'],goal:'Choose a coffee, get a better price for Pêe Wǎan, and arrange the delivery.'},
- {id:'c_permit',who:'suda',role:'Officer at the district office, on the phone',title:'Window three, by phone',words:['k_kamkoh','k_baianuyaad','k_tabianbaan','k_badbprachaachon','k_yuen','k_anumad'],goal:'Find out which documents Pêe Wǎan needs, how to hand them in and how long it takes.'},
+ {id:'c_keys',who:'wan',title:'What have I done?',words:['k_laaohg','k_tun','k_jaokohng','k_sanyaa','k_tamleh','k_fun'],goal:'Find out why Pêe Wǎan left her job, and talk her through her first bad moment.'},
+ {id:'c_beans',who:'leng',title:'A price for a neighbour',words:['k_dtuayaang','k_lukkaa','k_kom','k_briao','k_dtohraakaa','k_jadsong'],goal:'Choose a coffee, get a better price for Pêe Wǎan, and arrange the delivery.'},
+ {id:'c_permit',who:'suda',role:'Officer at the district office, on the phone',title:'Window three, by phone',words:['k_kamkoh','k_ehgasaan','k_yuen','k_dtiddtoh','k_jaonaatii','k_baianuyaad'],goal:'Find out which documents Pêe Wǎan needs, how to hand them in and how long it takes.'},
  {id:'c_sign',who:'eg',at:'newcafe',role:'Handyman, up a ladder with your sign',title:'Left a bit, right a bit',words:['k_dtiddtang','k_bandai','k_sawaan','k_dtabuu','k_iang','k_gwaang'],goal:'Get the sign up straight, without anyone falling off anything.'},
  {id:'c_menu',who:'bee',at:'newcafe',title:'Honest opinions only',words:['k_rotchaat','k_krueangdueem','k_kaidee','k_suut','k_chaayen','k_dtangraakaa'],goal:'Taste everything, be honest and kind at once, and agree what goes on the menu.'},
  {id:'c_cakes',who:'nuan',at:'newcafe',title:'A hundred and twenty',words:['k_jamnuan','k_yaangla','k_glohng','k_yokloek','k_lueaa','k_kruasohng'],goal:'Sort out the mix-up with Bpâa Nuan, and find homes for a hundred and twenty cakes.'},
@@ -155,7 +155,7 @@ const CAFE_TALKS=[
 ];
 for(const t of CAFE_TALKS){t.brief='';ROLES[t.id]={you:'',idea:''};TALKS.push(t);if(!t.free){t.story=1;STORY_TALKS.push(t)}}
 
-// Steps here can also be: words (six to learn, h: which half of the episode's), scene (choose what to say) and read (a chapter of the notebook).
+// Steps here can also be: words (six to learn, h: which half of the episode's. rest: whatever the lesson before it left out), scene (choose what to say) and read (a chapter of the notebook).
 STORIES.push({id:'cafe',title:'Wǎan Nói café',face:'wan',hook:'A new story',ask:'Pêe Wǎan has quit her job',tease:'Your neighbour is opening a café. She has the keys, a lot of dust and no idea what comes next. She does have you.',
  context:'The learner’s downstairs neighbour, Pêe Wǎan (พี่หวาน), has left her job in accounts and is opening a small café called Wǎan Nói (หวานน้อย, “less sweet”) at the end of their soi in Bangkok. The learner is helping. A shop dummy called Nîng (นิ่ง), left behind by the last shop, stands by the wall.',
  finale:{place:'newcafe',title:'One month open',go:'Join the party',again:'See the party again',cast:['leng','nuan','wan','dtay','bee','mug','suda'],
@@ -163,11 +163,11 @@ STORIES.push({id:'cafe',title:'Wǎan Nói café',face:'wan',hook:'A new story',a
  chapters:[
   {title:'The empty shop',wait:'The paint has to dry, and Pêe Wǎan has gone to her mother’s for a rest. She’ll knock when she’s back.',eps:[
    {id:'keys',who:'wan',title:'The keys',coins:60,so:'Pêe Wǎan left her job in accounts and rented an empty shop. Its last owner had left a shop dummy behind, and you named it Nîng.',
-    steps:[{t:'words',id:'keys',h:0,of:'the rent'},{t:'scene',id:'keys',with:'wan'},{t:'words',id:'keys',h:1,of:'the empty shop'},{t:'hunt',place:'newcafe',n:4,again:1},{t:'talk',id:'c_keys'},{t:'read',id:'c_keys'}]},
+    steps:[{t:'loop',id:'c_keys',part:'words',place:'newcafe'},{t:'loop',id:'c_keys',part:'join',place:'newcafe'},{t:'scene',id:'keys',with:'wan'},{t:'hunt',place:'newcafe',n:4,again:1},{t:'talk',id:'c_keys'},{t:'loop',id:'c_keys',part:'twist',place:'newcafe'},{t:'words',id:'keys',rest:1,of:'the empty shop'},{t:'read',id:'c_keys'}]},
    {id:'beans',who:'wan',title:'Twelve cups',coins:60,so:'Hia Léng, a coffee wholesaler, made you taste twelve coffees. Then his three sacks were delivered to your flat by mistake.',
-    steps:[{t:'words',id:'beans',h:0,of:'the coffee tasting'},{t:'scene',id:'beans',with:'leng'},{t:'words',id:'beans',h:1,of:'buying in bulk'},{t:'order',who:'leng',lv:1,n:2,again:1},{t:'talk',id:'c_beans'},{t:'read',id:'c_beans'}]},
+    steps:[{t:'loop',id:'c_beans',part:'words',place:'newcafe'},{t:'loop',id:'c_beans',part:'join',place:'newcafe'},{t:'scene',id:'beans',with:'leng'},{t:'order',who:'leng',lv:1,n:2,again:1},{t:'talk',id:'c_beans'},{t:'loop',id:'c_beans',part:'twist',place:'newcafe'},{t:'words',id:'beans',rest:1,of:'buying coffee'},{t:'read',id:'c_beans'}]},
    {id:'permit',who:'wan',title:'Form number seven',coins:70,so:'You rang the district office about the permit. On the form, Pêe Wǎan put down two members of staff, and the second one was the dummy.',
-    steps:[{t:'words',id:'permit',h:0,of:'the district office'},{t:'scene',id:'permit',with:'suda'},{t:'words',id:'permit',h:1,of:'the paperwork'},{t:'hunt',place:'newcafe',n:4,again:1},{t:'talk',id:'c_permit'},{t:'read',id:'c_permit'}]},
+    steps:[{t:'loop',id:'c_permit',part:'words',place:'newcafe'},{t:'loop',id:'c_permit',part:'join',place:'newcafe'},{t:'scene',id:'permit',with:'suda'},{t:'hunt',place:'newcafe',n:4,again:1},{t:'talk',id:'c_permit'},{t:'loop',id:'c_permit',part:'twist',place:'newcafe'},{t:'words',id:'permit',rest:1,of:'the paperwork'},{t:'read',id:'c_permit'}]},
    {id:'sign',who:'eg',at:'newcafe',title:'One letter too many',coins:70,so:'The sign for the café, Wǎan Nói, came back saying Wǎan Nòi, “rather sweet”. Châang Èg took one letter off, repainted the tone mark, and hung the letter on the toilet door.',
     steps:[{t:'words',id:'sign',h:0,of:'the new sign'},{t:'scene',id:'sign',with:'eg'},{t:'words',id:'sign',h:1,of:'putting it up'},{t:'hunt',place:'newcafe',n:5,again:1},{t:'talk',id:'c_sign'},{t:'read',id:'c_sign'}]}]},
   {title:'Getting ready',wait:'The permit takes three days. Pêe Wǎan is refreshing her messages.',eps:[
