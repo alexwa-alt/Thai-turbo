@@ -2,7 +2,7 @@
 
 Things we said we’d do and haven’t, as of 1 January 2027.
 
-This list comes from three long chats: the one that built most of the game, the one that built the Tales tab, and one about a phone app (the section on voices and packaging). Other chats have their own unfinished work, and the last section says where to find what’s already written down. Each item was checked against the code before it went in.
+This list comes from four chats: the one that built most of the game, the one that built the Tales tab, one about a phone app (the section on voices and packaging), and a short one that added the Check button to “Can it hear your Thai?”. Other chats have their own unfinished work, and the last section says where to find what’s already written down. Each item was checked against the code before it went in.
 
 ## At a glance
 
@@ -147,6 +147,7 @@ Suggested in a chat about the phone app, and not agreed unless it says so.
 - **The trial lesson’s computer voice:** its tones are often wrong. The [feature handover](handover-features.md) compares replacements.
 - **Faces that react:** 23 people have them. Everyone else keeps one expression.
 - **The sun in outdoor places:** on a phone it slides sideways with the picture in places like the farm and market, because it’s painted in. Fixing it means repainting those pictures.
+- **The Check button and your tones:** after you say *gài dee mâag*, the button to see your tones as a line opens a page with other practice words. Adding these three there would let you check the phrase you just said. Suggested, not agreed.
 - **English in the pictures:** a few signs still have English on them, such as “Tickets” at the BTS station.
 - **The Tales work isn’t on `main`:** it is in the live game and on the branch `claude/laughing-noether-egq1n2`.
 - **Full test run:** the whole set hasn’t been run since faces, the shelf filter and Thai above the words were added. The tests nearest to those changes passed.
@@ -158,6 +159,8 @@ These can’t be done by Claude.
 - [ ] Someone with almost no Thai tries the new lessons for about 20 minutes
 - [ ] A Thai speaker checks the lines marked “Not checked yet”, starting with the ones you’ll meet soonest
 - [ ] A Thai speaker tries “Hearing tones” and says whether the voice gets the tones right
+- [ ] In “Can it hear your Thai?”, say *gài dee mâag* properly, then with a wrong tone on purpose, and press Check each time. How often does it notice? It has only been tested with made-up microphone results
+- [ ] A Thai speaker checks the Check button’s pronunciation tips (`src/71-check-heard.js`)
 - [ ] On your iPhone: is it smooth, do the painting brushes feel right, and do the hand actions work (stamp, scissors, clothes rail, trolley)?
 - [ ] On your iPhone: does lesson 1 keep playing when the phone is locked?
 - [ ] Try the same chat at levels 3, 4 and 5. Does it feel different?
