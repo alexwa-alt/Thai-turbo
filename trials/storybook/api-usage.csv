@@ -37,3 +37,22 @@ time_utc,piece,model,aspect,size,reference_images,prompt_characters,input_tokens
 2026-12-31T13:47:34Z,dot,gemini-nano-banana-2.1,1:1,1K,0,36,,,,,error 402,0
 2026-12-31T14:31:39Z,dot-gemini-nano-banana-2.1,gemini-nano-banana-2.1,1:1,1K,0,44,,,,,error 429 (GEMINI_API_KEY2),0
 2026-12-31T14:31:39Z,dot-gemini-3.1-flash-lite-image,gemini-3.1-flash-lite-image,1:1,1K,0,44,,,,,error 429 (GEMINI_API_KEY2),0
+2027-01-01T10:46:24Z,calf-lite,gemini-3.1-flash-lite-image,1:1,1K,1,1645,1496,1120,319,,image (GEMINI_API_KEY3),4
+2027-01-01T10:46:27Z,calf-flash,gemini-3.1-flash-image,1:1,1K,1,1645,634,1120,314,,image (GEMINI_API_KEY3),7
+2027-01-01T10:46:28Z,lie-lite,gemini-3.1-flash-lite-image,1:1,1K,1,846,1303,1120,244,,image (GEMINI_API_KEY3),4
+2027-01-01T10:46:30Z,calf-nb3,gemini-nano-banana-3,1:1,1K,1,1645,1496,1120,0,1180,image (GEMINI_API_KEY3),10
+2027-01-01T10:46:31Z,mud-lite,gemini-3.1-flash-lite-image,1:1,1K,1,876,1312,1120,293,,image (GEMINI_API_KEY3),3
+2027-01-01T10:46:32Z,calf-nb21,gemini-nano-banana-2.1,1:1,1K,1,1645,1496,1120,329,572,image (GEMINI_API_KEY3),12
+2027-01-01T10:46:38Z,lie-nb3,gemini-nano-banana-3,1:1,1K,1,846,1303,1120,0,860,image (GEMINI_API_KEY3),8
+2027-01-01T10:46:39Z,lie-nb21,gemini-nano-banana-2.1,1:1,1K,1,846,1303,1120,328,769,image (GEMINI_API_KEY3),10
+2027-01-01T10:46:41Z,mud-nb21,gemini-nano-banana-2.1,1:1,1K,1,876,1312,1120,337,745,image (GEMINI_API_KEY3),11
+2027-01-01T10:46:42Z,mud-nb3,gemini-nano-banana-3,1:1,1K,1,876,1312,1120,0,1419,image (GEMINI_API_KEY3),10
+2027-01-01T10:46:46Z,plate-lite,gemini-3.1-flash-lite-image,16:9,1K,1,822,1303,1120,354,,image (GEMINI_API_KEY3),4
+2027-01-01T10:46:49Z,elephant-nb21,gemini-nano-banana-2.1,1:1,1K,1,761,1284,1120,372,557,image (GEMINI_API_KEY3),10
+2027-01-01T10:46:52Z,elephant-pro,gemini-3-pro-image,1:1,1K,1,761,422,1120,168,175,image (GEMINI_API_KEY3),11
+2027-01-01T10:46:52Z,palm-lite,gemini-3.1-flash-lite-image,3:4,1K,1,1039,1354,1120,269,,image (GEMINI_API_KEY3),4
+2027-01-01T10:46:54Z,elephant-nb3,gemini-nano-banana-3,1:1,1K,1,761,1284,1120,0,1989,image (GEMINI_API_KEY3),15
+2027-01-01T10:46:55Z,grass-lite,gemini-3.1-flash-lite-image,16:9,1K,1,1406,1435,1120,288,,image (GEMINI_API_KEY3),3
+2027-01-01T10:46:56Z,sheet-lite,gemini-3.1-flash-lite-image,16:9,1K,1,640,1263,1120,313,,image (GEMINI_API_KEY3),3
+2027-01-01T10:47:07Z,sheet-nb3,gemini-nano-banana-3,16:9,2K,1,640,1263,1680,0,1277,image (GEMINI_API_KEY3),13
+2027-01-01T10:47:10Z,plate-nb3,gemini-nano-banana-3,16:9,2K,1,822,1303,1680,0,2403,image (GEMINI_API_KEY3),23

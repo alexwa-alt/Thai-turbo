@@ -33,7 +33,8 @@ A skill is a set of saved instructions that Claude follows for one kind of job. 
 """ + '\n'.join(f'- [{title[n]}](#{anchor[n]}) (`{n}`)' for n in PARTS) + '\n- [The style script](#the-style-script) (`style.py`)\n'
 for n in PARTS:
     body = deeper(text[n])
-    for m in PARTS: body = body.replace(f']({m})', f'](#{anchor[m]})')
+    for m in PARTS: body = body.replace(f']({m})', f'](#{anchor[m]})').replace(f']({m}#', '](#')
+    body = body.replace('](../../../docs/stories/', '](')  # links written from the skill folder
     doc += f'\n---\n\n{body}\n'
 doc += f"\n---\n\n## The style script\n\n`style.py` turns style codes into wording for Gemini.\n\n```python\n{(SRC / 'style.py').read_text().strip()}\n```\n"
 OUT.write_text(doc)

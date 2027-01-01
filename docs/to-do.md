@@ -148,7 +148,7 @@ You haven’t said yes or no to these.
 
 | Idea | What it would do | Size |
 |---|---|---|
-| Cheaper story art | Makes the tested mix of mid-priced models, prop sheets and code the storybook skill’s usual way, and tries Google’s half-price Batch service | Small |
+| Half-price story art | Tries Google’s Batch service (results within a day) for making story pictures | Small |
 | “Not checked yet” for beginners | At the two easiest levels, the mark is hidden on the game’s own Thai. Beginners are told once that it’s a draft. This would show it beside each line | Tiny |
 | “Make this easier” | Paste in a Thai message and get a simpler version. It needs a warning about private messages | Large |
 | Your own situation, part two | Adds surprises, a “Take it with you” list of your best lines, and a “How did it go?” question afterwards | Medium |
