@@ -2,7 +2,7 @@
 
 Every topic in the contents pages of *Thai Reference Grammar*, and whether Yak Rian teaches it yet. This file is the master copy: update it here, in the same commit as the change to the game.
 
-On 2 January 2027: **63 covered, 158 partly, 24 not yet**, out of 245.
+On 2 January 2027: **64 covered, 157 partly, 24 not yet**, out of 245.
 
 ## What the marks mean
 
@@ -135,7 +135,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 7.6 | “Anyway” | 107 | ⬜ not yet |  |  |
 | 7.7 | “Again/more” with actions | 108 | 🟡 partly | ìig as a word card |  |
 | 7.8 | “Not anymore/never again” | 110 | 🟡 partly | mâi … láew is taught, “never again” isn’t |  |
-| 7.9 | “Want to/would like to” | 111 | 🟡 partly | yàag as a word card. Side Quest: Redecorate your home practises yàag + verb and yàag hâi … bpen … (“I’d like it to be …”) without explaining them | The Wish List |
+| 7.9 | “Want to/would like to” | 111 | ✅ covered | Quest: The Wish List (yàag + action, yàag dâai + thing, mâi yàag); sentence pattern: yàag. Side Quest: Redecorate your home practises yàag + verb and yàag hâi … bpen … (“I’d like it to be …”) |  |
 | 7.10 | “Can/could/able to” | 112 | ✅ covered | Sentence patterns: dâai mái, mâi dâai; a note in the essential Help a rider find you; quest: The House Rules (being allowed, and mâi dâai before or after the action) |  |
 | 7.11 | Expressions with dai | 115 | 🟡 partly | A few in examples |  |
 | 7.12 | “Must/have to” | 116 | 🟡 partly | dtông as a word card |  |
