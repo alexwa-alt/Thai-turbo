@@ -52,6 +52,7 @@ The main story’s 17 conversations now teach words by doing things, with a twis
 | 6 | The café | 11 |
 | 7 | Conversations outside a story, in a shorter form: talk first, then learn what was missing | 28 |
 
+- **The plan:** [new-lessons-plan.md](learning/new-lessons-plan.md) says how, and [new-lessons-research.md](learning/new-lessons-research.md) says why.
 - **Decided:** the same style as batches 1 to 3, hand actions included.
 - **Suggested first:** a 20-minute trial with someone who has almost no Thai. Nobody like that has tried the new lessons yet.
 - **Part of the plan, not done:** making every word come back in at least three conversations, with an automatic check that lists the ones that don’t.
