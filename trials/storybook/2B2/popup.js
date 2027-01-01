@@ -8,35 +8,40 @@
 const Popup=(()=>{
 const P=480,BOOK_W=1640,F=800,PW=1950,C=1500/PW,Y0=450-450*C,END=15.4,Z=[-290,-160,-30,130,300];
 const slow=t=>t*t*t*(t*(t*6-15)+10),spr=t=>1+2.2*(t-1)**3+1.2*(t-1)**2,mix=(a,b,k)=>a+(b-a)*k;
-let root,under,view2,floor,world,pages,cover,lining,cards=[],stormW=0,endCards=[],endW=0,nightSky,confetti,mark,gem,bow=-1,titled=-1;
+let root,under,view2,floor,world,pages,cover,lining,cards=[],stormW=0,endCards=[],endW=0,confetti,mark,gem,bow=-1,titled=-1,U=1,R=1,S=1,sized='';
 const PAN=2.4,RISE=2.5,GOLD=4,PEAK=6,BOW=8.4,FOLDAT=11.8,LENGTH=16.4;
 const div=(id,into)=>{const e=document.createElement('div');e.id=id;into.append(e);return e};
-const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
-const put=(e,w,h,into=world)=>{e.style.width=w+'px';e.style.height=h+'px';into.append(e);return e};
-const at3=(e,x,y,z,rest='')=>e.style.transform=`translate3d(${x}px,${y}px,${z}px) ${rest}`;
+/* a phone runs out of memory easily, so everything is made no bigger than the screen can show:
+   U is CSS pixels per stage unit, R the pieces' resolution per page pixel, S the book's per stage unit */
+const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(w));c.height=Math.max(1,Math.ceil(h));return c};
+const put=(e,w,h,into=world)=>{e.style.width=w*U+'px';e.style.height=h*U+'px';into.append(e);return e};
+const at3=(e,x,y,z,rest='')=>e.style.transform=`translate3d(${x*U}px,${y*U}px,${z*U}px) ${rest}`;
 
 /* ---- the pieces, cut from page one ---- */
-/* paint into a card the way the book paints its page: full size, no camera */
-function onCard(c,paint){const now={X,V,W,cam,farAt,popM};X=c.getContext('2d');X.setTransform(1,0,0,1,0,0);V={s:1,x:0,y:0};W=PW;cam=0;popM=null;farAt=-99;X.save();paint();X.restore();({X,V,W,cam,farAt,popM}=now)}
+/* paint into a card the way the book paints its page, no camera; (x0,y0) is the page point at its corner */
+function onCard(c,x0,y0,paint){const now={X,V,W,cam,farAt,popM};X=c.getContext('2d');V={s:R,x:-x0*R,y:-y0*R};X.setTransform(R,0,0,R,V.x,V.y);W=PW;cam=0;popM=null;farAt=-99;X.save();paint();X.restore();({X,V,W,cam,farAt,popM}=now)}
 /* a ragged, torn-paper outline through the given corners */
 const torn=(pts,step,rough)=>{X.beginPath();let k=0;pts.forEach(([x,y],i)=>{const [a,b]=pts[(i+1)%pts.length],n=Math.max(1,Math.round(Math.hypot(a-x,b-y)/step));
   for(let j=0;j<n;j++){const q=j/n;k++;X[k>1?'lineTo':'moveTo'](x+(a-x)*q+(rnd(k*7+3)-.5)*rough*2,y+(b-y)*q+(rnd(k*11+5)-.5)*rough*2)}});X.closePath()};
 const SKYLINE=[[90,700],[60,520],[100,400],[190,345],[260,250],[380,240],[450,150],[590,140],[690,75],[830,95],[930,40],[1080,60],[1180,30],[1330,75],[1430,70],[1650,60],[1780,110],[1890,250],[1860,400],[1900,560],[1830,700]];
 const skyline=()=>torn(SKYLINE,30,13);
-/* where a piece's art starts, and how wide its foot is, so it can be glued down */
-function measure(c,foot){const d=c.getContext('2d').getImageData(0,0,PW,foot).data,on=(x,y)=>d[(y*PW+x)*4+3]>120;let top=0,l=PW,r=0,low=foot-1;
-  find:for(;top<foot;top++)for(let x=0;x<PW;x+=3)if(on(x,top))break find;
-  for(;low>0;low--){let n=0;for(let x=0;x<PW;x+=3)if(on(x,low))n++;if(n>12)break}
-  for(let y=low-14;y<=low;y++)for(let x=0;x<PW;x+=2)if(on(x,y)){l=Math.min(l,x);r=Math.max(r,x)}
-  return {top,l,r,low}}
-function card(foot,depth,paint,clip,c=canvas(PW,foot)){onCard(c,()=>{
-  if(clip){clip();X.save();X.shadowColor='rgba(20,12,6,.6)';X.shadowBlur=16;X.shadowOffsetY=6;X.fillStyle='#d9c79d';X.fill();X.restore();X.save();X.clip();paint();X.restore();
-    clip();X.strokeStyle='#f1e6c6';X.lineWidth=7;X.lineJoin='round';X.stroke()}else paint()});
-  return {c,foot,depth,...measure(c,foot)}}
+/* paint a piece full size once, trim it to its art, and note where it starts and how wide its foot is */
+function card(foot,depth,paint,clip){
+ const draw=()=>{if(clip){clip();X.save();X.shadowColor='rgba(20,12,6,.6)';X.shadowBlur=16*R;X.shadowOffsetY=6*R;X.fillStyle='#d9c79d';X.fill();X.restore();X.save();X.clip();paint();X.restore();
+    clip();X.strokeStyle='#f1e6c6';X.lineWidth=7;X.lineJoin='round';X.stroke()}else paint()};
+ const full=canvas(PW*R,foot*R);onCard(full,0,0,draw);
+ const w=full.width,h=full.height,d=full.getContext('2d').getImageData(0,0,w,h).data,al=(x,y)=>d[(y*w+x)*4+3];
+ let a=w,b=h,z=0,top=h,l=w,r=0,low=h-1;
+ for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2){const v=al(x,y);if(v<9)continue;a=Math.min(a,x);z=Math.max(z,x);b=Math.min(b,y);if(v>120)top=Math.min(top,y)}
+ for(;low>0;low--){let n=0;for(let x=0;x<w;x+=2)if(al(x,low)>120)n++;if(n>18*R)break}
+ for(let y=Math.max(0,low-Math.round(14*R));y<=low;y++)for(let x=0;x<w;x+=2)if(al(x,y)>120){l=Math.min(l,x);r=Math.max(r,x)}
+ const x0=Math.max(0,a/R-24),y0=Math.max(0,b/R-24),cw=Math.min(PW,z/R+24)-x0,ch=foot-y0,c=canvas(cw*R,ch*R);
+ c.getContext('2d').drawImage(full,x0*R,y0*R,cw*R,ch*R,0,0,cw*R,ch*R);full.width=full.height=0;
+ return {c,foot,depth,x0,y0,w:cw,h:ch,top:top/R,l:l/R,r:r/R,low:low/R,draw}}
 const seaCard=()=>card(770,1,()=>{prop('rockTall',1260,668,190);prop('spire',1310,505,150);
   X.save();torn([[20,470],[600,470],[1200,470],[1930,470],[1895,650],[1830,760],[975,770],[110,760],[45,650]],36,9);X.clip();X.drawImage(img.sea,-60,528,390*img.sea.width/img.sea.height,390);X.restore();prop('boat',1390,626,190)});
 const bankCard=(pts,depth,paint)=>card(840,depth,()=>{const bank=()=>torn(pts,28,7);
-  bank();X.save();X.shadowColor='rgba(41,37,30,.55)';X.shadowBlur=14;X.fillStyle='#8b6a43';X.fill();X.restore();X.save();X.clip();X.globalAlpha=.55;X.globalCompositeOperation='multiply';X.drawImage(img.sky,1700,0,1300,700,-100,660,2150,300);X.restore();paint()});
+  bank();X.save();X.shadowColor='rgba(41,37,30,.55)';X.shadowBlur=14*R;X.fillStyle='#8b6a43';X.fill();X.restore();X.save();X.clip();X.globalAlpha=.55;X.globalCompositeOperation='multiply';X.drawImage(img.sky,1700,0,1300,700,-100,660,2150,300);X.restore();paint()});
 function cutPieces(){
  stormW=W;
  /* the far storm hangs where this screen's page one has it */
@@ -57,11 +62,10 @@ function stand([pu,f,h,floor],fold){pu.fold=0;if(pu===mek)for(const n in pu.p){c
 const dusk=()=>{X.drawImage(img.sky,0,0,3600,900);X.globalCompositeOperation='multiply';X.globalAlpha=.5;X.fillStyle='#333f78';X.fillRect(0,0,PW,900);X.globalCompositeOperation='source-over';X.globalAlpha=1;
  cloud(stormW*.2,230,.9);cloud(stormW*.8,200,1.1)};
 function cutCurtain(){stormW=endW=W;gran.pose2=0;for(const pu of [gran,child])pu.p.head.goal=pu.p.body.goal=0;
- nightSky=canvas(PW,900);onCard(nightSky,dusk);
  const bank=bankCard([[10,840],[20,745],[160,700],[430,682],[780,712],[1100,690],[1450,712],[1750,690],[1925,740],[1935,840]],2,()=>{});
  return [card(700,0,dusk,skyline),seaCard(),bank,...CURTAIN().map(a=>Object.assign(card(a[3],a[4],()=>stand(a,0)),{cast:a}))]}
 /* two bows; b is 0 upright to 1 bent */
-function bowTo(b){if(b===bow)return;bow=b;for(const c of endCards)if(c.cast){c.c.getContext('2d').clearRect(0,0,PW,c.foot);onCard(c.c,()=>stand(c.cast,b))}}
+function bowTo(b){if(b===bow)return;bow=b;for(const c of endCards)if(c.cast){c.c.getContext('2d').clearRect(0,0,c.c.width,c.c.height);onCard(c.c,c.x0,c.y0,()=>stand(c.cast,b))}}
 /* everything drawn over the book: the crystal's rays, the blinding gold, and gold paper over the bows */
 function fx(e){const c=confetti,g=c.getContext('2d');if(c.width!==innerWidth||c.height!==innerHeight){c.width=innerWidth;c.height=innerHeight}g.clearRect(0,0,c.width,c.height);if(e<GOLD)return;
  const w=c.width,h=c.height,k=h/900,m=mark.getBoundingClientRect(),x=m.left,y=m.top,far=Math.hypot(w,h),
@@ -77,28 +81,37 @@ function fx(e){const c=confetti,g=c.getContext('2d');if(c.width!==innerWidth||c.
   for(let i=0;i<90;i++){const v=u*(.18+rnd(i)*.16)-rnd(i+1)*.5;if(v<0||v>1)continue;g.save();g.translate(rnd(i+2)*w+Math.sin(u*2+i)*30*k,v*h*1.05);g.rotate(u*3+i);g.scale(1,Math.cos(u*5+i));g.fillStyle=i%3?'#e8b444':'#fff0ae';g.fillRect(-9*k,-5*k,18*k,10*k);g.restore()}g.globalAlpha=1}}
 
 /* one page, with the crease along its top edge; the far page is its mirror image */
-function page(c){const g=c.getContext('2d'),w=BOOK_W,h=P,box=(i,col)=>{g.fillStyle=col;g.beginPath();g.roundRect(i,0,w-2*i,h-i,[0,0,14,14]);g.fill()},paper=img.mbOpen;
+function page(c){const g=c.getContext('2d');g.setTransform(S,0,0,S,0,0);const w=BOOK_W,h=P,box=(i,col)=>{g.fillStyle=col;g.beginPath();g.roundRect(i,0,w-2*i,h-i,[0,0,14,14]);g.fill()},paper=img.mbOpen;
  box(0,'#1b1310');[[20,'#b39a6e'],[25,'#ead9b4'],[30,'#a88f66'],[35,'#e6d3ac'],[41,'#9c845e']].forEach(([i,col])=>box(i,col));
  g.save();g.beginPath();g.roundRect(44,0,w-88,h-44,[0,0,10,10]);g.clip();
  g.drawImage(paper,paper.naturalWidth*.56,paper.naturalHeight*.12,paper.naturalWidth*.36,paper.naturalHeight*.72,44,0,w-88,h-44);
  const q=g.createLinearGradient(0,0,0,90);q.addColorStop(0,'#5a3c1ecc');q.addColorStop(.25,'#7a5a3455');q.addColorStop(1,'#7a5a3400');g.fillStyle=q;g.fillRect(0,0,w,90);g.restore();
  g.fillStyle='#4a321c';g.fillRect(44,0,w-88,3);return c}
 
-function mount(list){return list.map((l,n)=>{/* the shadow is blurred once, here: blurring it on every frame is slow */
-  const shade=canvas(PW/4,Math.ceil(l.foot/4)),sg=shade.getContext('2d');sg.filter='blur(2px)';sg.drawImage(l.c,0,0,PW/4,l.foot/4);sg.filter='none';sg.globalCompositeOperation='source-in';sg.fillStyle='#000';sg.fillRect(0,0,PW,l.foot);put(shade,PW*C,l.foot*C);put(l.c,PW*C,l.foot*C);
-  l.c.style.transformOrigin=shade.style.transformOrigin=`50% ${l.low*C}px`;const tab=put(document.createElement('div'),(l.r-l.l)*C,18);tab.className='tab';return Object.assign(l,{n,card:l.c,shade,tab})})}
-const drop=list=>list.forEach(c=>{c.card.remove();c.shade.remove();c.tab.remove()});
+function mount(list){return list.map((l,n)=>{
+  /* the shadow is a small blurred silhouette, made once (drawn far off, so that only its shadow lands) */
+  const q=.25*R,shade=canvas(l.w*q,l.h*q),sg=shade.getContext('2d');sg.shadowColor='#000';sg.shadowBlur=6*R;sg.shadowOffsetX=4000;sg.drawImage(l.c,-4000,0,l.w*q,l.h*q);
+  put(shade,l.w*C,l.h*C);put(l.c,l.w*C,l.h*C);l.c.style.transformOrigin=shade.style.transformOrigin=`${(PW/2-l.x0)*C*U}px ${(l.low-l.y0)*C*U}px`;
+  const tab=put(document.createElement('div'),(l.r-l.l)*C,18);tab.className='tab';return Object.assign(l,{n,card:l.c,shade,tab})})}
+const drop=list=>{for(const c of list){c.card.width=c.card.height=c.shade.width=c.shade.height=0;c.card.remove();c.shade.remove();c.tab.remove()}list.length=0};
 function buildEnd(){drop(endCards);bow=-1;endCards=mount(cutCurtain())}
+/* size the stage and the book for this screen; the pieces are cut again when next wanted */
+function layout(){const key=innerWidth+'x'+innerHeight;if(key===sized)return;sized=key;
+ const d=Math.min(2,devicePixelRatio||1);U=Math.min(innerWidth/1600,innerHeight/900);S=Math.min(1,U*d);R=Math.max(.4,Math.min(1,Math.min(innerWidth/W,innerHeight/900)*d));
+ for(const e of [under,view2])Object.assign(e.style,{width:1600*U+'px',height:900*U+'px',margin:`${-450*U}px 0 0 ${-800*U}px`,perspective:2400*U+'px',perspectiveOrigin:`${800*U}px ${450*U}px`});
+ for(const e of [floor,world])e.style.transformOrigin=`${800*U}px ${800*U}px 0`;
+ for(const c of [pages,cover,lining]){c.width=Math.ceil(BOOK_W*S);c.height=Math.ceil(P*S);put(c,BOOK_W,P,floor)}
+ page(pages);page(lining);titled=-1;drop(cards);drop(endCards)}
 function build(){
  root=document.createElement('div');root.id='popup';root.hidden=true;cv.after(root);
  under=div('pu',root);floor=div('pf',under);view2=div('pv',root);world=div('pw',view2);
  confetti=document.createElement('canvas');confetti.id='pc';root.append(confetti);
- mark=put(document.createElement('div'),1,1);
- pages=put(page(canvas(BOOK_W,P)),BOOK_W,P,floor);cover=put(canvas(BOOK_W,P),BOOK_W,P,floor);lining=put(page(canvas(BOOK_W,P)),BOOK_W,P,floor);
- cards=mount(cutPieces())}
+ mark=document.createElement('div');mark.style.width=mark.style.height='1px';world.append(mark);
+ pages=canvas(1,1);cover=canvas(1,1);lining=canvas(1,1);
+ layout();cards=mount(cutPieces())}
 
 /* the title writes itself on the lacquer, drawn by a fork of lightning */
-function title(t){const g=cover.getContext('2d'),w=cover.width,h=cover.height;g.clearRect(0,0,w,h);g.drawImage(img.mbCover,0,0,w,h);
+function title(t){const g=cover.getContext('2d'),w=BOOK_W,h=P;g.setTransform(S,0,0,S,0,0);g.clearRect(0,0,w,h);g.drawImage(img.mbCover,0,0,w,h);
  const u=t-.7,p=still?1:clamp(u/1.6);if(u<0&&!still)return;const cx=w/2,cy=h*.4,gold=(y,s)=>{const q=g.createLinearGradient(0,y-s/2,0,y+s/2);q.addColorStop(.15,'#fff4b8');q.addColorStop(.55,'#e4ab35');q.addColorStop(.9,'#ffd873');return q};
  g.save();g.textAlign='center';g.textBaseline='middle';g.shadowColor='#ffcc55';
  g.save();g.beginPath();g.rect(cx-w*.33,0,w*.66*p,h);g.clip();g.fillStyle=gold(cy-50,112);g.font='700 96px Charm,Mali,serif';g.shadowBlur=p<1?30:12;g.fillText('เมขลากับรามสูร',cx,cy-50,w*.62);g.restore();
@@ -109,13 +122,13 @@ function title(t){const g=cover.getContext('2d'),w=cover.width,h=cover.height;g.
 /* the opening at t seconds; null takes it away */
 /* set the book and its pieces as they are at time t of the opening; rise says how far each piece is up */
 function pose(t,list,end,rise){
- const land=ease(clamp(t/.6)),open=ease(clamp((t-3.6)/1.3)),settle=ease(clamp((t-4.2)/3.6)),flat=slow(clamp((t-8.6)/3.6)),push=slow(clamp((t-9)/6.2)),g=1-flat;
+ const land=ease(clamp(t/.6)),open=ease(clamp((t-3.6)/1.3)),settle=ease(clamp((t-4.2)/3.6)),flat=slow(clamp((t-8.6)/3.6)),push=slow(clamp((t-9)/4.6)),g=1-flat;
  /* the eye starts high over the closed book and sinks as the scene stands up; the pieces end level, the book stays a little tilted */
  const pitch=mix(mix(52,25,settle),0,flat),lift=mix(mix(-250,-120,settle),0,flat),away=mix(mix(-330,-440,settle),0,flat)-(1-land)*300;
- const place=p=>`translate3d(0,${lift}px,${away}px) rotateX(${-p}deg) translateZ(${-P/2*(1-open)}px)`;   // shut, the book is only the near page
+ const place=p=>`translate3d(0,${lift*U}px,${away*U}px) rotateX(${-p}deg) translateZ(${-P/2*(1-open)*U}px)`;   // shut, the book is only the near page
  world.style.transform=place(pitch);floor.style.transform=place(mix(mix(52,25,settle),18,flat));
  const fit=Math.min(innerWidth/1600,innerHeight/900),fill=Math.min(innerWidth/W,innerHeight/900),zoom=mix(.9,1,push)*mix(1,fill/fit/C,push);
- under.style.transform=view2.style.transform=`translateX(${push*(PW/2-W/2)*fill}px) scale(${fit*zoom})`;
+ under.style.transform=view2.style.transform=`translateX(${push*(PW/2-W/2)*fill}px) scale(${zoom})`;
  at3(pages,800-BOOK_W/2,F+4-P,P,'rotateX(90deg)');
  /* the cover lies on the near page and swings up and over the spine to become the far page */
  const a=mix(90,270,open);for(const [e,turn] of [[cover,''],[lining,' rotateY(180deg)']])at3(e,800-BOOK_W/2,F-6+6*open,0,`rotateX(${a}deg)${turn}`);
@@ -125,37 +138,35 @@ function pose(t,list,end,rise){
    tall=(c.low-c.top)*C,room=c.cast?Z[d]-Z[d-1]-12:Z[d]+P-50,   // a bowing figure folds down without passing through the piece behind
    sy=Math.min(1,room/Math.max(1,tall*Math.sin(lie*Math.PI/180)));
   c.card.style.display=c.shade.style.display=c.tab.style.display=u>0||still?'':'none';
-  at3(c.card,800-PW*C/2,y,z+c.n*.4,`rotateX(${lie}deg) scaleY(${sy})`);
+  at3(c.card,800-PW*C/2+c.x0*C,y+c.y0*C,z+c.n*.4,`rotateX(${lie}deg) scaleY(${sy})`);
   at3(c.tab,800-PW*C/2+c.l*C,y+c.low*C-1,z,'rotateX(90deg)');c.tab.style.opacity=clamp(u*3)*clamp(1-(flat-.6)*2.5);
-  /* pieces further back are dimmer and cooler */
-  const far=(2-Math.min(2,d))*g;const lit=Math.round((1-.09*far)*(.55+.45*clamp(u*1.4))*50)/50,f=lit<1?`brightness(${lit})`:'';if(c.card.style.filter!==f)c.card.style.filter=f;
-  at3(c.shade,800-PW*C/2,y+2*g,z,`rotateX(90deg) skewX(-14deg) scaleY(${Math.min(mix(.6,.22,clamp(up)),room/Math.max(1,tall))})`);c.shade.style.opacity=.42*g*clamp(u*2)}
+  at3(c.shade,800-PW*C/2+c.x0*C,y+c.y0*C+2*g,z,`rotateX(90deg) skewX(-14deg) scaleY(${Math.min(mix(.6,.22,clamp(up)),room/Math.max(1,tall))})`);c.shade.style.opacity=.42*g*clamp(u*2)}
  return {push,fit,fill,zoom}}
-const hide=list=>{for(const c of list)c.card.style.display=c.shade.style.display=c.tab.style.display='none'};
-function clear(){if(root.hidden&&!cv.style.transform)return;cv.style.transform='';root.style.transform=root.style.maskImage=root.style.webkitMaskImage=under.style.filter=''}
+/* leaving the pop-up: let the pieces' memory go while the book is being read */
+function clear(){if(root.hidden&&!cv.style.transform)return;cv.style.transform='';root.style.transform=root.style.opacity='';dim('');drop(cards);drop(endCards);confetti.width=confetti.height=0}
+const dim=f=>{for(const e of [pages,cover,lining])if(e.style.filter!==f)e.style.filter=f};
 /* the way in */
 function show(t){if(!root)return;if(t===null){clear();root.hidden=true;return}
- root.hidden=false;root.style.transform=under.style.filter='';
- if(W!==stormW){drop(cards);cards=mount(cutPieces())}   // the screen changed shape
- hide(endCards);fx(-1);
+ root.hidden=false;root.style.transform='';dim('');drop(endCards);
+ layout();if(W!==stormW)drop(cards);if(!cards.length)cards=mount(cutPieces());   // new screen shape, or back for another reading
+ fx(-1);
  const {push,fit,fill,zoom}=pose(t,cards,false,c=>clamp(t-5-c.depth*.34));
  /* the page underneath is held to the same framing while it shows through, so the two never slip */
  const ratio=fit*zoom*C/fill;cv.style.transform=push<1?`translateX(${(PW/2-W/2)*fill*(push-ratio)}px) scale(${ratio})`:'';
- /* then the real page, underneath, shows through from the middle out */
- const op=slow(clamp((t-11.6)/3)),r=mix(35,131,slow(clamp((t-12)/3.4))),m=op<=0?'':`radial-gradient(ellipse farthest-corner at 50% 55%,rgba(0,0,0,${1-op}) ${r-30}%,#000 ${r}%)`;
- root.style.maskImage=m;root.style.webkitMaskImage=m}
+ /* then the real page, underneath, shows through (a plain fade: a shaped mask over 3D costs a phone too much) */
+ root.style.opacity=1-slow(clamp((t-13.2)/2))}
 /* the way out, e seconds after the lamp is out */
-function showEnd(e){if(!root)return;if(W!==endW)buildEnd();root.hidden=false;hide(cards);
+function showEnd(e){if(!root)return;layout();drop(cards);if(W!==endW||!endCards.length)buildEnd();root.hidden=false;root.style.opacity='';
  const across=slow(clamp(e/PAN)),all=e>=PEAK,t=e<FOLDAT?8.4:Math.max(3.6,8.4-(e-FOLDAT)*4.8/(LENGTH-FOLDAT));
  /* the book slides in from the right as the house slides away to the left */
  cv.style.transform=across<1?`translateX(${-100*across}%)`:'';root.style.transform=across<1?`translateX(${100*(1-across)}%)`:'';
- const edge=across<1?`linear-gradient(90deg,transparent,#000 ${18*(1-across)}%)`:'';root.style.maskImage=edge;root.style.webkitMaskImage=edge;
  const v=e-BOW;bowTo(Math.round((ease(bell(v,.2,.65,1,1.45))+ease(bell(v,1.7,2.15,2.5,2.95)))*30)/30);
  pose(t,endCards,true,c=>all?clamp(t-5-c.depth*.34):c.cast&&c.cast[0]===mek?clamp((e-RISE)/1.1):0);
  /* dim until the crystal wakes; then black lacquer and gold; then, out of the blaze, full light */
- const gold=all?0:slow(clamp((e-GOLD)/1)),dim=all?1:mix(.34,.16,gold);
- under.style.filter=all?'':`brightness(${dim}) sepia(${.35+.65*gold}) saturate(${1+2*gold})`;
- for(const c of endCards)if(c.cast&&c.cast[0]===mek&&!all){c.card.style.filter=gold>0?`brightness(${mix(.5,1.15,gold)}) sepia(${gold}) saturate(${1+2.5*gold}) drop-shadow(0 0 ${6*gold}px #fff0ae) drop-shadow(0 0 ${22*gold}px #ffb52e)`:'brightness(.5)';
+ const gold=all?0:slow(clamp((e-GOLD)/1));
+ dim(all?'':`brightness(${mix(.34,.16,gold)}) sepia(${.35+.65*gold}) saturate(${1+2*gold})`);
+ for(const c of endCards)if(all&&c.card.style.filter)c.card.style.filter='';
+ for(const c of endCards)if(c.cast&&c.cast[0]===mek&&!all){c.card.style.filter=gold>0?`brightness(${mix(.5,1.15,gold)}) sepia(${gold}) saturate(${1+2.5*gold}) drop-shadow(0 0 ${14*gold*U}px #ffc040)`:'brightness(.5)';
    at3(mark,800-PW*C/2+gem.x*C,mix(Y0,F-c.low*C,1)+gem.y*C,Z[c.depth]+2)}
  fx(e)}
-return {build,show,showEnd,END,LENGTH,REVEAL:11.6}})();
+return {build,show,showEnd,END,LENGTH,REVEAL:13}})();

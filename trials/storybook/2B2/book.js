@@ -150,7 +150,7 @@ const PAGES=[
    L('Grandma','ฝนมา เขาก็มา','Fǒn maa, káo gôh maa','When the rain comes, they come.',()=>{child.pose({head:4});gran.pose({upper:14,fore:68,head:6})})]}];
 PAGES.forEach((p,i)=>p.cam=i*STEP);
 let thrown=-1;
-function strike(a){if(!still){flash=a;lastFlash=T}thunder(.9,2.2)}
+function strike(a){if(!still){flash=a;lastFlash=T}}   // lightning, without a sound
 const FLIGHT=2.1,WIND=.6;
 function throwAxe(){thrown=T;if(page===6)slice();ram.pose({upperA:24,foreA:18,torso:8});setTimeout(()=>{if(page===6)ram.pose({upperA:-42,foreA:-20,torso:-8,upperB:30})},still?0:WIND*1000-150);
  setTimeout(()=>{if(page===6&&T-thrown>=WIND+FLIGHT-.2)ram.pose({upperA:-6})},still?0:(WIND+FLIGHT)*1000);thunder(1,2.6)}
@@ -193,10 +193,10 @@ function speak(){const l=PAGES[page].lines[line];grownAt=T;wonderLine();(l.act||
 function go(to){const dir=Math.sign(to.page-page);page=to.page;line=to.line;
  if(dir)calm();if(dir&&!still){walk={from:cam,to:PAGES[page].cam,t:0};words();rainSound(PAGES[page].rain||0)}else{cam=PAGES[page].cam;speak()}}
 function next(){if(mode!=='book'||walk)return;const p=PAGES[page];
- if(line<p.lines.length-1)go({page,line:line+1});else if(page<PAGES.length-1){thunder(.5,1.8);go({page:page+1,line:0})}else{startEnd();words()}}
+ if(line<p.lines.length-1)go({page,line:line+1});else if(page<PAGES.length-1){go({page:page+1,line:0})}else{startEnd();words()}}
 function back(){if(mode!=='book'||walk)return;if(line)go({page,line:line-1});else if(page)go({page:page-1,line:PAGES[page-1].lines.length-1})}
 function begin(){resetWonder();$('end').hidden=true;mode='title';title=still?8:0;page=line=0;cam=0;walk=null;heard={};calm();rainSound(0);thrown=-1;dance=0;danceT=0;words();$('start').hidden=true}
-function enter(){mode='book';veil=0;farNext=T+.8;speak()}
+function enter(){mode='book';veil=0;farNext=T+.8;speak();thunder(1,2.6)}   // what the child asks about
 
 /* ---------- the wall ---------- */
 let groundFill;
@@ -411,10 +411,10 @@ function drawWall(){
 
 /* ---------- time ---------- */
 function tick(dt){T+=dt;
- if(mode==='book'&&page===0&&!still&&!walk&&T>farNext){farAt=T;farNext=T+5.5;thunder(.3,2.2)}flash=Math.max(0,flash-dt*1.6);veil=Math.max(0,veil-dt*1.1);
+ if(mode==='book'&&page===0&&!still&&!walk&&T>farNext){farAt=T;farNext=T+5.5}flash=Math.max(0,flash-dt*1.6);veil=Math.max(0,veil-dt*1.1);
  for(const p of [child,gran,mek,ram,man,woman])p.tick(dt);
  Boxes.tick(dt);wonderTick(dt);
- if(mode==='title'){title+=dt;for(const [at,v,len] of [[.9,1,2.6],[2.4,.5,1.6]])if(!still&&title>=at&&!heard[at]){heard[at]=1;thunder(v,len)}
+ if(mode==='title'){title+=dt;
   if(!still&&title>=Popup.REVEAL+2&&!heard.far){heard.far=1;farAt=T}
   if(!still&&title>=Popup.END)enter()}
  if(walk){walk.t+=dt/3.2;cam=walk.from+(walk.to-walk.from)*ease(clamp(walk.t));if(walk.t>=1){walk=null;speak()}}
@@ -436,7 +436,7 @@ cv.addEventListener('pointerdown',e=>{if(mode==='end'){endT=Math.max(endT,SHUT);
  if(h){cv.setPointerCapture(e.pointerId);drag={...h,last:ang(h,x,y),t:performance.now()};h.p.v=0}});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const [x,y]=world(e),p=drag.p,a=ang(drag,x,y),now=performance.now();let d=a-drag.last;d=Math.atan2(Math.sin(d),Math.cos(d))*drag.flip;
  const na=Math.max(-p.lim,Math.min(p.lim,p.a+d)),dt=Math.max(.008,(now-drag.t)/1000);p.v=p.v*.4+.6*(na-p.a)/dt;p.a=na;drag.last=a;drag.t=now;
- if(drag.pu===mek&&(p.n==='foreB'||p.n==='upperB')&&Math.abs(p.v)>7&&T-lastFlash>1.5){flash=still?0:1.1;lastFlash=T;thunder(.9,2)}});
+ if(drag.pu===mek&&(p.n==='foreB'||p.n==='upperB')&&Math.abs(p.v)>7&&T-lastFlash>1.5){flash=still?0:1.1;lastFlash=T}});
 cv.addEventListener('pointerup',e=>{if(drag){if(performance.now()-drag.t>90)drag.p.v=0;drag.p.v=Math.max(-18,Math.min(18,drag.p.v));drag=null}else if(down&&!Boxes.finish()&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<12)next();down=null});
 cv.addEventListener('pointercancel',()=>{drag=null;down=null});
 $('next').onclick=next;$('back').onclick=back;

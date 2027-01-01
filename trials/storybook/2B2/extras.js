@@ -16,15 +16,14 @@ function lamp(f,lean=0){const im=img.lamp,lw=110,lh=lw*im.height/im.width,lx=690
 function wonderLine(){
  if(page!==4){spot=spotFrom=hops=0;leapT=-9}else if(leapT<0){leapT=T}
  if(still)night=nightFor(page,line);
- if(page<2)tornAt=null;else if(tornAt===null)tornAt=page===2?T:-9;
+ if(page<2)tornAt=null;else if(tornAt===null){tornAt=page===2?T:-9;if(page===2)setTimeout(()=>{if(page===2&&mode==='book')thunder(1,2.6)},still?0:450)}   // his axe cuts the sky open
  if(page<6)cuts=[];
  if(page<7)wetAt=null;else if(wetAt===null)wetAt=page===7&&line===0?T:-9}
 function wonderTick(dt){
  if(mode==='book')night+=(nightFor(page,walk?0:line)-night)*Math.min(1,dt*.8);
  if(page===4&&mode==='book'&&!walk&&!still&&T-leapT>1.4)leapNow();
  runSpeed+=((page===4&&mode==='book'&&!walk&&!still?1:0)-runSpeed)*Math.min(1,dt*2);run+=runSpeed*dt*620;
- if(mode==='end'){endT+=dt;if(!still&&endT>=NIGHT+4&&endT-dt<NIGHT+4)thunder(1,2.6);   // the crystal wakes
-  if((endT>SHUT||still)&&$('end').hidden)$('end').hidden=false}}
+ if(mode==='end'){endT+=dt;if((endT>SHUT||still)&&$('end').hidden)$('end').hidden=false}}
 
 /* S5: a little cloud pops open for each dance step */
 function puff(){const im=img[mek.p.shinA.im],f=mek.point('shinA',im.width*.5,im.height*.95),k=puffK++;
