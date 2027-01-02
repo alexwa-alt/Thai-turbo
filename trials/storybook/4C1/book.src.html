@@ -301,8 +301,16 @@ function inkLayers(img,fy=.5){const m=make(W,H,g=>{g.fillStyle='#f5f2ea';g.fillR
  const l=make(W,H,g=>{g.drawImage(m,0,0);const d=g.getImageData(0,0,W,H),p=d.data;for(let i=0;i<p.length;i+=4){const v=p[i]*.3+p[i+1]*.59+p[i+2]*.11;p[i]=40;p[i+1]=32;p[i+2]=34;p[i+3]=cl((150-v)/70)*255}g.putImageData(d,0,0)});return [m,l]}
 let INK=null,inkFor='';
 const inkScene=make(W,H);
+/* page 13: the last boat draws away into the mist, smaller and fainter, its lantern going with it.
+   The numbers are places on the painting (3061 across), so the boat starts exactly where it was painted */
+function leaving(g,T){const k=calm?0:ease(cl((T-4.2)/11)),u=W/3061,x=lerp(1143,1440,k)*u,y=(lerp(590,505,k)+Math.sin(T*1.7)*3*(1-k*.6))*u,z=lerp(1,.4,k),b=I['p12-boat'];
+ g.save();g.translate(x,y);g.scale(z*u,z*u);g.globalAlpha=lerp(1,.35,k);g.drawImage(b,708-1143,424-590,634,344);g.restore();
+ const lx=x+90*u*z,ly=y-95*u*z,lit=(.8+.12*Math.sin(T*3.1))*lerp(1,.6,k);
+ g.save();const halo=(px,py,r,a)=>{const h=g.createRadialGradient(px,py,0,px,py,r);h.addColorStop(0,`rgba(255,206,122,${a})`);h.addColorStop(1,'rgba(255,206,122,0)');g.fillStyle=h;g.fillRect(px-r,py-r,2*r,2*r)};
+ halo(lx,ly,34*z+6,lit);halo(lx,ly,7*z+2,lit);
+ for(let i=1;i<7;i++){g.fillStyle=`rgba(255,200,115,${lit*(.42-i*.055)})`;g.fillRect(lx-7*z+Math.sin(T*3+i*1.7)*i*1.3*z,y+(18+i*10)*z,14*z,2.5*z)}g.restore()}
 function painting(g,key,T){const f=FX[key]||{},img=I[key];if(!img){g.fillStyle='#f5f2ea';g.fillRect(0,0,W,H);return}
- cover(g,img,1,.5,f.fy??.5);
+ if(f.lift&&I[f.lift[0]]&&I[f.lift[1]]){cover(g,I[f.lift[0]],1,.5,.5);leaving(g,T)}else cover(g,img,1,.5,f.fy??.5);
  if(f.swap&&I[f.swap[0]]&&T>f.swap[1]){g.globalAlpha=span(T,f.swap[1],f.swap[1]+(f.swap[2]||.5));cover(g,I[f.swap[0]]);g.globalAlpha=1}
  const b=f.blink;if(b&&I[b[0]]&&b[1].some(a=>T>a&&T<a+.18)){g.save();g.beginPath();g.rect(...b[2]);g.clip();cover(g,I[b[0]]);g.restore()}}
 function effects(key,T){const f=FX[key]||{};
@@ -310,8 +318,6 @@ function effects(key,T){const f=FX[key]||{};
  (f.glint||[]).forEach(([x,y,w,h,n],j)=>{const r=rnd(31+j);for(let i=0;i<n;i++){const px=x+r()*w+Math.sin(T*.6+i)*8,py=y+r()*h,a=Math.pow(Math.abs(Math.sin(T*(.8+r())+i)),8)*.9;X.fillStyle=`rgba(255,248,220,${a})`;X.fillRect(px,py,6+r()*20,1.8)}});
  (f.motes||[]).forEach(([x,y,w,h,n],j)=>{const r=rnd(77+j);for(let i=0;i<n;i++){const u=(r()+T*.05*(.5+r()))%1,px=x+r()*w+Math.sin(T+i)*12,py=y+h*(1-u);glow(px,py,2.5+r()*3.5,'255,234,190',Math.sin(u*Math.PI)*.75)}});
  for(const [x,y,s] of f.steam||[])for(let i=0;i<5;i++){const u=(T*.16+i/5)%1;glow(x+Math.sin(T+i*2)*14*u,y-u*130,10+u*26,'255,255,255',s*Math.sin(u*Math.PI))}
- /* lamps of a boat leaving across dark water, their reflections breaking up */
- if(f.boat){const [x0,y0,x1]=f.boat,x=lerp(x0,x1,span(T,1,13)),fade=1-span(T,9,13.5);for(let i=0;i<4;i++){const bx=x+i*24;glow(bx,y0,16,'255,214,140',.9*fade);for(let k=1;k<9;k++){X.fillStyle=`rgba(255,205,130,${(.5-k*.05)*fade})`;X.fillRect(bx-6+Math.sin(T*3+k*1.7+i)*(k*1.8),y0+10+k*9,12,2.5)}}}
  if(f.mist){const r=rnd(5);for(let i=0;i<14;i++){const x=(r()*1700+T*(8+r()*12))%1700-150;glow(x,f.mist+r()*70,90+r()*90,'255,250,245',.12)}}}
 /* page 11: when he sees the tin he goes back. Ink runs out from it until only he and the tin have colour,
    the dust slows, and one red wrapper keeps falling */
@@ -350,8 +356,9 @@ function scenePage(T){const real=T,stop=PAGES[p].pic==='p11-tin';let hold=0;
  if(f.bloom){const [other,at,x,y]=f.bloom,b=span(T,at,at+(key==='e-p18-then'?4:3.5));const gone=f.back?span(T,f.back,f.back+1.5):0;if(b>0&&gone<1&&I[other]){X.save();X.globalAlpha=1-gone;if(b<1){X.beginPath();const R=b*b*1500;for(let a=0;a<6.3;a+=.15){const q=R*(1+Math.sin(a*5)*.13+Math.sin(a*11+2)*.06);X.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}X.clip()}cover(X,I[other]);X.restore()}}
  if(key==='e-p18-then')warmth(T,f);
  if(f.tear&&I[f.tear[0]]&&T>f.tear[1]){X.globalAlpha=span(T,f.tear[1],f.tear[1]+1.4);cover(X,I[f.tear[0]]);X.globalAlpha=1}
+ if(key==='e1-dusk'){const a=span(T,3,8);for(const [x,y,q] of[[566,418,44],[548,470,26],[200,372,18],[1050,366,20],[1180,372,16],[905,380,14],[1290,360,18]]){X.save();X.globalCompositeOperation='lighter';glow(x,y,q*(1+.06*Math.sin(T*3+x)),'255,190,100',a*.8);X.restore()}}
  X.restore();
- if(key==='e1-dusk'){evening(T,span(T,1,9)*.95);const a=span(T,3,8);for(const [x,y,q] of[[566,418,44],[548,470,26],[200,372,18],[1050,366,20],[1180,372,16],[905,380,14],[1290,360,18]]){X.save();X.globalCompositeOperation='lighter';glow(x,y,q*(1+.06*Math.sin(T*3+x)),'255,190,100',a*.8);X.restore()}}
+ if(key==='e1-dusk')evening(T,span(T,1,9)*.95);
  if(stop){if(hold>0){const g=X.createRadialGradient(730,250,230,730,300,860);g.addColorStop(0,'rgba(20,14,30,0)');g.addColorStop(1,`rgba(20,14,30,${hold*.4})`);X.fillStyle=g;X.fillRect(0,0,W,H)}
   dust(real<2.2?real:real<5.4?2.2+(real-2.2)*.15:real-2.72);
   if(real>2.4&&real<9){const k=(real-2.4)/6.4;scrap(lerp(560,640,k)+Math.sin(real*1.5)*38,lerp(-40,640,k),Math.sin(real*1.15)*.9,.35+.65*Math.abs(Math.cos(real*1.25)),2.3)}}}
@@ -424,7 +431,7 @@ async function toCover(){ready=false;closed=true;opening=0;clearBox();$('sweets'
 function openSeal(){if(!ready||opening)return;if(introOn()){introAt=-1e9;return}$('b-warm').hidden=true;if(calm){closed=false;go(0)}else opening=performance.now()}
 /* only the pictures near the reader are unpacked, to spare the phone's memory */
 const PICS=[['river','deck','sit','collector'],['river','deck','kneel','open','shut'],['read','blink','memory']];
-function need(n){const P=PAGES[n];if(!P)return[];if(P.basket)return ['basket','sweet'];if(!P.pic)return PICS[n];const f=FX[P.pic]||{};return [P.pic,f.swap&&f.swap[0],f.blink&&f.blink[0],f.bloom&&f.bloom[0],f.tear&&f.tear[0]].filter(Boolean)}
+function need(n){const P=PAGES[n];if(!P)return[];if(P.basket)return ['basket','sweet'];if(!P.pic)return PICS[n];const f=FX[P.pic]||{};return [P.pic,f.swap&&f.swap[0],f.blink&&f.blink[0],f.bloom&&f.bloom[0],f.tear&&f.tear[0],...(f.lift||[])].filter(Boolean)}
 function load(n){const want=new Set([...need(n-1),...need(n),...need(n+1)]);if(n<2){want.add('env-shut');want.add('env-open');want.add(FXSET.title+'-ink');want.add(FXSET.title+'-time')}for(const k in I)if(!want.has(k))delete I[k];
  return Promise.all([...want].filter(k=>!I[k]&&SRC[k]).map(k=>{const i=new Image();i.src=SRC[k];return i.decode().then(()=>{I[k]=i})}))}
 /* turning the page: a wash of the next painting spreads over the last one */

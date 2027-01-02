@@ -31,6 +31,9 @@ if BOOK in ('book','demo'):
 # the painted title on the envelope and the order the brush writes it in (cut_title.py)
 for n in ('title-ink','title-time')+(('title-th-ink','title-th-time') if os.environ.get('BOOK')=='demo' else ()):
     ART[n]='data:image/webp;base64,'+base64.b64encode(open(os.path.join(A,n+'.webp'),'rb').read()).decode()
+# page 13's boat, lifted out of its painting (lift_boat.py)
+add('p12-empty',1500)
+im=Image.open(os.path.join(A,'p12-boat.webp'));im=im.resize((round(im.width*1500/3061),round(im.height*1500/3061)),Image.LANCZOS);b=io.BytesIO();im.save(b,'WEBP',quality=90,method=6);ART['p12-boat']='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
 # paper objects for the speech boxes, cover and last page: cut from sheets laid out in a grid
 def cells(sheet,names,cols,rows,width):
     p=os.path.join(A,sheet+'.webp')
