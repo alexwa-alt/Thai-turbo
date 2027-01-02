@@ -50,8 +50,7 @@ Think about how often a player meets each word again after the first time. The w
 
 Agreed on 2 January 2027, from Apple’s and Google’s accessibility guidance.
 
-- `Medium` **Bigger tap areas for words:** tappable words are about 40 pixels tall. Make them at least 48. Test thoroughly, with before and after screenshots to review.
-- `Low` **A name for each speaker button:** a screen reader should say which word or line each one plays, not just “Play the Thai audio”.
+- `Medium` **Bigger tap areas for words in the two stories:** words in ordinary lines of text are now 48 pixels tall on a touch screen. Words painted into “Little buffalo” and “Mekhala and Ramasun” are about 23 to 28 pixels on a phone held sideways, because their lines would have to be laid out again. That is an art decision, so it stays here for now (2 January 2027).
 - `Low` **Follow the iPhone’s own text size:** start the Text size setting from the phone’s, so nobody has to set it twice. Only suggested.
 
 ### 1. Visitors who notice your things, and presents
@@ -163,6 +162,10 @@ Raised on 2 January 2027 from the accessibility guidance. Each needs a thorough 
 - `High` **One clear next step on Today:** show one main thing to do, with the rest folded away. With 10 symbols and no words met, the page is about three phone screens long.
 - `High` **Section ribbon at the bottom on phones:** Today, Learn, Explore and the rest would sit within reach of a thumb, as Apple places tab bars. Anything at the bottom of the screen has to allow for Apple’s system swipe up to go home, so that the two don’t clash.
 
+To revisit later, noted on 2 January 2027 while building the ferry story:
+
+- `High` **Sound throughout the stories:** river, paper, wrappers, lamps and the like, with a way to mute. Agreed to look at it again; nothing about it is decided yet. It needs listening on a phone.
+
 ## Suggested, but never decided
 
 You haven’t said yes or no to these.
@@ -170,7 +173,7 @@ You haven’t said yes or no to these.
 | Idea | What it would do | Size | Supervision |
 |---|---|---|---|
 | More wonder in the Mekhala and Ramasun tale | Small finds on tapping, birds and fish between scenes, and a child who covers their ears. The fuller list is in a private page from the chat that built the tale | Medium to large | High |
-| “Not checked yet” for beginners | At the two easiest levels, the mark is hidden on the game’s own Thai. Beginners are told once that it’s a draft. This would show it beside each line | Tiny | Low |
+| More wonder and livelier dialogue boxes in the ferry story | Boxes made of the story’s own paper things, and small effects page by page. The recommended ideas are built into the trial book. The rest of the numbered list, in a private page from the chat that built the tale, is only suggested | Medium to large | High |
 | “Make this easier” | Paste in a Thai message and get a simpler version. It needs a warning about private messages | Large | Medium |
 | Your own situation, part two | Adds surprises, a “Take it with you” list of your best lines, and a “How did it go?” question afterwards | Medium | Medium |
 | Your things in the big picture of the building | What you’ve bought shows in the cutaway view, in your colours | Medium | Medium |
@@ -182,6 +185,8 @@ You haven’t said yes or no to these.
 | Story feedback that listens to your voice | Would judge accent and tones, which today’s feedback can’t, because it only reads a transcript. Needs an AI service that accepts sound. Text feedback was chosen for now | Large | High |
 | A tested way to undo a bad update | Writes down how to put the previous live version back, and tries it once before it’s needed | Small | Medium |
 | Protect the main copy of the code | Sets GitHub to refuse overwriting or deleting `main`. A settings change that only you can make | Tiny | Medium |
+
+Decided against: showing “Not checked yet” beside each of the game’s own lines for beginners (2 January 2027). It isn’t worth the clutter.
 
 ## For version 2, and the phone app
 
@@ -209,8 +214,7 @@ Suggested in a chat about the phone app, and not agreed unless it says so.
 - `Medium` **Faces that react:** 23 people have them. Everyone else keeps one expression.
 - `Medium` **The sun in outdoor places:** on a phone it slides sideways with the picture in places like the farm and market, because it’s painted in. Fixing it means repainting those pictures.
 - `Medium` **English in the lesson pictures** (suggested, not agreed): the signs painted into the places are now in romanised Thai, but many close-up pictures in the lessons still have English on signs, forms, labels and menus, mostly in the café story (“CLOSED”, “SUGAR”, “FORM 7”). Some of those words help the player follow the picture, so decide which to change.
-- `Low` **One test that stalls on GitHub** (suggested, not agreed): `node areas.js rest` has timed out while loading a page on GitHub’s machines, which turns a good run red. It passes on its own elsewhere. Finding the cause would save the reruns.
-- `Low` **Slow tests** (suggested, not agreed): many tests pause for fixed lengths of time, which is most of the time in the slowest ones. Replacing those pauses with waiting for the thing itself would speed up every run. It has to be done test by test: shortening them all at once broke 9 of the 79 tried.
+- `Low` **Slow tests** (partly done): the play-through tests no longer sit through the pause after each turn, which was most of their time. Others still pause for fixed lengths of time (`friends.js`, `welcome.js` and `bgkinds.js` have many). Replacing those with waiting for the thing itself has to be done test by test: shortening them all at once broke 9 of the 79 tried.
 
 ## Waiting for a person
 

@@ -53,6 +53,10 @@ dialog{border:0;padding:0;width:min(600px,100vw - 20px);inset:0 0 var(--ask);max
 .taps{flex:1;min-width:0}.taps .sub{line-height:1.9;font-weight:700}button.w{display:inline;min-height:0;padding:4px 2px;margin:0 -2px;border-radius:7px;background:none;color:inherit;font:inherit;line-height:inherit;text-decoration:underline dotted 2px color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:5px}
 button.w[aria-expanded=true]{background:var(--pink);color:var(--onpink);text-decoration:none}.taps .gl{margin:4px 0 2px;padding:6px 12px;border-left:4px solid var(--pink);border-radius:4px 10px 10px 4px;background:var(--paper);color:var(--ink);font-size:max(16px,min(16px * var(--ts,1),48px));font-weight:400;line-height:1.4;overflow-wrap:anywhere}.taps .gl b{color:var(--thai);margin-right:6px}
 .taps .tip{display:block;font-size:max(14px,min(14px * var(--ts,1),48px))}.taps .gx{display:flex;flex-wrap:wrap;gap:0 18px;margin:0 0 4px;font-size:max(15px,min(15px * var(--ts,1),48px))}.gx .link{padding:0;text-align:left}.them~.them .tip{display:none}.ex .gl{background:var(--tint)}#hunt button.w[aria-expanded=true]{background:var(--onpink);color:var(--pink)}
+/* On a touch screen a word you can tap is 48px tall to a finger (Apple asks for 44, Android for 48). The lines sit 48px apart so that two never share a strip; the word and its highlight look as they did. */
+@media (pointer:coarse){div.taps>b.sub,#hunt .sub{line-height:48px}.taps .sub button.w{line-height:1.9}#hunt .sub button.w{line-height:1.3}
+.taps .sub button.w:not(.dash){position:relative}.taps .sub button.w:not(.dash)::after{content:'';position:absolute;left:0;right:0;top:50%;height:48px;min-height:100%;transform:translateY(-50%)}
+.taps .sub button.w.dash{padding-block:7px;margin-block:-3px}}
 #hunt .nb,.nb{display:inline;white-space:nowrap}
 .pickword{font-size:max(21px,min(21px * var(--ts,1),48px));font-weight:700}
 
@@ -309,6 +313,7 @@ button.w.fe-mark{color:var(--thai);box-shadow:inset 0 -3px var(--pink);border-ra
 .rwords button.rw{display:inline;min-height:0;padding:3px 2px;margin:0 -2px;border:0;border-image:none;border-radius:7px;background:none;color:inherit;font:inherit;text-decoration:underline dotted 2px color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:5px}.rwords button.rw[aria-expanded=true]{background:var(--pink);color:var(--onpink);text-decoration:none}
 .rlines li:not(.said) .gl{background:var(--tint)}.ren .link{padding:4px 0;min-height:40px;font-size:max(15px,min(15px * var(--ts,1),48px))}.ren p{margin:4px 0 2px}
 .newin{margin-bottom:6px}.newin button:not(.spk){font-size:max(14px,min(14px * var(--ts,1),48px));padding:6px 10px;max-width:112px;line-height:1.25}
+@media (pointer:coarse){.rwords{line-height:48px}.rwords button.rw{position:relative;line-height:1.8}.rwords button.rw::after{content:'';position:absolute;left:0;right:0;top:50%;height:48px;min-height:100%;transform:translateY(-50%)}}
 /* tell it again */
 .taline{height:4px;margin:18px 0 0;border-radius:2px;background:color-mix(in srgb,currentColor 14%,transparent)}.taline i{display:block;height:100%;width:0;border-radius:2px;background:color-mix(in srgb,currentColor 45%,transparent)}
 #tasay .say{align-items:flex-start}#body #tasaid{flex:1;font:inherit;font-size:max(17px,min(17px * var(--ts,1),48px))}
