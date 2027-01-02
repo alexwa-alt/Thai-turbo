@@ -141,6 +141,13 @@ The game marks the holidays people in Thailand celebrate with a special event, a
 - **Perhaps:** a story about the history of the holiday to go with it.
 - **Related:** the “Festival items” idea under [Suggested, but never decided](#suggested-but-never-decided), which hasn’t been agreed.
 
+### Revisit quizzes for Grammar Quests
+
+A two-minute quiz on each finished quest, made from the quest’s own lines, which restores the petals of its krathong on the Learn path. [The proposal](https://claude.ai/artifact/ALa3QJhtzF5VFGvQmGHHJE) has the structure and three decisions still open.
+
+- `Medium` **Agreed:** krathongs lose petals at widening gaps until a short quiz restores them (2 January 2027).
+- `Medium` **Only suggested:** how the quiz is put together, which quests mix, and fresh sentences made by swapping words.
+
 ## Grammar to include eventually
 
 **Supervision: Medium** for each topic. You choose which, and the Thai needs checking.
