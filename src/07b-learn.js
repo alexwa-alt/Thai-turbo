@@ -28,7 +28,7 @@ function learnPage(){const d=DOORS.find(d=>d.id===sub);if(d)return doorPage(d);i
 /* My Thai: how you're getting on, what you look up, and the people who help */
 const metWords=()=>allWords().filter(w=>known(w.id)).length;
 function minePage(){const r=pgRow,w=metWords(),q=on('gq')&&self.MORE?MORE.quests:[],sm=similarAt().length,u=unsorted().length,nw=notesNew().length,tl=Object.values(S.tutor).filter(x=>!x.gone).length,g=featOf('goal'),lt=LETTERS.filter(l=>learnt(l.c)).length;
- const nums=[[w,`${w===1?'word':'words'} ${gapLast()?'you know':'you’ve met'}`],...q.length?[[`${q.filter(x=>gqKept(x.id).d).length} of ${q.length}`,'quests finished']]:[],...reads('script')?[[`${lt} of ${LETTERS.length}`,'symbols you can read']]:[]];
+ const nums=[[w,`${w===1?'word':'words'} you’ve met`],...q.length?[[`${q.filter(x=>gqKept(x.id).d).length} of ${q.length}`,'quests finished']]:[],...reads('script')?[[`${lt} of ${LETTERS.length}`,'symbols you can read']]:[]];
  return `<h2 class="pg">My Thai</h2><div class="panel nums3">${nums.map(([n,s])=>`<p><b>${n}</b><small>${s}</small></p>`).join('')}</div>
  ${g?`<button class="panel week" data-act="feat" data-id="goal"><strong>Your week</strong><small>${txt(g.sub)}</small></button>`:''}
  <div class="panel">${partsHtml([['Look something up',[r('book','Word book','Every word in the game'),featRow('phrases'),sm?r('similar','Similar words',`${sm} ${sm===1?'set':'sets'} to compare`):'',r('letters','Thai symbols',`${lt} of ${LETTERS.length} learnt`)]],

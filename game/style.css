@@ -515,7 +515,6 @@ body:has(#sheet[open]) :is(.folk,.bg-under) *,.unseen :is(.folk,.bg-under) *{ani
 .wel{max-width:560px;margin:10px auto 26px;display:grid;gap:14px}.wel.hello{border:0;padding:0;align-items:stretch}.wel h2.pg{margin-top:4px}.wel h2:focus{outline:none}.wel .secsub{text-align:center;margin:0}.wel .rows{margin:0}
 .wel-pic{width:100%;height:auto;border-radius:14px;border:3px solid #d9a336;display:block}#body .wel-pic{max-height:200px;object-fit:cover;margin:10px 0}
 .wel-more{border:0;border-image:none;background:none;color:#fbe3b4;text-decoration:underline;min-height:44px}
-.where .wel-n{font-weight:600;text-align:center;color:#fbe3b4;font-size:max(20px,min(20px * var(--ts,1),48px));margin:6px 0 0}.wel-n b{color:#f6cf6b;font:700 max(34px,min(34px * var(--ts,1),48px))/1 Charm,Mali,serif;padding:0 3px}
 .wel-next{padding:0;border:3px solid #d9a336;border-image:none;border-radius:16px;overflow:hidden;background:var(--paper);text-align:left;display:block}.wel-next img{width:100%;height:auto;display:block}.wel-next span{display:grid;gap:3px;padding:14px 18px 16px}.wel-next strong{font-size:max(21px,min(21px * var(--ts,1),48px))}.wel-next em{font-style:normal;opacity:.8}
 .wel-cup{display:block;width:min(100%,280px);margin:2px auto 8px}.wel-map{width:min(76%,250px)}.wel-two b,.wel-two small{display:block}.wel-two b{font-size:max(20px,min(20px * var(--ts,1),48px))}#body .wel-two{margin-top:12px}#body .bar{margin-bottom:12px}
 .wel-list{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px}.wel-list li{display:flex;align-items:center;gap:10px}

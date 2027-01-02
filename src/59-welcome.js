@@ -12,8 +12,6 @@ greet.busy=()=>welMeeting()||!!wel; // nothing else is fetched meanwhile
 const welHolds=b=>(!settled||!ageOk())&&nothingYet()&&(greet.hold(b),true);
 function welHeld(){const t=greet.tap;greet.tap=null;if(t&&isNewHere())document.querySelector(`.wel.hello [data-act="${t[0]}"]${t[1]?`[data-v="${t[1]}"]`:''}`)?.click()}
 const welQuiet=()=>!!welKept().quiet&&!taleStarted()&&!S.q.q&&WORDS.filter(w=>known(w.id)).length<WEL_FULL;
-// Things they have said aloud: the first conversation's, and any word they have tried to say since
-const welSay=()=>{const w=welKept().said?welTalk().words:[],ids=w.flatMap(x=>x.id||[]);return w.length+Object.keys(S.cards).filter(k=>k.endsWith('.say')&&S.cards[k].reps&&!ids.includes(k.slice(0,-4))).length};
 const welOut='<button class="soft wide" data-act="wel-out">Just let me look around</button>';
 const welRow=(a,v,t,s,on)=>`<button data-act="${a}" data-v="${v}" ${on===undefined?'':`aria-pressed="${on}"`}><strong>${t}</strong>${s?`<small>${s}</small>`:''}</button>`;
 function welPage(){const k=welKept().step;
@@ -25,13 +23,13 @@ function welMeet(p){const q=welNew(p).slice(0,Math.min(WEL_FEW,gets('meet'))).ma
 // When the first words run out: the first Grammar Quest, then the main story
 const welAfter=()=>{const q=GQFIRST,k=gqKept(q.id);return on('gq')&&!k.d?`<button class="wel-next" data-act="gq-side"><img src="${thumbOf('food')}" width="400" height="224" alt=""><span><small>Your next small step</small><strong>${esc(q.title)}</strong><em>${esc(q.sub)}. ${k.i?'Carry on where you left off':'About ten minutes'}</em></span></button>`
  :essNext()?essWel():`<button class="wel-next" data-act="story"><img src="${thumbOf('condo')}" width="400" height="224" alt=""><span><small>Your next small step</small><strong>Begin the main story</strong><em>It teaches you each word before you need it</em></span></button>`};
-// Today for the first few days: what you can say, one next step, one short repeat
+// Today for the first few days: one next step, one short repeat
 // What the first coins are for: the coffee cup, until they have one. With enough coins, buying it becomes the next step and the words wait below.
 const welWare=()=>bought().length?null:HOMEWARE.find(h=>h.id==='gaewgaafae');
 const welBuy=h=>`<button class="wel-next wel-buy" data-act="buy-it" data-id="${h.id}">${thumb(h.id)}<span><small>Your next small step</small><strong>${giftDue(h.id)?`A ${esc(wareName(h.id))} for you`:`Buy the ${esc(wareName(h.id))}`}</strong><em>${giftDue(h.id)?'A present. Say thank you in Thai, then paint it any colour you like':'You have enough coins. You ask for it in Thai, then paint it any colour you like'}</em></span></button>`;
 const welSave=h=>{const n=h.price-coins();return `<button class="soft wel-save" data-act="shop">${thumb(h.id)}<span><strong>${n} more ${n===1?'coin':'coins'} for the ${esc(wareName(h.id))}</strong><small>The first thing for your home. You paint it yourself.</small>${bar(coins(),h.price)}</span></button>`};
-function welToday(){const p=keep('tour').shop&&welNew('super').length?'super':welNext(),n=welSay(),m=wordsMet(),d=reviewedEnough()?0:due().length,few=p&&Math.min(WEL_FEW,gets('meet'),welNew(p).length),h=welWare(),buy=h&&!firstStep()&&coins()>=h.price;
- return `<div class="wel"><h2 class="wel-n">${n?`You can say <b>${n}</b> ${n===1?'thing':'things'} in Thai${m>n?`, and you know <b>${m}</b> words`:''}.`:'Today'}</h2>${firstCard()||(welKept().sc?fsCard():buy?welBuy(h):p?`<button class="wel-next" data-act="wel-next" data-id="${p}"><img src="${thumbOf(p)}" width="400" height="224" alt=""><span><small>Your next small step</small><strong>${['','One word','Two words','Three words','Four words','Five words'][few]} for ${WELCOME.first[p].for}</strong><em>About three minutes</em></span></button>`:welAfter())}${h&&!buy?welSave(h):''}
+function welToday(){const p=keep('tour').shop&&welNew('super').length?'super':welNext(),d=reviewedEnough()?0:due().length,few=p&&Math.min(WEL_FEW,gets('meet'),welNew(p).length),h=welWare(),buy=h&&!firstStep()&&coins()>=h.price;
+ return `${homeQ('What do you want to learn today?',HOME_LINE)}<div class="wel">${firstCard()||(welKept().sc?fsCard():buy?welBuy(h):p?`<button class="wel-next" data-act="wel-next" data-id="${p}"><img src="${thumbOf(p)}" width="400" height="224" alt=""><span><small>Your next small step</small><strong>${['','One word','Two words','Three words','Four words','Five words'][few]} for ${WELCOME.first[p].for}</strong><em>About three minutes</em></span></button>`:welAfter())}${h&&!buy?welSave(h):''}
  <div class="rows">${buy&&p?`<button data-act="wel-next" data-id="${p}"><strong>${['','One word','Two words','Three words','Four words','Five words'][few]} for ${WELCOME.first[p].for}</strong><small>About three minutes</small></button>`:''}${stuckDone()||welKept().sc?'':'<button data-act="day-stuck"><strong>What to say when you’re stuck</strong><small>Two phrases, about a minute</small></button>'}${essNext()&&(p||on('gq')&&!gqKept(GQFIRST.id).d)?essRow():''}${d?`<button data-act="water"><strong>Repeat what you’ve learnt</strong><small>About a minute</small></button>`:welKept().said?`<button data-act="wel-again"><strong>${welTalk().again}</strong><small>About a minute</small></button>`:''}${numsDone()?'':'<button data-act="nums"><strong>Numbers one to ten</strong><small>About two minutes</small></button>'}</div><button class="soft wide" data-act="wel-all">Show me everything</button></div>`}
 
 /* the conversation: they ask, you choose. The first is yours, so any answer is right. The second is for a friend, with what they'd like to go by and no English */
@@ -84,7 +82,7 @@ function welFinish(){const first=!welKept().said;if(first){wel.paid=10;reward(10
  welPut({step:'',said:1,quiet:first?1:welKept().quiet,sc:first?'noisy':welKept().sc});save()}
 
 function welLevel(b){if(welHolds(b))return;const sp=+b.dataset.v;hi={sp,rd:1};helloSave();if(sp>2){welPut({step:''});render();return helloPlace()}welPut({step:'need'});render();welTop()}
-const welTop=()=>{scrollTo({top:0});const h=$('.wel h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
+const welTop=()=>{scrollTo({top:0});const h=$('.where h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
 Object.assign(EXTRA,{'wel-level':welLevel,'wel-need':b=>{welPut({need:b.dataset.v,step:'coffee'});render();welTop()},
  // Leaving is never a dead end: the page is the full one, and every place is open from there
  'wel-out':b=>{if(welHolds(b))return;if(isNewHere()){hi={sp:1,rd:1};helloSave()}welPut({step:'',quiet:0});render();scrollTo({top:0})},
