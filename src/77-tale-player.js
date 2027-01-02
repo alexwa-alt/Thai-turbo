@@ -145,7 +145,7 @@ function place(s,at){const vw=c.clientWidth,vh=c.clientHeight,key=[vw,vh,...at.f
  const k=Math.min(vw/W,vh/H),ox=(vw-W*k)/2,oy=(vh-H*k)/2;
  at.forEach((a,n)=>{const ws=layer.children[n].querySelectorAll('.w'),f=layer.children[n].querySelector('.f'),parts=tlParts(LINES(page)[n]);s.font=a.font;
   // the face is painted with its middle 80 to the left of the words and 40 below the top of their buttons, 112 across. A finger needs at least 44 on screen
-  if(f){const d=Math.max(44,112*k);f.hidden=a.a<=.5;Object.assign(f.style,{left:ox+(a.x-80)*k-d/2+'px',top:oy+(a.top+40)*k-d/2+'px',width:d+'px',height:d+'px'})}let before='',j=0;
+  if(f){const z=a.z||1,d=Math.max(44,112*k*z);f.hidden=a.a<=.5;Object.assign(f.style,{left:ox+(a.x-80*z)*k-d/2+'px',top:oy+(a.top+40*z)*k-d/2+'px',width:d+'px',height:d+'px'})}let before='',j=0;
   parts.forEach((p,m)=>{if(m%2){const b=ws[j++],x0=a.x+s.measureText(before).width;b.hidden=a.a<=.5;Object.assign(b.style,{left:ox+x0*k+'px',top:oy+a.top*k+'px',width:s.measureText(p).width*k+'px',height:a.h*k+'px'})}before+=p})})}
 const appear=(i,t)=>{const at=i===0?[1.8]:PAGES[i].at;return LINES(i).map((_,k)=>ease((t-(at[k]??at[at.length-1]))/.6))};
 function words(s,i,t){const al=appear(i,t),ls=LINES(i);s.textBaseline='alphabetic';
@@ -153,9 +153,11 @@ function words(s,i,t){const al=appear(i,t),ls=LINES(i);s.textBaseline='alphabeti
  s.font=`600 58px ${FONT}`;const shown=ls.map(tlShown),widest=Math.max(...shown.map(l=>s.measureText(l).width)),left=PAGES[i].textX||190;
  // whoever speaks has a face beside their first line, and their own colour. The narrator has neither. A page with faces sets all its words in from them
  const who=ls.map((l,k)=>tlWho(book,i,k)),named=who.map((w,k)=>w&&w!==who[k-1]),indent=who.some(Boolean)?136:0,tx=left+indent,ys=[];let y=above?235:200;ls.forEach((l,k)=>{if(k)y+=(above?named[k]?150:138:named[k]?named[k-1]?128:112:96)+(english?30:0);ys.push(y)});
- place(s,ys.map((y,k)=>({x:tx,top:y-60,h:84,a:al[k],font:`600 58px ${FONT}`})));
+ // the Text size setting makes the words and faces bigger, as far as 140%: past that they would cover the pictures
+ const z=Math.min(textSize,1.4);place(s,ys.map((y,k)=>({x:left+(tx-left)*z,top:140+(y-200)*z,h:84*z,z,a:al[k],font:`600 ${58*z}px ${FONT}`})));
+ s.save();s.translate(left,140);s.scale(z,z);s.translate(-left,-140);
  if(al[0])halo(s,left+(widest+indent)/2,(ys[0]+y)/2-(above?40:20),(widest+indent)/2+150,(y-ys[0])/2+(above?170:140),al[0]);
- ls.forEach((l,k)=>{s.globalAlpha=al[k];const y=ys[k]+(1-al[k])*14;if(named[k])face(s,who[k],left+56,y-20);s.fillStyle=who[k]?.[1]||INK;s.font=`600 58px ${FONT}`;s.fillText(shown[k],tx,y);if(above)thaiAbove(s,l,tx,y);if(english){s.font=`400 34px ${FONT}`;s.fillStyle='#5b473a';s.fillText(l[2],tx,y+46)}});s.globalAlpha=1}
+ ls.forEach((l,k)=>{s.globalAlpha=al[k];const y=ys[k]+(1-al[k])*14;if(named[k])face(s,who[k],left+56,y-20);s.fillStyle=who[k]?.[1]||INK;s.font=`600 58px ${FONT}`;s.fillText(shown[k],tx,y);if(above)thaiAbove(s,l,tx,y);if(english){s.font=`400 34px ${FONT}`;s.fillStyle='#5b473a';s.fillText(l[2],tx,y+46)}});s.restore();s.globalAlpha=1}
 // Each word's Thai over its romanised form. A word already shown in Thai needs none
 function thaiAbove(s,l,x0,y){const th=l[3].split(' ');let before='',j=0;
  tlParts(l).forEach((p,m)=>{if(m%2){const w=th[j++];if(!inThai(w)){const pic=thaiPic(w);s.font=`600 58px ${FONT}`;s.drawImage(pic,x0+s.measureText(before).width+(s.measureText(p).width-pic.width)/2,y-128)}}before+=p});s.font=`600 58px ${FONT}`}
