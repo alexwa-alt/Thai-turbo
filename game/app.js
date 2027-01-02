@@ -113,7 +113,7 @@ function speakAs(){const k=S.set.me==='f'?'f':'m';if(k===spoken)return;spoken=k;
 // Leave it false here. `./build.sh app` makes a copy of the game with it on, in build/app/. Everything that differs asks APP_VERSION, or uses wd() below for words.
 const APP_VERSION=false;
 // The version shown in the Menu and sent with a fault report: the date, and a short code for what's in the game. build.sh fills it in.
-const BUILT='2027-01-02 · 82df';self.BUILT=BUILT;
+const BUILT='2027-01-02 · b800';self.BUILT=BUILT;
 const wd=(page,app)=>APP_VERSION?app:page; // words that differ: on claude.ai, then in the app
 document.documentElement.toggleAttribute('data-app',APP_VERSION);
 // Who runs the app. Shown in the privacy policy and when somebody reports a reply. Don't fill these in here: this file is public.
@@ -7130,9 +7130,9 @@ function tlThaiPic(w){const font=`500 50px 'Noto Sans Thai Looped'`,ch=[...w],ma
 /* the open book: a full-screen dialog of its own, so the practice panel can open over it */
 function tlOpen(id){const book=MORE.tales.books[id];if(!book||tl||!tlHow)return;hush();
  const d=document.createElement('dialog');d.id='tale';d.setAttribute('aria-label',book.title[2]);
- d.innerHTML=`<div class="tale-view" tabindex="-1" data-how="${tlHow}"${book.paper?' data-paper':''}>${book.paper?'':'<canvas role="img"></canvas><div class="tale-words"></div>'}<p class="tale-wait" role="status">Mixing the paints…</p>
+ d.innerHTML=`<div class="tale-view" tabindex="-1" data-how="${tlHow}"${book.paper?` data-paper data-own="${book.own||'TalePaper'}"`:''}>${book.paper?'':'<canvas role="img"></canvas><div class="tale-words"></div>'}<p class="tale-wait" role="status">Mixing the paints…</p>
   ${tlEndCard(book.end||MORE.tales.end)}
-  <div class="tale-bar"><button data-tale="prev" aria-label="Previous page">‹</button><button data-tale="next" aria-label="Next page">›</button><button data-tale="en">English</button><button data-tale="thai" hidden>Thai letters</button><button data-tale="again">${book.paper?'Replay line':'Replay page'}</button>${book.paper?'<button data-tale="sound">Sound on</button>':''}</div>
+  <div class="tale-bar"><button data-tale="prev" aria-label="Previous page">‹</button><button data-tale="next" aria-label="Next page">›</button><button data-tale="en">English</button><button data-tale="thai" hidden>Thai letters</button><button data-tale="again">${book.paper&&!book.own?'Replay line':'Replay page'}</button>${book.paper&&!book.own?'<button data-tale="sound">Sound on</button>':''}</div>
   <div class="tale-left"><button class="tale-help" data-tale="help" data-act="tale-help" hidden${tlHow==='friend'?' disabled title="Switched off while you read to your friend"':''}>${tlHow==='ai'?'Read to AI':'Practise'}</button>${tlHow==='mp3'?'<button data-act="tale-rec">● Record</button>':''}</div><button class="tale-x" data-act="tale-close" aria-label="Close the story">✕</button></div>`;
  document.body.append(d);d.showModal();d.querySelector('.tale-view').focus({preventScroll:true});
  const me=tl={id,book,d},saved=keep('tales')['at_'+id]||0;
@@ -7444,7 +7444,7 @@ function tlMatch(text,words){let s=text.replace(/[^\u0e01-\u0e3a\u0e40-\u0e4e]/g
 // The tone a romanised syllable is written with
 const tlTone=rom=>{const m=rom.normalize('NFD').match(/[\u0300\u0301\u0302\u030c]/)?.[0];return {'\u0300':'l','\u0301':'h','\u0302':'f','\u030c':'r'}[m]||'m'};
 // “Sounds like “hen”, a female chicken, with a rising tone: …” for a word of a book. The tone comes from the word's marks, so the two can't disagree
-function tlSay(rom){const k=wkey(rom),like=MORE.tales.sounds[k];if(!like)return '';const t=k.split('-').map(p=>tlTone(p)),name=x=>({m:'mid',l:'low',f:'falling',h:'high',r:'rising'}[x]);
+function tlSay(rom){const k=wkey(rom),like=MORE.tales.sounds[k];if(!like)return '';const t=k.split(/[- ]/).map(p=>tlTone(p)),name=x=>({m:'mid',l:'low',f:'falling',h:'high',r:'rising'}[x]);
  return `Sounds like ${like}. `+(t.length===1?`Say it with a ${name(t[0])} tone: ${HC_TONE[t[0]].replace(/^./,c=>c.toLowerCase())}`:`Tones: ${t.map(name).join(', then ')}.`)}
 // Words of one syllable, each once: the tone line draws one shape at a time
 const tlToneWords=l=>l.words.map((th,i)=>({th,rom:wkey(l.roms[i])})).filter((w,i,a)=>!w.rom.includes('-')&&a.findIndex(x=>x.th===w.th)===i).map(w=>({...w,en:meaning(w.rom,w.th),t:tlTone(w.rom)}));
@@ -7638,7 +7638,7 @@ function twDone(){const ws=Object.keys(tw.book.warm.words).map(twWord),lines=tw.
  sheet('tale-warm','Ready for the story',`<p class="lead">Listen out for these.</p><div class="wlist">${ws.map(w=>`<div>${spk(w.th)}<span><b>${esc(w.rom)}</b><br>${esc(w.en)}</span></div>`).join('')}</div><p class="hint">They’ll come back in your reviews.</p><button class="go" data-act="tale-warm-skip" data-id="${tw.id}">Open the story</button>`)}
 Object.assign(EXTRA,{'tale-warm-go':b=>twStart(b.dataset.id),'tale-warm-skip':b=>{const id=b.dataset.id;tw=null;$('#sheet').close();tlOpen(id)},
  'tale-warm-next':()=>{tw.i++;twPaint()},'tale-warm-show':twShow,'tale-warm-had':twHad,'tale-warm-tile':twTile});
-/* ---------- a story with a player of its own: 2B2's paper theatre (src/tales/2b2), fetched when the book is opened ---------- */
+/* ---------- a story with a player of its own, fetched when the book is opened: 2B2's paper theatre (src/tales/2b2) and 4C1's book (src/tales/4c1) ---------- */
 // It answers to the same things as tlPlayer in src/77 (job, stop, page) plus line(), so the shelf, the Practise panel and the recordings work the same.
 const tlJobs={};
 const tlScript=src=>tlJobs[src]??=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete tlJobs[src];s.remove();no(new Error(src))};document.head.append(s)});
@@ -7648,18 +7648,20 @@ function tlPaper(root,book,at,onPage){
  let player=null,dead=false,english=false,above=tlAboveCan()&&!S.set.talehide,hide;
  const wake=()=>{bar.classList.remove('away');clearTimeout(hide);hide=setTimeout(()=>{bar.classList.add('away');if(bar.contains(document.activeElement))shell.focus({preventScroll:true})},2500)};
  const showEnd=on=>{end.hidden=!on;btn('next').disabled=on;if(on){help.hidden=true;end.querySelector('.go').focus({preventScroll:true})}};
- const told=(i,{first,walking,ended})=>{shell.dataset.page=i;btn('prev').disabled=first;help.hidden=!i||ended;btn('thai').hidden=!i||!tlAboveCan();if(i&&!walking&&!ended)onPage(i)};
+ const told=(i,{first,walking,ended,wordless,last})=>{shell.dataset.page=i;btn('prev').disabled=first;btn('next').disabled=!!last;help.hidden=!i||ended||!!wordless;btn('thai').hidden=!i||!tlAboveCan()||!!wordless;if(i&&!walking&&!ended)onPage(i)};
  btn('prev').onclick=()=>{wake();player?.back()};
  btn('next').onclick=()=>{wake();player?.next()};
  btn('again').onclick=()=>{wake();showEnd(false);player?.replay()};
  btn('en').onclick=e=>{wake();english=!english;e.currentTarget.setAttribute('aria-pressed',english);player?.refresh()};
  btn('thai').onclick=e=>{wake();above=!above;setS('talehide',above?0:1);e.currentTarget.setAttribute('aria-pressed',above);player?.refresh()};
- btn('sound').onclick=e=>{wake();const on=player?.sound();if(on===undefined)return;e.currentTarget.textContent=on?'Sound on':'Sound off';e.currentTarget.setAttribute('aria-pressed',!on)};
+ if(btn('sound'))btn('sound').onclick=e=>{wake();const on=player?.sound();if(on===undefined)return;e.currentTarget.textContent=on?'Sound on':'Sound off';e.currentTarget.setAttribute('aria-pressed',!on)};
  btn('en').setAttribute('aria-pressed',false);btn('thai').setAttribute('aria-pressed',above);
  root.addEventListener('pointermove',wake);
  const fonts=Promise.all(["500 50px 'Noto Sans Thai Looped'"].map(f=>document.fonts.load(f,'ก'))).catch(()=>{});
+ const own=book.own||'TalePaper',more=()=>tlScript(book.art+book.more),
+  thaiTitle=book.title[3].split(' ').every(inThai);
  const job=tlScript(book.art+'art.js').then(()=>tlScript(book.art+'player.js')).then(()=>fonts).then(()=>{if(dead)return;
-  player=self.TalePaper({root,shell,book,at,still,solo:tlHow==='solo',parts:tlParts,inThai,thaiPic:tlThaiPic,esc,above:()=>above,english:()=>english,onPage:told,onEnd:showEnd,onTap:()=>{wake();tlFull(shell)}});
+  player=self[own]({zoom:Math.min(textSize,1.4),thaiTitle,more,hush,root,shell,book,at,still,solo:tlHow==='solo',parts:tlParts,inThai,thaiPic:tlThaiPic,esc,above:()=>above,english:()=>english,onPage:told,onEnd:showEnd,onTap:()=>{wake();tlFull(shell)}});
   wake();return player.job});
  return {job,page:()=>player?.page()||0,line:()=>player?.line()||0,stop(){dead=true;clearTimeout(hide);root.removeEventListener('pointermove',wake);player?.stop()}}}
 /* ---------- events ---------- */

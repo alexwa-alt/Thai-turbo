@@ -12,7 +12,7 @@ function tlMatch(text,words){let s=text.replace(/[^\u0e01-\u0e3a\u0e40-\u0e4e]/g
 // The tone a romanised syllable is written with
 const tlTone=rom=>{const m=rom.normalize('NFD').match(/[\u0300\u0301\u0302\u030c]/)?.[0];return {'\u0300':'l','\u0301':'h','\u0302':'f','\u030c':'r'}[m]||'m'};
 // “Sounds like “hen”, a female chicken, with a rising tone: …” for a word of a book. The tone comes from the word's marks, so the two can't disagree
-function tlSay(rom){const k=wkey(rom),like=MORE.tales.sounds[k];if(!like)return '';const t=k.split('-').map(p=>tlTone(p)),name=x=>({m:'mid',l:'low',f:'falling',h:'high',r:'rising'}[x]);
+function tlSay(rom){const k=wkey(rom),like=MORE.tales.sounds[k];if(!like)return '';const t=k.split(/[- ]/).map(p=>tlTone(p)),name=x=>({m:'mid',l:'low',f:'falling',h:'high',r:'rising'}[x]);
  return `Sounds like ${like}. `+(t.length===1?`Say it with a ${name(t[0])} tone: ${HC_TONE[t[0]].replace(/^./,c=>c.toLowerCase())}`:`Tones: ${t.map(name).join(', then ')}.`)}
 // Words of one syllable, each once: the tone line draws one shape at a time
 const tlToneWords=l=>l.words.map((th,i)=>({th,rom:wkey(l.roms[i])})).filter((w,i,a)=>!w.rom.includes('-')&&a.findIndex(x=>x.th===w.th)===i).map(w=>({...w,en:meaning(w.rom,w.th),t:tlTone(w.rom)}));

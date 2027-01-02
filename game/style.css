@@ -874,6 +874,95 @@ dialog#sheet.tale-side::after,dialog#sheet.tale-side .garland{display:none}
 /* The End comes after the curtain call, over black, so it sits low, under the shut book and clear of the buttons */
 .tale-view[data-paper] .tale-end{top:auto;left:50%;right:auto;bottom:max(62px,env(safe-area-inset-bottom));translate:-50% 0;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;max-width:96%;padding:4px 18px 8px}
 .tale-view[data-paper] .tale-end .go{margin:0}
+/* 4C1's watercolour book (src/tales/4c1), inside the book. Everything is kept inside .ft */
+.tale-view[data-own=TaleFerry]{background:#171320}
+.ft{position:absolute;inset:0;overflow:hidden}
+.ft [hidden]{display:none!important}
+.ft-stage{position:absolute;left:50%;transform:translate(-50%,-50%);font:max(16px,min(16px * var(--ts,1),48px))/1.35 Mali,"Noto Sans Thai Looped",sans-serif}
+.tale-view .ft canvas.ft-c{display:block;width:100%;height:100%}
+.ft .ft-words{position:absolute;left:2.5%;bottom:4%;max-width:66%;padding:.55em .9em .65em;display:flex;gap:.6em;align-items:center;background:rgba(251,247,236,.94);color:#3c2e25;border-radius:1.1em .5em 1.2em .6em;box-shadow:0 3px 14px #0005;transition:opacity .35s,transform .35s;line-height:1.25}
+.ft .ft-words.top{bottom:auto;top:4%;max-width:60%}
+.ft .ft-words.off{opacity:0;transform:translateY(8px);visibility:hidden}
+.tale-view .ft button.ft-face{flex:none;width:3.4em;height:3.4em;min-width:44px;min-height:44px;margin:0;padding:0;border:2px solid #a2452f;border-radius:50%;background:#fbf7ec center/cover;opacity:1;cursor:default}
+.tale-view .ft button.ft-face[data-act]{cursor:pointer}
+.ft .ft-txt{min-width:0;margin:0;padding:0}
+.ft-rom{font-size:1.15em;font-weight:600;line-height:1.5}.ft-rom .nb{white-space:nowrap}.ft-rom img{display:block;height:1.5em;margin:0 -.2em -.3em}
+.ft-en{font-size:.82em;font-style:italic;opacity:.8}
+.tale-view .ft .ft-rom button.w{display:inline-flex;flex-direction:column;align-items:center;justify-content:flex-end;vertical-align:bottom;min-width:0;min-height:0;margin:0;padding:0;border:0;border-bottom:2px dotted #5b473a99;border-radius:4px;background:none;color:inherit;font:inherit;line-height:inherit;cursor:pointer}
+.tale-view .ft .ft-rom button.w[aria-expanded=true]{background:#d6336c33;border-bottom:3px solid #d6336c;outline:0}
+/* the meaning of a tapped word: the card the other stories use, kept to the far side from the words */
+.ft .ft-taps{position:static;margin:0;padding:0}.ft .tale-words{position:absolute;inset:0;pointer-events:none;z-index:4}
+.ft .tale-words .tale-gl{pointer-events:auto;top:8px;bottom:auto;color:#3c2e25;font:max(16px,min(16px * var(--ts,1),48px))/1.35 Mali,sans-serif}.ft .ft-words.top~.tale-words .tale-gl{top:auto;bottom:62px}
+/* a finger needs 48px on each word, wrapped lines included */
+@media (pointer:coarse){.tale-view .ft .ft-rom button.w{min-height:48px;min-width:24px;justify-content:center;border:0}.tale-view .ft .ft-rom button.w>span{line-height:1.3;border-bottom:2px dotted #5b473a99}.ft-rom{line-height:48px}.ft .ft-words{max-width:78%}.ft .ft-words.top{max-width:70%}}
+.ft .ft-fin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:1.5%;box-sizing:border-box;z-index:2}
+.ft .ft-fin div{display:flex;gap:1em}
+.tale-view .ft .ft-fin button{min-height:48px;margin:0;padding:0 1.4em;border:0;border-radius:24px;font:700 max(15px,min(15px * var(--ts,1),48px)) Mali,system-ui;background:#fbf2dc;color:#3c2e25;box-shadow:0 2px 8px #0002}
+.ft-still *{animation:none!important;transition:none!important}
+/* speech boxes: each speaker's line is a thing they could hold */
+.ft .ft-words{font-family:Mali,system-ui,sans-serif}
+.ft .ft-words.paper{background:center/100% 100% no-repeat;box-shadow:none;border-radius:0;filter:drop-shadow(0 .25em .4em #0007)}
+.ft .ft-words[data-who=letter] .ft-rom,.ft .ft-words[data-who=letter] .ft-th{font-family:Charm,Mali,serif;color:#322844}
+.ft .ft-words[data-who=letter] .ft-rom{font-size:1.4em}.ft .ft-words[data-who=letter] .ft-th{font-size:1.2em;opacity:1}
+.ft .ft-words[data-who=letter]{padding:1.3em 2em 1.4em 1.8em;transform-origin:50% 100%;rotate:-1.2deg}
+.ft .ft-words[data-who=ticket]{padding:1.2em 4em 1.25em 2.4em}
+.ft .ft-words[data-who=note]{padding:2.1em 1.9em 1.2em 1.9em;transform-origin:50% 0}
+.ft .ft-words[data-who=bag]{padding:1.3em 5.2em 1.4em 1.8em;transform-origin:50% 100%}
+.ft .ft-words[data-who=left]{padding:1.2em 5.8em 1.3em 1.6em}
+.ft .ft-words[data-who=right]{left:auto;right:2.5%;padding:1.2em 1.6em 1.3em 3.2em}
+.ft .ft-words[data-who=narr]{background:radial-gradient(closest-side,#fbf7ecf5 62%,#fbf7ecc8 80%,#fbf7ec00);box-shadow:none;border-radius:0;padding:1.4em 3.4em 1.5em}
+.ft .ft-words[data-who=wrap]{left:auto;right:3%;bottom:34%;max-width:26%;text-align:center;justify-content:center}
+.ft .ft-words,.ft .ghost{z-index:2}
+.ft .ghost{pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+ .ft .ft-words{transition:opacity .3s,translate .9s cubic-bezier(.3,.1,.2,1)}
+ .ft .ft-words.in[data-who=letter]{animation:ft-unfold .8s ease-out both}
+ .ft .ft-words.in[data-who=letter] .ft-rom{animation:ft-write 1s .55s linear both}
+ .ft .ft-words.in[data-who=letter] .ft-th{animation:ft-write .8s 1.35s linear both}
+ .ft .ft-words.in[data-who=letter] .ft-en{animation:ft-soak .6s 2s both}
+ .ft .ft-words.leaving[data-who=letter]{animation:ft-foldaway .65s ease-in both}
+ .ft .ft-words.in[data-who=narr]{animation:ft-wash .8s ease-out both}
+ .ft .ft-words.in[data-who=narr] .ft-txt{animation:ft-soak .7s .35s both}
+ .ft .ft-words.leaving[data-who=narr]{animation:ft-dry .6s ease-in both}
+ .ft .ft-words.in[data-who=ticket]{animation:ft-tear .6s both}
+ .ft .ft-words.leaving[data-who=ticket]{animation:ft-punched .65s both}
+ .ft .ft-words.in[data-who=note]{animation:ft-flipin .55s ease-out both}
+ .ft .ft-words.leaving[data-who=note]{animation:ft-flipout .45s ease-in both}
+ .ft .ft-words.in[data-who=bag]{animation:ft-shake .7s both}
+ .ft .ft-words.leaving[data-who=bag]{animation:ft-foldtop .6s ease-in both}
+ .ft .ft-words.in[data-who=left]{animation:ft-driftl 1s ease-out both}
+ .ft .ft-words.in[data-who=right]{animation:ft-driftr 1s ease-out both}
+ .ft .ft-words.leaving[data-who=left],.ft .ft-words.leaving[data-who=right]{animation:ft-sink .6s ease-in both}
+ .ft .ft-words.in[data-who=wrap]{animation:ft-unwrap .55s ease-out both}
+}
+@keyframes ft-unfold{0%{transform:perspective(40em) rotateX(-80deg) scaleY(.34);opacity:0}30%{opacity:1}55%{transform:perspective(40em) rotateX(10deg) scaleY(.68)}75%{transform:perspective(40em) rotateX(-6deg) scaleY(1.03)}100%{transform:none}}
+@keyframes ft-write{from{clip-path:inset(-30% 101% -30% -2%)}to{clip-path:inset(-30% -2% -30% -2%)}}
+@keyframes ft-soak{from{opacity:0}}
+@keyframes ft-foldaway{45%{transform:scaleY(.33)}100%{transform:translate(-30%,40%) scale(.3,.2) rotate(-14deg);opacity:0}}
+@keyframes ft-wash{from{clip-path:circle(0% at 12% 60%)}to{clip-path:circle(150% at 12% 60%)}}
+@keyframes ft-dry{to{clip-path:circle(0% at 50% 50%);opacity:0}}
+@keyframes ft-tear{0%{transform:translateX(-110%)}45%{transform:translateX(-14%) rotate(-2deg)}60%{transform:translateX(-16%) rotate(-3deg)}78%{transform:translateX(3%) rotate(3deg)}100%{transform:none}}
+@keyframes ft-punched{20%{transform:scale(.93)}35%{transform:scale(1)}100%{transform:translateY(160%) rotate(16deg);opacity:0}}
+@keyframes ft-flipin{from{transform:perspective(40em) rotateX(105deg);opacity:0}70%{transform:perspective(40em) rotateX(-10deg);opacity:1}}
+@keyframes ft-flipout{to{transform:perspective(40em) rotateX(-100deg);opacity:0}}
+@keyframes ft-shake{0%{transform:scale(.4,.1);opacity:0}35%{transform:scale(1.08,.9);opacity:1}55%{transform:scale(.95,1.07)}75%{transform:scale(1.02,.98)}100%{transform:none}}
+@keyframes ft-foldtop{40%{transform:scaleY(.62)}70%{transform:scaleY(.3)}100%{transform:scaleY(.1) translateY(300%);opacity:0}}
+@keyframes ft-driftl{0%{transform:translate(-70%,10%) rotate(-7deg);opacity:0}60%{transform:translate(2%,-7%) rotate(2deg);opacity:1}100%{transform:none}}
+@keyframes ft-driftr{0%{transform:translate(70%,10%) rotate(7deg);opacity:0}60%{transform:translate(-2%,-7%) rotate(-2deg);opacity:1}100%{transform:none}}
+@keyframes ft-sink{to{transform:translateY(45%) rotate(4deg);opacity:0}}
+@keyframes ft-unwrap{from{transform:scale(.2) rotate(-200deg);opacity:0}}
+.tale-view .ft button.ft-sweet{position:absolute;width:9%;aspect-ratio:1.9;padding:0;background:center/contain no-repeat;filter:drop-shadow(0 .12em .1em #5a3a2240);translate:-50% -50%}
+.tale-view .ft button.ft-sweet.open{filter:drop-shadow(0 0 .6em #ffd98a) saturate(.35) brightness(1.15)}
+.ft .ft-sweets{position:absolute;inset:0;pointer-events:none}
+.ft .ft-tag{position:absolute;translate:-50% -50%;width:19.5%;aspect-ratio:635/295;box-sizing:border-box;padding:0 5.2% 0 .9%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.12;color:#3c2e25;background:center/100% 100% no-repeat;filter:drop-shadow(0 .15em .25em #5a3a2255)}
+@media (prefers-reduced-motion:no-preference){.ft .ft-tag{animation:ft-land .45s cubic-bezier(.2,.8,.3,1.2) both}}@keyframes ft-land{from{opacity:0;scale:1.18}}
+.ft .ft-tag::after{content:attr(data-no);position:absolute;left:79%;top:50%;translate:-50% -50%;rotate:-90deg;white-space:nowrap;font:700 .62em Mali,system-ui;letter-spacing:.12em;color:#a2452f}
+.ft .ft-tag .r{font-size:1.05em;font-weight:700}.ft .ft-tag .t{font-size:.9em}.ft .ft-tag .e{font-size:.78em;font-style:italic;opacity:.75}
+.tale-view .ft button.ft-sweet{pointer-events:auto}
+.ft .drop{position:absolute;width:.8em;height:1.1em;margin:-.55em -.4em;border-radius:50% 50% 50% 50%/65% 65% 38% 38%;background:radial-gradient(circle at 35% 65%,#fffc,#a9c4dcaa);animation:ft-drop .6s ease-in both;pointer-events:none}
+.ft .stain{position:absolute;translate:-50% -50%;border-radius:48% 52% 55% 45%;background:radial-gradient(closest-side,#7a66891f 55%,#5b47685c 82%,#5b476800);backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));animation:ft-stain 2.2s ease-out both;pointer-events:none}
+@keyframes ft-drop{0%{transform:translateY(-9em);opacity:0}30%{opacity:1}90%{transform:none;opacity:1}100%{transform:scale(1.8,.3);opacity:0}}
+@keyframes ft-stain{from{scale:.15;opacity:0}20%{opacity:1}}
 /* the child with the storybook (src/79b-story-child.js) */
 .ch-pic{display:block;width:100%;max-height:min(19vh,170px);height:auto;object-fit:cover;border:3px solid #d9a336;border-radius:14px;margin:0 0 12px;background:#eadfc4}svg.ch-pic{object-fit:contain}
 .ch-say{text-align:center;margin:0 0 12px}.ch-say p{margin:6px 0 0}.ch-how{margin:0 0 12px;padding-left:24px;text-align:left}.ch-how li{margin:8px 0}
