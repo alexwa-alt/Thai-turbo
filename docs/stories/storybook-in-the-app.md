@@ -56,7 +56,7 @@ Check each face by eye after adding it: screenshot every page.
 
 ## The warm-up
 
-`warm` holds a hook, a few words and the steps. **It must not give the story away:** teach only what the first pages open with, use no picture or line from later on, and say nothing in the hook that the blurb doesn't. Meet a word, recall it later with others between, then build a line from words already met. The reasoning is in the owner's two documents on the learning loop.
+`warm` holds a hook, a few words and the steps. **Teach the words this reader is likely to stumble on in this story**, not ones their level already knows (the owner’s request for 2B2: giant, crystal ball, lightning, thunder). **It must not give the story away:** a word may come from later on, but use no picture from later on, build only lines that don’t tell what happens, and say nothing in the hook that the blurb doesn't. Meet a word, recall it later with others between, then build a line from words already met. The reasoning is in the owner's two documents on the learning loop.
 
 ## A tale with its own player (2B2)
 

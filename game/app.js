@@ -7481,8 +7481,9 @@ function twTile(b){const l=tw.line;if(b.dataset.k!==l.words[tw.put]){$('#after')
  if(tw.put<l.words.length)return;const line={th:l.th,rom:l.rom,en:l.en};
  $('#after').innerHTML=`<p><b>That’s it.</b> Say the whole line with the voice.</p><div class="ex">${spk(l.th)}<div class="tale-line">${tapLine(line)}</div></div>${hearMine(line)}<button class="go" data-act="tale-warm-next">Next</button>`;say(l.th)}
 // The words go into your reviews, so that they come back on another day
-function twDone(){const ws=Object.keys(tw.book.warm.words).map(twWord),line=tw.book.warm.steps.find(s=>s[0]==='build');
- for(const w of ws){const x=tapped(w.rom,w.th);if(x)addToReviews(x,w.rom,twLine(line))}
+function twDone(){const ws=Object.keys(tw.book.warm.words).map(twWord),lines=tw.book.warm.steps.filter(s=>s[0]==='build');
+ // each word is kept with the line it was built in, where there is one
+ for(const w of ws){const x=tapped(w.rom,w.th);if(x)addToReviews(x,w.rom,twLine(lines.find(s=>s[1].includes(w.th))||lines[0]))}
  sheet('tale-warm','Ready for the story',`<p class="lead">Listen out for these.</p><div class="wlist">${ws.map(w=>`<div>${spk(w.th)}<span><b>${esc(w.rom)}</b><br>${esc(w.en)}</span></div>`).join('')}</div><p class="hint">They’ll come back in your reviews.</p><button class="go" data-act="tale-warm-skip" data-id="${tw.id}">Open the story</button>`)}
 Object.assign(EXTRA,{'tale-warm-go':b=>twStart(b.dataset.id),'tale-warm-skip':b=>{const id=b.dataset.id;tw=null;$('#sheet').close();tlOpen(id)},
  'tale-warm-next':()=>{tw.i++;twPaint()},'tale-warm-show':twShow,'tale-warm-had':twHad,'tale-warm-tile':twTile});
