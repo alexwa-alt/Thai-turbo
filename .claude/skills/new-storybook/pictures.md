@@ -8,8 +8,23 @@ Download the art document's `index.html` (read_file with `paths`), then:
 
 It prints the STYLE and DO NOT INCLUDE blocks from the owner's feature codes. A leading `-` removes a feature. `TK-a` borrows one reference picture's treatment. Never send an artist, film or character name to Gemini.
 
+## Order through the Batch API (the default)
+
+**Send every Gemini art request through Google's Batch API**, including poses, edits, blinks and retries. It costs about half as much as an on-demand request (US$0.0168 for a 1K picture from `gemini-nano-banana-2.1`, US$0.0252 for a 2K one from `gemini-nano-banana-3`, Google's price page, 2 January 2027). The owner's standing rule, 2 January 2027. Use an on-demand request (`gem.py`) only if the owner asks for one.
+
+    python3 trials/storybook/batch.py submit REQUESTS.json JOBS.json         # one job per model
+    python3 trials/storybook/batch.py collect REQUESTS.json JOBS.json OUTDIR # run again until none are pending
+
+`REQUESTS.json` is a list of `{key, model, aspect, size, prompt, refs?}`, where `refs` are reference picture paths from the top of the repository. `trials/storybook/4C1/pages2.py` is a worked example.
+
+- Google's target is within 24 hours and a job expires at 48. The 4C1 jobs came back in about half an hour or less.
+- Order in rounds: anchors first, then everything that can be made from them in one job, then the edits that need a finished picture. Build the pages while a job runs.
+- An edit that changes one thing (closed eyes, a lifted board) came back lined up with its original, so the two can be faded into each other.
+- The script adds each result to `api-usage.csv`. It does not use `SIZE` or `GEMINI_IMAGE_MODEL`: the model and size are in each request.
+
 ## The key
 
+- Batch needs a key with billing. On 2 January 2027 only `GEMINI_API_KEY3` was accepted; `batch.py` tries them in order by itself.
 - The keys are the environment variables `GEMINI_API_KEY1`, `GEMINI_API_KEY2` and `GEMINI_API_KEY3`. Try them in that order. Never print or commit a value.
 - `gem.py` takes the variable's **name**: `GEMINI_KEY_VAR=GEMINI_API_KEY1`.
 - A changed variable loads only after the session has been left idle for about 10 minutes. A network secret does not work for pictures.
@@ -17,7 +32,7 @@ It prints the STYLE and DO NOT INCLUDE blocks from the owner's feature codes. A 
 
 ## Which model
 
-Use the cheap recipe. It was tested on watercolour only ([tales-art-costs.md](../../../docs/stories/tales-art-costs.md)). Set the model and size every time, because `gem.py` on its own uses the expensive model.
+Use the cheap recipe. The prices in this table are on-demand ones, so a batch order costs about half. It was tested on watercolour only ([tales-art-costs.md](../../../docs/stories/tales-art-costs.md)). Set the model and size every time, because `gem.py` on its own uses the expensive model.
 
 | Piece | `GEMINI_IMAGE_MODEL` and `SIZE` | About, each |
 |---|---|---|

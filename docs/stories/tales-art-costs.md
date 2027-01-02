@@ -8,6 +8,8 @@ Tests run on 1 January 2027, using story 1A2 (the little buffalo) as the quality
 
 ## The recipe
 
+**Order through Google’s Batch API by default** (the owner’s rule, 2 January 2027). It is about half the price of the on-demand prices below. How to do it is in [`pictures.md`](../../.claude/skills/new-storybook/pictures.md#order-through-the-batch-api-the-default).
+
 The working instructions, including when to retry and when to use the expensive model, are in the skill’s [`pictures.md`](../../.claude/skills/new-storybook/pictures.md).
 
 | Piece | Made with | About, each |
@@ -26,7 +28,11 @@ Order of work:
 4. Make one or two prop sheets.
 5. Put the page together in code.
 
-**Cost of a book the size of 1A2** (an estimate): 5 backgrounds, 15 character pictures and 2 prop sheets come to about US$1.10, or about US$1.40 if a quarter need redoing. 1A2 itself cost about US$3.90. Google’s Batch service (results within a day) lists these models at half price; it has not been tried.
+**Cost of a book the size of 1A2** (an estimate): 5 backgrounds, 15 character pictures and 2 prop sheets come to about US$1.10, or about US$1.40 if a quarter need redoing. 1A2 itself cost about US$3.90. By Batch API the same book would be about half that.
+
+## The Batch API trial (2 January 2027)
+
+Story 4C1, using `trials/storybook/batch.py`. Google’s price page gave US$0.0168 for a 1K picture from `gemini-nano-banana-2.1` and US$0.0252 for a 2K one from `gemini-nano-banana-3`. Of the three keys only the third was accepted: the first had no prepaid credit and the second failed Google’s account check. The first 19 pictures, in three rounds, all came back usable, each round in about half an hour or less. Edits came back lined up with their originals.
 
 ## What each test showed
 
@@ -50,7 +56,7 @@ Flash Lite is **not** worth using: it charges the same for the picture itself as
 - Styles other than watercolour.
 - Blinks and walking frames made by editing a picture.
 - The outline and paint-in step (`cut.py`) on the new pictures.
-- A whole book, and the Batch service.
+- A whole book.
 - Each test was run once, so how often a picture needs redoing is not known.
 
 ## Running the tests again
