@@ -9,6 +9,8 @@ An index of the project’s plans and notes. All paths start at the top of the r
 | [`docs/README.md`](README.md) | This index |
 | [`docs/to-do.md`](to-do.md) | Ideas and promises that aren’t built yet. It stays here, at the top level |
 
+**Making a new storybook?** The instructions Claude follows are the [`new-storybook` skill](../.claude/skills/new-storybook/SKILL.md). It stays in `.claude/skills/`, outside `docs/`, because Claude only finds skills automatically there. There is also a [one-page copy for reading](stories/new-storybook-skill.md).
+
 ## `docs/learning/`: what the game teaches
 
 | File | What it is |
