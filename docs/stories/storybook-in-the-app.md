@@ -12,7 +12,7 @@ How a story is set up in the game, as 1A2 (the little buffalo) does it. 2B2 (pap
 | Practise panel | `src/78-tale-practice.js` |
 | AI feedback and MP3 | `src/79-tale-reading.js` |
 | Warm-up before a story | `src/80-tale-warmup.js` |
-| Pictures | `game/art/books/<id>/` (1A2: most are on one sheet, made from `trials/storybook/art/` by `tools/story-sheets.py`) |
+| Pictures | `game/art/books/<id>/` (1A2: most are on two sheets, made from `trials/storybook/art/` by `tools/story-sheets.py`) |
 | Tests | `tests/tales.js` |
 
 **Each story has its own pictures and movement.** `src/77-tale-player.js` belongs to 1A2. A story with a player of its own sets `paper:true` in `data/tales.js`, and the shelf, ways of reading, warm-up, Practise panel and reading modes work with it unchanged.
