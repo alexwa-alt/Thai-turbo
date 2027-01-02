@@ -7,7 +7,7 @@ const reply=i=>typeof i==='string'?{outcome:'It worked out.',fixes:[],words:[]}:
 const helpers=()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),q=s=>document.querySelector(s),hit=s=>{const b=typeof s==='string'?q(s):s;if(!b||b.disabled||b.closest('[hidden]'))return 0;b.dispatchEvent(new MouseEvent('click',{bubbles:true}));return 1},B=(a,x='')=>hit(`#body [data-act="${a}"]${x}`);
  const shut=()=>new Promise(r=>{if(!$('#sheet').open)return r();$('#sheet').addEventListener('close',()=>setTimeout(r),{once:true});closeSheet()});
  // plays whatever is open, the right way, until it's finished
- const loopWait=310; // taps right after a turn appears don’t count
+ const loopWait=20; // QUICK_TAPS (pages.js): the wait after a turn is off
  const solve=async()=>{for(let n=0;n<400;n++){await w(0);
   if(!$('#sheet').open){if(!hunt)return 'closed';if(hunt.p!==place)return 'STUCK looking for things from '+hunt.p+' in '+place;const id=hunt.ids[hunt.i];if(!hit(`#scene [data-act=item][data-id="${id}"]`))return 'STUCK no '+id+' in '+place;continue}
   if(screen==='done')return 'done';if(screen==='nudge'){B('meet-anyway');continue}
