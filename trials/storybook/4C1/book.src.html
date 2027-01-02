@@ -10,6 +10,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#171320;font-family:sy
 #stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 canvas{display:block;width:100%;height:100%}
 #words{position:absolute;left:2.5%;bottom:4%;max-width:62%;padding:.55em .9em .65em;background:rgba(251,247,236,.94);color:#3c2e25;border-radius:1.1em .5em 1.2em .6em;box-shadow:0 3px 14px #0005;transition:opacity .35s,transform .35s;line-height:1.25}
+#words.top{bottom:auto;top:4%;max-width:60%}
 #words.off{opacity:0;transform:translateY(8px)}
 #who{font-size:.72em;color:#a2452f;font-weight:600}
 #rom{font-size:1.15em;font-weight:600}#th{font-size:.95em;opacity:.8}#en{font-size:.82em;font-style:italic;opacity:.75}
@@ -78,7 +79,7 @@ const PAGES=[
  {pic:'p16-give',lines:[
   [1,'Commuter','an née bpen kǒhng kun dtaa khâ yang mâi mee krai bpòed','อันนี้เป็นของคุณตาค่ะ ยังไม่มีใครเปิด','This is yours. Nobody has opened it.'],
   [7,'The letter','tâa toe maa rao jà bpai dûai gan','ถ้าเธอมา เราจะไปด้วยกัน','If you come, we’ll leave together.']]},
- {pic:'p17-wrap',lines:[
+ {pic:'p17-wrap',top:1,lines:[
   [1,'','chǎn bòhg dtàe wâa èeg kon nùeng yang yùu','ฉันบอกแต่ว่าอีกคนหนึ่งยังอยู่','I told them only that the other one was still alive.'],
   [5,'The old man','mâi phǒm mâi bpai','ไม่ ผมไม่ไป','No. I won’t go.'],
   [8.5,'','dtàe tǒhn yen kǎo hòh lûug om sěe daeng wái nùeng méd','แต่ตอนเย็น เขาห่อลูกอมสีแดงไว้หนึ่งเม็ด','But that evening, he wrapped one red sweet.']]},
@@ -205,7 +206,7 @@ let p=0,t0=0,li=-1,ready=false,jump=0;
 const words=document.getElementById('words'),$=i=>document.getElementById(i);
 const now=()=>(performance.now()-t0)/1000+jump;
 async function go(n){n=(n+PAGES.length)%PAGES.length;ready=false;await load(n);if(n===2&&!mem)prepareMemory();
- const g=last.getContext('2d');g.drawImage(X.canvas,0,0);turned=n>0;p=n;ready=true;t0=performance.now();jump=calm?40:0;li=-1;words.classList.add('off');$('n').textContent=`${p+1} / ${PAGES.length}`}
+ const g=last.getContext('2d');g.drawImage(X.canvas,0,0);turned=n>0;p=n;ready=true;words.classList.toggle('top',!!PAGES[p].top);t0=performance.now();jump=calm?40:0;li=-1;words.classList.add('off');$('n').textContent=`${p+1} / ${PAGES.length}`}
 function show(i){li=i;const [,who,rom,th,en]=PAGES[p].lines[i];$('who').textContent=who;$('rom').textContent=rom;$('th').textContent=th;$('en').textContent=en;words.classList.remove('off')}
 function frame(){const T=window.still??now();if(!ready){requestAnimationFrame(frame);return}X.clearRect(0,0,W,H);DRAW[p](T);
  if(turned&&!calm&&T<.9){const k=ease(T/.9);X.save();X.beginPath();X.rect(0,0,W,H);const r=rnd(p+3);for(const [x,y] of[[200,150],[700,120],[1200,170],[420,470],[980,450],[700,320],[60,520],[1340,500]]){const R=k*(260+r()*200);X.moveTo(x+R,y);for(let a=0;a<6.3;a+=.3){const q=R*(1+Math.sin(a*5+x)*.13);X.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}X.closePath()}X.clip('evenodd');X.globalAlpha=1-span(T,.6,.9);X.drawImage(last,0,0);X.restore()}

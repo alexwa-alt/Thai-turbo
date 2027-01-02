@@ -32,7 +32,7 @@ Order of work:
 
 ## The Batch API trial (2 January 2027)
 
-Story 4C1, using `trials/storybook/batch.py`. Google’s price page gave US$0.0168 for a 1K picture from `gemini-nano-banana-2.1` and US$0.0252 for a 2K one from `gemini-nano-banana-3`. Of the three keys only the third was accepted: the first had no prepaid credit and the second failed Google’s account check. The first 19 pictures, in three rounds, all came back usable, each round in about half an hour or less. Edits came back lined up with their originals.
+Story 4C1, using `trials/storybook/batch.py`. Google’s price page gave US$0.0168 for a 1K picture from `gemini-nano-banana-2.1` and US$0.0252 for a 2K one from `gemini-nano-banana-3`. Of the three keys only the third was accepted: the first had no prepaid credit and the second failed Google’s account check. The whole 18-page book took 40 pictures in five rounds, about US$1, each round in about half an hour or less. Two were redone: the request did not attach a picture of the boat, so a different boat was drawn. Edits came back lined up with their originals.
 
 ## What each test showed
 

@@ -28,6 +28,14 @@ From 1A2 and 2B2.
 | Thunder on nearly every page; rain drowned everything | Sound is sparing and quiet by default, and unheard until someone listens |
 | Movement that a desktop browser drew well failed on iPhone | Draw clipped or folding things on a canvas; ask the owner to try animations early |
 
+## From 4C1 (watercolour and ink, ordered by batch)
+
+- Attach a picture of every recurring **place** as well as every person. Two ferry scenes ordered without one came back as a different boat.
+- An ink "memory" version of a finished watercolour, made by editing it, lines up with the original, so one can bloom over the other.
+- "Flat magenta" is often darker than `#FF00FF`: measure the background before cutting (`4C1/build.py`).
+- A 16:9 picture shown 21:9 loses about a quarter of its height. Order 21:9 when the page is wide.
+- Keep the bottom left calm in the prompt, or the words cover the thing that matters.
+
 ## From 1A2
 
 ## Worked
