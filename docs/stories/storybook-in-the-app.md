@@ -12,10 +12,22 @@ How a story is set up in the game, as 1A2 (the little buffalo) does it. 2B2 (pap
 | Practise panel | `src/78-tale-practice.js` |
 | AI feedback and MP3 | `src/79-tale-reading.js` |
 | Warm-up before a story | `src/80-tale-warmup.js` |
-| Pictures | `game/art/books/<id>/` (1A2: most are on two sheets, made from `trials/storybook/art/` by `tools/story-sheets.py`) |
+| Pictures | `game/art/books/<id>/` (cut-outs on two sheets: see [below](#pictures-go-in-on-sheets)) |
 | Tests | `tests/tales.js` |
 
 **Each story has its own pictures and movement.** `src/77-tale-player.js` belongs to 1A2. A story with a player of its own sets `paper:true` in `data/tales.js`, and the shelf, ways of reading, warm-up, Practise panel and reading modes work with it unchanged.
+
+## Pictures go in on sheets
+
+**Every story goes into the game this way** (the owner’s rule, 2 January 2027). An artifact holds 512 files at most, so a story’s cut-outs are packed on two sheets instead of one file each. 1A2 went from 35 files to 16, and opens about as fast as before. Nothing changes while a story is being tried out on its own page: this is done when it goes into the game.
+
+1. **Keep one picture per file in the source folder** (`trials/storybook/<id>/art/`; 1A2’s is `trials/storybook/art/`). Change a picture there, never on a sheet.
+2. **Add the story to `STORIES` in `tools/story-sheets.py`**: its source folder; the pictures shown on their own outside the book (speakers’ faces and warm-up pictures); and the ones the opening page draws.
+3. Run `python3 tools/story-sheets.py && ./build.sh`. It writes `sheet-cover.webp` (the opening page’s pictures) and `sheet.webp` (the rest). Commit what it writes.
+4. **In the player**, load with `tlPictures(book.art, names, A)` and draw with `tlDraw(…)`, both in `src/76c-tale-sheets.js`. Draw straight from the sheet. Don’t cut pictures back out into canvases: that made 1A2 open many times slower on a slowed machine, and small pictures jagged. A canvas’s own `drawImage` can’t take a picture that is on a sheet.
+5. Compare screenshots of every page with the ones from before, and time the opening.
+
+The backgrounds and the cover stay as files of their own. A story with a player of its own that already joins its pictures into one file, as 2B2 does (`art.js`), needs no sheets: the rule it keeps is the same, a handful of files and not one for each piece. `tests/tales.js` fails if the game passes 512 files.
 
 ## The ending
 

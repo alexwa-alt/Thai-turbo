@@ -113,7 +113,7 @@ function speakAs(){const k=S.set.me==='f'?'f':'m';if(k===spoken)return;spoken=k;
 // Leave it false here. `./build.sh app` makes a copy of the game with it on, in build/app/. Everything that differs asks APP_VERSION, or uses wd() below for words.
 const APP_VERSION=false;
 // The version shown in the Menu and sent with a fault report: the date, and a short code for what's in the game. build.sh fills it in.
-const BUILT='2027-01-02 · 3255';self.BUILT=BUILT;
+const BUILT='2027-01-02 · 82df';self.BUILT=BUILT;
 const wd=(page,app)=>APP_VERSION?app:page; // words that differ: on claude.ai, then in the app
 document.documentElement.toggleAttribute('data-app',APP_VERSION);
 // Who runs the app. Shown in the privacy policy and when somebody reports a reply. Don't fill these in here: this file is public.
@@ -7164,8 +7164,20 @@ function tlParts(l){const th=l[3].split(' ');let i=0;
   if(i&&inThai(th[i-1])){if(i<th.length&&inThai(th[i]))return tlSpaced(l[0],th,i)?' ':'';return p.replace(/^[.,]/,'')}return p})}
 // Is there a space in the Thai line before its i-th word?
 function tlSpaced(line,th,i){let at=0;for(let k=0;k<i;k++)at=line.indexOf(th[k],at)+th[k].length;return line.indexOf(th[i],at)>at}
-// MADE BY tools/story-sheets.py: change it there. Where each picture is on a story's sheet: x, y, width, height
+// MADE BY tools/story-sheets.py: change it there. Where each picture is on a story's sheet: sheet, x, y, width, height
 const TL_CUTS={"1A2":{"calf-blink":["sheet",0,0,1000,926],"calf-lie":["sheet",1716,1798,900,687],"calf-line":["sheet",1008,0,1000,926],"calf-mud":["sheet",0,2566,800,687],"calf-walk":["sheet",0,1798,850,759],"calf-walk2":["sheet",858,1798,850,703],"dog-line":["sheet",0,3262,800,569],"duck-line":["sheet",808,3262,650,540],"frog-line":["sheet",1466,3262,600,480],"grass1":["sheet-cover",1324,0,350,563],"grass2":["sheet-cover",608,0,350,617],"grass3":["sheet-cover",1682,0,350,548],"grass4":["sheet-cover",966,0,350,617],"hen-line":["sheet",808,934,700,772],"house":["sheet",2016,0,800,855],"house-line":["sheet",0,934,800,855],"mother-in-mud":["sheet",808,2566,800,571],"mother-in-mud-line":["sheet",1616,2566,800,571],"mud-pool":["sheet",0,3840,1100,322],"mum-happy-line":["sheet",1516,934,900,760],"palm":["sheet-cover",0,0,600,1137]}};
+/* ---------- a story's pictures, most of them packed on sheets so that the game holds fewer files (an artifact holds 512 at most) ----------
+   tools/story-sheets.py packs them and writes TL_CUTS (src/76b-tale-cuts.js). Every story with a canvas player loads and draws its pictures with these. */
+// Fills A[name] for every name: a picture with a file of its own is an Image, one on a sheet says where it is on it. Pictures are drawn
+// straight from the sheet: cutting each one out first made the book much slower to open, and small ones jagged
+const tlPictures=(art,names,A)=>{const cuts=TL_CUTS[art.split('/').at(-2).toUpperCase()]||{},sheets=[...new Set(names.flatMap(n=>cuts[n]?[cuts[n][0]]:[]))];
+ const load=n=>new Promise((ok,no)=>{const i=new Image;i.onload=ok;i.onerror=()=>no(new Error(n));i.src=`${art}${n}.webp`;A[n]=i});
+ // the cover's sheet is unpacked before the book opens; a bigger one is started on, and not waited for
+ const sheet=f=>load(f).then(()=>{const done=A[f].decode?.().catch(()=>{});return f.endsWith('-cover')?done:undefined});
+ return Promise.all([...names.filter(n=>!cuts[n]).map(load),...sheets.map(sheet)])
+ .then(()=>{for(const n of names)if(cuts[n]){const [f,x,y,width,height]=cuts[n];A[n]={sheet:A[f],x,y,width,height}}})};
+// draws a picture, whether it has a file of its own or a place on a sheet. Use it wherever a story picture may be on one
+const tlDraw=(g,i,dx,dy,dw=i.width,dh=i.height)=>i.sheet?g.drawImage(i.sheet,i.x,i.y,i.width,i.height,dx,dy,dw,dh):g.drawImage(i,dx,dy,dw,dh);
 /* ---------- the Tales player: a storybook painted on a canvas. Ported from trials/storybook/play.js, whose look was approved: don't restyle it ---------- */
 /* Positions are in the background pictures' own pixels (2200 × 1228); x = centre, b = foot, h = height. Each page paints itself, then lives.
    Pages are joined by: a trot (the world slides past), dusk washing over, a push into the mud, a splash. The pages' staging below belongs to story 1A2;
@@ -7203,7 +7215,7 @@ const TINT={day:null,dusk:'rgba(45,45,105,.34)',eve:'rgba(235,130,50,.17)'};
 
 /* ---------- pictures, tinted to the time of day ---------- */
 const tints={};
-function pic(n,time){const i=A[n];if(!TINT[time])return i;const k=n+time;if(!tints[k]){const o=make(i.width,i.height),g=o.getContext('2d');draw(g,i,0,0);g.globalCompositeOperation='source-atop';g.fillStyle=TINT[time];g.fillRect(0,0,o.width,o.height);tints[k]=o}return tints[k]}
+function pic(n,time){const i=A[n];if(!TINT[time])return i;const k=n+time;if(!tints[k]){const o=make(i.width,i.height),g=o.getContext('2d');tlDraw(g,i,0,0);g.globalCompositeOperation='source-atop';g.fillStyle=TINT[time];g.fillRect(0,0,o.width,o.height);tints[k]=o}return tints[k]}
 
 /* ---------- appearing dab by dab ---------- */
 function dab(g,px,py,r,a){g.fillStyle=`rgba(0,0,0,${a})`;g.beginPath();for(let i=0;i<=11;i++){const an=i/11*6.283,q=r*(.72+R()*.56);i?g.lineTo(px+Math.cos(an)*q,py+Math.sin(an)*q):g.moveTo(px+q,py)}g.fill()}
@@ -7212,7 +7224,7 @@ function show(p,img,t){if(t<p.from)return null;if(t>p.from+p.dur+.7)return img;
  const m=p.mask.getContext('2d'),g=p.out.getContext('2d'),n=p.points.length,upto=Math.ceil(clamp((t-p.from)/p.dur)*n);
  for(let i=Math.max(0,p.done-14);i<upto;i++){const [px,py]=p.points[i];dab(m,px*p.w,py*p.h,p.radius*p.w*(.7+R()*.5),i<p.done?.07:.34)}p.done=upto;
  if(t>p.from+p.dur){m.fillStyle='rgba(0,0,0,.12)';m.fillRect(0,0,p.w,p.h)}
- g.clearRect(0,0,p.w,p.h);draw(g,img,0,0,p.w,p.h);g.globalCompositeOperation='destination-in';g.drawImage(p.mask,0,0);g.globalCompositeOperation='source-over';return p.out}
+ g.clearRect(0,0,p.w,p.h);tlDraw(g,img,0,0,p.w,p.h);g.globalCompositeOperation='destination-in';g.drawImage(p.mask,0,0);g.globalCompositeOperation='source-over';return p.out}
 const sketchOf=(n,from,dur,line)=>{const i=A[n],sd=SEEDS[n];return painted(i.width,i.height,sd.p,sd.r*(line?.8:1.25),from,dur)};
 function sweeps(y0,y1,step){const p=[];for(let y=y0,row=0;y<y1;y+=step,row++)for(let i=0;i<=16;i++){const u=row%2?1-i/16:i/16;p.push([(u*W+(R()-.5)*110)/W,(y+Math.sin(u*5+row)*30+(R()-.5)*40)/H])}return p}
 const slices={};
@@ -7241,7 +7253,7 @@ function go(i,how){i=Math.max(0,Math.min(PAGES.length-1,i));if(i===page&&how!=='
 
 /* ---------- drawing ---------- */
 /* a picture standing on (cx, base); lean bends the top and leaves the foot where it is */
-function put(g,img,cx,base,h,{lean=0,sy=1,sx=1,flip=false,a=1}={}){if(!img||a<=0)return;const w=h*img.width/img.height;g.save();g.globalAlpha*=a;g.translate(cx,base);g.transform(flip?-sx:sx,0,lean,sy,0,0);draw(g,img,-w/2,-h,w,h);g.restore()}
+function put(g,img,cx,base,h,{lean=0,sy=1,sx=1,flip=false,a=1}={}){if(!img||a<=0)return;const w=h*img.width/img.height;g.save();g.globalAlpha*=a;g.translate(cx,base);g.transform(flip?-sx:sx,0,lean,sy,0,0);tlDraw(g,img,-w/2,-h,w,h);g.restore()}
 /* a clump is three tufts overlapped, so it reads as growing there */
 function grass(g,k,cx,base,h,T,time,flip,grow=1){if(!grow)return;h*=.25+.75*grow;for(const [dk,dx,dh,dy] of [[1,-.28,.72,-.05],[2,.3,.8,-.03],[0,0,1,0]]){const px=cx+dx*h;put(g,pic('grass'+((k-1+dk)%4+1),time),px,base+dy*h,h*dh,{lean:Math.sin(T*1.5+px*.011)*.05+Math.sin(T*.55+px*.004)*.035,flip:dk===1?!flip:flip,a:clamp(grow*2.5)})}}
 const FRONT=[[3,150,1195,260],[2,330,1210,190,true],[4,2060,1195,250],[3,1920,1205,170,true],[1,860,1215,100],[2,1150,1222,90]];
@@ -7268,7 +7280,7 @@ function renderPage(s,i,t,T,o={}){const P=PAGES[i],time=P.time,mine=i===page&&t<
  /* Mum, low in her mud */
  if(P.mum)depth(P.mum.happy?.9:.55,()=>{const M=P.mum,name=M.happy?'mum-happy':'mother-in-mud',w=M.w,img=A[name],h=w*img.height/img.width,
    rise=i===8&&mine?(1-ease((t-.2)/1.6))*h*.55:0,breathe=Math.sin(T*1.1)*3,pw=w*(M.happy?1.75:2.05),ph=pw*A['mud-pool'].height/A['mud-pool'].width;
-  if(!P.roll){s.globalAlpha=.9;draw(s,pic('mud-pool',time),M.x-pw/2,M.b-ph*.56,pw,ph);s.globalAlpha=1}
+  if(!P.roll){s.globalAlpha=.9;tlDraw(s,pic('mud-pool',time),M.x-pw/2,M.b-ph*.56,pw,ph);s.globalAlpha=1}
   s.save();s.beginPath();s.rect(0,0,W,M.b+(M.happy?h*.02:0));s.clip();drawn(s,'mum',name,time,t,M.x,M.b+h*.07+rise+breathe,h);s.restore();
   s.strokeStyle='rgba(255,246,228,.6)';s.lineWidth=3;s.lineCap='round';
   if(!P.roll&&!(i===1&&mine&&t<2))for(let k=0;k<3;k++){const q=(T*.22+k/3)%1;s.globalAlpha=1-q;s.beginPath();s.ellipse(M.x+w*.08,M.b+4,w*(.4+q*.48),w*(.03+q*.085),0,.1,3.04);s.stroke()}s.globalAlpha=1;
@@ -7287,7 +7299,7 @@ function renderPage(s,i,t,T,o={}){const P=PAGES[i],time=P.time,mine=i===page&&t<
   if(n==='calf'&&mineT){if(T-start>blinkAt){blinkUntil=T+.16;blinkAt=T-start+2.4+R()*3}if(T<blinkUntil&&(i!==1||t>6.6))n='calf-blink'}
   const sy=1+(still?0:Math.sin(T*1.9)*.008),wiggle=P.roll?Math.sin(T*3.1)*.07:0;
   drawn(s,'calf',n,time,t,K.x,K.b-j+(P.roll?Math.sin(T*6.2)*6:0),K.h,{sy,lean:wiggle})});
- if(P.roll){depth(1,()=>{draw(s,pic('mud-pool',time),190,P.calf.b-135,1840,330)});
+ if(P.roll){depth(1,()=>{tlDraw(s,pic('mud-pool',time),190,P.calf.b-135,1840,330)});
   drops(s,P.calf.x,P.calf.b-60,(T*.9)%1.7,11,Math.floor(T*.9/1.7));drops(s,P.mum.x+260,P.mum.b-30,(T*.9+.85)%1.7,8,5+Math.floor((T*.9+.85)/1.7));if(i===page)drops(s,P.calf.x,P.calf.b-200,T-splashAt,26,99)}
  depth(1.5,()=>{for(const [k,cx,b,h,f] of FRONT)grass(s,k,cx,b,h,T,time,f,up(1.8+(cx%97)/160))});
  /* sound, light and weather */
@@ -7412,17 +7424,7 @@ const key=e=>{if(!ready)return;if(e.key==='ArrowRight'){e.preventDefault();wake(
 root.addEventListener('keydown',key);root.addEventListener('pointermove',wake);
 LEAD['fade-in']=0;
 let ready=false;
-const load=n=>new Promise((ok,no)=>{const i=new Image;i.onload=ok;i.onerror=()=>no(new Error(n));i.src=`${book.art}${n}.webp`;A[n]=i});
-// Most pictures share two sheets (tools/story-sheets.py; TL_CUTS says where each one is). They are drawn straight from the sheet:
-// cutting each one out first made the book much slower to open, and small ones jagged
-const pictures=()=>{const cuts=TL_CUTS[book.art.split('/').at(-2).toUpperCase()]||{},all=PIECES.concat(LINED.map(n=>n+'-line'));
- // the cover's sheet is unpacked before the book opens; the big one is started on, and not waited for
- const unpack=n=>A[n].decode?.().catch(()=>{});
- return Promise.all([...all.filter(n=>!cuts[n]).map(load),load('sheet-cover').then(()=>unpack('sheet-cover')),load('sheet').then(()=>{unpack('sheet')})])
- .then(()=>{for(const n of all.filter(n=>cuts[n])){const [f,x0,y0,w,h]=cuts[n];A[n]={sheet:A[f],x:x0,y:y0,width:w,height:h}}})};
-// draws a picture, whether it has a file of its own or a place on the sheet
-const draw=(g,i,dx,dy,dw=i.width,dh=i.height)=>i.sheet?g.drawImage(i.sheet,i.x,i.y,i.width,i.height,dx,dy,dw,dh):g.drawImage(i,dx,dy,dw,dh);
-const job=Promise.all([tlSeeds(book.art),pictures()]).then(()=>Promise.all([600,700].map(w=>document.fonts.load(`${w} 58px Mali`,'aก')).concat(document.fonts.load(`500 50px 'Noto Sans Thai Looped'`,'ก'))).catch(()=>{}))
+const job=Promise.all([tlSeeds(book.art),tlPictures(book.art,PIECES.concat(LINED.map(n=>n+'-line')),A)]).then(()=>Promise.all([600,700].map(w=>document.fonts.load(`${w} 58px Mali`,'aก')).concat(document.fonts.load(`500 50px 'Noto Sans Thai Looped'`,'ก'))).catch(()=>{}))
 .then(()=>{if(dead)return;ready=true;page=Math.min(at,PAGES.length-1);go(page,'first');if(still)start=now()-SETTLED;wake();view.dataset.ready=1;raf=requestAnimationFrame(frame)});
 /* everything stops and the big canvases are given back, which matters on older iPhones */
 function stop(){dead=true;cancelAnimationFrame(raf);clearInterval(beat);clearTimeout(hide);root.removeEventListener('keydown',key);root.removeEventListener('pointermove',wake);
