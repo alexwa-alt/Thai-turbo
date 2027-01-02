@@ -21,6 +21,8 @@ Whenever the game starts to save, send or record something new, change this file
 | A Thai sentence from the game, when a tapped word has no meaning stored | The same | `lookUp` in `src/07-home-and-visits.js` |
 | A sentence written in a Grammar Quest, when it isn’t one the game knows | The same | `src/58-grammar-quests.js` |
 | A report about a reply: the AI's words, a reason, a note | Your server, only when Send is pressed. Until there is somewhere to send it, it can only be copied | `sendReport` in `src/01a-services.js` |
+| A fault report from Something’s wrong: version, place, last buttons tapped, screen size, device type, recent errors, a note | Your server, only when Send is pressed. Until there is somewhere to send it, it can only be copied | `wrongOpen` in `src/74-safety.js` |
+| Recent errors | Stays on the phone unless sent in a fault report | `game/index.html` |
 | Sound from the microphone, for See your tones and Hear yourself | Never leaves the phone and is never saved | `src/23b-pitch.js`, `src/61c-hear-yourself.js` |
 | Thai lines read aloud | The phone's own voice. Its maker may use the internet for that | `src/05-voices.js` |
 | Internet address (IP address) | Your server sees it, as any server does | |
@@ -41,7 +43,8 @@ Apple counts something as **collected** when it leaves the phone in a way that l
 | **Gameplay Content** | No. Progress stays on the phone. Words known and levels go with a request to the AI, which Other User Content covers | | | |
 | **Customer Support** | No, unless people write to you from inside the app | | | |
 | **Sensitive Info, Health** | Not asked for. Somebody could write about their health in Your own situation. Apple's type for free text is Other User Content, and the app asks people to leave private details out | | | |
-| **Identifiers, Usage Data, Diagnostics, Location, Contacts, Purchases, Browsing or Search History** | No. **Check what Expo adds, and what your server writes in its logs** | | | |
+| **Crash or other diagnostic data** | Only in a fault report somebody chooses to send. Declare **Other Diagnostic Data** once reports can be sent | App Functionality | As above | No |
+| **Identifiers, Usage Data, Location, Contacts, Purchases, Browsing or Search History** | No. **Check what Expo adds, and what your server writes in its logs** | | | |
 
 - **Can it become "Data Not Collected"?** Only if neither your server nor Anthropic keeps requests after answering, and reports aren't stored either. Get Anthropic's terms in writing first.
 - **Optional disclosure** doesn't fit the conversations, because they are a main part of the app.
