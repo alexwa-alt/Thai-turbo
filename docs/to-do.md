@@ -174,6 +174,7 @@ You haven’t said yes or no to these.
 | Festival items | A few things sold only around Songkran or Loy Krathong, back every year | Medium | Medium |
 | Rearrange a room | Move your things around, using in, on, under and next to | Large | High |
 | Show a friend your room | Friends can see your painted home | Medium | Medium |
+| The ferry story on the Tales tab | Puts “Love letters on the ferry” (built as a trial, not yet judged) into the game, with sound and a warm-up | Medium | High |
 | Paint by learning | A scene fills with colour as you learn. You asked for care here, so nobody starts with an ugly game | Large | High |
 | Story feedback that listens to your voice | Would judge accent and tones, which today’s feedback can’t, because it only reads a transcript. Needs an AI service that accepts sound. Text feedback was chosen for now | Large | High |
 
