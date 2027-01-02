@@ -1,6 +1,6 @@
 
 /* ---- the effects demo: only the pages in question, each effect Off, Subtle or Bold ---- */
-const D={intro:1,w1:2,w3:1,w8:1,w13:1,w14:1,b12:1};
+const D={title:'title-th',intro:1,w1:2,w3:1,w8:1,w13:1,w14:1,b12:1};
 const TABS=[['Opening',-1,[['intro','Ink title, envelope turns']]],['W1 Sunset',0,[['w1','W1']]],['W3 Ink river',2,[['w3','W3']]],['W8 Lanterns',6,[['w8','W8']]],['W13 Door light',15,[['w13','W13']]],['W14 + B12',16,[['w14','W14 Flying lines'],['b12','B12 Tear']]]];
 const HOW=['Tap the envelope to skip or to break the seal.','Each tap brings the sun lower and lights more lamps.','Tap once after the first line to pour the ink.','Tap to the second line for the crowd, then once more to lose it.','Tap once: the light narrows and goes.','Tap once to hear from the letter.'];
 let tab=0;
@@ -39,11 +39,12 @@ function swallows(T){const B=D.w14===2,N=B?18:7,t=held_(T),r=rnd(83);
   if(m>.8){X.fillStyle=X.strokeStyle;X.beginPath();X.ellipse(0,1,6,3,0,0,7);X.fill();X.beginPath();X.moveTo(3,1);X.lineTo(13,9);X.lineTo(8,1);X.fill()}X.restore()}}
 function demoFx(key,T){if(p===6&&D.w8)lanterns(T);if(p===15&&D.w13)doorLight(T);if(p===16&&D.w14)swallows(T)}
 function demoEnd(){play(tab)}
-async function play(n){tab=n;const [,page]=TABS[n];window.still=undefined;sunk=0;FXSET.intro=D.intro;FXSET.sunset=D.w1;FXSET.tear=D.b12;paintBar();
+async function play(n){tab=n;const [,page]=TABS[n];window.still=undefined;sunk=0;FXSET.title=D.title;FXSET.intro=D.intro;FXSET.sunset=D.w1;FXSET.tear=D.b12;paintBar();
  if(page<0){opening=0;await toCover();$('b-warm').hidden=true}else{await go(page);$('b-warm').hidden=true}}
 function paintBar(){const el=$('demo');el.innerHTML='';const row=c=>{const d=document.createElement('div');d.className=c;el.append(d);return d},
   btn=(d,text,on,fn)=>{const b=document.createElement('button');b.textContent=text;b.setAttribute('aria-pressed',on);b.onclick=fn;d.append(b)};
  const t=row('tabs');TABS.forEach(([name],i)=>btn(t,name,i===tab,()=>play(i)));
  const c=row('opts');for(const [k,label] of TABS[tab][2]){const g=document.createElement('span');g.className='seg';const s=document.createElement('b');s.textContent=label;g.append(s);['Off','Subtle','Bold'].forEach((v,i)=>btn(g,v,D[k]===i,()=>{D[k]=i;play(tab)}));c.append(g)}
+ if(!tab){const g=document.createElement('span');g.className='seg';const s=document.createElement('b');s.textContent='Title';g.append(s);[['title-th','Thai'],['title','English']].forEach(([k,v])=>btn(g,v,D.title===k,()=>{D.title=k;play(tab)}));c.append(g)}
  btn(c,'Replay',false,()=>play(tab));const h=document.createElement('i');h.textContent=HOW[tab];c.append(h);fit()}
 window.demo={D,play};

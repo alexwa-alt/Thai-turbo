@@ -29,7 +29,7 @@ if BOOK in ('book','demo'):
     for n in ['p4-sweet','scene-then-b','p6-home','p7-pier','p7b-meet','p8-collector','p9-lane','p10-shop','p11-tin','p12-wait','p13-sweets','p14-early','p15-door','p16-give','p16-read','p17-wrap','p18-now']: add(n,1500)
     for p in sorted(glob.glob(os.path.join(A,'e-*.webp'))): add(os.path.basename(p)[:-5],1500)
 # the painted title on the envelope and the order the brush writes it in (cut_title.py)
-for n in ('title-ink','title-time'):
+for n in ('title-ink','title-time')+(('title-th-ink','title-th-time') if os.environ.get('BOOK')=='demo' else ()):
     ART[n]='data:image/webp;base64,'+base64.b64encode(open(os.path.join(A,n+'.webp'),'rb').read()).decode()
 # paper objects for the speech boxes, cover and last page: cut from sheets laid out in a grid
 def cells(sheet,names,cols,rows,width):
