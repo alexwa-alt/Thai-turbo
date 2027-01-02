@@ -1,0 +1,14 @@
+[
+ {
+  "key": "p7b-meet",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "prompt": "Create a completely NEW picture for the same picture story. The attached images are only style and character references; keep each person's face, hair, build and clothes, and match the paint, line and colours. Draw each person once only. No text, lettering, captions, watermarks or signatures.\n\nSCENE: Warm early evening on the same wooden river ferry. The woman sits on the bench, a little left of the middle, holding a small rusty tin box of old letters open on her lap. The old ticket collector, standing in the aisle to her right with his ticket roll in one hand, has just stopped mid-step and bends slightly, staring at the tin in surprise; she looks up at him. Their heads are in the upper half of the picture. Keep every head well inside the frame, and keep the bottom left corner calm and empty, because words are laid over it.\n\nART STYLE (follow closely):\n- Paint it as a genuine hand-made transparent watercolour on cold-pressed cotton paper: the paper grain shows everywhere, pigment granulation settles in the hollows, and colour is never perfectly even.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Fill forms with a single pale wash that stops unevenly before the outline, so white paper rims the colour.\n- Draw with a quick broken line in soft charcoal-brown that changes thickness with pressure, overshoots corners and leaves gaps.\n- Outline people and animals clearly; give distant plants and buildings little or no outline, so they are shapes of tone only.\n- The mood is a still, unhurried moment: gentle gestures, nothing dramatic.\nDO NOT INCLUDE: solid even outlines, glossy highlights, 3D rendering or photographic realism, digital gradients.\n- The sky is luminous, painted as soft washes of pale cobalt and pale cyan with white, faintly pink-edged clouds; bright but never saturated.\n- Paint right to all four edges of the picture; no white border, vignette or frame.",
+  "refs": [
+   "trials/storybook/4C1/art-src/p8-collector.webp",
+   "trials/storybook/4C1/art-src/collector.webp",
+   "trials/storybook/4C1/art-src/commuter.webp"
+  ]
+ }
+]

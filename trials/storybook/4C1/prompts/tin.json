@@ -1,0 +1,14 @@
+[
+ {
+  "key": "p10-tin",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "refs": [
+   "trials/storybook/4C1/art-src/p10-shop.webp",
+   "trials/storybook/4C1/art-src/p2-close.webp",
+   "trials/storybook/4C1/art-src/p6-home.webp"
+  ],
+  "prompt": "Edit the FIRST picture. Change one thing only: the tin the woman in the green top holds is wrongly a round cylinder. Replace it with the flat RECTANGULAR hinged tin box with rounded corners and rusty, faded blue-green and cream paint shown in the second and third pictures, closed, about as wide as a paperback book, held level in both her hands. Keep everything else exactly as it is: both people, their faces and poses as far as possible, the shop, the counter, the sweets, the framing, paint and colours. No text or lettering."
+ }
+]

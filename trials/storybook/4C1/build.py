@@ -26,7 +26,7 @@ add('read',1600,src='scene-now-b');add('blink',1600,src='p3-blink');add('memory'
 import glob
 BOOK=os.environ.get('BOOK','book')
 if BOOK=='book':
-    for n in ['p4-sweet','scene-then-b','p6-home','p7-pier','p8-collector','p9-lane','p10-shop','p11-tin','p12-wait','p13-sweets','p14-early','p15-door','p16-give','p16-read','p17-wrap','p18-now']: add(n,1500)
+    for n in ['p4-sweet','scene-then-b','p6-home','p7-pier','p7b-meet','p8-collector','p9-lane','p10-shop','p11-tin','p12-wait','p13-sweets','p14-early','p15-door','p16-give','p16-read','p17-wrap','p18-now']: add(n,1500)
     for p in sorted(glob.glob(os.path.join(A,'e-*.webp'))): add(os.path.basename(p)[:-5],1500)
 # paper objects for the speech boxes, cover and last page: cut from sheets laid out in a grid
 def cells(sheet,names,cols,rows,width):

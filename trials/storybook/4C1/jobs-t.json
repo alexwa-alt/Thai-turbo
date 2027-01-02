@@ -1,0 +1,12 @@
+[
+ {
+  "name": "batches/ubmvoapalymwzncy4a8n8gt5mqwrj7guwxnr",
+  "model": "gemini-nano-banana-3",
+  "key_var": "GEMINI_API_KEY3",
+  "keys": [
+   "p10-tin"
+  ],
+  "submitted": "2027-01-02T07:56:52Z",
+  "collected": true
+ }
+]

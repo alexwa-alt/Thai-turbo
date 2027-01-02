@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Love letters on the ferry</title>
-<meta name="claude:search" content="An 18-page animated Thai read-aloud storybook in watercolour and ink, set on a river ferry. Tap the picture to go on or a word for its meaning; an English button shows or hides the translation.">
+<meta name="claude:search" content="A 19-page animated Thai read-aloud storybook in watercolour and ink, set on a river ferry. Tap the picture to go on or a word for its meaning; an English button shows or hides the translation.">
 <style>
 /*FONTS*/
 html,body{margin:0;height:100%;overflow:hidden;background:#171320;font-family:system-ui,sans-serif;-webkit-user-select:none;user-select:none}
@@ -77,7 +77,11 @@ button{font:inherit;font-size:13px;border:0;border-radius:14px;padding:5px 11px;
 @keyframes unwrap{from{transform:scale(.2) rotate(-200deg);opacity:0}}
 #sweets button{position:absolute;width:9%;aspect-ratio:1.9;padding:0;background:center/contain no-repeat;filter:drop-shadow(0 .2em .2em #0006);translate:-50% -50%}
 #sweets button.open{filter:drop-shadow(0 0 .6em #ffd98a) saturate(.35) brightness(1.15)}
-#sweets{position:absolute;inset:0;pointer-events:none}#sweets button{pointer-events:auto}
+#sweets{position:absolute;inset:0;pointer-events:none}
+#sweets .tag{position:absolute;translate:-50% -50%;width:23%;box-sizing:border-box;padding:.2em .4em;text-align:center;line-height:1.15;background:rgba(251,247,236,.96);color:#3c2e25;border:2px solid #c8382a;border-radius:.9em .4em 1em .5em;box-shadow:0 3px 10px #0004;font-family:Mali,system-ui,sans-serif}
+#sweets .tag .r{font-size:1.05em;font-weight:700}#sweets .tag .t{font-size:.9em}#sweets .tag .e{font-size:.78em;font-style:italic;opacity:.75}
+.noen #sweets .tag .e{display:none}
+@media (prefers-reduced-motion:no-preference){#sweets .tag{animation:soak .4s both}}#sweets button{pointer-events:auto}
 #b-warm{position:absolute;right:3%;bottom:5%;z-index:3;min-height:48px;padding:0 1.2em;border-radius:24px;font:700 15px Mali,system-ui;background:#fbf7ec}
 #warm{position:absolute;inset:0;z-index:5;overflow:auto;display:flex;flex-direction:column;background:#fbf7ec;color:#3c2e25;font-family:Mali,system-ui,sans-serif;text-align:center;padding:10px 14px;box-sizing:border-box}
 #warm[hidden]{display:none}#warm>div{margin:auto}#warm p{margin:.25em 0}#warm .k{font-size:12px;opacity:.65}#warm .big{font-size:24px;font-weight:700}#warm .th{font-size:22px}
@@ -123,7 +127,13 @@ const PAGES=[
   [10,'','chǎn mâi glâa bpòed man mâi châi jòd-mǎai kǒhng chǎn','ฉันไม่กล้าเปิด มันไม่ใช่จดหมายของฉัน','I didn’t dare open it. It wasn’t my letter.']]},
  {pic:'p7-pier',lines:[
   [1,'','tâa ruea gào bpìd bpai naan láew','ท่าเรือเก่าปิดไปนานแล้ว','The old pier closed long ago.'],
-  [5.5,'','mûea gòhn têe nêe kong mee kon yóe mâag','เมื่อก่อนที่นี่คงมีคนเยอะมาก','It must once have been full of people.']]},
+  [5.5,'','mûea gòhn têe nêe kong mee kon yóe mâag','เมื่อก่อนที่นี่คงมีคนเยอะมาก','It must once have been full of people.'],
+  [11.5,'','dtàe dtrong née mee grà-dàad hòh lûug-om mài mài','แต่ตรงนี้มีกระดาษห่อลูกอมใหม่ ๆ','But right here was a brand-new sweet wrapper.'],
+  [15.5,'','yang mee kon maa têe nêe','ยังมีคนมาที่นี่','Someone still comes here.']]},
+ {pic:'p7b-meet',lines:[
+  [1,'','wan-dtòr-maa chǎn ao glòhng maa dûai','วันต่อมา ฉันเอากล่องมาด้วย','The next day I brought the tin.'],
+  [5,'Ticket collector','âao glòhng nán','อ้าว กล่องนั้น','Oh! That tin.'],
+  [8,'Commuter','lung jam glòhng née dâai mái khá','ลุงจำกล่องนี้ได้ไหมคะ','Do you remember this tin?']]},
  {pic:'p8-collector',lines:[
   [1.0,'Ticket collector','jam dâai khráb mee pûu-chaai sǒhng kon chôhb nâng dtrong née','จำได้ครับ มีผู้ชายสองคนชอบนั่งตรงนี้','I remember. Two men liked to sit right here.'],
   [5,'Ticket collector','lǎai bpee gòhn phǒm koei joe glòhng née','หลายปีก่อนผมเคยเจอกล่องนี้','Years ago I came across this tin.'],
@@ -146,8 +156,11 @@ const PAGES=[
   [1,'The old man','lǎng jàag nán phǒm dtàeng-ngaan mee lûug mee lǎan','หลังจากนั้นผมแต่งงาน มีลูก มีหลาน','After that I married, and had children and grandchildren.'],
   [6.0,'The old man','man bpen rûeang gào láew châang man tòe','มันเป็นเรื่องเก่าแล้ว ช่างมันเถอะ','It’s old history. Leave it.']]},
  {pic:'p14-early',lines:[
-  [1,'Commuter','lung róo-jàg kon chûe yôhng mái khá','ลุงรู้จักคนชื่อโย่งไหมคะ','Do you know someone called Yohng?'],
-  [5,'Ticket collector','róo-jàg khráb kǎo yang nâng ruea têeow cháo yùu','รู้จักครับ เขายังนั่งเรือเที่ยวเช้าอยู่','I do. He still rides the early boat.']]},
+  [1,'','jòd-mǎai kǐan tǔeng kon chûe yôhng','จดหมายเขียนถึงคนชื่อโย่ง','The letters were written to someone called Yohng.'],
+  [4.5,'','chǎn loei bpai tǎam lung bon ruea','ฉันเลยไปถามลุงบนเรือ','So I went to ask the uncle on the boat.'],
+  [8,'Commuter','lung róo-jàg kon chûe yôhng mái khá','ลุงรู้จักคนชื่อโย่งไหมคะ','Do you know someone called Yohng?'],
+  [12,'Ticket collector','róo-jàg khráb kǎo yang nâng ruea têeow cháo yùu','รู้จักครับ เขายังนั่งเรือเที่ยวเช้าอยู่','I do. He still rides the early boat.'],
+  [16,'Ticket collector','kǎo nâng yùu dtrong nán khráb','เขานั่งอยู่ตรงนั้นครับ','That’s him, sitting over there.']]},
  {pic:'p15-door',ink:1,lines:[
   [1.5,'The tall man','mee kon bòhg pôh-mâe wâa hěn rao yùu dûai gan','มีคนบอกพ่อแม่ว่าเห็นเราอยู่ด้วยกัน','Someone told my parents they had seen us together.'],
   [7.0,'The tall man','phǒm glua kǎo jà mee bpan-hǎa gôh loei mâi bpai','ผมกลัวเขาจะมีปัญหา ก็เลยไม่ไป','I was afraid he’d get into trouble, so I didn’t go.']]},
@@ -163,9 +176,11 @@ const PAGES=[
   [7,'The tall man','a-ròi mǔean doem','อร่อยเหมือนเดิม','As good as ever.']]},
  {pic:'e1-dusk',lines:[]},
  {basket:1,lines:[]}];
+/* nothing that belongs to a later line moves until the reader taps for it: HOLD is where one-off movement waits */
+let HOLD=Infinity,rel=0;
 const W=1400,H=600,X=document.getElementById('c').getContext('2d'),I={};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const cl=t=>t<0?0:t>1?1:t,ease=t=>t*t*(3-2*t),span=(T,a,b)=>ease(cl((T-a)/(b-a))),lerp=(a,b,t)=>a+(b-a)*t;
+const cl=t=>t<0?0:t>1?1:t,ease=t=>t*t*(3-2*t),span=(T,a,b)=>ease(cl((Math.min(T,HOLD)-a)/(b-a))),lerp=(a,b,t)=>a+(b-a)*t;
 const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 const make=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f&&f(c.getContext('2d'));return c};
 function cover(g,img,z=1,fx=.5,fy=.5,w=W,h=H){const s=Math.max(w/img.width,h/img.height)*z,iw=img.width*s,ih=img.height*s;g.drawImage(img,(w-iw)*fx,(h-ih)*fy,iw,ih)}
@@ -188,8 +203,8 @@ function page1(T){
  X.save();camera(1.05-.05*span(T,0,8),620,380);
  river(T,span(T,0,14)*70);deck(bob(T));
  figure(I.sit,520,566+bob(T),352,T,false);
- const k=span(T,3,5.2),walking=k>0&&k<1;
- if(T>3)figure(I.collector,lerp(1560,900,k),576+bob(T)+(walking?-Math.abs(Math.sin(T*7))*9:0),470,T,true,.6);
+ const k=span(T,2.4,4.6),walking=k>0&&k<1;
+ if(T>2.4)figure(I.collector,lerp(1560,900,k),576+bob(T)+(walking?-Math.abs(Math.sin(T*7))*9:0),470,T,true,.6);
  X.restore();evening(T,.25+.45*span(T,0,14))}
 function page2(T){
  const cut=span(T,2.6,3.4),lift=span(T,4.8,5.3);
@@ -279,7 +294,8 @@ function dust(T){const r=rnd(211);for(let i=0;i<46;i++){const x=r()*W+Math.sin(T
 function scenePage(T){const real=T,stop=PAGES[p].pic==='p11-tin';let hold=0;
  if(stop){hold=span(real,2.2,3.2)-span(real,5.3,6.3);if(!calm)T=real<2.2?real:real<5.4?2.2:real-3.2}
  const P=PAGES[p],key=P.pic,f=FX[key]||{},c=f.cam||[1.02,700,300,1.09,700,300,14],k=span(T,0,c[6]),z=lerp(c[0],c[3],k),fx=lerp(c[1],c[4],k),fy=lerp(c[2],c[5],k);
- X.save();if(stop)camera(1.02+.27*span(real,1.4,5.6)-.13*span(real,5.6,9),745,165);else camera(z,fx,fy);
+ X.save();if(stop)camera(1.02+.27*span(real,1.4,5.6)-.13*span(real,5.6,9),745,165);else if(f.wide){const w=span(T,f.wide[0],f.wide[1]);camera(lerp(z,1.02,w),lerp(fx,700,w),lerp(fy,300,w))}else camera(z,fx,fy);
+ if(key==='p7-pier')camera(1+1.1*span(T,11.6,14.6),985,372);
  if(P.ink){if(inkFor!==key&&I[key]){INK=inkLayers(I[key],f.fy??.5);inkFor=key}
   const g=inkScene.getContext('2d'),d=span(T,.2,2.4),col=span(T,1.6,4.2);g.drawImage(paper,0,0);g.fillStyle='rgba(245,242,234,.85)';g.fillRect(0,0,W,H);
   if(INK){if(col<1&&d>0){g.save();blobs(g,d,3,520);g.clip();g.drawImage(INK[1],0,0);g.restore()}
@@ -287,9 +303,10 @@ function scenePage(T){const real=T,stop=PAGES[p].pic==='p11-tin';let hold=0;
   X.drawImage(inkScene,0,0)}
  else painting(X,key,T);
  if(stop)wash(real,I[key],f.fy??.5);
+ if(key==='p7-pier'){scrap(984,370,-.35+Math.sin(T*2.2)*.09,.85+.15*Math.cos(T*1.7),1.35);glow(986,372,48,'255,190,150',(.18+.14*Math.sin(T*3))*span(T,11.5,12.5))}
  effects(key,T);
  /* another look blooms over the page: the past coming back, or colour reaching the ink */
- if(f.bloom){const [other,at,x,y]=f.bloom,b=span(T,at,at+(key==='e-p18-then'?4:3.5));if(b>0&&I[other]){X.save();if(b<1){X.beginPath();const R=b*b*1500;for(let a=0;a<6.3;a+=.15){const q=R*(1+Math.sin(a*5)*.13+Math.sin(a*11+2)*.06);X.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}X.clip()}cover(X,I[other]);X.restore()}}
+ if(f.bloom){const [other,at,x,y]=f.bloom,b=span(T,at,at+(key==='e-p18-then'?4:3.5));const gone=f.back?span(T,f.back,f.back+1.5):0;if(b>0&&gone<1&&I[other]){X.save();X.globalAlpha=1-gone;if(b<1){X.beginPath();const R=b*b*1500;for(let a=0;a<6.3;a+=.15){const q=R*(1+Math.sin(a*5)*.13+Math.sin(a*11+2)*.06);X.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}X.clip()}cover(X,I[other]);X.restore()}}
  if(key==='e-p18-then')warmth(T,f);
  if(f.tear&&I[f.tear[0]]&&T>f.tear[1]){X.globalAlpha=span(T,f.tear[1],f.tear[1]+1.4);cover(X,I[f.tear[0]]);X.globalAlpha=1}
  X.restore();
@@ -349,7 +366,7 @@ let p=0,t0=0,li=-1,ready=false,jump=0;
 const words=document.getElementById('words'),$=i=>document.getElementById(i);
 const now=()=>(performance.now()-t0)/1000+jump;
 async function go(n){if(n<0||n>=PAGES.length)return toCover();closed=false;$('b-warm').hidden=true;warm.hidden=true;clearBox();$('sweets').hidden=true;ready=false;await load(n);if(n===2&&!mem)prepareMemory();
- const g=last.getContext('2d');g.drawImage(X.canvas,0,0);turned=n>0;p=n;ready=true;words.classList.toggle('top',!!PAGES[p].top);t0=performance.now();jump=calm?40:0;li=-1;shut();sweets();words.classList.add('off');$('n').textContent=`${p+1} / ${PAGES.length}`}
+ const g=last.getContext('2d');g.drawImage(X.canvas,0,0);turned=n>0;p=n;ready=true;words.classList.toggle('top',!!PAGES[p].top);t0=performance.now();jump=calm?40:0;li=-1;rel=0;shut();sweets();words.classList.add('off');$('n').textContent=`${p+1} / ${PAGES.length}`}
 /* the speaker's face beside the line; the narrator has none, and a letter shows an envelope */
 function face(who){const f=$('face');f.hidden=!who;f.setAttribute('aria-label',who);f.innerHTML='';f.style.backgroundImage='';
  if(FACES[who])f.style.backgroundImage=`url(${SRC[FACES[who]]})`;else if(who)f.innerHTML='<svg viewBox="0 0 32 24" fill="#fffaf0" stroke="#a2452f" stroke-width="2" stroke-linejoin="round"><rect x="2" y="3" width="28" height="18" rx="2"/><path d="M2 5l14 10L30 5" fill="none"/></svg>'}
@@ -369,10 +386,15 @@ function box(kind,from){
  if(!words.classList.contains('off')){if(PAGES[p].pic==='e-p18-then'&&kind==='right')mate=ghost('mate');else if(!calm){const g=ghost('leaving');setTimeout(()=>g.remove(),700)}}
  words.classList.remove('in');dress(kind);from();void words.offsetWidth;words.classList.remove('off');words.classList.add('in');
  if(mate)meet=setTimeout(()=>{const mid=stage.clientWidth/2,bite=mate.offsetWidth*.055;mate.style.translate=`${mid+bite-mate.offsetLeft-mate.offsetWidth}px 0`;words.style.translate=`${mid-bite-words.offsetLeft}px 0`},calm?0:1300)}
+/* each sweet has its own place for its word, four down each side of the basket, so that all can be read together */
+const SLOT=[[14,29],[86,29],[14,47],[86,47],[14,65],[86,65],[14,83],[86,83]];
 function sweets(){const el=$('sweets');el.textContent='';el.hidden=!PAGES[p].basket;if(el.hidden)return;
- KEEP.forEach(([th,rom,en,x,y],i)=>{const b=document.createElement('button');b.style.cssText=`left:${x/14}%;top:${y/6}%;rotate:${(i*47)%50-25}deg;background-image:url(${SRC.sweet||''})`;b.setAttribute('aria-label','Sweet '+(i+1));
-  b.onclick=e=>{e.stopPropagation();el.querySelectorAll('button').forEach(o=>o.classList.remove('open'));b.classList.add('open');
-   box('wrap',()=>{face('');$('rom').textContent=rom;$('th').textContent=th;$('en').textContent=en;$('gl').hidden=true})};el.append(b)})}
+ KEEP.forEach(([th,rom,en,x,y],i)=>{const b=document.createElement('button');b.style.cssText=`left:${x/14}%;top:${y/6}%;rotate:${(i*47)%50-25}deg;background-image:url(${SRC.sweet||''})`;b.setAttribute('aria-label','Sweet '+(i+1));b.setAttribute('aria-expanded',false);
+  let tag=null;
+  b.onclick=e=>{e.stopPropagation();if(tag){tag.remove();tag=null;b.classList.remove('open');b.setAttribute('aria-expanded',false);return}
+   b.classList.add('open');b.setAttribute('aria-expanded',true);tag=document.createElement('div');tag.className='tag';tag.setAttribute('role','status');
+   const [l,t]=SLOT[i];tag.style.cssText=`left:${l}%;top:${t}%`;
+   for(const [c,v] of[['r',rom],['t',th],['e',en]]){const d=document.createElement('div');d.className=c;d.textContent=v;if(c==='t')d.lang='th';tag.append(d)}el.append(tag)};el.append(b)})}
 function show(i){li=i;shut();const [,who,rom,th,en]=PAGES[p].lines[i];box(KIND[who],()=>{face(who);sp=(WORDS.split[th]||'').split(' ');
  const box=$('rom');box.textContent='';let n=0;
  rom.split(/(\p{L}[\p{L}\p{M}-]*)/u).forEach((t,k)=>{if(!(k%2)){box.append(t);return}
@@ -381,14 +403,21 @@ function show(i){li=i;shut();const [,who,rom,th,en]=PAGES[p].lines[i];box(KIND[w
    const g=$('gl');g.textContent='';const s=document.createElement('b');s.textContent=t;const h=document.createElement('span');h.lang='th';h.textContent=' '+w;g.append(s,h,' · '+(WORDS.gloss[w]||''));g.hidden=false};
   box.append(b)});
  $('th').textContent=th;$('en').textContent=en})}
-function frame(){const T=window.still??now();if(!ready){requestAnimationFrame(frame);return}X.clearRect(0,0,W,H);if(closed){coverPage();requestAnimationFrame(frame);return}DRAW[p](T);
+function frame(){let T=window.still??now();HOLD=Infinity;if(!ready){requestAnimationFrame(frame);return}X.clearRect(0,0,W,H);if(closed){coverPage();requestAnimationFrame(frame);return}
+ const L=PAGES[p].lines,wait=window.still===undefined&&rel<L.length-1;
+ if(wait&&!calm){HOLD=from(rel+1)-.01;if(p===2&&rel===0)T=Math.min(T,HOLD)}
+ DRAW[p](T);
  if(turned&&!calm&&T<.9){const k=ease(T/.9);X.save();X.beginPath();X.rect(0,0,W,H);const r=rnd(p+3);for(const [x,y] of[[200,150],[700,120],[1200,170],[420,470],[980,450],[700,320],[60,520],[1340,500]]){const R=k*(260+r()*200);X.moveTo(x+R,y);for(let a=0;a<6.3;a+=.3){const q=R*(1+Math.sin(a*5+x)*.13);X.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}X.closePath()}X.clip('evenodd');X.globalAlpha=1-span(T,.6,.9);X.drawImage(last,0,0);X.restore()}
- const L=PAGES[p].lines;let i=-1;L.forEach((l,k)=>{if(T>=l[0])i=k});
+ let i=-1;L.forEach((l,k)=>{if(T>=l[0]&&(window.still!==undefined||k<=rel))i=k});
  if(i>li&&!held)show(i);
  if(p===2&&T>5.2&&T<L[1][0]&&li===0)words.classList.add('off');
  requestAnimationFrame(frame)}
+/* where a tap for line k starts the clock: at the line itself, or before it when something has to play first (page 3 folds into the letter) */
+const from=k=>p===2&&k===1?5.2:PAGES[p].lines[k][0];
 function next(){if(closed)return openSeal();if(!ready||shut())return;const L=PAGES[p].lines,T=now();
- if(li<L.length-1){jump+=Math.max(0,L[li+1][0]-T)}else go(p+1)}
+ if(li<rel&&rel<L.length){jump+=Math.max(0,L[rel][0]-T)}
+ else if(rel<L.length-1){rel++;if(p===2&&rel===1)jump+=5.4-T;else jump+=from(rel)-T}
+ else go(p+1)}
 $('c').addEventListener('click',next);words.addEventListener('click',next);
 $('b-back').onclick=()=>closed||go(p-1);$('b-again').onclick=()=>closed?toCover():go(p);$('b-en').onclick=()=>document.body.classList.toggle('noen');
 function fit(){const side=innerHeight>innerWidth&&innerWidth<700;document.documentElement.classList.toggle('side',side);

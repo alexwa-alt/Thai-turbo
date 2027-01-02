@@ -1,0 +1,12 @@
+[
+ {
+  "key": "p14-turn",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "refs": [
+   "trials/storybook/4C1/art-src/p14-early.webp"
+  ],
+  "prompt": "Edit the FIRST picture. Change one thing only: the woman in the green top and the old ticket collector in the blue shirt, on the left, must be facing EACH OTHER in conversation. Turn her so that she is seen in profile or three-quarter view looking left at him, asking a question; he looks at her. Neither of them looks towards the man on the right. Keep them where they stand, and keep the seated old man with the walking stick, the boat, the river, the framing, paint and colours exactly as they are. No text or lettering."
+ }
+]

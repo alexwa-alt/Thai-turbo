@@ -1,0 +1,12 @@
+[
+ {
+  "name": "batches/el7ichmcceci42pqphjmap69ls9moihj06lb",
+  "model": "gemini-nano-banana-3",
+  "key_var": "GEMINI_API_KEY3",
+  "keys": [
+   "p14-turn"
+  ],
+  "submitted": "2027-01-02T07:59:59Z",
+  "collected": true
+ }
+]
