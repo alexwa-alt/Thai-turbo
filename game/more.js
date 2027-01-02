@@ -4095,6 +4095,7 @@ aem|แอม|Aem (a name)
 bee|บี|Bee (a name)
 khon-lá|คนละ|each; per person
 kěn|เข็น|push (something on wheels)
+lûug-chaai|ลูกชาย|son
 `);
 // CONTENT ONLY. Grammar Quests: each teaches one way of building a sentence, with less help as it goes on. src/58-grammar-quests.js runs them.
 // title, tag (a word or two for the trail on the Learn page), at (which part of the first picture shows there), sub ("Learn how to..."), can: what you can say by the end. why: one line on why that matters now, under it on the first page. pat: the pattern in data/patterns.js that brings it back in reviews. shape: what stays at the top of the screen, by name.
