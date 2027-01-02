@@ -14,7 +14,7 @@ Copy the worked example: [`data/new-lessons-delivery.js`](../../data/new-lessons
 | What starts it | The card on Today and in the Menu (`src/61i-essentials.js`) | Steps in the story | The conversation itself |
 | Extra work | None, if it’s one of the six ids below | Story steps (below) | `short:1` |
 
-All three start with “After this you can …” and why it matters, and end with “You can now …”. That comes from two fields, `can` and `why`, and a test fails without them.
+All three start with “Your goal: …” and why it matters, and end with “You can now …”. That comes from two fields, `can` and `why`, and a test fails without them.
 
 ## Your own files
 
@@ -100,7 +100,7 @@ The mechanism is in `src/61h-short-lessons.js`, and `tests/essentials.js` plays 
 
 ## Writing rules that are easy to miss
 
-- `can` finishes two sentences, “After this you can …” and “You can now …”. Start it with a small letter, end it with a full stop, and keep it true at level 1.
+- `can` finishes two sentences, “Your goal: …” and “You can now …”. Start it with a small letter, end it with a full stop, and keep it true at level 1.
 - `why` is one or two sentences about real life, not about the lesson.
 - On Today, `data-id` means a place. Don’t put it on a new button there (the essentials card uses `data-ess`).
 - At least one answer in the last part should be something the player says, so that the ending can show it back to them.

@@ -6,8 +6,8 @@ let lp=null; // {id, part, lv: 1 to 3, l: the turns, i, at: ask or shown, art, s
 const loopOf=id=>self.MORE?.loops?.[id], loopHas=(id,part)=>!!keep('loop.'+id)[part], loopLv=()=>Math.min(3,playLevel()), loopLine=l=>/ค่ะ|คะ|จ๊ะ|จ้ะ/.test(l.th)?l:asHer(l);
 const LOOPPARTS=['words','join','twist'], LOOPSAID=['Find out what’s wrong, and learn the words for it','Put the words to use','Use them somewhere new'];
 STEPS.loop={text:s=>(self.MORE?loopOf(s.id).say:LOOPSAID)[LOOPPARTS.indexOf(s.part)],done:s=>loopHas(s.id,s.part),go:s=>loopOpen(s.id,s.part)};stepVerb.loop='Carry on';
-// What a lesson is for: L.can finishes "After this you can …", and L.why says why it matters now. Both are shown before anything is taught, and can comes back at the end (loopProof)
-const loopCan=(L,h='After this you can')=>L.can?`<div class="lp-can"><p><b>${h}</b> ${esc(L.can)}</p>${L.why&&h==='After this you can'?`<p class="lp-why">${esc(L.why)}</p>`:''}</div>`:'';
+// What a lesson is for: L.can finishes "Your goal: …", and L.why says why it matters now. Both are shown before anything is taught, and can comes back at the end (loopProof)
+const loopCan=(L,h='Your goal:')=>L.can?`<div class="lp-can"><p><b>${h}</b> ${esc(L.can)}</p>${L.why&&h==='Your goal:'?`<p class="lp-why">${esc(L.why)}</p>`:''}</div>`:'';
 // How it ends: what you can do now, and the lines you answered with in the last part. A lesson whose last part has nothing to say falls back on its reply
 const loopProof=(L,said,lv)=>{const l=(said?.length?said:[L.reply?.[Math.min(lv,2)-1]?.l].filter(Boolean).map(x=>loopLine(x))).slice(0,2);return `${loopCan(L,'You can now')}${l.length?`<p class="lp-saidh">${said?.length?'You answered, by yourself:':'You have the words for it:'}</p><div class="card lp-said">${l.map(x=>`<div class="lp-tip">${spk(x.th)}<b>${esc(x.rom)}</b><span>${esc(x.en)}</span></div>`).join('')}</div>`:''}`};
 const loopTalked=id=>chatsHad(S.talks[id])>0; // skipping it isn’t having had it
