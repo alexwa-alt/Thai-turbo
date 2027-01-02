@@ -10,4 +10,4 @@ const rewardCode=()=>rewardScript??=new Promise((ok,no)=>{const s=document.creat
 // mode: 'full' after buying, 'short' after repainting, 'spot' to show where something is. Call it from the tap itself, so that an iPhone lets it make a sound.
 // This file's names can't be seen from another, so the show is handed what it needs. S and vcCtx change, so they are asked for each time.
 let rewardPlay;
-function reward(mode,h,news,fail){if(S.set.fx!==false)vcWake();rewardCode().then(()=>(rewardPlay??=self.rewardMake({get S(){return S},get vcCtx(){return vcCtx},$,BY,say,wareName,roomOf,isNew,goPlace,closeSheet,render,storyGo}))(mode,h,news)).catch(()=>fail?.())}
+function homeShow(mode,h,news,fail){if(S.set.fx!==false)vcWake();rewardCode().then(()=>(rewardPlay??=self.rewardMake({get S(){return S},get vcCtx(){return vcCtx},$,BY,say,wareName,roomOf,isNew,goPlace,closeSheet,render,storyGo}))(mode,h,news)).catch(()=>fail?.())}

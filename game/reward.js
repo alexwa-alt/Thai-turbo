@@ -85,7 +85,7 @@ function hero(T,solid){const id=on.h.id,cx=W/2,cy=H*.43,ih=Math.min(W,H)*.38,R=M
  if(T<FLY)sprite(cx,lerp(H*.75,cy,up)+Math.sin(T*2.6)*5*S1*span(T,1.2,1.8),lerp(ih*.5,ih,back(up)),p.sx,p.sy,p.rot);
  trick(T,cx,cy,ih,'front');
  const flash=span(T,.85,1)*(1-ease(span(T,1,1.7)));if(flash){X.fillStyle=`rgba(255,246,214,${flash*.75})`;X.fillRect(0,0,W,H)} // one soft flash only
- label([`${on.w.th} หนึ่ง${on.h.cl[0].th}`,`${on.w.rom} nùeng ${on.h.cl[0].rom}`,`one ${wareName(id).toLowerCase()}`],H*.73,ease(span(T,1.7,2.1))*(1-span(T,FLY-.3,FLY)))}
+}
 // The building, the room lit up, and in we go
 function flight(T){const a=ease(span(T,FLY,FLY+.45))*(1-ease(span(T,LAND-.5,LAND)));if(a<=0)return;const [hx,hy,hw,hh]=ROOMBOX[on.h.room],push=ease(span(T,FLY+1.25,LAND-.2));
  const wk=Math.max(Math.min(W/1200,H/672),Math.min(W/760,H/672)),half=W/2/wk,wide=[half>=600?600:Math.max(half,Math.min(1200-half,hx+hw/2)),336,wk],close=[hx+hw/2,hy+hh/2,Math.max(W/hw,H/hh)];

@@ -1319,7 +1319,7 @@ function payUp(){const t=buy.cash.reduce((a,b)=>a+b,0),h=buy.h,s=SELLER[h.shop];
  if(S.own[h.id]||coins()<buy.price)return shopList(h.shop);
  spend(h.id,buy.price);S.own[h.id]=now();S.x['new.'+h.id]={t:now(),on:1};const w=BY[h.id],was=known(h.id);introduce(w,h.shop);mark('shop',h.shop);progress('shop',h.shop);if(S.set.goal===h.id)S.set={...S.set,goal:'',t:now()};save();render();const paid=buy.price,off=h.price-paid;buy=null;
  const news=taleNews;taleNews='';ptYours(h,`You paid ${paid} coins${off?` and saved ${off} by bargaining`:''}. ${was?'':'The word is now in your reviews. '}You have ${coins()} left.`,news);say('ขอบคุณ'+s.end[0])}
-function goSee(id){const h=HOMEWARE.find(x=>x.id===id);reward('spot',h,'',()=>{if($('#sheet').open)closeSheet();goPlace(h.room);setTimeout(()=>document.querySelector(`#scene [data-id="${id}"]`)?.classList.add('fresh'),60)})}
+function goSee(id){const h=HOMEWARE.find(x=>x.id===id);homeShow('spot',h,'',()=>{if($('#sheet').open)closeSheet();goPlace(h.room);setTimeout(()=>document.querySelector(`#scene [data-id="${id}"]`)?.classList.add('fresh'),60)})}
 const TEST=()=>`สวัสดี${me().end==='khráb'?'ครับ':'ค่ะ'} วันนี้ไก่อยู่ในสวน`;
 // Said in full each time: somebody new to Thai can't know what the two words mean, or which is theirs
 const wayPick=()=>`<p class="way-why">In Thai, the word for “I” and the polite word at the end of a sentence depend on whether a man or a woman is speaking. Choose the one you’d use yourself. You can change it later in the Menu.</p><div class="opts one">${Object.entries(WAYS).map(([k,w])=>`<button data-act="speak-as" data-k="${k}" aria-pressed="${S.set.me===k}" class="${S.set.me===k?'yes':''}"><b>${k==='m'?'How men speak':'How women speak'}</b><small>${w.i} means “I”, and ${w.end} makes it polite</small></button>`).join('')}</div>`;
@@ -1344,7 +1344,7 @@ const rewardCode=()=>rewardScript??=new Promise((ok,no)=>{const s=document.creat
 // mode: 'full' after buying, 'short' after repainting, 'spot' to show where something is. Call it from the tap itself, so that an iPhone lets it make a sound.
 // This file's names can't be seen from another, so the show is handed what it needs. S and vcCtx change, so they are asked for each time.
 let rewardPlay;
-function reward(mode,h,news,fail){if(S.set.fx!==false)vcWake();rewardCode().then(()=>(rewardPlay??=self.rewardMake({get S(){return S},get vcCtx(){return vcCtx},$,BY,say,wareName,roomOf,isNew,goPlace,closeSheet,render,storyGo}))(mode,h,news)).catch(()=>fail?.())}
+function homeShow(mode,h,news,fail){if(S.set.fx!==false)vcWake();rewardCode().then(()=>(rewardPlay??=self.rewardMake({get S(){return S},get vcCtx(){return vcCtx},$,BY,say,wareName,roomOf,isNew,goPlace,closeSheet,render,storyGo}))(mode,h,news)).catch(()=>fail?.())}
 /* ---------- a beginner's first session: five words, find them, sell two of them, say one. All in the supermarket, where every one can be seen ---------- */
 // Only S.x.first.on is saved. How far you have got is worked out from what you have done.
 const FIRST_AT='super', FIRST_WHO='fon', FIRST_IDS=['kanombpang','sabuu','tidchuu','yaasiifan','tungpaa'];
@@ -6316,7 +6316,7 @@ async function ptPlainPic(){const id=ptPic(),box=$('.ptplain');if(!box)return;if
  let E;try{await more();E=await easelFor(id);if(ptPic()!==id||!box.isConnected)return;E.ops=[['o']];E.replay();box.innerHTML=`<img alt="" src="${ptShot(E,PTFRAME)}">`}catch{}finally{E?.done()}}
 function ptHung(h,changed){const fresh=ptGot?.h===h,news=ptGot?.news;ptGot=null;render();
  // Just bought: the whole show, which ends in the room. Painted again: the sunburst, over this sheet.
- if(fresh)reward('full',h,news);else if(changed)reward('short',h);const p=h.id===PTFRAME&&PTPICS.find(p=>p.id===ptPic());
+ if(fresh)homeShow('full',h,news);else if(changed)homeShow('short',h);const p=h.id===PTFRAME&&PTPICS.find(p=>p.id===ptPic());
  sheet('yours-in','In your home',`<div class="card">${thumb(h.id)}<p class="ans">${p?p.rom:hy(BY[h.id])}</p>${spk(p?p.th:BY[h.id].th)}<p class="note">${p?`${p.en}, on your wall`:esc(BY[h.id].en)}</p>${p?unsure(p):''}</div><p class="lead">It’s ${esc(roomOf(h))} now. You can repaint it from the shop whenever you like.</p><button class="go" data-act="see-it" data-id="${h.id}">See it ${esc(roomOf(h))}</button>${news?'<button class="soft wide" data-act="story">Back to the story</button>':''}<button class="soft wide" data-act="shop">Back to the shop</button>`)}
 
 /* The painting screen */
