@@ -71,6 +71,11 @@ Approved demos in `trials/storybook/transitions/`. Keep each for the story named
 | Split-pin puppets that can be flicked | 2B2 |
 | Page folds into a letter, memory draws in ink | 4C1 |
 | Colour spreading from one red object | 4C1 |
+| Envelope that opens into page one and takes the last scene back | 4C1 |
+| Wash of the next painting as the page turn | 4C1 |
+| “The End” written by a brush | 4C1 |
+| Words unwrapped from sweets onto ferry tickets | 4C1 |
+| Camera flash that freezes the last moment | 4C1 |
 
 ## All stories
 
