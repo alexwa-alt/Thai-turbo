@@ -63,6 +63,8 @@ const TRICKS=self.TRICKS={
    X.fillStyle='#f2bd2c';X.strokeStyle='#8a5a10';X.lineWidth=2;X.beginPath();X.ellipse(x,y,r*Math.max(.12,flip),r,0,0,7);X.fill();X.stroke();X.beginPath();X.ellipse(x,y,r*.55*flip,r*.55,0,0,7);X.stroke()}},
   pose(T,p){if(T>1.4&&T<4)p.rot+=Math.sin((T-1.4)*10)*.1},
   sound(i,tone){[1976,2637,2349].forEach((f,n)=>tone(f,n*.12,.25,'triangle',.07))}}};
+// The other things' tricks are in tricks.js
+Object.assign(TRICKS,self.rewardTricks({X,star,glow,clamp,span,ease,lerp,rnd,BEATS,get W(){return W},get H(){return H},get S1(){return S1}}));
 const trickOf=id=>TRICKS[id]||{...plain,sound:(i,tone)=>tone([784,988,1175,1568][i],0,.5,'triangle',.07)};
 function trick(T,cx,cy,h,part){const a=span(T,1.4,1.7)*(1-span(T,4,4.4)),f=on.trick[part];if(a<=0||!f)return;X.save();X.globalAlpha=a;f(T,cx,cy,h,a);X.restore()}
 
@@ -74,14 +76,14 @@ const hide=v=>{const g=thingEl();if(g)g.style.visibility=v?'hidden':''};
 function goRoom(){if(on.there)return;on.there=1;if($('#sheet').open)closeSheet();goPlace(on.h.room);
  const me=on;setTimeout(()=>{if(on!==me)return;panned();const g=thingEl();let e=g&&g.parentElement;while(e&&e.scrollWidth<=e.clientWidth+4)e=e.parentElement;if(e&&e!==document.documentElement&&e!==document.body){const a=g.getBoundingClientRect(),b=e.getBoundingClientRect();e.scrollLeft+=a.left+a.width/2-b.left-b.width/2}g?.scrollIntoView({block:'center',inline:'nearest'})},120)}
 
-function hero(T,solid){const id=on.h.id,cx=W/2,cy=H*.43,ih=Math.min(W,H)*.38,R=Math.min(W,H)*.52;
+function hero(T,solid){const id=on.h.id,cx=W/2,cy=H*.43,ih=Math.min(W,H)*.38,sh=Math.min(ih,W*.72/on.ratio),R=Math.min(W,H)*.52;
  X.fillStyle=`rgba(18,60,54,${(on.mode==='short'?.96:.92)*ease(span(T,0,.6))*solid})`;X.fillRect(0,0,W,H);
  const k=back(span(T,.85,1.55))*(1-ease(span(T,FLY-.1,FLY+.5)));sunburst(cx,cy,R,T,Math.max(0,k));
  glow(cx,cy,ih*(1+.5*Math.sin(T*9)),'255,230,150',.5*span(T,.3,.8)*(1-span(T,.85,1.1))); // something is about to happen
  motes(T,cx,cy,R,span(T,1,1.6)*(1-span(T,FLY,FLY+.4)));trick(T,cx,cy,ih,'behind');
- const up=ease(span(T,0,.85)),p={sx:1,sy:1,rot:Math.sin(T*24)*.07*span(T,.35,.65)*(1-span(T,.85,1))},pop=span(T,.85,1.35);
+ const up=ease(span(T,0,.85)),p={dx:0,dy:0,sx:1,sy:1,rot:Math.sin(T*24)*.07*span(T,.35,.65)*(1-span(T,.85,1))},pop=span(T,.85,1.35);
  if(pop>0&&pop<1){const s=Math.sin(pop*Math.PI*2)*.16*(1-pop);p.sx+=s;p.sy-=s}on.trick.pose?.(T,p);
- if(T<FLY)sprite(cx,lerp(H*.75,cy,up)+Math.sin(T*2.6)*5*S1*span(T,1.2,1.8),lerp(ih*.5,ih,back(up)),p.sx,p.sy,p.rot);
+ if(T<FLY)sprite(cx+p.dx*ih,p.dy*ih+lerp(H*.75,cy,up)+Math.sin(T*2.6)*5*S1*span(T,1.2,1.8),lerp(sh*.5,sh,back(up)),p.sx,p.sy,p.rot);
  trick(T,cx,cy,ih,'front');
  const flash=span(T,.85,1)*(1-ease(span(T,1,1.7)));if(flash){X.fillStyle=`rgba(255,246,214,${flash*.75})`;X.fillRect(0,0,W,H)} // one soft flash only
 }
@@ -98,7 +100,7 @@ function flight(T){const a=ease(span(T,FLY,FLY+.45))*(1-ease(span(T,LAND-.5,LAND
  if(on.h.room==='hdoor'){X.shadowBlur=0;const dw=pw*.6,dh=ph*.68,dx=px+(pw-dw)/2,dy=py+ph-dh;X.globalAlpha=a;X.fillStyle='#8a4a2c';X.strokeStyle='#3b231d';X.lineWidth=Math.max(1,v[2]*1.6);X.fillRect(dx,dy,dw,dh);X.strokeRect(dx,dy,dw,dh);X.strokeRect(dx+dw*.16,dy+dh*.1,dw*.68,dh*.34);X.strokeRect(dx+dw*.16,dy+dh*.54,dw*.68,dh*.34);X.fillStyle='#ffd76a';X.beginPath();X.arc(dx+dw*.86,dy+dh*.5,dw*.06,0,7);X.fill()}
  X.restore();
  // the thing, small and golden, on an arc into the room
- const cx=W/2,cy=H*.43,ih=Math.min(W,H)*.38,q=ease(span(T,FLY,FLY+1.4)),end=[px+pw/2,py+ph*.62],path=t=>[lerp(cx,end[0],t),lerp(cy,end[1],t)-Math.sin(t*Math.PI)*H*.22];
+ const cx=W/2,cy=H*.43,ih=Math.min(Math.min(W,H)*.38,W*.72/on.ratio),q=ease(span(T,FLY,FLY+1.4)),end=[px+pw/2,py+ph*.62],path=t=>[lerp(cx,end[0],t),lerp(cy,end[1],t)-Math.sin(t*Math.PI)*H*.22];
  if(T<FLY+1.6){for(let i=14;i>0;i--){const t=q-i*.025;if(t>0&&q<1){const s=path(t);star(s[0]+(rnd(i)-.5)*14,s[1]+(rnd(i+20)-.5)*14,(11-i*.6)*S1,1-i/15)}}
   const s=path(q),hs=lerp(ih,Math.max(34,ph*.3),q);glow(s[0],s[1],hs,'255,215,106',.8*a);sprite(s[0],s[1],hs,1,1,Math.sin(q*6.283)*.25)}}
 // On the real room: its pencil outline, the drop, a spotlight and where it is. from = when this part starts
