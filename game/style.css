@@ -681,6 +681,16 @@ body:has(#sheet[open]) :is(.folk,.bg-under) *,.unseen :is(.folk,.bg-under) *{ani
 .pencil image{opacity:.92}.pencil:is(:hover,:focus-visible) image{opacity:1}
 .pcbrush text{font:700 20px Mali;fill:#3a2413}.pcbrush:hover{filter:brightness(1.05)}
 .wares .pointed{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink)}
+/* the show for a new thing at home (src/reward/), and the "New" mark it leaves */
+:root dialog#reward{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:transparent;overflow:hidden;touch-action:manipulation}
+dialog#reward::before,dialog#reward::after{display:none}
+dialog#reward::backdrop{background:transparent}
+#reward canvas{display:block;width:100%;height:100%}
+#reward .rwbar{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px}
+#reward .rwbar button{min-height:44px;min-width:96px}
+#reward .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.newtag{pointer-events:none}.newtag rect{fill:#c8321f;stroke:#ffd76a;stroke-width:3}.newtag text{fill:#fff8e6;font:600 16px Mali,sans-serif}
+.newdot{font-style:normal;font-size:11px;line-height:1.5;background:#c8321f;color:#fff8e6;border:1px solid #ffd76a;border-radius:8px;padding:0 6px;margin-left:6px;vertical-align:2px}
 /* having the rooms repainted (src/69-decor.js) */
 .dc-pic:not(:empty){margin:0 0 12px}.dc-room{display:block;width:100%;height:auto;max-height:36vh;margin:0;background:#8a7a6a}.dc-prop{background:#eadfc4;max-height:24vh}
 .dc-wall[data-act]{cursor:pointer}.dc-lit{opacity:.62;animation:dc-lit 1.4s ease-in-out 3}.dc-ring{cursor:pointer}.dc-ring:focus-visible circle:first-of-type{stroke:var(--pink);stroke-width:7}
