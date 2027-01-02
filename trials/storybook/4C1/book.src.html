@@ -32,7 +32,7 @@ button{font:inherit;font-size:13px;border:0;border-radius:14px;padding:5px 11px;
 #words[data-who=ticket]{padding:1.2em 4em 1.25em 2.4em}
 #words[data-who=note]{padding:2.1em 1.9em 1.2em 1.9em;transform-origin:50% 0}
 #words[data-who=bag]{padding:1.3em 5.2em 1.4em 1.8em;transform-origin:50% 100%}
-#words[data-who=left]{padding:1.2em 3.2em 1.3em 1.6em}
+#words[data-who=left]{padding:1.2em 4.2em 1.3em 1.6em}
 #words[data-who=right]{left:auto;right:2.5%;padding:1.2em 1.6em 1.3em 3.2em}
 #words[data-who=narr]{background:radial-gradient(closest-side,#fbf7ecf5 62%,#fbf7ecc8 80%,#fbf7ec00);box-shadow:none;border-radius:0;padding:1.4em 3.4em 1.5em}
 #words[data-who=wrap]{left:auto;right:3%;bottom:34%;max-width:26%;text-align:center;justify-content:center}
@@ -246,18 +246,36 @@ function effects(key,T){const f=FX[key]||{};
  /* lamps of a boat leaving across dark water, their reflections breaking up */
  if(f.boat){const [x0,y0,x1]=f.boat,x=lerp(x0,x1,span(T,1,13)),fade=1-span(T,9,13.5);for(let i=0;i<4;i++){const bx=x+i*24;glow(bx,y0,16,'255,214,140',.9*fade);for(let k=1;k<9;k++){X.fillStyle=`rgba(255,205,130,${(.5-k*.05)*fade})`;X.fillRect(bx-6+Math.sin(T*3+k*1.7+i)*(k*1.8),y0+10+k*9,12,2.5)}}}
  if(f.mist){const r=rnd(5);for(let i=0;i<14;i++){const x=(r()*1700+T*(8+r()*12))%1700-150;glow(x,f.mist+r()*70,90+r()*90,'255,250,245',.12)}}}
-/* page 11: dust falls, then hangs still while the old man cannot move */
-function dust(T,hold){const r=rnd(211);for(let i=0;i<70;i++){const x=r()*W+Math.sin(T*.9+i)*16,y=(r()*H+T*(22+r()*40))%H,s=1+r()*2;glow(x,y,s*2.6,'255,236,196',.3+hold*.4);X.fillStyle=`rgba(255,250,232,${.6+hold*.4})`;X.beginPath();X.arc(x,y,s*.7,0,7);X.fill()}}
+/* page 11: when he sees the tin he goes back. Ink runs out from it until only he and the tin have colour,
+   the dust slows, and one red wrapper keeps falling */
+const past=make(W,H),held11=make(W,H),mask11=make(W,H);let pastFor=null;
+function inkRoom(img,fy){if(pastFor===img)return;pastFor=img;const g=past.getContext('2d');cover(g,img,1,.5,fy);
+ const d=g.getImageData(0,0,W,H),p=d.data;for(let i=0;i<p.length;i+=4){const v=cl(((p[i]*.3+p[i+1]*.59+p[i+2]*.11)/255-.5)*1.45+.54);p[i]=34+v*211;p[i+1]=30+v*212;p[i+2]=33+v*201}g.putImageData(d,0,0)}
+function wash(T,img,fy){const k=span(T,2.2,3.5)-span(T,5.3,6.3);if(k<=0||!img)return;inkRoom(img,fy);const g=held11.getContext('2d');
+ g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.drawImage(past,0,0);
+ /* it runs outwards from the tin with a soft, wet, uneven edge, and drains back the same way */
+ if(k<1){g.globalCompositeOperation='destination-in';const R=k*1250,q=mask11.getContext('2d');q.clearRect(0,0,W,H);
+  for(let i=0;i<15;i++){const an=i*2.4,d=i?R*.5:0,rr=Math.max(1,R*(i?.62+.16*Math.sin(i*5):1)),x=880+Math.cos(an)*d,y=355+Math.sin(an)*d*.7,c=q.createRadialGradient(x,y,rr*.55,x,y,rr);c.addColorStop(0,'#000');c.addColorStop(1,'#0000');q.fillStyle=c;q.fillRect(0,0,W,H)}
+  g.drawImage(mask11,0,0)}
+ /* he and the tin keep their colour */
+ g.globalCompositeOperation='destination-out';
+ for(const [x,y,rx,ry] of[[752,318,205,300],[880,355,125,95]]){g.save();g.translate(x,y);g.scale(rx/100,ry/100);const m=g.createRadialGradient(0,0,58,0,0,108);m.addColorStop(0,'#000');m.addColorStop(1,'#0000');g.fillStyle=m;g.fillRect(-110,-110,220,220);g.restore()}
+ X.drawImage(held11,0,0)}
+function scrap(x,y,tw,flip,s){X.save();X.translate(x,y);X.rotate(tw);X.scale(s,s*flip);X.shadowColor='rgba(40,10,10,.35)';X.shadowBlur=8;X.shadowOffsetY=5;X.fillStyle='#c8382a';X.beginPath();
+ X.moveTo(-20,-9);X.lineTo(-7,-5);X.lineTo(8,-7);X.lineTo(20,-10);X.lineTo(16,0);X.lineTo(21,9);X.lineTo(7,6);X.lineTo(-8,8);X.lineTo(-21,10);X.lineTo(-15,0);X.closePath();X.fill();
+ X.shadowColor='transparent';X.fillStyle='rgba(255,190,170,.55)';X.fillRect(-9,-3,17,2.5);X.restore()}
+function dust(T){const r=rnd(211);for(let i=0;i<46;i++){const x=r()*W+Math.sin(T*.9+i)*16,y=(r()*H+T*(16+r()*28))%H,s=1+r()*1.6;glow(x,y,s*2.8,'255,236,196',.35);X.fillStyle='rgba(255,250,232,.6)';X.beginPath();X.arc(x,y,s*.6,0,7);X.fill()}}
 function scenePage(T){const real=T,stop=PAGES[p].pic==='p11-tin';let hold=0;
- if(stop){hold=span(real,2.2,2.5)-span(real,5.2,5.6);if(!calm)T=real<2.2?real:real<5.4?2.2:real-3.2}
+ if(stop){hold=span(real,2.2,3.2)-span(real,5.3,6.3);if(!calm)T=real<2.2?real:real<5.4?2.2:real-3.2}
  const P=PAGES[p],key=P.pic,f=FX[key]||{},c=f.cam||[1.02,700,300,1.09,700,300,14],k=span(T,0,c[6]),z=lerp(c[0],c[3],k),fx=lerp(c[1],c[4],k),fy=lerp(c[2],c[5],k);
- X.save();camera(z,fx,fy);
+ X.save();if(stop)camera(1.02+.27*span(real,1.4,5.6)-.13*span(real,5.6,9),745,165);else camera(z,fx,fy);
  if(P.ink){if(inkFor!==key&&I[key]){INK=inkLayers(I[key],f.fy??.5);inkFor=key}
   const g=inkScene.getContext('2d'),d=span(T,.2,2.4),col=span(T,1.6,4.2);g.drawImage(paper,0,0);g.fillStyle='rgba(245,242,234,.85)';g.fillRect(0,0,W,H);
   if(INK){if(col<1&&d>0){g.save();blobs(g,d,3,520);g.clip();g.drawImage(INK[1],0,0);g.restore()}
    if(col>=1)painting(g,key,T);else if(col>0){g.save();blobs(g,col,8,520);g.clip();g.drawImage(INK[0],0,0);g.restore()}}
   X.drawImage(inkScene,0,0)}
  else painting(X,key,T);
+ if(stop)wash(real,I[key],f.fy??.5);
  effects(key,T);
  /* another look blooms over the page: the past coming back, or colour reaching the ink */
  if(f.bloom){const [other,at,x,y]=f.bloom,b=span(T,at,at+(key==='e-p18-then'?4:3.5));if(b>0&&I[other]){X.save();if(b<1){X.beginPath();const R=b*b*1500;for(let a=0;a<6.3;a+=.15){const q=R*(1+Math.sin(a*5)*.13+Math.sin(a*11+2)*.06);X.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}X.clip()}cover(X,I[other]);X.restore()}}
@@ -265,9 +283,9 @@ function scenePage(T){const real=T,stop=PAGES[p].pic==='p11-tin';let hold=0;
  if(f.tear&&I[f.tear[0]]&&T>f.tear[1]){X.globalAlpha=span(T,f.tear[1],f.tear[1]+1.4);cover(X,I[f.tear[0]]);X.globalAlpha=1}
  X.restore();
  if(key==='e1-dusk'){evening(T,span(T,1,9)*.95);const a=span(T,3,8);for(const [x,y,q] of[[566,418,44],[548,470,26],[200,372,18],[1050,366,20],[1180,372,16],[905,380,14],[1290,360,18]]){X.save();X.globalCompositeOperation='lighter';glow(x,y,q*(1+.06*Math.sin(T*3+x)),'255,190,100',a*.8);X.restore()}}
- if(stop){if(hold>0){X.save();X.globalCompositeOperation='saturation';X.fillStyle=`rgba(128,128,128,${hold*.55})`;X.fillRect(0,0,W,H);X.restore();
-   const g=X.createRadialGradient(730,250,190,730,300,820);g.addColorStop(0,'rgba(20,14,30,0)');g.addColorStop(1,`rgba(20,14,30,${hold*.55})`);X.fillStyle=g;X.fillRect(0,0,W,H)}
-  dust(T,hold)}}
+ if(stop){if(hold>0){const g=X.createRadialGradient(730,250,230,730,300,860);g.addColorStop(0,'rgba(20,14,30,0)');g.addColorStop(1,`rgba(20,14,30,${hold*.4})`);X.fillStyle=g;X.fillRect(0,0,W,H)}
+  dust(real<2.2?real:real<5.4?2.2+(real-2.2)*.15:real-2.72);
+  if(real>2.4&&real<9){const k=(real-2.4)/6.4;scrap(lerp(560,640,k)+Math.sin(real*1.5)*38,lerp(-40,640,k),Math.sin(real*1.15)*.9,.35+.65*Math.abs(Math.cos(real*1.25)),2.3)}}}
 const both=make(W,H);
 /* page 18: warmth runs out from the sweet, then the young and the old are there together for one breath */
 function warmth(T,f){const [other,at,x,y]=f.bloom,b=span(T,at,at+4),R=b*b*1500;
