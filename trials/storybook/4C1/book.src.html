@@ -76,14 +76,13 @@ const PAGES=[
   [1.5,'The tall man','mee kon bòhg têe bâan wâa hěn rao yùu dûai gan','มีคนบอกที่บ้านว่าเห็นเราอยู่ด้วยกัน','Someone told my family they had seen us together.'],
   [7,'The tall man','phǒm glua kǎo jà dùeat-róhn gôh loei mâi bpai','ผมกลัวเขาจะเดือดร้อน ก็เลยไม่ไป','I was afraid he’d get into trouble, so I didn’t go.']]},
  {pic:'p16-give',lines:[
-  [1,'Commuter','an née bpen kǒhng kun dtaa khâ yang mâi mee krai bpòed','อันนี้เป็นของคุณตาค่ะ ยังไม่มีใครเปิด','This is yours. Nobody has opened it.']]},
- {pic:'p16-read',lines:[
-  [2,'The letter','tâa toe maa rao jà bpai dûai gan','ถ้าเธอมา เราจะไปด้วยกัน','If you come, we’ll leave together.']]},
+  [1,'Commuter','an née bpen kǒhng kun dtaa khâ yang mâi mee krai bpòed','อันนี้เป็นของคุณตาค่ะ ยังไม่มีใครเปิด','This is yours. Nobody has opened it.'],
+  [7,'The letter','tâa toe maa rao jà bpai dûai gan','ถ้าเธอมา เราจะไปด้วยกัน','If you come, we’ll leave together.']]},
  {pic:'p17-wrap',lines:[
   [1,'','chǎn bòhg dtàe wâa èeg kon nùeng yang yùu','ฉันบอกแต่ว่าอีกคนหนึ่งยังอยู่','I told them only that the other one was still alive.'],
   [5,'The old man','mâi phǒm mâi bpai','ไม่ ผมไม่ไป','No. I won’t go.'],
   [8.5,'','dtàe tǒhn yen kǎo hòh lûug om sěe daeng wái nùeng méd','แต่ตอนเย็น เขาห่อลูกอมสีแดงไว้หนึ่งเม็ด','But that evening, he wrapped one red sweet.']]},
- {pic:'p18-now',end:1,lines:[
+ {pic:'e-p18-then',ink:1,end:1,lines:[
   [4,'The old man','a-ròi mái yôhng','อร่อยไหม โย่ง','Is it good, Yohng?'],
   [7,'The tall man','a-ròi mǔean doem','อร่อยเหมือนเดิม','As good as ever.']]}];
 const W=1400,H=600,X=document.getElementById('c').getContext('2d'),I={};
@@ -164,12 +163,12 @@ function page3(T){
 /* ---- pages 4 to 18: one painting each, a slow camera, small effects; edits of the same painting give blinks and changes ---- */
 /* cam [z0,x0,y0,z1,x1,y1,seconds]; glow [x,y,r,'r,g,b',strength]; glint [x,y,w,h,n]; motes [x,y,w,h,n]; blink {rect,at}; swap [edit,from] */
 const FX=/*FX*/{};
-function inkLayers(img){const m=make(W,H,g=>{g.fillStyle='#f5f2ea';g.fillRect(0,0,W,H);cover(g,img)});
+function inkLayers(img,fy=.5){const m=make(W,H,g=>{g.fillStyle='#f5f2ea';g.fillRect(0,0,W,H);cover(g,img,1,.5,fy)});
  const l=make(W,H,g=>{g.drawImage(m,0,0);const d=g.getImageData(0,0,W,H),p=d.data;for(let i=0;i<p.length;i+=4){const v=p[i]*.3+p[i+1]*.59+p[i+2]*.11;p[i]=40;p[i+1]=32;p[i+2]=34;p[i+3]=cl((150-v)/70)*255}g.putImageData(d,0,0)});return [m,l]}
 let INK=null,inkFor='';
 const inkScene=make(W,H);
 function painting(g,key,T){const f=FX[key]||{},img=I[key];if(!img){g.fillStyle='#f5f2ea';g.fillRect(0,0,W,H);return}
- cover(g,img);
+ cover(g,img,1,.5,f.fy??.5);
  if(f.swap&&I[f.swap[0]]&&T>f.swap[1]){g.globalAlpha=span(T,f.swap[1],f.swap[1]+(f.swap[2]||.5));cover(g,I[f.swap[0]]);g.globalAlpha=1}
  const b=f.blink;if(b&&I[b[0]]&&b[1].some(a=>T>a&&T<a+.18)){g.save();g.beginPath();g.rect(...b[2]);g.clip();cover(g,I[b[0]]);g.restore()}}
 function effects(key,T){const f=FX[key]||{};
@@ -179,10 +178,10 @@ function effects(key,T){const f=FX[key]||{};
  for(const [x,y,s] of f.steam||[])for(let i=0;i<5;i++){const u=(T*.16+i/5)%1;glow(x+Math.sin(T+i*2)*14*u,y-u*130,10+u*26,'255,255,255',s*Math.sin(u*Math.PI))}
  /* lamps of a boat leaving across dark water, their reflections breaking up */
  if(f.boat){const [x0,y0,x1]=f.boat,x=lerp(x0,x1,span(T,1,13)),fade=1-span(T,9,13.5);for(let i=0;i<4;i++){const bx=x+i*24;glow(bx,y0,16,'255,214,140',.9*fade);for(let k=1;k<9;k++){X.fillStyle=`rgba(255,205,130,${(.5-k*.05)*fade})`;X.fillRect(bx-6+Math.sin(T*3+k*1.7+i)*(k*1.8),y0+10+k*9,12,2.5)}}}
- if(f.mist){const r=rnd(5);for(let i=0;i<14;i++){const x=(r()*1700+T*(8+r()*12))%1700-150;glow(x,f.mist+r()*110,110+r()*120,'255,250,245',.2)}}}
+ if(f.mist){const r=rnd(5);for(let i=0;i<14;i++){const x=(r()*1700+T*(8+r()*12))%1700-150;glow(x,f.mist+r()*70,90+r()*90,'255,250,245',.12)}}}
 function scenePage(T){const P=PAGES[p],key=P.pic,f=FX[key]||{},c=f.cam||[1.02,700,300,1.09,700,300,14],k=span(T,0,c[6]),z=lerp(c[0],c[3],k),fx=lerp(c[1],c[4],k),fy=lerp(c[2],c[5],k);
  X.save();camera(z,fx,fy);
- if(P.ink){if(inkFor!==key&&I[key]){INK=inkLayers(I[key]);inkFor=key}
+ if(P.ink){if(inkFor!==key&&I[key]){INK=inkLayers(I[key],f.fy??.5);inkFor=key}
   const g=inkScene.getContext('2d'),d=span(T,.2,2.4),col=span(T,1.6,4.2);g.drawImage(paper,0,0);g.fillStyle='rgba(245,242,234,.85)';g.fillRect(0,0,W,H);
   if(INK){if(col<1&&d>0){g.save();blobs(g,d,3,520);g.clip();g.drawImage(INK[1],0,0);g.restore()}
    if(col>=1)painting(g,key,T);else if(col>0){g.save();blobs(g,col,8,520);g.clip();g.drawImage(INK[0],0,0);g.restore()}}
@@ -190,13 +189,14 @@ function scenePage(T){const P=PAGES[p],key=P.pic,f=FX[key]||{},c=f.cam||[1.02,70
  else painting(X,key,T);
  effects(key,T);
  /* another look blooms over the page: the past coming back, or colour reaching the ink */
- if(f.bloom){const [other,at,x,y]=f.bloom,b=span(T,at,at+3.5);if(b>0&&I[other]){X.save();if(b<1){blobs(X,b,11,620);X.clip()}cover(X,I[other]);X.restore()}}
+ if(f.bloom){const [other,at,x,y]=f.bloom,b=span(T,at,at+3.5);if(b>0&&I[other]){X.save();if(b<1){X.beginPath();const R=b*b*1500;for(let a=0;a<6.3;a+=.15){const q=R*(1+Math.sin(a*5)*.13+Math.sin(a*11+2)*.06);X.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}X.clip()}cover(X,I[other]);X.restore()}}
+ if(f.tear&&I[f.tear[0]]&&T>f.tear[1]){X.globalAlpha=span(T,f.tear[1],f.tear[1]+1.4);cover(X,I[f.tear[0]]);X.globalAlpha=1}
  X.restore();
  if(P.end){const a=span(T,10,11);if(a>0){X.save();X.globalAlpha=a;X.translate(1110,150);X.fillStyle='rgba(251,247,236,.95)';X.beginPath();X.roundRect(-150,-72,300,144,26);X.fill();X.fillStyle='#a2452f';X.textAlign='center';X.font='600 54px system-ui';X.fillText('จบแล้ว',0,-2);X.fillStyle='#3c2e25';X.font='24px system-ui';X.fillText('Jòb láew · The End',0,44);X.restore()}}}
 const DRAW=[page1,page2,page3];while(DRAW.length<PAGES.length)DRAW.push(scenePage);
 /* only the pictures near the reader are unpacked, to spare the phone's memory */
 const PICS=[['river','deck','sit','collector'],['river','deck','kneel','open','shut'],['read','blink','memory']];
-function need(n){const P=PAGES[n];if(!P)return[];if(!P.pic)return PICS[n];const f=FX[P.pic]||{};return [P.pic,f.swap&&f.swap[0],f.blink&&f.blink[0],f.bloom&&f.bloom[0]].filter(Boolean)}
+function need(n){const P=PAGES[n];if(!P)return[];if(!P.pic)return PICS[n];const f=FX[P.pic]||{};return [P.pic,f.swap&&f.swap[0],f.blink&&f.blink[0],f.bloom&&f.bloom[0],f.tear&&f.tear[0]].filter(Boolean)}
 function load(n){const want=new Set([...need(n-1),...need(n),...need(n+1)]);for(const k in I)if(!want.has(k))delete I[k];
  return Promise.all([...want].filter(k=>!I[k]&&SRC[k]).map(k=>{const i=new Image();i.src=SRC[k];return i.decode().then(()=>{I[k]=i})}))}
 /* turning the page: a wash of the next painting spreads over the last one */
