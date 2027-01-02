@@ -4,10 +4,10 @@ run(async({open,ok})=>{for(const phone of [true,false]){const T=phone?'phone':'d
  const g=await open({phone,fresh:true}),p=g.p,wait=(n=700)=>p.waitForTimeout(n),at=()=>g.ev(()=>tourShown),tap=async s=>{await p.click(s);await wait()};
  await g.ev(()=>{hi={sp:1,rd:1};helloSave();S.set.me='m';welPut({said:1,need:'chat',sc:'',quiet:1});earn(20);save();goHome();buyIt('gaewgaafae')});await wait();
  ok(T+' a new beginner is due the tour, but not before the cup',await g.ev(()=>tourArmed()&&!tourOn()));
- await tap('[data-act=gift-take]');await tap('[data-act=pt-plain]');ok(T+' the last cup screen offers the look round',await p.locator('[data-act=see-it]').count()===0);await tap('#sheet .go[data-act=close]');await wait(900);
+ await tap('[data-act=gift-take]');await tap('[data-act=pt-plain]');ok(T+' the show for the cup plays first, with the tour waiting',await g.ev(()=>!!$('#reward')?.open&&!tourOn()));await tap('#reward [data-rw=next]');await wait(900);await tap('#reward [data-rw=next]');await wait(900);
  ok(T+' it starts at the cup',await at()===0&&await g.ev(()=>place==='hkitchen'&&!!$('#tourhole')));await g.shot('tour-0-'+T);
  await p.click('.purse',{force:true});await wait();ok(T+' nothing else can be tapped',await g.ev(()=>!$('#sheet').open&&place==='hkitchen'));
- await tap('#scene [data-id=gaewgaafae]');await wait(2000);ok(T+' hearing the cup leads home',await at()===1&&await g.ev(()=>place==='home'));await g.shot('tour-1-'+T);
+ await tap('#scene [data-id=gaewgaafae]');await wait(2000);ok(T+' after hearing the cup, Explore is lit from where you are',await at()===1&&await g.ev(()=>place==='hkitchen'&&$('#tabs [data-id=explore]').classList.contains('tour-lit')&&!!$('#tourhole')));await g.shot('tour-1-'+T);
  await tap('#tabs [data-id=explore]');ok(T+' Explore',await at()===2&&await g.ev(()=>tab==='explore'));await g.shot('tour-2-'+T);
  await p.reload();await wait(1500);ok(T+' closing part-way keeps the place',await at()===2&&await g.ev(()=>tab==='explore'));
  await tap('#tabs [data-id=learn]');ok(T+' Learn',await at()===3);await g.shot('tour-3-'+T);

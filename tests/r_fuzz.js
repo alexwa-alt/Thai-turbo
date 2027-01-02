@@ -29,7 +29,7 @@ const look=()=>{const Q=s=>document.querySelector(s),d=Q('#sheet'),bad=[],seen=e
  if(document.documentElement.scrollWidth>innerWidth+1)bad.push('page sticks out sideways by '+(document.documentElement.scrollWidth-innerWidth));
  const B=Q('#body');if(d.open&&B.scrollWidth>B.clientWidth+1)bad.push(`sheet “${Q('#st').textContent}” sticks out sideways by ${B.scrollWidth-B.clientWidth}`);
  const c=__ev('screen'),J=JSON.stringify(__ev('S')),same=J===self.__J;self.__J=J;if(Q('#gate')?.open){}else if(d.open){const x=d.querySelector('.top [data-act=close]').getBoundingClientRect(),h=document.elementFromPoint(x.x+x.width/2,x.y+x.height/2);if(!h?.closest('[data-act=close]'))bad.push('the close button is covered');if(!B.innerText.trim())bad.push('empty sheet')}
- else if(![...document.querySelectorAll('main [data-act],#home [data-act],#hunt [data-act]')].some(b=>!b.disabled&&seen(b)))bad.push('nothing to press');
+ else if(![...document.querySelectorAll('#tabs [data-act],main [data-act],#home [data-act],#hunt [data-act]')].some(b=>!b.disabled&&seen(b)))bad.push('nothing to press');
  const on=[...B.querySelectorAll('[data-act],input,textarea')].filter(b=>!b.disabled&&seen(b)&&!/^(speak|gloss|flag|spk)$/.test(b.dataset.act)).length;
  return {bad,screen:d.open?c:'',title:d.open?Q('#st').textContent:'',on,place:__ev('place'),S:same?null:J}};
 /* everything that can be pressed or typed in now */

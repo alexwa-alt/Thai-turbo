@@ -7,7 +7,7 @@ const tourTab=t=>`#tabs [data-id=${t}]`, tourHome=t=>{if(place!=='home'||tab!==t
 // at: what is lit. ready: puts the page as it should be, so closing part-way loses nothing. say: what Beem says
 const TOUR=[
  {at:'#scene .fg [data-id=gaewgaafae]',say:'There’s your cup. Tap it to hear its name.',ready:()=>{if($('#sheet').open)closeSheet();if(place!=='hkitchen')goPlace('hkitchen')},wait:1800},
- {at:tourTab('explore'),say:'Now let’s look round. Tap <b>Explore</b>.',ready:()=>tourHome('today')},
+ {at:tourTab('explore'),say:'Now let’s look round. These stay at the top wherever you are. Tap <b>Explore</b>.',ready:()=>{if($('#sheet').open)closeSheet();if(place==='home')tourHome('today')}},
  {at:tourTab('learn'),say:'Places to visit, in any order. Your home is here too. Now tap <b>Learn</b>.',ready:()=>tourHome('explore')},
  {at:tourTab('tales'),say:'Lessons and practice, for when you want more. Now tap <b>Tales</b>.',ready:()=>tourHome('learn')},
  {at:tourTab('mine'),say:'Picture stories to read aloud. Now tap <b>My Thai</b>.',ready:()=>tourHome('tales')},
@@ -24,7 +24,8 @@ const tourEl=()=>$('#tour'), tourTarget=s=>document.querySelector(s.at);
 function tourClear(){tourShown=-1;tourEl()?.remove();$('#tourhole')?.remove();document.querySelectorAll('.tour-lit').forEach(e=>e.classList.remove('tour-lit'))}
 // A sheet the tour didn't ask for: a question, a warning. Stand back until it has gone
 const tourAway=s=>$('#sheet').open&&!(s.sheet&&screen===s.sheet);
-function tourTick(){if(!tourOn())return tourEl()&&tourClear();if(tourWaiting||document.hidden)return;const i=tour().at,s=TOUR[i];if(!s)return tourEnd();
+const tourReady=()=>tourArmed()&&S.own.gaewgaafae&&!$('#sheet').open&&!$('#reward')?.open;
+function tourTick(){if(!tourOn()){if(tourReady()&&!document.hidden)return tourStart(0);return tourEl()&&tourClear()}if(tourWaiting||document.hidden||$('#reward')?.open)return;const i=tour().at,s=TOUR[i];if(!s)return tourEnd();
  if(screen==='tourskip'&&$('#sheet').open)return tourClear();
  if(tourAway(s)){if(tourShown<0&&i===0)s.ready();else return tourClear()}
  if(tourShown!==i){tourClear();s.ready();tourShown=i;const t=tourTarget(s);if(t&&!s.sheet){tourIntoView(t);t.focus?.({preventScroll:true})}tourPaint(s);if(s.last)tourEl()?.scrollIntoView({block:'start'});return}
@@ -56,8 +57,8 @@ function tourHolds(e){if(!tourOn())return;const s=TOUR[tour().at];if(!s||tourSho
 document.addEventListener('click',tourHolds,true);
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest?.('g[data-act]'))tourHolds(e)},true);
 setInterval(tourTick,250);addEventListener('scroll',()=>{if(tourShown>=0&&!tourWaiting)tourPaint(TOUR[tour().at])},true);
-// The tour begins once the cup is theirs and they've put the sheet away
-$('#sheet').addEventListener('close',()=>setTimeout(()=>{if(!$('#sheet').open&&tourArmed()&&S.own.gaewgaafae)tourStart(0)},0));
+// The tour begins once the cup is theirs, and the sheet and the show for it are both away
+$('#sheet').addEventListener('close',()=>setTimeout(()=>{if(tourReady())tourStart(0)},0));
 // Skipping lists what hasn't been seen yet, so nobody leaves without knowing it's there
 function tourSkip(){const at=tour().at;tourClear();sheet('tourskip','Are you sure?',`<p class="lead">You haven’t seen these yet.</p><ul class="tour-left">${TOUR_UNSEEN.filter(x=>x[0]>at).map(([,n,d])=>`<li><b>${n}</b>: ${d}</li>`).join('')}</ul><button class="go" data-act="close">Carry on with the tour</button><button class="soft wide" data-act="tour-leave">Skip it</button>`)}
 // Somebody who starts at level 3 or higher may know Thai well and this game not at all, and only they know which
