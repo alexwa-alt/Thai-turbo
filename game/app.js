@@ -426,7 +426,7 @@ const unsorted=()=>WORDS.filter(w=>!w.isNew&&(!S.sort[w.id]&&!gapKnown(w.id)||S.
 let place='home';
 const CITY=new Set(PLACES.filter(p=>p.at).map(p=>p.id)), TOWN=new Set([...CITY,'clinic'].filter(p=>!HOUSE.has(p))); // TOWN: listed under Bangkok. CITY: also has no part in the farm story
 const label=id=>`${BY[id].rom}`;
-const sceneView=()=>{const q=quest(),st=q&&qStep(),a=areaOf(place);return {more:(self.pencils?.(place)||'')+(self.paintPot?.(place)||''),out:!hunt&&{id:a,name:AREAS[a].name},plots:plots(),letters:LETTERS.map((l,i)=>({c:l,state:knows(l.c)?'grown':i===nextLetter()?'next':'wait'})),own:S.own,sign,label:id=>hunt?'Something to look at':label(id),mark:taleHere()&&PEOPLE[taleWho()].place===place?taleWho():q?(st?.t==='order'?st.who:q.who):'',
+const sceneView=()=>{const q=quest(),st=q&&qStep(),a=areaOf(place);return {more:(self.pencils?.(place)||'')+(self.paintPot?.(place)||'')+(self.newTags?.(place)||''),out:!hunt&&{id:a,name:AREAS[a].name},plots:plots(),letters:LETTERS.map((l,i)=>({c:l,state:knows(l.c)?'grown':i===nextLetter()?'next':'wait'})),own:S.own,sign,label:id=>hunt?'Something to look at':label(id),mark:taleHere()&&PEOPLE[taleWho()].place===place?taleWho():q?(st?.t==='order'?st.who:q.who):'',
  broken:q?.id==='fence',mood:q?.id==='storm'?'storm':q?.id==='fair'||!q?'fair':'',
  tag:id=>{const w=BY[id];if(hunt||!(S.intro[id]||S.cards[id+'.hear']))return null;return {html:sign(id),w:Math.max(44,tokens(w).reduce((n,x)=>n+[...x.t.normalize('NFC')].reduce((k,c)=>k+(/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/.test(c)?0:/[\u0e00-\u0e7f]/.test(c)?13.8:10.5),0),0)+16)}}}};
 // The game's name turns into Thai as you learn its symbols: Yak Rian, then Yaก Riaน, then อยากเรียน (want to learn). Part-way spellings match the word cards for yàag and rian.
@@ -435,7 +435,7 @@ function paintName(){const k=c=>reads('script')&&knows(c),b=(c,r)=>k(c)?`<b>${c}
 const put=(el,h)=>{if(el.was!==h){el.was=h;el.innerHTML=h}};
 function render(){ageGate();stillSet=S.set.still;speakAs();famFill();unlockReads();jwMove();const home=place==='home';document.body.classList.remove('booting');if(!home)sprites(2).catch(()=>{});$('#home').hidden=!home;$('#places').hidden=$('.pan').hidden=$('.trim').hidden=home;paintHome();
  if(!home){const sv=sceneView();put($('#scene .fg'),withWay(place==='farm'?farmSVG(sv):placeSVG(place,sv,bought(place).map(h=>[h.id,...h.at])),place,sv));paintLive($('#scene .live'),LIVE[place]||PANES[place]?place:'',isNight()||sv.mood==='fair'&&place==='temple');arrive(place);$('#scene').className=(place==='farm'?isNight()?'farm night':'farm':'')+(hunt?' hunting':'')+['roomlit','outlit'].filter(c=>$('#scene').classList.contains(c)).map(c=>' '+c).join('');$('#scene').style.backgroundImage=backdropOf(place,sv.mood);litRoom(place)}else{lastPlace='home';litRoom('home');paintLive($('#scene .live'),'')}
- put($('#places'),home?'':`<button data-act="explore-all" class="allp"><b>All places</b><small>Explore Thailand</small></button><button data-act="area" data-id="${areaOf(place)}" class="back"><b>${AREAS[areaOf(place)].name}</b><small>${AREAS[areaOf(place)].rom}</small></button>`+placesIn(areaOf(place)).map(p=>`<button data-act="go" data-id="${p.id}" ${p.id===place?'aria-current="page"':''}><b>${p.name}</b><small>${p.rom}</small></button>`).join(''));
+ put($('#places'),home?'':`<button data-act="explore-all" class="allp"><b>All places</b><small>Explore Thailand</small></button><button data-act="area" data-id="${areaOf(place)}" class="back"><b>${AREAS[areaOf(place)].name}</b><small>${AREAS[areaOf(place)].rom}</small></button>`+placesIn(areaOf(place)).map(p=>`<button data-act="go" data-id="${p.id}" ${p.id===place?'aria-current="page"':''}><b>${p.name}${self.newTags&&homeNew(p.id)?'<i class="newdot">New</i>':''}</b><small>${p.rom}</small></button>`).join(''));
  paintHunt();paintVisit();paintQuest();paintTale();paintBackground();
  $('#coins').textContent=coins();paintName();
  paintDaily();
@@ -1317,9 +1317,9 @@ function paintCash(){const c=[...buy.cash].sort((a,b)=>b-a);$('#counter').innerH
 function payUp(){const t=buy.cash.reduce((a,b)=>a+b,0),h=buy.h,s=SELLER[h.shop];if(!t)return void($('#tmsg').textContent='Tap the notes and coins to add them.');
  if(t!==buy.price){const l=t<buy.price?{th:'ยังไม่ครบ',rom:'yang mâi krób',en:'That’s not enough yet'}:{th:'เกินมา',rom:'goen maa',en:'That’s too much'};$('#tmsg').innerHTML=`<b>${l.rom} ${s.end[1]}</b> ${l.en}. Listen to the price again.`;say(l.th+s.end[0]+' '+offer().th);return}
  if(S.own[h.id]||coins()<buy.price)return shopList(h.shop);
- spend(h.id,buy.price);S.own[h.id]=now();const w=BY[h.id],was=known(h.id);introduce(w,h.shop);mark('shop',h.shop);progress('shop',h.shop);if(S.set.goal===h.id)S.set={...S.set,goal:'',t:now()};save();render();const paid=buy.price,off=h.price-paid;buy=null;
+ spend(h.id,buy.price);S.own[h.id]=now();S.x['new.'+h.id]={t:now(),on:1};const w=BY[h.id],was=known(h.id);introduce(w,h.shop);mark('shop',h.shop);progress('shop',h.shop);if(S.set.goal===h.id)S.set={...S.set,goal:'',t:now()};save();render();const paid=buy.price,off=h.price-paid;buy=null;
  const news=taleNews;taleNews='';ptYours(h,`You paid ${paid} coins${off?` and saved ${off} by bargaining`:''}. ${was?'':'The word is now in your reviews. '}You have ${coins()} left.`,news);say('ขอบคุณ'+s.end[0])}
-function goSee(id){const h=HOMEWARE.find(x=>x.id===id);if($('#sheet').open)closeSheet();goPlace(h.room);setTimeout(()=>document.querySelector(`#scene [data-id="${id}"]`)?.classList.add('fresh'),60);setTimeout(()=>{const g=document.querySelector(`#scene [data-id="${id}"]`);let e=g&&g.parentElement;while(e&&e.scrollWidth<=e.clientWidth+4)e=e.parentElement;if(e&&e!==document.documentElement&&e!==document.body){const a=g.getBoundingClientRect(),b=e.getBoundingClientRect();e.scrollLeft+=a.left+a.width/2-b.left-b.width/2}},90);toast(`${BY[id].rom}: ${BY[id].en}`)}
+function goSee(id){const h=HOMEWARE.find(x=>x.id===id);homeShow('spot',h,'',()=>{if($('#sheet').open)closeSheet();goPlace(h.room);setTimeout(()=>document.querySelector(`#scene [data-id="${id}"]`)?.classList.add('fresh'),60)})}
 const TEST=()=>`สวัสดี${me().end==='khráb'?'ครับ':'ค่ะ'} วันนี้ไก่อยู่ในสวน`;
 // Said in full each time: somebody new to Thai can't know what the two words mean, or which is theirs
 const wayPick=()=>`<p class="way-why">In Thai, the word for “I” and the polite word at the end of a sentence depend on whether a man or a woman is speaking. Choose the one you’d use yourself. You can change it later in the Menu.</p><div class="opts one">${Object.entries(WAYS).map(([k,w])=>`<button data-act="speak-as" data-k="${k}" aria-pressed="${S.set.me===k}" class="${S.set.me===k?'yes':''}"><b>${k==='m'?'How men speak':'How women speak'}</b><small>${w.i} means “I”, and ${w.end} makes it polite</small></button>`).join('')}</div>`;
@@ -1330,8 +1330,21 @@ function soundCheck(){const v=S.set;sheet('sound','Sound and voices',`<p class="
  <div><span><b>${wd('Claude’s voice','The app’s own voice')}</b><br>${tts?'Thai is untested, so trust your ear':'Not offered in this browser or app'}</span><button data-act="test" data-v="claude" ${tts?'':'disabled'}>Play</button><button data-act="use" data-v="claude" class="${v.voice==='claude'?'yes':''}" ${tts?'':'disabled'}>${v.voice==='claude'?'In use':'Use'}</button></div>`}</div>
  <label class="set">Speaking speed <input type="range" id="rate" min=".7" max="1.1" step=".05" value="${v.rate}"></label>
  ${APP_VERSION&&!canListen()?'':`<h3>Can it hear your Thai?</h3>${heardBox()}`}
- <h3>Settings</h3>${subsPick()}<label class="set"><input type="checkbox" id="eng" ${v.eng?'checked':''}> Show English under every line. Without it, tap a word for its meaning first</label><label class="set"><input type="checkbox" id="signs" ${v.signs?'checked':''}> Review in the plainer lettering used on city signs</label><label class="set"><input type="checkbox" id="still" ${still()?'checked':''}> Keep the pictures still</label>${glowSetting()}`)}
+ <h3>Settings</h3>${subsPick()}<label class="set"><input type="checkbox" id="eng" ${v.eng?'checked':''}> Show English under every line. Without it, tap a word for its meaning first</label><label class="set"><input type="checkbox" id="signs" ${v.signs?'checked':''}> Review in the plainer lettering used on city signs</label><label class="set"><input type="checkbox" id="still" ${still()?'checked':''}> Keep the pictures still</label>${glowSetting()}<label class="set"><input type="checkbox" id="fx" ${v.fx===false?'':'checked'}> Sound effects when you get something new</label>`)}
 
+/* ---------- the reward for a new thing at home: what the game keeps, and how the show is fetched ---------- */
+// The show itself is src/reward/ (game/reward.js), fetched the first time it's wanted. If it can't be had, you get what was there before.
+// S.x['new.<thing>'] = {t, on}: bought, and not yet tapped in its room.
+const isNew=id=>!!S.x['new.'+id]?.on&&!!S.own[id], homeNew=p=>bought(p).some(h=>isNew(h.id));
+const setNew=(id,on)=>{S.x['new.'+id]={t:now(),on};save()};
+const newBadge=(x,y)=>`<g class="newtag" transform="translate(${x} ${y})" aria-hidden="true"><rect x="-27" y="-14" width="54" height="28" rx="14"/><text y="6" text-anchor="middle">New</text></g>`;
+self.newTags=p=>hunt?'':bought(p).filter(h=>isNew(h.id)).map(h=>{const [x,y,w]=pcFrame(h);return newBadge(Math.min(968,x+w),Math.max(18,y-6))}).join('');
+let rewardScript;
+const rewardCode=()=>rewardScript??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='reward.js';s.onload=ok;s.onerror=()=>{s.remove();rewardScript=null;no(new Error('reward.js'))};document.head.append(s)});
+// mode: 'full' after buying, 'short' after repainting, 'spot' to show where something is. Call it from the tap itself, so that an iPhone lets it make a sound.
+// This file's names can't be seen from another, so the show is handed what it needs. S and vcCtx change, so they are asked for each time.
+let rewardPlay;
+function homeShow(mode,h,news,fail){if(S.set.fx!==false)vcWake();rewardCode().then(()=>(rewardPlay??=self.rewardMake({get S(){return S},get vcCtx(){return vcCtx},$,BY,say,wareName,roomOf,isNew,goPlace,closeSheet,render,storyGo}))(mode,h,news)).catch(()=>fail?.())}
 /* ---------- a beginner's first session: five words, find them, sell two of them, say one. All in the supermarket, where every one can be seen ---------- */
 // Only S.x.first.on is saved. How far you have got is worked out from what you have done.
 const FIRST_AT='super', FIRST_WHO='fon', FIRST_IDS=['kanombpang','sabuu','tidchuu','yaasiifan','tungpaa'];
@@ -6301,7 +6314,9 @@ function ptYours(h,lead,news){ptGot={h,news};const w=BY[h.id],pics=h.id===PTFRAM
 // The picture in its own colours, whichever outline is chosen
 async function ptPlainPic(){const id=ptPic(),box=$('.ptplain');if(!box)return;if(id==='pic-sail'){const [w,h]=PIC[PTFRAME];box.innerHTML=`<svg class="thumb" viewBox="0 0 ${w} ${h}" aria-hidden="true"><image href="${SPRITE[PTFRAME]||artOf(PTFRAME)}" width="${w}" height="${h}"/></svg>`;return}
  let E;try{await more();E=await easelFor(id);if(ptPic()!==id||!box.isConnected)return;E.ops=[['o']];E.replay();box.innerHTML=`<img alt="" src="${ptShot(E,PTFRAME)}">`}catch{}finally{E?.done()}}
-function ptHung(h){const news=ptGot?.news;ptGot=null;render();const p=h.id===PTFRAME&&PTPICS.find(p=>p.id===ptPic());
+function ptHung(h,changed){const fresh=ptGot?.h===h,news=ptGot?.news;ptGot=null;render();
+ // Just bought: the whole show, which ends in the room. Painted again: the sunburst, over this sheet.
+ if(fresh)homeShow('full',h,news);else if(changed)homeShow('short',h);const p=h.id===PTFRAME&&PTPICS.find(p=>p.id===ptPic());
  sheet('yours-in','In your home',`<div class="card">${thumb(h.id)}<p class="ans">${p?p.rom:hy(BY[h.id])}</p>${spk(p?p.th:BY[h.id].th)}<p class="note">${p?`${p.en}, on your wall`:esc(BY[h.id].en)}</p>${p?unsure(p):''}</div><p class="lead">It’s ${esc(roomOf(h))} now. You can repaint it from the shop whenever you like.</p><button class="go" data-act="see-it" data-id="${h.id}">See it ${esc(roomOf(h))}</button>${news?'<button class="soft wide" data-act="story">Back to the story</button>':''}<button class="soft wide" data-act="shop">Back to the shop</button>`)}
 
 /* The painting screen */
@@ -6388,7 +6403,7 @@ Object.assign(EXTRA,{'pt-open':b=>ptOpen(b.dataset.id),
  'pt-colour':b=>{const c=ptMe.colour=b.dataset.c,w=PTCOLS.find(x=>x[0]===c);ptPans();$(`.ptpans [data-c="${c}"]`)?.focus({preventScroll:true});if(ptOn.home)ptHome(false);else ptWords();if(w?.[1]&&!ptMe.heard.has(c)){ptMe.heard.add(c);say(w[1])}},
  'pt-undo':()=>{if(!ptOn?.E)return;if(ptOn.home)ptHome(false);if(ptOn.E.undo())ptChanged()},'pt-zoom':b=>ptOn?.E&&!ptOn.home&&ptZoom(ptOn.z*b.dataset.k),'pt-home':()=>ptOn?.E&&ptHome(!ptOn.home),
  'pt-clear':()=>{if(!ptOn?.E)return;if(ptOn.home)ptHome(false);if(ptAdd(['c']))ptSay('A clean start. Undo brings your painting back.')},'pt-default':()=>{if(!ptOn?.E)return;if(ptOn.home)ptHome(false);if(ptAdd(['o']))ptSay('The colours it comes in. Undo brings your painting back.')},
- 'pt-finish':()=>{if(!ptOn)return;const {h}=ptOn;ptLeave();ptHung(h)}});
+ 'pt-finish':()=>{if(!ptOn)return;const {h,changed}=ptOn;ptLeave();ptHung(h,changed)}});
 $('#sheet').addEventListener('close',()=>{if($('#sheet').open)return;ptLeave();ptGot=null});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&ptOn?.changed)ptWrite(1)});
 /* ---------- in the rooms at home: pencil outlines of what could go there, and a way to paint what is yours ---------- */
@@ -6400,7 +6415,7 @@ self.pencils=p=>{if(hunt||!HOUSE.has(p))return '';return pcNext(p).map(h=>{const
  return `<g class="hit pencil" role="button" tabindex="0" data-act="pencil" data-id="${h.id}" aria-label="${t}"><title>${t}</title><rect x="${x-pad}" y="${y-pad}" width="${w+pad*2}" height="${H+pad*2}" fill="transparent"/><image href="${u}" x="${x}" y="${y}" width="${w}" height="${H}"/></g>`}).join('')};
 EXTRA.pencil=b=>{const id=b.dataset.id;shop();const li=$(`#body [data-ware="${id}"]`);li.classList.add('pointed');li.scrollIntoView({block:'center'});li.querySelector('button:enabled')?.focus({preventScroll:true})};
 // Tap something of yours and, as well as hearing its name, you can paint it. The button goes when you tap anything else.
-self.pcTouch=id=>{pcGone();const h=S.own[id]&&ptWare(id),svg=$('#scene .fg svg');if(!h||h.room!==place||!svg)return;const [x,y,w]=pcFrame(h),t=ptDone(id)?'Repaint':'Paint',W=t==='Paint'?112:136,X=Math.max(W/2+6,Math.min(994-W/2,x+w/2)),Y=Math.max(34,y-34);
+self.pcTouch=id=>{if(isNew(id)){setNew(id,0);render()}pcGone();const h=S.own[id]&&ptWare(id),svg=$('#scene .fg svg');if(!h||h.room!==place||!svg)return;const [x,y,w]=pcFrame(h),t=ptDone(id)?'Repaint':'Paint',W=t==='Paint'?112:136,X=Math.max(W/2+6,Math.min(994-W/2,x+w/2)),Y=Math.max(34,y-34);
  svg.insertAdjacentHTML('beforeend',`<g class="hit pcbrush" role="button" tabindex="0" data-act="pt-open" data-id="${id}" aria-label="${t} your ${esc(ptName(h))}" transform="translate(${X} ${Y})"><rect x="${-W/2-4}" y="-30" width="${W+8}" height="60" fill="transparent"/><rect x="${-W/2}" y="-22" width="${W}" height="44" rx="22" fill="#fff8e6" stroke="#b9822a" stroke-width="3"/><g transform="translate(${-W/2+27} 0)"><path d="M11-13L-1 1l4 4L15-9q1-4-4-4z" fill="#d9a336" stroke="#3b231d" stroke-width="2" stroke-linejoin="round"/><path d="M-2 2q-6 0-6 6 0 3-4 4 8 3 12-1 3-3 1-6z" fill="#b93a2a" stroke="#3b231d" stroke-width="2" stroke-linejoin="round"/></g><text x="17" y="7" text-anchor="middle">${t}</text></g>`)};
 const pcGone=()=>$('#scene .pcbrush')?.remove();
 document.addEventListener('click',e=>{if(!e.target.closest?.('.pcbrush,.thing'))pcGone()});
@@ -7518,7 +7533,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 document.addEventListener('keydown',e=>{const b=e.target.closest?.('g[data-act]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(!busyLooking(b))(ACT[b.dataset.act]||EXTRA[b.dataset.act])?.(b)}
  if(e.key==='Enter'&&!e.isComposing){if(e.target.id==='line')send();if(e.target.id==='try'){const r=$('[data-act=reveal-say]');if(r){if(!r.hidden)revealSay()}else{const s=$('[data-act=scene-said],[data-act=bg-said]');if(s){e.preventDefault();s.click()}}}}});
 document.addEventListener('input',e=>{if(e.target.id==='find')book(e.target.value);if(e.target.id==='line'&&chat)chat.draft=e.target.value});
-document.addEventListener('change',e=>{if(e.target.id==='rate')setS('rate',+e.target.value);if(e.target.id==='signs')setS('signs',e.target.checked);if(e.target.id==='still'){setS('still',e.target.checked);render()}if(e.target.id==='eng')setS('eng',e.target.checked);if(e.target.name==='subs')setS('subs',{on:true,hard:'hard'}[e.target.value]||false)});
+document.addEventListener('change',e=>{if(e.target.id==='rate')setS('rate',+e.target.value);if(e.target.id==='signs')setS('signs',e.target.checked);if(e.target.id==='still'){setS('still',e.target.checked);render()}if(e.target.id==='fx')setS('fx',e.target.checked);if(e.target.id==='eng')setS('eng',e.target.checked);if(e.target.name==='subs')setS('subs',{on:true,hard:'hard'}[e.target.value]||false)});
 const repaint=()=>render();for(const q of ['(prefers-color-scheme:dark)','(prefers-reduced-motion:reduce)'])matchMedia(q).addEventListener('change',repaint);new MutationObserver(repaint).observe(document.documentElement,{attributeFilter:['data-look']});
 $('#sheet').addEventListener('close',()=>{if($('#sheet').open)return render();if(screen==='chat'&&keepChat(chat)&&(leftEarly(chat),1))toast('This chat is saved on this device for a day. Open it again to carry on.');stopMic();hush();screen='';render()}); // the news comes a moment late: another sheet may be open by then
 setInterval(()=>{if(!$('#sheet').open&&!document.hidden&&!$('#scene').contains(document.activeElement))render()},60000);

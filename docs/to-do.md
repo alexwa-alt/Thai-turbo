@@ -29,7 +29,7 @@ These ratings are Claude’s estimates, so change any that feel wrong.
 | 6 | [More objects at different distances](#6-more-objects-at-different-distances) | High | List written | You to pick from it |
 | 7 | [More stories on the Tales tab](#7-more-stories-on-the-tales-tab) | High | One of 29 in the game | A story to be chosen |
 | 8 | [Holiday events](#8-holiday-events) | High | Agreed, not started | The master list of holidays |
-| 10 | [A reward show for new things at home](#10-a-reward-show-for-new-things-at-home) | High | Demo approved, plan written | Your go-ahead on the plan |
+| 10 | [A reward show for new things at home](#10-a-reward-show-for-new-things-at-home) | High | Shared show built, not live | Your try-out on an iPhone, then the effects |
 
 ## High priority
 
@@ -142,7 +142,8 @@ The game marks the holidays people in Thailand celebrate with a special event, a
 Buying something for your home ends with a gold sunburst, the thing doing its own trick, and a flight into its room so you can see where it went.
 
 - **Agreed:** you approved a demo with the speaker, fish tank and lucky cat.
-- **Not built:** it isn’t in the game, and the other 23 things have no effect yet.
+- **Built, not live:** the shared show, with the three effects from the demo.
+- **Not built:** the other 23 effects. Until then those things get gold flecks.
 
 ## Grammar to include eventually
 

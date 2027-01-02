@@ -41,6 +41,10 @@ All in `trials/storybook/`. Useful as examples.
 
 `play.html` is the trial. The version in the game is separate: see [storybook-in-the-app.md](../stories/storybook-in-the-app.md).
 
+## The reward for a new thing at home
+
+`trials/home-reward/` (`index.html`, `demo.js`): the gold sunburst hero moment and the fly-home to the room, for the speaker, fish tank and lucky cat. A trial, not in the game. `seek(id, seconds)` shows any moment.
+
 ## Demos of places in the game
 
 | Folder | Shows | Check it with |
