@@ -20,6 +20,7 @@ run(async({open,ok})=>{await Promise.all([true,false].map(async phone=>{
  // a story keeps its way back
  await g.ev(()=>{S.own.giitaa=now()});
  await g.ev(()=>homeShow('full',HOMEWARE.find(h=>h.id==='giitaa'),'A story waits'));await up();await g.ev(()=>rewardSeek(9));await wait(500);ok(n+': the story button',await p.locator('#reward [data-rw=story]').isVisible());await g.ev(()=>rewardEnd());
+ ok(n+': the show is loaded with an effect of its own for every thing',await g.ev(()=>HOMEWARE.every(h=>TRICKS[h.id])));
  // every thing, once
  if(phone){for(const id of await g.ev(()=>HOMEWARE.map(h=>h.id))){await g.ev(id=>{S.own[id]=1;homeShow('full',HOMEWARE.find(h=>h.id===id))},id);await up();await g.ev(()=>rewardSeek(2.4));await wait(60);await g.ev(()=>rewardSeek(9));await wait(450);
    const r=await g.ev(id=>{const e=document.querySelector(`#scene [data-id=${id}] image`)||document.querySelector(`#scene [data-id=${id}]`),b=e?.getBoundingClientRect();return !!b&&b.width>0&&b.left>-b.width/2&&b.right<innerWidth+b.width/2&&b.top>0&&b.bottom<innerHeight},id);if(!r)ok(`${n}: ${id} is on screen at the end`,false);await g.ev(()=>rewardEnd())}}
