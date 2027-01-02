@@ -208,8 +208,8 @@ Suggested in a chat about the phone app, and not agreed unless it says so.
 
 ## Small loose ends
 
-- `Low` **Keep the game’s file count down** (suggested, not agreed): the game is 443 files, and one unconfirmed report says an artifact holds at most 511. Pack each new story’s pictures into a few files, and the small place pictures (`game/art/t-*`) into a few sheets or data files. Check the real limit first.
-- `Medium` **Make the game’s pictures smaller** (suggested, not agreed): store picture packs as binary rather than text, which costs no quality, and make the larger pictures again from their originals at a slightly lower WebP quality (80 saved about a fifth on a test). Compare by eye on a phone first.
+- `Low` **Keep the game’s file count down** (suggested, not agreed): the game is 443 files, and a test on 2 January 2027 found that an artifact holds at most 512. Pack each new story’s pictures into a few files, and the small place pictures (`game/art/t-*`) into a few sheets or data files.
+- `Medium` **Make the game’s pictures smaller** (suggested, not agreed): pack pictures as large ordinary image files rather than as text, which is a third bigger (an artifact refused a binary pack in a test), and make the larger pictures again from their originals at a slightly lower WebP quality (80 saved about a fifth on a test). Compare by eye on a phone first.
 - `High` **Real voices:** the game can record and use them, but there are no recordings yet. It needs three to five Thai speakers, about 30 lines each. Recordings stay out of this public repository.
 - `High` **The trial lesson’s computer voice:** its tones are often wrong. The [feature handover](handovers/handover-features.md) compares replacements.
 - `Medium` **Faces that react:** 23 people have them. Everyone else keeps one expression.
