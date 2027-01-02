@@ -22,6 +22,7 @@ On 2 January 2027: **70 covered, 151 partly, 24 not yet**, out of 245.
 2. Move a topic to covered only if the game both explains it and practises it. Examples alone are partly.
 3. Search the game in Thai script, not romanised. The book spells sounds differently from the game (its *gaw* is *gôh* here). Allow for casual spellings, such as เค้า for เขา or มั้ย for ไหม.
 4. Change the totals and date above.
+5. Remake the clickable page: `node tools/grammar-page.js`, then publish `build/grammar-checklist.html` over the private page that shows it. The tool stops if the totals don’t match the tables.
 
 ## How sure this is
 
