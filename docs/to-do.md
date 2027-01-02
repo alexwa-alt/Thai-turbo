@@ -98,10 +98,9 @@ More things near and far in the home page and the four area pictures, so they fe
 
 ### 7. More stories on the Tales tab
 
-The shelf shows 29 stories. Only “Little buffalo looks for Mum” can be opened; the rest say “Coming soon”.
+The shelf shows 29 stories. “Little buffalo looks for Mum” and “Mekhala and Ramasun” can be opened; the rest say “Coming soon”.
 
 - **Decided:** each new story gets tap-to-translate, faces for its speakers, how each word sounds, a warm-up that doesn’t give the story away, and tags for the filter. The [guide](stories/storybook-in-the-app.md) says how.
-- **Do first:** before a second story, move the buffalo story’s page staging out of the shared player, so each story has its own.
 - **Not built yet, for stories that need it:** overlapped faces for characters speaking together, a faded face for a thought, and narration and speech on the same row.
 
 ### 8. Holiday events

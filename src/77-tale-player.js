@@ -159,19 +159,8 @@ function words(s,i,t){const al=appear(i,t),ls=LINES(i);s.textBaseline='alphabeti
 // Each word's Thai over its romanised form. A word already shown in Thai needs none
 function thaiAbove(s,l,x0,y){const th=l[3].split(' ');let before='',j=0;
  tlParts(l).forEach((p,m)=>{if(m%2){const w=th[j++];if(!inThai(w)){const pic=thaiPic(w);s.font=`600 58px ${FONT}`;s.drawImage(pic,x0+s.measureText(before).width+(s.measureText(p).width-pic.width)/2,y-128)}}before+=p});s.font=`600 58px ${FONT}`}
-// One word in Thai: grey, with what the reader knows in dark ink on yellow. A mark above or below a letter is judged by itself, so a known letter doesn't
-// light up an unknown mark: the dark letters are drawn without any marks, and each known mark is cut out on its own and added
-const thaiPics={};
-function thaiPic(w){if(thaiPics[w])return thaiPics[w];
- const font=`500 50px 'Noto Sans Thai Looped'`,ch=[...w],mark=c=>/\p{M}/u.test(c),meas=make(1,1).getContext('2d');meas.font=font;const wide=t=>meas.measureText(t).width,W0=Math.ceil(wide(w))+20;
- const sheetOf=()=>{const e=make(W0,100),g=e.getContext('2d');g.font=font;return [e,g]},[out,g]=sheetOf(),write=(g,t,col)=>{g.fillStyle=col;g.fillText(t,10,68)};
- let bare=ch.filter(c=>!mark(c)).join('');if(!knows('ำ'))bare=bare.replaceAll('ำ','า');
- const cols=ch.map((c,i)=>!mark(c)&&knows(c)?[10+wide(ch.slice(0,i).join('')),wide(ch.slice(0,i+1).join(''))-wide(ch.slice(0,i).join(''))]:null).filter(Boolean);
- for(const [a,b] of cols){g.fillStyle='#ffdc6b';g.beginPath();g.roundRect(a-1,41,b+2,30,4);g.fill()}
- write(g,w,'#8d8278');
- for(const [a,b] of cols){g.save();g.beginPath();g.rect(a,0,b,100);g.clip();write(g,bare,'#1d1410');g.restore()}
- ch.forEach((c,i)=>{if(!mark(c)||!knows(c))return;const [e,h]=sheetOf();write(h,ch.filter((x,k)=>k===i||!mark(x)).join(''),'#1d1410');h.globalCompositeOperation='destination-out';const plain=ch.filter(x=>!mark(x)).join('');write(h,plain,'#000');write(h,plain,'#000');g.drawImage(e,0,0)});
- return thaiPics[w]=out}
+// The picture of each word is made once for this reading
+const thaiPics={},thaiPic=w=>thaiPics[w]??=tlThaiPic(w);
 // a round portrait cut from one of the book's pictures, ringed in its owner's colour
 function face(s,[,ink,name,fx,fy,fr],cx,cy){const r=56,img=name&&A[name];s.save();s.beginPath();s.arc(cx,cy,r,0,7);s.fillStyle='#fffaf0';s.fill();
  if(img){const q=fr*img.width;s.clip();s.drawImage(img,fx*img.width-q,fy*img.height-q,q*2,q*2,cx-r,cy-r,r*2,r*2)}else{s.fillStyle=ink;s.font=`700 68px ${FONT}`;s.textAlign='center';s.fillText('?',cx,cy+23)}

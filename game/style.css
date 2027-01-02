@@ -781,6 +781,53 @@ dialog#sheet.tale-side::after,dialog#sheet.tale-side .garland{display:none}
 .tale-end[hidden]{display:none}.tale-end p{margin:0}.tale-end .th{font:700 38px/1.35 'Noto Sans Thai Looped',sans-serif;color:#8f281d}.tale-end .rom{font-size:19px;font-weight:700}.tale-end .en{font-size:15px;color:#5b473a}.tale-end .go{width:auto;margin:8px 0 0;white-space:nowrap}
 @keyframes tale-end{from{opacity:0;transform:scale(.6)}}@media(prefers-reduced-motion:reduce){.tale-end{animation:none}}
 .tale-view .tale-end button.unchk{min-height:32px;margin:4px 0 0;padding:0 8px;background:none;color:#6b5546;font-size:13px;font-weight:600;text-decoration:underline}.tale-end span.unchk{margin-top:4px}
+/* 2B2's paper theatre (src/tales/2b2), inside the book. The ids are the player's own, and outrank the looks of the other storybook */
+.tale-view[data-paper]{background:#0d0a08}
+.pt{position:absolute;inset:0;overflow:hidden;font:16px/1.35 Mali,"Noto Sans Thai Looped",sans-serif;color:#29251e}
+.tale-view .pt #pt-c{position:absolute;left:0;top:0;width:100%;height:calc(100% - var(--foot,0px));touch-action:none}
+.pt [hidden]{display:none!important}
+/* the pop-up opening: the book's layer under the standing pieces */
+.pt #pt-popup{position:absolute;inset:0;bottom:var(--foot,0px);overflow:hidden;background:#0d0a08;pointer-events:none}
+.pt #pt-pu,.pt #pt-pv{position:absolute;left:50%;top:50%}
+.pt #pt-pf,.pt #pt-pw{position:absolute;inset:0;transform-style:preserve-3d}
+.tale-view .pt #pt-pf>*,.tale-view .pt #pt-pw>*{position:absolute;display:block;left:0;top:0;width:auto;height:auto;transform-origin:50% 100%;backface-visibility:hidden}
+.tale-view .pt #pt-pf>canvas+canvas{transform-origin:50% 0}
+.tale-view .pt #pt-pc{position:absolute;inset:0;width:100%;height:100%}
+.pt .tab{background:linear-gradient(#a8916488,#e9dbb6 30%,#d3c095);border-radius:0 0 7px 7px;box-shadow:0 2px 4px #2a1c0c77}
+.pt #pt-pw>.tab{transform-origin:50% 0}
+.pt .tale-words{position:absolute;inset:0;pointer-events:none}.pt .tale-words>.taps{position:static;margin:0;padding:0}
+.pt .tale-gl,.pt #pt-words{pointer-events:auto}.pt .tale-gl{z-index:2;color:#4a372b}
+/* the words */
+.pt #pt-words{position:absolute;left:0;right:0;margin:0 auto;top:10px;width:max-content;max-width:min(430px,calc(var(--w,100vw)*0.62));box-sizing:border-box;display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;background:center/100% 100% no-repeat;filter:drop-shadow(3px 5px 5px #0008);text-align:center}
+.pt #pt-words>div{grid-column:2;text-wrap:balance}
+.pt #pt-words.side{left:calc(10px + env(safe-area-inset-left,0px));right:auto;margin:0;max-width:min(400px,calc(var(--w,100vw)*0.5))}
+.pt #pt-words.mid{max-width:min(420px,calc(var(--w,100vw)*0.52))}
+.pt #pt-words.left,.pt #pt-words.right{margin:0;max-width:min(370px,calc(var(--w,100vw)*0.43))}
+.pt #pt-words.left{left:calc(10px + env(safe-area-inset-left,0px));right:auto}
+.pt #pt-words.right{left:auto;right:calc(62px + env(safe-area-inset-right,0px))}   /* beside the close button */
+.tale-view .pt #pt-face{position:static;grid-column:1;grid-row:1/span 2;align-self:center;margin:0 10px 0 0;width:58px;height:58px;border-radius:50%;filter:drop-shadow(3px 4px 4px #0007)}
+.tale-view .pt #pt-face[data-act]{cursor:pointer}
+/* each speaker's words arrive on their own paper object; the padding keeps the text on its pale middle */
+.pt #pt-words.left[data-k=scroll],.pt #pt-words.right[data-k=scroll],.pt #pt-words[data-k=scroll]{max-width:calc(var(--w,100vw)*0.58)}
+.pt #pt-words[data-k=ms],.pt #pt-words.mid[data-k=ms],.pt #pt-words.side[data-k=ms]{max-width:min(520px,calc(var(--w,100vw)*0.66))}
+.pt #pt-words[data-k=fan]{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;max-width:none;padding:30px 62px 0;text-shadow:0 0 4px #f6ecd0,0 0 7px #f6ecd0,0 0 10px #f6ecd0}
+.pt #pt-words[data-k=fan] #pt-rom{font-size:18px;line-height:1.25}.pt #pt-words[data-k=fan] #pt-en{font-size:13px;line-height:1.2}
+.tale-view .pt #pt-words[data-k=fan] #pt-face{order:9;width:48px;height:48px;margin:auto 0 4px}
+.pt .ghost{pointer-events:none}
+.pt #pt-rom{font-size:22px;font-weight:600;line-height:1.5}.pt #pt-en{font-size:14px;color:#55563a}
+.pt #pt-words.mid #pt-rom{font-size:19px}.pt #pt-words.mid #pt-en{font-size:13px}
+.tale-view .pt #pt-rom button.w{position:static;display:inline-flex;flex-direction:column;align-items:center;vertical-align:bottom;min-width:0;min-height:0;margin:0;padding:0;border:0;border-bottom:2px dotted #5b473a99;border-radius:4px;background:none;font:inherit;color:inherit;text-shadow:inherit;cursor:pointer}
+.tale-view .pt #pt-rom button.w[aria-expanded=true]{background:#d6336c33;border-bottom:3px solid #d6336c;outline:0}
+.pt #pt-rom .nb{white-space:nowrap}
+.pt #pt-rom img{display:block;height:1.5em;margin:0 -.2em -.3em}
+/* a smaller card, used only where the usual one would have to cover a face */
+.pt #pt-words.tight{max-width:min(340px,calc(var(--w,100vw)*0.46))}.pt #pt-words.tight #pt-rom{font-size:16px;line-height:1.35}.pt #pt-words.tight #pt-en{font-size:12px;line-height:1.2}
+.tale-view .pt #pt-words.tight #pt-face{width:42px;height:42px;margin-right:6px}
+.pt #pt-words.tight[data-k=fan]{max-width:none;padding:24px 52px 0}.tale-view .pt #pt-words.tight[data-k=fan] #pt-face{width:36px;height:36px;margin:auto 0 2px}
+.pt #pt-start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;margin:0;font-size:20px;padding:14px 26px}
+/* The End comes after the curtain call, over black, so it sits low, under the shut book and clear of the buttons */
+.tale-view[data-paper] .tale-end{top:auto;left:50%;right:auto;bottom:max(62px,env(safe-area-inset-bottom));translate:-50% 0;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;max-width:96%;padding:4px 18px 8px}
+.tale-view[data-paper] .tale-end .go{margin:0}
 /* the child with the storybook (src/79b-story-child.js) */
 .ch-pic{display:block;width:100%;max-height:min(19vh,170px);height:auto;object-fit:cover;border:3px solid #d9a336;border-radius:14px;margin:0 0 12px;background:#eadfc4}svg.ch-pic{object-fit:contain}
 .ch-say{text-align:center;margin:0 0 12px}.ch-say p{margin:6px 0 0}.ch-how{margin:0 0 12px;padding-left:24px;text-align:left}.ch-how li{margin:8px 0}

@@ -16,7 +16,7 @@ What each finished story used, so the next one can be different. Update it when 
 - **Library set:** `W-softwash` (see `story-assets/`).
 - **Sound:** none.
 
-### 2B2 · Mekhala and Ramasun · finished as a standalone page, to be moved into the app; Thai unchecked
+### 2B2 · Mekhala and Ramasun · on the Tales tab; Thai unchecked
 
 - **Look:** T (paper theatre): cut card, split pins, torn-paper storm sky, card sea, Thai dress, calm faces. Used instead of the M in the brief, at the owner's request.
 - **Palette:** parchment, ochre, umber, rust, slate blue; gold on headdresses and crystal; the storm darkens the wall as the chase goes on.
@@ -27,7 +27,7 @@ What each finished story used, so the next one can be different. Update it when 
 - **Plot devices:** flick the crystal arm for lightning; the axe spins across the sky.
 - **Small movement:** posed stop-motion steps with a loose swing on each pin; any limb can be flicked.
 - **Sound:** thunder and rain made in code, with a mute button.
-- **Files:** `trials/storybook/2B2/`; pictures in `story-assets/T-papercard/`; how to work with it in `paper-theatre-guide.md`.
+- **Files:** in the app, `src/tales/2b2/` and `data/tales.js` (see `storybook-in-the-app.md`); first built in `trials/storybook/2B2/`; pictures in `story-assets/T-papercard/`; how to work with it in `paper-theatre-guide.md`.
 
 ## Built and waiting for their story
 
@@ -71,7 +71,7 @@ Family: W watercolour, M temple mural, P shadow puppet, N living nature (from th
 | 2A2 | The elephant who would not get wet | W | SH, LS, HM |  |
 | 2A3 | The lantern that lit the way | P | ER, DW, CL |  |
 | 2B1 | Ta In and Ta Na share a fish | W | SH, LS |  |
-| 2B2 | Mekhala and Ramasun | T | MB, EE, HV, TM | built, not in the app |
+| 2B2 | Mekhala and Ramasun | T | MB, EE, HV, TM | in the app |
 | 2B3 | Toad King brings the rain | N | CS, GR, MB |  |
 | 2C2 | Wrong bag on the night bus | W | HM, MS |  |
 | 2C3 | The golden-leaf customer | M | KO, HV |  |

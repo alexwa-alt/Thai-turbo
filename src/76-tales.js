@@ -64,16 +64,28 @@ function talesPage(){const head='<h2 class="pg">Tales</h2><p class="secsub">Pict
 /* the last thing in every story: The End, in Thai, and the way back to the shelf. The player (src/77) says when it shows */
 const tlEndCard=l=>`<div class="tale-end" role="group" aria-label="${esc(l.en)}" hidden><p class="th" lang="th">${esc(l.th)}</p><p class="rom">${esc(l.rom)}</p><p class="en">${esc(l.en)}</p>${unsure(l)}<button class="go" data-act="tale-close">Back to Tales</button></div>`;
 
+// One word in Thai, as a picture: grey, with what the reader knows in dark ink on yellow. A mark above or below a letter is judged by itself, so a known
+// letter doesn't light up an unknown mark: the dark letters are drawn without any marks, and each known mark is cut out on its own and added
+function tlThaiPic(w){const font=`500 50px 'Noto Sans Thai Looped'`,ch=[...w],mark=c=>/\p{M}/u.test(c),make=(a,b)=>{const e=document.createElement('canvas');e.width=a;e.height=b;return e},meas=make(1,1).getContext('2d');meas.font=font;const wide=t=>meas.measureText(t).width,W0=Math.ceil(wide(w))+20;
+ const sheetOf=()=>{const e=make(W0,100),g=e.getContext('2d');g.font=font;return [e,g]},[out,g]=sheetOf(),write=(g,t,col)=>{g.fillStyle=col;g.fillText(t,10,68)};
+ let bare=ch.filter(c=>!mark(c)).join('');if(!knows('ำ'))bare=bare.replaceAll('ำ','า');
+ const cols=ch.map((c,i)=>!mark(c)&&knows(c)?[10+wide(ch.slice(0,i).join('')),wide(ch.slice(0,i+1).join(''))-wide(ch.slice(0,i).join(''))]:null).filter(Boolean);
+ for(const [a,b] of cols){g.fillStyle='#ffdc6b';g.beginPath();g.roundRect(a-1,41,b+2,30,4);g.fill()}
+ write(g,w,'#8d8278');
+ for(const [a,b] of cols){g.save();g.beginPath();g.rect(a,0,b,100);g.clip();write(g,bare,'#1d1410');g.restore()}
+ ch.forEach((c,i)=>{if(!mark(c)||!knows(c))return;const [e,h]=sheetOf();write(h,ch.filter((x,k)=>k===i||!mark(x)).join(''),'#1d1410');h.globalCompositeOperation='destination-out';const plain=ch.filter(x=>!mark(x)).join('');write(h,plain,'#000');write(h,plain,'#000');g.drawImage(e,0,0)});
+ return out}
+
 /* the open book: a full-screen dialog of its own, so the practice panel can open over it */
 function tlOpen(id){const book=MORE.tales.books[id];if(!book||tl||!tlHow)return;hush();
  const d=document.createElement('dialog');d.id='tale';d.setAttribute('aria-label',book.title[2]);
- d.innerHTML=`<div class="tale-view" tabindex="-1" data-how="${tlHow}"><canvas role="img"></canvas><div class="tale-words"></div><p class="tale-wait" role="status">Mixing the paints…</p>
+ d.innerHTML=`<div class="tale-view" tabindex="-1" data-how="${tlHow}"${book.paper?' data-paper':''}>${book.paper?'':'<canvas role="img"></canvas><div class="tale-words"></div>'}<p class="tale-wait" role="status">Mixing the paints…</p>
   ${tlEndCard(book.end||MORE.tales.end)}
-  <div class="tale-bar"><button data-tale="prev" aria-label="Previous page">‹</button><button data-tale="next" aria-label="Next page">›</button><button data-tale="en">English</button><button data-tale="thai" hidden>Thai letters</button><button data-tale="again">Replay page</button></div>
+  <div class="tale-bar"><button data-tale="prev" aria-label="Previous page">‹</button><button data-tale="next" aria-label="Next page">›</button><button data-tale="en">English</button><button data-tale="thai" hidden>Thai letters</button><button data-tale="again">${book.paper?'Replay line':'Replay page'}</button>${book.paper?'<button data-tale="sound">Sound on</button>':''}</div>
   <div class="tale-left"><button class="tale-help" data-tale="help" data-act="tale-help" hidden${tlHow==='friend'?' disabled title="Switched off while you read to your friend"':''}>${tlHow==='ai'?'Read to AI':'Practise'}</button>${tlHow==='mp3'?'<button data-act="tale-rec">● Record</button>':''}</div><button class="tale-x" data-act="tale-close" aria-label="Close the story">✕</button></div>`;
  document.body.append(d);d.showModal();d.querySelector('.tale-view').focus({preventScroll:true});
  const me=tl={id,book,d},saved=keep('tales')['at_'+id]||0;
- me.player=tlPlayer(d,book,saved,i=>{const last=book.pages.length,at=i===last?0:i,k=keep('tales');
+ me.player=(book.paper?tlPaper:tlPlayer)(d,book,saved,i=>{const last=book.pages.length,at=i===last?0:i,k=keep('tales');
   if((k['at_'+id]||0)!==at||i===last&&!k['done_'+id])setKeep('tales',{['at_'+id]:at,...i===last&&{['done_'+id]:1}})});
  me.player.job.then(()=>d.querySelector('.tale-wait')?.remove()).catch(()=>{const w=d.querySelector('.tale-wait');if(w)w.innerHTML='A picture didn’t load. <button class="go" data-act="tale-again">Try again</button>'});
  d.addEventListener('close',()=>{if(tl!==me)return;tl=null;me.player.stop();d.remove();hush();tlRecStop();
