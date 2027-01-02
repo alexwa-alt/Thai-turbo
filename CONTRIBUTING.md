@@ -15,6 +15,15 @@ Read this before writing anything. The player is an adult in Bangkok whose spoke
 
 Run `./build.sh` after every change. Never edit `game/app.js`, `game/style.css` or `game/more.js` by hand. **Do not commit these three built files from a branch**; the main session rebuilds them when it combines work.
 
+## The version number
+
+The foot of the Menu, and every fault report from Something’s wrong, shows a version such as `2027-01-02 · a262`. Nobody edits it: `build.sh` writes it into `game/app.js` each time it runs.
+
+- The four characters come from the code and words the game loads, so any change to those gives a new one. The date (Bangkok) moves only when they do.
+- It changes only when `build.sh` is run. After editing a file in `game/` by hand, run it too.
+- Changing pictures or sounds alone doesn’t change it.
+- If two branches clash on the `BUILT` line in `game/app.js`, take either and run `build.sh`.
+
 ## An activity
 
 `src/06a-features.js` explains `feature({...})`. `src/06b-drill.js` is a ready-made run of tap-the-answer questions: use it unless you have a good reason not to. `src/20-progress-check.js` is a complete small example. Useful helpers: `esc()` (escape all text), `sheet(name,title,html)`, `spk(thai,big)` (speaker button), `say(thai)`, `tapLine({th,rom,en})` (a romanised line whose words can be tapped), `hy(word)`, `BY[id]`/`word(id)`, `known(id)`, `knows(symbol)`, `readable(word)`, `shuffle`, `others(pool,f,right,n)` (wrong answers), `placeAt(id)`, `PLACES`, `PEOPLE`, `FACE(personId)` (portrait), `keep(key)`/`setKeep(key,obj)` (your own saved facts), `unsure({th,rom,en})` (the "Not checked yet" mark), `gets(name)` (what this speaking level gets, from the table in `src/05b-levels.js`: never check the level itself), `me()` (how the player speaks), `asShe(th,rom)` (turns a phǒm/khráb line into the chǎn/khâ version: use it for every line the player would say, when `S.set.me==='f'`).
@@ -24,6 +33,7 @@ Rules:
 - Ask the AI only through `sample`, never another way: `src/01a-services.js` makes sure the player has agreed first. Put `flagBtn(what, text)` beside anything it wrote, so that it can be reported.
 - If something new is saved, sent or recorded, change the privacy policy (`src/74b-privacy.js`) and `docs/app-store/store-privacy-answers.md` in the same commit. If it's sent to the AI, add one to `AI_TERMS` in `src/74-safety.js` too.
 - Words that name Claude, the browser or this page need words for the app version as well: `wd('here','in the app')`. `node tests/safety.js app menu` finds the ones you missed.
+- **A word you can tap is at least 48px tall on a touch screen**, wrapped lines included. This is the owner’s standing rule for everything new. Show lines with `tapLine()`, which already does it (so does a story chapter’s `.rwords`). Any other kind of tappable word needs 48px of its own under `@media (pointer:coarse)`, with its lines at least 48px apart, and a line in `tests/tapheight.js`, which only checks the kinds listed in it. Words painted into the two tales are the exception for now: see `docs/to-do.md`.
 - Every screen works at 390 and 1100 px wide, light and dark, by tap and by keyboard, and with no sound (show the line if `silent()`).
 - Show Thai script only where reading is the point. Romanised Thai is the default.
 - Where new Thai is shown after an answer or in a list, add `unsure(line)` beside it.
