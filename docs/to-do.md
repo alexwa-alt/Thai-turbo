@@ -29,7 +29,6 @@ These ratings are Claude’s estimates, so change any that feel wrong.
 | 6 | [More objects at different distances](#6-more-objects-at-different-distances) | High | List written | You to pick from it |
 | 7 | [More stories on the Tales tab](#7-more-stories-on-the-tales-tab) | High | One of 29 in the game | A story to be chosen |
 | 8 | [Holiday events](#8-holiday-events) | High | Agreed, not started | The master list of holidays |
-| 10 | [A reward show for new things at home](#10-a-reward-show-for-new-things-at-home) | High | Shared show built, not live | Your try-out on an iPhone, then the effects |
 
 ## High priority
 
@@ -46,6 +45,14 @@ Think about how often a player meets each word again after the first time. The w
 - **Related:** [item 2](#2-new-style-lessons-for-the-other-stories) includes an unbuilt plan for every word to come back in at least three conversations.
 
 ## Agreed, but not started
+
+### Easier to read, tap and hear
+
+Agreed on 2 January 2027, from Apple’s and Google’s accessibility guidance.
+
+- `Medium` **A text size setting:** makes the game’s text up to twice as big. The iPhone’s own text size setting has no effect on it now. Test thoroughly, with before and after screenshots to review.
+- `Medium` **Bigger tap areas for words:** tappable words are about 40 pixels tall. Make them at least 48. Test thoroughly, with before and after screenshots to review.
+- `Low` **A name for each speaker button:** a screen reader should say which word or line each one plays, not just “Play the Thai audio”.
 
 ### 1. Visitors who notice your things, and presents
 
@@ -135,16 +142,6 @@ The game marks the holidays people in Thailand celebrate with a special event, a
 - **Perhaps:** a story about the history of the holiday to go with it.
 - **Related:** the “Festival items” idea under [Suggested, but never decided](#suggested-but-never-decided), which hasn’t been agreed.
 
-### 10. A reward show for new things at home
-
-**Supervision: High.** Each thing needs its own effect, judged by eye.
-
-Buying something for your home ends with a gold sunburst, the thing doing its own trick, and a flight into its room so you can see where it went.
-
-- **Agreed:** you approved a demo with the speaker, fish tank and lucky cat.
-- **Built, not live:** the shared show, with the three effects from the demo.
-- **Not built:** the other 23 effects. Until then those things get gold flecks.
-
 ## Grammar to include eventually
 
 **Supervision: Medium** for each topic. You choose which, and the Thai needs checking.
@@ -176,6 +173,9 @@ You haven’t said yes or no to these.
 | The ferry story on the Tales tab | Puts “Love letters on the ferry” (built as a trial, not yet judged) into the game, with sound and a warm-up | Medium | High |
 | Paint by learning | A scene fills with colour as you learn. You asked for care here, so nobody starts with an ugly game | Large | High |
 | Story feedback that listens to your voice | Would judge accent and tones, which today’s feedback can’t, because it only reads a transcript. Needs an AI service that accepts sound. Text feedback was chosen for now | Large | High |
+| A tested way to undo a bad update | Writes down how to put the previous live version back, and tries it once before it’s needed | Small | Medium |
+| Protect the main copy of the code | Sets GitHub to refuse overwriting or deleting `main`. A settings change that only you can make | Tiny | Medium |
+| Bigger text | A setting for larger text, as most sizes are fixed and can be hard to read on a phone | Medium | Medium |
 
 ## For version 2, and the phone app
 
@@ -202,7 +202,7 @@ Suggested in a chat about the phone app, and not agreed unless it says so.
 - `High` **The trial lesson’s computer voice:** its tones are often wrong. The [feature handover](handovers/handover-features.md) compares replacements.
 - `Medium` **Faces that react:** 23 people have them. Everyone else keeps one expression.
 - `Medium` **The sun in outdoor places:** on a phone it slides sideways with the picture in places like the farm and market, because it’s painted in. Fixing it means repainting those pictures.
-- `Low` **English in the pictures:** a few signs still have English on them, such as “Tickets” at the BTS station.
+- `Medium` **English in the lesson pictures** (suggested, not agreed): the signs painted into the places are now in romanised Thai, but many close-up pictures in the lessons still have English on signs, forms, labels and menus, mostly in the café story (“CLOSED”, “SUGAR”, “FORM 7”). Some of those words help the player follow the picture, so decide which to change.
 - `Low` **One test that stalls on GitHub** (suggested, not agreed): `node areas.js rest` has timed out while loading a page on GitHub’s machines, which turns a good run red. It passes on its own elsewhere. Finding the cause would save the reruns.
 - `Low` **Slow tests** (suggested, not agreed): many tests pause for fixed lengths of time, which is most of the time in the slowest ones. Replacing those pauses with waiting for the thing itself would speed up every run. It has to be done test by test: shortening them all at once broke 9 of the 79 tried.
 
