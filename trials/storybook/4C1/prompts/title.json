@@ -1,0 +1,23 @@
+[
+ {
+  "key": "title-brush",
+  "model": "gemini-nano-banana-3",
+  "aspect": "3:2",
+  "size": "2K",
+  "prompt": "Hand-painted title lettering on a pure flat white background. The words, spelled exactly: \"Love letters\" on the first line and \"on the ferry\" on the second line, centred. Written with a real, fully loaded East Asian ink brush by a calligrapher: flowing connected italic lettering, strongly thick-and-thin strokes, tapered entries, wet pooled ink where the brush pauses, dry-brush streaks where it lifts quickly. Clearly brushwork, not a computer font. Deep indigo-black ink only, one colour. Nothing else in the picture: no paper texture, no envelope, no border, no drawing, no splashes away from the letters, no shadow, no other text. Leave a wide white margin."
+ },
+ {
+  "key": "title-water",
+  "model": "gemini-nano-banana-3",
+  "aspect": "3:2",
+  "size": "2K",
+  "prompt": "Hand-painted title lettering on a pure flat white background. The words, spelled exactly: \"Love letters\" on the first line and \"on the ferry\" on the second line, centred. Painted in watercolour with a soft round brush: loose, graceful hand lettering whose strokes vary in density, with darker wet edges, granulating pigment, little blooms where strokes overlap. Clearly hand painted, not a computer font. Deep indigo-black ink only, one colour. Nothing else in the picture: no paper texture, no envelope, no border, no drawing, no splashes away from the letters, no shadow, no other text. Leave a wide white margin."
+ },
+ {
+  "key": "title-dry",
+  "model": "gemini-nano-banana-3",
+  "aspect": "3:2",
+  "size": "2K",
+  "prompt": "Hand-painted title lettering on a pure flat white background. The words, spelled exactly: \"Love letters\" on the first line and \"on the ferry\" on the second line, centred. Painted with a flat dry brush and sumi ink: energetic, expressive lettering with visible bristle streaks and ragged ends, still very easy to read. Clearly hand painted, not a computer font. Deep indigo-black ink only, one colour. Nothing else in the picture: no paper texture, no envelope, no border, no drawing, no splashes away from the letters, no shadow, no other text. Leave a wide white margin."
+ }
+]

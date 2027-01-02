@@ -1,0 +1,14 @@
+[
+ {
+  "name": "batches/5iz8ujxy5begbiqgacufti0wpsouhsi21d74",
+  "model": "gemini-nano-banana-3",
+  "key_var": "GEMINI_API_KEY3",
+  "keys": [
+   "title-brush",
+   "title-water",
+   "title-dry"
+  ],
+  "submitted": "2027-01-02T08:47:26Z",
+  "collected": true
+ }
+]

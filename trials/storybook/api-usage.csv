@@ -134,3 +134,6 @@ time_utc,piece,model,aspect,size,reference_images,prompt_characters,input_tokens
 2027-01-02T07:58:27Z,4C1-p7b-meet,gemini-nano-banana-3,21:9,2K,3,1996,3791,1680,0,798,image (batch, GEMINI_API_KEY3),
 2027-01-02T07:59:42Z,4C1-p10-tin,gemini-nano-banana-3,21:9,2K,3,529,3476,1680,0,1080,image (batch, GEMINI_API_KEY3),
 2027-01-02T08:09:15Z,4C1-p14-turn,gemini-nano-banana-3,21:9,2K,1,523,1236,1680,0,1789,image (batch, GEMINI_API_KEY3),
+2027-01-02T08:49:54Z,4C1-title-brush,gemini-nano-banana-3,3:2,2K,0,662,147,1680,0,594,image (batch, GEMINI_API_KEY3),
+2027-01-02T08:49:54Z,4C1-title-water,gemini-nano-banana-3,3:2,2K,0,615,132,1680,0,1039,image (batch, GEMINI_API_KEY3),
+2027-01-02T08:49:54Z,4C1-title-dry,gemini-nano-banana-3,3:2,2K,0,571,127,1680,0,1152,image (batch, GEMINI_API_KEY3),

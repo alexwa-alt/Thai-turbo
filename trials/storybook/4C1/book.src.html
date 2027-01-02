@@ -376,11 +376,15 @@ function introPage(){const B=FXSET.intro===2,t=(performance.now()-introAt)/1000,
  if(!front){front=make(img.width,img.height,c=>{c.drawImage(img,0,0);c.globalCompositeOperation='source-atop';const q=c.createLinearGradient(0,0,img.width,img.height);q.addColorStop(0,'rgba(243,232,204,.93)');q.addColorStop(1,'rgba(226,209,172,.93)');c.fillStyle=q;c.fillRect(0,0,img.width,img.height);const r=rnd(23);for(let i=0;i<900;i++){c.fillStyle=`rgba(120,90,50,${r()*.12})`;c.fillRect(r()*img.width,r()*img.height,2+r()*4,1.5)}})}
  const sx=Math.max(.02,Math.abs(Math.cos(f*Math.PI))),mid=500-eh/2;
  X.save();X.translate(700,mid-Math.sin(f*Math.PI)*50);X.scale(size*sx,size*(1+Math.sin(f*Math.PI)*.06));X.shadowColor='rgba(0,0,0,.5)';X.shadowBlur=30;X.shadowOffsetY=16;X.drawImage(f<.5?front:img,-EW/2,-eh/2,EW,eh);X.shadowColor='transparent';
- if(f<.5){X.textAlign='left';X.textBaseline='middle';const F=B?62:52;X.font=`700 ${F}px Charm,Mali,serif`;
-  [['Love letters',-F*.55],['on the ferry',F*.75]].forEach(([line,y],n)=>{const a=.5+n*(B?1.6:1.1),q=cl((t-a)/(B?1.5:1.05));if(!q)return;const w=X.measureText(line).width,x=-w/2,edge=x+w*q;
-   X.save();X.beginPath();X.moveTo(x-20,y-F);for(let dy=-F;dy<=F;dy+=8)X.lineTo(edge+(q<1?Math.sin(dy*.4+n)*5:24),y+dy);X.lineTo(x-20,y+F);X.clip();X.fillStyle='#2b2038';X.fillText(line,x,y);if(B){X.globalAlpha=.35;X.fillText(line,x+2,y+1.5)}X.restore();
-   if(q<1){const by=y+Math.sin(q*w*.07)*F*.22;X.fillStyle='rgba(43,32,56,.75)';X.beginPath();X.arc(edge,by,B?9:5,0,7);X.fill();if(B){const r=rnd(7+n);for(let i=0;i<14;i++){const u=r();if(u<q){X.beginPath();X.arc(x+w*u,y+(r()-.5)*F*1.5,1+r()*3.5,0,7);X.fill()}else r()}}}})}
+ if(f<.5){const tw=B?440:405;[I['title-1'],I['title-2']].forEach((line,n)=>{if(!line)return;const a=.4+n*(B?1.7:1.2),q=cl((t-a)/(B?1.6:1.15));if(q)paintOn(line,q,-tw/2,-line.height*tw/line.width/2+6,tw)})}
  X.restore()}
+/* the lettering appears behind a wet brush: a soft ragged edge travelling left to right */
+const wet=make(1,1);
+function paintOn(img,q,x,y,w){const h=img.height*w/img.width;if(q>=1){X.drawImage(img,x,y,w,h);return}
+ const k=2,W2=Math.round(w*k),H2=Math.round(h*k);if(wet.width!==W2){wet.width=W2;wet.height=H2}const g=wet.getContext('2d');
+ g.globalCompositeOperation='source-over';g.clearRect(0,0,W2,H2);g.drawImage(img,0,0,W2,H2);g.globalCompositeOperation='destination-in';
+ const edge=ease(q)*(W2+150)-50,m=g.createLinearGradient(edge-70,0,edge,0);m.addColorStop(0,'#000');m.addColorStop(1,'#0000');g.fillStyle=m;g.beginPath();g.moveTo(0,0);
+ for(let v=0;v<=H2;v+=8)g.lineTo(edge+Math.sin(v*.09)*14+Math.sin(v*.23+2)*8-(v/H2)*40,v);g.lineTo(0,H2);g.fill();X.drawImage(wet,x,y,w,h)}
 function coverPage(){const t=opening?(performance.now()-opening)/1000:0,T=performance.now()/1000;
  const g=X.createRadialGradient(700,270,40,700,300,900);g.addColorStop(0,'#6a4a52');g.addColorStop(.55,'#2c2030');g.addColorStop(1,'#120d1a');X.fillStyle=g;X.fillRect(0,0,W,H);
  const open=t>.5,drop=span(t,.5,.9),slide=span(t,.9,1.9),near=span(t,2,2.7),unf=span(t,2.7,3.6),full=span(t,3.6,4.1),img=open?I['env-open']:I['env-shut'];
@@ -407,7 +411,7 @@ function openSeal(){if(!ready||opening)return;if(introOn()){introAt=-1e9;return}
 /* only the pictures near the reader are unpacked, to spare the phone's memory */
 const PICS=[['river','deck','sit','collector'],['river','deck','kneel','open','shut'],['read','blink','memory']];
 function need(n){const P=PAGES[n];if(!P)return[];if(P.basket)return ['basket','sweet'];if(!P.pic)return PICS[n];const f=FX[P.pic]||{};return [P.pic,f.swap&&f.swap[0],f.blink&&f.blink[0],f.bloom&&f.bloom[0],f.tear&&f.tear[0]].filter(Boolean)}
-function load(n){const want=new Set([...need(n-1),...need(n),...need(n+1)]);if(n<2){want.add('env-shut');want.add('env-open')}for(const k in I)if(!want.has(k))delete I[k];
+function load(n){const want=new Set([...need(n-1),...need(n),...need(n+1)]);if(n<2){want.add('env-shut');want.add('env-open');want.add('title-1');want.add('title-2')}for(const k in I)if(!want.has(k))delete I[k];
  return Promise.all([...want].filter(k=>!I[k]&&SRC[k]).map(k=>{const i=new Image();i.src=SRC[k];return i.decode().then(()=>{I[k]=i})}))}
 /* turning the page: a wash of the next painting spreads over the last one */
 const last=make(W,H);let turned=false;
