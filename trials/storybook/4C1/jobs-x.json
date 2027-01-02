@@ -1,0 +1,14 @@
+[
+ {
+  "name": "batches/klghg2tk3qi4jfn2sa1cscanpf0o5njgo1vr",
+  "model": "gemini-nano-banana-3",
+  "key_var": "GEMINI_API_KEY3",
+  "keys": [
+   "boxes",
+   "props",
+   "e1-dusk"
+  ],
+  "submitted": "2027-01-02T05:59:49Z",
+  "collected": true
+ }
+]
