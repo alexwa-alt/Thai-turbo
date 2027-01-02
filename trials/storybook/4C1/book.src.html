@@ -539,7 +539,7 @@ function box(kind,from){
  if(mate)meet=setTimeout(()=>{const mid=stage.clientWidth/2,bite=mate.offsetWidth*.055;mate.style.translate=`${mid+bite-mate.offsetLeft-mate.offsetWidth}px 0`;words.style.translate=`${mid-bite-words.offsetLeft}px 0`},calm?0:1300)}
 /* each sweet has its own place for its word, four down each side of the basket, so that all can be read together */
 /* where each ticket lands [x%, y%, degrees]: dropped by hand, not filed; neighbours only clip each other's margins */
-const SLOT=[[13,28,-7],[85.5,27,5],[22,48,6],[78.5,47,-8],[11.5,64,-4],[87,68,8],[23,83.5,4],[76,85,-5]];
+const SLOT=[[13,28,-7],[85.5,27,5],[23,45.5,6],[78.5,47,-8],[11,66,-4],[87,68,8],[23.5,85,4],[76,85,-5]];
 function sweets(){const el=$('sweets');el.textContent='';endReset();el.hidden=!PAGES[p].basket;if(el.hidden)return;
  KEEP.forEach(([th,rom,en,x,y],i)=>{const b=document.createElement('button');b.style.cssText=`left:${x/14}%;top:${y/6}%;rotate:${(i*47)%50-25}deg;background-image:url(${SRC.sweet||''})`;b.setAttribute('aria-label','Sweet '+(i+1));b.setAttribute('aria-expanded',false);
   let tag=null;
