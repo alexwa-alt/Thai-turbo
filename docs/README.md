@@ -39,7 +39,7 @@ An index of the project’s plans and notes. All paths start at the top of the r
 | [`story-style-guide.md`](stories/story-style-guide.md) | Art styles and their short codes, for making pictures with Gemini (Google’s AI) |
 | [`paper-theatre-guide.md`](stories/paper-theatre-guide.md) | How to work with the paper theatre template (jointed card puppets, pop-up book), from building 2B2 |
 | [`watercolour-ink-guide.md`](stories/watercolour-ink-guide.md) | What to put in a picture request for watercolour or ink wash tales, and what had to be redone on 4C1 |
-| [`storybook-in-the-app.md`](stories/storybook-in-the-app.md) | How a story is set up inside the game: files, speakers, warm-up |
+| [`storybook-in-the-app.md`](stories/storybook-in-the-app.md) | How a story is set up inside the game: files, speakers, warm-up, and the checklist for importing a standalone tale |
 | [`new-storybook-skill.md`](stories/new-storybook-skill.md) | A readable copy of the skill (saved instructions) Claude follows to make a storybook. Made by a script: don’t edit it by hand. To remake it after changing the skill: `python3 tools/export-skill.py` |
 | [`read-aloud-plan.md`](stories/read-aloud-plan.md) | The early draft plan for the storybooks, with what was decided and what is still open |
 
