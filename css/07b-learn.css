@@ -32,6 +32,6 @@
 .week{font-weight:400}.week strong,.week small{display:block}.week strong{font-size:19px}.week .wgdots{display:flex;justify-content:space-between;max-width:420px;margin:8px 0}.week .wgdots i{width:26px;height:26px}
 .talkto{margin-top:18px}
 .where .lastspot{margin-top:18px}
-/* the ribbon of places: the way to the full list stays in reach at the left, however far it is scrolled */
-#places button.allp{position:sticky;left:0;z-index:1;border:2px solid #d9a336;border-image:none;border-radius:10px;background:#7a2118;color:#fff6df;box-shadow:7px 0 0 var(--paper),-44px 0 0 var(--paper)}#places .allp small{color:#fbe3b4}#places .allp:focus-visible{outline-offset:-4px}
+/* the way to the full list of places stands out at the top of them */
+#places button.allp{border:2px solid #d9a336;border-image:none;border-radius:10px;background:#7a2118;color:#fff6df}#places .allp small{color:#fbe3b4}
 #body .allpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}#body .allpl [aria-current]{border:3px solid var(--pink);border-image:none;border-radius:8px;background:var(--paper)}#body .allpl [aria-current] small::after{content:' · you’re here'}

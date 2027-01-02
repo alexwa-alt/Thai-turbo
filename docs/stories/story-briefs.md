@@ -163,9 +163,10 @@ adaptation: avoid the baby-washing episode (child death).
 language: exact wording, everything/only, orders and conditions.
 
 ### 4C1 | Love letters on the ferry | tier4 | WATERCOLOUR | NEW
-cast: commuter (narrator); ferry ticket collector; an elderly letter writer; the elderly intended recipient.
-setting: Chao Phraya cross-river/express boat and old riverside lanes; present day.
-beats: 1 finds tin under a loose seat. 2 unsigned letters, decades old: arranging to meet at a pier. 3-5 clues: a pier since closed, a sweet shop, a nickname. 6 finds the writer's sweet shop run by a grandchild. 7 writer believes recipient rejected them; recipient believes writer never wrote. 8 narrator delivers. 9 two old people meet on the ferry; not a romance restored necessarily, but an answer.
+BUILT as a trial, 18 pages, 2 January 2027: `trials/storybook/4C1/`.
+cast: commuter (narrator); ferry ticket collector; an elderly sweet maker (the letter writer); a tall elderly man, nicknamed Yohng; the writer's grandchild.
+setting: Chao Phraya cross-river ferry and old riverside lanes; present day, with memories of the 1970s drawn in ink.
+beats: 1-2 finds a tin under a loose seat. 3-5 letters; the reader learns on 5 that both are men. 6 one letter still sealed: "the old pier, the last boat, please come". 7 the pier, closed. 8 the collector found the tin years ago and put it back. 9-10 a sweet wrapper leads to a shop and the writer's grandchild. 11-13 the writer waited, was not met, married, and wants it left alone. 14-16 the other man, who stayed away fearing they had been found out, is on the early boat; she gives him the sealed letter privately. 17 she tells each only that the other is alive; the writer refuses, then wraps one red sweet. 18 the two old men on the ferry; the families are never told.
 language: past narrative, reported speech, polite registers with elders.
 
 ### 4C3 | Meeting the parents | tier4 | WATERCOLOUR | NEW

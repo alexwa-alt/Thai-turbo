@@ -1,0 +1,13 @@
+[
+ {
+  "name": "batches/ajmgesjw2m2ueurca21pd48je01n2nwlhy8c",
+  "model": "gemini-nano-banana-3",
+  "key_var": "GEMINI_API_KEY3",
+  "keys": [
+   "p2-shut",
+   "p3-blink"
+  ],
+  "submitted": "2027-01-02T03:05:48Z",
+  "collected": true
+ }
+]

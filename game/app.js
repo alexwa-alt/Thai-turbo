@@ -433,7 +433,7 @@ const sceneView=()=>{const q=quest(),st=q&&qStep(),a=areaOf(place);return {more:
 function paintName(){const k=c=>reads('script')&&knows(c),b=(c,r)=>k(c)?`<b>${c}</b>`:r,word=(th,mixed)=>[...th].every(k)?`<span lang="th">${th}</span>`:mixed,want=word('อยาก','Ya'+b('ก','k')),learn=word('เรียน',b('ร','R')+'ia'+b('น','n'));$('h1 button').innerHTML=want+(/^<s/.test(want)&&/^<s/.test(learn)?'':' ')+learn}
 // Redraws a part of the page only if it has changed, so what you were pointing at, and its animation, carries on.
 const put=(el,h)=>{if(el.was!==h){el.was=h;el.innerHTML=h}};
-function render(){ageGate();stillSet=S.set.still;speakAs();famFill();unlockReads();jwMove();const home=place==='home';document.body.classList.remove('booting');if(!home)sprites(2).catch(()=>{});$('#home').hidden=!home;$('#places').hidden=$('.pan').hidden=$('.trim').hidden=home;paintHome();
+function render(){ageGate();stillSet=S.set.still;speakAs();famFill();unlockReads();jwMove();const home=place==='home';document.body.classList.remove('booting');if(!home)sprites(2).catch(()=>{});$('#home').hidden=!home;$('#way').hidden=$('.pan').hidden=$('.trim').hidden=home;paintHome();lightTab(home?tab:'explore');paintWay();
  if(!home){const sv=sceneView();put($('#scene .fg'),withWay(place==='farm'?farmSVG(sv):placeSVG(place,sv,bought(place).map(h=>[h.id,...h.at])),place,sv));paintLive($('#scene .live'),LIVE[place]||PANES[place]?place:'',isNight()||sv.mood==='fair'&&place==='temple');arrive(place);$('#scene').className=(place==='farm'?isNight()?'farm night':'farm':'')+(hunt?' hunting':'')+['roomlit','outlit'].filter(c=>$('#scene').classList.contains(c)).map(c=>' '+c).join('');$('#scene').style.backgroundImage=backdropOf(place,sv.mood);litRoom(place)}else{lastPlace='home';litRoom('home');paintLive($('#scene .live'),'')}
  put($('#places'),home?'':`<button data-act="explore-all" class="allp"><b>All places</b><small>Explore Thailand</small></button><button data-act="area" data-id="${areaOf(place)}" class="back"><b>${AREAS[areaOf(place)].name}</b><small>${AREAS[areaOf(place)].rom}</small></button>`+placesIn(areaOf(place)).map(p=>`<button data-act="go" data-id="${p.id}" ${p.id===place?'aria-current="page"':''}><b>${p.name}${self.newTags&&homeNew(p.id)?'<i class="newdot">New</i>':''}</b><small>${p.rom}</small></button>`).join(''));
  paintHunt();paintVisit();paintQuest();paintTale();paintBackground();
@@ -588,10 +588,18 @@ const myHome=()=>{const l=placesIn('house'),w=WORDS.filter(x=>l.some(p=>inPlace(
  <div class="mythings">${n?`<div class="shelf" aria-hidden="true">${bought().slice(-6).map(h=>thumb(h.id)).join('')}</div>`:''}<p>${n===HOMEWARE.length?'Everything here is yours':n?`${n} of ${HOMEWARE.length} things are yours`:'Choose things for it, and paint them your way'}</p><button class="yes" data-act="shop">${n===HOMEWARE.length?'Repaint something':'Shop for your home'}</button></div></div>`};
 const lastSpot=()=>{const p=PLACES.find(x=>x.id===S.set.last);return p&&openPlace(p)?`<button class="lastspot" data-act="go" data-id="${p.id}"><img src="${thumbOf(p.id)}" width="64" height="36" alt=""><span><small>Carry on where you left off</small><strong>${p.name}</strong></span></button>`:''};
 // On a narrow screen the row of tabs slides: keep the page you're on in view
-let tabWas='';function tabShow(){const t=$('#tabs'),c=t.querySelector('[aria-current]');if(!c||tabWas===tab||!t.clientWidth)return;tabWas=tab;t.scrollLeft=c.offsetLeft-(t.clientWidth-c.offsetWidth)/2}
+// The tabs are on every page. Inside a place the one lit is Explore.
+let tabWas='';function lightTab(id){const t=$('#tabs');for(const b of t.querySelectorAll('button'))b.dataset.id===id?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');const c=t.querySelector('[aria-current]');if(!c||tabWas===id||!t.clientWidth)return;tabWas=id;t.scrollLeft=c.offsetLeft-(t.clientWidth-c.offsetWidth)/2}
+// Anything else that sticks to the top sits under the tabs (they tuck 22px of themselves away)
+new ResizeObserver(()=>{const h=$('#tabs').offsetHeight;if(h)document.documentElement.style.setProperty('--tabs',h-22+'px')}).observe($('#tabs'));
+// The other places in an area stay folded into one button, which says where you are, until you tap it
+let wayAt='';function wayOpen(o){$('#places').hidden=!o;$('#wayb').setAttribute('aria-expanded',o)}
+function paintWay(){if(wayAt!==place){wayAt=place;wayOpen(false)}if(place!=='home')put($('#wayb'),`<b>${PLACES.find(p=>p.id===place)?.name||AREAS[areaOf(place)].name}</b><i aria-hidden="true"></i>`)}
+EXTRA.way=()=>wayOpen($('#places').hidden);
+// A tap anywhere else folds it away, and so does Escape
+addEventListener('click',e=>{if(!$('#places').hidden&&!e.target.closest('#wayb'))wayOpen(false)},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#places').hidden&&!$('#sheet').open){wayOpen(false);$('#wayb').focus()}})
 function paintHome(){if(place!=='home')return;const A=AREAS[area],line=A?A.line:HOME_LINE,plain=!A&&(tab!=='today'||welKept().step==='coffee');
- for(const b of document.querySelectorAll('#tabs button'))b.dataset.id===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
- tabShow();
  $('#home .hero').hidden=plain;$('#home').classList.toggle('plain',plain);$('#home').classList.toggle('inarea',!!A);
  const up=A?'<button class="up" data-act="tab" data-id="explore">All areas</button>':'';if($('#upbox').innerHTML!==up)$('#upbox').innerHTML=up;$('#home .hero').setAttribute('aria-label',A?A.alt:HOME_ALT);
  const q=`<div class="q"><h2>${A?A.head:'What do you want to learn today?'}</h2><div class="lines">${spk(line.th)}${tapLine(line)}</div></div>`;
@@ -604,7 +612,7 @@ EXTRA.tab=b=>goHome('',b.dataset.id);
 // Every place in the game on one sheet, from the ribbon or the Menu. Once a side story is under way its places are here too
 function allPlaces(){sheet('places','All places',`<p class="lead">Go anywhere you like. You’re never too early for a place.</p>${Object.keys(AREAS).map(a=>{const l=placesIn(a);return l.length?`<h3>${AREAS[a].name}</h3><div class="rows allpl">${l.map(p=>`<button data-act="place-go" data-id="${p.id}" ${p.id===place?'aria-current="page"':''}><strong>${p.name}</strong><small>${p.rom}</small></button>`).join('')}</div>`:''}).join('')}`)}
 Object.assign(EXTRA,{'all-places':()=>allPlaces(),'explore-all':()=>goHome('','explore'),'place-go':b=>{closeSheet();goPlace(b.dataset.id)}});
-function goPlace(id){hunt=null;if(S.set.last!==id){S.set={...S.set,last:id};save()}travel(id);const c=$('#places [aria-current]');if(c&&document.activeElement===document.body)c.focus({preventScroll:true});if(c)$('#places').scrollLeft=c.offsetLeft-($('#places').clientWidth+$('.allp').offsetWidth)/2+c.offsetWidth/2;scrollTo({top:0});panFrom()}
+function goPlace(id){hunt=null;if(S.set.last!==id){S.set={...S.set,last:id};save()}travel(id);wayOpen(false);if(document.activeElement===document.body||$('#places').contains(document.activeElement))$('#wayb').focus({preventScroll:true});scrollTo({top:0});panFrom()}
 // What you can do in this place. The first thing not yet done today is marked as next.
 function paintVisit(){const el=$('#visit');el.hidden=place==='home'||!!hunt;if(el.hidden)return put(el,'');
  const who=hostOf(place),all=placeWords(place).length,n=metIn(place),left=all-n,sim=similarAt(place).length,old=placeWords(place).filter(w=>known(w.id)&&homeOf(w.id)!==place),hosts=[...new Set(TALKS.filter(t=>openTalk(t)&&(!t.at||t.at===place)).map(t=>t.who))].filter(x=>PEOPLE[x].place===place),around=PLACES.find(p=>p.id===place).story||!hosts.length?PLACED[place].who.map(w=>w[0]):hosts;
@@ -3521,7 +3529,7 @@ function bgEnd(){const {id,way}=bx,was=bgLog(id),pays=was.d!==today();setKeep('b
  sheet('people',MORE.exchanges[id].title,`<div class="log">${bgLines()}</div><p class="lead">${esc(way.end)}</p>${pays?`<p class="hint">${BG_PAY} coins earned.</p>`:''}<button class="go" data-act="close">Done</button>`);steady('#body>.go');$('#body').scrollTop=1e6;$('#body .go').focus({preventScroll:true})}
 // Back in the scene: the speech mark goes, and a borrowed chair crosses the room
 function bgAfter(){if(!bg?.done)return;for(const b of bg.el.querySelectorAll('button.bg-p')){b.querySelector('.says')?.remove();b.disabled=true;b.setAttribute('aria-hidden','true')}
- if(document.activeElement===document.body||document.activeElement?.matches('.folk *'))$('#places [aria-current]')?.focus({preventScroll:true});
+ if(document.activeElement===document.body||document.activeElement?.matches('.folk *'))$('#wayb').focus({preventScroll:true});
  const c=bg.slid&&MORE.places[bg.key].sits?.find(c=>c.moves),e=c&&bg.el.querySelector('.slid');if(e){const [bw,,ox,oy]=BOX,[x,y]=c.moves;e.style.left=pct((x-ox*c.s)/20);e.style.top=pct((y-oy*c.s)/11.2)}}
 $('#sheet').addEventListener('close',()=>{if(bx&&!$('#sheet').open){bx=null;stopMic();setTimeout(bgAfter)}});
 feature({id:'people',title:'People in the background',about:'People and small things moving in the places you visit, and short exchanges with some of them',ready:()=>paintBackground(),
@@ -7481,8 +7489,9 @@ function twTile(b){const l=tw.line;if(b.dataset.k!==l.words[tw.put]){$('#after')
  if(tw.put<l.words.length)return;const line={th:l.th,rom:l.rom,en:l.en};
  $('#after').innerHTML=`<p><b>That’s it.</b> Say the whole line with the voice.</p><div class="ex">${spk(l.th)}<div class="tale-line">${tapLine(line)}</div></div>${hearMine(line)}<button class="go" data-act="tale-warm-next">Next</button>`;say(l.th)}
 // The words go into your reviews, so that they come back on another day
-function twDone(){const ws=Object.keys(tw.book.warm.words).map(twWord),line=tw.book.warm.steps.find(s=>s[0]==='build');
- for(const w of ws){const x=tapped(w.rom,w.th);if(x)addToReviews(x,w.rom,twLine(line))}
+function twDone(){const ws=Object.keys(tw.book.warm.words).map(twWord),lines=tw.book.warm.steps.filter(s=>s[0]==='build');
+ // each word is kept with the line it was built in, where there is one
+ for(const w of ws){const x=tapped(w.rom,w.th);if(x)addToReviews(x,w.rom,twLine(lines.find(s=>s[1].includes(w.th))||lines[0]))}
  sheet('tale-warm','Ready for the story',`<p class="lead">Listen out for these.</p><div class="wlist">${ws.map(w=>`<div>${spk(w.th)}<span><b>${esc(w.rom)}</b><br>${esc(w.en)}</span></div>`).join('')}</div><p class="hint">They’ll come back in your reviews.</p><button class="go" data-act="tale-warm-skip" data-id="${tw.id}">Open the story</button>`)}
 Object.assign(EXTRA,{'tale-warm-go':b=>twStart(b.dataset.id),'tale-warm-skip':b=>{const id=b.dataset.id;tw=null;$('#sheet').close();tlOpen(id)},
  'tale-warm-next':()=>{tw.i++;twPaint()},'tale-warm-show':twShow,'tale-warm-had':twHad,'tale-warm-tile':twTile});

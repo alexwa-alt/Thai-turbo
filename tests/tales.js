@@ -118,7 +118,13 @@ run(async({open,ok})=>{for(const [name,phone,dark] of [['phone',1,0],['laptop',0
  await p.click('[data-act=tale-how][data-k=solo]');await ev(()=>{setS('rd',1)});
  const b2=await ev(()=>{const b=MORE.tales.books['2B2'];const off=[b.title,...b.pages.flat()].flatMap(l=>{const t=l[3].split(' '),r=l[1].match(/\p{L}[\p{L}\p{M}-]*/gu);if(t.length!==r.length||t.join('')!==l[0].replace(/[ …]/g,''))return ['split '+l[0]];return r.map((x,i)=>meaning(wkey(x),t[i])&&tlSay(x)?'':x).filter(Boolean)});return {off,who:b.who.length===b.pages.length&&b.pages.every((pg,i)=>b.who[i].length===pg.length&&b.who[i].every(k=>!k||b.cast[k]))}});
  ok(name+': 2B2: every word has a meaning and a sound, and lines up with its Thai',!b2.off.length,b2.off.join());ok(name+': 2B2: every line says who is speaking',b2.who);
- await p.click('[data-act=tale-open][data-id="2B2"]');ok(name+': 2B2: a warm-up is offered',await p.locator('[data-act=tale-warm-go]').count()===1);await act('tale-warm-skip');
+ await p.click('[data-act=tale-open][data-id="2B2"]');ok(name+': 2B2: a warm-up is offered',await p.locator('[data-act=tale-warm-go]').count()===1);
+ ok(name+': 2B2: the warm-up teaches the story\u2019s harder words, each with a sound',await ev(()=>{const w=MORE.tales.books['2B2'].warm.words;return ['ยักษ์','ลูกแก้ว','ฟ้าแลบ','ฟ้าร้อง'].every(th=>Object.values(w).some(x=>x.th===th))&&Object.keys(w).every(k=>tlSay(k))}));
+ await act('tale-warm-go');for(let n=0;n<60&&await p.locator('#sheet [data-act=tale-warm-skip]').filter({hasText:'Open the story'}).count()===0;n++){
+  if(await p.locator('#sheet [data-act=tale-warm-next]').count())await p.click('#sheet [data-act=tale-warm-next]');
+  else if(await p.locator('#sheet [data-act=tale-warm-show]:visible').count()){await act('tale-warm-show');await act('tale-warm-had','[data-v="1"]')}
+  else{const line=await ev(()=>tw.line.words);for(const k of line)await p.locator(`#sheet [data-act=tale-warm-tile][data-k="${k}"]:not([disabled])`).first().click()}}
+ await g.shot('tales-2b2-warm-'+name);await p.locator('#sheet [data-act=tale-warm-skip]').first().click();
  await p.waitForSelector('.tale-view[data-ready]',{timeout:30000});await p.click('#pt-start');await wait(800);
  await p.evaluate(()=>taleAt.page(1,3));await wait(800);
  ok(name+': 2B2: a line shows as this reader reads it, with English put away',/Lûug-gâew/.test(await p.innerText('#pt-rom'))&&!/[ก-๙]/.test(await p.innerText('#pt-rom'))&&await p.locator('#pt-en').isHidden()&&await at()==='2');

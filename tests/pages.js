@@ -1,6 +1,8 @@
 // The home screen has four pages. Tests written before that click an area or read the daily buttons straight from the home screen: turn to the right page first, with a real click.
 const pw=require('playwright');if(!pw.chromium.threePages){const L=pw.chromium.launch.bind(pw.chromium);pw.chromium.threePages=true;
 const turn=async(p,c,s)=>{
+ // The places of an area are folded into one button: open it for a test that picks one
+ if(s.startsWith('#places ')&&await p.locator('#places[hidden]').count()&&await p.locator('#wayb').isVisible()&&!await p.locator('#sheet[open]').count())await c('#wayb');
  // What used to be in the Menu and is now on the My Thai page or under Explore: go there from the Menu
  const m=/^#(?:body|sheet) \[data-act="?(?:(letters|tutor-list|sort|similar|talk-menu|voice-page|va-page|rep-open|meet-notes)"?\]|feat\]\[data-id=tutor\])$/.exec(s);if(m&&!await p.locator(s).count()&&await p.locator('#body [data-act=tab][data-id=mine]').count()){await c('#body [data-act=tab][data-id=mine]');if(m[1]==='talk-menu')await c('#tabs [data-id=explore]');return s.replace(/^#(body|sheet)/,'#home')}
  // The list called Extra practice still opens from the end of an activity, but no longer from the home screen: put a button for it there

@@ -15,6 +15,22 @@
    "reference": "story-assets/T-papercard/_reference.jpg",
    "model": "gemini-nano-banana-3 (parts, props, scenery); gemini-nano-banana-2.1 (character anchors)",
    "first_story": "2B2"
+  },
+  "W-riverside": {
+   "family": "W",
+   "look": "Thin transparent watercolour on cold-pressed paper, broken charcoal-brown line, luminous pale blue and pink skies, painted to the edges: a present-day Bangkok river.",
+   "closest_codes": "W1 W2 W5 W13 TK1 TK2",
+   "reference": "story-assets/W-riverside/_reference.jpg",
+   "model": "gemini-nano-banana-3 (scenes); gemini-nano-banana-2.1 (characters)",
+   "first_story": "4C1"
+  },
+  "W-inkred": {
+   "family": "W",
+   "look": "Ink wash on rice paper, black ink in five values with one small touch of vermilion, bare paper at the edges: memories of the 1970s.",
+   "closest_codes": "W2 W9 W10",
+   "reference": "story-assets/W-inkred/_reference.jpg",
+   "model": "gemini-nano-banana-3 (scenes); gemini-nano-banana-2.1 (characters)",
+   "first_story": "4C1"
   }
  },
  "assets": [
@@ -965,6 +981,63 @@
    ],
    "used_in": [
     "2B2"
+   ]
+  },
+  {
+   "id": "W-riverside/river-evening",
+   "set": "W-riverside",
+   "kind": "background",
+   "reuse": "sparing",
+   "time": "evening",
+   "description": "wide river, far bank of wooden houses and a temple roof",
+   "tags": [
+    "river",
+    "bank",
+    "sky"
+   ],
+   "files": [
+    "river-evening.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-riverside/ferry-deck",
+   "set": "W-riverside",
+   "kind": "background",
+   "reuse": "sparing",
+   "time": "evening",
+   "description": "side view inside an old wooden ferry; open parts are flat magenta",
+   "tags": [
+    "ferry",
+    "boat",
+    "bench"
+   ],
+   "files": [
+    "ferry-deck.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-inkred/pier-lanterns",
+   "set": "W-inkred",
+   "kind": "background",
+   "reuse": "sparing",
+   "time": "any",
+   "description": "busy wooden pier with lanterns and a passenger boat",
+   "tags": [
+    "pier",
+    "river",
+    "crowd"
+   ],
+   "files": [
+    "pier-lanterns.webp"
+   ],
+   "used_in": [
+    "4C1"
    ]
   }
  ]

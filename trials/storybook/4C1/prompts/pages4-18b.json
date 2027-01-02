@@ -1,0 +1,79 @@
+[
+ {
+  "key": "p14-early",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "prompt": "Create a completely NEW picture for the same picture story. The attached images are only style and character references; keep each person's face, hair, build and clothes, and match the paint, line and colours. Draw each person once only. No text, lettering, captions, watermarks or signatures.\n\nSCENE: Very early morning on the ferry, mist on the water, first pink light. The old ticket collector and the woman stand on the left, and he nods towards the far right, where the tall old man with the walking stick sits alone on a bench looking at the river. The boat is the SAME old wooden cross-river ferry as in the last reference: brown timber posts holding a timber roof with a rolled canvas blind, slatted wooden benches, plank floor, low wooden rail, old riverside wooden houses on the far bank. Not a steel boat, no metal rails or metal bench legs. Keep every head well inside the frame, and keep the bottom left corner calm and empty, because words are laid over it.\n\nART STYLE (follow closely):\n- Paint it as a genuine hand-made transparent watercolour on cold-pressed cotton paper: the paper grain shows everywhere, pigment granulation settles in the hollows, and colour is never perfectly even.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Fill forms with a single pale wash that stops unevenly before the outline, so white paper rims the colour.\n- Draw with a quick broken line in soft charcoal-brown that changes thickness with pressure, overshoots corners and leaves gaps.\n- Outline people and animals clearly; give distant plants and buildings little or no outline, so they are shapes of tone only.\n- The mood is a still, unhurried moment: gentle gestures, nothing dramatic.\nDO NOT INCLUDE: solid even outlines, glossy highlights, 3D rendering or photographic realism, digital gradients.\n- The sky is luminous, painted as soft washes of pale cobalt and pale cyan with white, faintly pink-edged clouds; bright but never saturated.\n- Paint right to all four edges of the picture; no white border, vignette or frame.",
+  "refs": [
+   "trials/storybook/4C1/art-src/collector.webp",
+   "trials/storybook/4C1/art-src/commuter.webp",
+   "trials/storybook/4C1/art-src/other-old.webp",
+   "trials/storybook/4C1/art-src/scene-now-a.webp"
+  ]
+ },
+ {
+  "key": "p16-give",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "prompt": "Create a completely NEW picture for the same picture story. The attached images are only style and character references; keep each person's face, hair, build and clothes, and match the paint, line and colours. Draw each person once only. No text, lettering, captions, watermarks or signatures.\n\nSCENE: On the ferry in soft morning light, the woman kneels beside the bench and quietly offers one sealed old envelope with both hands to the old man with the walking stick, who sits looking at it. Nobody else is on the boat. The boat is the SAME old wooden cross-river ferry as in the last reference: brown timber posts holding a timber roof with a rolled canvas blind, slatted wooden benches, plank floor, low wooden rail, old riverside wooden houses on the far bank. Not a steel boat, no metal rails or metal bench legs. Keep every head well inside the frame, and keep the bottom left corner calm and empty, because words are laid over it.\n\nART STYLE (follow closely):\n- Paint it as a genuine hand-made transparent watercolour on cold-pressed cotton paper: the paper grain shows everywhere, pigment granulation settles in the hollows, and colour is never perfectly even.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Fill forms with a single pale wash that stops unevenly before the outline, so white paper rims the colour.\n- Draw with a quick broken line in soft charcoal-brown that changes thickness with pressure, overshoots corners and leaves gaps.\n- Outline people and animals clearly; give distant plants and buildings little or no outline, so they are shapes of tone only.\n- The mood is a still, unhurried moment: gentle gestures, nothing dramatic.\nDO NOT INCLUDE: solid even outlines, glossy highlights, 3D rendering or photographic realism, digital gradients.\n- The sky is luminous, painted as soft washes of pale cobalt and pale cyan with white, faintly pink-edged clouds; bright but never saturated.\n- Paint right to all four edges of the picture; no white border, vignette or frame.",
+  "refs": [
+   "trials/storybook/4C1/art-src/commuter.webp",
+   "trials/storybook/4C1/art-src/other-old.webp",
+   "trials/storybook/4C1/art-src/scene-now-a.webp"
+  ]
+ },
+ {
+  "key": "e-p7-then",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "refs": [
+   "trials/storybook/4C1/art-src/p7-pier.webp"
+  ],
+  "prompt": "Edit the FIRST picture. Repaint it as it was fifty years earlier, in a different art style, keeping the same viewpoint, horizon and position of the pier. The pier is whole and solid, lit by hanging lanterns, crowded with small figures in 1970s Thai clothes, baskets, and a wooden passenger boat alongside. Remove the woman and the chain.\n\nART STYLE (follow closely):\n- Ink wash on absorbent rice paper: build forms from single strokes of a loaded Chinese brush, dense in the heart of the stroke and feathering softly at the edge, with pigment bleeding wet-on-wet.\n- Use a fine springy calligraphic line only for faces, clothes and hands.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Use black ink in five values from pale grey to black. The only colour anywhere is one small touch of vermilion red.\nDO NOT INCLUDE: any other colour, hard geometric shapes, glossy highlights, cast shadows, photographic realism.\nKeep soft bare paper at the edges."
+ },
+ {
+  "key": "e-p18-then",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "refs": [
+   "trials/storybook/4C1/art-src/p18-now.webp",
+   "trials/storybook/4C1/art-src/writer-young.webp",
+   "trials/storybook/4C1/art-src/other-young.webp"
+  ],
+  "prompt": "Edit the FIRST picture. Repaint it as a memory from fifty years earlier, in a different art style, keeping exactly the same viewpoint, boat, posts, rail and bench positions. In place of the two old men sit the same two men aged 25, in the same two places and poses: the short round one with thick black hair on the left, the tall lean one with neat black hair on the right, without walking stick or apron. The sweet in its red paper stays on the seat between them and is the only red.\n\nART STYLE (follow closely):\n- Ink wash on absorbent rice paper: build forms from single strokes of a loaded Chinese brush, dense in the heart of the stroke and feathering softly at the edge, with pigment bleeding wet-on-wet.\n- Use a fine springy calligraphic line only for faces, clothes and hands.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Use black ink in five values from pale grey to black. The only colour anywhere is one small touch of vermilion red.\nDO NOT INCLUDE: any other colour, hard geometric shapes, glossy highlights, cast shadows, photographic realism."
+ },
+ {
+  "key": "e-p6-blink",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "refs": [
+   "trials/storybook/4C1/art-src/p6-home.webp"
+  ],
+  "prompt": "Edit the FIRST picture. Change ONLY the woman's eyes: they are gently closed, as in a blink. Everything else stays identical: same framing, same pose, same face, same clothes, same paint and line."
+ },
+ {
+  "key": "e-p11-blink",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "refs": [
+   "trials/storybook/4C1/art-src/p11-tin.webp"
+  ],
+  "prompt": "Edit the FIRST picture. Change ONLY the old man's eyes: they are closed, as if holding back a memory. Everything else stays identical: same framing, same pose, same face, same clothes, same paint and line."
+ },
+ {
+  "key": "e-p16-blink",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "refs": [
+   "trials/storybook/4C1/art-src/p16-read.webp"
+  ],
+  "prompt": "Edit the FIRST picture. Change ONLY the old man's eyes: they are gently closed, and one small tear runs down his cheek. Everything else stays identical: same framing, same pose, same face, same clothes, same paint and line."
+ }
+]

@@ -167,7 +167,6 @@ You haven’t said yes or no to these.
 | Idea | What it would do | Size | Supervision |
 |---|---|---|---|
 | More wonder in the Mekhala and Ramasun tale | Small finds on tapping, birds and fish between scenes, and a child who covers their ears. The fuller list is in a private page from the chat that built the tale | Medium to large | High |
-| Half-price story art | Tries Google’s Batch service (results within a day) for making story pictures | Small | Low |
 | “Not checked yet” for beginners | At the two easiest levels, the mark is hidden on the game’s own Thai. Beginners are told once that it’s a draft. This would show it beside each line | Tiny | Low |
 | “Make this easier” | Paste in a Thai message and get a simpler version. It needs a warning about private messages | Large | Medium |
 | Your own situation, part two | Adds surprises, a “Take it with you” list of your best lines, and a “How did it go?” question afterwards | Medium | Medium |
@@ -175,6 +174,7 @@ You haven’t said yes or no to these.
 | Festival items | A few things sold only around Songkran or Loy Krathong, back every year | Medium | Medium |
 | Rearrange a room | Move your things around, using in, on, under and next to | Large | High |
 | Show a friend your room | Friends can see your painted home | Medium | Medium |
+| The ferry story on the Tales tab | Puts “Love letters on the ferry” (built as a trial, not yet judged) into the game, with sound and a warm-up | Medium | High |
 | Paint by learning | A scene fills with colour as you learn. You asked for care here, so nobody starts with an ugly game | Large | High |
 | Story feedback that listens to your voice | Would judge accent and tones, which today’s feedback can’t, because it only reads a transcript. Needs an AI service that accepts sound. Text feedback was chosen for now | Large | High |
 

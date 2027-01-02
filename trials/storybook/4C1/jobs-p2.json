@@ -1,0 +1,26 @@
+[
+ {
+  "name": "batches/f0akc3kbyrpah6l5l2q77r0znxpi3jer03js",
+  "model": "gemini-nano-banana-3",
+  "key_var": "GEMINI_API_KEY3",
+  "keys": [
+   "p4-sweet",
+   "p6-home",
+   "p7-pier",
+   "p8-collector",
+   "p9-lane",
+   "p10-shop",
+   "p11-tin",
+   "p12-wait",
+   "p13-sweets",
+   "p14-early",
+   "p15-door",
+   "p16-give",
+   "p16-read",
+   "p17-wrap",
+   "p18-now"
+  ],
+  "submitted": "2027-01-02T03:24:44Z",
+  "collected": true
+ }
+]

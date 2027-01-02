@@ -28,10 +28,18 @@ const myHome=()=>{const l=placesIn('house'),w=WORDS.filter(x=>l.some(p=>inPlace(
  <div class="mythings">${n?`<div class="shelf" aria-hidden="true">${bought().slice(-6).map(h=>thumb(h.id)).join('')}</div>`:''}<p>${n===HOMEWARE.length?'Everything here is yours':n?`${n} of ${HOMEWARE.length} things are yours`:'Choose things for it, and paint them your way'}</p><button class="yes" data-act="shop">${n===HOMEWARE.length?'Repaint something':'Shop for your home'}</button></div></div>`};
 const lastSpot=()=>{const p=PLACES.find(x=>x.id===S.set.last);return p&&openPlace(p)?`<button class="lastspot" data-act="go" data-id="${p.id}"><img src="${thumbOf(p.id)}" width="64" height="36" alt=""><span><small>Carry on where you left off</small><strong>${p.name}</strong></span></button>`:''};
 // On a narrow screen the row of tabs slides: keep the page you're on in view
-let tabWas='';function tabShow(){const t=$('#tabs'),c=t.querySelector('[aria-current]');if(!c||tabWas===tab||!t.clientWidth)return;tabWas=tab;t.scrollLeft=c.offsetLeft-(t.clientWidth-c.offsetWidth)/2}
+// The tabs are on every page. Inside a place the one lit is Explore.
+let tabWas='';function lightTab(id){const t=$('#tabs');for(const b of t.querySelectorAll('button'))b.dataset.id===id?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');const c=t.querySelector('[aria-current]');if(!c||tabWas===id||!t.clientWidth)return;tabWas=id;t.scrollLeft=c.offsetLeft-(t.clientWidth-c.offsetWidth)/2}
+// Anything else that sticks to the top sits under the tabs (they tuck 22px of themselves away)
+new ResizeObserver(()=>{const h=$('#tabs').offsetHeight;if(h)document.documentElement.style.setProperty('--tabs',h-22+'px')}).observe($('#tabs'));
+// The other places in an area stay folded into one button, which says where you are, until you tap it
+let wayAt='';function wayOpen(o){$('#places').hidden=!o;$('#wayb').setAttribute('aria-expanded',o)}
+function paintWay(){if(wayAt!==place){wayAt=place;wayOpen(false)}if(place!=='home')put($('#wayb'),`<b>${PLACES.find(p=>p.id===place)?.name||AREAS[areaOf(place)].name}</b><i aria-hidden="true"></i>`)}
+EXTRA.way=()=>wayOpen($('#places').hidden);
+// A tap anywhere else folds it away, and so does Escape
+addEventListener('click',e=>{if(!$('#places').hidden&&!e.target.closest('#wayb'))wayOpen(false)},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#places').hidden&&!$('#sheet').open){wayOpen(false);$('#wayb').focus()}})
 function paintHome(){if(place!=='home')return;const A=AREAS[area],line=A?A.line:HOME_LINE,plain=!A&&(tab!=='today'||welKept().step==='coffee');
- for(const b of document.querySelectorAll('#tabs button'))b.dataset.id===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
- tabShow();
  $('#home .hero').hidden=plain;$('#home').classList.toggle('plain',plain);$('#home').classList.toggle('inarea',!!A);
  const up=A?'<button class="up" data-act="tab" data-id="explore">All areas</button>':'';if($('#upbox').innerHTML!==up)$('#upbox').innerHTML=up;$('#home .hero').setAttribute('aria-label',A?A.alt:HOME_ALT);
  const q=`<div class="q"><h2>${A?A.head:'What do you want to learn today?'}</h2><div class="lines">${spk(line.th)}${tapLine(line)}</div></div>`;
@@ -44,7 +52,7 @@ EXTRA.tab=b=>goHome('',b.dataset.id);
 // Every place in the game on one sheet, from the ribbon or the Menu. Once a side story is under way its places are here too
 function allPlaces(){sheet('places','All places',`<p class="lead">Go anywhere you like. You’re never too early for a place.</p>${Object.keys(AREAS).map(a=>{const l=placesIn(a);return l.length?`<h3>${AREAS[a].name}</h3><div class="rows allpl">${l.map(p=>`<button data-act="place-go" data-id="${p.id}" ${p.id===place?'aria-current="page"':''}><strong>${p.name}</strong><small>${p.rom}</small></button>`).join('')}</div>`:''}).join('')}`)}
 Object.assign(EXTRA,{'all-places':()=>allPlaces(),'explore-all':()=>goHome('','explore'),'place-go':b=>{closeSheet();goPlace(b.dataset.id)}});
-function goPlace(id){hunt=null;if(S.set.last!==id){S.set={...S.set,last:id};save()}travel(id);const c=$('#places [aria-current]');if(c&&document.activeElement===document.body)c.focus({preventScroll:true});if(c)$('#places').scrollLeft=c.offsetLeft-($('#places').clientWidth+$('.allp').offsetWidth)/2+c.offsetWidth/2;scrollTo({top:0});panFrom()}
+function goPlace(id){hunt=null;if(S.set.last!==id){S.set={...S.set,last:id};save()}travel(id);wayOpen(false);if(document.activeElement===document.body||$('#places').contains(document.activeElement))$('#wayb').focus({preventScroll:true});scrollTo({top:0});panFrom()}
 // What you can do in this place. The first thing not yet done today is marked as next.
 function paintVisit(){const el=$('#visit');el.hidden=place==='home'||!!hunt;if(el.hidden)return put(el,'');
  const who=hostOf(place),all=placeWords(place).length,n=metIn(place),left=all-n,sim=similarAt(place).length,old=placeWords(place).filter(w=>known(w.id)&&homeOf(w.id)!==place),hosts=[...new Set(TALKS.filter(t=>openTalk(t)&&(!t.at||t.at===place)).map(t=>t.who))].filter(x=>PEOPLE[x].place===place),around=PLACES.find(p=>p.id===place).story||!hosts.length?PLACED[place].who.map(w=>w[0]):hosts;

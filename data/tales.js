@@ -136,10 +136,11 @@ MORE.tales.books['2B2']={art:'art/books/2b2/',paper:true,blurb:'A noise in the s
  cast:{child:['Child','#55563a','face-child',.5,.5,.5],gran:['Grandma','#5b6f7c','face-gran',.5,.5,.5],mek:['Mekhala','#874d38','face-mek',.5,.5,.5],ram:['Ramasun','#3f5a33','face-ram',.5,.5,.5]},
  who:[['','child','gran'],['','','','mek'],['','','ram'],['ram','mek',''],['','ram','mek'],['','mek','ram','gran'],['','','','child','gran'],['','',''],['','ram','mek'],['child','gran']],
  warm:{hook:'A noise comes from the sky, and a child asks Grandma what it is. Will you be able to follow her story?',
-  words:{'yaai':{th:'ยาย',en:'Grandma (Mum’s mum)'},'sǐang':{th:'เสียง',en:'sound, noise'},'à-rai':{th:'อะไร',en:'what?'},'fang':{th:'ฟัง',en:'listen'},'tá-lay':{th:'ทะเล',en:'the sea'}},
-  steps:[['meet','yaai'],['meet','sǐang'],['recall','yaai'],['meet','à-rai'],['recall','sǐang'],['recall','à-rai'],
-   ['build','ยาย เสียงอะไร','Yaai sǐang à-rai','Grandma, what’s that noise?','yaai sǐang à-rai'],
-   ['meet','fang'],['meet','tá-lay'],['recall','fang'],['recall','yaai'],['recall','tá-lay']]}};
+  words:{'yág':{th:'ยักษ์',en:'giant'},'kwǎan':{th:'ขวาน',en:'axe'},'naang-fáa':{th:'นางฟ้า',en:'goddess'},'lûug-gâew':{th:'ลูกแก้ว',en:'crystal ball'},'fáa-lâeb':{th:'ฟ้าแลบ',en:'lightning'},'fáa-róhng':{th:'ฟ้าร้อง',en:'thunder'}},
+  steps:[['meet','naang-fáa'],['meet','lûug-gâew'],['recall','naang-fáa'],['meet','yág'],['recall','lûug-gâew'],['meet','kwǎan'],['recall','yág'],['recall','naang-fáa'],['recall','kwǎan'],
+   ['build','เมขลามีลูกแก้ว','Mêek-kà-lǎa mee lûug-gâew','Mekhala has a crystal.','mêek-kà-lǎa mee lûug-gâew'],
+   ['meet','fáa-lâeb'],['meet','fáa-róhng'],['recall','fáa-lâeb'],['recall','yág'],['recall','fáa-róhng'],['recall','lûug-gâew'],['recall','kwǎan'],
+   ['build','มีฟ้าแลบ มีฟ้าร้อง','Mee fáa-lâeb, mee fáa-róhng','There’s lightning and thunder.','mee fáa-lâeb mee fáa-róhng']]}};
 (MORE.gloss??=[]).push(`mêek-kà-lǎa|เมขลา|Mekhala (name)
 raam-má-sǔun|รามสูร|Ramasun (name)
 naang-fáa|นางฟ้า|goddess; angel

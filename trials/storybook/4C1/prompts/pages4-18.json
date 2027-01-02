@@ -1,0 +1,165 @@
+[
+ {
+  "key": "p4-sweet",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "prompt": "Create a completely NEW picture for the same picture story. The attached images are only style and character references; keep each person's face, hair, build and clothes, and match the paint, line and colours. Draw each person once only. No text, lettering, captions, watermarks or signatures.\n\nSCENE: Seen from behind, two young Thai men in 1970s shirts sit close on a wooden ferry bench facing the river; the short round one holds out one sweet twisted in a red paper wrapper and the tall lean one reaches to take it. The sweet is the only red. Keep every head well inside the frame, and keep the bottom left corner calm and empty, because words are laid over it.\n\nART STYLE (follow closely):\n- Ink wash on absorbent rice paper: build forms from single strokes of a loaded Chinese brush, dense in the heart of the stroke and feathering softly at the edge, with pigment bleeding wet-on-wet.\n- Use a fine springy calligraphic line only for faces, clothes and hands.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Use black ink in five values from pale grey to black. The only colour anywhere is one small touch of vermilion red.\nDO NOT INCLUDE: any other colour, hard geometric shapes, glossy highlights, cast shadows, photographic realism.\n- Fade the picture into bare white paper on all four sides as a ragged paper-white vignette; no rectangular edge and no frame.\n- Leave plenty of empty paper around the subject.",
+  "refs": [
+   "trials/storybook/4C1/art-src/scene-then-a.webp",
+   "trials/storybook/4C1/art-src/writer-young.webp",
+   "trials/storybook/4C1/art-src/other-young.webp"
+  ]
+ },
+ {
+  "key": "p6-home",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "prompt": "Create a completely NEW picture for the same picture story. The attached images are only style and character references; keep each person's face, hair, build and clothes, and match the paint, line and colours. Draw each person once only. No text, lettering, captions, watermarks or signatures.\n\nSCENE: Night in a small Bangkok room. The woman sits at a wooden table under a warm desk lamp, opened old letters and a rusty tin before her, and holds one envelope that is still sealed, looking at it. A window shows the dark river with a few lights. Keep every head well inside the frame, and keep the bottom left corner calm and empty, because words are laid over it.\n\nART STYLE (follow closely):\n- Paint it as a genuine hand-made transparent watercolour on cold-pressed cotton paper: the paper grain shows everywhere, pigment granulation settles in the hollows, and colour is never perfectly even.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Fill forms with a single pale wash that stops unevenly before the outline, so white paper rims the colour.\n- Draw with a quick broken line in soft charcoal-brown that changes thickness with pressure, overshoots corners and leaves gaps.\n- Outline people and animals clearly; give distant plants and buildings little or no outline, so they are shapes of tone only.\n- The mood is a still, unhurried moment: gentle gestures, nothing dramatic.\nDO NOT INCLUDE: solid even outlines, glossy highlights, 3D rendering or photographic realism, digital gradients.\n- The sky is luminous, painted as soft washes of pale cobalt and pale cyan with white, faintly pink-edged clouds; bright but never saturated.\n- Paint right to all four edges of the picture; no white border, vignette or frame.",
+  "refs": [
+   "trials/storybook/4C1/art-src/commuter.webp"
+  ]
+ },
+ {
+  "key": "p7-pier",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "prompt": "Create a completely NEW picture for the same picture story. The attached images are only style and character references; keep each person's face, hair, build and clothes, and match the paint, line and colours. Draw each person once only. No text, lettering, captions, watermarks or signatures.\n\nSCENE: An old wooden river pier that has been closed and left to rot: broken planks, leaning posts, a rusted chain across the walkway, weeds. The woman stands small at the shore end, to the right, looking along it. Overcast late afternoon. Keep every head well inside the frame, and keep the bottom left corner calm and empty, because words are laid over it.\n\nART STYLE (follow closely):\n- Paint it as a genuine hand-made transparent watercolour on cold-pressed cotton paper: the paper grain shows everywhere, pigment granulation settles in the hollows, and colour is never perfectly even.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Fill forms with a single pale wash that stops unevenly before the outline, so white paper rims the colour.\n- Draw with a quick broken line in soft charcoal-brown that changes thickness with pressure, overshoots corners and leaves gaps.\n- Outline people and animals clearly; give distant plants and buildings little or no outline, so they are shapes of tone only.\n- The mood is a still, unhurried moment: gentle gestures, nothing dramatic.\nDO NOT INCLUDE: solid even outlines, glossy highlights, 3D rendering or photographic realism, digital gradients.\n- The sky is luminous, painted as soft washes of pale cobalt and pale cyan with white, faintly pink-edged clouds; bright but never saturated.\n- Paint right to all four edges of the picture; no white border, vignette or frame.",
+  "refs": [
+   "trials/storybook/4C1/art-src/commuter.webp",
+   "trials/storybook/4C1/art-src/ferry-river.webp"
+  ]
+ },
+ {
+  "key": "p8-collector",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "prompt": "Create a completely NEW picture for the same picture story. The attached images are only style and character references; keep each person's face, hair, build and clothes, and match the paint, line and colours. Draw each person once only. No text, lettering, captions, watermarks or signatures.\n\nSCENE: On the wooden river ferry, the old ticket collector sits on the bench beside the woman and points gently at the seat board beside them, remembering; she listens, turned towards him. Keep every head well inside the frame, and keep the bottom left corner calm and empty, because words are laid over it.\n\nART STYLE (follow closely):\n- Paint it as a genuine hand-made transparent watercolour on cold-pressed cotton paper: the paper grain shows everywhere, pigment granulation settles in the hollows, and colour is never perfectly even.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Fill forms with a single pale wash that stops unevenly before the outline, so white paper rims the colour.\n- Draw with a quick broken line in soft charcoal-brown that changes thickness with pressure, overshoots corners and leaves gaps.\n- Outline people and animals clearly; give distant plants and buildings little or no outline, so they are shapes of tone only.\n- The mood is a still, unhurried moment: gentle gestures, nothing dramatic.\nDO NOT INCLUDE: solid even outlines, glossy highlights, 3D rendering or photographic realism, digital gradients.\n- The sky is luminous, painted as soft washes of pale cobalt and pale cyan with white, faintly pink-edged clouds; bright but never saturated.\n- Paint right to all four edges of the picture; no white border, vignette or frame.",
+  "refs": [
+   "trials/storybook/4C1/art-src/collector.webp",
+   "trials/storybook/4C1/art-src/commuter.webp",
+   "trials/storybook/4C1/art-src/scene-now-a.webp"
+  ]
+ },
+ {
+  "key": "p9-lane",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "prompt": "Create a completely NEW picture for the same picture story. The attached images are only style and character references; keep each person's face, hair, build and clothes, and match the paint, line and colours. Draw each person once only. No text, lettering, captions, watermarks or signatures.\n\nSCENE: A narrow old riverside lane of wooden Bangkok shophouses in morning sun, potted plants, hanging wires, a cat. The woman walks along it, looking at a small flat red sweet wrapper in her fingers. Keep every head well inside the frame, and keep the bottom left corner calm and empty, because words are laid over it.\n\nART STYLE (follow closely):\n- Paint it as a genuine hand-made transparent watercolour on cold-pressed cotton paper: the paper grain shows everywhere, pigment granulation settles in the hollows, and colour is never perfectly even.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Fill forms with a single pale wash that stops unevenly before the outline, so white paper rims the colour.\n- Draw with a quick broken line in soft charcoal-brown that changes thickness with pressure, overshoots corners and leaves gaps.\n- Outline people and animals clearly; give distant plants and buildings little or no outline, so they are shapes of tone only.\n- The mood is a still, unhurried moment: gentle gestures, nothing dramatic.\nDO NOT INCLUDE: solid even outlines, glossy highlights, 3D rendering or photographic realism, digital gradients.\n- The sky is luminous, painted as soft washes of pale cobalt and pale cyan with white, faintly pink-edged clouds; bright but never saturated.\n- Paint right to all four edges of the picture; no white border, vignette or frame.",
+  "refs": [
+   "trials/storybook/4C1/art-src/commuter.webp"
+  ]
+ },
+ {
+  "key": "p10-shop",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "prompt": "Create a completely NEW picture for the same picture story. The attached images are only style and character references; keep each person's face, hair, build and clothes, and match the paint, line and colours. Draw each person once only. No text, lettering, captions, watermarks or signatures.\n\nSCENE: Inside a small old Thai sweet shop: glass jars, trays of sweets twisted in red paper, a wooden counter. The young shopkeeper in the ochre apron stands behind the counter on the left, and the woman with the canvas bag stands in front of it on the right, showing her the rusty tin. Keep every head well inside the frame, and keep the bottom left corner calm and empty, because words are laid over it.\n\nART STYLE (follow closely):\n- Paint it as a genuine hand-made transparent watercolour on cold-pressed cotton paper: the paper grain shows everywhere, pigment granulation settles in the hollows, and colour is never perfectly even.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Fill forms with a single pale wash that stops unevenly before the outline, so white paper rims the colour.\n- Draw with a quick broken line in soft charcoal-brown that changes thickness with pressure, overshoots corners and leaves gaps.\n- Outline people and animals clearly; give distant plants and buildings little or no outline, so they are shapes of tone only.\n- The mood is a still, unhurried moment: gentle gestures, nothing dramatic.\nDO NOT INCLUDE: solid even outlines, glossy highlights, 3D rendering or photographic realism, digital gradients.\n- The sky is luminous, painted as soft washes of pale cobalt and pale cyan with white, faintly pink-edged clouds; bright but never saturated.\n- Paint right to all four edges of the picture; no white border, vignette or frame.",
+  "refs": [
+   "trials/storybook/4C1/art-src/grandchild.webp",
+   "trials/storybook/4C1/art-src/commuter.webp"
+  ]
+ },
+ {
+  "key": "p11-tin",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "prompt": "Create a completely NEW picture for the same picture story. The attached images are only style and character references; keep each person's face, hair, build and clothes, and match the paint, line and colours. Draw each person once only. No text, lettering, captions, watermarks or signatures.\n\nSCENE: The dim back room of the sweet shop. The old man in the apron sits at a small table and stares at the open rusty tin of letters, one hand stopped in the air; the woman sits across from him, waiting. Keep every head well inside the frame, and keep the bottom left corner calm and empty, because words are laid over it.\n\nART STYLE (follow closely):\n- Paint it as a genuine hand-made transparent watercolour on cold-pressed cotton paper: the paper grain shows everywhere, pigment granulation settles in the hollows, and colour is never perfectly even.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Fill forms with a single pale wash that stops unevenly before the outline, so white paper rims the colour.\n- Draw with a quick broken line in soft charcoal-brown that changes thickness with pressure, overshoots corners and leaves gaps.\n- Outline people and animals clearly; give distant plants and buildings little or no outline, so they are shapes of tone only.\n- The mood is a still, unhurried moment: gentle gestures, nothing dramatic.\nDO NOT INCLUDE: solid even outlines, glossy highlights, 3D rendering or photographic realism, digital gradients.\n- The sky is luminous, painted as soft washes of pale cobalt and pale cyan with white, faintly pink-edged clouds; bright but never saturated.\n- Paint right to all four edges of the picture; no white border, vignette or frame.",
+  "refs": [
+   "trials/storybook/4C1/art-src/writer-old.webp",
+   "trials/storybook/4C1/art-src/commuter.webp"
+  ]
+ },
+ {
+  "key": "p12-wait",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "prompt": "Create a completely NEW picture for the same picture story. The attached images are only style and character references; keep each person's face, hair, build and clothes, and match the paint, line and colours. Draw each person once only. No text, lettering, captions, watermarks or signatures.\n\nSCENE: Night at a river pier. The young short round man stands alone at the end of the pier holding a cloth travel bag, seen from behind and a little to the side, while a wooden passenger boat moves away across the dark water. No red anywhere. Keep every head well inside the frame, and keep the bottom left corner calm and empty, because words are laid over it.\n\nART STYLE (follow closely):\n- Ink wash on absorbent rice paper: build forms from single strokes of a loaded Chinese brush, dense in the heart of the stroke and feathering softly at the edge, with pigment bleeding wet-on-wet.\n- Use a fine springy calligraphic line only for faces, clothes and hands.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Use black ink in five values from pale grey to black. The only colour anywhere is one small touch of vermilion red.\nDO NOT INCLUDE: any other colour, hard geometric shapes, glossy highlights, cast shadows, photographic realism.\n- Fade the picture into bare white paper on all four sides as a ragged paper-white vignette; no rectangular edge and no frame.\n- Leave plenty of empty paper around the subject.",
+  "refs": [
+   "trials/storybook/4C1/art-src/writer-young.webp",
+   "trials/storybook/4C1/art-src/scene-then-a.webp"
+  ]
+ },
+ {
+  "key": "p13-sweets",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "prompt": "Create a completely NEW picture for the same picture story. The attached images are only style and character references; keep each person's face, hair, build and clothes, and match the paint, line and colours. Draw each person once only. No text, lettering, captions, watermarks or signatures.\n\nSCENE: The sweet shop kitchen in quiet window light. The old man sits at a low table wrapping sweets in red paper, many finished ones in a basket, his face turned away from us towards the window. Keep every head well inside the frame, and keep the bottom left corner calm and empty, because words are laid over it.\n\nART STYLE (follow closely):\n- Paint it as a genuine hand-made transparent watercolour on cold-pressed cotton paper: the paper grain shows everywhere, pigment granulation settles in the hollows, and colour is never perfectly even.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Fill forms with a single pale wash that stops unevenly before the outline, so white paper rims the colour.\n- Draw with a quick broken line in soft charcoal-brown that changes thickness with pressure, overshoots corners and leaves gaps.\n- Outline people and animals clearly; give distant plants and buildings little or no outline, so they are shapes of tone only.\n- The mood is a still, unhurried moment: gentle gestures, nothing dramatic.\nDO NOT INCLUDE: solid even outlines, glossy highlights, 3D rendering or photographic realism, digital gradients.\n- The sky is luminous, painted as soft washes of pale cobalt and pale cyan with white, faintly pink-edged clouds; bright but never saturated.\n- Paint right to all four edges of the picture; no white border, vignette or frame.",
+  "refs": [
+   "trials/storybook/4C1/art-src/writer-old.webp"
+  ]
+ },
+ {
+  "key": "p14-early",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "prompt": "Create a completely NEW picture for the same picture story. The attached images are only style and character references; keep each person's face, hair, build and clothes, and match the paint, line and colours. Draw each person once only. No text, lettering, captions, watermarks or signatures.\n\nSCENE: Very early morning on the wooden river ferry, mist on the water, first pink light. The old ticket collector and the woman stand on the left, and he nods towards the far right end of the bench, where the tall old man with the walking stick sits alone looking at the river. Keep every head well inside the frame, and keep the bottom left corner calm and empty, because words are laid over it.\n\nART STYLE (follow closely):\n- Paint it as a genuine hand-made transparent watercolour on cold-pressed cotton paper: the paper grain shows everywhere, pigment granulation settles in the hollows, and colour is never perfectly even.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Fill forms with a single pale wash that stops unevenly before the outline, so white paper rims the colour.\n- Draw with a quick broken line in soft charcoal-brown that changes thickness with pressure, overshoots corners and leaves gaps.\n- Outline people and animals clearly; give distant plants and buildings little or no outline, so they are shapes of tone only.\n- The mood is a still, unhurried moment: gentle gestures, nothing dramatic.\nDO NOT INCLUDE: solid even outlines, glossy highlights, 3D rendering or photographic realism, digital gradients.\n- The sky is luminous, painted as soft washes of pale cobalt and pale cyan with white, faintly pink-edged clouds; bright but never saturated.\n- Paint right to all four edges of the picture; no white border, vignette or frame.",
+  "refs": [
+   "trials/storybook/4C1/art-src/collector.webp",
+   "trials/storybook/4C1/art-src/commuter.webp",
+   "trials/storybook/4C1/art-src/other-old.webp"
+  ]
+ },
+ {
+  "key": "p15-door",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "prompt": "Create a completely NEW picture for the same picture story. The attached images are only style and character references; keep each person's face, hair, build and clothes, and match the paint, line and colours. Draw each person once only. No text, lettering, captions, watermarks or signatures.\n\nSCENE: The young tall lean man stands motionless in the shadow outside a half-open wooden doorway at night. Through the door, grey shapes of older family members sit talking around a lamp. A small red cloth bookmark in his shirt pocket is the only red. Keep every head well inside the frame, and keep the bottom left corner calm and empty, because words are laid over it.\n\nART STYLE (follow closely):\n- Ink wash on absorbent rice paper: build forms from single strokes of a loaded Chinese brush, dense in the heart of the stroke and feathering softly at the edge, with pigment bleeding wet-on-wet.\n- Use a fine springy calligraphic line only for faces, clothes and hands.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Use black ink in five values from pale grey to black. The only colour anywhere is one small touch of vermilion red.\nDO NOT INCLUDE: any other colour, hard geometric shapes, glossy highlights, cast shadows, photographic realism.\n- Fade the picture into bare white paper on all four sides as a ragged paper-white vignette; no rectangular edge and no frame.\n- Leave plenty of empty paper around the subject.",
+  "refs": [
+   "trials/storybook/4C1/art-src/other-young.webp"
+  ]
+ },
+ {
+  "key": "p16-give",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "prompt": "Create a completely NEW picture for the same picture story. The attached images are only style and character references; keep each person's face, hair, build and clothes, and match the paint, line and colours. Draw each person once only. No text, lettering, captions, watermarks or signatures.\n\nSCENE: On the ferry in soft morning light, the woman kneels beside the bench and quietly offers one sealed old envelope with both hands to the old man with the walking stick, who sits looking at it. Nobody else is on the boat. Keep every head well inside the frame, and keep the bottom left corner calm and empty, because words are laid over it.\n\nART STYLE (follow closely):\n- Paint it as a genuine hand-made transparent watercolour on cold-pressed cotton paper: the paper grain shows everywhere, pigment granulation settles in the hollows, and colour is never perfectly even.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Fill forms with a single pale wash that stops unevenly before the outline, so white paper rims the colour.\n- Draw with a quick broken line in soft charcoal-brown that changes thickness with pressure, overshoots corners and leaves gaps.\n- Outline people and animals clearly; give distant plants and buildings little or no outline, so they are shapes of tone only.\n- The mood is a still, unhurried moment: gentle gestures, nothing dramatic.\nDO NOT INCLUDE: solid even outlines, glossy highlights, 3D rendering or photographic realism, digital gradients.\n- The sky is luminous, painted as soft washes of pale cobalt and pale cyan with white, faintly pink-edged clouds; bright but never saturated.\n- Paint right to all four edges of the picture; no white border, vignette or frame.",
+  "refs": [
+   "trials/storybook/4C1/art-src/commuter.webp",
+   "trials/storybook/4C1/art-src/other-old.webp"
+  ]
+ },
+ {
+  "key": "p16-read",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "prompt": "Create a completely NEW picture for the same picture story. The attached images are only style and character references; keep each person's face, hair, build and clothes, and match the paint, line and colours. Draw each person once only. No text, lettering, captions, watermarks or signatures.\n\nSCENE: Close view of the old man's face and hands as he reads an unfolded old letter on the moving ferry, his eyes wet, the bright river behind him. Keep every head well inside the frame, and keep the bottom left corner calm and empty, because words are laid over it.\n\nART STYLE (follow closely):\n- Paint it as a genuine hand-made transparent watercolour on cold-pressed cotton paper: the paper grain shows everywhere, pigment granulation settles in the hollows, and colour is never perfectly even.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Fill forms with a single pale wash that stops unevenly before the outline, so white paper rims the colour.\n- Draw with a quick broken line in soft charcoal-brown that changes thickness with pressure, overshoots corners and leaves gaps.\n- Outline people and animals clearly; give distant plants and buildings little or no outline, so they are shapes of tone only.\n- The mood is a still, unhurried moment: gentle gestures, nothing dramatic.\nDO NOT INCLUDE: solid even outlines, glossy highlights, 3D rendering or photographic realism, digital gradients.\n- The sky is luminous, painted as soft washes of pale cobalt and pale cyan with white, faintly pink-edged clouds; bright but never saturated.\n- Paint right to all four edges of the picture; no white border, vignette or frame.",
+  "refs": [
+   "trials/storybook/4C1/art-src/other-old.webp"
+  ]
+ },
+ {
+  "key": "p17-wrap",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "prompt": "Create a completely NEW picture for the same picture story. The attached images are only style and character references; keep each person's face, hair, build and clothes, and match the paint, line and colours. Draw each person once only. No text, lettering, captions, watermarks or signatures.\n\nSCENE: Close view at dusk of an old man's two hands twisting one single sweet into a fresh red paper wrapper on a wooden table by a window over the river; his apron and chin just visible, orange evening light. Keep every head well inside the frame, and keep the bottom left corner calm and empty, because words are laid over it.\n\nART STYLE (follow closely):\n- Paint it as a genuine hand-made transparent watercolour on cold-pressed cotton paper: the paper grain shows everywhere, pigment granulation settles in the hollows, and colour is never perfectly even.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Fill forms with a single pale wash that stops unevenly before the outline, so white paper rims the colour.\n- Draw with a quick broken line in soft charcoal-brown that changes thickness with pressure, overshoots corners and leaves gaps.\n- Outline people and animals clearly; give distant plants and buildings little or no outline, so they are shapes of tone only.\n- The mood is a still, unhurried moment: gentle gestures, nothing dramatic.\nDO NOT INCLUDE: solid even outlines, glossy highlights, 3D rendering or photographic realism, digital gradients.\n- The sky is luminous, painted as soft washes of pale cobalt and pale cyan with white, faintly pink-edged clouds; bright but never saturated.\n- Paint right to all four edges of the picture; no white border, vignette or frame.",
+  "refs": [
+   "trials/storybook/4C1/art-src/writer-old.webp"
+  ]
+ },
+ {
+  "key": "p18-now",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "prompt": "Create a completely NEW picture for the same picture story. The attached images are only style and character references; keep each person's face, hair, build and clothes, and match the paint, line and colours. Draw each person once only. No text, lettering, captions, watermarks or signatures.\n\nSCENE: Evening on the wooden river ferry. The two old men sit side by side on the bench seen from behind and slightly to the side, the short round one with white hair on the left and the tall lean one with cropped grey hair and walking stick on the right; on the seat between them lies one sweet in a red paper wrapper. Golden river and sky beyond the rail. Keep every head well inside the frame, and keep the bottom left corner calm and empty, because words are laid over it.\n\nART STYLE (follow closely):\n- Paint it as a genuine hand-made transparent watercolour on cold-pressed cotton paper: the paper grain shows everywhere, pigment granulation settles in the hollows, and colour is never perfectly even.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Fill forms with a single pale wash that stops unevenly before the outline, so white paper rims the colour.\n- Draw with a quick broken line in soft charcoal-brown that changes thickness with pressure, overshoots corners and leaves gaps.\n- Outline people and animals clearly; give distant plants and buildings little or no outline, so they are shapes of tone only.\n- The mood is a still, unhurried moment: gentle gestures, nothing dramatic.\nDO NOT INCLUDE: solid even outlines, glossy highlights, 3D rendering or photographic realism, digital gradients.\n- The sky is luminous, painted as soft washes of pale cobalt and pale cyan with white, faintly pink-edged clouds; bright but never saturated.\n- Paint right to all four edges of the picture; no white border, vignette or frame.",
+  "refs": [
+   "trials/storybook/4C1/art-src/writer-old.webp",
+   "trials/storybook/4C1/art-src/other-old.webp",
+   "trials/storybook/4C1/art-src/scene-now-a.webp"
+  ]
+ }
+]
