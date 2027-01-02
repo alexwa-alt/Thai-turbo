@@ -48,11 +48,11 @@ A **prop sheet** is one picture holding eight separate items, two rows of four, 
 
 ## When a picture underwhelms
 
-The owner has given standing permission for this (1 January 2027): no need to ask before a retry.
+**Ask the owner before spending money**, retries included (2 January 2027; this replaces the standing permission to retry of 1 January). Say which piece, what was wrong, what the new prompt changes and what it costs. One yes may cover a stated number of attempts.
 
 1. **Redo only the piece that falls short**, never the whole set. From a prop sheet, remake just that item on its own.
 2. **Refine the prompt on every attempt.** Say what was wrong with the last picture and change the wording or the reference to fix it (see the prompt rules below). Never resend the same prompt unchanged.
-3. Stay on the cheap model for up to **three attempts** in all.
+3. Stay on the cheap model for up to **three attempts** in all, within what the owner has agreed.
 4. **Last resort:** if the cheap model still consistently underwhelms on that piece, make it with `gemini-3-pro-image`, starting from the best refined prompt. Keep refining if that needs another go.
 
 Tell the owner in the delivery which pieces were retried, how many times, and which needed the expensive model. Put what fixed a prompt in [lessons.md](lessons.md).
@@ -82,11 +82,18 @@ Gemini returns flat pictures, never layers.
 
 - Attach a **crop of the character alone** as reference, and say: "a completely NEW picture; the attached image is only a style and character reference". Attaching a whole scene leaves bits of it behind.
 - State identity colours and age in words, and what they must not be ("slate grey-violet, NOT beige; a very young calf").
-- Attach no reference at all for simple objects (the mud pool only worked this way).
+- Attach no reference at all for a shapeless simple thing (the mud pool only worked this way). A prop that must look painted like the pages needs a finished page attached: 4C1’s sweet and basket, ordered without one, came back glossy.
+- Attach the approved picture of every recurring person, place and object on the page, and say its shape.
+- Say who looks at whom, for every person in the scene.
+- Give every scene its time of day.
+- Order anything that will move on its own, and its background without it.
+- Order scenes only after the characters are approved, with them attached.
 - To make something smaller or move it, do it in code. Asking Gemini to shrink or shift an object was ignored.
 - Check which way each character faces; direction requests are often ignored. Flip in code.
 - Do not ask for a transparency checkerboard.
 
 ## After generating
+
+Check each picture against the list of people, places and objects: face, hair, clothes, the place, the shape of each object, where everyone is looking. Looking for a nice picture misses these.
 
 Look at every picture on one contact sheet before cutting, then the cut-outs on a dark ground. Faults to fix in code rather than pay to redo: leftovers at an edge (crop), a straight cut side or foot (fade it out), a stray strip (crop), brown or clashing grass (recolour).

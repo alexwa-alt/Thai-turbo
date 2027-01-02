@@ -1245,6 +1245,309 @@
    "used_in": [
     "4C1"
    ]
+  },
+  {
+   "id": "W-riverside/commuter",
+   "set": "W-riverside",
+   "kind": "character",
+   "reuse": "sparing",
+   "time": "any",
+   "description": "commuter, woman of about 30, standing (4C1 cast: for a sequel only)",
+   "tags": [
+    "person",
+    "woman",
+    "office"
+   ],
+   "files": [
+    "commuter.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-riverside/commuter-sit",
+   "set": "W-riverside",
+   "kind": "character",
+   "reuse": "sparing",
+   "time": "any",
+   "description": "the commuter sitting, side on (4C1 cast: for a sequel only)",
+   "tags": [
+    "person",
+    "woman",
+    "sitting"
+   ],
+   "files": [
+    "commuter-sit.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-riverside/commuter-kneel",
+   "set": "W-riverside",
+   "kind": "character",
+   "reuse": "sparing",
+   "time": "any",
+   "description": "the commuter kneeling and reaching, surprised (4C1 cast: for a sequel only)",
+   "tags": [
+    "person",
+    "woman",
+    "kneeling"
+   ],
+   "files": [
+    "commuter-kneel.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-riverside/collector",
+   "set": "W-riverside",
+   "kind": "character",
+   "reuse": "sparing",
+   "time": "any",
+   "description": "ferry ticket collector of about 70 (4C1 cast: for a sequel only)",
+   "tags": [
+    "person",
+    "man",
+    "old",
+    "ferry"
+   ],
+   "files": [
+    "collector.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-riverside/grandchild",
+   "set": "W-riverside",
+   "kind": "character",
+   "reuse": "sparing",
+   "time": "any",
+   "description": "young woman who runs a sweet shop (4C1 cast: for a sequel only)",
+   "tags": [
+    "person",
+    "woman",
+    "shop"
+   ],
+   "files": [
+    "grandchild.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-riverside/writer-old",
+   "set": "W-riverside",
+   "kind": "character",
+   "reuse": "sparing",
+   "time": "any",
+   "description": "short round old man in an apron (4C1 cast: for a sequel only)",
+   "tags": [
+    "person",
+    "man",
+    "old",
+    "shop"
+   ],
+   "files": [
+    "writer-old.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-riverside/other-old",
+   "set": "W-riverside",
+   "kind": "character",
+   "reuse": "sparing",
+   "time": "any",
+   "description": "tall old man with a walking stick (4C1 cast: for a sequel only)",
+   "tags": [
+    "person",
+    "man",
+    "old"
+   ],
+   "files": [
+    "other-old.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-inkred/writer-young",
+   "set": "W-inkred",
+   "kind": "character",
+   "reuse": "sparing",
+   "time": "any",
+   "description": "the short round man at 25, on plain paper (4C1 cast: for a sequel only)",
+   "tags": [
+    "person",
+    "man",
+    "young"
+   ],
+   "files": [
+    "writer-young.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-inkred/other-young",
+   "set": "W-inkred",
+   "kind": "character",
+   "reuse": "sparing",
+   "time": "any",
+   "description": "the tall lean man at 25, on plain paper (4C1 cast: for a sequel only)",
+   "tags": [
+    "person",
+    "man",
+    "young"
+   ],
+   "files": [
+    "other-young.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-riverside/sweet-wrapper",
+   "set": "W-riverside",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "opened red sweet wrapper, made in code (use small and still)",
+   "tags": [
+    "sweet",
+    "wrapper"
+   ],
+   "files": [
+    "sweet-wrapper.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-riverside/wash-basket",
+   "set": "W-riverside",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "pen and wash basket from above, drawn in code",
+   "tags": [
+    "basket"
+   ],
+   "files": [
+    "wash-basket.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-riverside/wash-sweet",
+   "set": "W-riverside",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "red twisted sweet cut from a painted page, softer than red-sweet",
+   "tags": [
+    "sweet",
+    "shop"
+   ],
+   "files": [
+    "wash-sweet.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-inkred/passenger-boat",
+   "set": "W-inkred",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "small passenger boat with wake, see-through, can sail across a river",
+   "tags": [
+    "boat",
+    "river"
+   ],
+   "files": [
+    "passenger-boat.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-riverside/handmade-paper",
+   "set": "W-riverside",
+   "kind": "background",
+   "reuse": "free",
+   "time": "any",
+   "description": "torn handmade paper lying on wood, drawn in code",
+   "tags": [
+    "paper",
+    "wood",
+    "page"
+   ],
+   "files": [
+    "handmade-paper.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-riverside/lettering-end-th",
+   "set": "W-riverside",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "brush \u201cThe End\u201d in Thai: the ink, and a map of when the brush reaches each dot (see 4C1 writeTitle)",
+   "tags": [
+    "lettering",
+    "end",
+    "ending"
+   ],
+   "files": [
+    "lettering-end-th-ink.webp",
+    "lettering-end-th-time.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-riverside/lettering-end",
+   "set": "W-riverside",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "brush \u201cThe End\u201d in English: the ink, and a map of when the brush reaches each dot (see 4C1 writeTitle)",
+   "tags": [
+    "lettering",
+    "end",
+    "ending"
+   ],
+   "files": [
+    "lettering-end-ink.webp",
+    "lettering-end-time.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
   }
  ]
 }

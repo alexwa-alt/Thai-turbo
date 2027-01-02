@@ -18,7 +18,7 @@ A skill is a set of saved instructions that Claude follows for one kind of job. 
 
 ## Make a new storybook
 
-For paper theatre, read [docs/stories/paper-theatre-guide.md](paper-theatre-guide.md) as well. Every tale: start with "How to make an effective tale" in [lessons.md](#lessons-from-building-tales).
+For paper theatre, read [docs/stories/paper-theatre-guide.md](paper-theatre-guide.md) as well, and for watercolour or ink wash [watercolour-ink-guide.md](watercolour-ink-guide.md). Every tale: start with "How to make an effective tale" in [lessons.md](#lessons-from-building-tales).
 
 The standard to match is story 1A2, "Little buffalo looks for Mum" (`trials/storybook/play.html`), which the owner called perfect. Match its **quality**, not its look: every story should feel like its own book.
 
@@ -53,9 +53,9 @@ Each stage ends with the owner's yes before the next starts. Small, visible step
 
 1. **Ask.** Which story (or propose one from the register), and anything the brief leaves open: page count, sound, anything special. Ask which phone and app it will be read in.
 2. **Design.** Propose, in a short table: the look as feature codes (`W -W6 TK2`), a palette, the signature transition, how pages and characters arrive, and one device that belongs to this story's plot. Run `python3 story-assets/assets.py find <family>` and say which library pictures could be reused. Include a short storyboard of the opening and ending. Check each against the register: the look differs from every story sharing its family (W, M, P, N, T) in at least the sub-style, palette and composition; the signature transition and arrival are new. Say what you are borrowing and from where, and open the reference pictures before claiming a likeness.
-3. **Words.** Page by page: romanised Thai (SPELLING in `game/words.js`), Thai script, English, who says it (one speaker a line; the narrator is blank), and what the picture shows. Write to [the level](#language-for-the-level) from the first draft, never simplify afterwards, and send the warm-up words and the level check with the lines. Check each speaker’s gender and particles. Flag every line as unchecked until a Thai speaker has read it.
-4. **Anchors.** Generate only the main characters (each needs a clear face, for the portrait beside its lines) and one full scene, with the models in [pictures.md](#which-model). Offer two options if the style is unproven. Once approved, do not restyle it.
-5. **Cost.** Order through the Batch API ([pictures.md](#order-through-the-batch-api-the-default)) and quote batch prices. List every picture. **Search the library first** (`assets.py find <family> <word> --sheet …`), compare candidates side by side with the approved anchor, and never cross families. Mark reused and new, and give a price for the new ones before generating. Retries under [pictures.md](#when-a-picture-underwhelms) are already approved: allow about a quarter extra for them.
+3. **Words.** First agree the [before ordering list](watercolour-ink-guide.md#before-ordering) (people, places, objects, clues, moving things, time of day on each page); it applies to every look. Page by page: romanised Thai (SPELLING in `game/words.js`), Thai script, English, who says it (one speaker a line; the narrator is blank), and what the picture shows. Write to [the level](#language-for-the-level) from the first draft, never simplify afterwards, and send the warm-up words and the level check with the lines. Check each speaker’s gender and particles. Flag every line as unchecked until a Thai speaker has read it.
+4. **Anchors.** Generate only the main characters (each needs a clear face, for the portrait beside its lines) and then, with them attached, one full scene, with the models in [pictures.md](#which-model). Offer two options if the style is unproven. Once approved, do not restyle it.
+5. **Cost.** Order through the Batch API ([pictures.md](#order-through-the-batch-api-the-default)) and quote batch prices. List every picture. **Search the library first** (`assets.py find <family> <word> --sheet …`), compare candidates side by side with the approved anchor, and never cross families. Mark reused and new, and give a price for the new ones before generating. **Ask before spending:** every paid request needs the owner’s yes first, retries included ([pictures.md](#when-a-picture-underwhelms)). Quote about a quarter extra for retries so one yes can cover them.
 6. **One page.** Build page 1 with its arrival, idle movement and signature transition, to the standard in wonder.md. Publish it. Tune until the owner is happy: this is the standard for the rest.
 7. **The book.** Generate the rest, check each on a contact sheet, build all pages and transitions.
 8. **Check.** Screenshot every page, line and the middle of every transition, at 844×390 **and** at the reader’s own screen shape (inside the Claude iPhone app, 734×315), and with an upright phone, and the last page with the card that ends the story (see The ending). Look at them all.
@@ -63,6 +63,10 @@ Each stage ends with the owner's yes before the next starts. Small, visible step
 10. **Record.** Add new reusable pictures to the library (`assets.py add`), note reuses (`assets.py used`), run `assets.py check`. Update `docs/stories/story-register.md`, add to lessons.md whatever surprised you, run `python3 tools/export-skill.py` (it remakes the readable copy of this skill in `docs/`), commit and push.
 
 If stories ever change what the game itself teaches, update `docs/learning/grammar-checklist.md` (see CLAUDE.md).
+
+### A standalone tale first
+
+The owner iterates a tale as its own one-file artifact, not inside the game, because it is much faster to rebuild (`trials/storybook/4C1/` is the latest example). It goes into the game once they are happy. Say “created” or “updated the artifact”, never “published”, and leave the live game alone.
 
 ### Language for the level
 
@@ -138,6 +142,38 @@ From 1A2 and 2B2.
 | Movement that a desktop browser drew well failed on iPhone | Draw clipped or folding things on a canvas; ask the owner to try animations early |
 
 ### From 4C1 (watercolour and ink, ordered by batch)
+
+The pictures, prompt by prompt: [watercolour-ink-guide.md](watercolour-ink-guide.md).
+
+#### Went well
+
+- The owner called the story and art great on the first full build. Anchors, then pages 1 to 3 as a demo, then the rest.
+- Iterating the tale as a standalone artifact, one piece of feedback at a time.
+- Building with stand-ins drawn in code while a batch job ran (`placeholders()` in `4C1/build.py`).
+- A small separate demo artifact of numbered effects (W1, W3…) to choose from before any went in the book; a document of ideas with codes, struck through as they were used.
+- Giving an honest view of the owner’s ideas (what improves, what costs) before building. They asked for it and used it.
+- A mystery told with one object (a red sweet, the only colour in the past).
+
+#### Went poorly
+
+- **Money spent before asking.** Ask before every paid request, retries included.
+- Plot holes found late: how she identifies the old man, why he never asked about the tin, why nothing happens at the old pier, a line that made a side character sound like one of the lovers. Before ordering art, read the story as a stranger and ask of each page “how does she know that?” and “why would they say that?”.
+- Rare words in a level 4 story, replaced after it was written.
+- The narrator’s lines did not show she was the one speaking until her face was put on them.
+- A clumsy line stating the twist (“I’ve only just learned it’s two men”). The pictures had already shown it.
+- Word boxes that overlapped each other and hid some.
+- Effects that looked like faults: a freeze, a flood to white before a picture, sweets fading where everything else washed, a letter that grew sideways.
+- A last page that appeared before the one before had gone, on a slow transition.
+- Wide lines of cut-out art that looked too thin or too photographic beside the paintings.
+
+#### Tips
+
+- One change, one screenshot of the moment itself (set the time with `window.seek`), then send. Check the script parses first (`node --check`): one duplicated name blanks the page.
+- Audit gender words (ผม, ครับ, ค่ะ, คะ, ฉัน) across the whole story before calling it done.
+- When the owner asks “can you check X”, look first and say what you see before changing it.
+- Brush lettering that writes itself needs pen paths traced over the finished art (`cut_title.py`). A wipe across the word did not look like writing.
+
+#### Earlier notes
 
 - Attach a picture of every recurring **place** as well as every person. Two ferry scenes ordered without one came back as a different boat.
 - An ink "memory" version of a finished watercolour, made by editing it, lines up with the original, so one can bloom over the other.
@@ -288,11 +324,11 @@ A **prop sheet** is one picture holding eight separate items, two rows of four, 
 
 ### When a picture underwhelms
 
-The owner has given standing permission for this (1 January 2027): no need to ask before a retry.
+**Ask the owner before spending money**, retries included (2 January 2027; this replaces the standing permission to retry of 1 January). Say which piece, what was wrong, what the new prompt changes and what it costs. One yes may cover a stated number of attempts.
 
 1. **Redo only the piece that falls short**, never the whole set. From a prop sheet, remake just that item on its own.
 2. **Refine the prompt on every attempt.** Say what was wrong with the last picture and change the wording or the reference to fix it (see the prompt rules below). Never resend the same prompt unchanged.
-3. Stay on the cheap model for up to **three attempts** in all.
+3. Stay on the cheap model for up to **three attempts** in all, within what the owner has agreed.
 4. **Last resort:** if the cheap model still consistently underwhelms on that piece, make it with `gemini-3-pro-image`, starting from the best refined prompt. Keep refining if that needs another go.
 
 Tell the owner in the delivery which pieces were retried, how many times, and which needed the expensive model. Put what fixed a prompt in [lessons.md](#lessons-from-building-tales).
@@ -322,12 +358,19 @@ Gemini returns flat pictures, never layers.
 
 - Attach a **crop of the character alone** as reference, and say: "a completely NEW picture; the attached image is only a style and character reference". Attaching a whole scene leaves bits of it behind.
 - State identity colours and age in words, and what they must not be ("slate grey-violet, NOT beige; a very young calf").
-- Attach no reference at all for simple objects (the mud pool only worked this way).
+- Attach no reference at all for a shapeless simple thing (the mud pool only worked this way). A prop that must look painted like the pages needs a finished page attached: 4C1’s sweet and basket, ordered without one, came back glossy.
+- Attach the approved picture of every recurring person, place and object on the page, and say its shape.
+- Say who looks at whom, for every person in the scene.
+- Give every scene its time of day.
+- Order anything that will move on its own, and its background without it.
+- Order scenes only after the characters are approved, with them attached.
 - To make something smaller or move it, do it in code. Asking Gemini to shrink or shift an object was ignored.
 - Check which way each character faces; direction requests are often ignored. Flip in code.
 - Do not ask for a transparency checkerboard.
 
 ### After generating
+
+Check each picture against the list of people, places and objects: face, hair, clothes, the place, the shape of each object, where everyone is looking. Looking for a nice picture misses these.
 
 Look at every picture on one contact sheet before cutting, then the cut-outs on a dark ground. Faults to fix in code rather than pay to redo: leftovers at an edge (crop), a straight cut side or foot (fade it out), a stray strip (crop), brown or clashing grass (recolour).
 

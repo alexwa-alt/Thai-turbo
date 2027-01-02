@@ -4,7 +4,7 @@ Pictures that other stories may reuse. One folder per **style set** (pictures th
 
 All five are approved art styles. What each looks like is set out in the [story style guide](../docs/stories/story-style-guide.md#the-five-story-looks). P and T are both puppets but separate families: shadow puppets are black cut-outs on a lit screen, and paper theatre is painted card pieces pinned together. The T set is `T-papercard`, made for 2B2. Its `_sheets/` folder keeps the source pictures, which `assets.py` leaves alone.
 
-`W-riverside` (present day) and `W-inkred` (memories) were made for 4C1. The owner agreed both looks before the pictures were made, but has not yet judged the finished book. Their `_sheets/` folders keep every 4C1 source picture, leads included.
+`W-riverside` (present day) and `W-inkred` (memories) were made for 4C1. The owner agreed both looks before the pictures were made and liked the finished book. Their `_sheets/` folders keep every 4C1 source picture, leads included. Besides the painted places and props they hold pieces made in code (`sweet-wrapper`, `wash-basket`, `handmade-paper`), pieces cut from finished pages (`wash-sweet`, `passenger-boat`) and “The End” in brush lettering, Thai and English, with the order the brush writes it. Pages painted as one flat picture are left out, so two stories don’t share a recognisable scene.
 
 ## Rules
 
@@ -14,7 +14,7 @@ All five are approved art styles. What each looks like is set out in the [story 
    - `free`: plants, objects, buildings. Use wherever they fit.
    - `extra`: animals. A background or minor part only, never another story's lead.
    - `sparing`: backgrounds. Readers recognise them; prefer a new one, or reuse for a deliberate link between stories.
-4. Lead characters are not normally kept here (1A2's calf and Mum stay with their story). The exception is 2B2: the owner asked for every paid picture to be kept, so Mekhala and Ramasun are in `T-papercard`, marked `sparing`, for a sequel only.
+4. Lead characters are not normally kept here (1A2's calf and Mum stay with their story). The exception is 2B2: the owner asked for every paid picture to be kept, so Mekhala and Ramasun are in `T-papercard`, marked `sparing`, for a sequel only. The 4C1 cast is kept the same way in `W-riverside` and `W-inkred`.
 5. **Tell the owner about every reuse**, shown beside the new story's anchor, and wait for their yes. See the skill's "Always declare reuse".
 6. A story copies what it uses into its own folder, so changing the library never changes a finished book.
 

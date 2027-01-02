@@ -29,12 +29,13 @@ What each finished story used, so the next one can be different. Update it when 
 - **Sound:** thunder and rain made in code, with a mute button.
 - **Files:** in the app, `src/tales/2b2/` and `data/tales.js` (see `storybook-in-the-app.md`); first built in `trials/storybook/2B2/`; pictures in `story-assets/T-papercard/`; how to work with it in `paper-theatre-guide.md`.
 
-### 4C1 · Love letters on the ferry · built as a trial, awaiting the owner's view; Thai unchecked
+### 4C1 · Love letters on the ferry · approved as a standalone tale, to be put into the game; Thai unchecked
 
 - **Look:** W family. Present day in thin watercolour (`W1 W2 W5 W13 TK1 TK2`); memories in ink wash with one vermilion (`W2 W9 W10`).
 - **Palette:** pale cobalt and pink skies, brown timber, sage blouse; black ink and one red sweet wrapper.
 - **Composition:** wide (21:9) paintings with a slow camera; words bottom left.
 - **Signature transition:** the page folds into a letter, turns over and the memory draws itself (first letter); later memories draw in without the fold.
+- **Opening and ending:** a sealed envelope turns over, opens and the letter inside becomes page one; at the end the sweets are unwrapped for words on ferry tickets, the two men surface in ink, a camera flash holds the moment and it goes back into the envelope, which is written “The End”.
 - **Arrival:** a wash of the next painting spreads over the last; ink pages draw their lines, then wash.
 - **Plot devices:** the red sweet wrapper, the only colour in the past; colour spreading from it on the last page.
 - **Small movement:** glints on water, dust in light, lamp glow, blinks made by editing, boat lamps leaving.
@@ -98,7 +99,7 @@ Family: W watercolour, M temple mural, P shadow puppet, N living nature (from th
 | 4A3 | The young naga goes to town | N | CS, LS, CL, HM |  |
 | 4B1 | Mae Nak Phra Khanong | P | LR |  |
 | 4B3 | Sri Thanonchai takes you at your word | M | OK, TM |  |
-| 4C1 | Love letters on the ferry | W | TK, MS | trial built |
+| 4C1 | Love letters on the ferry | W | TK, MS | built standalone |
 | 4C3 | Meeting the parents | W | ER, DD |  |
 | 5A1 | The story that would not stay still | P | LR |  |
 | 5A3 | The strangest animal in Himmaphan | M | MB, EE |  |
