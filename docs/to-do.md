@@ -176,7 +176,6 @@ You haven’t said yes or no to these.
 |---|---|---|---|
 | More wonder in the Mekhala and Ramasun tale | Small finds on tapping, birds and fish between scenes, and a child who covers their ears. The fuller list is in a private page from the chat that built the tale | Medium to large | High |
 | More wonder and livelier dialogue boxes in the ferry story | Boxes made of the story’s own paper things, and small effects page by page. The recommended ideas are built into the trial book. The rest of the numbered list, in a private page from the chat that built the tale, is only suggested | Medium to large | High |
-| “Not checked yet” for beginners | At the two easiest levels, the mark is hidden on the game’s own Thai. Beginners are told once that it’s a draft. This would show it beside each line | Tiny | Low |
 | “Make this easier” | Paste in a Thai message and get a simpler version. It needs a warning about private messages | Large | Medium |
 | Your own situation, part two | Adds surprises, a “Take it with you” list of your best lines, and a “How did it go?” question afterwards | Medium | Medium |
 | Your things in the big picture of the building | What you’ve bought shows in the cutaway view, in your colours | Medium | Medium |
@@ -189,6 +188,8 @@ You haven’t said yes or no to these.
 | A tested way to undo a bad update | Writes down how to put the previous live version back, and tries it once before it’s needed | Small | Medium |
 | Protect the main copy of the code | Sets GitHub to refuse overwriting or deleting `main`. A settings change that only you can make | Tiny | Medium |
 | Bigger text | A setting for larger text, as most sizes are fixed and can be hard to read on a phone | Medium | Medium |
+
+Decided against: showing “Not checked yet” beside each of the game’s own lines for beginners (2 January 2027). It isn’t worth the clutter.
 
 ## For version 2, and the phone app
 
