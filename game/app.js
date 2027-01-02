@@ -3547,7 +3547,7 @@ const gqShape=s=>{const x=s.shape&&s.how!=='free'&&gqOf(gram.id).shape[s.shape];
 const gqHead=s=>gram.check?`<p class="gq-part">Question ${gram.i+1} of ${gqSteps().length}</p>`:`<div class="gq-top"><ol class="gq-dots" aria-hidden="true">${GQPARTS.slice(1).map((_,i)=>`<li class="${i+1<gram.top?'did':i+1===gram.top?'now':''}"></li>`).join('')}</ol><p class="gq-part">Part ${gram.top} of 6: <b>${GQPARTS[gram.top]}</b></p></div>`;
 
 /* the first page: what it teaches comes before any story */
-function gqOpen(id){const q=gqOf(id),k=gqKept(id),part=k.i&&q.steps[k.i];gram=null;sheet('gq',q.title,`${gqPic({pic:q.steps[0].pic,fig:q.steps[0].fig})}<p class="kicker">Grammar Quest</p><h3 class="gq-sub">${esc(q.sub)}</h3><p class="lead">After this you can ${esc(q.can)}.</p>${q.why?`<p class="gq-why">${esc(q.why)}</p>`:''}<p>${esc(q.story)}</p>
+function gqOpen(id){const q=gqOf(id),k=gqKept(id),part=k.i&&q.steps[k.i];gram=null;sheet('gq',q.title,`${gqPic({pic:q.steps[0].pic,fig:q.steps[0].fig})}<p class="kicker">Grammar Quest</p><h3 class="gq-sub">${esc(q.sub)}</h3><p class="lead"><b>Your goal:</b> ${esc(q.can)}.</p>${q.why?`<p class="gq-why">${esc(q.why)}</p>`:''}<p>${esc(q.story)}</p>
  ${part?`<button class="go" data-act="gq-go">Carry on with part ${gqTop(q,k.i)}: ${GQPARTS[gqTop(q,k.i)]}</button><button class="soft wide" data-act="gq-new">Start again</button>`:`<button class="go" data-act="gq-new">${k.times?'Play it again':'Start'}</button><p class="hint">About ten minutes. You can stop and pick it up later.</p>${gets('check')?'<button class="soft wide" data-act="gq-check">I may know this. Ask me three quick questions</button>':''}`}`);gqId=id;sprites(2).catch(()=>{})}
 let gqId='';
 // A second look at how it's built comes in the middle of building, so the part shown never goes back
@@ -3854,8 +3854,8 @@ let lp=null; // {id, part, lv: 1 to 3, l: the turns, i, at: ask or shown, art, s
 const loopOf=id=>self.MORE?.loops?.[id], loopHas=(id,part)=>!!keep('loop.'+id)[part], loopLv=()=>Math.min(3,playLevel()), loopLine=l=>/ค่ะ|คะ|จ๊ะ|จ้ะ/.test(l.th)?l:asHer(l);
 const LOOPPARTS=['words','join','twist'], LOOPSAID=['Find out what’s wrong, and learn the words for it','Put the words to use','Use them somewhere new'];
 STEPS.loop={text:s=>(self.MORE?loopOf(s.id).say:LOOPSAID)[LOOPPARTS.indexOf(s.part)],done:s=>loopHas(s.id,s.part),go:s=>loopOpen(s.id,s.part)};stepVerb.loop='Carry on';
-// What a lesson is for: L.can finishes "After this you can …", and L.why says why it matters now. Both are shown before anything is taught, and can comes back at the end (loopProof)
-const loopCan=(L,h='After this you can')=>L.can?`<div class="lp-can"><p><b>${h}</b> ${esc(L.can)}</p>${L.why&&h==='After this you can'?`<p class="lp-why">${esc(L.why)}</p>`:''}</div>`:'';
+// What a lesson is for: L.can finishes "Your goal: …", and L.why says why it matters now. Both are shown before anything is taught, and can comes back at the end (loopProof)
+const loopCan=(L,h='Your goal:')=>L.can?`<div class="lp-can"><p><b>${h}</b> ${esc(L.can)}</p>${L.why&&h==='Your goal:'?`<p class="lp-why">${esc(L.why)}</p>`:''}</div>`:'';
 // How it ends: what you can do now, and the lines you answered with in the last part. A lesson whose last part has nothing to say falls back on its reply
 const loopProof=(L,said,lv)=>{const l=(said?.length?said:[L.reply?.[Math.min(lv,2)-1]?.l].filter(Boolean).map(x=>loopLine(x))).slice(0,2);return `${loopCan(L,'You can now')}${l.length?`<p class="lp-saidh">${said?.length?'You answered, by yourself:':'You have the words for it:'}</p><div class="card lp-said">${l.map(x=>`<div class="lp-tip">${spk(x.th)}<b>${esc(x.rom)}</b><span>${esc(x.en)}</span></div>`).join('')}</div>`:''}`};
 const loopTalked=id=>chatsHad(S.talks[id])>0; // skipping it isn’t having had it
