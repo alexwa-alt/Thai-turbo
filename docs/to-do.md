@@ -207,6 +207,7 @@ Suggested in a chat about the phone app, and not agreed unless it says so.
 
 ## Small loose ends
 
+- `Low` **Keep the game’s file count down** (suggested, not agreed): the game is 443 files, and one unconfirmed report says an artifact holds at most 511. Pack each new story’s pictures into a few files, and the small place pictures (`game/art/t-*`) into a few sheets or data files. Check the real limit first.
 - `High` **Real voices:** the game can record and use them, but there are no recordings yet. It needs three to five Thai speakers, about 30 lines each. Recordings stay out of this public repository.
 - `High` **The trial lesson’s computer voice:** its tones are often wrong. The [feature handover](handovers/handover-features.md) compares replacements.
 - `Medium` **Faces that react:** 23 people have them. Everyone else keeps one expression.
