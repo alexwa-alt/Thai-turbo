@@ -50,7 +50,7 @@ Think about how often a player meets each word again after the first time. The w
 
 Agreed on 2 January 2027, from Apple’s and Google’s accessibility guidance.
 
-- `Medium` **A text size setting:** makes the game’s text up to twice as big. The iPhone’s own text size setting has no effect on it now. Test thoroughly, with before and after screenshots to review.
+- `Low` **Follow the iPhone’s own text size:** start the Text size setting from the phone’s, so nobody has to set it twice. Only suggested.
 - `Medium` **Bigger tap areas for words:** tappable words are about 40 pixels tall. Make them at least 48. Test thoroughly, with before and after screenshots to review.
 - `Low` **A name for each speaker button:** a screen reader should say which word or line each one plays, not just “Play the Thai audio”.
 
@@ -182,7 +182,6 @@ You haven’t said yes or no to these.
 | Story feedback that listens to your voice | Would judge accent and tones, which today’s feedback can’t, because it only reads a transcript. Needs an AI service that accepts sound. Text feedback was chosen for now | Large | High |
 | A tested way to undo a bad update | Writes down how to put the previous live version back, and tries it once before it’s needed | Small | Medium |
 | Protect the main copy of the code | Sets GitHub to refuse overwriting or deleting `main`. A settings change that only you can make | Tiny | Medium |
-| Bigger text | A setting for larger text, as most sizes are fixed and can be hard to read on a phone | Medium | Medium |
 
 ## For version 2, and the phone app
 
