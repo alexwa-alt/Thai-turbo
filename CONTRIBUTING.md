@@ -15,6 +15,15 @@ Read this before writing anything. The player is an adult in Bangkok whose spoke
 
 Run `./build.sh` after every change. Never edit `game/app.js`, `game/style.css` or `game/more.js` by hand. **Do not commit these three built files from a branch**; the main session rebuilds them when it combines work.
 
+## The version number
+
+The foot of the Menu, and every fault report from Something’s wrong, shows a version such as `2027-01-02 · a262`. Nobody edits it: `build.sh` writes it into `game/app.js` each time it runs.
+
+- The four characters come from the code and words the game loads, so any change to those gives a new one. The date (Bangkok) moves only when they do.
+- It changes only when `build.sh` is run. After editing a file in `game/` by hand, run it too.
+- Changing pictures or sounds alone doesn’t change it.
+- If two branches clash on the `BUILT` line in `game/app.js`, take either and run `build.sh`.
+
 ## An activity
 
 `src/06a-features.js` explains `feature({...})`. `src/06b-drill.js` is a ready-made run of tap-the-answer questions: use it unless you have a good reason not to. `src/20-progress-check.js` is a complete small example. Useful helpers: `esc()` (escape all text), `sheet(name,title,html)`, `spk(thai,big)` (speaker button), `say(thai)`, `tapLine({th,rom,en})` (a romanised line whose words can be tapped), `hy(word)`, `BY[id]`/`word(id)`, `known(id)`, `knows(symbol)`, `readable(word)`, `shuffle`, `others(pool,f,right,n)` (wrong answers), `placeAt(id)`, `PLACES`, `PEOPLE`, `FACE(personId)` (portrait), `keep(key)`/`setKeep(key,obj)` (your own saved facts), `unsure({th,rom,en})` (the "Not checked yet" mark), `gets(name)` (what this speaking level gets, from the table in `src/05b-levels.js`: never check the level itself), `me()` (how the player speaks), `asShe(th,rom)` (turns a phǒm/khráb line into the chǎn/khâ version: use it for every line the player would say, when `S.set.me==='f'`).
