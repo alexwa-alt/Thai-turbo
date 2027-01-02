@@ -43,7 +43,7 @@ function paintLive(el,p,night){document.documentElement.classList.toggle('alive'
 async function showHero(el,p,night,key){if(AREAS[p])return self.showArea(el,p,night,key);const hero=el.parentNode,poster=hero.querySelector('.poster');
  const olds=()=>[...hero.querySelectorAll('.live.old')],clear=()=>olds().forEach(o=>o.remove());let wash=false;
  if(el.dataset.shown===p&&!still()){const nu=document.createElement('div');nu.className='live wait over';nu.dataset.key=key;el.classList.add('old');el.dataset.key='';el.before(nu);el=nu;wash=true}else if(olds().some(o=>o.dataset.shown===p)&&!still())wash=true;else clear();
- const still1=`art/t-${p}-${lookFor(night)}.webp`,mine=()=>el.dataset.key===key;
+ const still1=thumbSrc(p,lookFor(night)),mine=()=>el.dataset.key===key;
  el.classList.remove('washin','drawn');el.classList.add('wait');el.innerHTML='';delete el.dataset.shown;if(!wash&&poster.getAttribute('src')!==still1)poster.src=still1;
  grab(still1,1).then(()=>{if(mine()&&!wash&&poster.complete&&!poster.naturalWidth)reload(poster,'src')}).catch(()=>{});
  try{const html=liveHTML(p,night);await Promise.all([...new Set([...html.matchAll(/src="(art\/[^"]+)"/g)].map(m=>m[1]))].map(u=>grab(u,1)));if(!mine())return;

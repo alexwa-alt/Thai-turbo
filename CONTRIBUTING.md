@@ -11,6 +11,7 @@ Read this before writing anything. The player is an adult in Bangkok whose spoke
 | `src/NN-name.js` | Behaviour. All pieces share one scope and are joined in number order. New activities use 20 to 89. | `game/app.js` |
 | `css/NN-name.css` | Styling, one file per activity | `game/style.css` |
 | `data/name.js` | Content for extra activities: `MORE.name=…`. No behaviour | `game/more.js`, fetched after the home screen is up |
+| `art/thumbs/t-place-look.webp` | The small pictures of places (`art/thumbs.py` makes them). Most are packed a few to a file by `tools/thumb-packs.js`, to keep the game under 512 files. Show one with `thumbOf(id)` | `game/art/th-*.js` and `game/art/t-*.webp` |
 | `game/words.js`, `game/common.js`, `game/trip.js` and other files in `game/` | Content needed from the start | loaded as they are |
 
 Run `./build.sh` after every change. Never edit `game/app.js`, `game/style.css` or `game/more.js` by hand. **Do not commit these three built files from a branch**; the main session rebuilds them when it combines work.

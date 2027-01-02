@@ -1,0 +1,2 @@
+// MADE BY tools/thumb-packs.js: change it there. Which file each place's small pictures are in
+const TH_GROUP={"bank":"town","bts":"town","cafeopen":"town","clinic":"town","family":"town","gym":"town","hospital":"town","immig":"town","mall":"town","massage":"town","newcafe":"town","pharm":"town","salon":"town","super":"town","taxi":"town","hbath":"home","hbed":"home","hdoor":"home","hkitchen":"home","hlaundry":"home","hliving":"home","farm":"out","garage":"out","guest":"out","kitchen":"out","market":"out","roadside":"out","temple":"out","vans":"out"};
