@@ -156,6 +156,13 @@ The [grammar checklist](learning/grammar-checklist.md) is a separate list, and i
   - *koei* as “used to”
   - *yang … yùu* (“still”)
 
+## To review later, as their own steps
+
+Raised on 2 January 2027 from the accessibility guidance. Each needs a thorough review, with a lot of your time, before anything is built.
+
+- `High` **One clear next step on Today:** show one main thing to do, with the rest folded away. With 10 symbols and no words met, the page is about three phone screens long.
+- `High` **Section ribbon at the bottom on phones:** Today, Learn, Explore and the rest would sit within reach of a thumb, as Apple places tab bars. Anything at the bottom of the screen has to allow for Apple’s system swipe up to go home, so that the two don’t clash.
+
 ## Suggested, but never decided
 
 You haven’t said yes or no to these.
