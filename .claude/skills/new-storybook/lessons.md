@@ -8,7 +8,7 @@ From 1A2 and 2B2.
 
 1. Ask all open questions before any work, numbered, with a suggestion for each, so one reply settles them.
 2. Approve in small steps on one link: anchors, one moving character, one page, then the book.
-3. Before building, agree the **screen** (which phone and app), the **level**, and a short storyboard of the **opening and ending**.
+3. Before building, agree the **screen** (which phone and app), the **level**, and a short storyboard of the **opening and ending**. Write every line, narration included, to [that level](SKILL.md#language-for-the-level) from the first draft, with 5 to 10 warm-up words for what the reader won’t know.
 4. Make the story clear without pictures moving: introduce each character, say what happens and whether it worked, and say why it ends that way.
 5. Give each story one or two moments of wonder that come from its plot and its material. Use sound and effects where the story asks, not everywhere.
 6. Use code for movement and light, and generated pictures for art. Keep the source pictures in the repository.
