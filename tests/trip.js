@@ -25,15 +25,20 @@ const solve=async p=>{for(let i=0;i<260;i++){const r=await p.evaluate(()=>{const
   for(const s of ['job-next','write-show','meet-next','next','spot-next','trace','reveal-say'])if(c(`#body [data-act=${s}]`))return '';
   if(c('#body [data-act=grade][data-r="3"]')||c('#body [data-act=pick][data-ok="1"]')||c('#body [data-act=fault-pick][data-ok="1"]'))return '';return 'stop'});if(r)return r;await p.waitForTimeout(12)}return 'went on for ever'};
 
+// A part of a lesson, to its end, saying yes to everything and choosing the right answers
+const {right}=require('./hands.js'),lesson=async g=>{if(await g.p.locator('#body [data-act=loop-go]').count())await g.act('loop-go');for(let i=0;i<120&&await g.ev(()=>screen==='loop');i++){await g.p.waitForTimeout(310);if(await g.ev(()=>loopNow().k==='hand'&&lp.at==='ask')){await right(g);continue}
+  const r=await g.ev(()=>{const B=(a,x='')=>{const b=[...document.querySelectorAll(`#sheet [data-act="${a}"]${x}`)].find(b=>!b.disabled);b?.dispatchEvent(new MouseEvent('click',{bubbles:true}));return b},b=loopNow();return !!(B('loop-next')||B('loop-said')||B('loop-do')||B('loop-open')||B('loop-had','[data-v="1"]')||B('loop-pick','[data-ok="1"]')||b.tap&&B('loop-tap',`[data-id="${b.tap}"]`))});if(!r)return 'stuck at '+await g.ev(()=>loopNow().k)}return await g.ev(()=>screen==='loop')?'went on for ever':''};
+
 run(async({open,ok})=>{const eps=17,party={e:eps,s:-1,n:0,alt:null,k:[],t:5};
  const g=await open({phone,reply,state:seed({st:{party},words:['suea','kwaai'],days:{'2026-12-01':{'hliving.hunt':1,'mall.hunt':1,'clinic.hunt':1,'hbed.where':1}},talks:{p_toast:{n:1,t:5}}})}),{p}=g,shot=(n,x=g)=>x.shot('trip-'+(phone?'m-':'')+n);
  const card=()=>p.innerText('#story');p.setDefaultTimeout(12000);p.setDefaultNavigationTimeout(30000);
  ok('offered once the housewarming is over',/Dtây has a week off/.test(await card())&&/A new story/i.test(await card()));await p.waitForTimeout(800);await shot('offer');
  let last='',talks=[],wide=0;const NAMES={},steps=new Set();
- for(let i=0;i<90;i++){const s=(await g.st()).st.trip;if(s?.e>=9)break;const key=JSON.stringify(s);if(key===last){ok('moves on',0,key+await card());break}last=key;
+ for(let i=0;i<150;i++){const s=(await g.st()).st.trip;if(s?.e>=9)break;const key=JSON.stringify(s);if(key===last){ok('moves on',0,key+await card());break}last=key;
   wide+=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth);await p.click('#story [data-act=story]');await p.waitForTimeout(60);
   if(await p.locator('#body [data-act=story-start]').count()){const t=await g.text(),e=(await g.st()).st.trip.e;NAMES[e]=await p.innerText('#st');if(!e||e===3||e===6)await shot('intro'+e);if(e===1)ok('old activities have to be done again',!await p.locator('#body .steps .did').count(),t.slice(0,80));await g.act('story-start');await p.waitForTimeout(60)}
   else if(await p.locator('#body [data-act=story-end]').count()){const e=s.e;if(e===0)ok('nobody is invited to a party that is over',!/party/.test(await g.text()));await shot('end'+e);await g.act('story-end',':not([data-stop])');await p.waitForTimeout(60);if(e===8)break;await p.click('.top [data-act=close]');continue}
+  if(await g.ev(()=>taleStep()?.t==='loop')){steps.add('Lesson');const r=await lesson(g);if(r){ok('the lesson plays',0,r);break}await p.click('.top [data-act=close]');continue}
   if(await p.locator('#body [data-act=talk-now]').count()){await g.act('talk-now');await p.waitForTimeout(40)}
   if(await p.locator('#line').count()){const n=await p.innerText('#st');talks.push(n);if(talks.length===3||n==='Tell us everything')await shot('chat'+talks.length);await p.fill('#line','ขอโทษครับ');await g.act('send');await p.waitForTimeout(100);await g.act('debrief');await p.waitForTimeout(120);await p.click('.top [data-act=close]');continue}
   const kind=await p.evaluate(()=>document.querySelector('#sheet').open?document.querySelector('#st').textContent.replace(/ \d.*/,''):'Hunt');if(!steps.has(kind)){steps.add(kind);await p.waitForTimeout(300);await shot('step-'+kind.split(' ')[0])}

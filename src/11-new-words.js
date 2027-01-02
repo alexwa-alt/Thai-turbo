@@ -26,5 +26,5 @@ function meetCard(){const w=plainWord(meet.q[meet.i]);if(!w){const all=meet.q,so
  const near=linksOf(w.id).filter(g=>g.m.some(x=>x.id!==w.id&&known(x.id)));
  sheet('meet',`${meet.easy?'Before you talk: word':'New word'} ${meet.i+1} of ${meet.q.length}`,`<div class="card">${gets('picture')?wordPic(w.id):''}<div class="rom">${w.syl?hy(w):esc(w.rom)}</div>${spk(w.th,1)}<p class="ans">${esc(w.en)}</p>${w.cl?`<p class="note">Count them with <b>${esc(w.cl)}</b></p>`:''}${w.note?`<p class="note">${esc(w.note)}</p>`:''}</div>
  ${exBox(gets('taught')?shortEx(w):w)}${near.map(g=>`<div class="near"><h3>Close to words you know</h3><p class="note">${esc(g.note)}</p>${cmpRows(g.m.filter(x=>x.id===w.id||known(x.id)),w.id)}</div>`).join('')}<button class="go" data-act="meet-next">${meet.i+1<meet.q.length?'Next word':'Try them out'}</button>${meetLinks()}`);say(w.th)}
-function meetNext(){const w=meet.q[meet.i];if(!w.extra)introduce(w,meet.p);save();meet.i++;meetCard()}
+function meetNext(){const w=meet.q[meet.i];if(w.extra)lessonCard(w);else introduce(w,meet.p);save();meet.i++;meetCard()}
 

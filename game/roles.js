@@ -28,4 +28,4 @@ hkitchen|You’re at home, about to cook dinner with your friend Bee.|Say what�
 hliving|You’re at home, and your friend Dtây has just come in.|Say thank you, tell them how long you’ve lived here, and offer them a drink.
 hbed|You’re ill in bed, and your neighbour Auntie Jíab has rung to check on you.|Say you’re not well, then say what’s wrong: a fever, a sore throat or a bad night’s sleep.
 hlaundry|You’re at home, and Auntie Dtǐm has come to do your laundry.|Say hello, point out one thing to wash, and one thing not to put in the machine.
-hdoor|You’re at home, and a delivery rider can’t find your flat.|Tell the rider which building you’re in, then the floor and the room number.`.split('\n').map(r=>{const [id,you,idea]=r.split('|');return [id,{you,idea}]}));
+hdoor|You’re at home, in building one, on the eighth floor, in room 818. A delivery rider can’t find you.|Tell the rider which building you’re in, then the floor and the room number.`.split('\n').map(r=>{const [id,you,idea]=r.split('|');return [id,{you,idea}]}));

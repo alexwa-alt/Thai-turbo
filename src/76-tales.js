@@ -59,7 +59,7 @@ function talesPage(){const head='<h2 class="pg">Tales</h2><p class="secsub">Pict
  const {shelf,books}=MORE.tales,card=row=>{const [id,,title]=row,b=books[id];return b?`<li><button data-act="tale-open" data-id="${id}"${tlHow?'':' disabled'}><span class="tale-pic"><img src="${b.art}cover.webp" width="800" height="450" alt=""></span><strong>${esc(title)}</strong>${tlTags(row)}<small>${tlStatus(id)}</small></button></li>`
   :`<li class="soon"><div><span class="tale-pic">${tlArt(id)}<em>Coming soon</em></span><strong>${esc(title)}</strong>${tlTags(row)}</div></li>`};
  const fit=shelf.filter(tlFits);
- return head+tlChooser()+tlFilters(fit.length,shelf.length)+(fit.length?'':'<p class="secsub">No story matches both. Try another choice.</p>')+SPEAKS.map((s,i)=>{const l=fit.filter(x=>x[1]===i+1);return l.length?`<h3 class="pgh">${s.n}${spLevel()===i+1?' <small class="tale-you">your level</small>':''}</h3><ul class="tales">${l.map(card).join('')}</ul>`:''}).join('')}
+ return head+childCard('tales')+tlChooser()+tlFilters(fit.length,shelf.length)+(fit.length?'':'<p class="secsub">No story matches both. Try another choice.</p>')+SPEAKS.map((s,i)=>{const l=fit.filter(x=>x[1]===i+1);return l.length?`<h3 class="pgh">${s.n}${spLevel()===i+1?' <small class="tale-you">your level</small>':''}</h3><ul class="tales">${l.map(card).join('')}</ul>`:''}).join('')}
 
 /* the last thing in every story: The End, in Thai, and the way back to the shelf. The player (src/77) says when it shows */
 const tlEndCard=l=>`<div class="tale-end" role="group" aria-label="${esc(l.en)}" hidden><p class="th" lang="th">${esc(l.th)}</p><p class="rom">${esc(l.rom)}</p><p class="en">${esc(l.en)}</p>${unsure(l)}<button class="go" data-act="tale-close">Back to Tales</button></div>`;
@@ -89,7 +89,7 @@ function tlOpen(id){const book=MORE.tales.books[id];if(!book||tl||!tlHow)return;
   if((k['at_'+id]||0)!==at||i===last&&!k['done_'+id])setKeep('tales',{['at_'+id]:at,...i===last&&{['done_'+id]:1}})});
  me.player.job.then(()=>d.querySelector('.tale-wait')?.remove()).catch(()=>{const w=d.querySelector('.tale-wait');if(w)w.innerHTML='A picture didn’t load. <button class="go" data-act="tale-again">Try again</button>'});
  d.addEventListener('close',()=>{if(tl!==me)return;tl=null;me.player.stop();d.remove();hush();tlRecStop();
-  try{window.screen.orientation?.unlock?.();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch{}render();$(`[data-act="tale-open"][data-id="${id}"]`)?.focus({preventScroll:true})})}
+  try{window.screen.orientation?.unlock?.();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch{}render();$(`[data-act="tale-open"][data-id="${id}"]`)?.focus({preventScroll:true});childHeard(id)})}
 Object.assign(EXTRA,{'tale-filter':b=>{const {f,v}=b.dataset;tlPick[f]=v;render();$(`[data-act="tale-filter"][data-f="${f}"][data-v="${v}"]`)?.focus({preventScroll:true})},
  'tale-filter-clear':()=>{tlPick.for=tlPick.topic='';render();$('[data-act="tale-filter"]')?.focus({preventScroll:true})}});
 Object.assign(EXTRA,{'tale-open':b=>tlHow==='solo'?tlWarmOffer(b.dataset.id):tlOpen(b.dataset.id),'tale-close':()=>tl?.d.close(),'tale-again':()=>{const id=tl.id;tl.d.close();setTimeout(()=>tlOpen(id),50)}});

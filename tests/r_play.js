@@ -25,7 +25,7 @@ const helpers=()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),q=s=>document.qu
   if(B('trace')||B('scene-pick','[data-ok="1"]')||B('drill-pick','[data-ok="1"]')||B('pick','[data-ok="1"]')||B('spot-pick','[data-ok="1"]')||B('fault-pick','[data-ok="1"]')||B('reveal-say')||B('grade','[data-r="3"]'))continue;
   return 'stop '+screen}return 'STUCK for ever in '+screen};
  // follows the story card to the end of story x. A conversation had before its words, as level 3 has them, counts as moving on. how: '' the shortest way, 'skip' leaves out every chapter it can, 'else' swaps every step
- const walk=async(x,how)=>{const log=[],bad=[];if(x==='family'){setKeep('inlaws.who',{name:'Bpaam',is:'f'});storyOn({dataset:{id:x}});await shut()}setS('story',x);if(S.set.storyOff)setS('storyOff',false);render();const X=STORIES.find(s=>s.id===x);let swaps=0;
+ const walk=async(x,how)=>{const log=[],bad=[];if(x==='family'){setKeep('inlaws.who',{name:'Bpaam',is:'f'});storyOn({dataset:{id:x}});await shut()}setS('story',x);if(S.set.storyOff)setS('storyOff',false);render();const X=STORIES.find(s=>s.id===x);let swaps=0,met=0;
   for(let n=0;n<220&&toDo(X);n++){const was=JSON.stringify([S.st[x],S.q]),had=Object.values(S.talks).reduce((n,t)=>n+(t.n||0),0);if(TALEBOX.hidden){bad.push('no card at '+was);break}
    if(how==='skip'&&taleP()){hit('#story [data-act=story-log]');if(B('story-skip')){log.push('skip');await w(20);continue}await shut()}
    const e0=taleP()?.e,s0=taleP()?.s;if(how==='else'&&taleStep()&&!taleP().alt){const k=1+swaps++%3;for(let i=0;i<k;i++)hit('#story [data-act=story-else]');if(!taleP().alt)hit('#story [data-act=story-else]'); // few choices here, so that went right round
@@ -34,6 +34,7 @@ const helpers=()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),q=s=>document.qu
    if(screen==='story'&&B('story-start'))r='start';
    else if(screen==='quest'&&B('quest-start'))r='start';
    else{for(const [a,pay] of [['story-end',()=>taleEp().coins],['quest-end',()=>quest().coins]]){const b=q(`#body [data-act=${a}]:not([data-stop])`);if(!b)continue;const p=pay(),c=S.earn;ACT[a](b);ACT[a](b);if(S.earn-c!==p)bad.push(`${a} paid ${S.earn-c}, not ${p}`);r='end'}}
+   if(screen==='child'){if(met++)bad.push('the child with the book asked twice');B('child-later');await shut();continue} // she asks once, between two parts, and the next part must still open after “another day”
    if(hunt||r!=='end'&&$('#sheet').open&&!/^(story|quest)$/.test(screen)){const z=await solve();log.push(z);if(/STUCK/.test(z)){bad.push(z+' at '+was);break}}
    await shut();if(S.st[x]&&JSON.stringify([S.st[x],S.q]).replace(/"t":\d+/g,'')===was.replace(/"t":\d+/g,'')&&had===Object.values(S.talks).reduce((n,t)=>n+(t.n||0),0)){bad.push('did not move on from '+was);break}}
   if(toDo(X))bad.push('not finished: '+JSON.stringify(S.st[x]));render();return {bad,n:log.length}};
@@ -53,12 +54,12 @@ const odd=async({open,ok})=>{const at=(e,s,o={})=>({party:{e,s,n:0,alt:null,k:[]
 
  g=await mk({st:at(0,2,{alt:{t:'hunt',place:'condo',n:4}})});r=await g.ev(()=>{S.talks.p_key={n:1,t:1};progress('talk','p_key');return S.st.party.s});ok('doing the first suggestion still counts after a swap',r===3,r);
 
- g=await mk({q:{q:1,s:0,n:0},words:['kai','bplaa']});r=await g.ev(()=>{S.intro={};S.cards={};const l=placeWords('farm').slice(0,2);for(const w of l)introduce(w,'farm');const n=S.q.n;for(let i=0;i<3;i++)for(const w of l)introduce(w,'farm');return [n,S.q.s,S.q.n]});ok('only new words count towards learning words',r+''==='2,0,2',r);
+ g=await mk({q:{q:1,s:0,n:0},words:['kai','bplaa']});r=await g.ev(()=>{QUESTS[1].steps=[{t:'meet',place:'farm',n:4},{t:'letter',n:1}]; /* no quest teaches words this way now, so one is made up */S.intro={};S.cards={};const l=placeWords('farm').slice(0,2);for(const w of l)introduce(w,'farm');const n=S.q.n;for(let i=0;i<3;i++)for(const w of l)introduce(w,'farm');return [n,S.q.s,S.q.n]});ok('only new words count towards learning words',r+''==='2,0,2',r);
 
  g=await mk({});r=await g.ev(async()=>{startHunt('mall',5,'visit');shopList('market');travel('market');closeSheet();await W.w(20);return [place,!!hunt]});ok('a search ends when you go somewhere else',r+''==='market,false',r);
  r=await g.ev(async()=>{startHunt('mall',5,'visit');menu();closeSheet();await W.w(20);return !!hunt&&hunt.p===place});ok('and carries on after a look at the Menu',r);
 
- g=await mk({q:{q:1,s:2,n:1},st:at(3,-1)});r=await g.ev(()=>{questStart();return [S.q.s,S.q.n]});ok('an old “I’ll help” button doesn’t restart the quest',r+''==='2,1',r);
+ g=await mk({q:{q:1,s:4,n:1},st:at(3,-1)});r=await g.ev(()=>{questStart();return [S.q.s,S.q.n]});ok('an old “I’ll help” button doesn’t restart the quest',r+''==='4,1',r);
  g=await mk({st:at(3,1)});r=await g.ev(()=>{sheet('story','x','<button data-act="story-start">Carry on</button>');W.B('story-start');return document.querySelector('#body [data-act=story-start]')?'dead':'moved'});ok('an old “Carry on” button goes to the real step',r==='moved',r);
 
  g=await mk({});r=await g.ev(async()=>{travel('taxi');startTalk('taxi',1);skipTalk();await W.w(20);return [place,$('#sheet').open]});ok('leaving a chat without feedback doesn’t send you to the farm',r+''==='taxi,false',r);
