@@ -29,7 +29,6 @@ These ratings are Claude’s estimates, so change any that feel wrong.
 | 6 | [More objects at different distances](#6-more-objects-at-different-distances) | High | List written | You to pick from it |
 | 7 | [More stories on the Tales tab](#7-more-stories-on-the-tales-tab) | High | One of 29 in the game | A story to be chosen |
 | 8 | [Holiday events](#8-holiday-events) | High | Agreed, not started | The master list of holidays |
-| 10 | [A reward show for new things at home](#10-a-reward-show-for-new-things-at-home) | High | Shared show live; all effects built, not live | Your verdict on each effect |
 
 ## High priority
 
@@ -134,17 +133,6 @@ The game marks the holidays people in Thailand celebrate with a special event, a
 - **Teaching:** the event’s vocabulary starts to appear about one or two weeks beforehand.
 - **Perhaps:** a story about the history of the holiday to go with it.
 - **Related:** the “Festival items” idea under [Suggested, but never decided](#suggested-but-never-decided), which hasn’t been agreed.
-
-### 10. A reward show for new things at home
-
-**Supervision: High.** Each thing needs its own effect, judged by eye.
-
-Buying something for your home ends with a gold sunburst, the thing doing its own trick, and a flight into its room so you can see where it went.
-
-- **Agreed:** you approved a demo with the speaker, fish tank and lucky cat.
-- **Live:** the shared show, with the three effects from the demo.
-- **Built, not live:** the other 23 effects. Until they go live those things get gold flecks.
-- **To do:** you mark each effect as keep, change or redo.
 
 ## Grammar to include eventually
 
