@@ -172,7 +172,7 @@ const PAGES=[
   [1.0,'Commuter','jòd-mǎai née bpen kǒhng kun dtaa khâ yang mâi mee krai bpòed','จดหมายนี้เป็นของคุณตาค่ะ ยังไม่มีใครเปิด','This letter is yours. Nobody has opened it.'],
   [7,'The letter','tâa toe maa rao jà bpai dûai gan','ถ้าเธอมา เราจะไปด้วยกัน','If you come, we’ll leave together.']]},
  {pic:'p17-wrap',top:1,lines:[
-  [1.0,'','chǎn bòhg kâe wâa èeg kon yang yùu','ฉันบอกแค่ว่าอีกคนยังอยู่','I told them only that the other one was still alive.'],
+  [1.0,'','chǎn bòhg kâe wâa èeg kon yang yùu','ฉันบอกแค่ว่าอีกคนยังอยู่','I only told him that the other one was still alive.'],
   [5,'The old man','mâi phǒm mâi bpai','ไม่ ผมไม่ไป','No. I won’t go.'],
   [8.5,'','dtàe tǒhn yen kǎo hòh lûug-om sěe daeng wái an nùeng','แต่ตอนเย็น เขาห่อลูกอมสีแดงไว้อันหนึ่ง','But that evening, he wrapped one red sweet.']]},
  {pic:'e-p18-then',ink:1,lines:[
@@ -293,10 +293,7 @@ function page3(T){
  X.drawImage(img,0,200,W,200,0,200,W,200);
  if(a>=b){third(img,0,200,-1,b);third(img,400,400,1,a)}else{third(img,400,400,1,a);third(img,0,200,-1,b)}
  if(a>.999&&b>.999){X.drawImage(paper,0,200,W,200,0,200,W,200);X.strokeStyle='#4a3050';X.lineWidth=2;const r=rnd(150);if(turn<.5)for(let row=0;row<3;row++){let x=380;while(x<980){const w=34+r()*66;X.beginPath();let px=x;X.moveTo(px,250+row*42);while(px<x+w){const q=7+r()*7;X.bezierCurveTo(px+q*.2,236+row*42-r()*8,px+q*1.1,258+row*42,px+q,250+row*42-r()*5);px+=q}X.stroke();x+=w+17}}}
- X.restore();
- /* after the ink settles, one red scrap of sweet paper drifts down on to the rail */
- if(T>11.4){const k=span(T,11.4,14),x=lerp(985,835,k)+Math.sin(T*3)*34*(1-k),y=lerp(-30,412,k),tw=Math.sin(T*5)*(1-k)*1.4+.15;
-  scrap(x,y,tw,.55+.45*Math.abs(Math.cos(T*4*(1-k))),1.35,T,1-.7*k,0)}}
+ X.restore();}
 /* ---- pages 4 to 18: one painting each, a slow camera, small effects; edits of the same painting give blinks and changes ---- */
 /* cam [z0,x0,y0,z1,x1,y1,seconds]; glow [x,y,r,'r,g,b',strength]; glint [x,y,w,h,n]; motes [x,y,w,h,n]; blink {rect,at}; swap [edit,from] */
 const FX=/*FX*/{};
@@ -455,7 +452,7 @@ function coverPage(){const t=opening?(performance.now()-opening)/1000:0,T=perfor
 async function toCover(){endReset();ready=false;closed=true;opening=0;clearBox();$('sweets').hidden=true;await load(0);const g=first.getContext('2d'),was=p;p=0;page1(0);g.drawImage(X.canvas,0,0);introAt=performance.now();ready=true;$('b-warm').hidden=false}
 function openSeal(){if(!ready||opening)return;if(introOn()){introAt=-1e9;return}$('b-warm').hidden=true;if(calm){closed=false;go(0)}else opening=performance.now()}
 /* only the pictures near the reader are unpacked, to spare the phone's memory */
-const PICS=[['river','deck','sit','collector'],['river','deck','kneel','open','shut'],['read','blink','memory','wrapper']];
+const PICS=[['river','deck','sit','collector'],['river','deck','kneel','open','shut'],['read','blink','memory']];
 function need(n){const P=PAGES[n];if(!P)return[];if(P.basket)return ['basket','sweet','p4-sweet'];if(!P.pic)return PICS[n];const f=FX[P.pic]||{};return [P.pic,(P.pic==='p7-pier'||P.pic==='p11-tin')&&'wrapper',f.swap&&f.swap[0],f.blink&&f.blink[0],f.bloom&&f.bloom[0],f.tear&&f.tear[0],...(f.lift||[])].filter(Boolean)}
 function load(n){const want=new Set([...need(n-1),...need(n),...need(n+1)]);if(n<2){want.add('env-shut');want.add('env-open');want.add(FXSET.title+'-ink');want.add(FXSET.title+'-time')}for(const k in I)if(!want.has(k))delete I[k];
  return Promise.all([...want].filter(k=>!I[k]&&SRC[k]).map(k=>{const i=new Image();i.src=SRC[k];return i.decode().then(()=>{I[k]=i})}))}
