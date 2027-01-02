@@ -622,6 +622,43 @@ These demos are drawn entirely in code, to prove movement and atmosphere. For a 
 - A held glow with an occasional strong pulse reads better than constant sparkle.
 - Go through black between two places built differently, rather than sliding one across to the other.
 
+### What worked and failed in 4C1 (watercolour and ink)
+
+The working book is `trials/storybook/4C1/book.src.html`; the function names below are in it.
+
+#### Liked or approved
+
+- **Offer effects as a numbered demo first.** A small separate page (`demo.py`) let the owner try each one and choose. Only the chosen ones went into the book (the opening, the sunset and the tear).
+- **One page turn for the whole book:** a wash of the next painting spreading over the last (`washBlooms`). When something left the screen by a plain fade instead, the owner asked for the wash. A milder wash served a small change within one scene (the old man sitting down).
+- **Writing that writes itself,** stroke by stroke along traced pen paths (`cut_title.py`), brisk, with an inky brush edge. A wipe across the words did not look like writing.
+- **Evening falling across the later pages** (`sunset`, `dusk`), drawn over daylight paintings for free. It was asked to be bold.
+- **A tear on a letter:** small, two drops, after about 2.5 seconds’ pause.
+- **A story that ends where it began:** the last picture goes back into the opening envelope, and the brush writes “The End” on it.
+- **A camera flash at the peak:** light gathers in the object, one flash, the moment is held, then the view pulls back.
+- **Words as objects from the story** (ferry tickets), scattered at angles and slightly overlapping, rather than a tidy grid.
+
+#### Failed, and what fixed it
+
+| Tried | Verdict | Fix |
+|---|---|---|
+| A freeze-frame on the tin | Looked like a glitch | Replaced with movement that has a beginning and end |
+| A letter folding with flat strips | Hinge seemed to spring out; folded strip too thin | One side fold, true perspective, shading and a cast shadow (`card`) |
+| Paper widening as it opened | Seemed to grow by magic | Keep its size and move the camera in until it fills the screen |
+| Flood to white, then a picture appears | Did not read | The flash holds the picture that is already there |
+| A gold glow that paused most of the way until the next tap | Looked stuck | Let an effect finish within the line that starts it |
+| A sun drawn over the sky | It passed in front of the houses | Cut a mask of the skyline (`landMask`) |
+| Small points of light on a painting | The owner could not tell what they were | Anything added must read as a thing in the scene, or go |
+| A code-drawn sweet wrapper that moved | Stood out and seemed to vibrate | Smaller, still, blended into the paint (multiply, no shadow). Better: put it in the painting |
+| Code-drawn or photo-like props beside paintings | Did not match | Cut the object out of a finished painting (`make_sweet.py`) |
+| The next page’s items appearing during the page turn | Read as a bug | Show them only once the wash has finished |
+
+#### Building animation in code
+
+- Nothing that belongs to a line moves before the reader taps for it (`HOLD` and `span` in the book).
+- Make every frame depend on the time alone, then use `window.seek(page,T)` to screenshot the start, middle and end of each effect. Clear `window.still` before testing a page turn, or the turn never shows.
+- Run `node --check` on the page’s script after every edit.
+- Clipping page elements with a CSS `path()` (used to wash away the word tickets) has not been tried on an iPhone.
+
 ---
 
 ## The style script
