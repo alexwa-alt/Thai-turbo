@@ -1,0 +1,29 @@
+[
+ {
+  "name": "batches/064mibtllg9xd0kjmbyfh4wo7rmiac27am0e",
+  "model": "gemini-nano-banana-2.1",
+  "key_var": "GEMINI_API_KEY3",
+  "keys": [
+   "commuter",
+   "collector",
+   "grandchild",
+   "writer-old",
+   "other-old",
+   "writer-young",
+   "other-young"
+  ],
+  "submitted": "2027-01-02T02:21:02Z"
+ },
+ {
+  "name": "batches/l08z1cw0ozyexvzrzxw8wn6z3da4dji36cdn",
+  "model": "gemini-nano-banana-3",
+  "key_var": "GEMINI_API_KEY3",
+  "keys": [
+   "scene-now-a",
+   "scene-now-b",
+   "scene-then-a",
+   "scene-then-b"
+  ],
+  "submitted": "2027-01-02T02:21:05Z"
+ }
+]
