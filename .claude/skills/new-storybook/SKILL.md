@@ -5,7 +5,7 @@ description: Make a new illustrated, animated Thai read-aloud storybook for Yak 
 
 # Make a new storybook
 
-For paper theatre, read [docs/stories/paper-theatre-guide.md](../../../docs/stories/paper-theatre-guide.md) as well. Every tale: start with "How to make an effective tale" in [lessons.md](lessons.md).
+For paper theatre, read [docs/stories/paper-theatre-guide.md](../../../docs/stories/paper-theatre-guide.md) as well, and for watercolour or ink wash [watercolour-ink-guide.md](../../../docs/stories/watercolour-ink-guide.md). Every tale: start with "How to make an effective tale" in [lessons.md](lessons.md).
 
 The standard to match is story 1A2, "Little buffalo looks for Mum" (`trials/storybook/play.html`), which the owner called perfect. Match its **quality**, not its look: every story should feel like its own book.
 
@@ -40,9 +40,9 @@ Each stage ends with the owner's yes before the next starts. Small, visible step
 
 1. **Ask.** Which story (or propose one from the register), and anything the brief leaves open: page count, sound, anything special. Ask which phone and app it will be read in.
 2. **Design.** Propose, in a short table: the look as feature codes (`W -W6 TK2`), a palette, the signature transition, how pages and characters arrive, and one device that belongs to this story's plot. Run `python3 story-assets/assets.py find <family>` and say which library pictures could be reused. Include a short storyboard of the opening and ending. Check each against the register: the look differs from every story sharing its family (W, M, P, N, T) in at least the sub-style, palette and composition; the signature transition and arrival are new. Say what you are borrowing and from where, and open the reference pictures before claiming a likeness.
-3. **Words.** Page by page: romanised Thai (SPELLING in `game/words.js`), Thai script, English, who says it (one speaker a line; the narrator is blank), and what the picture shows. Write to [the level](#language-for-the-level) from the first draft, never simplify afterwards, and send the warm-up words and the level check with the lines. Check each speaker’s gender and particles. Flag every line as unchecked until a Thai speaker has read it.
-4. **Anchors.** Generate only the main characters (each needs a clear face, for the portrait beside its lines) and one full scene, with the models in [pictures.md](pictures.md#which-model). Offer two options if the style is unproven. Once approved, do not restyle it.
-5. **Cost.** Order through the Batch API ([pictures.md](pictures.md#order-through-the-batch-api-the-default)) and quote batch prices. List every picture. **Search the library first** (`assets.py find <family> <word> --sheet …`), compare candidates side by side with the approved anchor, and never cross families. Mark reused and new, and give a price for the new ones before generating. Retries under [pictures.md](pictures.md#when-a-picture-underwhelms) are already approved: allow about a quarter extra for them.
+3. **Words.** First agree the [before ordering list](../../../docs/stories/watercolour-ink-guide.md#before-ordering) (people, places, objects, clues, moving things, time of day on each page); it applies to every look. Page by page: romanised Thai (SPELLING in `game/words.js`), Thai script, English, who says it (one speaker a line; the narrator is blank), and what the picture shows. Write to [the level](#language-for-the-level) from the first draft, never simplify afterwards, and send the warm-up words and the level check with the lines. Check each speaker’s gender and particles. Flag every line as unchecked until a Thai speaker has read it.
+4. **Anchors.** Generate only the main characters (each needs a clear face, for the portrait beside its lines) and then, with them attached, one full scene, with the models in [pictures.md](pictures.md#which-model). Offer two options if the style is unproven. Once approved, do not restyle it.
+5. **Cost.** Order through the Batch API ([pictures.md](pictures.md#order-through-the-batch-api-the-default)) and quote batch prices. List every picture. **Search the library first** (`assets.py find <family> <word> --sheet …`), compare candidates side by side with the approved anchor, and never cross families. Mark reused and new, and give a price for the new ones before generating. **Ask before spending:** every paid request needs the owner’s yes first, retries included ([pictures.md](pictures.md#when-a-picture-underwhelms)). Quote about a quarter extra for retries so one yes can cover them.
 6. **One page.** Build page 1 with its arrival, idle movement and signature transition, to the standard in wonder.md. Publish it. Tune until the owner is happy: this is the standard for the rest.
 7. **The book.** Generate the rest, check each on a contact sheet, build all pages and transitions.
 8. **Check.** Screenshot every page, line and the middle of every transition, at 844×390 **and** at the reader’s own screen shape (inside the Claude iPhone app, 734×315), and with an upright phone, and the last page with the card that ends the story (see The ending). Look at them all.
@@ -50,6 +50,10 @@ Each stage ends with the owner's yes before the next starts. Small, visible step
 10. **Record.** Add new reusable pictures to the library (`assets.py add`), note reuses (`assets.py used`), run `assets.py check`. Update `docs/stories/story-register.md`, add to lessons.md whatever surprised you, run `python3 tools/export-skill.py` (it remakes the readable copy of this skill in `docs/`), commit and push.
 
 If stories ever change what the game itself teaches, update `docs/learning/grammar-checklist.md` (see CLAUDE.md).
+
+## A standalone tale first
+
+The owner iterates a tale as its own one-file artifact, not inside the game, because it is much faster to rebuild (`trials/storybook/4C1/` is the latest example). It goes into the game once they are happy. Say “created” or “updated the artifact”, never “published”, and leave the live game alone.
 
 ## Putting a story into the game
 

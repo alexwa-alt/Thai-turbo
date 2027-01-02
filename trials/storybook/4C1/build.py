@@ -25,9 +25,19 @@ add('open',1600,src='p2-close');add('shut',1600,src='p2-shut')
 add('read',1600,src='scene-now-b');add('blink',1600,src='p3-blink');add('memory',1600,src='p3-memory')
 import glob
 BOOK=os.environ.get('BOOK','book')
-if BOOK=='book':
-    for n in ['p4-sweet','scene-then-b','p6-home','p7-pier','p8-collector','p9-lane','p10-shop','p11-tin','p12-wait','p13-sweets','p14-early','p15-door','p16-give','p16-read','p17-wrap','p18-now']: add(n,1500)
+if BOOK in ('book','demo'):
+    for n in ['p4-sweet','scene-then-b','p6-home','p7-pier','p7b-meet','p8-collector','p9-lane','p10-shop','p11-tin','p12-wait','p13-sweets','p14-early','p15-door','p16-give','p16-read','p17-wrap','p18-now']: add(n,1500)
     for p in sorted(glob.glob(os.path.join(A,'e-*.webp'))): add(os.path.basename(p)[:-5],1500)
+# the painted title on the envelope and the order the brush writes it in (cut_title.py)
+for n in ('title-th-ink','title-th-time','title-ink','title-time','end-th-ink','end-th-time','end-ink','end-time'):   # both covers ship; the book picks one
+    ART[n]='data:image/webp;base64,'+base64.b64encode(open(os.path.join(A,n+'.webp'),'rb').read()).decode()
+# page 13's boat, lifted out of its painting (lift_boat.py)
+add('p12-empty',1500)
+im=Image.open(os.path.join(A,'p12-boat.webp'));im=im.resize((round(im.width*1500/3061),round(im.height*1500/3061)),Image.LANCZOS);b=io.BytesIO();im.save(b,'WEBP',quality=90,method=6);ART['p12-boat']='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
+# the empty sweet wrapper, made from the painted sweet (make_wrapper.py)
+ART['wrapper']='data:image/webp;base64,'+base64.b64encode(open(os.path.join(A,'wrapper.webp'),'rb').read()).decode()
+# the last page's basket, drawn in pen and wash (make_basket.py)
+BASKET='data:image/webp;base64,'+base64.b64encode(open(os.path.join(A,'basket-paint.webp'),'rb').read()).decode()
 # paper objects for the speech boxes, cover and last page: cut from sheets laid out in a grid
 def cells(sheet,names,cols,rows,width):
     p=os.path.join(A,sheet+'.webp')
@@ -52,6 +62,9 @@ def cells(sheet,names,cols,rows,width):
             o=io.BytesIO();c.save(o,'WEBP',quality=88,method=6);ART[names[r*cols+k]]='data:image/webp;base64,'+base64.b64encode(o.getvalue()).decode()
 cells('boxes',['bx-letter','bx-ticket','bx-note','bx-bag','bx-left','bx-right'],3,2,760)
 cells('props',['env-shut','env-open','basket','sweet'],2,2,900)
+ART['basket']=BASKET
+# ...and its sweets, cut from page 14's painting (make_sweet.py)
+ART['sweet']='data:image/webp;base64,'+base64.b64encode(open(os.path.join(A,'sweet-paint.webp'),'rb').read()).decode()
 add('e1-dusk',1600)
 fonts=''
 for fam,wt,f in [('Mali',400,'mali-400'),('Mali',700,'mali-700'),('Charm',700,'charm-700')]:

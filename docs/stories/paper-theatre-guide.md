@@ -1,6 +1,6 @@
 # Working with the paper theatre template
 
-What was learned building 2B2, Mekhala and Ramasun (1 January 2027). Read this before making another paper theatre tale, or before moving 2B2 into the app. The look itself is set out under “T: Paper theatre” in the [story style guide](story-style-guide.md). General advice for any tale is in the skill’s [lessons](../../.claude/skills/new-storybook/lessons.md).
+What was learned building 2B2, Mekhala and Ramasun (1 January 2027). Read this before making another paper theatre tale, or before moving 2B2 into the app. The look itself is set out under “T: Paper theatre” in the [story style guide](story-style-guide.md). The [before ordering list](watercolour-ink-guide.md#before-ordering) applies to paper theatre too. General advice for any tale is in the skill’s [lessons](../../.claude/skills/new-storybook/lessons.md).
 
 ## What is in the template
 

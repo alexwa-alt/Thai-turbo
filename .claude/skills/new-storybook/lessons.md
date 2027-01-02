@@ -30,6 +30,38 @@ From 1A2 and 2B2.
 
 ## From 4C1 (watercolour and ink, ordered by batch)
 
+The pictures, prompt by prompt: [watercolour-ink-guide.md](../../../docs/stories/watercolour-ink-guide.md).
+
+### Went well
+
+- The owner called the story and art great on the first full build. Anchors, then pages 1 to 3 as a demo, then the rest.
+- Iterating the tale as a standalone artifact, one piece of feedback at a time.
+- Building with stand-ins drawn in code while a batch job ran (`placeholders()` in `4C1/build.py`).
+- A small separate demo artifact of numbered effects (W1, W3…) to choose from before any went in the book; a document of ideas with codes, struck through as they were used.
+- Giving an honest view of the owner’s ideas (what improves, what costs) before building. They asked for it and used it.
+- A mystery told with one object (a red sweet, the only colour in the past).
+
+### Went poorly
+
+- **Money spent before asking.** Ask before every paid request, retries included.
+- Plot holes found late: how she identifies the old man, why he never asked about the tin, why nothing happens at the old pier, a line that made a side character sound like one of the lovers. Before ordering art, read the story as a stranger and ask of each page “how does she know that?” and “why would they say that?”.
+- Rare words in a level 4 story, replaced after it was written.
+- The narrator’s lines did not show she was the one speaking until her face was put on them.
+- A clumsy line stating the twist (“I’ve only just learned it’s two men”). The pictures had already shown it.
+- Word boxes that overlapped each other and hid some.
+- Effects that looked like faults: a freeze, a flood to white before a picture, sweets fading where everything else washed, a letter that grew sideways.
+- A last page that appeared before the one before had gone, on a slow transition.
+- Wide lines of cut-out art that looked too thin or too photographic beside the paintings.
+
+### Tips
+
+- One change, one screenshot of the moment itself (set the time with `window.seek`), then send. Check the script parses first (`node --check`): one duplicated name blanks the page.
+- Audit gender words (ผม, ครับ, ค่ะ, คะ, ฉัน) across the whole story before calling it done.
+- When the owner asks “can you check X”, look first and say what you see before changing it.
+- Brush lettering that writes itself needs pen paths traced over the finished art (`cut_title.py`). A wipe across the word did not look like writing.
+
+### Earlier notes
+
 - Attach a picture of every recurring **place** as well as every person. Two ferry scenes ordered without one came back as a different boat.
 - An ink "memory" version of a finished watercolour, made by editing it, lines up with the original, so one can bloom over the other.
 - "Flat magenta" is often darker than `#FF00FF`: measure the background before cutting (`4C1/build.py`).
