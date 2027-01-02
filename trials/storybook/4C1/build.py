@@ -23,6 +23,12 @@ add('river',1700,src='ferry-river');add('deck',1600,True,'ferry-deck')
 add('sit',600,True,'commuter-sit');add('kneel',650,True,'commuter-kneel');add('collector',500,True)
 add('open',1600,src='p2-close');add('shut',1600,src='p2-shut')
 add('read',1600,src='scene-now-b');add('blink',1600,src='p3-blink');add('memory',1600,src='p3-memory')
-out=sys.argv[1] if len(sys.argv)>1 else os.path.join(H,'demo.html')
-open(out,'w').write(open(os.path.join(H,'demo.src.html')).read().replace('/*ART*/{}',json.dumps(ART)))
-print(out,os.path.getsize(out)//1024,'KB',sorted(ART))
+import glob
+BOOK=os.environ.get('BOOK','book')
+if BOOK=='book':
+    for n in ['p4-sweet','scene-then-b','p6-home','p7-pier','p8-collector','p9-lane','p10-shop','p11-tin','p12-wait','p13-sweets','p14-early','p15-door','p16-give','p16-read','p17-wrap','p18-now']: add(n,1500)
+    for p in sorted(glob.glob(os.path.join(A,'e-*.webp'))): add(os.path.basename(p)[:-5],1500)
+fx=open(os.path.join(H,'fx.json')).read() if os.path.exists(os.path.join(H,'fx.json')) else '{}'
+out=sys.argv[1] if len(sys.argv)>1 else os.path.join(H,BOOK+'.html')
+open(out,'w').write(open(os.path.join(H,BOOK+'.src.html')).read().replace('/*ART*/{}',json.dumps(ART)).replace('/*FX*/{}',fx))
+print(out,os.path.getsize(out)//1024,'KB',len(ART),'pictures')
