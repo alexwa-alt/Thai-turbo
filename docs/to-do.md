@@ -238,7 +238,6 @@ These can’t be done by Claude.
 
 Not checked in detail here.
 
-- `Low` **Clear old pictures from the live game:** 21 unused Little buffalo pictures are still on the live artifact. Updating it as an invited editor was refused permission to remove files, so its owner would need to. They do no harm, but each uses one of its 512 file places. Noted, not yet agreed.
 - `High` **Read-aloud storybooks:** for what’s left, see [item 7](#7-more-stories-on-the-tales-tab), the [plan](stories/read-aloud-plan.md), the [story briefs](stories/story-briefs.md) and the [register of finished stories](stories/story-register.md).
 
 ## Keeping this list useful
