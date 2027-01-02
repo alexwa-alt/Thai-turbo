@@ -36,6 +36,8 @@ add('p12-empty',1500)
 im=Image.open(os.path.join(A,'p12-boat.webp'));im=im.resize((round(im.width*1500/3061),round(im.height*1500/3061)),Image.LANCZOS);b=io.BytesIO();im.save(b,'WEBP',quality=90,method=6);ART['p12-boat']='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
 # the empty sweet wrapper, made from the painted sweet (make_wrapper.py)
 ART['wrapper']='data:image/webp;base64,'+base64.b64encode(open(os.path.join(A,'wrapper.webp'),'rb').read()).decode()
+# the last page's basket, drawn in pen and wash (make_basket.py)
+BASKET='data:image/webp;base64,'+base64.b64encode(open(os.path.join(A,'basket-paint.webp'),'rb').read()).decode()
 # paper objects for the speech boxes, cover and last page: cut from sheets laid out in a grid
 def cells(sheet,names,cols,rows,width):
     p=os.path.join(A,sheet+'.webp')
@@ -60,6 +62,7 @@ def cells(sheet,names,cols,rows,width):
             o=io.BytesIO();c.save(o,'WEBP',quality=88,method=6);ART[names[r*cols+k]]='data:image/webp;base64,'+base64.b64encode(o.getvalue()).decode()
 cells('boxes',['bx-letter','bx-ticket','bx-note','bx-bag','bx-left','bx-right'],3,2,760)
 cells('props',['env-shut','env-open','basket','sweet'],2,2,900)
+ART['basket']=BASKET
 add('e1-dusk',1600)
 fonts=''
 for fam,wt,f in [('Mali',400,'mali-400'),('Mali',700,'mali-700'),('Charm',700,'charm-700')]:
