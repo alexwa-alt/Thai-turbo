@@ -50,7 +50,6 @@ Think about how often a player meets each word again after the first time. The w
 
 Agreed on 2 January 2027, from Apple’s and Google’s accessibility guidance.
 
-- `Medium` **A text size setting:** makes the game’s text up to twice as big. The iPhone’s own text size setting has no effect on it now. Test thoroughly, with before and after screenshots to review.
 - `Medium` **Bigger tap areas for words in the two stories:** words in ordinary lines of text are now 48 pixels tall on a touch screen. Words painted into “Little buffalo” and “Mekhala and Ramasun” are about 23 to 28 pixels on a phone held sideways, because their lines would have to be laid out again. That is an art decision, so it stays here for now (2 January 2027).
 - `Low` **Follow the iPhone’s own text size:** start the Text size setting from the phone’s, so nobody has to set it twice. Only suggested.
 
@@ -186,7 +185,6 @@ You haven’t said yes or no to these.
 | Story feedback that listens to your voice | Would judge accent and tones, which today’s feedback can’t, because it only reads a transcript. Needs an AI service that accepts sound. Text feedback was chosen for now | Large | High |
 | A tested way to undo a bad update | Writes down how to put the previous live version back, and tries it once before it’s needed | Small | Medium |
 | Protect the main copy of the code | Sets GitHub to refuse overwriting or deleting `main`. A settings change that only you can make | Tiny | Medium |
-| Bigger text | A setting for larger text, as most sizes are fixed and can be hard to read on a phone | Medium | Medium |
 
 Decided against: showing “Not checked yet” beside each of the game’s own lines for beginners (2 January 2027). It isn’t worth the clutter.
 
