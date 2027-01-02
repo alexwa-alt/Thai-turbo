@@ -472,22 +472,28 @@ function envelopeAt(t,sheet,bob){
  const open=t>.5,drop=span0(t,.5,.9),slide=span0(t,.9,1.9),unf=span0(t,2.2,3.1),img=open?I['env-open']:I['env-shut'];
  /* the envelope: 480 wide, lowered as it opens to leave room for the letter to rise */
  const EW=480,eh=img?img.height*EW/img.width:0,bot=lerp(500,570,drop)+bob,lip=open?bot-eh*.656:bot-eh,env=()=>{if(img)X.drawImage(img,700-EW/2,bot-eh,EW,eh)};
- /* the sheet is 400 wide from first to last: once it is clear the camera closes in until it fills the screen */
- const k=400/W,cy=lerp(lip+70,lip-73,slide),zoom=span0(t,2,4.1),z=Math.pow(1/k,zoom),sy=lerp(cy,300,span0(t,2,3.3));
+ /* the sheet is folded once, side to side, so it goes in as a card (260 by 223) and not as a thin strip; once it is
+    clear the camera closes in, it opens like a card, and fills the screen */
+ const k=260/700,body=bot-lip,cy=lerp(lip+body/2+6,lip-125,slide),zoom=span0(t,2,4.1),z=Math.pow(1/k,zoom),sy=lerp(cy,300,span0(t,2,3.3));
  X.save();if(t>2){X.translate(700,sy);X.scale(z,z);X.translate(-700,-cy)}
  X.globalAlpha=1-span0(t,2.6,3.4);env();X.globalAlpha=1;
  if(t<=0){X.restore();return {bot,eh}}
  glow(700,360,60+span0(t,0,.7)*420,'255,206,130',.6*(1-span0(t,.4,1.4)));
  if(open){
-  X.save();X.translate(700,cy);X.scale(k,k);X.translate(-700,-300);
-  X.save();X.shadowColor='rgba(0,0,0,.45)';X.shadowBlur=18+40*zoom*(1-zoom);X.shadowOffsetY=6+28*zoom*(1-zoom);X.fillStyle='#f2e6c8';X.fillRect(0,200,W,200);X.restore();
-  X.drawImage(unf>.35?sheet:paper,0,200,W,200,0,200,W,200);third(sheet,0,200,-1,1-span0(unf,0,.65),0);third(sheet,400,400,1,1-span0(unf,.35,1),0);
-  /* the edges of the folded layers */
-  if(unf<=0){X.strokeStyle='rgba(140,108,66,.45)';X.lineWidth=2/(k*z);for(const y of[205,384,392]){X.beginPath();X.moveTo(6,y);X.lineTo(W-6,y+2);X.stroke()}}
-  X.restore();
+  card(sheet,cy,k,z,1-unf,zoom);
   /* the front of the envelope stays in front until the letter is clear of it */
   if(t<=2&&img){X.save();X.beginPath();X.moveTo(700-EW/2-2,lip+4);X.lineTo(700,lip+eh*.27);X.lineTo(700+EW/2+2,lip+4);X.lineTo(700+EW/2+2,bot+2);X.lineTo(700-EW/2-2,bot+2);X.closePath();X.clip();env();X.restore()}}
  X.restore();return {bot,eh}}
+/* a sheet folded down its middle; shut 1 leaves the left half lying over the right, its back showing */
+function card(sheet,cy,k,z,shut,zoom){const half=W/2,c=Math.cos(shut*Math.PI),s=Math.sin(shut*Math.PI),w=half*Math.abs(c);
+ X.save();X.translate(700,cy);X.scale(k,k);X.translate(-half-half/2*shut,-H/2);
+ X.save();X.shadowColor='rgba(0,0,0,.45)';X.shadowBlur=18+40*zoom*(1-zoom);X.shadowOffsetY=6+28*zoom*(1-zoom);X.fillStyle='#f2e6c8';X.fillRect(half,0,half,H);X.restore();
+ X.drawImage(sheet,half,0,half,H,half,0,half,H);
+ if(s>0){const g=X.createLinearGradient(half,0,half*1.5,0);g.addColorStop(0,`rgba(70,40,20,${.3*s})`);g.addColorStop(1,'rgba(70,40,20,0)');X.fillStyle=g;X.fillRect(half,0,half,H)}
+ if(c>=0)X.drawImage(sheet,0,0,half,H,half-w,0,w,H);else X.drawImage(paper,0,0,half,H,half,0,w,H);
+ X.fillStyle=`rgba(70,40,20,${(c>=0?.28:.12)*s})`;X.fillRect(c>=0?half-w:half,0,w,H);
+ if(shut>0){X.strokeStyle='rgba(140,108,66,.55)';X.lineWidth=1.6/(k*z);X.strokeRect(c>=0?half-w:half,0,w,H)}
+ X.restore()}
 function coverPage(){const t=opening?(performance.now()-opening)/1000:0,T=performance.now()/1000;
  night();
  const {bot,eh}=envelopeAt(t,first,calm||opening?0:Math.sin(T*1.4)*4);
