@@ -1,6 +1,6 @@
 // CONTENT ONLY. Grammar Quests: each teaches one way of building a sentence, with less help as it goes on. src/58-grammar-quests.js runs them.
 // title, tag (a word or two for the trail on the Learn page), at (which part of the first picture shows there), sub ("Learn how to..."), can: what you can say by the end. why: one line on why that matters now, under it on the first page. pat: the pattern in data/patterns.js that brings it back in reviews. shape: what stays at the top of the screen, by name.
-// pics: game/art/q-name.webp. Figures: [picture, x, y, size, facing, arm] on a picture 2000 wide and 900 high.
+// pics: game/art/q-name.webp, or the name of a room at home to set a step in the room itself (hliving: src/58b-quest-room.js). Figures: [picture, x, y, size, facing, arm] on a picture 2000 wide and 900 high.
 // steps, in order. part: 1 to 6, see GQPARTS in the source.
 // THE RULE FOR NOUNS: a quest teaches a sentence, not words. Every noun the learner has to use, or tell apart, must be one Thai took from English (loan), so nobody needs to have learned it. The one way round it is a meet step.
 //  Any other word they need is one the quest teaches (frame) or is in that step's clue, which is on the page unless how is 'free'. tests/quests.js checks all of this. What other people say can use anything, because the English is there to look at.

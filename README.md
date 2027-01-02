@@ -22,7 +22,7 @@ The game runs as a Claude artifact. Conversations and online saving need Claude,
 
 - **Three storylines:** a housewarming that keeps going wrong, a road trip upcountry, then a neighbour’s new café, which opens in three parts a few days apart (or straight away, if you like).
 - **A side quest, whenever you like:** meeting your partner’s family over Saturday lunch. You type your partner’s name and choose a man, a woman or neither, and the story follows.
-- **Nine Grammar Quests:** short stories that each teach one way of building a sentence, such as asking “where” or saying how many. They have a suggested order, and you can open any of them at any time.
+- **23 Grammar Quests:** short stories that each teach one way of building a sentence, such as asking “where” or saying how many. They have a suggested order, and you can open any of them at any time.
 - **Tales:** illustrated stories to read aloud, where any word on the page can be tapped for its meaning, with practice for each line: hear it, read how each word sounds beside English, record yourself, see which words came through, and see your tones. You first choose how you’re reading: with AI feedback (it reads a speech-to-text transcript, and can’t hear you), into an MP3 for a friend (not in the app version), just practising (with an optional warm-up that teaches a few of the story’s words without giving it away), or to a friend in the room. One story is ready, and the rest are shown as coming soon (`data/tales.js`).
 - **31 places** to visit, with words to meet, people to talk to and small jobs to do.
 - **Thai script, one symbol at a time:** 65 symbols, the last eleven only to recognise. Words turn into Thai in the subtitles once you know their symbols.

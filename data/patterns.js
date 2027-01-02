@@ -219,4 +219,13 @@ MORE.patterns=[
 เปิดวันอาทิตย์|bpòed wan-aa-tíd|Where’s the shop that’s open on Sundays?
 อร่อยที่สุด|à-ròi têe-sùd|Where’s the place with the best food?
 ถูกที่สุด|tùug têe-sùd|Where’s the cheapest shop?
-คนเยอะ|khon yóe|Where’s the shop that’s always busy?`}];
+คนเยอะ|khon yóe|Where’s the shop that’s always busy?`},
+{id:'ruujak',lv:2,th:'รู้จัก…ไหม',rom:'rúu-jàg … mái',key:'rúu-jàg mái',what:'It asks if somebody knows a person or a place',rule:'Say rúu-jàg, then who or what, then mái. For a fact it’s rúu, and for a skill it’s the action, then bpen.',ex:[L('รู้จักพี่เล็กไหม','rúu-jàg pêe Lék mái?','Do you know Lek?'),L('รู้จักร้านนี้ไหม','rúu-jàg ráan née mái?','Do you know this shop?'),L('รู้จักเขาไหม','rúu-jàg káo mái?','Do you know them?')],swap:`ครูแดง|kruu Daeng|Do you know Teacher Daeng?
+หมอคนนี้|mǒh khon née|Do you know this doctor?
+ร้านกาแฟนี้|ráan gaa-fae née|Do you know this café?
+ตลาดนั้น|dtà-làad nán|Do you know that market?
+วัดนี้|wád née|Do you know this temple?
+เพลงนี้|playng née|Do you know this song?
+ผู้หญิงคนนั้น|pûu-yǐng khon nán|Do you know that woman?
+โรงแรมนี้|rohng-raem née|Do you know this hotel?`},
+];

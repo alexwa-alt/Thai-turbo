@@ -24,7 +24,7 @@ function gqCheck(t,said){const s=gqBare(said);if(!s)return 'none';const a=gqFind
 /* pictures: a scene, the people in it, and a face beside what they say */
 const gqFig=([id,x,y,s,face,arm])=>{const l=id+'l',a=arm||id+'a',parts=[...LSPR[l]?[[l,2,-98,1,'legb'],[l,2,-98,1,'lega']]:[],[id,0,0],...LSPR[a]?[[a,-4,arm?-130:-172,1,arm?'sip':'']]:[]],[bw,bh,ox,oy]=BOX;
  return `<div class="bg-p" style="left:${pct((x-ox*s)/20)};top:${pct((y-oy*s)/11.2)};width:${pct(bw*s/20)};aspect-ratio:${bw}/${bh}"><span class="bg-in ${face<0?'flip':''}">${parts.map(bgPart).join('')}</span></div>`};
-const gqPic=(s,small)=>`<div class="gq-pic${small?' low':''}" style="background-image:url(art/q-${s.pic}.webp)" aria-hidden="true"><div class="live folk"><div class="in">${(s.fig||[]).map(gqFig).join('')}</div></div></div>`;
+const gqPic=(s,small)=>GQROOMS.has(s.pic)?gqRoom(s,small):`<div class="gq-pic${small?' low':''}" style="background-image:url(art/q-${s.pic}.webp)" aria-hidden="true"><div class="live folk"><div class="in">${(s.fig||[]).map(gqFig).join('')}</div></div></div>`;
 const gqFace=id=>{const [w,h,ax,ay]=SIZE(id);return `<svg class="bgface" viewBox="${ax-42} ${ay-264+(id==='zkid'?52:0)} 92 92" aria-hidden="true"><image href="${SRC(id)}" width="${w}" height="${h}"/></svg>`};
 const gqBub=([who,l])=>who==='me'?`<div class="me sc-me"><div class="lines">${spk(l.th)}${tapLine(l)}</div>${wholeLine(l)}${unsure(l)}</div>`:`<div class="them">${gqFace(who)}<div><b class="rwho">${esc(gqOf(gram.id).who[who])}</b><div class="lines">${spk(l.th)}${tapLine(l)}</div>${wholeLine(l)}${unsure(l)}</div></div>`;
 const gqLog=l=>l.length?`<div class="log">${l.map(gqBub).join('')}</div>`:'';
@@ -108,9 +108,9 @@ function gqEnd(){const q=gqOf(gram.id),k=gqKept(q.id),first=!k.d,pay=first?30:10
 // The one you're in the middle of, or the first you haven't finished
 // The order they are best played in, not the order they were written in. It follows what Thai courses teach first: the FSI Thai Basic Course, Thai for Beginners and Colloquial Thai.
 // It leaves theirs in two places: asking for a small favour comes earlier, because everybody needs it on the first day, and láew comes later, because the quest covers three uses at once.
-const GQORDER=['yesno','who','call','lost','where','place','rules','two','favour','invite','wish','now','already','ever','why','list','moving','room','polite','van','which','same'], GQHARD=new Set(['already','polite','van','which','same']), gqAll=()=>[...MORE.quests].sort((a,b)=>GQORDER.indexOf(a.id)-GQORDER.indexOf(b.id));
+const GQORDER=['yesno','who','call','lost','where','know','place','rules','two','favour','invite','wish','now','already','ever','why','list','moving','room','polite','van','which','same'], GQHARD=new Set(['already','polite','van','which','same']), gqAll=()=>[...MORE.quests].sort((a,b)=>GQORDER.indexOf(a.id)-GQORDER.indexOf(b.id));
 // The full list is sorted by what the quests let you do. A new quest needs only a line in GQORDER and its set here, and a set appears once it has a quest.
-const GQSETS=[['Asking questions',['yesno','who','where','why','list']],['Describing things',['lost','which']],['Saying where and when',['place','invite','now','already','ever','van']],['Talking to people',['call','rules','favour','wish','moving','polite']],['Counting and comparing',['two','room','same']]];
+const GQSETS=[['Asking questions',['yesno','who','where','know','why','list']],['Describing things',['lost','which']],['Saying where and when',['place','invite','now','already','ever','van']],['Talking to people',['call','rules','favour','wish','moving','polite']],['Counting and comparing',['two','room','same']]];
 const gqNext=()=>gqAll().find(q=>gqKept(q.id).i)||gqAll().find(q=>!gqKept(q.id).d);
 const gqThumb=q=>`background-image:url(art/q-${q.steps[0].pic}.webp)${q.at?`;background-position:${q.at}`:''}`;
 const gqState=q=>{const k=gqKept(q.id);return k.i?`Part ${gqTop(q,k.i)} of 6. Carry on`:k.d?'Finished. Play it again':`About ten minutes${GQHARD.has(q.id)?'. A bit harder than the others':''}`};

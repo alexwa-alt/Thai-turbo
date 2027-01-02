@@ -77,7 +77,7 @@ All 80 conversations now have a new-style lesson. The newest have not been read 
 
 **Supervision: Medium.** The quests are built, so what’s left is one round of Thai checking.
 
-All 22 quests in the plan are in the game. No Thai speaker has read the newest 13 yet, and every line in them says “Not checked yet”. Where the [research](learning/grammar-quests-research.md) had a doubt, the quest uses a safer line and leaves the doubtful point out. Answers to these could improve them:
+All 22 quests in the plan are in the game, and a later one, Friend of a Friend (rúu, rúu-jàg and bpen), whose Thai is unchecked too. No Thai speaker has read the newest 13 yet, and every line in them says “Not checked yet”. Where the [research](learning/grammar-quests-research.md) had a doubt, the quest uses a safer line and leaves the doubtful point out. Answers to these could improve them:
 
 - **The House Rules:** is *wâai-náam mâi dâai* natural for “swimming isn’t allowed”? The guard says *hâam wâai-náam* for now.
 - **Three Invitations:** does *mûea-rài* at the front sound impatient? The quest keeps it at the end and doesn’t mention the other way.
