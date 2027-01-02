@@ -78,10 +78,12 @@ button{font:inherit;font-size:13px;border:0;border-radius:14px;padding:5px 11px;
 #sweets button{position:absolute;width:9%;aspect-ratio:1.9;padding:0;background:center/contain no-repeat;filter:drop-shadow(0 .12em .1em #5a3a2240);translate:-50% -50%}
 #sweets button.open{filter:drop-shadow(0 0 .6em #ffd98a) saturate(.35) brightness(1.15)}
 #sweets{position:absolute;inset:0;pointer-events:none}
-#sweets .tag{position:absolute;translate:-50% -50%;width:23%;box-sizing:border-box;padding:.2em .4em;text-align:center;line-height:1.15;background:rgba(251,247,236,.96);color:#3c2e25;border:2px solid #c8382a;border-radius:.9em .4em 1em .5em;box-shadow:0 3px 10px #0004;font-family:Mali,system-ui,sans-serif}
+#sweets .tag{position:absolute;translate:-50% -50%;width:19.5%;aspect-ratio:635/295;box-sizing:border-box;padding:0 5.2% 0 .9%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.12;color:#3c2e25;background:center/100% 100% no-repeat;filter:drop-shadow(0 .15em .25em #5a3a2255)}
+@media (prefers-reduced-motion:no-preference){#sweets .tag{animation:land .45s cubic-bezier(.2,.8,.3,1.2) both}}@keyframes land{from{opacity:0;scale:1.18}}
+#sweets .tag::after{content:attr(data-no);position:absolute;left:79%;top:50%;translate:-50% -50%;rotate:-90deg;white-space:nowrap;font:700 .62em Mali,system-ui;letter-spacing:.12em;color:#a2452f}
 #sweets .tag .r{font-size:1.05em;font-weight:700}#sweets .tag .t{font-size:.9em}#sweets .tag .e{font-size:.78em;font-style:italic;opacity:.75}
 .noen #sweets .tag .e{display:none}
-@media (prefers-reduced-motion:no-preference){#sweets .tag{animation:soak .4s both}}#sweets button{pointer-events:auto}
+#sweets button{pointer-events:auto}
 #fin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:1.5%;box-sizing:border-box;z-index:2}
 #fin[hidden]{display:none}#fin div{display:flex;gap:1em}
 #fin button{min-height:48px;padding:0 1.4em;border-radius:24px;font:700 15px Mali,system-ui;background:#fbf2dc;box-shadow:0 2px 8px #0002}
@@ -406,7 +408,7 @@ function basketPage(T){if(!saa)saa=handmade();X.drawImage(saa,0,0);glow(700,380,
 /* the ending nobody is told about. Once every sweet has been unwrapped the page is left alone to be read, then the
    colour drains, the words, sweets and basket fade to bare paper, and the two of them surface in ink, side by side.
    Seconds after the last sweet: */
-const END={drain:.3,gone:2.6,lines:4.8,wash:6.4,gold:11,flood:12.6,card:15.6};   /* seconds after the last sweet is unwrapped */
+const END={drain:.3,gone:2.6,lines:4.8,wash:6.4,gold:10.4,flash:12.6,card:12.68};   /* seconds after the last sweet is unwrapped */
 let endAt=0,endInk=null;const opened=new Set();
 function ending(){if(!endAt||!PAGES[p]?.basket)return;const t=(performance.now()-endAt)/1000,drain=ease(cl((t-END.drain)/2)),gone=ease(cl((t-END.gone)/2));
  if(drain>0){X.save();X.globalCompositeOperation='saturation';X.globalAlpha=drain;X.fillStyle='#808080';X.fillRect(0,0,W,H);X.restore()}
@@ -417,14 +419,14 @@ function ending(){if(!endAt||!PAGES[p]?.basket)return;const t=(performance.now()
   if(calm){X.globalAlpha=c;X.drawImage(endInk[0],0,0)}else{
    if(c<1&&d>0){X.save();blobs(X,d,3,520);X.clip();X.globalAlpha=.9;X.drawImage(endInk[1],0,0);X.restore()}
    if(c>0){X.globalAlpha=c;X.drawImage(endInk[0],0,0)}}
-  /* the sweet between them starts to shine, as it did on the boat */
-  const g=ease(cl((t-END.gold)/1.6));X.globalAlpha=1;if(g>0&&!calm){halo(704,297,(70+110*g)*(1+.06*Math.sin(t*5)),[[0,`rgba(255,236,170,${.9*g})`],[.4,`rgba(255,190,80,${.5*g})`],[1,'rgba(255,180,70,0)']])}
+  /* the sweet between them charges like a flashbulb: the light draws in, brightens and flickers faster */
+  const q=cl((t-END.gold)/(END.flash-END.gold));X.globalAlpha=1;if(q>0&&!calm){const a=Math.min(1,q*1.4)*(.86+.14*Math.sin(q*q*60));
+   halo(704,297,lerp(210,64,q*q),[[0,`rgba(255,250,225,${a})`],[.35,`rgba(255,205,95,${.8*a})`],[1,'rgba(255,180,70,0)']]);halo(704,297,6+22*q*q,[[0,`rgba(255,255,255,${q})`],[1,'rgba(255,255,255,0)']])}
   X.restore()}
- /* ...and floods the page with gold, which clears to white */
- const f=cl((t-END.flood)/3);if(f>0){if(!calm)halo(704,297,40+f*f*2000,[[0,'#fffdf6'],[.55,'#fff6da'],[.76,'rgba(255,204,110,.92)'],[1,'rgba(255,190,90,0)']]);
-  X.save();X.globalAlpha=ease(cl(calm?f:(f-.7)/.3));X.fillStyle='#fffdf8';X.fillRect(0,0,W,H);X.restore()}
  if(t>END.card)envelopeEnd(t-END.card);
- const fin=$('fin'),a=ease(cl((t-END.card-(calm?1:7.6))/1));fin.hidden=a<=0;fin.style.opacity=a;
+ /* one bright flash, and the moment is caught */
+ const f=t-END.flash;if(f>0&&f<1.2&&!calm){X.save();X.globalAlpha=f<.07?f/.07:1-ease(cl((f-.16)/1));X.fillStyle='#fffcf2';X.fillRect(0,0,W,H);X.restore()}
+ const fin=$('fin'),a=ease(cl((t-END.card-(calm?1:8.8))/1));fin.hidden=a<=0;fin.style.opacity=a;
  /* the buttons and words leave with the page; a tap once it is still brings the buttons back */
  const el=$('sweets');el.style.filter=`grayscale(${drain})`;el.style.opacity=1-gone;el.style.visibility=gone<1?'':'hidden';
  for(const id of['b-back','b-again','b-en','n']){const e=$(id),o=1-gone;e.style.opacity=o;e.style.visibility=o>0?'':'hidden'}}
@@ -491,16 +493,17 @@ function coverPage(){const t=opening?(performance.now()-opening)/1000:0,T=perfor
  const {bot,eh}=envelopeAt(t,first,calm||opening?0:Math.sin(T*1.4)*4);
  if(!opening){glow(700,bot-eh*.48,90+18*Math.sin(T*2.6),'255,190,110',.5);X.textAlign='center';X.fillStyle='#fbf7ec';X.font='700 52px Charm,Mali,serif';if(calm||!FXSET.intro)X.fillText(FXSET.title===TITLES.th?'จดหมายรักบนเรือข้ามฟาก':'Love letters on the ferry',700,82);X.font='400 25px Mali,system-ui';X.fillStyle='#e9d9c4';X.fillText('Tap to break the seal',700,550);return}
  if(t>4.15){opening=0;closed=false;go(0)}}
-/* the close: out of the white, the two men on a sheet of letter paper, which folds away into the envelope;
-   the envelope turns over and The End is brushed where the title was */
+/* the close: the flash has caught the two of them; we pull back to find the picture is a letter, which folds away into
+   the envelope; the envelope turns over and The End is brushed where the title was */
 let keep=null;
 const endKey=()=>FXSET.title.replace('title','end');
 function envelopeEnd(t){
- if(!keep&&endInk)keep=make(W,H,g=>{g.drawImage(paper,0,0);g.globalCompositeOperation='multiply';g.translate(700,300);g.scale(.82,.82);g.drawImage(endInk[0],-700,-300)});
- night();const s=calm?9:t,turn=4.4;
- if(s<turn){envelopeAt(s<1.2?3.2:s<3.9?lerp(3.2,.5,(s-1.2)/2.7):lerp(.5,0,(s-3.9)/.5),keep||paper,0)}
+ if(!keep&&endInk)keep=make(W,H,g=>{g.drawImage(paper,0,0);g.globalCompositeOperation='multiply';const z=1+.07*ease(cl((END.flash-END.lines)/22));g.translate(700,300);g.scale(z,z);g.drawImage(endInk[0],-700,-330)});
+ night();const s=calm?9:t,hold=1.5,turn=hold+4.2;
+ /* the opening, run backwards from the moment the sheet fills the screen */
+ if(s<turn)envelopeAt(Math.max(0,4.1-Math.max(0,s-hold)),keep||paper,0);
  else faceUp(1-ease(cl((s-turn)/1.1)),1.3,calm?1:cl((s-turn-1.3)/2),endKey(),380,-68*ease(cl((s-turn)/1.1)));
- X.save();X.globalAlpha=1-ease(cl(t/1));X.fillStyle='#fffdf8';X.fillRect(0,0,W,H);X.restore()}
+ if(calm){X.save();X.globalAlpha=1-cl(t);X.fillStyle='#fffdf8';X.fillRect(0,0,W,H);X.restore()}}
 async function toCover(){endReset();ready=false;closed=true;opening=0;clearBox();$('sweets').hidden=true;$('n').textContent='';await load(0);const g=first.getContext('2d'),was=p;p=0;page1(0);g.drawImage(X.canvas,0,0);introAt=performance.now();ready=true;$('b-warm').hidden=false}
 function openSeal(){if(!ready||opening)return;if(introOn()){introAt=-1e9;return}$('b-warm').hidden=true;if(calm){closed=false;go(0)}else opening=performance.now()}
 /* only the pictures near the reader are unpacked, to spare the phone's memory */
@@ -535,13 +538,15 @@ function box(kind,from){
  words.classList.remove('in');dress(kind);from();void words.offsetWidth;words.classList.remove('off');words.classList.add('in');
  if(mate)meet=setTimeout(()=>{const mid=stage.clientWidth/2,bite=mate.offsetWidth*.055;mate.style.translate=`${mid+bite-mate.offsetLeft-mate.offsetWidth}px 0`;words.style.translate=`${mid-bite-words.offsetLeft}px 0`},calm?0:1300)}
 /* each sweet has its own place for its word, four down each side of the basket, so that all can be read together */
-const SLOT=[[14,29],[86,29],[14,47],[86,47],[14,65],[86,65],[14,83],[86,83]];
+/* where each ticket lands [x%, y%, degrees]: dropped by hand, not filed; neighbours only clip each other's margins */
+const SLOT=[[13,28,-7],[85.5,27,5],[22,48,6],[78.5,47,-8],[11.5,64,-4],[87,68,8],[23,83.5,4],[76,85,-5]];
 function sweets(){const el=$('sweets');el.textContent='';endReset();el.hidden=!PAGES[p].basket;if(el.hidden)return;
  KEEP.forEach(([th,rom,en,x,y],i)=>{const b=document.createElement('button');b.style.cssText=`left:${x/14}%;top:${y/6}%;rotate:${(i*47)%50-25}deg;background-image:url(${SRC.sweet||''})`;b.setAttribute('aria-label','Sweet '+(i+1));b.setAttribute('aria-expanded',false);
   let tag=null;
   b.onclick=e=>{e.stopPropagation();if(endAt&&performance.now()-endAt>END.drain*1000)return;if(tag){tag.remove();tag=null;b.classList.remove('open');b.setAttribute('aria-expanded',false);return}
    b.classList.add('open');b.setAttribute('aria-expanded',true);tag=document.createElement('div');tag.className='tag';tag.setAttribute('role','status');
-   const [l,t]=SLOT[i];tag.style.cssText=`left:${l}%;top:${t}%`;
+   const [l,t,turn]=SLOT[i];tag.style.cssText=`left:${l}%;top:${t}%;rotate:${turn}deg;background-image:url(${SRC['bx-ticket']})`;tag.dataset.no='No. '+(i+1);   /* each word comes up on a ferry ticket */
+   
    opened.add(i);if(opened.size===KEEP.length&&!endAt)endAt=performance.now();
    for(const [c,v] of[['r',rom],['t',th],['e',en]]){const d=document.createElement('div');d.className=c;d.textContent=v;if(c==='t')d.lang='th';tag.append(d)}el.append(tag)};el.append(b)})}
 function show(i){li=i;shut();tears(i);const [,who,rom,th,en]=PAGES[p].lines[i];box(KIND[who],()=>{face(who||'Commuter');sp=(WORDS.split[th]||'').split(' ');
