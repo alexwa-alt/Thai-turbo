@@ -113,7 +113,7 @@ function speakAs(){const k=S.set.me==='f'?'f':'m';if(k===spoken)return;spoken=k;
 // Leave it false here. `./build.sh app` makes a copy of the game with it on, in build/app/. Everything that differs asks APP_VERSION, or uses wd() below for words.
 const APP_VERSION=false;
 // The version shown in the Menu and sent with a fault report: the date, and a short code for what's in the game. build.sh fills it in.
-const BUILT='2027-01-02 · 5c01';self.BUILT=BUILT;
+const BUILT='2027-01-02 · 0099';self.BUILT=BUILT;
 const wd=(page,app)=>APP_VERSION?app:page; // words that differ: on claude.ai, then in the app
 document.documentElement.toggleAttribute('data-app',APP_VERSION);
 // Who runs the app. Shown in the privacy policy and when somebody reports a reply. Don't fill these in here: this file is public.
@@ -305,7 +305,7 @@ async function say(t,x=1){const n=++sayN;stopMic();vcStop();leFile?.pause();cons
   const q=sayQuiet=Promise.race([Promise.resolve().then(()=>tts?.stop()).catch(()=>{}),new Promise(r=>setTimeout(r,400))]).then(()=>new Promise(r=>setTimeout(r,60))).then(()=>{if(sayQuiet===q)sayQuiet=null})}
  if(sayQuiet)await sayQuiet;
  if(n!==sayN)return;const me=sayBusy={};
- try{await (dev?deviceSay(t,r):claudeSay(t,r));if(!me.old)audioFailed=false}catch(e){if(e?.code!=='stopped'&&!me.old){audioFailed=true;if(e?.code==='no_gesture')toast('Tap the speaker to hear it.');else if(!noVoiceTold){noVoiceTold=true;toast('No Thai voice is working here yet. Choose one in the Menu, under Sound and voices.')}}}
+ try{await (dev?deviceSay(t,r):claudeSay(t,r));if(!me.old)audioFailed=false}catch(e){if(e?.code!=='stopped'&&!me.old){audioFailed=true;if(e?.code==='no_gesture')toast('Tap the speaker to hear it.');else if(!noVoiceTold){noVoiceTold=true;if(dev?tts:voices.length)toast('That voice isn’t working. Choose another in the Menu, under Sound and voices.');else voiceHelp()}}}
  if(sayBusy===me)sayBusy=null}
 const hush=()=>{sayN++;vcStop();try{speechSynthesis.cancel()}catch{}try{tts?.stop().catch(()=>{})}catch{}};
 
@@ -561,6 +561,30 @@ const PLENTY=10;let wanted=null;
 function nudge(p,k){if(!on('nudge')||day().nudged||due().length<PLENTY)return false;day().nudged=1;save();wanted=[p,k];
  sheet('nudge','Before the new words',`<p class="lead">${due().length} things you’ve met are ready to come back. New words stick better once those are fresh, and a round takes about three minutes.</p><button class="go" data-act="water">Review first</button><button class="soft wide" data-act="meet-anyway">New words now</button>`);return true}
 EXTRA['meet-anyway']=()=>startMeet(...wanted);
+/* ---------- no Thai voice: how to add one ---------- */
+// Shown once, the first time nothing can say a line (src/05), and from Sound and voices while that's still so.
+// It sits on top of whatever is open, so closing it puts you back where you were.
+const VOICE_HOW=[
+ ['apple','On an iPhone or iPad',['Open the <b>Settings</b> app, then <b>Accessibility</b>.','Tap <b>Read &amp; Speak</b>. Some iPhones call it <b>Spoken Content</b>.','Tap <b>Voices</b>, then <b>Thai</b>.','Choose a voice and download it. It’s free.'],
+  'Silent mode may mute the voice. If you hear nothing, turn silent mode off and turn the volume up.'],
+ ['android','On an Android phone',['Open <b>Settings</b> and search for <b>text-to-speech</b>. It’s usually under <b>Accessibility</b>.','Tap the cog beside the speech engine in use.','Tap <b>Install voice data</b>, then <b>Thai</b>, and download it.']],
+ ['mac','On a Mac',['Open <b>System Settings</b>, then <b>Accessibility</b>, then <b>Read &amp; Speak</b> (or <b>Spoken Content</b>).','Press the <b>ⓘ</b> beside <b>System voice</b>.','Find <b>Thai</b>, download a voice, then press <b>Done</b>.']],
+ ['windows','On a Windows computer',['Open <b>Settings</b>, then <b>Time &amp; language</b>, then <b>Language &amp; region</b>.','Press <b>Add a language</b> and choose <b>Thai</b>.','Tick <b>Text-to-speech</b>, then press <b>Install</b>.']]];
+const deviceKind=()=>{const u=navigator.userAgent;return /iPhone|iPad|iPod/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1?'apple':/Android/.test(u)?'android':/Macintosh/.test(u)?'mac':/Windows/.test(u)?'windows':'apple'};
+function voiceHelp(){let d=$('#voicehelp');if(d?.open)return;
+ if(!d){d=document.createElement('dialog');d.id='voicehelp';d.setAttribute('aria-labelledby','vh-t');document.body.append(d);
+  d.addEventListener('close',()=>{if($('#sheet').open&&screen==='sound')soundCheck()})}
+ const mine=deviceKind(),steps=([,,l,note])=>`<ol>${l.map(x=>`<li>${x}</li>`).join('')}</ol>${note?`<p class="note">${note}</p>`:''}`,first=VOICE_HOW.find(x=>x[0]===mine);
+ d.innerHTML=`<div class="top"><h2 id="vh-t">Add a Thai voice</h2><button data-act="voice-close" aria-label="Close">✕</button></div>
+ <div class="vh-body" tabindex="-1"><p class="lead">No Thai voice is working here, so you can’t hear the lines yet. You can add one in your device’s settings. You don’t need a Thai keyboard.</p>
+ <h3>${first[1]}</h3>${steps(first)}
+ <p>Then ${wd('close your browser or the Claude app completely','close the app completely')} and open it again.</p>
+ <button class="go" data-act="voice-try">Try the voice</button><p class="hint" id="vh-said" role="status"></p>
+ <details><summary>Other phones and computers</summary>${VOICE_HOW.filter(x=>x!==first).map(x=>`<h3>${x[1]}</h3>${steps(x)}`).join('')}</details>
+ <button class="soft wide" data-act="voice-close">Carry on without sound</button></div>`;
+ d.showModal();d.querySelector('.vh-body').focus({preventScroll:true});d.querySelector('.vh-body').scrollTop=0}
+Object.assign(EXTRA,{'voice-help':voiceHelp,'voice-close':()=>$('#voicehelp').close(),
+ 'voice-try':async()=>{loadVoices();await say(TEST());const p=$('#vh-said');if(p)p.textContent=audioFailed||!canSpeak()?'Still no Thai voice. Check that the download has finished, then open this again from the start.':'If you heard Thai, you’re all set.'}});
 /* ---------- home screen and visits: every place is open from the start ---------- */
 // A word can be useful in several places. It is introduced in whichever one you reach first and counts as met in all of them.
 // Words shown to be known in "Where are my gaps?" count too, so nobody is asked to learn them.
@@ -1348,7 +1372,7 @@ function howYouSpeak(){sheet('speak','How you speak',`<p class="lead">The people
 function pickWay(b){setS('me',b.dataset.k);render();say(me().th);if(screen==='speak')return howYouSpeak();const box=b.closest('.ways');if(box)box.innerHTML=`<p class="hint">You’ll speak with <b>${me().i}</b> and <b>${me().end}</b>. You can change this in the Menu, under How you speak.</p>`}
 function soundCheck(){const v=S.set;sheet('sound','Sound and voices',`<p class="lead">${APP_VERSION&&!tts?'Play your phone’s Thai voice to check that it works.':'Play each voice and keep the one that sounds most like real Thai.'} You should hear: <b>sà-wàd-dee ${me().end}, wan-née gài yùu nai sǔan</b>.</p>
  <div class="wlist"><div><span><b>Your device’s Thai voice</b><br>${voices.length?esc(voices[0].name):wd('None found on this device or browser','None found. You can add a Thai voice in your phone’s settings, where it reads text aloud')}</span><button data-act="test" data-v="device" ${voices.length?'':'disabled'}>Play</button><button data-act="use" data-v="device" class="${v.voice==='device'?'yes':''}" ${voices.length?'':'disabled'}>${v.voice==='device'?'In use':'Use'}</button></div>${APP_VERSION&&!tts?'':`
- <div><span><b>${wd('Claude’s voice','The app’s own voice')}</b><br>${tts?'Thai is untested, so trust your ear':'Not offered in this browser or app'}</span><button data-act="test" data-v="claude" ${tts?'':'disabled'}>Play</button><button data-act="use" data-v="claude" class="${v.voice==='claude'?'yes':''}" ${tts?'':'disabled'}>${v.voice==='claude'?'In use':'Use'}</button></div>`}</div>
+ <div><span><b>${wd('Claude’s voice','The app’s own voice')}</b><br>${tts?'Thai is untested, so trust your ear':'Not offered in this browser or app'}</span><button data-act="test" data-v="claude" ${tts?'':'disabled'}>Play</button><button data-act="use" data-v="claude" class="${v.voice==='claude'?'yes':''}" ${tts?'':'disabled'}>${v.voice==='claude'?'In use':'Use'}</button></div>`}</div>${silent()?'<button class="soft wide" data-act="voice-help">How to add a Thai voice</button>':''}
  <label class="set">Speaking speed <input type="range" id="rate" min=".7" max="1.1" step=".05" value="${v.rate}"></label>
  ${APP_VERSION&&!canListen()?'':`<h3>Can it hear your Thai?</h3>${heardBox()}`}
  <h3>Settings</h3>${subsPick()}<label class="set"><input type="checkbox" id="eng" ${v.eng?'checked':''}> Show English under every line. Without it, tap a word for its meaning first</label><label class="set"><input type="checkbox" id="signs" ${v.signs?'checked':''}> Review in the plainer lettering used on city signs</label><label class="set"><input type="checkbox" id="still" ${still()?'checked':''}> Keep the pictures still</label>${glowSetting()}<label class="set"><input type="checkbox" id="fx" ${v.fx===false?'':'checked'}> Sound effects when you get something new</label>`)}
