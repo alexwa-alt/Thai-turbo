@@ -123,8 +123,7 @@ const PAGES=[
   [8,'The letter','chǎn tam hâi toe kon diaow','ฉันทำให้เธอคนเดียว','I make them only for you.']]},
  {pic:'scene-then-b',ink:1,lines:[
   [1.5,'The letter','pûu-chaai sǒhng kon rák gan','ผู้ชายสองคนรักกัน','Two men who love each other.'],
-  [5.5,'The letter','tâa mee kon róo kǎo jà wâa yang-ngai','ถ้ามีคนรู้ เขาจะว่ายังไง','If people knew, what would they say?'],
-  [10.0,'','chǎn pôeng róo wâa bpen pûu-chaai sǒhng kon','ฉันเพิ่งรู้ว่าเป็นผู้ชายสองคน','I’ve only just learnt it’s two men.']]},
+  [5.5,'The letter','tâa mee kon róo kǎo jà wâa yang-ngai','ถ้ามีคนรู้ เขาจะว่ายังไง','If people knew, what would they say?']]},
  {pic:'p6-home',lines:[
   [1.0,'','keun nán chǎn joe jòd-mǎai têe yang mâi dâai bpòed','คืนนั้นฉันเจอจดหมายที่ยังไม่ได้เปิด','That night I found a letter that hadn’t been opened.'],
   [5.0,'','bon jòd-mǎai kǐan wâa têe tâa ruea gào têeow sùd-táai maa ná','บนจดหมายเขียนว่า ที่ท่าเรือเก่า เที่ยวสุดท้าย มานะ','On the letter: “The old pier, the last boat. Please come.”'],
@@ -144,7 +143,7 @@ const PAGES=[
   [8.5,'Ticket collector','phǒm mâi bpòed láew waang wái têe doem','ผมไม่เปิด แล้ววางไว้ที่เดิม','I didn’t open it. I put it back.'],
   [11.5,'Commuter','tam-mai khá','ทำไมคะ','Why?'],
   [13.5,'Ticket collector','mâi châi rûeang kǒhng phǒm khráb','ไม่ใช่เรื่องของผมครับ','It wasn’t my business.'],
-  [16,'Ticket collector','phǒm mâi yàag hâi kon ùen róo','ผมไม่อยากให้คนอื่นรู้','I didn’t want others to find out.']]},
+  [16,'Ticket collector','phǒm mâi yàag hâi krai róo rûeang kǒhng pûak-kǎo','ผมไม่อยากให้ใครรู้เรื่องของพวกเขา','I didn’t want anyone to find out about them.']]},
  {pic:'p9-lane',lines:[
   [1.0,'','chǎn dtaam grà-dàad hòh lûug-om bpai têe soi gào','ฉันตามกระดาษห่อลูกอมไปที่ซอยเก่า','I followed the sweet wrapper to an old lane.']]},
  {pic:'p10-shop',lines:[
@@ -178,7 +177,7 @@ const PAGES=[
   [8.5,'','dtàe tǒhn yen kǎo hòh lûug-om sěe daeng wái an nùeng','แต่ตอนเย็น เขาห่อลูกอมสีแดงไว้อันหนึ่ง','But that evening, he wrapped one red sweet.']]},
  {pic:'e-p18-then',ink:1,lines:[
   [4,'The old man','a-ròi mái yôhng','อร่อยไหม โย่ง','Is it good, Yohng?'],
-  [7,'The tall man','a-ròi mǔean doem','อร่อยเหมือนเดิม','As good as ever.']]},
+  [8.7,'The tall man','a-ròi mǔean doem','อร่อยเหมือนเดิม','As good as ever.']]},
  {pic:'e1-dusk',lines:[]},
  {basket:1,lines:[]}];
 /* nothing that belongs to a later line moves until the reader taps for it: HOLD is where one-off movement waits */
@@ -340,15 +339,16 @@ function wash(T,img,fy){const k=span(T,2.2,3.5)-span(T,5.3,6.3);if(k<=0||!img)re
  X.drawImage(held11,0,0)}
 /* the empty wrapper (make_wrapper.py): drawn in thin upright strips, so it can flutter in the air and sag where it rests */
 const bent=make(680,340);
-function scrap(x,y,tw,flip,s,T=0,flutter=0,sag=0){const img=I.wrapper;if(!img)return;const g=bent.getContext('2d'),N=34,sw=img.width/N;g.clearRect(0,0,680,340);
+function scrap(x,y,tw,flip,s,T=0,flutter=0,sag=0,sunk=false){const img=I.wrapper;if(!img)return;const g=bent.getContext('2d'),N=34,sw=img.width/N;g.clearRect(0,0,680,340);
  for(let i=0;i<N;i++){const u=(i+.5)/N*2-1,dy=sag*u*u*62+flutter*Math.sin(u*3.1-T*6)*26*Math.abs(u);g.drawImage(img,i*sw,0,Math.min(sw+1,img.width-i*sw),img.height,i*sw,51-sag*22+dy,sw+1,img.height)}
- X.save();X.translate(x,y);X.rotate(tw);X.scale(s,s*flip);X.shadowColor='rgba(40,10,10,.32)';X.shadowBlur=8;X.shadowOffsetY=5;X.drawImage(bent,-31,-15.5,62,31);X.restore()}
+ X.save();X.translate(x,y);X.rotate(tw);X.scale(s,s*flip);if(sunk){X.globalCompositeOperation='multiply';X.globalAlpha*=.85}   /* lets the painting's ink lines show through it */
+ else{X.shadowColor='rgba(40,10,10,.32)';X.shadowBlur=8;X.shadowOffsetY=5}X.drawImage(bent,-31,-15.5,62,31);X.restore()}
 function dust(T){const r=rnd(211);for(let i=0;i<46;i++){const x=r()*W+Math.sin(T*.9+i)*16,y=(r()*H+T*(16+r()*28))%H,s=1+r()*1.6;glow(x,y,s*2.8,'255,236,196',.35);X.fillStyle='rgba(255,250,232,.6)';X.beginPath();X.arc(x,y,s*.6,0,7);X.fill()}}
 function scenePage(T){const real=T,stop=PAGES[p].pic==='p11-tin';let hold=0;
  if(stop){hold=span(real,2.2,3.2)-span(real,5.3,6.3);if(!calm)T=real<2.2?real:real<5.4?2.2:real-3.2}
  const P=PAGES[p],key=P.pic,f=FX[key]||{},c=f.cam||[1.02,700,300,1.09,700,300,14],k=span(T,0,c[6]),z=lerp(c[0],c[3],k),fx=lerp(c[1],c[4],k),fy=lerp(c[2],c[5],k);
  X.save();if(stop)camera(1.02+.27*span(real,1.4,5.6)-.13*span(real,5.6,9),745,165);else if(f.wide){const w=span(T,f.wide[0],f.wide[1]);camera(lerp(z,1.02,w),lerp(fx,700,w),lerp(fy,300,w))}else camera(z,fx,fy);
- if(key==='p7-pier')camera(1+1.1*span(T,11.6,14.6),985,372);
+ if(key==='p7-pier')camera(1+.8*span(T,11.6,14.6),985,372);
  if(P.ink){if(inkFor!==key&&I[key]){INK=inkLayers(I[key],f.fy??.5);inkFor=key}
   const g=inkScene.getContext('2d'),d=span(T,.2,2.4),col=span(T,1.6,4.2);g.drawImage(paper,0,0);g.fillStyle='rgba(245,242,234,.85)';g.fillRect(0,0,W,H);
   if(INK){if(col<1&&d>0){g.save();blobs(g,d,3,520);g.clip();g.drawImage(INK[1],0,0);g.restore()}
@@ -356,7 +356,7 @@ function scenePage(T){const real=T,stop=PAGES[p].pic==='p11-tin';let hold=0;
   X.drawImage(inkScene,0,0)}
  else painting(X,key,T);
  if(stop)wash(real,I[key],f.fy??.5);
- if(key==='p7-pier'){scrap(984,370,-.35+Math.sin(T*2.2)*.09,.9+.1*Math.cos(T*1.7),1.35,T,.25,.8);glow(986,372,48,'255,190,150',(.18+.14*Math.sin(T*3))*span(T,11.5,12.5))}
+ if(key==='p7-pier')scrap(983,374,-.34+Math.sin(T*1.1)*.012,.95,.72,T,0,.9,true);   /* small and nearly still: a thing to find, not a thing that shouts */
  effects(key,T);
  /* another look blooms over the page: the past coming back, or colour reaching the ink */
  if(f.bloom){const [other,at,x,y]=f.bloom,b=span(T,at,at+(key==='e-p18-then'?4:3.5));const gone=f.back?span(T,f.back,f.back+1.5):0;if(b>0&&gone<1&&I[other]){X.save();X.globalAlpha=1-gone;if(b<1){X.beginPath();const R=b*b*1500;for(let a=0;a<6.3;a+=.15){const q=R*(1+Math.sin(a*5)*.13+Math.sin(a*11+2)*.06);X.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}X.clip()}cover(X,I[other]);X.restore()}}
@@ -367,13 +367,13 @@ function scenePage(T){const real=T,stop=PAGES[p].pic==='p11-tin';let hold=0;
  if(key==='e1-dusk')evening(T,span(T,1,9)*.95);
  if(stop){if(hold>0){const g=X.createRadialGradient(730,250,230,730,300,860);g.addColorStop(0,'rgba(20,14,30,0)');g.addColorStop(1,`rgba(20,14,30,${hold*.4})`);X.fillStyle=g;X.fillRect(0,0,W,H)}
   dust(real<2.2?real:real<5.4?2.2+(real-2.2)*.15:real-2.72);
-  if(real>2.4&&real<9){const k=(real-2.4)/6.4;scrap(lerp(560,640,k)+Math.sin(real*1.5)*38,lerp(-40,640,k),Math.sin(real*1.15)*.9,.35+.65*Math.abs(Math.cos(real*1.25)),2.3,real,.9,0)}}}
+  if(real>2.4&&real<9){const k=(real-2.4)/6.4;X.save();X.globalAlpha=1-span(k,.75,1);scrap(lerp(430,465,k)+Math.sin(real*.9)*14,lerp(-30,330,k),Math.sin(real*.8)*.45,.6+.4*Math.abs(Math.cos(real*.8)),.85,real,.15,0,true);X.restore()}}}
 const both=make(W,H);
 /* page 18: warmth runs out from the sweet, then the young and the old are there together for one breath */
 function warmth(T,f){const [other,at,x,y]=f.bloom,b=span(T,at,at+4),R=b*b*1500;
  if(b>0&&b<1){const g=X.createRadialGradient(x,y,Math.max(0,R-90),x,y,R+130);g.addColorStop(0,'rgba(255,190,110,0)');g.addColorStop(.45,`rgba(255,196,112,${.75*(1-b*.6)})`);g.addColorStop(1,'rgba(255,190,110,0)');X.save();X.globalCompositeOperation='lighter';X.fillStyle=g;X.fillRect(0,0,W,H);X.restore()}
  glow(x,y,120+30*Math.sin(T*2),'255,170,90',.4*span(T,at-1,at));
- const a=span(T,9.6,10.8)-span(T,11.6,13.2);if(a>0&&I['e-p18-then']){/* only the two of them turn; the river stays in colour */
+ const a=span(T,11.3,12.5)-span(T,13.3,14.9);if(a>0&&I['e-p18-then']){/* only the two of them turn; the river stays in colour */
   const g=both.getContext('2d');g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);cover(g,I['e-p18-then']);g.globalCompositeOperation='destination-in';
   g.save();g.translate(690,320);g.scale(1,.8);const m=g.createRadialGradient(0,0,130,0,0,290);m.addColorStop(0,'#000');m.addColorStop(1,'#0000');g.fillStyle=m;g.fillRect(-700,-500,1400,1000);g.restore();
   X.globalAlpha=a*.6;X.drawImage(both,0,0);X.globalAlpha=1;glow(x,y-110,430,'255,226,170',a*.3)}}
@@ -384,7 +384,7 @@ function basketPage(T){X.drawImage(paper,0,0);glow(700,380,640,'255,214,150',.35
 /* the ending nobody is told about. Once every sweet has been unwrapped the page is left alone to be read, then the
    colour drains, the words, sweets and basket fade to bare paper, and the two of them surface in ink, side by side.
    Seconds after the last sweet: */
-const END={drain:3.5,gone:5.8,lines:8,wash:9.6,still:13};
+const END={drain:.3,gone:2.6,lines:4.8,wash:6.4,still:9.8};   /* seconds after the last sweet is unwrapped */
 let endAt=0,peek=false,endInk=null;const opened=new Set();
 function ending(){if(!endAt||!PAGES[p]?.basket)return;const t=(performance.now()-endAt)/1000,drain=ease(cl((t-END.drain)/2)),gone=ease(cl((t-END.gone)/2));
  if(drain>0){X.save();X.globalCompositeOperation='saturation';X.globalAlpha=drain;X.fillStyle='#808080';X.fillRect(0,0,W,H);X.restore()}
