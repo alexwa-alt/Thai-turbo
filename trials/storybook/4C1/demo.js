@@ -1,32 +1,10 @@
 
 /* ---- the effects demo: only the pages in question, each effect Off, Subtle or Bold ---- */
-const D={intro:1,w1:1,w3:1,w8:1,w13:1,w14:1,b12:1};
+const D={intro:1,w1:2,w3:1,w8:1,w13:1,w14:1,b12:1};
 const TABS=[['Opening',-1,[['intro','Ink title, envelope turns']]],['W1 Sunset',0,[['w1','W1']]],['W3 Ink river',2,[['w3','W3']]],['W8 Lanterns',6,[['w8','W8']]],['W13 Door light',15,[['w13','W13']]],['W14 + B12',16,[['w14','W14 Flying lines'],['b12','B12 Tear']]]];
 const HOW=['Tap the envelope to skip or to break the seal.','Each tap brings the sun lower and lights more lamps.','Tap once after the first line to pour the ink.','Tap to the second line for the crowd, then once more to lose it.','Tap once: the light narrows and goes.','Tap once to hear from the letter.'];
 let tab=0;
 const held_=T=>Math.min(T,HOLD);
-/* W1: the sun goes down as you read and lamps come on along the far bank */
-let sunk=0,sunAt=0;
-/* everything in the river painting that is not open sky (roofs, trees, spire, water), found once,
-   column by column, so the sun can be drawn behind it */
-let land=null;const sunLayer=make(W,H);
-function landMask(){if(land)return land;const w=1200,h=Math.round(w*I.river.height/I.river.width),m=make(w,h,g=>g.drawImage(I.river,0,0,w,h)),g=m.getContext('2d'),d=g.getImageData(0,0,w,h),p=d.data,top=Math.round(h*.3);
- for(let x=0;x<w;x++){let run=0,from=h;for(let y=top;y<h;y++){const i=(y*w+x)*4,a=p[i],b=p[i+1],c=p[i+2];run=a*.3+b*.59+c*.11<198||Math.max(a,b,c)-Math.min(a,b,c)>72?run+1:0;if(run===3){from=y-2;break}}
-  for(let y=0;y<h;y++)p[(y*w+x)*4+3]=y<from?0:255}
- g.putImageData(d,0,0);return land=m}
-function demoSky(T){const k=D.w1;if(!k)return;const now_=performance.now(),dt=Math.min(.1,(now_-sunAt)/1000);sunAt=now_;
- const goal=window.still!==undefined?cl(window.still/10):[.12,.55,1][Math.max(0,rel)]??1;sunk+=(goal-sunk)*Math.min(1,dt*1.1);const s=sunk,B=k===2;
- X.save();X.globalCompositeOperation='multiply';const g=X.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgba(${B?'120,120,190':'190,170,215'},${s*(B?.85:.5)})`);g.addColorStop(.5,`rgba(255,${B?150:185},${B?110:150},${s*(B?.75:.45)})`);g.addColorStop(1,`rgba(${B?'130,100,160':'190,170,200'},${s*(B?.7:.4)})`);X.fillStyle=g;X.fillRect(0,0,W,H);X.restore();
- const sx=1070,sy=lerp(70,292,s),o=sunLayer.getContext('2d');
- o.globalCompositeOperation='source-over';o.clearRect(0,0,W,H);
- const h=o.createRadialGradient(sx,sy,0,sx,sy,B?210:130);h.addColorStop(0,`rgba(255,150,80,${B?.7:.45})`);h.addColorStop(1,'rgba(255,150,80,0)');o.fillStyle=h;o.fillRect(0,0,W,H);
- o.fillStyle=`rgba(255,${Math.round(lerp(235,130,s))},${Math.round(lerp(190,80,s))},${B?.95:.75})`;o.beginPath();o.arc(sx,sy,B?34:22,0,7);o.fill();
- o.globalCompositeOperation='destination-out';o.drawImage(landMask(),R.x,R.y,R.w,R.h);X.drawImage(sunLayer,0,0);
- /* a little of the warmth still spills over the roofs */
- glow(sx,sy,B?150:100,'255,150,80',.18);
- const r=rnd(61),N=B?34:18;for(let i=0;i<N;i++){const x=(i+.2+r()*.6)*(W/N)+(R.x+40),y=306+r()*20,on=cl((s-.2-((i*7)%N)/N*.75)*14);if(!on)continue;
-  glow(x,y,B?24:14,'255,190,90',on*(B?.85:.6));X.fillStyle=`rgba(255,236,180,${on})`;X.beginPath();X.arc(x,y,B?3.6:2.4,0,7);X.fill();
-  for(let j=1;j<(B?8:5);j++){X.fillStyle=`rgba(255,200,110,${on*(.5-j*.055)})`;X.fillRect(x-5+Math.sin(T*3+j*1.7+i)*j*1.4,y+12+j*8,10,2)}}}
 /* W3: ink runs off the letter into the river and carries you into the memory */
 function inkRiver(T){const B=D.w3===2,t=held_(T);X.drawImage(reading(5.4),0,0);evening(T,.45);
  const run=span(T,5.4,7),fill=span(T,6.2,8.2),show_=span(T,7.9,10.2);
@@ -59,12 +37,6 @@ function swallows(T){const B=D.w14===2,N=B?18:7,t=held_(T),r=rnd(83);
   if(T<at-.5)continue;X.save();X.translate(x,y);X.scale(s,s);X.strokeStyle=`rgba(38,28,52,${lift*(1-span(T,at+5.5,at+7)*.6)})`;X.lineWidth=B?3.6:2.6;X.lineCap='round';X.lineJoin='round';X.beginPath();
   for(let k=0;k<=24;k++){const q=k/24-.5,wr=Math.sin(k*1.9+ph)*5*(k%3?1:.4),bird=-Math.abs(q)*2*(flap+8)+Math.sin(Math.abs(q)*Math.PI*2)*-9;const px=q*len*lerp(1.5,1.15,m),py=lerp(wr,bird,m);k?X.lineTo(px,py):X.moveTo(px,py)}X.stroke();
   if(m>.8){X.fillStyle=X.strokeStyle;X.beginPath();X.ellipse(0,1,6,3,0,0,7);X.fill();X.beginPath();X.moveTo(3,1);X.lineTo(13,9);X.lineTo(8,1);X.fill()}X.restore()}}
-/* B12: a tear spots the letter's box and the ink spreads a little */
-let tearT=0;
-function demoBox(i){clearTimeout(tearT);for(const e of words.querySelectorAll('.drop,.stain'))e.remove();if(!(D.b12&&p===16&&i===1))return;
- const B=D.b12===2;tearT=setTimeout(()=>{for(const [x,y,size,wait] of B?[[58,38,4.6,0],[73,66,3,.9]]:[[60,38,2,0],[72,66,1.5,.8]]){
-  const d=document.createElement('i');d.className='drop';d.style.cssText=`left:${x}%;top:${y}%;animation-delay:${wait}s`+(B?'':';width:.58em;height:.8em;margin:-.4em -.29em');
-  const s=document.createElement('i');s.className='stain';s.style.cssText=`left:${x}%;top:${y}%;width:${size}em;height:${size*.82}em;animation-delay:${wait+.55}s;--blur:${B?2.2:1.1}px`;words.append(s,d)}},2500)}
 /* the opening: the envelope faces you, the title is brushed on it, then it turns over */
 let introAt=0,front=null;
 const introOn=()=>D.intro&&(performance.now()-introAt)/1000<(D.intro===2?5.6:4.4);
@@ -81,7 +53,7 @@ function introPage(){const B=D.intro===2,t=(performance.now()-introAt)/1000,img=
  X.restore()}
 function demoFx(key,T){if(p===6&&D.w8)lanterns(T);if(p===15&&D.w13)doorLight(T);if(p===16&&D.w14)swallows(T)}
 function demoEnd(){play(tab)}
-async function play(n){tab=n;const [,page]=TABS[n];window.still=undefined;sunk=0;demoBox(-1);paintBar();
+async function play(n){tab=n;const [,page]=TABS[n];window.still=undefined;sunk=0;FXSET.sunset=D.w1;FXSET.tear=D.b12;paintBar();
  if(page<0){opening=0;await toCover();introAt=performance.now();$('b-warm').hidden=true}else{await go(page);$('b-warm').hidden=true}}
 function paintBar(){const el=$('demo');el.innerHTML='';const row=c=>{const d=document.createElement('div');d.className=c;el.append(d);return d},
   btn=(d,text,on,fn)=>{const b=document.createElement('button');b.textContent=text;b.setAttribute('aria-pressed',on);b.onclick=fn;d.append(b)};

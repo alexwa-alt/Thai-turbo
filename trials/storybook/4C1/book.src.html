@@ -89,6 +89,10 @@ button{font:inherit;font-size:13px;border:0;border-radius:14px;padding:5px 11px;
 #warm button{min-height:48px;min-width:64px;padding:2px 14px;font:600 15px Mali,system-ui;background:#fff;border:1.5px solid #a2452f;border-radius:14px;line-height:1.2}
 #warm button.go{background:#a2452f;color:#fffaf0}#warm button:disabled{opacity:.35}#warm button.link{border:0;background:none;text-decoration:underline;font-weight:400}
 #warm ul{list-style:none;padding:0;margin:4px 0;display:grid;grid-template-columns:repeat(4,auto);gap:4px 16px;font-size:14px}
+.drop{position:absolute;width:.8em;height:1.1em;margin:-.55em -.4em;border-radius:50% 50% 50% 50%/65% 65% 38% 38%;background:radial-gradient(circle at 35% 65%,#fffc,#a9c4dcaa);animation:drop .6s ease-in both;pointer-events:none}
+.stain{position:absolute;translate:-50% -50%;border-radius:48% 52% 55% 45%;background:radial-gradient(closest-side,#7a66891f 55%,#5b47685c 82%,#5b476800);backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));animation:stain 2.2s ease-out both;pointer-events:none}
+@keyframes drop{0%{transform:translateY(-9em);opacity:0}30%{opacity:1}90%{transform:none;opacity:1}100%{transform:scale(1.8,.3);opacity:0}}
+@keyframes stain{from{scale:.15;opacity:0}20%{opacity:1}}
 </style></head><body>
 <div id="wrap"><div id="stage"><canvas id="c" width="1400" height="600" aria-label="Story picture. Tap to go on."></canvas>
 <div id="words" class="off" aria-live="polite"><span id="face" role="img" hidden></span><div id="txt"><div id="rom"></div><div id="th" lang="th"></div><div id="en"></div><div id="gl" role="status" hidden></div></div></div>
@@ -200,9 +204,39 @@ const deck=(bob)=>{const s=1.07;X.drawImage(I.deck,-W*(s-1)/2,-H*(s-1)/2+bob,W*s
 function evening(T,k){X.save();X.globalCompositeOperation='multiply';const g=X.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgba(255,196,160,${k*.55})`);g.addColorStop(1,`rgba(190,170,220,${k*.35})`);X.fillStyle=g;X.fillRect(0,0,W,H);X.restore();glow(1180,170,380,'255,190,110',.18*k)}
 function camera(z,x,y){X.translate(x,y);X.scale(z,z);X.translate(-x,-y)}
 const bob=T=>Math.sin(T*1.25)*3;
+/* strength of each: 0 off, 1 subtle, 2 bold */
+const FXSET={sunset:2,tear:1};
+/* the sun goes down as you read and lamps come on along the far bank */
+let sunk=0,sunAt=0;
+/* everything in the river painting that is not open sky (roofs, trees, spire, water), found once,
+   column by column, so the sun can be drawn behind it */
+let land=null;const sunLayer=make(W,H);
+function landMask(){if(land)return land;const w=1200,h=Math.round(w*I.river.height/I.river.width),m=make(w,h,g=>g.drawImage(I.river,0,0,w,h)),g=m.getContext('2d'),d=g.getImageData(0,0,w,h),p=d.data,top=Math.round(h*.3);
+ for(let x=0;x<w;x++){let run=0,from=h;for(let y=top;y<h;y++){const i=(y*w+x)*4,a=p[i],b=p[i+1],c=p[i+2];run=a*.3+b*.59+c*.11<198||Math.max(a,b,c)-Math.min(a,b,c)>72?run+1:0;if(run===3){from=y-2;break}}
+  for(let y=0;y<h;y++)p[(y*w+x)*4+3]=y<from?0:255}
+ g.putImageData(d,0,0);return land=m}
+function sunset(T){const k=FXSET.sunset;if(!k)return;const now_=performance.now(),dt=Math.min(.1,(now_-sunAt)/1000);sunAt=now_;
+ const goal=window.still!==undefined?cl(window.still/10):[.12,.55,1][Math.max(0,rel)]??1;sunk+=(goal-sunk)*(calm?1:Math.min(1,dt*1.1));const s=sunk,B=k===2;
+ X.save();X.globalCompositeOperation='multiply';const g=X.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgba(${B?'120,120,190':'190,170,215'},${s*(B?.85:.5)})`);g.addColorStop(.5,`rgba(255,${B?150:185},${B?110:150},${s*(B?.75:.45)})`);g.addColorStop(1,`rgba(${B?'130,100,160':'190,170,200'},${s*(B?.7:.4)})`);X.fillStyle=g;X.fillRect(0,0,W,H);X.restore();
+ const sx=1070,sy=lerp(70,292,s),o=sunLayer.getContext('2d');
+ o.globalCompositeOperation='source-over';o.clearRect(0,0,W,H);
+ const h=o.createRadialGradient(sx,sy,0,sx,sy,B?210:130);h.addColorStop(0,`rgba(255,150,80,${B?.7:.45})`);h.addColorStop(1,'rgba(255,150,80,0)');o.fillStyle=h;o.fillRect(0,0,W,H);
+ o.fillStyle=`rgba(255,${Math.round(lerp(235,130,s))},${Math.round(lerp(190,80,s))},${B?.95:.75})`;o.beginPath();o.arc(sx,sy,B?34:22,0,7);o.fill();
+ o.globalCompositeOperation='destination-out';o.drawImage(landMask(),R.x,R.y,R.w,R.h);X.drawImage(sunLayer,0,0);
+ /* a little of the warmth still spills over the roofs */
+ glow(sx,sy,B?150:100,'255,150,80',.18);
+ const r=rnd(61),N=B?34:18;for(let i=0;i<N;i++){const x=(i+.2+r()*.6)*(W/N)+(R.x+40),y=306+r()*20,on=cl((s-.2-((i*7)%N)/N*.75)*14);if(!on)continue;
+  glow(x,y,B?24:14,'255,190,90',on*(B?.85:.6));X.fillStyle=`rgba(255,236,180,${on})`;X.beginPath();X.arc(x,y,B?3.6:2.4,0,7);X.fill();
+  for(let j=1;j<(B?8:5);j++){X.fillStyle=`rgba(255,200,110,${on*(.5-j*.055)})`;X.fillRect(x-5+Math.sin(T*3+j*1.7+i)*j*1.4,y+12+j*8,10,2)}}}
+/* a tear spots the letter's box and the ink spreads a little */
+let tearT=0;
+function tears(i){clearTimeout(tearT);for(const e of words.querySelectorAll('.drop,.stain'))e.remove();if(calm||!(FXSET.tear&&p===16&&i===1))return;
+ const B=FXSET.tear===2;tearT=setTimeout(()=>{for(const [x,y,size,wait] of B?[[58,38,4.6,0],[73,66,3,.9]]:[[60,38,2,0],[72,66,1.5,.8]]){
+  const d=document.createElement('i');d.className='drop';d.style.cssText=`left:${x}%;top:${y}%;animation-delay:${wait}s`+(B?'':';width:.58em;height:.8em;margin:-.4em -.29em');
+  const s=document.createElement('i');s.className='stain';s.style.cssText=`left:${x}%;top:${y}%;width:${size}em;height:${size*.82}em;animation-delay:${wait+.55}s;--blur:${B?2.2:1.1}px`;words.append(s,d)}},2500)}
 function page1(T){
  X.save();camera(1.05-.05*span(T,0,8),620,380);
- river(T,span(T,0,14)*70);deck(bob(T));
+ river(T,span(T,0,14)*70);sunset(T);deck(bob(T));
  figure(I.sit,520,566+bob(T),352,T,false);
  const k=span(T,2.4,4.6),walking=k>0&&k<1;
  if(T>2.4)figure(I.collector,lerp(1560,900,k),576+bob(T)+(walking?-Math.abs(Math.sin(T*7))*9:0),470,T,true,.6);
@@ -366,7 +400,7 @@ const last=make(W,H);let turned=false;
 let p=0,t0=0,li=-1,ready=false,jump=0;
 const words=document.getElementById('words'),$=i=>document.getElementById(i);
 const now=()=>(performance.now()-t0)/1000+jump;
-async function go(n){if(n<0||n>=PAGES.length)return toCover();closed=false;$('b-warm').hidden=true;warm.hidden=true;clearBox();$('sweets').hidden=true;ready=false;await load(n);if(n===2&&!mem)prepareMemory();
+async function go(n){tears(-1);sunk=0;if(n<0||n>=PAGES.length)return toCover();closed=false;$('b-warm').hidden=true;warm.hidden=true;clearBox();$('sweets').hidden=true;ready=false;await load(n);if(n===2&&!mem)prepareMemory();
  const g=last.getContext('2d');g.drawImage(X.canvas,0,0);turned=n>0;p=n;ready=true;words.classList.toggle('top',!!PAGES[p].top);t0=performance.now();jump=calm?40:0;li=-1;rel=0;shut();sweets();words.classList.add('off');$('n').textContent=`${p+1} / ${PAGES.length}`}
 /* the speaker's face beside the line; the narrator is the commuter, and a letter shows an envelope */
 function face(who){const f=$('face');f.hidden=!who;f.setAttribute('aria-label',who);f.innerHTML='';f.style.backgroundImage='';
@@ -396,7 +430,7 @@ function sweets(){const el=$('sweets');el.textContent='';el.hidden=!PAGES[p].bas
    b.classList.add('open');b.setAttribute('aria-expanded',true);tag=document.createElement('div');tag.className='tag';tag.setAttribute('role','status');
    const [l,t]=SLOT[i];tag.style.cssText=`left:${l}%;top:${t}%`;
    for(const [c,v] of[['r',rom],['t',th],['e',en]]){const d=document.createElement('div');d.className=c;d.textContent=v;if(c==='t')d.lang='th';tag.append(d)}el.append(tag)};el.append(b)})}
-function show(i){li=i;shut();const [,who,rom,th,en]=PAGES[p].lines[i];box(KIND[who],()=>{face(who||'Commuter');sp=(WORDS.split[th]||'').split(' ');
+function show(i){li=i;shut();tears(i);const [,who,rom,th,en]=PAGES[p].lines[i];box(KIND[who],()=>{face(who||'Commuter');sp=(WORDS.split[th]||'').split(' ');
  const box=$('rom');box.textContent='';let n=0;
  rom.split(/(\p{L}[\p{L}\p{M}-]*)/u).forEach((t,k)=>{if(!(k%2)){box.append(t);return}
   const b=document.createElement('button'),w=sp[n++];b.className='w';b.textContent=t;b.setAttribute('aria-expanded',false);
