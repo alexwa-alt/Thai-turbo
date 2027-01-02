@@ -27,7 +27,7 @@ These ratings are Claude’s estimates, so change any that feel wrong.
 | 4 | [Your own business](#4-your-own-business) | High | Agreed as an idea | A plan, and which business comes first |
 | 5 | [A pet at home](#5-a-pet-at-home) | Medium | Pictures painted, lines drafted | Three decisions |
 | 6 | [More objects at different distances](#6-more-objects-at-different-distances) | High | List written | You to pick from it |
-| 7 | [More stories on the Tales tab](#7-more-stories-on-the-tales-tab) | High | One of 29 in the game | A story to be chosen |
+| 7 | [More stories on the Tales tab](#7-more-stories-on-the-tales-tab) | High | Three of 29 in the game | A story to be chosen |
 | 8 | [Holiday events](#8-holiday-events) | High | Agreed, not started | The master list of holidays |
 
 ## High priority
@@ -124,7 +124,7 @@ More things near and far in the home page and the four area pictures, so they fe
 
 **Supervision: High.** Story, art and movement take many rounds.
 
-The shelf shows 29 stories. “Little buffalo looks for Mum” and “Mekhala and Ramasun” can be opened; the rest say “Coming soon”.
+The shelf shows 29 stories. “Little buffalo looks for Mum”, “Mekhala and Ramasun” and “Love letters on the ferry” can be opened; the rest say “Coming soon”.
 
 - **Decided:** each new story gets tap-to-translate, faces for its speakers, how each word sounds, a warm-up that doesn’t give the story away, and tags for the filter. The [guide](stories/storybook-in-the-app.md) says how.
 - **Not built yet, for stories that need it:** overlapped faces for characters speaking together, a faded face for a thought, and narration and speech on the same row.
@@ -181,7 +181,6 @@ You haven’t said yes or no to these.
 | Festival items | A few things sold only around Songkran or Loy Krathong, back every year | Medium | Medium |
 | Rearrange a room | Move your things around, using in, on, under and next to | Large | High |
 | Show a friend your room | Friends can see your painted home | Medium | Medium |
-| The ferry story on the Tales tab | Puts “Love letters on the ferry” (built as a trial, not yet judged) into the game, with sound and a warm-up | Medium | High |
 | Paint by learning | A scene fills with colour as you learn. You asked for care here, so nobody starts with an ugly game | Large | High |
 | Story feedback that listens to your voice | Would judge accent and tones, which today’s feedback can’t, because it only reads a transcript. Needs an AI service that accepts sound. Text feedback was chosen for now | Large | High |
 | Protect the main copy of the code | Sets GitHub to refuse overwriting or deleting `main`. A settings change that only you can make | Tiny | Medium |

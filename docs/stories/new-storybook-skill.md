@@ -70,7 +70,7 @@ The owner iterates a tale as its own one-file artifact, not inside the game, bec
 
 ### Putting a story into the game
 
-Only when the owner asks. Read [storybook-in-the-app.md](storybook-in-the-app.md) first. **Cut-outs go in on sheets, never one file each** (`tools/story-sheets.py`, [how](storybook-in-the-app.md#pictures-go-in-on-sheets)): an artifact holds 512 files at most. Keep the source pictures one to a file in the story’s own folder, and have the player load and draw them with `tlPictures` and `tlDraw`.
+Only when the owner asks. Read [storybook-in-the-app.md](storybook-in-the-app.md) first, and work through its [import checklist](storybook-in-the-app.md#importing-a-standalone-tale-the-checklist), adding to it whatever surprises you. **Cut-outs go in on sheets, never one file each** (`tools/story-sheets.py`, [how](storybook-in-the-app.md#pictures-go-in-on-sheets)): an artifact holds 512 files at most. Keep the source pictures one to a file in the story’s own folder, and have the player load and draw them with `tlPictures` and `tlDraw`.
 
 ### Language for the level
 

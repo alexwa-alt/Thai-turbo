@@ -11768,6 +11768,179 @@ prûng-née|p, a lightly rolled r, “oong” as in the “oo” of “book”, 
 jà|j with no puff of air, then “a” as in “about”
 ìig|“eek”, without letting the k pop
 káo|“cow”, said quickly`.split('\n').map(r=>r.split('|'))));
+
+// 4C1, Love letters on the ferry, in watercolour and ink. It has a player of its own (src/tales/4c1), which takes these lines in order, page by page.
+// The last two pages have no words: the ferry at dusk, and the basket of sweets. The narrator is the commuter, so her face is beside her story too.
+MORE.tales.books['4C1']={art:'art/books/4c1/',paper:true,own:'TaleFerry',more:'art2.js',blurb:'An old tin of letters turns up under a seat on the evening ferry',
+ title:['จดหมายรักบนเรือข้ามฟาก','Jòd-mǎai rág bon ruea kâam-fâak','Love letters on the ferry','จดหมาย รัก บน เรือ ข้ามฟาก'],
+ pages:[
+  [['ฉันนั่งเรือลำนี้กลับบ้านทุกเย็น','Chǎn nâng ruea lam née glàb bâan túg yen','I take this boat home every evening.','ฉัน นั่ง เรือ ลำ นี้ กลับ บ้าน ทุก เย็น'],['วันนี้นั่งที่เดิมอีกแล้วเหรอครับ','“Wan-née nâng têe doem ìig láew rǒe khráb”','“Your usual seat again today?”','วันนี้ นั่ง ที่ เดิม อีก แล้ว เหรอ ครับ'],['ค่ะ ชอบตรงนี้ค่ะ','“Khâ chôhb dtrong née khâ”','“Yes. I like it just here.”','ค่ะ ชอบ ตรง นี้ ค่ะ']],
+  [['แต่วันนี้ที่นั่งพัง','Dtàe wan-née têe-nâng pang','But today the seat was broken.','แต่ วันนี้ ที่นั่ง พัง'],['ข้างใต้มีกล่องเก่าๆ ใบหนึ่ง','Kâang dtâi mee glòhng gào-gào bai nùeng','Underneath was an old tin box.','ข้าง ใต้ มี กล่อง เก่าๆ ใบ หนึ่ง']],
+  [['ข้างในมีจดหมายเก่าที่ไม่มีชื่อ','Kâang nai mee jòd-mǎai gào têe mâi mee chûe','Inside were old letters with no names.','ข้าง ใน มี จดหมาย เก่า ที่ ไม่ มี ชื่อ'],['ฉันรอเธออยู่ที่เดิม','“Chǎn roh toe yùu têe doem”','“I am waiting for you at the usual place.”','ฉัน รอ เธอ อยู่ ที่ เดิม'],['อยากจับมือเธอ แต่ไม่กล้า','“Yàag jàb mue toe dtàe mâi glâa”','“I want to hold your hand, but I don’t dare.”','อยาก จับ มือ เธอ แต่ ไม่ กล้า']],
+  [['จดหมายใบที่สองพูดถึงลูกอม','Jòd-mǎai bai têe sǒng pûud tǔeng lûug-om','The second letter spoke of a sweet.','จดหมาย ใบ ที่ สอง พูด ถึง ลูกอม'],['โย่ง วันนี้ลูกอมอร่อยไหม','“Yôhng wan-née lûug-om à-ròi mái”','“Yohng, was today’s sweet good?”','โย่ง วันนี้ ลูกอม อร่อย ไหม'],['ฉันทำให้เธอคนเดียว','“Chǎn tam hâi toe khon diaw”','“I make them only for you.”','ฉัน ทำ ให้ เธอ คน เดียว']],
+  [['ผู้ชายสองคนรักกัน','“Pûu-chaai sǒng khon rág gan”','“Two men who love each other.”','ผู้ชาย สอง คน รัก กัน'],['ถ้ามีคนรู้ เขาจะว่ายังไง','“Tâa mee khon rúu kǎo jà wâa yang-ngai”','“If people knew, what would they say?”','ถ้า มี คน รู้ เขา จะ ว่า ยังไง']],
+  [['คืนนั้นฉันเจอจดหมายที่ยังไม่ได้เปิด','Kuen nán chǎn joe jòd-mǎai têe yang mâi dâai bpòed','That night I found a letter that hadn’t been opened.','คืน นั้น ฉัน เจอ จดหมาย ที่ ยัง ไม่ ได้ เปิด'],['บนจดหมายเขียนว่า ที่ท่าเรือเก่า เที่ยวสุดท้าย มานะ','Bon jòd-mǎai kǐan wâa têe tâa ruea gào tîaw sùd-táai maa ná','On the letter: “The old pier, the last boat. Please come.”','บน จดหมาย เขียน ว่า ที่ ท่า เรือ เก่า เที่ยว สุดท้าย มา นะ'],['ฉันไม่กล้าเปิด มันไม่ใช่จดหมายของฉัน','Chǎn mâi glâa bpòed man mâi châi jòd-mǎai kǒhng chǎn','I didn’t dare open it. It wasn’t my letter.','ฉัน ไม่ กล้า เปิด มัน ไม่ ใช่ จดหมาย ของ ฉัน']],
+  [['ท่าเรือเก่าปิดไปนานแล้ว','Tâa ruea gào bpìd bpai naan láew','The old pier closed long ago.','ท่า เรือ เก่า ปิด ไป นาน แล้ว'],['เมื่อก่อนที่นี่คงมีคนเยอะมาก','Mûea gòhn têe nêe kong mee khon yóe mâag','It must once have been full of people.','เมื่อ ก่อน ที่ นี่ คง มี คน เยอะ มาก'],['แต่ตรงนี้มีกระดาษห่อลูกอมใหม่ๆ','Dtàe dtrong née mee grà-dàad hòh lûug-om mài-mài','But right here was a brand-new sweet wrapper.','แต่ ตรง นี้ มี กระดาษ ห่อ ลูกอม ใหม่ๆ'],['ยังมีคนมาที่นี่','Yang mee khon maa têe nêe','Someone still comes here.','ยัง มี คน มา ที่ นี่']],
+  [['วันต่อมา ฉันเอากล่องมาด้วย','Wan-dtòr-maa chǎn ao glòhng maa dûay','The next day I brought the tin.','วันต่อมา ฉัน เอา กล่อง มา ด้วย'],['อ้าว กล่องนั้น','“Âaw glòhng nán”','“Oh! That tin.”','อ้าว กล่อง นั้น'],['ลุงจำกล่องนี้ได้ไหมคะ','“Lung jam glòhng née dâai mái khá”','“Do you remember this tin?”','ลุง จำ กล่อง นี้ ได้ ไหม คะ']],
+  [['จำได้ครับ เป็นของผู้ชายสองคน','“Jam dâai khráb bpen kǒhng pûu-chaai sǒng khon”','“I remember. It belonged to two men.”','จำ ได้ ครับ เป็น ของ ผู้ชาย สอง คน'],['หลายปีก่อนผมเคยเจอกล่องนี้','“Lǎai bpee gòhn phǒm koei joe glòhng née”','“Years ago I came across this tin.”','หลาย ปี ก่อน ผม เคย เจอ กล่อง นี้'],['ผมไม่เปิด แล้ววางไว้ที่เดิม','“Phǒm mâi bpòed láew waang wái têe doem”','“I didn’t open it. I put it back.”','ผม ไม่ เปิด แล้ว วาง ไว้ ที่ เดิม'],['ทำไมคะ','“Tam-mai khá”','“Why?”','ทำไม คะ'],['ไม่ใช่เรื่องของผมครับ','“Mâi châi rûeang kǒhng phǒm khráb”','“It wasn’t my business.”','ไม่ ใช่ เรื่อง ของ ผม ครับ'],['ผมไม่อยากให้ใครรู้เรื่องของพวกเขา','“Phǒm mâi yàag hâi krai rúu rûeang kǒhng pûak-kǎo”','“I didn’t want anyone to find out about them.”','ผม ไม่ อยาก ให้ ใคร รู้ เรื่อง ของ พวกเขา']],
+  [['กระดาษห่อลูกอมมีชื่อร้านอยู่','Grà-dàad hòh lûug-om mee chûe ráan yùu','The wrapper had a shop’s name on it.','กระดาษ ห่อ ลูกอม มี ชื่อ ร้าน อยู่'],['ฉันเลยตามไปที่ร้านในซอยเก่า','Chǎn loei dtaam bpai têe ráan nai soi gào','So I followed it to a shop in an old lane.','ฉัน เลย ตาม ไป ที่ ร้าน ใน ซอย เก่า']],
+  [['ขอโทษค่ะ รู้จักกล่องนี้ไหมคะ','“Kǒh-tôhd khâ rúu-jàg glòhng née mái khá”','“Excuse me, do you know this tin?”','ขอโทษ ค่ะ รู้จัก กล่อง นี้ ไหม คะ'],['ไม่รู้จักค่ะ แต่กระดาษแดงนี้เป็นของร้านเรา','“Mâi rúu-jàg khâ dtàe grà-dàad daeng née bpen kǒhng ráan rao”','“No, but that red paper is from our shop.”','ไม่ รู้จัก ค่ะ แต่ กระดาษ แดง นี้ เป็น ของ ร้าน เรา'],['ตาคะ มีคนมาหาค่ะ','“Dtaa khá mee khon maa hǎa khâ”','“Grandpa, someone’s here to see you.”','ตา คะ มี คน มา หา ค่ะ']],
+  [['พอเห็นกล่อง คุณตาก็เงียบไป','Poh hěn glòhng khun dtaa gôh ngîab bpai','When he saw the tin, the old man went quiet.','พอ เห็น กล่อง คุณ ตา ก็ เงียบ ไป'],['หนูเอามันมาจากไหน','“Nǔu ao man maa jàag nǎi”','“Where did you get this?”','หนู เอา มัน มา จาก ไหน']],
+  [['คืนนั้นผมรอเขาจนเรือเที่ยวสุดท้ายออก','“Kuen nán phǒm roh kǎo jon ruea tîaw sùd-táai òhg”','“That night I waited for him until the last boat left.”','คืน นั้น ผม รอ เขา จน เรือ เที่ยว สุดท้าย ออก'],['เขาไม่มา','“Kǎo mâi maa”','“He didn’t come.”','เขา ไม่ มา']],
+  [['หลังจากนั้นผมแต่งงาน มีลูก มีหลาน','“Lǎng jàag nán phǒm dtàeng-ngaan mee lûug mee lǎan”','“After that I married, and had children and grandchildren.”','หลัง จาก นั้น ผม แต่งงาน มี ลูก มี หลาน'],['มันเป็นเรื่องเก่าแล้ว ช่างมันเถอะ','“Man bpen rûeang gào láew châang man tòe”','“It’s old history. Leave it.”','มัน เป็น เรื่อง เก่า แล้ว ช่าง มัน เถอะ']],
+  [['จดหมายเขียนถึงคนชื่อโย่ง','Jòd-mǎai kǐan tǔeng khon chûe Yôhng','The letters were written to someone called Yohng.','จดหมาย เขียน ถึง คน ชื่อ โย่ง'],['ฉันเลยไปถามลุงบนเรือ','Chǎn loei bpai tǎam lung bon ruea','So I went to ask the uncle on the boat.','ฉัน เลย ไป ถาม ลุง บน เรือ'],['ลุงรู้จักคนชื่อโย่งไหมคะ','“Lung rúu-jàg khon chûe Yôhng mái khá”','“Do you know someone called Yohng?”','ลุง รู้จัก คน ชื่อ โย่ง ไหม คะ'],['รู้จักครับ เขายังนั่งเรือเที่ยวเช้าอยู่','“Rúu-jàg khráb kǎo yang nâng ruea tîaw cháo yùu”','“I do. He still rides the early boat.”','รู้จัก ครับ เขา ยัง นั่ง เรือ เที่ยว เช้า อยู่'],['เขานั่งอยู่ตรงนั้นครับ','“Kǎo nâng yùu dtrong nán khráb”','“That’s him, sitting over there.”','เขา นั่ง อยู่ ตรง นั้น ครับ']],
+  [['มีคนบอกพ่อแม่ว่าเห็นเราอยู่ด้วยกัน','“Mee khon bòhg pôh-mâe wâa hěn rao yùu dûay gan”','“Someone told my parents they had seen us together.”','มี คน บอก พ่อแม่ ว่า เห็น เรา อยู่ ด้วย กัน'],['ผมกลัวเขาจะมีปัญหา ก็เลยไม่ไป','“Phǒm glua kǎo jà mee bpan-hǎa gôh loei mâi bpai”','“I was afraid he’d get into trouble, so I didn’t go.”','ผม กลัว เขา จะ มี ปัญหา ก็ เลย ไม่ ไป']],
+  [['จดหมายนี้เป็นของคุณตาค่ะ ยังไม่มีใครเปิด','“Jòd-mǎai née bpen kǒhng khun dtaa khâ yang mâi mee krai bpòed”','“This letter is yours. Nobody has opened it.”','จดหมาย นี้ เป็น ของ คุณ ตา ค่ะ ยัง ไม่ มี ใคร เปิด'],['ถ้าเธอมา เราจะไปด้วยกัน','“Tâa toe maa rao jà bpai dûay gan”','“If you come, we’ll leave together.”','ถ้า เธอ มา เรา จะ ไป ด้วย กัน']],
+  [['ฉันบอกแค่ว่าอีกคนยังอยู่','Chǎn bòhg kâe wâa ìig khon yang yùu','I only told him that the other one was still alive.','ฉัน บอก แค่ ว่า อีก คน ยัง อยู่'],['ไม่ ผมไม่ไป','“Mâi phǒm mâi bpai”','“No. I won’t go.”','ไม่ ผม ไม่ ไป'],['แต่ตอนเย็น เขาห่อลูกอมสีแดงไว้อันหนึ่ง','Dtàe dtohn yen kǎo hòh lûug-om sěe daeng wái an nùeng','But that evening, he wrapped one red sweet.','แต่ ตอน เย็น เขา ห่อ ลูกอม สี แดง ไว้ อัน หนึ่ง']],
+  [['อร่อยไหม โย่ง','“À-ròi mái Yôhng”','“Is it good, Yohng?”','อร่อย ไหม โย่ง'],['อร่อยเหมือนเดิม','“À-ròi mǔean doem”','“As good as ever.”','อร่อย เหมือน เดิม']],
+  [],
+  []],
+ cast:{narr:['Commuter','#0b617c','face-commuter',.5,.5,.5],commuter:['Commuter','#0b617c','face-commuter',.5,.5,.5],letter:['The letter','#5b3a9e','face-letter',.5,.5,.5],collector:['Ticket collector','#2f6a1c','face-collector',.5,.5,.5],
+  shop:['Shopkeeper','#8f4d00','face-grandchild',.5,.5,.5],old:['The old man','#7a4320','face-writer-old',.5,.5,.5],tall:['The tall man','#a81e2c','face-other-old',.5,.5,.5]},
+ who:[['narr','collector','commuter'],['narr','narr'],['narr','letter','letter'],['narr','letter','letter'],['letter','letter'],['narr','narr','narr'],['narr','narr','narr','narr'],['narr','collector','commuter'],['collector','collector','collector','commuter','collector','collector'],['narr','narr'],['commuter','shop','shop'],['narr','old'],['old','old'],['old','old'],['narr','narr','commuter','collector','collector'],['tall','tall'],['commuter','letter'],['narr','old','narr'],['old','tall'],[],[]],
+ warm:{hook:'Something is hidden under a seat on the evening ferry. Will you be able to follow who it belongs to?',
+  words:{'jòd-mǎai':{th:'จดหมาย',en:'letter'},'lûug-om':{th:'ลูกอม',en:'sweet'},'glòhng':{th:'กล่อง',en:'box, tin'},'têe doem':{th:'ที่เดิม',en:'the usual place'},
+   'tâa ruea':{th:'ท่าเรือ',en:'pier'},'roh':{th:'รอ',en:'wait'},'glâa':{th:'กล้า',en:'dare'},'gào':{th:'เก่า',en:'old (of things)'}},
+  steps:[['meet','jòd-mǎai'],['meet','glòhng'],['recall','jòd-mǎai'],['meet','gào'],['recall','glòhng'],['meet','lûug-om'],['recall','gào'],['meet','roh'],['recall','jòd-mǎai'],['recall','lûug-om'],
+   ['meet','têe doem'],['recall','roh'],['meet','glâa'],['recall','têe doem'],['meet','tâa ruea'],['recall','glâa'],['recall','glòhng'],['recall','tâa ruea'],
+   ['build','ฉันรอเธออยู่ที่เดิม','Chǎn roh toe yùu têe doem','I am waiting for you at the usual place.','chǎn roh toe yùu têe doem']]}};
+(MORE.gloss??=[]).push(`rág|รัก|love
+kâam-fâak|ข้ามฟาก|crossing the river
+lam|ลำ|(counting word for boats)
+ìig|อีก|again; other, another
+gào-gào|เก่าๆ|old, all of them
+mài-mài|ใหม่ๆ|brand new
+yôhng|โย่ง|Yohng, a nickname: “lanky”
+à-ròi|อร่อย|tasty
+diaw|เดียว|only, single
+rúu|รู้|know
+kuen|คืน|night
+tîaw|เที่ยว|trip, run (of a boat)
+wan-dtòr-maa|วันต่อมา|the next day
+dûay|ด้วย|too, along with you (ด้วยกัน: together)
+âaw|อ้าว|oh! (surprise)
+pûak-kǎo|พวกเขา|they, them
+kǒh-tôhd|ขอโทษ|excuse me, sorry
+rúu-jàg|รู้จัก|know (a person or thing)
+khun|คุณ|(polite “Mr”); you
+pôh-mâe|พ่อแม่|parents
+dtohn|ตอน|time, part of the day
+tâa|ท่า|pier, landing
+loei|เลย|so, and so
+châang|ช่าง|let it be, never mind (ช่างมัน)`);
+Object.assign(MORE.tales.sounds,Object.fromEntries(`jòd-mǎai|“jot” as in “jot down” without popping the t, then “my” with a long “ah”
+rág|a lightly rolled r, then “uck” said with the lips relaxed, stopping on the k with no puff
+ruea|a lightly rolled r, then “oo” said with your lips spread, sliding into “a” as in “about”
+kâam-fâak|k with a puff of air and “ahm”, then “fark” with no r, without letting the k pop
+nâng|“nung”, with a slightly longer vowel
+lam|“lum” as in “lump”, without the p
+túg|“took”, but start with the t in “stop” made softer still, and don’t let the k pop
+wan-née|“one”, then “knee”
+doem|“dur” with no r, closing on an m
+têe doem|“tea” with the t in “stop”, then “dur” with no r, closing on an m
+ìig|“eek”, without letting the k pop
+rǒe|a lightly rolled r, then “er” as in “her”, with no r sound
+khráb|k with a puff, a lightly rolled r, then “up”. Don’t let the p pop
+khâ|“ka” as in “car”, with a puff of air
+chôhb|“chop” with a longer vowel, as in “chore”. Don’t let the p pop
+dtrong|the t in “stop”, a lightly rolled r, then “ong” as in “song”
+dtàe|the t in “stop”, then the vowel of “air”
+têe-nâng|“tea” with the t in “stop”, then “nung”
+pang|“pung”, with a puff of air on the p
+kâang|“kahng”, with a puff of air
+glòhng|“glong”, starting with the k in “skin”, with a longer vowel, as in “glaw”
+gào|“gow” as in “cow”, starting with the k in “skin”, with a long “ah”
+bai|“buy”
+nùeng|n, then “oo” said with your lips spread, then “ng”
+chûe|“choo” said with your lips spread, not rounded
+toe|“ter” in “butter”, held long, with the t in “stop”
+mue|“moo” said with your lips spread, not rounded
+glâa|“gla”, starting with the k in “skin”, with a long “ah”
+sǒng|“song”, with a longer vowel, as in “saw”
+pûud|“poot” with the p in “spot”. Don’t let the t pop
+tǔeng|t with a puff, “oo” said with lips spread, then “ng”
+lûug-om|“Luke” without the pop of the k, then “om” as in “Tom”
+yôhng|“yaw” ending in “ng”
+à-ròi|“a” as in “about”, then “roy” with a lightly rolled r
+tam|“tum” as in “tummy”, with a puff of air
+khon|“con”, with a puff of air
+diaw|“dee-ow” run together
+pûu-chaai|“poo” with the p in “spot”, then “chai” with a long “ah”
+gan|“gun”, starting with the k in “skin”
+tâa|“ta” with a puff of air and a long “ah”
+rúu|“roo”, with a lightly rolled r
+kǎo|“cow”
+wâa|“wah”, with a long “a”
+yang-ngai|“young”, then “ngai”: the “ng” of “singer” and “eye”
+kuen|k with a puff, “oo” said with lips spread, then n
+nán|“nun”, said quickly
+joe|j with no puff of air, then “er” as in “her”, with no r
+yang|“young”
+bpòed|“bird” with no r, starting with the p in “spot”. Don’t let the d pop
+kǐan|“kee-an” run together, with a puff of air on the k
+tîaw|“tee-ow” run together, with the t in “stop”
+sùd-táai|“soot” as in “put”, then “tie” with a long “ah”
+man|“mun” as in “Monday”
+châi|“chai”, as in the tea
+bpìd|“bit”, but start with the p in “spot”. Don’t let the d pop
+bpai|“pie”, but start with the p in “spot”
+naan|“nahn”, long
+mûea|m, then “oo” said with lips spread, sliding into “a” as in “about”
+gòhn|“gone” with a longer vowel, starting with the k in “skin”
+kong|“kong”, with a puff of air
+yóe|“yer” as in “yes, sir”, short and with no r
+grà-dàad|“gra” said quickly, with a k like “skin”, then “dart” with no r and no popped d
+hòh|“haw”
+mài|“my”
+wan-dtòr-maa|“one”, then “taw” with the t in “stop”, then “ma” with a long “ah”
+ao|“ow”, as when something hurts
+dûay|“do” sliding quickly into “eye”
+âaw|“ow” with a long “ah” at the start
+lung|“loong”, with the “oo” of “book”
+jam|“jum” as in “jump”, without the p
+khá|“ka” as in “car”, said quickly, with a puff of air
+bpen|“pen”, with the p in “spot”
+lǎai|“lie” with a long “ah”
+bpee|“pea”, with the p in “spot”
+koei|“ker” with no r, sliding into “ee”
+waang|“wahng”
+wái|“why”
+tam-mai|“tum” as in “tummy”, then “my”
+rûeang|a lightly rolled r, “oo” with lips spread sliding into “a”, then “ng”
+pûak-kǎo|“poo-a” with the p in “spot”, stopping on a k, then “cow”
+ráan|a lightly rolled r, then “ahn”
+loei|“ler” with no r, sliding into “ee”
+dtaam|“tahm”, with the t in “stop”
+soi|“soy”
+kǒh-tôhd|“caw” with a puff of air, then “tote” without popping the last t
+rúu-jàg|“roo” with a lightly rolled r, then “juck”, without letting the k pop
+daeng|d, then the vowel of “air”, then “ng”
+rao|“row” as in an argument, with a lightly rolled r
+dtaa|“ta” with the t in “stop” and a long “ah”
+poh|“paw”
+khun|“koon” with the “oo” of “book”, with a puff of air
+ngîab|“ng” as in “singer”, then “ee-a”, closing the lips for the b without a pop
+jàag|j with no puff, then “ahk”, without letting the k pop
+jon|“john” said with a shorter, rounder o
+òhg|“oak”, with a longer “aw” vowel, without popping the k
+lǎng|“lung”, with a slightly longer vowel
+dtàeng-ngaan|the t in “stop”, the vowel of “air” and “ng”, then “ngahn”
+lǎan|“lahn”, long
+châang|“chahng”, long
+tòe|“ter” in “butter”, held long, with a puff of air
+tǎam|“tahm”, with a puff of air
+cháo|“chow”, as in food
+bòhg|“bawk”, without letting the k pop
+pôh-mâe|“paw” with a puff of air, then “mare” with no r
+glua|“gloo-a”, starting with the k in “skin”
+bpan-hǎa|“pun” with the p in “spot”, then “ha” with a long “ah”
+kâe|k with a puff, then the vowel of “air”
+dtohn|“tone” with a longer “aw” vowel, with the t in “stop”
+sěe|“see”
+an|“un” as in “undo”
+mǔean|m, “oo” with lips spread sliding into “a”, then n
+tâa ruea|“ta” with a long “ah”, then a rolled r, “oo” with lips spread, and “a” as in “about”`.split('\n').map(r=>r.split('|'))));
+Object.assign(MORE.tales.sounds,{'gào-gào':MORE.tales.sounds['gào']+', said twice','mài-mài':MORE.tales.sounds['mài']+', said twice'});
 // CONTENT ONLY. "Tell it again": topics for a short story told three times.
 // title and hint are for the player. open: a way to begin (the player's own line). ask: three questions a listener might ask. words: useful words
 MORE.tell={

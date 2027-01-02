@@ -79,9 +79,9 @@ function tlThaiPic(w){const font=`500 50px 'Noto Sans Thai Looped'`,ch=[...w],ma
 /* the open book: a full-screen dialog of its own, so the practice panel can open over it */
 function tlOpen(id){const book=MORE.tales.books[id];if(!book||tl||!tlHow)return;hush();
  const d=document.createElement('dialog');d.id='tale';d.setAttribute('aria-label',book.title[2]);
- d.innerHTML=`<div class="tale-view" tabindex="-1" data-how="${tlHow}"${book.paper?' data-paper':''}>${book.paper?'':'<canvas role="img"></canvas><div class="tale-words"></div>'}<p class="tale-wait" role="status">Mixing the paints…</p>
+ d.innerHTML=`<div class="tale-view" tabindex="-1" data-how="${tlHow}"${book.paper?` data-paper data-own="${book.own||'TalePaper'}"`:''}>${book.paper?'':'<canvas role="img"></canvas><div class="tale-words"></div>'}<p class="tale-wait" role="status">Mixing the paints…</p>
   ${tlEndCard(book.end||MORE.tales.end)}
-  <div class="tale-bar"><button data-tale="prev" aria-label="Previous page">‹</button><button data-tale="next" aria-label="Next page">›</button><button data-tale="en">English</button><button data-tale="thai" hidden>Thai letters</button><button data-tale="again">${book.paper?'Replay line':'Replay page'}</button>${book.paper?'<button data-tale="sound">Sound on</button>':''}</div>
+  <div class="tale-bar"><button data-tale="prev" aria-label="Previous page">‹</button><button data-tale="next" aria-label="Next page">›</button><button data-tale="en">English</button><button data-tale="thai" hidden>Thai letters</button><button data-tale="again">${book.paper&&!book.own?'Replay line':'Replay page'}</button>${book.paper&&!book.own?'<button data-tale="sound">Sound on</button>':''}</div>
   <div class="tale-left"><button class="tale-help" data-tale="help" data-act="tale-help" hidden${tlHow==='friend'?' disabled title="Switched off while you read to your friend"':''}>${tlHow==='ai'?'Read to AI':'Practise'}</button>${tlHow==='mp3'?'<button data-act="tale-rec">● Record</button>':''}</div><button class="tale-x" data-act="tale-close" aria-label="Close the story">✕</button></div>`;
  document.body.append(d);d.showModal();d.querySelector('.tale-view').focus({preventScroll:true});
  const me=tl={id,book,d},saved=keep('tales')['at_'+id]||0;

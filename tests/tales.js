@@ -15,8 +15,8 @@ for(const [name,phone,dark] of [['phone',1,0],['laptop',0,1]]){
  await p.setViewportSize({width:320,height:700});await p.click('#tabs [data-id=explore]');await p.click('#tabs [data-id=tales]');await wait(300);
  ok(name+': on a very narrow screen the tabs slide, and the current one is in view',await p.evaluate(()=>{const t=document.querySelector('#tabs'),r=t.querySelector('[aria-current]').getBoundingClientRect();return t.scrollWidth>t.clientWidth&&r.left>=0&&r.right<=innerWidth})&&await wide());
  await p.setViewportSize(phone?{width:390,height:844}:{width:1100,height:850});
- const cards=p.locator('.tales li');ok(name+': all 29 stories, two of them ready',await cards.count()===29&&await p.locator('.tales li.soon').count()===27&&await p.locator('.tales [data-act=tale-open]').count()===2);
- ok(name+': each story to come has its own drawing',await p.evaluate(()=>new Set([...document.querySelectorAll('.tales .soon svg')].map(s=>s.innerHTML)).size)===27);
+ const cards=p.locator('.tales li');ok(name+': all 29 stories, three of them ready',await cards.count()===29&&await p.locator('.tales li.soon').count()===26&&await p.locator('.tales [data-act=tale-open]').count()===3);
+ ok(name+': each story to come has its own drawing',await p.evaluate(()=>new Set([...document.querySelectorAll('.tales .soon svg')].map(s=>s.innerHTML)).size)===26);
  ok(name+': nothing sticks out',await wide());await g.shot('tales-shelf-'+name);
  ok(name+': a book stays shut until you say how you are reading',await p.locator('[data-act=tale-open]').first().isDisabled()&&await p.locator('[data-act=tale-how]').count()===4);
  const pick=(f,v)=>p.click(`[data-act=tale-filter][data-f="${f}"][data-v="${v}"]`);
@@ -141,4 +141,30 @@ for(const [name,phone,dark] of [['phone',1,0],['laptop',0,1]]){
  await p.evaluate(()=>taleAt.end(22));await p.locator('.tale-end').waitFor();ok(name+': 2B2: The End, after the curtain call',/จบแล้ว/.test(await p.innerText('.tale-end')));
  await p.locator('.tale-end [data-act=tale-close]').click();await wait(300);ok(name+': 2B2: Back to Tales closes the book',await p.locator('#tale').count()===0&&await p.locator('.tales').first().isVisible());
  ok(name+': 2B2: finishing is saved',(await g.st()).x.tales.done_2B2===1);
+
+ // 4C1, Love letters on the ferry: a player of its own too, with the words from data/tales.js
+ await p.click('[data-act=tale-how][data-k=solo]');await ev(()=>{setS('rd',1)});
+ const c1=await ev(()=>{const b=MORE.tales.books['4C1'];const off=[b.title,...b.pages.flat()].flatMap(l=>{const t=l[3].split(' '),r=l[1].match(/\p{L}[\p{L}\p{M}-]*/gu);if(t.length!==r.length||t.join('')!==l[0].replace(/[ …]/g,''))return ['split '+l[0]];return r.map((x,i)=>meaning(wkey(x),t[i])&&tlSay(x)?'':x).filter(Boolean)});
+  return {off,who:b.who.length===b.pages.length&&b.pages.every((p,i)=>b.who[i].length===p.length&&b.who[i].every(k=>b.cast[k]))}});
+ ok(name+': 4C1: every word has a meaning and a sound, and lines up with its Thai',!c1.off.length,c1.off.join());ok(name+': 4C1: every line says who is speaking',c1.who);
+ await p.click('[data-act=tale-open][data-id="4C1"]');ok(name+': 4C1: a warm-up is offered',await p.locator('[data-act=tale-warm-go]').count()===1);
+ await act('tale-warm-go');let misses=0;for(let n=0;n<80&&await p.locator('#sheet [data-act=tale-warm-skip]').filter({hasText:'Open the story'}).count()===0;n++){
+  if(await p.locator('#sheet [data-act=tale-warm-next]').count())await p.click('#sheet [data-act=tale-warm-next]');
+  else if(await p.locator('#sheet [data-act=tale-warm-show]:visible').count()){await act('tale-warm-show');await act('tale-warm-had',misses++?'[data-v="1"]':'[data-v="0"]')}
+  else{const line=await ev(()=>tw.line.words);for(const k of line)await p.locator(`#sheet [data-act=tale-warm-tile][data-k="${k}"]:not([disabled])`).first().click()}}
+ await p.locator('#sheet [data-act=tale-warm-skip]').first().click();await p.waitForSelector('.tale-view[data-ready]',{timeout:30000});
+ const dom=s=>p.locator(s).first().evaluate(b=>b.click());
+ await p.evaluate(()=>taleFerryAt(1,9));await wait(800);
+ ok(name+': 4C1: a line shows as this reader reads it, with English put away',/chôhb/.test(await p.innerText('.ft-rom'))&&!/[ก-๙]/.test(await p.innerText('.ft-rom'))&&await p.locator('.ft-en').isHidden()&&await at()==='1');
+ ok(name+': 4C1: a face says who is speaking, and reads the line',await p.getAttribute('.ft-face','aria-label')==='Hear Commuter'&&await p.getAttribute('.ft-face','data-t')==='ค่ะ ชอบตรงนี้ค่ะ');
+ if(phone)ok(name+': 4C1: a finger has 48px on each word',await p.evaluate(()=>[...document.querySelectorAll('.ft-rom .w')].every(b=>b.offsetHeight>=48)));
+ await dom('.ft-rom .w');await wait(200);ok(name+': 4C1: a tapped word gives its meaning, and the page stays',/polite/.test(await p.innerText('.ft .gl'))&&await at()==='1');
+ await dom('[data-tale=en]');ok(name+': 4C1: English on request',/like it just here/.test(await p.innerText('.ft-en')));
+ await g.shot('tales-4c1-'+name);
+ await dom('[data-act=tale-help]');await wait(400);ok(name+': 4C1: Practise opens on the line being read',await p.locator('#sheet .tale-lines [data-n="2"][aria-pressed=true]').count()===1&&await p.locator('#sheet .hm').count()===1);
+ await p.click('#sheet .top [data-act=close]');await wait(200);
+ await ev(()=>{setS('rd',5);setS('readrom',0)});await p.evaluate(()=>taleFerryAt(2,12));await wait(800);ok(name+': 4C1: a reader sees Thai',/กล่อง/.test(await p.innerText('.ft-rom')));await ev(()=>{setS('rd',1)});
+ await p.evaluate(()=>taleFerryAt(21,2));await wait(800);ok(name+': 4C1: the last page is sweets to unwrap, with nothing to practise',await p.locator('.ft-sweet').count()===8&&await p.locator('[data-act=tale-help]').isHidden()&&await p.locator('[data-tale=next]').isDisabled());
+ ok(name+': 4C1: finishing is saved',(await g.st()).x.tales.done_4C1===1);
+ await dom('.tale-x');await wait(300);ok(name+': 4C1: closing takes the book away',await p.locator('#tale').count()===0);
  await p.close()}});
