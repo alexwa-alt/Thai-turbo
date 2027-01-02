@@ -171,6 +171,7 @@ You haven’t said yes or no to these.
 | Idea | What it would do | Size | Supervision |
 |---|---|---|---|
 | More wonder in the Mekhala and Ramasun tale | Small finds on tapping, birds and fish between scenes, and a child who covers their ears. The fuller list is in a private page from the chat that built the tale | Medium to large | High |
+| More wonder and livelier dialogue boxes in the ferry story | Boxes made of the story’s own paper things, and small effects page by page. Asked for as ideas; none agreed to build yet. The numbered list is in a private page from the chat that built the tale | Medium to large | High |
 | “Not checked yet” for beginners | At the two easiest levels, the mark is hidden on the game’s own Thai. Beginners are told once that it’s a draft. This would show it beside each line | Tiny | Low |
 | “Make this easier” | Paste in a Thai message and get a simpler version. It needs a warning about private messages | Large | Medium |
 | Your own situation, part two | Adds surprises, a “Take it with you” list of your best lines, and a “How did it go?” question afterwards | Medium | Medium |
