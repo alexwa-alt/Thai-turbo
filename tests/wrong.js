@@ -1,8 +1,8 @@
 // Something’s wrong in the Menu, the version number, and the notes of what broke.   node wrong.js   (SHOTS=1 keeps pictures)
 const {run,seed}=require('./lib.js');
-run(async({open,ok,errs})=>{const gate=g=>g.p.evaluate(()=>document.querySelector('#gate').open?document.querySelector('#gate').innerText:'');
- const wide=g=>g.p.evaluate(()=>{const b=document.querySelector('#gbody');return Math.max(b.scrollWidth-b.clientWidth,document.documentElement.scrollWidth-innerWidth)});
- const menu=g=>g.p.click('header [data-act=menu]'),hit=(g,a,x='')=>g.p.click(`#gate [data-act="${a}"]${x}`);
+run(async({open,ok,errs})=>{const gate=g=>g.p.evaluate(()=>document.querySelector('#sheet').open?document.querySelector('#sheet').innerText:'');
+ const wide=g=>g.p.evaluate(()=>{const b=document.querySelector('#body');return Math.max(b.scrollWidth-b.clientWidth,document.documentElement.scrollWidth-innerWidth)});
+ const menu=g=>g.p.click('header [data-act=menu]'),hit=(g,a,x='')=>g.p.click(`#sheet [data-act="${a}"]${x}`);
  for(const phone of [true,false]){const w=phone?'phone':'laptop',g=await open({phone,permissions:['clipboard-read','clipboard-write'],state:seed({x:{'ok.age':{a:1,t:1}}})}),shot=async n=>process.env.SHOTS&&g.p.screenshot({path:`${__dirname}/s-wrong-${w}-${n}.png`});
   await menu(g);ok(w+': the Menu shows the version',/Version \d{4}-\d\d-\d\d · [0-9a-f]{4}/.test(await g.text()));await shot('menu');
   await g.act('wrong');let t=await gate(g);ok(w+': the report opens with the version and where you were',/Something’s wrong/.test(t)&&/Version \d{4}/.test(t)&&/Place: home/.test(t)&&/Recent errors: none/.test(t));ok(w+': nothing sticks out',await wide(g)<=0,await wide(g));
