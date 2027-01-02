@@ -155,6 +155,13 @@ The [grammar checklist](learning/grammar-checklist.md) is a separate list, and i
   - *koei* as “used to”
   - *yang … yùu* (“still”)
 
+## To review later, as their own steps
+
+Raised on 2 January 2027 from the accessibility guidance. Each needs a thorough review, with a lot of your time, before anything is built.
+
+- `High` **One clear next step on Today:** show one main thing to do, with the rest folded away. With 10 symbols and no words met, the page is about three phone screens long.
+- `High` **Section ribbon at the bottom on phones:** Today, Learn, Explore and the rest would sit within reach of a thumb, as Apple places tab bars. Anything at the bottom of the screen has to allow for Apple’s system swipe up to go home, so that the two don’t clash.
+
 ## Suggested, but never decided
 
 You haven’t said yes or no to these.
@@ -201,8 +208,7 @@ Suggested in a chat about the phone app, and not agreed unless it says so.
 - `High` **The trial lesson’s computer voice:** its tones are often wrong. The [feature handover](handovers/handover-features.md) compares replacements.
 - `Medium` **Faces that react:** 23 people have them. Everyone else keeps one expression.
 - `Medium` **The sun in outdoor places:** on a phone it slides sideways with the picture in places like the farm and market, because it’s painted in. Fixing it means repainting those pictures.
-- `Low` **English in the pictures:** a few signs still have English on them, such as “Tickets” at the BTS station.
-- `Low` **The clickable grammar checklist:** a private page with the same topics was made before the file. It isn’t linked to the file, so its marks are already slightly out of date. Either retire it or update it from the file. The file is the master.
+- `Medium` **English in the lesson pictures** (suggested, not agreed): the signs painted into the places are now in romanised Thai, but many close-up pictures in the lessons still have English on signs, forms, labels and menus, mostly in the café story (“CLOSED”, “SUGAR”, “FORM 7”). Some of those words help the player follow the picture, so decide which to change.
 - `Low` **One test that stalls on GitHub** (suggested, not agreed): `node areas.js rest` has timed out while loading a page on GitHub’s machines, which turns a good run red. It passes on its own elsewhere. Finding the cause would save the reruns.
 - `Low` **Slow tests** (suggested, not agreed): many tests pause for fixed lengths of time, which is most of the time in the slowest ones. Replacing those pauses with waiting for the thing itself would speed up every run. It has to be done test by test: shortening them all at once broke 9 of the 79 tried.
 
