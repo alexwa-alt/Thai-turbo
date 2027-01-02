@@ -1,5 +1,6 @@
 // Plays the café story from the offer after the road trip to its last night. node cafe.js [m] [solo]   m = phone, solo = without Claude
 // Also: every word turns up at least seven times, parts two and three wait but never lock, "Where we got to" after a week away, and the other two stories are left alone.
+const QUICK_TAPS=20; // the pause after each turn is off here (pages.js)
 const phone=process.argv.includes('m'),solo=process.argv.includes('solo');const {run,seed}=require('./lib.js'),{count,NEED,eps}=require('./cafe-count.js'),{right}=require('./hands.js');
 const HOUR=36e5,DAY=24*HOUR,done={party:{e:17,s:-1,n:0,alt:null,k:[],t:5},trip:{e:9,s:-1,n:0,alt:null,k:[],t:6}};
 const reply=i=>typeof i==='string'?{outcome:'It worked out.',fixes:[],words:[]}:null;
@@ -18,7 +19,7 @@ run(async({open,ok})=>{
  const card=()=>p.innerText('#story'),st=async()=>(await g.st()).st,go=async()=>{await p.click('#story [data-act=story]');await p.waitForTimeout(60)},close=async()=>{if(await p.locator('#sheet[open]').count())await p.click('.top [data-act=close]')};
  ok('offered once the road trip is over',/Pêe Wǎan has quit her job/.test(await card()));await p.waitForTimeout(800);await shot('offer');
  // Plays the lesson that's open
- const lesson=async part=>{for(let i=0;i<90;i++){await p.waitForTimeout(310);const s=await g.ev(()=>({s:screen,hand:screen==='loop'&&loopNow().k==='hand'&&lp.at==='ask',go:!!$('#body [data-act=loop-go]')}));if(s.go){await p.locator('#body [data-act=loop-go]').last().click();continue}if(s.s!=='loop')return;if(s.hand){await right(g);continue}
+ const lesson=async part=>{for(let i=0;i<90;i++){await p.waitForTimeout(QUICK_TAPS);const s=await g.ev(()=>({s:screen,hand:screen==='loop'&&loopNow().k==='hand'&&lp.at==='ask',go:!!$('#body [data-act=loop-go]')}));if(s.go){await p.locator('#body [data-act=loop-go]').last().click();continue}if(s.s!=='loop')return;if(s.hand){await right(g);continue}
   for(const a of ['loop-next','loop-said','loop-do','loop-open','loop-had][data-v="1"','loop-pick][data-ok="1"','loop-pick]'])if(await p.locator(`#body [data-act=${a.replace(/\]$/,'')}]`).count()){await p.locator(`#body [data-act=${a.replace(/\]$/,'')}]`).first().click();break}}ok('a lesson ends',0,part)};
  let last='',wide=0,waits=[];const lessons=new Set();const talks=[],kinds=new Set(),names=[];
  for(let i=0;i<150;i++){const s=(await st()).cafe;if(s?.e>=10)break;

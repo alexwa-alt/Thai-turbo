@@ -33,6 +33,7 @@ Rules:
 - Ask the AI only through `sample`, never another way: `src/01a-services.js` makes sure the player has agreed first. Put `flagBtn(what, text)` beside anything it wrote, so that it can be reported.
 - If something new is saved, sent or recorded, change the privacy policy (`src/74b-privacy.js`) and `docs/app-store/store-privacy-answers.md` in the same commit. If it's sent to the AI, add one to `AI_TERMS` in `src/74-safety.js` too.
 - Words that name Claude, the browser or this page need words for the app version as well: `wd('here','in the app')`. `node tests/safety.js app menu` finds the ones you missed.
+- **A word you can tap is at least 48px tall on a touch screen**, wrapped lines included. This is the owner’s standing rule for everything new. Show lines with `tapLine()`, which already does it (so does a story chapter’s `.rwords`). Any other kind of tappable word needs 48px of its own under `@media (pointer:coarse)`, with its lines at least 48px apart, and a line in `tests/tapheight.js`, which only checks the kinds listed in it. Words painted into the two tales are the exception for now: see `docs/to-do.md`.
 - Every screen works at 390 and 1100 px wide, light and dark, by tap and by keyboard, and with no sound (show the line if `silent()`).
 - Show Thai script only where reading is the point. Romanised Thai is the default.
 - Where new Thai is shown after an answer or in a list, add `unsure(line)` beside it.
@@ -55,6 +56,8 @@ Plain British English, short sentences, second person, sentence case, curly apos
 ## Tests
 
 Write `tests/<name>.js` with `tests/lib.js`, covering phone and laptop: opening, right and wrong answers, finishing, what is saved, and that the page doesn't scroll sideways. Prove it can fail: break the feature on purpose once and see the test go red. Look at your own screenshots and fix what looks wrong. Several agents share this machine, so run only your own test plus `content.js`, `rom.js` and `gl.js`, not the whole suite, and never leave processes running.
+
+Two things keep tests quick and steady. A test that plays through many turns names `QUICK_TAPS` (`tests/pages.js`), which turns off the 0.3 s pause after each turn; leave it on in a test about double taps. A test that imitates a graphics chip passes `{one:true}` to `run` (`tests/lib.js`), which closes each page before the next opens, because pages left drawing can stop the next one loading in time.
 
 ## Finishing
 

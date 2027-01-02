@@ -113,7 +113,7 @@ function speakAs(){const k=S.set.me==='f'?'f':'m';if(k===spoken)return;spoken=k;
 // Leave it false here. `./build.sh app` makes a copy of the game with it on, in build/app/. Everything that differs asks APP_VERSION, or uses wd() below for words.
 const APP_VERSION=false;
 // The version shown in the Menu and sent with a fault report: the date, and a short code for what's in the game. build.sh fills it in.
-const BUILT='2027-01-02 · 7308';self.BUILT=BUILT;
+const BUILT='2027-01-02 · 5554';self.BUILT=BUILT;
 const wd=(page,app)=>APP_VERSION?app:page; // words that differ: on claude.ai, then in the app
 document.documentElement.toggleAttribute('data-app',APP_VERSION);
 // Who runs the app. Shown in the privacy policy and when somebody reports a reply. Don't fill these in here: this file is public.
@@ -511,7 +511,7 @@ function switches(){const y=$('#body').scrollTop,was=screen;sheet('switches','Tu
 //        say(x)->Thai to play as the card opens, score(x,firstTime), done({right,of})->extra html at the end, again()})
 let dr=null;
 // The second half of a double tap lands on the next question, so its answers take no taps for the first moment.
-const steady=(sel='[data-ok]')=>{const l=[...document.querySelectorAll('#sheet '+sel)];for(const b of l)b.style.pointerEvents='none';setTimeout(()=>{for(const b of l)b.style.pointerEvents=''},300)};
+const steady=(sel='[data-ok]')=>{const l=[...document.querySelectorAll('#sheet '+sel)];for(const b of l)b.style.pointerEvents='none';setTimeout(()=>{for(const b of l)b.style.pointerEvents=''},self.steadyMs??300)};
 // Wrong answers for x from a list in MORE, by their English. Never one that means the same: MORE.alike lists those that do.
 const unlike=(pool,x)=>others(pool.filter(y=>!MORE.alike?.some(g=>g.includes(x.en)&&g.includes(y.en))),y=>y.en,x);
 function drill(d){dr={...d,i:0,right:0,slips:0};drillCard()}
@@ -602,10 +602,12 @@ EXTRA.way=()=>wayOpen($('#places').hidden);
 // A tap anywhere else folds it away, and so does Escape
 addEventListener('click',e=>{if(!$('#places').hidden&&!e.target.closest('#wayb'))wayOpen(false)},true);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#places').hidden&&!$('#sheet').open){wayOpen(false);$('#wayb').focus()}})
+// The question over the picture, said in Thai as well
+const homeQ=(head,line)=>`<div class="q"><h2>${head}</h2><div class="lines">${spk(line.th)}${tapLine(line)}</div></div>`;
 function paintHome(){if(place!=='home')return;const A=AREAS[area],line=A?A.line:HOME_LINE,plain=!A&&(tab!=='today'||welKept().step==='coffee');
  $('#home .hero').hidden=plain;$('#home').classList.toggle('plain',plain);$('#home').classList.toggle('inarea',!!A);
  const up=A?'<button class="up" data-act="tab" data-id="explore">All areas</button>':'';if($('#upbox').innerHTML!==up)$('#upbox').innerHTML=up;$('#home .hero').setAttribute('aria-label',A?A.alt:HOME_ALT);
- const q=`<div class="q"><h2>${A?A.head:'What do you want to learn today?'}</h2><div class="lines">${spk(line.th)}${tapLine(line)}</div></div>`;
+ const q=homeQ(A?A.head:'What do you want to learn today?',line);
  const h=A?`${q}<h3>${A.name}</h3>${area==='house'?goalLine():''}<div class="cards">${placesIn(area).map(placeCard).join('')}</div>`
   :tab==='learn'?learnPage():tab==='tales'?talesPage():tab==='mine'?minePage():tab==='explore'?`<h2 class="pg">Explore Thailand</h2><p class="secsub">Go anywhere you like, in any order.</p>${myHome()}<div class="cards areas">${Object.keys(AREAS).filter(a=>a!=='house'&&placesIn(a).length).map(areaCard).join('')}</div><div class="rows duo talkto">${pgRow('talk-menu','Talk to somebody','Pick any person, anywhere')}${pgRow('all-places','All places','Everywhere you can go, in one list')}</div>`
   :welMeeting()?welPage():welQuiet()?welToday():`${q}${firstCard()+moveCard()}${essCard()}${childCard('today')}<h3 class="sec" id="talehead">Main story</h3><div class="tale">${mainCard()}</div><h3 class="sec" id="sidehead">Side Quests</h3><div class="side">${sideCard()}</div>${nestCard()}${lastSpot()}<div class="daily"></div>`;
@@ -3707,7 +3709,7 @@ const welWare=()=>bought().length?null:HOMEWARE.find(h=>h.id==='gaewgaafae');
 const welBuy=h=>`<button class="wel-next wel-buy" data-act="buy-it" data-id="${h.id}">${thumb(h.id)}<span><small>Your next small step</small><strong>${giftDue(h.id)?`A ${esc(wareName(h.id))} for you`:`Buy the ${esc(wareName(h.id))}`}</strong><em>${giftDue(h.id)?'A present. Say thank you in Thai, then paint it any colour you like':'You have enough coins. You ask for it in Thai, then paint it any colour you like'}</em></span></button>`;
 const welSave=h=>{const n=h.price-coins();return `<button class="soft wel-save" data-act="shop">${thumb(h.id)}<span><strong>${n} more ${n===1?'coin':'coins'} for the ${esc(wareName(h.id))}</strong><small>The first thing for your home. You paint it yourself.</small>${bar(coins(),h.price)}</span></button>`};
 function welToday(){const p=keep('tour').shop&&welNew('super').length?'super':welNext(),d=reviewedEnough()?0:due().length,few=p&&Math.min(WEL_FEW,gets('meet'),welNew(p).length),h=welWare(),buy=h&&!firstStep()&&coins()>=h.price;
- return `<div class="wel"><h2 class="sr">Today</h2>${firstCard()||(welKept().sc?fsCard():buy?welBuy(h):p?`<button class="wel-next" data-act="wel-next" data-id="${p}"><img src="${thumbOf(p)}" width="400" height="224" alt=""><span><small>Your next small step</small><strong>${['','One word','Two words','Three words','Four words','Five words'][few]} for ${WELCOME.first[p].for}</strong><em>About three minutes</em></span></button>`:welAfter())}${h&&!buy?welSave(h):''}
+ return `${homeQ('What do you want to learn today?',HOME_LINE)}<div class="wel">${firstCard()||(welKept().sc?fsCard():buy?welBuy(h):p?`<button class="wel-next" data-act="wel-next" data-id="${p}"><img src="${thumbOf(p)}" width="400" height="224" alt=""><span><small>Your next small step</small><strong>${['','One word','Two words','Three words','Four words','Five words'][few]} for ${WELCOME.first[p].for}</strong><em>About three minutes</em></span></button>`:welAfter())}${h&&!buy?welSave(h):''}
  <div class="rows">${buy&&p?`<button data-act="wel-next" data-id="${p}"><strong>${['','One word','Two words','Three words','Four words','Five words'][few]} for ${WELCOME.first[p].for}</strong><small>About three minutes</small></button>`:''}${stuckDone()||welKept().sc?'':'<button data-act="day-stuck"><strong>What to say when you’re stuck</strong><small>Two phrases, about a minute</small></button>'}${essNext()&&(p||on('gq')&&!gqKept(GQFIRST.id).d)?essRow():''}${d?`<button data-act="water"><strong>Repeat what you’ve learnt</strong><small>About a minute</small></button>`:welKept().said?`<button data-act="wel-again"><strong>${welTalk().again}</strong><small>About a minute</small></button>`:''}${numsDone()?'':'<button data-act="nums"><strong>Numbers one to ten</strong><small>About two minutes</small></button>'}</div><button class="soft wide" data-act="wel-all">Show me everything</button></div>`}
 
 /* the conversation: they ask, you choose. The first is yours, so any answer is right. The second is for a friend, with what they'd like to go by and no English */
@@ -3760,7 +3762,7 @@ function welFinish(){const first=!welKept().said;if(first){wel.paid=10;reward(10
  welPut({step:'',said:1,quiet:first?1:welKept().quiet,sc:first?'noisy':welKept().sc});save()}
 
 function welLevel(b){if(welHolds(b))return;const sp=+b.dataset.v;hi={sp,rd:1};helloSave();if(sp>2){welPut({step:''});render();return helloPlace()}welPut({step:'need'});render();welTop()}
-const welTop=()=>{scrollTo({top:0});const h=$('.wel h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
+const welTop=()=>{scrollTo({top:0});const h=$('.where h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
 Object.assign(EXTRA,{'wel-level':welLevel,'wel-need':b=>{welPut({need:b.dataset.v,step:'coffee'});render();welTop()},
  // Leaving is never a dead end: the page is the full one, and every place is open from there
  'wel-out':b=>{if(welHolds(b))return;if(isNewHere()){hi={sp:1,rd:1};helloSave()}welPut({step:'',quiet:0});render();scrollTo({top:0})},
