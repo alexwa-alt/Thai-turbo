@@ -87,7 +87,7 @@ function bgEnd(){const {id,way}=bx,was=bgLog(id),pays=was.d!==today();setKeep('b
  sheet('people',MORE.exchanges[id].title,`<div class="log">${bgLines()}</div><p class="lead">${esc(way.end)}</p>${pays?`<p class="hint">${BG_PAY} coins earned.</p>`:''}<button class="go" data-act="close">Done</button>`);steady('#body>.go');$('#body').scrollTop=1e6;$('#body .go').focus({preventScroll:true})}
 // Back in the scene: the speech mark goes, and a borrowed chair crosses the room
 function bgAfter(){if(!bg?.done)return;for(const b of bg.el.querySelectorAll('button.bg-p')){b.querySelector('.says')?.remove();b.disabled=true;b.setAttribute('aria-hidden','true')}
- if(document.activeElement===document.body||document.activeElement?.matches('.folk *'))$('#places [aria-current]')?.focus({preventScroll:true});
+ if(document.activeElement===document.body||document.activeElement?.matches('.folk *'))$('#wayb').focus({preventScroll:true});
  const c=bg.slid&&MORE.places[bg.key].sits?.find(c=>c.moves),e=c&&bg.el.querySelector('.slid');if(e){const [bw,,ox,oy]=BOX,[x,y]=c.moves;e.style.left=pct((x-ox*c.s)/20);e.style.top=pct((y-oy*c.s)/11.2)}}
 $('#sheet').addEventListener('close',()=>{if(bx&&!$('#sheet').open){bx=null;stopMic();setTimeout(bgAfter)}});
 feature({id:'people',title:'People in the background',about:'People and small things moving in the places you visit, and short exchanges with some of them',ready:()=>paintBackground(),

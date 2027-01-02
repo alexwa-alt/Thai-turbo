@@ -61,7 +61,7 @@ button.yes:not([aria-pressed],.w,.link,:is(.opts,.todo,.days,.rows,.talks,.grid,
 
 /* cloth labels tied to things: places, and words to try */
 #places button,.chips>*{border:1px solid transparent;border-radius:0;background:none;border-image:var(--label) 14 4 14 15 fill/14px 4px 14px 15px stretch;position:relative}
-#places{background:var(--paper);border:0;padding-top:calc(var(--gw)*.33);gap:8px}#places button{padding:6px 14px 6px 26px}.chips>*{padding:5px 13px 5px 26px}
+#places button{padding:6px 14px 6px 26px}.chips>*{padding:5px 13px 5px 26px}
 #places button::before,.chips>*::before{content:'';position:absolute;left:10px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 1.6px light-dark(#a07c3e,#6f9482)}
 #places [aria-current]{background:none;border-image-source:var(--labelred);color:var(--cream)}.chips .yes{background:none;border-image-source:var(--labelyes)}
 #hunt{background:#8f281d;color:var(--cream)}#hunt button:not(.spk,.w){border-radius:2px}
