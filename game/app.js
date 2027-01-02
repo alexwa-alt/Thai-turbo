@@ -113,7 +113,7 @@ function speakAs(){const k=S.set.me==='f'?'f':'m';if(k===spoken)return;spoken=k;
 // Leave it false here. `./build.sh app` makes a copy of the game with it on, in build/app/. Everything that differs asks APP_VERSION, or uses wd() below for words.
 const APP_VERSION=false;
 // The version shown in the Menu and sent with a fault report: the date, and a short code for what's in the game. build.sh fills it in.
-const BUILT='2027-01-02 · 82df';self.BUILT=BUILT;
+const BUILT='2027-01-02 · 224f';self.BUILT=BUILT;
 const wd=(page,app)=>APP_VERSION?app:page; // words that differ: on claude.ai, then in the app
 document.documentElement.toggleAttribute('data-app',APP_VERSION);
 // Who runs the app. Shown in the privacy policy and when somebody reports a reply. Don't fill these in here: this file is public.
@@ -587,6 +587,8 @@ function voiceHelp(){let d=$('#voicehelp');if(d?.open)return;
  d.showModal();d.querySelector('.vh-body').focus({preventScroll:true});d.querySelector('.vh-body').scrollTop=0}
 Object.assign(EXTRA,{'voice-help':voiceHelp,'voice-close':()=>$('#voicehelp').close(),
  'voice-try':async()=>{loadVoices();await say(TEST());const p=$('#vh-said');if(p)p.textContent=audioFailed||!canSpeak()?'Still no Thai voice. Check that the download has finished, then open this again from the start.':'If you heard Thai, you’re all set.'}});
+// MADE BY tools/thumb-packs.js: change it there. Which file each place's small pictures are in
+const TH_GROUP={"bank":"town","bts":"town","cafeopen":"town","clinic":"town","family":"town","gym":"town","hospital":"town","immig":"town","mall":"town","massage":"town","newcafe":"town","pharm":"town","salon":"town","super":"town","taxi":"town","hbath":"home","hbed":"home","hdoor":"home","hkitchen":"home","hlaundry":"home","hliving":"home","farm":"out","garage":"out","guest":"out","kitchen":"out","market":"out","roadside":"out","temple":"out","vans":"out"};
 /* ---------- home screen and visits: every place is open from the start ---------- */
 // A word can be useful in several places. It is introduced in whichever one you reach first and counts as met in all of them.
 // Words shown to be known in "Where are my gaps?" count too, so nobody is asked to learn them.
@@ -791,6 +793,14 @@ const missionTile=()=>{const f=featOf('mission');return f&&!tooSoon('mission')?`
 // Something you'll really need to say soon is worth a place of its own on Today, once you know enough for it to help
 const ownTile=()=>{const f=featOf('own');return f&&!tooSoon('own')?`<button data-act="feat" data-id="own">${ICON.talk}<span><strong>${f.title}</strong><small>Rehearse something you’ll need to do this week</small></span></button>`:''};
 const tryTile=()=>{const t=nextTry(practiceList().filter(f=>f.id!=='own'||tooSoon('own')));return t?`<button data-act="try" data-f="${t.id}">${ICON.ear}<span><strong>${t.title}</strong><small>Something different to try</small></span></button>`:''};
+/* ---------- the small pictures of places. Most arrive a few to a file (tools/thumb-packs.js), fetched when one is first wanted ---------- */
+// Until the file is here a picture holds an empty one of the same shape, with its name after a #, and is filled in when it arrives
+const TH_BLANK='data:image/webp;base64,UklGRiQAAABXRUJQVlA4TBgAAAAv3wFDEAcQEREAUKT//ymi/6n//e//hgE=';
+self.TH_GOT={};const thJobs={};
+function thumbSrc(id,look){const n=`t-${id}-${look}`,g=TH_GROUP[id];if(!g)return `art/${n}.webp`;if(TH_GOT[n])return TH_GOT[n];thumbPack(`art/th-${g}-${look}.js`);return TH_BLANK+'#'+n}
+function thumbPack(u){return thJobs[u]??=(async()=>{for(let k=0;;k++){try{await new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=()=>{s.remove();ok()};s.onerror=()=>{s.remove();no()};document.head.append(s)});break}catch{if(k===4){delete thJobs[u];return}await again(k)}}thumbFill()})()}
+function thumbFill(){for(const [q,a] of [['img','src'],['image','href'],['[style]','style']])for(const el of document.querySelectorAll(`${q}[${a}*="#t-"]`)){
+ const v=el.getAttribute(a),to=v.split(TH_BLANK+'#').map((p,i)=>{if(!i)return p;const n=/^t-[\w-]+/.exec(p)[0];return (TH_GOT[n]||TH_BLANK+'#'+n)+p.slice(n.length)}).join('');if(to!==v)el.setAttribute(a,to)}}
 /* ---------- the big stories: a thread to follow through the whole game (STORIES in story.js) ---------- */
 // Progress is kept per story in S.st: e episode, s step (-1 before it starts), n count, alt a stand-in for the step, k episodes skipped.
 // Nothing waits for a story. It only suggests, and it counts what you did by yourself.
