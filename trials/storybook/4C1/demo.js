@@ -37,24 +37,10 @@ function swallows(T){const B=D.w14===2,N=B?18:7,t=held_(T),r=rnd(83);
   if(T<at-.5)continue;X.save();X.translate(x,y);X.scale(s,s);X.strokeStyle=`rgba(38,28,52,${lift*(1-span(T,at+5.5,at+7)*.6)})`;X.lineWidth=B?3.6:2.6;X.lineCap='round';X.lineJoin='round';X.beginPath();
   for(let k=0;k<=24;k++){const q=k/24-.5,wr=Math.sin(k*1.9+ph)*5*(k%3?1:.4),bird=-Math.abs(q)*2*(flap+8)+Math.sin(Math.abs(q)*Math.PI*2)*-9;const px=q*len*lerp(1.5,1.15,m),py=lerp(wr,bird,m);k?X.lineTo(px,py):X.moveTo(px,py)}X.stroke();
   if(m>.8){X.fillStyle=X.strokeStyle;X.beginPath();X.ellipse(0,1,6,3,0,0,7);X.fill();X.beginPath();X.moveTo(3,1);X.lineTo(13,9);X.lineTo(8,1);X.fill()}X.restore()}}
-/* the opening: the envelope faces you, the title is brushed on it, then it turns over */
-let introAt=0,front=null;
-const introOn=()=>D.intro&&(performance.now()-introAt)/1000<(D.intro===2?5.6:4.4);
-function introPage(){const B=D.intro===2,t=(performance.now()-introAt)/1000,img=I['env-shut'];
- const g=X.createRadialGradient(700,270,40,700,300,900);g.addColorStop(0,'#6a4a52');g.addColorStop(.55,'#2c2030');g.addColorStop(1,'#120d1a');X.fillStyle=g;X.fillRect(0,0,W,H);if(!img)return;
- const EW=480,eh=img.height*EW/img.width,turnAt=B?4.3:3.2,f=span(t,turnAt,turnAt+1.1),size=lerp(B?1.42:1.3,1,f);
- if(!front){front=make(img.width,img.height,c=>{c.drawImage(img,0,0);c.globalCompositeOperation='source-atop';const q=c.createLinearGradient(0,0,img.width,img.height);q.addColorStop(0,'rgba(243,232,204,.93)');q.addColorStop(1,'rgba(226,209,172,.93)');c.fillStyle=q;c.fillRect(0,0,img.width,img.height);const r=rnd(23);for(let i=0;i<900;i++){c.fillStyle=`rgba(120,90,50,${r()*.12})`;c.fillRect(r()*img.width,r()*img.height,2+r()*4,1.5)}})}
- const sx=Math.max(.02,Math.abs(Math.cos(f*Math.PI))),mid=500-eh/2;
- X.save();X.translate(700,mid-Math.sin(f*Math.PI)*50);X.scale(size*sx,size*(1+Math.sin(f*Math.PI)*.06));X.shadowColor='rgba(0,0,0,.5)';X.shadowBlur=30;X.shadowOffsetY=16;X.drawImage(f<.5?front:img,-EW/2,-eh/2,EW,eh);X.shadowColor='transparent';
- if(f<.5){X.textAlign='left';X.textBaseline='middle';const F=B?62:52;X.font=`700 ${F}px Charm,Mali,serif`;
-  [['Love letters',-F*.55],['on the ferry',F*.75]].forEach(([line,y],n)=>{const a=.5+n*(B?1.6:1.1),q=cl((t-a)/(B?1.5:1.05));if(!q)return;const w=X.measureText(line).width,x=-w/2,edge=x+w*q;
-   X.save();X.beginPath();X.moveTo(x-20,y-F);for(let dy=-F;dy<=F;dy+=8)X.lineTo(edge+(q<1?Math.sin(dy*.4+n)*5:24),y+dy);X.lineTo(x-20,y+F);X.clip();X.fillStyle='#2b2038';X.fillText(line,x,y);if(B){X.globalAlpha=.35;X.fillText(line,x+2,y+1.5)}X.restore();
-   if(q<1){const by=y+Math.sin(q*w*.07)*F*.22;X.fillStyle='rgba(43,32,56,.75)';X.beginPath();X.arc(edge,by,B?9:5,0,7);X.fill();if(B){const r=rnd(7+n);for(let i=0;i<14;i++){const u=r();if(u<q){X.beginPath();X.arc(x+w*u,y+(r()-.5)*F*1.5,1+r()*3.5,0,7);X.fill()}else r()}}}})}
- X.restore()}
 function demoFx(key,T){if(p===6&&D.w8)lanterns(T);if(p===15&&D.w13)doorLight(T);if(p===16&&D.w14)swallows(T)}
 function demoEnd(){play(tab)}
-async function play(n){tab=n;const [,page]=TABS[n];window.still=undefined;sunk=0;FXSET.sunset=D.w1;FXSET.tear=D.b12;paintBar();
- if(page<0){opening=0;await toCover();introAt=performance.now();$('b-warm').hidden=true}else{await go(page);$('b-warm').hidden=true}}
+async function play(n){tab=n;const [,page]=TABS[n];window.still=undefined;sunk=0;FXSET.intro=D.intro;FXSET.sunset=D.w1;FXSET.tear=D.b12;paintBar();
+ if(page<0){opening=0;await toCover();$('b-warm').hidden=true}else{await go(page);$('b-warm').hidden=true}}
 function paintBar(){const el=$('demo');el.innerHTML='';const row=c=>{const d=document.createElement('div');d.className=c;el.append(d);return d},
   btn=(d,text,on,fn)=>{const b=document.createElement('button');b.textContent=text;b.setAttribute('aria-pressed',on);b.onclick=fn;d.append(b)};
  const t=row('tabs');TABS.forEach(([name],i)=>btn(t,name,i===tab,()=>play(i)));

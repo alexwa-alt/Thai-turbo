@@ -8,8 +8,6 @@ def sub(a,b):
 sub('<title>Love letters on the ferry</title>','<title>Ferry effects demo</title>')
 sub('cover(X,I[f.tear[0]]);X.globalAlpha=1}\n','cover(X,I[f.tear[0]]);X.globalAlpha=1}\n demoFx(key,T);\n')
 sub('function page3(T){\n','function page3(T){\n if(D.w3&&T>=5.4){inkRiver(T);return}\n')
-sub("if(closed){coverPage();","if(closed){if(!opening&&introOn())introPage();else coverPage();")
-sub("function openSeal(){if(!ready||opening)return;","function openSeal(){if(!ready||opening)return;if(introOn()){introAt=-1e9;return}")
 sub(" else go(p+1)}\n"," else demoEnd()}\n")
 sub("const vw=side?innerHeight:innerWidth,vh=side?innerWidth:innerHeight,","const vw=side?innerHeight:innerWidth,vh=(side?innerWidth:innerHeight)-($('demo')?.offsetHeight||0),")
 sub('</style></head>','''#stage{top:calc((100% - var(--bar,0px))/2)}
