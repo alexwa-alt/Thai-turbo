@@ -12,7 +12,8 @@
    "writer-young",
    "other-young"
   ],
-  "submitted": "2027-01-02T02:21:02Z"
+  "submitted": "2027-01-02T02:21:02Z",
+  "collected": true
  },
  {
   "name": "batches/l08z1cw0ozyexvzrzxw8wn6z3da4dji36cdn",
@@ -24,6 +25,7 @@
    "scene-then-a",
    "scene-then-b"
   ],
-  "submitted": "2027-01-02T02:21:05Z"
+  "submitted": "2027-01-02T02:21:05Z",
+  "collected": true
  }
 ]
