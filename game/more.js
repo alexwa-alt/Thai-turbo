@@ -8844,6 +8844,95 @@ MORE.tales.books['1A2'].warm={hook:'A little buffalo wakes up and can’t find M
 Object.assign(MORE.tales.books['1A2'],{cast:{calf:['Little buffalo','#5b3a9e','calf',.4,.29,.33],mum:['Mum','#7a4320','mum-happy',.55,.45,.3],duck:['Duck','#0b617c','duck',.73,.24,.24],
   frog:['Frog','#2f6a1c','frog',.5,.3,.3],dog:['Dog','#8f4d00','dog',.33,.22,.26],hen:['Auntie Hen','#a81e2c','hen',.24,.22,.24],voice:['Somebody','#4d4a52','']},
  who:[['calf','calf'],['calf','duck','duck'],['calf','frog','frog'],['calf','dog','dog'],['calf','hen','hen'],['','calf'],['voice','calf'],['calf','mum'],['calf']]});
+
+// 2B2, Mekhala and Ramasun, a paper theatre. `paper`: it has a player of its own (src/tales/2b2), which takes these lines in order, a page to each stop along the wall.
+MORE.tales.books['2B2']={art:'art/books/2b2/',paper:true,blurb:'A noise in the sky, and Grandma has a story about it',
+ title:['เมขลากับรามสูร','Mêek-kà-lǎa gàb Raam-má-sǔun','Mekhala and Ramasun','เมขลา กับ รามสูร'],
+ pages:[
+  [['บ้านยายอยู่ที่ทะเล','Bâan yaai yùu têe tá-lay','Grandma’s house is by the sea.','บ้าน ยาย อยู่ ที่ ทะเล'],['ยาย เสียงอะไร','“Yaai, sǐang à-rai”','“Grandma, what’s that noise?”','ยาย เสียง อะไร'],['ฟังยายนะ','“Fang yaai ná”','“Listen to Grandma.”','ฟัง ยาย นะ']],
+  [['นี่คือเมขลา นางฟ้าของทะเล','Nêe kue Mêek-kà-lǎa, naang-fáa kǒhng tá-lay','This is Mekhala, goddess of the sea.','นี่ คือ เมขลา นางฟ้า ของ ทะเล'],['เมขลามีลูกแก้ว','Mêek-kà-lǎa mee lûug-gâew','Mekhala has a crystal.','เมขลา มี ลูกแก้ว'],['เมขลาเต้นรำบนเมฆ','Mêek-kà-lǎa dtên-ram bon mêek','She dances on the clouds.','เมขลา เต้นรำ บน เมฆ'],['ลูกแก้วของฉันสวยไหม','“Lûug-gâew kǒhng chǎn sǔay mái”','“Is my crystal pretty?”','ลูกแก้ว ของ ฉัน สวย ไหม']],
+  [['นี่คือยักษ์รามสูร รามสูรมีขวาน','Nêe kue yág Raam-má-sǔun. Raam-má-sǔun mee kwǎan','This is the giant Ramasun. Ramasun has an axe.','นี่ คือ ยักษ์ รามสูร รามสูร มี ขวาน'],['รามสูรเห็นลูกแก้ว','Raam-má-sǔun hěn lûug-gâew','Ramasun sees the crystal.','รามสูร เห็น ลูกแก้ว'],['สวยมาก ผมอยากได้','“Sǔay mâag. Phǒm yàag dâai”','“Very pretty! I want it.”','สวย มาก ผม อยาก ได้']],
+  [['ขอลูกแก้วได้ไหม','“Kǒh lûug-gâew dâai mái”','“May I have the crystal?”','ขอ ลูกแก้ว ได้ ไหม'],['ไม่ให้ ลูกแก้วของฉัน','“Mâi hâi. Lûug-gâew kǒhng chǎn”','“No. It’s my crystal.”','ไม่ ให้ ลูกแก้ว ของ ฉัน'],['รามสูรโกรธมาก','Raam-má-sǔun gròhd mâag','Ramasun is very angry.','รามสูร โกรธ มาก']],
+  [['เมขลาวิ่ง รามสูรก็วิ่ง','Mêek-kà-lǎa wîng. Raam-má-sǔun gôh wîng','Mekhala runs. Ramasun runs too.','เมขลา วิ่ง รามสูร ก็ วิ่ง'],['รอด้วย','“Roh dûay”','“Wait for me!”','รอ ด้วย'],['จับฉันสิ','“Jàb chǎn sì”','“Catch me!”','จับ ฉัน สิ']],
+  [['เมขลายกลูกแก้วขึ้น','Mêek-kà-lǎa yóg lûug-gâew kûen','Mekhala lifts the crystal up.','เมขลา ยก ลูกแก้ว ขึ้น'],['ดูสิ สว่างไหม','“Duu sì. Sà-wàang mái”','“Look! Is it bright?”','ดู สิ สว่าง ไหม'],['โอ๊ย สว่างมาก ผมไม่เห็น','“Óhy, sà-wàang mâag. Phǒm mâi hěn”','“Ow! So bright. I can’t see.”','โอ๊ย สว่าง มาก ผม ไม่ เห็น'],['แสงนี้คือฟ้าแลบ','“Sǎeng née kue fáa-lâeb”','“This light is lightning.”','แสง นี้ คือ ฟ้าแลบ']],
+  [['รามสูรขว้างขวาน','Raam-má-sǔun kwâang kwǎan','Ramasun throws his axe.','รามสูร ขว้าง ขวาน'],['ขวานไม่โดนเมขลา','Kwǎan mâi dohn Mêek-kà-lǎa','The axe misses Mekhala.','ขวาน ไม่ โดน เมขลา'],['ขวานกลับมา','Kwǎan glàb maa','The axe comes back.','ขวาน กลับ มา'],['ดังมาก','“Dang mâag”','“So loud!”','ดัง มาก'],['เสียงขวานคือฟ้าร้อง','“Sǐang kwǎan kue fáa-róhng”','“The sound of the axe is thunder.”','เสียง ขวาน คือ ฟ้าร้อง']],
+  [['มีฟ้าแลบ มีฟ้าร้อง ฝนก็มา','Mee fáa-lâeb, mee fáa-róhng, fǒn gôh maa','There’s lightning and thunder, and the rain comes.','มี ฟ้าแลบ มี ฟ้าร้อง ฝน ก็ มา'],['ชาวนาอยากได้ฝน','Chaao-naa yàag dâai fǒn','The farmers want rain.','ชาวนา อยาก ได้ ฝน'],['ชาวนาดีใจ','Chaao-naa dee-jai','The farmers are happy.','ชาวนา ดีใจ']],
+  [['ฝนหยุดแล้ว รามสูรไม่ได้ลูกแก้ว','Fǒn yùd láew. Raam-má-sǔun mâi dâai lûug-gâew','The rain stops. Ramasun doesn’t get the crystal.','ฝน หยุด แล้ว รามสูร ไม่ ได้ ลูกแก้ว'],['พรุ่งนี้ผมจะมาอีก','“Prûng-née phǒm jà maa ìig”','“I’ll come again tomorrow.”','พรุ่งนี้ ผม จะ มา อีก'],['มาสิ','“Maa sì”','“Come on, then!”','มา สิ']],
+  [['พรุ่งนี้มาอีกไหม','“Prûng-née maa ìig mái”','“Will they come again tomorrow?”','พรุ่งนี้ มา อีก ไหม'],['ฝนมา เขาก็มา','“Fǒn maa, káo gôh maa”','“When the rain comes, they come.”','ฝน มา เขา ก็ มา']]],
+ cast:{child:['Child','#55563a','face-child',.5,.5,.5],gran:['Grandma','#5b6f7c','face-gran',.5,.5,.5],mek:['Mekhala','#874d38','face-mek',.5,.5,.5],ram:['Ramasun','#3f5a33','face-ram',.5,.5,.5]},
+ who:[['','child','gran'],['','','','mek'],['','','ram'],['ram','mek',''],['','ram','mek'],['','mek','ram','gran'],['','','','child','gran'],['','',''],['','ram','mek'],['child','gran']],
+ warm:{hook:'A noise comes from the sky, and a child asks Grandma what it is. Will you be able to follow her story?',
+  words:{'yaai':{th:'ยาย',en:'Grandma (Mum’s mum)'},'sǐang':{th:'เสียง',en:'sound, noise'},'à-rai':{th:'อะไร',en:'what?'},'fang':{th:'ฟัง',en:'listen'},'tá-lay':{th:'ทะเล',en:'the sea'}},
+  steps:[['meet','yaai'],['meet','sǐang'],['recall','yaai'],['meet','à-rai'],['recall','sǐang'],['recall','à-rai'],
+   ['build','ยาย เสียงอะไร','Yaai sǐang à-rai','Grandma, what’s that noise?','yaai sǐang à-rai'],
+   ['meet','fang'],['meet','tá-lay'],['recall','fang'],['recall','yaai'],['recall','tá-lay']]}};
+(MORE.gloss??=[]).push(`mêek-kà-lǎa|เมขลา|Mekhala (name)
+raam-má-sǔun|รามสูร|Ramasun (name)
+naang-fáa|นางฟ้า|goddess; angel
+lûug-gâew|ลูกแก้ว|crystal ball
+dtên-ram|เต้นรำ|dance
+mêek|เมฆ|cloud
+yág|ยักษ์|giant
+kwǎan|ขวาน|axe
+sǎeng|แสง|light
+fáa-lâeb|ฟ้าแลบ|lightning
+kwâang|ขว้าง|throw
+fáa-róhng|ฟ้าร้อง|thunder
+sà-wàang|สว่าง|bright
+chaao-naa|ชาวนา|farmer`);
+Object.assign(MORE.tales.sounds,Object.fromEntries(`mêek-kà-lǎa|“make” without letting the k pop, “ka” as in “car” said quickly, then “la” with a long “ah”
+gàb|“gap”, starting with the k in “skin”. Don’t let the p pop
+raam-má-sǔun|“rahm” with a lightly rolled r, “ma” said quickly, then “soon”
+yaai|“yah” sliding into “ee”, like a long “eye”
+têe|“tea”, with the t in “stop”
+tá-lay|“ta” as in “ta-ta”, with the t in “stop”, then “lay”
+sǐang|“see” and “ang” run together
+à-rai|“a” as in “about”, then “rye” with a lightly rolled r
+fang|“fung”, as in “fungus”
+kue|k with “oo” said with your lips spread (English has no vowel like it)
+naang-fáa|“nang” with a long “ah”, then “fa” as in “far”
+kǒhng|“kong”, with a longer vowel, as in “kaw”
+mee|“me”
+lûug-gâew|“Luke” without the pop of the k, then “gay” sliding into a w, starting with the k in “skin”
+dtên-ram|“ten” with the t in “stop”, then “rum” with a longer vowel
+mêek|“make”, without the y glide, and don’t let the k pop
+chǎn|“chun”, as in “chunk”
+sǔay|“sue” sliding quickly into “eye”
+yág|“yak”, said quickly, without letting the k pop
+kwǎan|“kwahn”, like “qu” in “queen” then a long “ah” and n
+mâag|“mark” with no r, without letting the k pop
+phǒm|“pom”, with a puff of air on the p and a rounder o
+yàag|“yark” with no r, without letting the k pop
+dâai|“die”, held long
+kǒh|“caw”, with a puff of air
+hâi|“high”
+gròhd|a g like the k in “skin”, a lightly rolled r, then “oat” without the pop of the t
+wîng|“wing”
+gôh|“go”, said like “gaw”, starting with the k in “skin”
+roh|“raw”, with a lightly rolled r
+dûay|“do” sliding quickly into “eye”
+jàb|“jup” as in “jump” without the m. Don’t let the p pop
+yóg|“yoke”, shorter, without letting the k pop
+kûen|k with a puff of air, then “oo” said with lips spread, then n
+sà-wàang|“su” in “sun”, then “wahng”
+óhy|“oh-ee”, run together
+sǎeng|“sang”, with the vowel of “air”
+née|“knee”, said quickly
+fáa-lâeb|“far” with no r, then “lap” with the vowel of “air”. Don’t let the p pop
+kwâang|“kw” as in “queen”, then “ahng”
+dohn|the t in “stop”, said as a d, then “own”
+glàb|“glup”, starting with the k in “skin”. Don’t let the p pop
+maa|“ma”, with a long “ah”
+dang|“dung”
+fáa-róhng|“far” with no r, then “raw” ending in “ng”
+fǒn|“fon” as in “font”, without the t
+chaao-naa|“chow” held long, then “nah”
+dee-jai|“dee”, then j like the “tch” in “hatch” with no puff, and “eye”
+yùd|“yoot”, as in “put”, without letting the t pop
+prûng-née|p, a lightly rolled r, “oong” as in the “oo” of “book”, then “knee”
+jà|j with no puff of air, then “a” as in “about”
+ìig|“eek”, without letting the k pop
+káo|“cow”, said quickly`.split('\n').map(r=>r.split('|'))));
 // CONTENT ONLY. "Tell it again": topics for a short story told three times.
 // title and hint are for the player. open: a way to begin (the player's own line). ask: three questions a listener might ask. words: useful words
 MORE.tell={

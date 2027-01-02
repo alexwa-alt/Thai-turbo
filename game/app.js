@@ -5777,16 +5777,28 @@ function talesPage(){const head='<h2 class="pg">Tales</h2><p class="secsub">Pict
 /* the last thing in every story: The End, in Thai, and the way back to the shelf. The player (src/77) says when it shows */
 const tlEndCard=l=>`<div class="tale-end" role="group" aria-label="${esc(l.en)}" hidden><p class="th" lang="th">${esc(l.th)}</p><p class="rom">${esc(l.rom)}</p><p class="en">${esc(l.en)}</p>${unsure(l)}<button class="go" data-act="tale-close">Back to Tales</button></div>`;
 
+// One word in Thai, as a picture: grey, with what the reader knows in dark ink on yellow. A mark above or below a letter is judged by itself, so a known
+// letter doesn't light up an unknown mark: the dark letters are drawn without any marks, and each known mark is cut out on its own and added
+function tlThaiPic(w){const font=`500 50px 'Noto Sans Thai Looped'`,ch=[...w],mark=c=>/\p{M}/u.test(c),make=(a,b)=>{const e=document.createElement('canvas');e.width=a;e.height=b;return e},meas=make(1,1).getContext('2d');meas.font=font;const wide=t=>meas.measureText(t).width,W0=Math.ceil(wide(w))+20;
+ const sheetOf=()=>{const e=make(W0,100),g=e.getContext('2d');g.font=font;return [e,g]},[out,g]=sheetOf(),write=(g,t,col)=>{g.fillStyle=col;g.fillText(t,10,68)};
+ let bare=ch.filter(c=>!mark(c)).join('');if(!knows('ำ'))bare=bare.replaceAll('ำ','า');
+ const cols=ch.map((c,i)=>!mark(c)&&knows(c)?[10+wide(ch.slice(0,i).join('')),wide(ch.slice(0,i+1).join(''))-wide(ch.slice(0,i).join(''))]:null).filter(Boolean);
+ for(const [a,b] of cols){g.fillStyle='#ffdc6b';g.beginPath();g.roundRect(a-1,41,b+2,30,4);g.fill()}
+ write(g,w,'#8d8278');
+ for(const [a,b] of cols){g.save();g.beginPath();g.rect(a,0,b,100);g.clip();write(g,bare,'#1d1410');g.restore()}
+ ch.forEach((c,i)=>{if(!mark(c)||!knows(c))return;const [e,h]=sheetOf();write(h,ch.filter((x,k)=>k===i||!mark(x)).join(''),'#1d1410');h.globalCompositeOperation='destination-out';const plain=ch.filter(x=>!mark(x)).join('');write(h,plain,'#000');write(h,plain,'#000');g.drawImage(e,0,0)});
+ return out}
+
 /* the open book: a full-screen dialog of its own, so the practice panel can open over it */
 function tlOpen(id){const book=MORE.tales.books[id];if(!book||tl||!tlHow)return;hush();
  const d=document.createElement('dialog');d.id='tale';d.setAttribute('aria-label',book.title[2]);
- d.innerHTML=`<div class="tale-view" tabindex="-1" data-how="${tlHow}"><canvas role="img"></canvas><div class="tale-words"></div><p class="tale-wait" role="status">Mixing the paints…</p>
+ d.innerHTML=`<div class="tale-view" tabindex="-1" data-how="${tlHow}"${book.paper?' data-paper':''}>${book.paper?'':'<canvas role="img"></canvas><div class="tale-words"></div>'}<p class="tale-wait" role="status">Mixing the paints…</p>
   ${tlEndCard(book.end||MORE.tales.end)}
-  <div class="tale-bar"><button data-tale="prev" aria-label="Previous page">‹</button><button data-tale="next" aria-label="Next page">›</button><button data-tale="en">English</button><button data-tale="thai" hidden>Thai letters</button><button data-tale="again">Replay page</button></div>
+  <div class="tale-bar"><button data-tale="prev" aria-label="Previous page">‹</button><button data-tale="next" aria-label="Next page">›</button><button data-tale="en">English</button><button data-tale="thai" hidden>Thai letters</button><button data-tale="again">${book.paper?'Replay line':'Replay page'}</button>${book.paper?'<button data-tale="sound">Sound on</button>':''}</div>
   <div class="tale-left"><button class="tale-help" data-tale="help" data-act="tale-help" hidden${tlHow==='friend'?' disabled title="Switched off while you read to your friend"':''}>${tlHow==='ai'?'Read to AI':'Practise'}</button>${tlHow==='mp3'?'<button data-act="tale-rec">● Record</button>':''}</div><button class="tale-x" data-act="tale-close" aria-label="Close the story">✕</button></div>`;
  document.body.append(d);d.showModal();d.querySelector('.tale-view').focus({preventScroll:true});
  const me=tl={id,book,d},saved=keep('tales')['at_'+id]||0;
- me.player=tlPlayer(d,book,saved,i=>{const last=book.pages.length,at=i===last?0:i,k=keep('tales');
+ me.player=(book.paper?tlPaper:tlPlayer)(d,book,saved,i=>{const last=book.pages.length,at=i===last?0:i,k=keep('tales');
   if((k['at_'+id]||0)!==at||i===last&&!k['done_'+id])setKeep('tales',{['at_'+id]:at,...i===last&&{['done_'+id]:1}})});
  me.player.job.then(()=>d.querySelector('.tale-wait')?.remove()).catch(()=>{const w=d.querySelector('.tale-wait');if(w)w.innerHTML='A picture didn’t load. <button class="go" data-act="tale-again">Try again</button>'});
  d.addEventListener('close',()=>{if(tl!==me)return;tl=null;me.player.stop();d.remove();hush();tlRecStop();
@@ -5975,19 +5987,8 @@ function words(s,i,t){const al=appear(i,t),ls=LINES(i);s.textBaseline='alphabeti
 // Each word's Thai over its romanised form. A word already shown in Thai needs none
 function thaiAbove(s,l,x0,y){const th=l[3].split(' ');let before='',j=0;
  tlParts(l).forEach((p,m)=>{if(m%2){const w=th[j++];if(!inThai(w)){const pic=thaiPic(w);s.font=`600 58px ${FONT}`;s.drawImage(pic,x0+s.measureText(before).width+(s.measureText(p).width-pic.width)/2,y-128)}}before+=p});s.font=`600 58px ${FONT}`}
-// One word in Thai: grey, with what the reader knows in dark ink on yellow. A mark above or below a letter is judged by itself, so a known letter doesn't
-// light up an unknown mark: the dark letters are drawn without any marks, and each known mark is cut out on its own and added
-const thaiPics={};
-function thaiPic(w){if(thaiPics[w])return thaiPics[w];
- const font=`500 50px 'Noto Sans Thai Looped'`,ch=[...w],mark=c=>/\p{M}/u.test(c),meas=make(1,1).getContext('2d');meas.font=font;const wide=t=>meas.measureText(t).width,W0=Math.ceil(wide(w))+20;
- const sheetOf=()=>{const e=make(W0,100),g=e.getContext('2d');g.font=font;return [e,g]},[out,g]=sheetOf(),write=(g,t,col)=>{g.fillStyle=col;g.fillText(t,10,68)};
- let bare=ch.filter(c=>!mark(c)).join('');if(!knows('ำ'))bare=bare.replaceAll('ำ','า');
- const cols=ch.map((c,i)=>!mark(c)&&knows(c)?[10+wide(ch.slice(0,i).join('')),wide(ch.slice(0,i+1).join(''))-wide(ch.slice(0,i).join(''))]:null).filter(Boolean);
- for(const [a,b] of cols){g.fillStyle='#ffdc6b';g.beginPath();g.roundRect(a-1,41,b+2,30,4);g.fill()}
- write(g,w,'#8d8278');
- for(const [a,b] of cols){g.save();g.beginPath();g.rect(a,0,b,100);g.clip();write(g,bare,'#1d1410');g.restore()}
- ch.forEach((c,i)=>{if(!mark(c)||!knows(c))return;const [e,h]=sheetOf();write(h,ch.filter((x,k)=>k===i||!mark(x)).join(''),'#1d1410');h.globalCompositeOperation='destination-out';const plain=ch.filter(x=>!mark(x)).join('');write(h,plain,'#000');write(h,plain,'#000');g.drawImage(e,0,0)});
- return thaiPics[w]=out}
+// The picture of each word is made once for this reading
+const thaiPics={},thaiPic=w=>thaiPics[w]??=tlThaiPic(w);
 // a round portrait cut from one of the book's pictures, ringed in its owner's colour
 function face(s,[,ink,name,fx,fy,fr],cx,cy){const r=56,img=name&&A[name];s.save();s.beginPath();s.arc(cx,cy,r,0,7);s.fillStyle='#fffaf0';s.fill();
  if(img){const q=fr*img.width;s.clip();s.drawImage(img,fx*img.width-q,fy*img.height-q,q*2,q*2,cx-r,cy-r,r*2,r*2)}else{s.fillStyle=ink;s.font=`700 68px ${FONT}`;s.textAlign='center';s.fillText('?',cx,cy+23)}
@@ -6094,7 +6095,7 @@ function tlSay(rom){const k=wkey(rom),like=MORE.tales.sounds[k];if(!like)return 
  return `Sounds like ${like}. `+(t.length===1?`Say it with a ${name(t[0])} tone: ${HC_TONE[t[0]].replace(/^./,c=>c.toLowerCase())}`:`Tones: ${t.map(name).join(', then ')}.`)}
 // Words of one syllable, each once: the tone line draws one shape at a time
 const tlToneWords=l=>l.words.map((th,i)=>({th,rom:wkey(l.roms[i])})).filter((w,i,a)=>!w.rom.includes('-')&&a.findIndex(x=>x.th===w.th)===i).map(w=>({...w,en:meaning(w.rom,w.th),t:tlTone(w.rom)}));
-function tlHelp(n=0){const page=tl.player.page();if(!page)return;tp={id:tl.id,page,n:Math.min(n,tl.book.pages[page-1].length-1)};tlPaint()}
+function tlHelp(n=tl.player.line?.()||0){const page=tl.player.page();if(!page)return;tp={id:tl.id,page,n:Math.min(n,tl.book.pages[page-1].length-1)};tlPaint()}
 function tlPaint(){if(tlHow==='ai')return tlPaintAI();const L=tl.book.pages[tp.page-1],l=tlLine(),shown=tlShown(L[tp.n]),tones=pmCan()?tlToneWords(l):[];
  sheet('tale-help','Practise this page',`${L.length>1?`<div class="tale-lines">${L.map((x,i)=>`<button data-act="tale-line" data-n="${i}" aria-pressed="${i===tp.n}">Line ${i+1}</button>`).join('')}</div>`:''}
   <div class="ex">${spk(l.th)}<div class="tale-line">${tlTag(tl.book,tp.page,tp.n)}${tapLine(l)}</div></div><p class="hint">Tap a word for its meaning.</p>
@@ -6241,6 +6242,30 @@ function twDone(){const ws=Object.keys(tw.book.warm.words).map(twWord),line=tw.b
  sheet('tale-warm','Ready for the story',`<p class="lead">Listen out for these.</p><div class="wlist">${ws.map(w=>`<div>${spk(w.th)}<span><b>${esc(w.rom)}</b><br>${esc(w.en)}</span></div>`).join('')}</div><p class="hint">They’ll come back in your reviews.</p><button class="go" data-act="tale-warm-skip" data-id="${tw.id}">Open the story</button>`)}
 Object.assign(EXTRA,{'tale-warm-go':b=>twStart(b.dataset.id),'tale-warm-skip':b=>{const id=b.dataset.id;tw=null;$('#sheet').close();tlOpen(id)},
  'tale-warm-next':()=>{tw.i++;twPaint()},'tale-warm-show':twShow,'tale-warm-had':twHad,'tale-warm-tile':twTile});
+/* ---------- a story with a player of its own: 2B2's paper theatre (src/tales/2b2), fetched when the book is opened ---------- */
+// It answers to the same things as tlPlayer in src/77 (job, stop, page) plus line(), so the shelf, the Practise panel and the recordings work the same.
+const tlJobs={};
+const tlScript=src=>tlJobs[src]??=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete tlJobs[src];s.remove();no(new Error(src))};document.head.append(s)});
+function tlPaper(root,book,at,onPage){
+ const shell=root.querySelector('.tale-view'),bar=shell.querySelector('.tale-bar'),btn=n=>bar.querySelector(`[data-tale="${n}"]`),help=shell.querySelector('.tale-help'),end=shell.querySelector('.tale-end');
+ const still=matchMedia('(prefers-reduced-motion:reduce)').matches||!!S.set.still;
+ let player=null,dead=false,english=false,above=tlAboveCan()&&!S.set.talehide,hide;
+ const wake=()=>{bar.classList.remove('away');clearTimeout(hide);hide=setTimeout(()=>{bar.classList.add('away');if(bar.contains(document.activeElement))shell.focus({preventScroll:true})},2500)};
+ const showEnd=on=>{end.hidden=!on;btn('next').disabled=on;if(on){help.hidden=true;end.querySelector('.go').focus({preventScroll:true})}};
+ const told=(i,{first,walking,ended})=>{shell.dataset.page=i;btn('prev').disabled=first;help.hidden=!i||ended;btn('thai').hidden=!i||!tlAboveCan();if(i&&!walking&&!ended)onPage(i)};
+ btn('prev').onclick=()=>{wake();player?.back()};
+ btn('next').onclick=()=>{wake();player?.next()};
+ btn('again').onclick=()=>{wake();showEnd(false);player?.replay()};
+ btn('en').onclick=e=>{wake();english=!english;e.currentTarget.setAttribute('aria-pressed',english);player?.refresh()};
+ btn('thai').onclick=e=>{wake();above=!above;setS('talehide',above?0:1);e.currentTarget.setAttribute('aria-pressed',above);player?.refresh()};
+ btn('sound').onclick=e=>{wake();const on=player?.sound();if(on===undefined)return;e.currentTarget.textContent=on?'Sound on':'Sound off';e.currentTarget.setAttribute('aria-pressed',!on)};
+ btn('en').setAttribute('aria-pressed',false);btn('thai').setAttribute('aria-pressed',above);
+ root.addEventListener('pointermove',wake);
+ const fonts=Promise.all(["500 50px 'Noto Sans Thai Looped'"].map(f=>document.fonts.load(f,'ก'))).catch(()=>{});
+ const job=tlScript(book.art+'art.js').then(()=>tlScript(book.art+'player.js')).then(()=>fonts).then(()=>{if(dead)return;
+  player=self.TalePaper({root,shell,book,at,still,solo:tlHow==='solo',parts:tlParts,inThai,thaiPic:tlThaiPic,esc,above:()=>above,english:()=>english,onPage:told,onEnd:showEnd,onTap:()=>{wake();tlFull(shell)}});
+  wake();return player.job});
+ return {job,page:()=>player?.page()||0,line:()=>player?.line()||0,stop(){dead=true;clearTimeout(hide);root.removeEventListener('pointermove',wake);player?.stop()}}}
 /* ---------- events ---------- */
 const setS=(k,v)=>{S.set={...S.set,[k]:v,t:now()};save()};
 const ACT={close:closeSheet,speak:b=>say(b.dataset.t),say:b=>item(b.dataset.id),reveal:b=>{b.hidden=true;$('.ans').hidden=false},
