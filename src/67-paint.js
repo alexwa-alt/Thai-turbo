@@ -38,7 +38,7 @@ async function ptPlainPic(){const id=ptPic(),box=$('.ptplain');if(!box)return;if
 function ptHung(h,changed){const fresh=ptGot?.h===h,news=ptGot?.news;ptGot=null;render();
  // Just bought: the whole show, which ends in the room. Painted again: the sunburst, over this sheet.
  if(fresh)homeShow('full',h,news);else if(changed)homeShow('short',h);const p=h.id===PTFRAME&&PTPICS.find(p=>p.id===ptPic());
- sheet('yours-in','In your home',`<div class="card">${thumb(h.id)}<p class="ans">${p?p.rom:hy(BY[h.id])}</p>${spk(p?p.th:BY[h.id].th)}<p class="note">${p?`${p.en}, on your wall`:esc(BY[h.id].en)}</p>${p?unsure(p):''}</div><p class="lead">It’s ${esc(roomOf(h))} now. You can repaint it from the shop whenever you like.</p><button class="go" data-act="see-it" data-id="${h.id}">See it ${esc(roomOf(h))}</button>${news?'<button class="soft wide" data-act="story">Back to the story</button>':''}<button class="soft wide" data-act="shop">Back to the shop</button>`)}
+ sheet('yours-in','In your home',`<div class="card">${thumb(h.id)}<p class="ans">${p?p.rom:hy(BY[h.id])}</p>${spk(p?p.th:BY[h.id].th)}<p class="note">${p?`${p.en}, on your wall`:esc(BY[h.id].en)}</p>${p?unsure(p):''}</div><p class="lead">It’s ${esc(roomOf(h))} now. You can repaint it from the shop whenever you like.</p>${tourArmed()?'<button class="go" data-act="close">Next: a quick look round</button>':`<button class="go" data-act="see-it" data-id="${h.id}">See it ${esc(roomOf(h))}</button>${news?'<button class="soft wide" data-act="story">Back to the story</button>':''}<button class="soft wide" data-act="shop">Back to the shop</button>`}`)}
 
 /* The painting screen */
 let ptOn=null;const ptMe={tool:'fill',colour:PTCOLS[0][0],mix:4,lock:true,mine:[],heard:new Set()};
