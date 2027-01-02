@@ -64,7 +64,7 @@ let tearT=0;
 function demoBox(i){clearTimeout(tearT);for(const e of words.querySelectorAll('.drop,.stain'))e.remove();if(!(D.b12&&p===16&&i===1))return;
  const B=D.b12===2;tearT=setTimeout(()=>{for(const [x,y,size,wait] of B?[[58,38,4.6,0],[73,66,3,.9]]:[[60,38,2,0],[72,66,1.5,.8]]){
   const d=document.createElement('i');d.className='drop';d.style.cssText=`left:${x}%;top:${y}%;animation-delay:${wait}s`+(B?'':';width:.58em;height:.8em;margin:-.4em -.29em');
-  const s=document.createElement('i');s.className='stain';s.style.cssText=`left:${x}%;top:${y}%;width:${size}em;height:${size*.82}em;animation-delay:${wait+.55}s;--blur:${B?2.2:1.1}px`;words.append(s,d)}},B?4500:5000)}
+  const s=document.createElement('i');s.className='stain';s.style.cssText=`left:${x}%;top:${y}%;width:${size}em;height:${size*.82}em;animation-delay:${wait+.55}s;--blur:${B?2.2:1.1}px`;words.append(s,d)}},2500)}
 /* the opening: the envelope faces you, the title is brushed on it, then it turns over */
 let introAt=0,front=null;
 const introOn=()=>D.intro&&(performance.now()-introAt)/1000<(D.intro===2?5.6:4.4);
