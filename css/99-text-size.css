@@ -1,0 +1,25 @@
+/* Large text (the Text size setting, 150% and up): fewer things side by side, so that words have room and don't break. Nothing here applies at Standard or Larger. */
+:root[data-big]{--rf:6px}
+/* The bar along the top stays as it is, and the tabs grow less, as an iPhone's own bars do, or they would take the screen */
+:root header{--ts:1;font-size:16px}:root[data-big] #tabs{--ts:1.3}:root[data-big] .top{--ts:1.3;padding:16px 10px 20px 14px}
+:root[data-big] body{overflow-wrap:break-word}
+:root[data-big] dialog::after,:root[data-big] dialog .garland{display:none}
+:root[data-big] dialog{width:calc(100vw - 8px);max-width:700px}
+:root[data-big] #body{padding-inline:10px}
+:root[data-big] :is(.rows,.row3,.row2,.opts,.days,.todo,.pick2,.tally,.tn-vs,.tale-how,.cards.areas,.tales,.wares,.cnttiles,.rp-three,#places,#body .allpl,#gbody .pair,.doors){grid-template-columns:minmax(0,1fr)!important}
+:root[data-big] :is(.tn-five,.tn-pick,#skybar>div){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+:root[data-big] :is(.tiles){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+:root[data-big] .nums3{display:grid;gap:10px}
+:root[data-big] .nxt{grid-template-columns:minmax(0,1fr)}:root[data-big] .nxt i{display:none}
+:root[data-big] .areas button{flex-direction:column}:root[data-big] .areas .pv{width:100%}:root[data-big] .areas .pv img{height:auto;border-right:0;border-bottom:3px solid #8f281d}
+:root[data-big] .wlist>div{flex-wrap:wrap}:root[data-big] .wlist>div>span{flex:1 1 60%}:root[data-big] .wlist small{flex:1 0 100%;text-align:left}
+:root[data-big] .trail button{flex-basis:210px}
+:root[data-big] .ptsay{flex-wrap:wrap}:root[data-big] .ptsay>*:first-child{flex:1 1 100%}
+:root[data-big] .pttools{grid-template-columns:repeat(2,minmax(0,1fr))}:root[data-big] .pttools button{height:auto;min-height:72px}
+:root[data-big] .tale-chips{flex-wrap:wrap}:root[data-big] .tale-chips>b{flex:1 0 100%}
+:root[data-big] :is(#visit,#quest,#story){padding-inline:14px}
+:root[data-big] .unchk{white-space:normal}
+:root[data-big] .tale-view :is(.tale-bar,.tale-left){--ts:1.3}
+/* Story words stop at 140%, as on the buffalo's pages (src/77-tale-player.js): past that they cover the pictures */
+:root[data-big] .tale-view .pt{--ts:1.4}
+:root[data-big] .them{flex-wrap:wrap}

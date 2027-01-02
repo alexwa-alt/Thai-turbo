@@ -1,0 +1,13 @@
+/* the guided look round (src/59c-tour.js) */
+#tourhole{position:fixed;z-index:60;border-radius:14px;box-shadow:0 0 0 200vmax rgba(6,38,26,.55);pointer-events:none}
+.tour-lit{outline:3px solid #f4b51e;outline-offset:3px;animation:tour-pulse 1s ease-in-out infinite alternate}
+#tour{position:fixed;z-index:61;left:10px;right:10px;bottom:10px;max-width:440px;margin:0 auto;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:3px solid #d9a336;border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:0 6px 24px #0006}
+#tour.up{bottom:auto;top:10px}
+#tour>.face,#tour>svg{flex:none;width:48px;height:48px}
+#tour p{margin:2px 0 6px}#tour .go{margin:0 0 6px}#tour .link{min-height:32px}
+#tour.in{position:static;margin:0 auto 10px;scroll-margin-top:12px}
+#sheet>#tour{position:static;margin:0 10px 10px;flex:none}
+body:has(#tour) #toast{display:none}
+.tour-left{margin:0 0 14px;padding-left:18px}.tour-left li{margin-bottom:6px}
+@keyframes tour-pulse{to{outline-offset:7px}}
+@media (prefers-reduced-motion:reduce){.tour-lit{animation:none}}

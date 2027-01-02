@@ -13,7 +13,7 @@ An index of the project’s plans and notes. All paths start at the top of the r
 
 | File | What it is |
 |---|---|
-| [`grammar-checklist.md`](learning/grammar-checklist.md) | Every topic in *Thai Reference Grammar*, and whether and where the game teaches it. Update it in the same commit as any change to the grammar taught |
+| [`grammar-checklist.md`](learning/grammar-checklist.md) | Every topic in *Thai Reference Grammar*, and whether and where the game teaches it. Update it in the same commit as any change to the grammar taught. `node tools/grammar-page.js` makes a clickable page from it |
 | [`recurrence-report.md`](learning/recurrence-report.md) | Words taught in one conversation that hardly come back in later ones, as a level 1 player meets them. Made by a script: don’t edit it by hand. To remake it: `./build.sh && OUT=docs/learning/recurrence-report.md node tools/recurrence.js` |
 | [`word-frequency.md`](learning/word-frequency.md) | Where to find how common Thai words are, and the rank of every word the conversations teach |
 | [`word-plan.md`](learning/word-plan.md) | For each conversation, in play order: the words it teaches and the older everyday words to bring back, so that each is needed in three conversations. Edited by hand as lessons are rewritten; `tests/recur.js` checks the finished ones |
@@ -45,6 +45,7 @@ An index of the project’s plans and notes. All paths start at the top of the r
 | File | What it is |
 |---|---|
 | [`making-demos.md`](guides/making-demos.md) | Where to find everything for building a trial transition, animation or look |
+| [`undoing-a-bad-update.md`](guides/undoing-a-bad-update.md) | How Claude puts the live game back to the version before a bad update |
 
 ## `docs/app-store/`: for a future phone app
 

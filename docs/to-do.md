@@ -29,7 +29,6 @@ These ratings are Claude’s estimates, so change any that feel wrong.
 | 6 | [More objects at different distances](#6-more-objects-at-different-distances) | High | List written | You to pick from it |
 | 7 | [More stories on the Tales tab](#7-more-stories-on-the-tales-tab) | High | One of 29 in the game | A story to be chosen |
 | 8 | [Holiday events](#8-holiday-events) | High | Agreed, not started | The master list of holidays |
-| 10 | [A reward show for new things at home](#10-a-reward-show-for-new-things-at-home) | High | Shared show built, not live | Your try-out on an iPhone, then the effects |
 
 ## High priority
 
@@ -46,6 +45,13 @@ Think about how often a player meets each word again after the first time. The w
 - **Related:** [item 2](#2-new-style-lessons-for-the-other-stories) includes an unbuilt plan for every word to come back in at least three conversations.
 
 ## Agreed, but not started
+
+### Easier to read, tap and hear
+
+Agreed on 2 January 2027, from Apple’s and Google’s accessibility guidance.
+
+- `Medium` **Bigger tap areas for words in the two stories:** words in ordinary lines of text are now 48 pixels tall on a touch screen. Words painted into “Little buffalo” and “Mekhala and Ramasun” are about 23 to 28 pixels on a phone held sideways, because their lines would have to be laid out again. That is an art decision, so it stays here for now (2 January 2027).
+- `Low` **Follow the iPhone’s own text size:** start the Text size setting from the phone’s, so nobody has to set it twice. Only suggested.
 
 ### 1. Visitors who notice your things, and presents
 
@@ -135,16 +141,6 @@ The game marks the holidays people in Thailand celebrate with a special event, a
 - **Perhaps:** a story about the history of the holiday to go with it.
 - **Related:** the “Festival items” idea under [Suggested, but never decided](#suggested-but-never-decided), which hasn’t been agreed.
 
-### 10. A reward show for new things at home
-
-**Supervision: High.** Each thing needs its own effect, judged by eye.
-
-Buying something for your home ends with a gold sunburst, the thing doing its own trick, and a flight into its room so you can see where it went.
-
-- **Agreed:** you approved a demo with the speaker, fish tank and lucky cat.
-- **Built, not live:** the shared show, with the three effects from the demo.
-- **Not built:** the other 23 effects. Until then those things get gold flecks.
-
 ## Grammar to include eventually
 
 **Supervision: Medium** for each topic. You choose which, and the Thai needs checking.
@@ -159,6 +155,17 @@ The [grammar checklist](learning/grammar-checklist.md) is a separate list, and i
   - *koei* as “used to”
   - *yang … yùu* (“still”)
 
+## To review later, as their own steps
+
+Raised on 2 January 2027 from the accessibility guidance. Each needs a thorough review, with a lot of your time, before anything is built.
+
+- `High` **One clear next step on Today:** show one main thing to do, with the rest folded away. With 10 symbols and no words met, the page is about three phone screens long.
+- `High` **Section ribbon at the bottom on phones:** Today, Learn, Explore and the rest would sit within reach of a thumb, as Apple places tab bars. Anything at the bottom of the screen has to allow for Apple’s system swipe up to go home, so that the two don’t clash.
+
+To revisit later, noted on 2 January 2027 while building the ferry story:
+
+- `High` **Sound throughout the stories:** river, paper, wrappers, lamps and the like, with a way to mute. Agreed to look at it again; nothing about it is decided yet. It needs listening on a phone.
+
 ## Suggested, but never decided
 
 You haven’t said yes or no to these.
@@ -166,7 +173,8 @@ You haven’t said yes or no to these.
 | Idea | What it would do | Size | Supervision |
 |---|---|---|---|
 | More wonder in the Mekhala and Ramasun tale | Small finds on tapping, birds and fish between scenes, and a child who covers their ears. The fuller list is in a private page from the chat that built the tale | Medium to large | High |
-| “Not checked yet” for beginners | At the two easiest levels, the mark is hidden on the game’s own Thai. Beginners are told once that it’s a draft. This would show it beside each line | Tiny | Low |
+| More wonder and livelier dialogue boxes in the ferry story | Boxes made of the story’s own paper things, and small effects page by page. The recommended ideas are built into the trial book. The rest of the numbered list, in a private page from the chat that built the tale, is only suggested | Medium to large | High |
+| A grammar guide for each story level | Says which sentence patterns a reader at each level can manage. Today the levels only set words and line length, so each story’s grammar is a judgement call | Medium | Medium |
 | “Make this easier” | Paste in a Thai message and get a simpler version. It needs a warning about private messages | Large | Medium |
 | Your own situation, part two | Adds surprises, a “Take it with you” list of your best lines, and a “How did it go?” question afterwards | Medium | Medium |
 | Your things in the big picture of the building | What you’ve bought shows in the cutaway view, in your colours | Medium | Medium |
@@ -176,6 +184,9 @@ You haven’t said yes or no to these.
 | The ferry story on the Tales tab | Puts “Love letters on the ferry” (built as a trial, not yet judged) into the game, with sound and a warm-up | Medium | High |
 | Paint by learning | A scene fills with colour as you learn. You asked for care here, so nobody starts with an ugly game | Large | High |
 | Story feedback that listens to your voice | Would judge accent and tones, which today’s feedback can’t, because it only reads a transcript. Needs an AI service that accepts sound. Text feedback was chosen for now | Large | High |
+| Protect the main copy of the code | Sets GitHub to refuse overwriting or deleting `main`. A settings change that only you can make | Tiny | Medium |
+
+Decided against: showing “Not checked yet” beside each of the game’s own lines for beginners (2 January 2027). It isn’t worth the clutter.
 
 ## For version 2, and the phone app
 
@@ -191,21 +202,19 @@ Suggested in a chat about the phone app, and not agreed unless it says so.
 
 - `High` **Thai voice listening test:** one page to open on an iPhone and an Android phone, covering tones (ใหม่, ไม้, ไม่, ไหม), vowel length, numbers and tricky word breaks, for a Thai speaker to mark. Neither phone’s built-in voice has been listened to.
 - `High` **Checked audio for fixed lines:** make the lessons’ and phrases’ audio once with a good cloud voice, have a Thai speaker check it, and ship the files. Check that the provider’s licence allows it.
-- `Low` **Help when there’s no Thai voice:** a short screen showing how to download one. No Thai keyboard is needed. On iPhone, say that silent mode may mute the voice.
 - `Medium` **The app’s own server (agreed):** needed for the AI in the packaged app. The placeholder is in `src/01a-services.js`. It keeps the key private, limits use per person and receives reported replies.
 - `High` **Speech input in the app:** it’s left out of the app version. Try speech recognition on real phones before adding it.
 - `Medium` **Android, when packaging:** handle the Back button, and supply a voice from outside the web page (the app’s built-in browser may have none).
 
 ## Small loose ends
 
+- `Low` **Keep the game’s file count down** (suggested, not agreed): the game is 443 files, and one unconfirmed report says an artifact holds at most 511. Pack each new story’s pictures into a few files, and the small place pictures (`game/art/t-*`) into a few sheets or data files. Check the real limit first.
 - `High` **Real voices:** the game can record and use them, but there are no recordings yet. It needs three to five Thai speakers, about 30 lines each. Recordings stay out of this public repository.
 - `High` **The trial lesson’s computer voice:** its tones are often wrong. The [feature handover](handovers/handover-features.md) compares replacements.
 - `Medium` **Faces that react:** 23 people have them. Everyone else keeps one expression.
 - `Medium` **The sun in outdoor places:** on a phone it slides sideways with the picture in places like the farm and market, because it’s painted in. Fixing it means repainting those pictures.
-- `Low` **English in the pictures:** a few signs still have English on them, such as “Tickets” at the BTS station.
-- `Low` **The clickable grammar checklist:** a private page with the same topics was made before the file. It isn’t linked to the file, so its marks are already slightly out of date. Either retire it or update it from the file. The file is the master.
-- `Low` **One test that stalls on GitHub** (suggested, not agreed): `node areas.js rest` has timed out while loading a page on GitHub’s machines, which turns a good run red. It passes on its own elsewhere. Finding the cause would save the reruns.
-- `Low` **Slow tests** (suggested, not agreed): many tests pause for fixed lengths of time, which is most of the time in the slowest ones. Replacing those pauses with waiting for the thing itself would speed up every run. It has to be done test by test: shortening them all at once broke 9 of the 79 tried.
+- `Medium` **English in the lesson pictures** (suggested, not agreed): the signs painted into the places are now in romanised Thai, but many close-up pictures in the lessons still have English on signs, forms, labels and menus, mostly in the café story (“CLOSED”, “SUGAR”, “FORM 7”). Some of those words help the player follow the picture, so decide which to change.
+- `Low` **Slow tests** (partly done): the play-through tests no longer sit through the pause after each turn, which was most of their time. Others still pause for fixed lengths of time (`friends.js`, `welcome.js` and `bgkinds.js` have many). Replacing those with waiting for the thing itself has to be done test by test: shortening them all at once broke 9 of the 79 tried.
 
 ## Waiting for a person
 

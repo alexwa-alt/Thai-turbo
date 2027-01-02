@@ -49,4 +49,4 @@ L.run(async({open,ok})=>{
   await g.ev(()=>{place='home';area='village';render()});await g.p.waitForFunction(()=>document.querySelector('.hero .live').matches('.drawn')&&document.querySelector('.hero .live').dataset.shown==='village',null,{timeout:90000});
   const sun=x=>g.ev(x=>{const K=areaKit;K.lean=[x,0];K.jump();K.draw(0);const gl=K.cv.getContext('webgl2'),w=K.cv.width,h=K.cv.height,p=new Uint8Array(w*h*4);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,p);let sx=0,n=0;for(let y=h*.62|0;y<h;y++)for(let i=w*.6|0;i<w;i++){const k=(y*w+i)*4;if(p[k]>225&&p[k+1]>170&&p[k+2]<130){sx+=i;n++}}return [sx/n/w*1000,n]},x),l=await sun(-1),r=await sun(1);
   ok('and so it does in the drawn picture',l[1]>60&&r[1]>60&&Math.abs(l[0]-r[0])<3,JSON.stringify([l,r]))}
-});
+},{one:true});

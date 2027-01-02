@@ -1,10 +1,11 @@
 // Plays "Meeting the family" from its card on the home screen to the last plate. node inlaws.js [m] [solo]   m = phone, solo = without Claude
 // Also: the name and gender asked for at the start, the main story left alone, and nothing unfilled ({N}) or undefined anywhere.
+const QUICK_TAPS=20; // the pause after each turn is off here (pages.js)
 const phone=process.argv.includes('m'),solo=process.argv.includes('solo');const {run,seed}=require('./lib.js');
 const reply=i=>typeof i==='string'?{outcome:'It worked out.',fixes:[],words:[]}:null,main={party:{e:2,s:1,n:0,alt:null,k:[],t:5}};
 const holes=/\{\w+\}|undefined|\[object/;
 // A part of a lesson, to its end, saying yes to everything and choosing the right answers
-const {right}=require('./hands.js'),lesson=async g=>{if(await g.p.locator('#body [data-act=loop-go]').count())await g.act('loop-go');for(let i=0;i<120&&await g.ev(()=>screen==='loop');i++){await g.p.waitForTimeout(310);if(await g.ev(()=>loopNow().k==='hand'&&lp.at==='ask')){await right(g);continue}
+const {right}=require('./hands.js'),lesson=async g=>{if(await g.p.locator('#body [data-act=loop-go]').count())await g.act('loop-go');for(let i=0;i<120&&await g.ev(()=>screen==='loop');i++){await g.p.waitForTimeout(QUICK_TAPS);if(await g.ev(()=>loopNow().k==='hand'&&lp.at==='ask')){await right(g);continue}
   const r=await g.ev(()=>{const B=(a,x='')=>{const b=[...document.querySelectorAll(`#sheet [data-act="${a}"]${x}`)].find(b=>!b.disabled);b?.dispatchEvent(new MouseEvent('click',{bubbles:true}));return b},b=loopNow();return !!(B('loop-next')||B('loop-said')||B('loop-do')||B('loop-open')||B('loop-had','[data-v="1"]')||B('loop-pick','[data-ok="1"]')||(b.tap||b.hit)&&B('loop-tap',`[data-id="${b.tap||b.hit}"]`))});if(!r)return 'stuck at '+await g.ev(()=>loopNow().k)}return await g.ev(()=>screen==='loop')?'went on for ever':''};
 run(async({open,ok})=>{
  const g=await open({phone,reply,state:seed({st:main})}),{p}=g,shot=n=>g.shot('il-'+(phone?'m-':'')+(solo?'solo-':'')+n);if(solo)await g.ev(()=>{sample=null});

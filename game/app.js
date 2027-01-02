@@ -112,6 +112,8 @@ function speakAs(){const k=S.set.me==='f'?'f':'m';if(k===spoken)return;spoken=k;
 // THE SWITCH. false: the page on claude.ai. true: the version for the App Store and Google Play.
 // Leave it false here. `./build.sh app` makes a copy of the game with it on, in build/app/. Everything that differs asks APP_VERSION, or uses wd() below for words.
 const APP_VERSION=false;
+// The version shown in the Menu and sent with a fault report: the date, and a short code for what's in the game. build.sh fills it in.
+const BUILT='2027-01-02 · 1036';self.BUILT=BUILT;
 const wd=(page,app)=>APP_VERSION?app:page; // words that differ: on claude.ai, then in the app
 document.documentElement.toggleAttribute('data-app',APP_VERSION);
 // Who runs the app. Shown in the privacy policy and when somebody reports a reply. Don't fill these in here: this file is public.
@@ -303,7 +305,7 @@ async function say(t,x=1){const n=++sayN;stopMic();vcStop();leFile?.pause();cons
   const q=sayQuiet=Promise.race([Promise.resolve().then(()=>tts?.stop()).catch(()=>{}),new Promise(r=>setTimeout(r,400))]).then(()=>new Promise(r=>setTimeout(r,60))).then(()=>{if(sayQuiet===q)sayQuiet=null})}
  if(sayQuiet)await sayQuiet;
  if(n!==sayN)return;const me=sayBusy={};
- try{await (dev?deviceSay(t,r):claudeSay(t,r));if(!me.old)audioFailed=false}catch(e){if(e?.code!=='stopped'&&!me.old){audioFailed=true;if(e?.code==='no_gesture')toast('Tap the speaker to hear it.');else if(!noVoiceTold){noVoiceTold=true;toast('No Thai voice is working here yet. Choose one in the Menu, under Sound and voices.')}}}
+ try{await (dev?deviceSay(t,r):claudeSay(t,r));if(!me.old)audioFailed=false}catch(e){if(e?.code!=='stopped'&&!me.old){audioFailed=true;if(e?.code==='no_gesture')toast('Tap the speaker to hear it.');else if(!noVoiceTold){noVoiceTold=true;if(dev?tts:voices.length)toast('That voice isn’t working. Choose another in the Menu, under Sound and voices.');else voiceHelp()}}}
  if(sayBusy===me)sayBusy=null}
 const hush=()=>{sayN++;vcStop();try{speechSynthesis.cancel()}catch{}try{tts?.stop().catch(()=>{})}catch{}};
 
@@ -399,11 +401,13 @@ const LEVEL=()=>SPEAKS[playLevel()-1];
 const learnerIs=()=>S.set.rd>3?LEVEL().who.replace(/,? (and they|but they|and|but) (cannot|can barely) read Thai script/,'')+' They can read Thai script.':LEVEL().who;
 /* ---------- small UI helpers ---------- */
 let toastT=0;const toast=m=>{if(!m)return;const t=$('#toast');t.textContent=m;try{t.hidePopover();}catch{}try{t.showPopover()}catch{}t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),4200)};
-const spk=(t,big,name)=>`<button class="spk ${big?'big':''}" data-act="speak" data-t="${esc(t)}" aria-label="${name?`Play ${esc(name)}`:SPK}"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5q3 3.5 0 7M18.5 6q5 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
+const spk=(t,big,name)=>t==='…'?'':`<button class="spk ${big?'big':''}" data-act="speak" data-t="${esc(t)}" aria-label="${name?`Play ${esc(name)}`:SPK}"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5q3 3.5 0 7M18.5 6q5 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
 const SPK='Play the Thai audio';
 // A speaker button is named after the word or line written beside it. While that is hidden, or a big one is asking you something, its name gives nothing away.
 function spkName(b){const row=b.parentElement,seen=l=>[...l].find(e=>!e.closest('[hidden]')),line=seen([...row.querySelectorAll('.taps')].filter(e=>e.dataset.th===b.dataset.t));if(line)return line.querySelector('.dash')?'':line.dataset.rom;
- const w=seen(row.querySelectorAll('.hy'));if(w)return w.getAttribute('aria-label');if(b.classList.contains('big'))return '';
+ const w=seen(row.querySelectorAll('.hy'));if(w)return w.getAttribute('aria-label');
+ // A big one on a card is named after the word once the card writes it out (but not a line with a gap in it)
+ if(b.classList.contains('big')){const r=seen(row.querySelectorAll('.rom,.ez-w'));return r&&!r.querySelector('.fe-gap,.dash')?r.textContent.trim():''}
  const n=b.nextElementSibling;return ((n?.matches('button[data-ok]')?n:seen(row.querySelectorAll('.pickword,.ans,b:not([lang],.sub),strong')))?.textContent||'').trim()}
 function nameSpks(){for(const b of document.querySelectorAll('.spk'))if(b.named||b.getAttribute('aria-label')===SPK){b.named=1;const n=spkName(b),l=/\p{L}/u.test(n)?`Play ${n}`:SPK;if(b.getAttribute('aria-label')!==l)b.setAttribute('aria-label',l)}}
 new MutationObserver(l=>{if(l.some(m=>m.type==='attributes'||[...m.addedNodes].some(n=>n.nodeType===1)))nameSpks()}).observe(document.body,{childList:true,subtree:true,attributeFilter:['hidden']});
@@ -439,7 +443,7 @@ function render(){ageGate();stillSet=S.set.still;speakAs();famFill();unlockReads
  paintHunt();paintVisit();paintQuest();paintTale();paintBackground();
  $('#coins').textContent=coins();paintName();
  paintDaily();
- const R1=RW.filter(readable).length,W1=allWords().filter(w=>known(w.id)).length;$('#read').innerHTML=W1||R1?`<span><b>${W1}</b> ${W1===1?'word':'words'} ${gapLast()?'you know':'met'}</span>${R1?` <span><b>${R1}</b> you can read in Thai</span>`:''}`:'Everyday Thai, one place at a time';paintSync()}
+ const R1=RW.filter(readable).length,W1=allWords().filter(w=>known(w.id)).length;$('#read').innerHTML=W1||R1?`<span><b>${W1}</b> ${W1===1?'word':'words'} met</span>${R1?` <span><b>${R1}</b> you can read in Thai</span>`:''}`:'Everyday Thai, one place at a time';paintSync()}
 // Three things that work anywhere. They sit under the question on the home screen and under the place panel elsewhere.
 const DOCK=$('#dock');
 function paintDaily(){const d=due().length,li=nextLetter(),L=LETTERS[li],e=errands(),n=e.filter(x=>x.done).length,slot=place==='home'?$('#home .daily'):$('main');if(!slot)return DOCK.remove();
@@ -449,11 +453,12 @@ function paintDaily(){const d=due().length,li=nextLetter(),L=LETTERS[li],e=erran
 // Everything you look up or set up.
 function menu(){const met=metWords();
  const r=(a,t,s,id)=>`<button data-act="${a}"${id?` data-id="${id}"`:''}><strong>${t}</strong><small>${s}</small></button>`;
- sheet('menu','Menu',`<div class="rows">${r('all-places','All places','Everywhere you can go, in one list')}</div>${skyMenu()}<h3>Go to</h3><div class="rows">${r('tab','Learn','Grammar Quests, and practice of every kind','learn')}${r('tab','Tales','Picture stories to read aloud','tales')}${r('tab','My Thai',wd('Your progress, Thai symbols, friends and teacher','Your progress, Thai symbols and teacher'),'mine')}${r('book','Word book',`Every word in the game. You${gapLast()?' know':'’ve met'} ${met}`)}</div>
+ sheet('menu','Menu',`<div class="rows">${r('all-places','All places','Everywhere you can go, in one list')}${r('tour-start','Take the tour','A two-minute look round')}</div>${skyMenu()}<h3>Go to</h3><div class="rows">${r('tab','Learn','Grammar Quests, and practice of every kind','learn')}${r('tab','Tales','Picture stories to read aloud','tales')}${r('tab','My Thai',wd('Your progress, Thai symbols, friends and teacher','Your progress, Thai symbols and teacher'),'mine')}${r('book','Word book',`Every word in the game. You’ve met ${met}`)}</div>
  <h3>Stories</h3><div class="rows">${essRow()}${STORIES.map(x=>`<button data-act="story-log" data-id="${x.id}"><strong>${x.title}</strong><small>${taleStatus(x)}</small></button>`).join('')}${r('quest-log','The farm story',quest()?`Quest ${S.q.q+1} of ${QUESTS.length}`:'Finished')}</div>
  <h3>My home</h3><div class="rows">${r('shop','Shop for your home',`Spend your ${coins()} coins. You own ${bought().length} of ${HOMEWARE.length}`)}</div>
- <h3>Settings</h3><div class="rows">${r('how-speak','How you speak',`With ${me().i} and ${me().end}`)}${r('sound','Sound and voices','Choose a voice and its speed')}${r('hello','Your level',S.set.lvl?`Speaking: ${LEVEL().n.toLowerCase()}. Reading: ${READS5[rdLevel()-1][0].toLowerCase()}`:'Sets how people talk to you')}<button data-act="tale-above" role="switch" aria-checked="${!S.set.noabove}"><strong>Thai above words in Tales</strong><small>${tlAboveNote()}</small></button>${r('pace','How often you review',S.set.light?'Lighter':'Standard')}${FEATS.length&&!APP_VERSION?r('switches','Turn activities on or off',`${FEATS.filter(f=>on(f.id)).length} of ${FEATS.filter(f=>!DOWN.has(f.id)).length} on`):''}${r('backup','Back up or move your progress',wd('Copy it to another browser or device','Copy it to another phone'))}</div>
- <h3>Privacy and safety</h3><div class="rows">${r('privacy','Privacy policy','What is kept, and where it goes')}${r('ai','Use of AI',aiWord())}${r('wipe','Delete my data','Remove your progress and recordings')}${r('credits','Credits','Fonts and code from other people')}</div>`)}
+ <h3>Settings</h3><div class="rows">${r('text-size-open','Text size',`${textSizeName()}, ${textSize*100}%`)}${r('how-speak','How you speak',`With ${me().i} and ${me().end}`)}${r('sound','Sound and voices','Choose a voice and its speed')}${r('hello','Your level',S.set.lvl?`Speaking: ${LEVEL().n.toLowerCase()}. Reading: ${READS5[rdLevel()-1][0].toLowerCase()}`:'Sets how people talk to you')}<button data-act="tale-above" role="switch" aria-checked="${!S.set.noabove}"><strong>Thai above words in Tales</strong><small>${tlAboveNote()}</small></button>${r('pace','How often you review',S.set.light?'Lighter':'Standard')}${FEATS.length&&!APP_VERSION?r('switches','Turn activities on or off',`${FEATS.filter(f=>on(f.id)).length} of ${FEATS.filter(f=>!DOWN.has(f.id)).length} on`):''}${r('backup','Back up or move your progress',wd('Copy it to another browser or device','Copy it to another phone'))}</div>
+ <h3>Something not right?</h3><div class="rows">${r('wrong','Something’s wrong','Report a fault, or Thai that looks odd')}</div>
+ <h3>Privacy and safety</h3><div class="rows">${r('privacy','Privacy policy','What is kept, and where it goes')}${r('ai','Use of AI',aiWord())}${r('wipe','Delete my data','Remove your progress and recordings')}${r('credits','Credits','Fonts and code from other people')}</div><p class="hint center">Version ${BUILT}</p>`)}
 const notesNew=()=>WORDS.filter(w=>!w.isNew&&S.sort[w.id]?.v==='new'&&!known(w.id));
 const mark=(k,p)=>{if(p)day()[p+'.'+k]=1}, did=(k,p)=>!!day()[p+'.'+k];
 const nextDue=()=>{const n=Object.keys(S.cards).filter(live).map(k=>S.cards[k].due).filter(x=>x>now());if(!n.length)return 'Meet some words first';const m=Math.min(...n)-now();return 'Next in '+(m<60*MIN?Math.ceil(m/MIN)+' min':m<DAY?Math.ceil(m/36e5)+' h':Math.ceil(m/DAY)+' days')};
@@ -508,7 +513,7 @@ function switches(){const y=$('#body').scrollTop,was=screen;sheet('switches','Tu
 //        say(x)->Thai to play as the card opens, score(x,firstTime), done({right,of})->extra html at the end, again()})
 let dr=null;
 // The second half of a double tap lands on the next question, so its answers take no taps for the first moment.
-const steady=(sel='[data-ok]')=>{const l=[...document.querySelectorAll('#sheet '+sel)];for(const b of l)b.style.pointerEvents='none';setTimeout(()=>{for(const b of l)b.style.pointerEvents=''},300)};
+const steady=(sel='[data-ok]')=>{const l=[...document.querySelectorAll('#sheet '+sel)];for(const b of l)b.style.pointerEvents='none';setTimeout(()=>{for(const b of l)b.style.pointerEvents=''},self.steadyMs??300)};
 // Wrong answers for x from a list in MORE, by their English. Never one that means the same: MORE.alike lists those that do.
 const unlike=(pool,x)=>others(pool.filter(y=>!MORE.alike?.some(g=>g.includes(x.en)&&g.includes(y.en))),y=>y.en,x);
 function drill(d){dr={...d,i:0,right:0,slips:0};drillCard()}
@@ -558,6 +563,30 @@ const PLENTY=10;let wanted=null;
 function nudge(p,k){if(!on('nudge')||day().nudged||due().length<PLENTY)return false;day().nudged=1;save();wanted=[p,k];
  sheet('nudge','Before the new words',`<p class="lead">${due().length} things you’ve met are ready to come back. New words stick better once those are fresh, and a round takes about three minutes.</p><button class="go" data-act="water">Review first</button><button class="soft wide" data-act="meet-anyway">New words now</button>`);return true}
 EXTRA['meet-anyway']=()=>startMeet(...wanted);
+/* ---------- no Thai voice: how to add one ---------- */
+// Shown once, the first time nothing can say a line (src/05), and from Sound and voices while that's still so.
+// It sits on top of whatever is open, so closing it puts you back where you were.
+const VOICE_HOW=[
+ ['apple','On an iPhone or iPad',['Open the <b>Settings</b> app, then <b>Accessibility</b>.','Tap <b>Read &amp; Speak</b>. Some iPhones call it <b>Spoken Content</b>.','Tap <b>Voices</b>, then <b>Thai</b>.','Choose a voice and download it. It’s free.'],
+  'Silent mode may mute the voice. If you hear nothing, turn silent mode off and turn the volume up.'],
+ ['android','On an Android phone',['Open <b>Settings</b> and search for <b>text-to-speech</b>. It’s usually under <b>Accessibility</b>.','Tap the cog beside the speech engine in use.','Tap <b>Install voice data</b>, then <b>Thai</b>, and download it.']],
+ ['mac','On a Mac',['Open <b>System Settings</b>, then <b>Accessibility</b>, then <b>Read &amp; Speak</b> (or <b>Spoken Content</b>).','Press the <b>ⓘ</b> beside <b>System voice</b>.','Find <b>Thai</b>, download a voice, then press <b>Done</b>.']],
+ ['windows','On a Windows computer',['Open <b>Settings</b>, then <b>Time &amp; language</b>, then <b>Language &amp; region</b>.','Press <b>Add a language</b> and choose <b>Thai</b>.','Tick <b>Text-to-speech</b>, then press <b>Install</b>.']]];
+const deviceKind=()=>{const u=navigator.userAgent;return /iPhone|iPad|iPod/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1?'apple':/Android/.test(u)?'android':/Macintosh/.test(u)?'mac':/Windows/.test(u)?'windows':'apple'};
+function voiceHelp(){let d=$('#voicehelp');if(d?.open)return;
+ if(!d){d=document.createElement('dialog');d.id='voicehelp';d.setAttribute('aria-labelledby','vh-t');document.body.append(d);
+  d.addEventListener('close',()=>{if($('#sheet').open&&screen==='sound')soundCheck()})}
+ const mine=deviceKind(),steps=([,,l,note])=>`<ol>${l.map(x=>`<li>${x}</li>`).join('')}</ol>${note?`<p class="note">${note}</p>`:''}`,first=VOICE_HOW.find(x=>x[0]===mine);
+ d.innerHTML=`<div class="top"><h2 id="vh-t">Add a Thai voice</h2><button data-act="voice-close" aria-label="Close">✕</button></div>
+ <div class="vh-body" tabindex="-1"><p class="lead">No Thai voice is working here, so you can’t hear the lines yet. You can add one in your device’s settings. You don’t need a Thai keyboard.</p>
+ <h3>${first[1]}</h3>${steps(first)}
+ <p>Then ${wd('close your browser or the Claude app completely','close the app completely')} and open it again.</p>
+ <button class="go" data-act="voice-try">Try the voice</button><p class="hint" id="vh-said" role="status"></p>
+ <details><summary>Other phones and computers</summary>${VOICE_HOW.filter(x=>x!==first).map(x=>`<h3>${x[1]}</h3>${steps(x)}`).join('')}</details>
+ <button class="soft wide" data-act="voice-close">Carry on without sound</button></div>`;
+ d.showModal();d.querySelector('.vh-body').focus({preventScroll:true});d.querySelector('.vh-body').scrollTop=0}
+Object.assign(EXTRA,{'voice-help':voiceHelp,'voice-close':()=>$('#voicehelp').close(),
+ 'voice-try':async()=>{loadVoices();await say(TEST());const p=$('#vh-said');if(p)p.textContent=audioFailed||!canSpeak()?'Still no Thai voice. Check that the download has finished, then open this again from the start.':'If you heard Thai, you’re all set.'}});
 /* ---------- home screen and visits: every place is open from the start ---------- */
 // A word can be useful in several places. It is introduced in whichever one you reach first and counts as met in all of them.
 // Words shown to be known in "Where are my gaps?" count too, so nobody is asked to learn them.
@@ -599,10 +628,12 @@ EXTRA.way=()=>wayOpen($('#places').hidden);
 // A tap anywhere else folds it away, and so does Escape
 addEventListener('click',e=>{if(!$('#places').hidden&&!e.target.closest('#wayb'))wayOpen(false)},true);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#places').hidden&&!$('#sheet').open){wayOpen(false);$('#wayb').focus()}})
+// The question over the picture, said in Thai as well
+const homeQ=(head,line)=>`<div class="q"><h2>${head}</h2><div class="lines">${spk(line.th)}${tapLine(line)}</div></div>`;
 function paintHome(){if(place!=='home')return;const A=AREAS[area],line=A?A.line:HOME_LINE,plain=!A&&(tab!=='today'||welKept().step==='coffee');
  $('#home .hero').hidden=plain;$('#home').classList.toggle('plain',plain);$('#home').classList.toggle('inarea',!!A);
  const up=A?'<button class="up" data-act="tab" data-id="explore">All areas</button>':'';if($('#upbox').innerHTML!==up)$('#upbox').innerHTML=up;$('#home .hero').setAttribute('aria-label',A?A.alt:HOME_ALT);
- const q=`<div class="q"><h2>${A?A.head:'What do you want to learn today?'}</h2><div class="lines">${spk(line.th)}${tapLine(line)}</div></div>`;
+ const q=homeQ(A?A.head:'What do you want to learn today?',line);
  const h=A?`${q}<h3>${A.name}</h3>${area==='house'?goalLine():''}<div class="cards">${placesIn(area).map(placeCard).join('')}</div>`
   :tab==='learn'?learnPage():tab==='tales'?talesPage():tab==='mine'?minePage():tab==='explore'?`<h2 class="pg">Explore Thailand</h2><p class="secsub">Go anywhere you like, in any order.</p>${myHome()}<div class="cards areas">${Object.keys(AREAS).filter(a=>a!=='house'&&placesIn(a).length).map(areaCard).join('')}</div><div class="rows duo talkto">${pgRow('talk-menu','Talk to somebody','Pick any person, anywhere')}${pgRow('all-places','All places','Everywhere you can go, in one list')}</div>`
   :welMeeting()?welPage():welQuiet()?welToday():`${q}${firstCard()+moveCard()}${essCard()}${childCard('today')}<h3 class="sec" id="talehead">Main story</h3><div class="tale">${mainCard()}</div><h3 class="sec" id="sidehead">Side Quests</h3><div class="side">${sideCard()}</div>${nestCard()}${lastSpot()}<div class="daily"></div>`;
@@ -743,7 +774,7 @@ function learnPage(){const d=DOORS.find(d=>d.id===sub);if(d)return doorPage(d);i
 /* My Thai: how you're getting on, what you look up, and the people who help */
 const metWords=()=>allWords().filter(w=>known(w.id)).length;
 function minePage(){const r=pgRow,w=metWords(),q=on('gq')&&self.MORE?MORE.quests:[],sm=similarAt().length,u=unsorted().length,nw=notesNew().length,tl=Object.values(S.tutor).filter(x=>!x.gone).length,g=featOf('goal'),lt=LETTERS.filter(l=>learnt(l.c)).length;
- const nums=[[w,`${w===1?'word':'words'} ${gapLast()?'you know':'you’ve met'}`],...q.length?[[`${q.filter(x=>gqKept(x.id).d).length} of ${q.length}`,'quests finished']]:[],...reads('script')?[[`${lt} of ${LETTERS.length}`,'symbols you can read']]:[]];
+ const nums=[[w,`${w===1?'word':'words'} you’ve met`],...q.length?[[`${q.filter(x=>gqKept(x.id).d).length} of ${q.length}`,'quests finished']]:[],...reads('script')?[[`${lt} of ${LETTERS.length}`,'symbols you can read']]:[]];
  return `<h2 class="pg">My Thai</h2><div class="panel nums3">${nums.map(([n,s])=>`<p><b>${n}</b><small>${s}</small></p>`).join('')}</div>
  ${g?`<button class="panel week" data-act="feat" data-id="goal"><strong>Your week</strong><small>${txt(g.sub)}</small></button>`:''}
  <div class="panel">${partsHtml([['Look something up',[r('book','Word book','Every word in the game'),featRow('phrases'),sm?r('similar','Similar words',`${sm} ${sm===1?'set':'sets'} to compare`):'',r('letters','Thai symbols',`${lt} of ${LETTERS.length} learnt`)]],
@@ -949,12 +980,12 @@ const nothingYet=()=>!S.set.lvl&&!Object.keys(S.cards).length&&!Object.keys(S.in
 let hi={};
 function helloSheet(again){if(again!==1)hi={sp:S.set.lvl?spLevel():0,rd:S.set.lvl?rdLevel():0};const y=$('#body').scrollTop,pick=(k,i,n,t)=>`<button data-act="hello-pick" data-k="${k}" data-v="${i+1}" aria-pressed="${hi[k]===i+1}" class="${hi[k]===i+1?'yes':''}"><b>${i+1}. ${n}</b><small>“${t}”</small></button>`;
  sheet('hello','Your level',`<h3>How much Thai do you speak?</h3><div class="opts one lv">${SPEAKS.map(x=>x.th&&S.set.me==='f'?{...x,...(([th,rom])=>({th,rom}))(asShe(x.th,x.rom))}:x).map((x,i)=>`<div>${pick('sp',i,x.n,x.say)}${x.th?`<p>${spk(x.th,0,x.rom)}<span>Such as <b>${esc(x.rom)}</b><br>${esc(x.en)}</span></p>`:''}</div>`).join('')}</div><h3>How much Thai script do you read?</h3><div class="opts one">${READS5.map((x,i)=>pick('rd',i,...x)).join('')}</div><h3>How do you speak?</h3><div class="ways">${wayPick()}</div><button class="go" data-act="hello-go" ${hi.sp?'':'disabled'}>${isNewHere()?'Start':'Save'}</button>`);if(again===1)$('#body').scrollTop=y}
-function helloSave(){const wasRead=S.set.lvl?rdLevel():0;newLevel(hi);if(hi.sp===1)for(const w of unsorted())S.sort[w.id]={v:'new',t:1}; // t:1, so an answer you gave yourself on another device wins
+function helloSave(){if(isNewHere())setKeep('tour',{armed:1});const wasRead=S.set.lvl?rdLevel():0;newLevel(hi);if(hi.sp===1)for(const w of unsorted())S.sort[w.id]={v:'new',t:1}; // t:1, so an answer you gave yourself on another device wins
  if(hi.rd>2&&hi.rd>wasRead)for(const l of LETTERS)if(!knows(l.c))S.gr[l.c]={...S.gr[l.c],ok:3,met:1,kept:1,t:now()};
  save()}
 function helloGo(){const first=isNewHere(),was=S.set.lvl?spLevel():0;helloSave();render();if(!first){closeSheet();return toast(was===1&&hi.sp>1&&unsorted().length?'Saved. If you’d like to check which words you already know, it’s on the My Thai page.':'Saved. New conversations will follow it.')}
  helloPlace()}
-function helloPlace(){const go=(a,t)=>`<button class="go" data-act="${a}">${t}</button>`,or=(a,t)=>`<button class="soft wide" data-act="${a}">${t}</button>`;
+function helloPlace(){if(tourAskDue())return tourAsk();const go=(a,t)=>`<button class="go" data-act="${a}">${t}</button>`,or=(a,t)=>`<button class="soft wide" data-act="${a}">${t}</button>`;
  sheet('start','A good place to start',hi.sp===1?`<p class="lead">Start with a short conversation about whatever you want Thai for. Or learn five things in a supermarket, find them, and hand them to a customer.</p>${go('wel-begin','Have a first conversation')}${or('first','Learn five words in the supermarket')}${or('close','Look around first')}`
   :`<p class="lead">${on('gaps')?'Start with eight common words, to see which ones to teach you. It takes about a minute. If you know them, you can try harder ones.':'The main story takes you around Bangkok and gives you a reason to talk to people.'}</p>${on('gaps')?go('gaps-quick','Try eight words')+or('story','Begin the main story'):go('story','Begin the main story')}${hi.sp===2?or('first','Learn five words in the supermarket'):''}${or('close','Look around first')}`)}
 
@@ -1294,7 +1325,7 @@ function coinNote(name){const t=[...$('#body').querySelectorAll('.tally,.hint')]
 // Your home, on the first screen: how much of it is furnished, and the next thing you could have
 const nestCard=()=>{const h=nextBuy(),own=bought().length,n=h&&h.price-coins();return !own&&!coins()?'':`<h3 class="sec">My home</h3><div class="sidecard nest"><button class="nestpic" data-act="shop" aria-label="Shop for your home"><img src="art/t-hliving-${isNight()?'night':'day'}.webp" width="112" height="63" alt=""></button><div class="tx"><strong>${!h?'Your home is complete':n>0?`${n} coins until the ${esc(wareName(h.id))}`:`You can buy the ${esc(wareName(h.id))}`}</strong><span>${own?`You have ${own} of ${HOMEWARE.length} things.`:'Your coins are for furnishing it.'} You buy each one in Thai.</span>${h&&n>0?bar(coins(),h.price):''}</div>${h&&n<=0?`<button class="yes" data-act="buy-it" data-id="${h.id}">Go and buy it</button>`:'<button class="yes" data-act="shop">See the shop</button>'}</div>`};
 const ROOMS=['hkitchen','hliving','hbed','hbath','hdoor','hlaundry'];
-function shop(){const g=goal(),mine=coins(),card=h=>{const own=S.own[h.id],ok=mine>=h.price;return `<li class="${own?'own':''}" data-ware="${h.id}">${thumb(h.id)}<b>${esc(wareName(h.id))}</b><small>${own?'Yours':`${h.price} coins`}</small>${g===h&&!ok?bar(mine,h.price):''}${own?`<span class="mine"><button data-act="see-it" data-id="${h.id}">See it</button><button data-act="pt-open" data-id="${h.id}">${ptDone(h.id)?'Repaint':'Paint'}</button></span>`:ok?`<button class="yes" data-act="buy-it" data-id="${h.id}">Buy it</button>`:g===h?'<button disabled>Saving</button>':`<button data-act="save-for" data-id="${h.id}">Save for it</button>`}</li>`};
+function shop(){const g=goal(),mine=coins(),card=h=>{const own=S.own[h.id],ok=mine>=h.price;return `<li class="${own?'own':''}" data-ware="${h.id}">${thumb(h.id)}<b>${esc(wareName(h.id))}</b><small>${own?'Yours':giftDue(h.id)?'A present':`${h.price} coins`}</small>${g===h&&!ok?bar(mine,h.price):''}${own?`<span class="mine"><button data-act="see-it" data-id="${h.id}">See it</button><button data-act="pt-open" data-id="${h.id}">${ptDone(h.id)?'Repaint':'Paint'}</button></span>`:ok?`<button class="yes" data-act="buy-it" data-id="${h.id}">${giftDue(h.id)?'Get it':'Buy it'}</button>`:g===h?'<button disabled>Saving</button>':`<button data-act="save-for" data-id="${h.id}">Save for it</button>`}</li>`};
  sheet('shop','Shop for your home',`<p class="purseline"><i></i><b>${mine}</b> coins</p><p class="lead">You earn coins by learning, and spend them on your home, in Thai. Nothing else in the game costs anything. Paint anything you own, as often as you like.</p>${ROOMS.map(r=>{const l=HOMEWARE.filter(h=>h.room===r),n=bought(r).length;return `<h3>${esc(PLACES.find(p=>p.id===r).name)} <small>${n} of ${l.length}</small></h3><ul class="wares">${l.map(card).join('')}</ul>`}).join('')}
  <details class="how"><summary>How to earn coins</summary><ul class="earn"><li><b>2</b> a right answer in a review or activity</li><li><b>3</b> trying to say a word yourself in a review, however it goes</li><li><b>4</b> writing a Thai symbol from memory</li><li><b>15 or more</b> a daily challenge or a conversation</li><li><b>40 or more</b> a part of a story</li></ul></details>`)}
 let buy=null;
@@ -1304,9 +1335,19 @@ function shopList(p){const l=toBuy(p),n=PEOPLE[SELLER[p].who].name;if(!l.length)
 const offer=()=>{const s=SELLER[buy.h.shop],b=baht(buy.price);return buy.cut?{th:`ลดให้เหลือ${b.th}${s.end[0]}`,rom:`lód hâi lǔea ${b.rom} ${s.end[1]}`,en:`I’ll let you have it for ${buy.price} baht.`}:{th:b.th+s.end[0],rom:`${b.rom} ${s.end[1]}`,en:`${buy.price} baht.`}};
 const sellerSays=l=>lineBox(SELLER[buy.h.shop].who,l), youSay=l=>`<div class="yousay"><small>You say</small>${spk(l.th)}<b>${esc(l.rom)}</b></div>`;
 const HAGGLENO=['','The price goes up by ten baht, and you’re thanked for it. It comes down again when you look surprised.','You’re shown one that wouldn’t fit in the lift.'];
-const figure=()=>spLevel()===1?`<p class="hint">That’s ${buy.price} baht.</p>`:'';
+const figure=()=>beginner()?`<p class="hint">That’s ${buy.price} baht.</p>`:'';
 const wares=()=>`<div class="ware">${thumb(buy.h.id)}<span><b>${esc(BY[buy.h.id].rom)}</b><br><small>${esc(BY[buy.h.id].en)}</small></span></div>`;
-function askPrice(id){const h=HOMEWARE.find(x=>x.id===id);if(!h||S.own[id])return;buy={h,price:h.price,cut:0,miss:0,cash:[]};expose('p_'+id,h.shop);save();const q={th:`${BY[id].th}เท่าไหร่`,rom:`${BY[id].rom} tâo-rài?`};buy.q=q;priceCard();say(offer().th)}
+// A beginner is not asked to count or pay before either has been taught. The first cup is a present, and prices wait for the numbers lesson
+const beginner=()=>spLevel()<=2, giftDue=id=>id==='gaewgaafae'&&beginner()&&!bought().length;
+const numsFirst=()=>beginner()&&!numsDone()&&!Object.keys(S.x['coins.paid']?.by||{}).length;
+function giftCup(){const s=SELLER[buy.h.shop],give={th:'อันนี้ให้'+s.end[0],rom:'an-née hâi '+s.end[1],en:'This one is for you.'},back=asHer(L('ขอบคุณครับ','kòhb-khun khráb','Thank you.'));
+ sheet('gift','A present for you',`${wares()}${lineBox(s.who,give,{en:true,open:true})}${unsure(give)}<p class="ask">Say thank you, out loud.</p>${youSay(back)}${hearMine(back)}<button class="go" data-act="gift-take">I’ve said it</button>`);say(give.th)}
+EXTRA['gift-take']=()=>{const h=buy?.h;if(!h||S.own[h.id])return;const was=known(h.id);getThing(h);buy=null;const news=taleNews;taleNews='';ptYours(h,`A present, so you keep your ${coins()} coins.${was?'':' The word is now in your reviews.'}`,news)};
+// Bought or given, it is yours in the same way
+const getThing=h=>{S.own[h.id]=now();S.x['new.'+h.id]={t:now(),on:1};introduce(BY[h.id],h.shop);mark('shop',h.shop);progress('shop',h.shop);if(S.set.goal===h.id)S.set={...S.set,goal:'',t:now()};save();render()};
+function askPrice(id){const h=HOMEWARE.find(x=>x.id===id);if(!h||S.own[id])return;if(giftDue(id)){buy={h};return giftCup()}
+ if(numsFirst())return sheet('numsfirst','Numbers first',`<p class="lead">Prices are numbers, so meet one to ten before you pay for anything. It takes about two minutes.</p><div class="stack"><button class="go" data-act="nums">Numbers one to ten</button><button class="soft wide" data-act="close">Not now</button></div>`);
+ buy={h,price:h.price,cut:0,miss:0,cash:[]};expose('p_'+id,h.shop);save();const q={th:`${BY[id].th}เท่าไหร่`,rom:`${BY[id].rom} tâo-rài?`};buy.q=q;priceCard();say(offer().th)}
 function priceCard(){const s=SELLER[buy.h.shop];sheet('price','How much is it?',`${wares()}${buy.cut?youSay(HAGGLE[0]):youSay(buy.q)}${sellerSays(offer())}${figure()}<div class="stack"><button class="go" data-act="buy-yes">Buy it</button>${s.haggle&&!buy.cut&&!buy.asked?'<button class="soft wide" data-act="haggle">Ask for a lower price</button>':''}<button class="soft wide" data-act="buy-no">Not today</button></div>`)}
 function buyNo(){say(THINK.th);const p=buy.h.shop;shopList(p);toast(`You said: ${THINK.rom} (${THINK.en.replace('.','')})`)}
 function haggle(){const o=shuffle(HAGGLE);buy.o=o;sheet('haggle','Ask for a lower price',`${wares()}<p class="ask">What do you say?</p><div class="opts one">${o.map((l,i)=>`<button data-act="haggle-pick" data-i="${i}" data-ok="${+(l===HAGGLE[0])}"><b>${esc(l.rom)}</b><small ${spLevel()===1?'':'hidden'}>${esc(l.en)}</small></button>`).join('')}</div>`)}
@@ -1314,7 +1355,7 @@ function hagglePick(b){const l=buy.o[+b.dataset.i];say(l.th);b.querySelector('sm
  b.classList.add('yes');document.querySelectorAll('.opts button').forEach(x=>x.disabled=true);buy.price=Math.round(buy.h.price*(buy.miss?.95:.9)/5)*5;buy.cut=buy.asked=1;const k=buy;setTimeout(()=>{if(buy===k&&screen==='haggle'){priceCard();say(offer().th)}},1500)}
 // Can you pay? Then ask for one, with the right counting word.
 function buyYes(){const short=buy.price-coins(),h=buy.h;if(short>0)return sheet('short','Not enough coins yet',`${wares()}<p class="lead">It costs ${buy.price} coins and you have ${coins()}. You need <b>${short} more</b>.</p><div class="stack"><button class="go" data-act="save-for" data-id="${h.id}">Save up for it</button><button class="soft wide" data-act="shop-at" data-id="${h.shop}">See what else there is</button></div>`);
- if(spLevel()===1)return sheet('unit','Ask for one',`${wares()}<p class="ask">Say this out loud to buy it</p><p class="unit">kǒh ${esc(BY[h.id].rom)} nùeng <b>${esc(h.cl[0].rom)}</b></p><p class="hint">kǒh is “may I have”, and nùeng is “one”. Thai counts most things with an extra word at the end. For this one it’s ${esc(h.cl[0].rom)}.</p>${hearMine({th:`ขอ${BY[h.id].th}หนึ่ง${h.cl[0].th}`})}<button class="go" data-act="unit-said">I’ve said it</button>`),say(`ขอ${BY[h.id].th}หนึ่ง${h.cl[0].th}`);
+ if(beginner())return sheet('unit','Ask for one',`${wares()}<p class="ask">Say this out loud to buy it</p><p class="unit">kǒh ${esc(BY[h.id].rom)} nùeng <b>${esc(h.cl[0].rom)}</b></p><p class="hint">kǒh is “may I have”, and nùeng is “one”. Thai counts most things with an extra word at the end. For this one it’s ${esc(h.cl[0].rom)}.</p>${hearMine({th:`ขอ${BY[h.id].th}หนึ่ง${h.cl[0].th}`})}<button class="go" data-act="unit-said">I’ve said it</button>`),say(`ขอ${BY[h.id].th}หนึ่ง${h.cl[0].th}`);
  buy.o=shuffle(h.cl);sheet('unit','Ask for one',`${wares()}<p class="ask">Finish your sentence with the right counting word.</p><p class="unit">kǒh ${esc(BY[h.id].rom)} nùeng <b id="gap">…</b></p><div class="opts trio">${buy.o.map((c,i)=>`<button data-act="unit-pick" data-i="${i}" data-ok="${+(c===h.cl[0])}"><b>${esc(c.rom)}</b></button>`).join('')}</div><div id="after"></div>`)}
 EXTRA['unit-said']=()=>{payCard();say(offer().th)};
 function unitPick(b){const h=buy.h,c=buy.o[+b.dataset.i];if(c!==h.cl[0]){say(c.th);b.disabled=true;b.classList.add('no');$('#after').innerHTML=`<p class="note">${esc(c.rom)} isn’t used for this. Try another.</p>`;return}
@@ -1325,7 +1366,7 @@ function paintCash(){const c=[...buy.cash].sort((a,b)=>b-a);$('#counter').innerH
 function payUp(){const t=buy.cash.reduce((a,b)=>a+b,0),h=buy.h,s=SELLER[h.shop];if(!t)return void($('#tmsg').textContent='Tap the notes and coins to add them.');
  if(t!==buy.price){const l=t<buy.price?{th:'ยังไม่ครบ',rom:'yang mâi krób',en:'That’s not enough yet'}:{th:'เกินมา',rom:'goen maa',en:'That’s too much'};$('#tmsg').innerHTML=`<b>${l.rom} ${s.end[1]}</b> ${l.en}. Listen to the price again.`;say(l.th+s.end[0]+' '+offer().th);return}
  if(S.own[h.id]||coins()<buy.price)return shopList(h.shop);
- spend(h.id,buy.price);S.own[h.id]=now();S.x['new.'+h.id]={t:now(),on:1};const w=BY[h.id],was=known(h.id);introduce(w,h.shop);mark('shop',h.shop);progress('shop',h.shop);if(S.set.goal===h.id)S.set={...S.set,goal:'',t:now()};save();render();const paid=buy.price,off=h.price-paid;buy=null;
+ const was=known(h.id);spend(h.id,buy.price);getThing(h);const paid=buy.price,off=h.price-paid;buy=null;
  const news=taleNews;taleNews='';ptYours(h,`You paid ${paid} coins${off?` and saved ${off} by bargaining`:''}. ${was?'':'The word is now in your reviews. '}You have ${coins()} left.`,news);say('ขอบคุณ'+s.end[0])}
 function goSee(id){const h=HOMEWARE.find(x=>x.id===id);homeShow('spot',h,'',()=>{if($('#sheet').open)closeSheet();goPlace(h.room);setTimeout(()=>document.querySelector(`#scene [data-id="${id}"]`)?.classList.add('fresh'),60)})}
 const TEST=()=>`สวัสดี${me().end==='khráb'?'ครับ':'ค่ะ'} วันนี้ไก่อยู่ในสวน`;
@@ -1335,7 +1376,7 @@ function howYouSpeak(){sheet('speak','How you speak',`<p class="lead">The people
 function pickWay(b){setS('me',b.dataset.k);render();say(me().th);if(screen==='speak')return howYouSpeak();const box=b.closest('.ways');if(box)box.innerHTML=`<p class="hint">You’ll speak with <b>${me().i}</b> and <b>${me().end}</b>. You can change this in the Menu, under How you speak.</p>`}
 function soundCheck(){const v=S.set;sheet('sound','Sound and voices',`<p class="lead">${APP_VERSION&&!tts?'Play your phone’s Thai voice to check that it works.':'Play each voice and keep the one that sounds most like real Thai.'} You should hear: <b>sà-wàd-dee ${me().end}, wan-née gài yùu nai sǔan</b>.</p>
  <div class="wlist"><div><span><b>Your device’s Thai voice</b><br>${voices.length?esc(voices[0].name):wd('None found on this device or browser','None found. You can add a Thai voice in your phone’s settings, where it reads text aloud')}</span><button data-act="test" data-v="device" ${voices.length?'':'disabled'}>Play</button><button data-act="use" data-v="device" class="${v.voice==='device'?'yes':''}" ${voices.length?'':'disabled'}>${v.voice==='device'?'In use':'Use'}</button></div>${APP_VERSION&&!tts?'':`
- <div><span><b>${wd('Claude’s voice','The app’s own voice')}</b><br>${tts?'Thai is untested, so trust your ear':'Not offered in this browser or app'}</span><button data-act="test" data-v="claude" ${tts?'':'disabled'}>Play</button><button data-act="use" data-v="claude" class="${v.voice==='claude'?'yes':''}" ${tts?'':'disabled'}>${v.voice==='claude'?'In use':'Use'}</button></div>`}</div>
+ <div><span><b>${wd('Claude’s voice','The app’s own voice')}</b><br>${tts?'Thai is untested, so trust your ear':'Not offered in this browser or app'}</span><button data-act="test" data-v="claude" ${tts?'':'disabled'}>Play</button><button data-act="use" data-v="claude" class="${v.voice==='claude'?'yes':''}" ${tts?'':'disabled'}>${v.voice==='claude'?'In use':'Use'}</button></div>`}</div>${silent()?'<button class="soft wide" data-act="voice-help">How to add a Thai voice</button>':''}
  <label class="set">Speaking speed <input type="range" id="rate" min=".7" max="1.1" step=".05" value="${v.rate}"></label>
  ${APP_VERSION&&!canListen()?'':`<h3>Can it hear your Thai?</h3>${heardBox()}`}
  <h3>Settings</h3>${subsPick()}<label class="set"><input type="checkbox" id="eng" ${v.eng?'checked':''}> Show English under every line. Without it, tap a word for its meaning first</label><label class="set"><input type="checkbox" id="signs" ${v.signs?'checked':''}> Review in the plainer lettering used on city signs</label><label class="set"><input type="checkbox" id="still" ${still()?'checked':''}> Keep the pictures still</label>${glowSetting()}<label class="set"><input type="checkbox" id="fx" ${v.fx===false?'':'checked'}> Sound effects when you get something new</label>`)}
@@ -1353,6 +1394,14 @@ const rewardCode=()=>rewardScript??=new Promise((ok,no)=>{const s=document.creat
 // This file's names can't be seen from another, so the show is handed what it needs. S and vcCtx change, so they are asked for each time.
 let rewardPlay;
 function homeShow(mode,h,news,fail){if(S.set.fx!==false)vcWake();rewardCode().then(()=>(rewardPlay??=self.rewardMake({get S(){return S},get vcCtx(){return vcCtx},$,BY,say,wareName,roomOf,isNew,goPlace,closeSheet,render,storyGo}))(mode,h,news)).catch(()=>fail?.())}
+/* ---------- text size: Apple asks that writing can grow to twice its size. It is kept on this device, not with your progress, since a phone and a laptop need different sizes ---------- */
+// tools/text-size.js makes the style sheets follow --ts. index.html sets it before anything is drawn.
+const TSKEY='naa-dee-text',TEXTSIZES=[[1,'Standard'],[1.25,'Larger'],[1.5,'Large'],[1.75,'Very large'],[2,'Largest']];
+let textSize=1;try{textSize=+localStorage.getItem(TSKEY)||1}catch{}
+function setTextSize(v){textSize=v;const r=document.documentElement;r.style.setProperty('--ts',v);r.toggleAttribute('data-big',v>=1.5);try{v===1?localStorage.removeItem(TSKEY):localStorage.setItem(TSKEY,v)}catch{}}
+const textSizeName=()=>(TEXTSIZES.find(s=>s[0]===textSize)||TEXTSIZES[0])[1];
+function textSizeSheet(){sheet('textsize','Text size',`<p class="lead">Choose how big the writing is. Writing painted into the pictures stays as it is.</p><div class="opts one">${TEXTSIZES.map(([v,n])=>`<button data-act="text-size" data-v="${v}" aria-pressed="${textSize===v}" class="${textSize===v?'yes':''}"><b>${n}</b><small>${v*100}%</small></button>`).join('')}</div><button class="go" data-act="menu">Back to the Menu</button>`)}
+Object.assign(EXTRA,{'text-size-open':()=>textSizeSheet(),'text-size':b=>{setTextSize(+b.dataset.v);textSizeSheet();$(`#body [data-v="${textSize}"]`).focus({preventScroll:true})}});
 /* ---------- a beginner's first session: five words, find them, sell two of them, say one. All in the supermarket, where every one can be seen ---------- */
 // Only S.x.first.on is saved. How far you have got is worked out from what you have done.
 const FIRST_AT='super', FIRST_WHO='fon', FIRST_IDS=['kanombpang','sabuu','tidchuu','yaasiifan','tungpaa'];
@@ -3677,8 +3726,6 @@ greet.busy=()=>welMeeting()||!!wel; // nothing else is fetched meanwhile
 const welHolds=b=>(!settled||!ageOk())&&nothingYet()&&(greet.hold(b),true);
 function welHeld(){const t=greet.tap;greet.tap=null;if(t&&isNewHere())document.querySelector(`.wel.hello [data-act="${t[0]}"]${t[1]?`[data-v="${t[1]}"]`:''}`)?.click()}
 const welQuiet=()=>!!welKept().quiet&&!taleStarted()&&!S.q.q&&WORDS.filter(w=>known(w.id)).length<WEL_FULL;
-// Things they have said aloud: the first conversation's, and any word they have tried to say since
-const welSay=()=>{const w=welKept().said?welTalk().words:[],ids=w.flatMap(x=>x.id||[]);return w.length+Object.keys(S.cards).filter(k=>k.endsWith('.say')&&S.cards[k].reps&&!ids.includes(k.slice(0,-4))).length};
 const welOut='<button class="soft wide" data-act="wel-out">Just let me look around</button>';
 const welRow=(a,v,t,s,on)=>`<button data-act="${a}" data-v="${v}" ${on===undefined?'':`aria-pressed="${on}"`}><strong>${t}</strong>${s?`<small>${s}</small>`:''}</button>`;
 function welPage(){const k=welKept().step;
@@ -3690,13 +3737,13 @@ function welMeet(p){const q=welNew(p).slice(0,Math.min(WEL_FEW,gets('meet'))).ma
 // When the first words run out: the first Grammar Quest, then the main story
 const welAfter=()=>{const q=GQFIRST,k=gqKept(q.id);return on('gq')&&!k.d?`<button class="wel-next" data-act="gq-side"><img src="${thumbOf('food')}" width="400" height="224" alt=""><span><small>Your next small step</small><strong>${esc(q.title)}</strong><em>${esc(q.sub)}. ${k.i?'Carry on where you left off':'About ten minutes'}</em></span></button>`
  :essNext()?essWel():`<button class="wel-next" data-act="story"><img src="${thumbOf('condo')}" width="400" height="224" alt=""><span><small>Your next small step</small><strong>Begin the main story</strong><em>It teaches you each word before you need it</em></span></button>`};
-// Today for the first few days: what you can say, one next step, one short repeat
+// Today for the first few days: one next step, one short repeat
 // What the first coins are for: the coffee cup, until they have one. With enough coins, buying it becomes the next step and the words wait below.
 const welWare=()=>bought().length?null:HOMEWARE.find(h=>h.id==='gaewgaafae');
-const welBuy=h=>`<button class="wel-next wel-buy" data-act="buy-it" data-id="${h.id}">${thumb(h.id)}<span><small>Your next small step</small><strong>Buy the ${esc(wareName(h.id))}</strong><em>You have enough coins. You ask for it in Thai, then paint it any colour you like</em></span></button>`;
+const welBuy=h=>`<button class="wel-next wel-buy" data-act="buy-it" data-id="${h.id}">${thumb(h.id)}<span><small>Your next small step</small><strong>${giftDue(h.id)?`A ${esc(wareName(h.id))} for you`:`Buy the ${esc(wareName(h.id))}`}</strong><em>${giftDue(h.id)?'A present. Say thank you in Thai, then paint it any colour you like':'You have enough coins. You ask for it in Thai, then paint it any colour you like'}</em></span></button>`;
 const welSave=h=>{const n=h.price-coins();return `<button class="soft wel-save" data-act="shop">${thumb(h.id)}<span><strong>${n} more ${n===1?'coin':'coins'} for the ${esc(wareName(h.id))}</strong><small>The first thing for your home. You paint it yourself.</small>${bar(coins(),h.price)}</span></button>`};
-function welToday(){const p=welNext(),n=welSay(),m=wordsMet(),d=reviewedEnough()?0:due().length,few=p&&Math.min(WEL_FEW,gets('meet'),welNew(p).length),h=welWare(),buy=h&&!firstStep()&&coins()>=h.price;
- return `<div class="wel"><h2 class="wel-n">${n?`You can say <b>${n}</b> ${n===1?'thing':'things'} in Thai${m>n?`, and you know <b>${m}</b> words`:''}.`:'Today'}</h2>${firstCard()||(welKept().sc?fsCard():buy?welBuy(h):p?`<button class="wel-next" data-act="wel-next" data-id="${p}"><img src="${thumbOf(p)}" width="400" height="224" alt=""><span><small>Your next small step</small><strong>${['','One word','Two words','Three words','Four words','Five words'][few]} for ${WELCOME.first[p].for}</strong><em>About three minutes</em></span></button>`:welAfter())}${h&&!buy?welSave(h):''}
+function welToday(){const p=keep('tour').shop&&welNew('super').length?'super':welNext(),d=reviewedEnough()?0:due().length,few=p&&Math.min(WEL_FEW,gets('meet'),welNew(p).length),h=welWare(),buy=h&&!firstStep()&&coins()>=h.price;
+ return `${homeQ('What do you want to learn today?',HOME_LINE)}<div class="wel">${firstCard()||(welKept().sc?fsCard():buy?welBuy(h):p?`<button class="wel-next" data-act="wel-next" data-id="${p}"><img src="${thumbOf(p)}" width="400" height="224" alt=""><span><small>Your next small step</small><strong>${['','One word','Two words','Three words','Four words','Five words'][few]} for ${WELCOME.first[p].for}</strong><em>About three minutes</em></span></button>`:welAfter())}${h&&!buy?welSave(h):''}
  <div class="rows">${buy&&p?`<button data-act="wel-next" data-id="${p}"><strong>${['','One word','Two words','Three words','Four words','Five words'][few]} for ${WELCOME.first[p].for}</strong><small>About three minutes</small></button>`:''}${stuckDone()||welKept().sc?'':'<button data-act="day-stuck"><strong>What to say when you’re stuck</strong><small>Two phrases, about a minute</small></button>'}${essNext()&&(p||on('gq')&&!gqKept(GQFIRST.id).d)?essRow():''}${d?`<button data-act="water"><strong>Repeat what you’ve learnt</strong><small>About a minute</small></button>`:welKept().said?`<button data-act="wel-again"><strong>${welTalk().again}</strong><small>About a minute</small></button>`:''}${numsDone()?'':'<button data-act="nums"><strong>Numbers one to ten</strong><small>About two minutes</small></button>'}</div><button class="soft wide" data-act="wel-all">Show me everything</button></div>`}
 
 /* the conversation: they ask, you choose. The first is yours, so any answer is right. The second is for a friend, with what they'd like to go by and no English */
@@ -3749,7 +3796,7 @@ function welFinish(){const first=!welKept().said;if(first){wel.paid=10;reward(10
  welPut({step:'',said:1,quiet:first?1:welKept().quiet,sc:first?'noisy':welKept().sc});save()}
 
 function welLevel(b){if(welHolds(b))return;const sp=+b.dataset.v;hi={sp,rd:1};helloSave();if(sp>2){welPut({step:''});render();return helloPlace()}welPut({step:'need'});render();welTop()}
-const welTop=()=>{scrollTo({top:0});const h=$('.wel h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
+const welTop=()=>{scrollTo({top:0});const h=$('.where h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
 Object.assign(EXTRA,{'wel-level':welLevel,'wel-need':b=>{welPut({need:b.dataset.v,step:'coffee'});render();welTop()},
  // Leaving is never a dead end: the page is the full one, and every place is open from there
  'wel-out':b=>{if(welHolds(b))return;if(isNewHere()){hi={sp:1,rd:1};helloSave()}welPut({step:'',quiet:0});render();scrollTo({top:0})},
@@ -3762,7 +3809,7 @@ let fs=null; // {at: the scene, i: which turn of it, put: tiles placed, order: h
 const fsWho=()=>welTalk().who, fsLines=()=>FIRSTSCENES.talks[welNeed().talk];
 const fsPhrase=n=>asHer(STUCK[n][0]); // 0 is “I don’t understand”, 1 is “Could you say that again?”
 const fsTiles=()=>{const end=asHer(L('ไหมครับ','mái khráb?',''));return [['อีกที','ìig tee'],['ได้','dâai'],[end.th,end.rom]]};
-const fsCard=()=>{const k=welKept().sc;return `<button class="wel-next" data-act="fs"><img src="${thumbOf(k==='cup'?'cafe':welTalk().place)}" width="400" height="224" alt=""><span><small>Your next small step</small><strong>${FS_NAME[k]}</strong><em>${k==='cup'?'You have enough coins for it':'Carry on where you left off'}</em></span></button>`};
+const fsCard=()=>{const k=welKept().sc;return `<button class="wel-next" data-act="fs"><img src="${thumbOf(k==='cup'?'cafe':welTalk().place)}" width="400" height="224" alt=""><span><small>Your next small step</small><strong>${FS_NAME[k]}</strong><em>${k==='cup'?(giftDue('gaewgaafae')?'There’s a present for you':'You have enough coins for it'):'Carry on where you left off'}</em></span></button>`};
 // Faces and the cup live in the sheets of small pictures, which may still be on their way
 function fsGo(at){sprites(2).then(()=>{if(fs&&screen==='firstsc'&&$('#sheet').open)fsPaint()}).catch(()=>{});fs={at,i:0,put:0,out:'',order:Math.random()<.5?[0,1]:[1,0]};welPut({sc:at});save();render();fsPaint(1)}
 const fsStart=()=>fsGo(welKept().sc||'noisy');
@@ -3778,9 +3825,13 @@ const FS_NOD={
  milk:()=>fsSvg('Five cartons of milk',`<path d="M16 120h288" stroke="#d9a336" stroke-width="7" stroke-linecap="round"/>${[60,110,160,210,260].map((x,i)=>`<g class="fs-drop" style="--d:${i*.18}s">${fsMilk(x,74)}</g>`).join('')}`),
  sea:()=>fsSvg('A taxi beside the sea',`<rect width="320" height="140" rx="14" fill="#ffd9a0"/><circle cx="250" cy="62" r="22" fill="#f2a03a"/><path d="M0 70h320v70H0z" fill="#3f8fae"/><path d="M20 90q12-8 24 0t24 0M210 100q12-8 24 0t24 0M110 82q12-8 24 0t24 0" fill="none" stroke="#e9f4f6" stroke-width="3"/><path d="M0 112h320v28H0z" fill="#e8c98a"/><g class="fs-come"><path d="M70 118v-14h14l12-14h34l12 14h16v14z" fill="#e8588f" ${fsInk}/><circle cx="90" cy="119" r="9" fill="#4a2c20"/><circle cx="138" cy="119" r="9" fill="#4a2c20"/></g>`),
  hair:()=>fsSvg('A head with almost no hair left',`<path d="M112 140q6-34 48-34t48 34" fill="#6a5aa0" ${fsInk}/><circle cx="160" cy="66" r="42" fill="#f0c49c" ${fsInk}/><path d="M146 30v-9M160 27v-12M173 31l3-9" fill="none" stroke="#2b1c18" stroke-width="3" stroke-linecap="round"/><circle cx="146" cy="66" r="3.500" fill="#2b1c18"/><circle cx="174" cy="66" r="3.500" fill="#2b1c18"/><ellipse cx="160" cy="87" rx="7" ry="8" fill="#7a2a22"/>${[[60,112,-30],[82,126,40],[240,118,20],[262,106,-50],[222,132,70]].map(([x,y,r],i)=>`<path class="fs-drop" style="--d:${i*.15}s" transform="translate(${x} ${y}) rotate(${r})" d="M-12 0q8-10 24-3q-14 0-24 3z" fill="#2b1c18"/>`).join('')}`)};
-// A tuk-tuk that drives past, over and over, while nothing can be heard
+// What drowns the words out. Indoors it is children rushing the counter ('kids'), or a tuk-tuk seen through a window. On the street the tuk-tuk keeps to the road, behind the driver
 const FS_TUK='<img class="fs-tuk" src="art/dtugdtug.webp" width="384" height="320" alt="">';
-const fsStreet=(place,noisy)=>`<div class="fs-street ${noisy?'fs-noisy':''}"><img src="${thumbOf(place)}" width="400" height="224" alt="">${noisy?`${FS_TUK}<b class="fs-brm" aria-hidden="true">brrrm</b>`:''}</div>`;
+const FS_KIDS=[0,1,2].map(k=>`<span class="fs-kid" style="--k:${k}"><img src="art/kid${k}.webp" width="220" height="300" alt=""></span>`).join('');
+// Indoors the tuk-tuk is only seen through a window: [left, top, width, height] as percentages of the painting. The shop has no painted window, so it borrows the cafe’s.
+const FS_WIN={cafe:[69.25,15.6,21.1,27.2],salon:[71.4,15.6,19,25],super:[47,28.5,21.1,27.2]};
+const fsStreet=(place,noisy)=>{const w=FS_WIN[place],kids=noisy==='kids',tuk=noisy&&!kids?FS_TUK:'',bg=src=>`<img class="fs-bg" src="${src}" width="400" height="224" alt="">`;
+ return `<div class="fs-street ${noisy?'fs-noisy':''}">${place==='taxi'?`${bg(`art/l-taxi-${isNight()?'night':'day'}.webp`)}${tuk}<img class="fs-man" src="art/chai.webp" width="280" height="430" alt="">`:`${bg(thumbOf(place))}<span class="fs-win" style="left:${w[0]}%;top:${w[1]}%;width:${w[2]}%;height:${w[3]}%${place==='super'?`;background-image:url(${thumbOf('cafe')})`:''}">${tuk}</span>${kids?FS_KIDS:''}`}${noisy?`<b class="fs-brm" aria-hidden="true">${kids?'yay yay':'brrrm'}</b>`:''}</div>`};
 // Your friend across the road, and the dog who thinks it was him
 const fsRoad=who=>{const dog=who==='dog',came=who==='friend';return fsSvg(dog?'A dog trots up to you, and your friend hasn’t moved':came?'Your friend has come over':'Your friend is across the road, looking the other way',`<rect width="320" height="140" rx="14" fill="#bfe3e6"/><path d="M0 92h320v48H0z" fill="#8a7a6a"/><path d="M10 117h50M90 117h50M170 117h50M250 117h50" stroke="#fff8ea" stroke-width="5"/>
  <g transform="translate(36 ${came?100:104})"><circle cy="-46" r="14" fill="#f0c49c" ${fsInk}/><path d="M-17 14v-26q0-18 17-18t17 18v26z" fill="#6a5aa0" ${fsInk}/></g>
@@ -3797,12 +3848,12 @@ const fsBtn=(t,a='fs-next',more='')=>`<button class="go" data-act="${a}" ${more}
 const fsNote=()=>fs.out?`<p class="note">${fs.out}</p>`:'';
 
 const FS={
- noisy(){const l=fsLines().noisy,more=fsPhrase(1),tiles=fsTiles(),t=welTalk();switch(fs.i){
-  case 0:return {say:null,h:`${fsStreet(t.place,1)}${fsSmudge(l,0)}<p class="lead">A tuk-tuk roars past, and you don’t catch a word.</p>${fsBtn('Ask to hear it again')}`};
-  case 1:return {h:`${fsStreet(t.place,1)}<p class="lead">You already know <b>mái?</b> and <b>${asHer(L('ครับ','khráb','')).rom}</b>. Here are the two new pieces. Tap each one.</p>${fsWord('อีกที','ìig tee','one more time')}${fsWord('ได้','dâai','can')}${fsBtn('Put them together')}`};
+ noisy(){const l=fsLines().noisy,more=fsPhrase(1),tiles=fsTiles(),t=welTalk(),din=t.place==='taxi'?1:'kids';switch(fs.i){
+  case 0:return {say:null,h:`${fsStreet(t.place,din)}${fsSmudge(l,0)}<p class="lead">${din==='kids'?'Some children rush in, all shouting at once,':'A tuk-tuk roars past,'} and you don’t catch a word.</p>${fsBtn('Ask to hear it again')}`};
+  case 1:return {h:`${fsStreet(t.place,din)}<p class="lead">You already know <b>mái?</b> and <b>${asHer(L('ครับ','khráb','')).rom}</b>. Here are the two new pieces. Tap each one.</p>${fsWord('อีกที','ìig tee','one more time')}${fsWord('ได้','dâai','can')}${fsBtn('Put them together')}`};
   case 2:return {h:`<p class="ask">Ask: “Could you say that again?”</p><div class="fs-built" role="status">${tiles.map((x,i)=>`<b class="${i<fs.put?'on':''}">${i<fs.put?esc(x[1]):''}</b>`).join('')}</div><div class="opts one">${[2,0,1].map(i=>`<button data-act="fs-tile" data-i="${i}" ${i<fs.put?'disabled class="yes"':''}><b>${esc(tiles[i][1])}</b></button>`).join('')}</div>${fsNote()}`};
   case 3:return {h:`${fsSmudge(l,0)}<p class="ask">Now ask for it again. Say it from memory, out loud.</p>${fs.out?`${fsMine(more)}${fsBtn(`Ask ${PEOPLE[fsWho()].name}`)}`:`<p class="ans">${esc(more.en)}</p>${fsBtn('I’ve said it','fs-show')}`}`};
-  case 4:return {say:[l.th,.8],h:`${fsStreet(t.place,1)}${fsSmudge(l,1)}<p class="lead">It’s slower, and some of it gets through. Ask once more.</p>${fsBtn(esc(more.rom))}`};
+  case 4:return {say:[l.th,.8],h:`${fsStreet(t.place,din)}${fsSmudge(l,1)}<p class="lead">It’s slower, and some of it gets through. Ask once more.</p>${fsBtn(esc(more.rom))}`};
   default:return {say:[l.th,.75],h:`${fsStreet(t.place,0)}${fsHeard(l)}<p class="lead">Got it. That phrase works as many times as you need it.</p>${fsBtn('Carry on','fs-on')}`}}},
  fast(){const f=fsLines(),l=f.fast,no=fsPhrase(0),t=welTalk();switch(fs.i){
   case 0:return {say:[l.th,1.5],h:`${fsStreet(t.place,0)}${fsSmudge(l,0)}<p class="lead">Now it all comes out at once, very fast.</p><button class="soft wide" data-act="fs-again">Hear that again</button>${fsBtn('What can you do?')}`};
@@ -3816,7 +3867,7 @@ const FS={
   case 0:return {h:`${fsRoad('')}<p class="lead">Your friend is across the road. In Thai the tune of a word is part of the word. Listen to these two.</p><ul class="ears">${[[maa,'m','Level'],[dog,'r','Dips, then climbs']].map(([x,t,s])=>`<li>${spk(x.th,0,x.rom)}<span><b class="rom sm">${x.rom}</b> <small>${x.en}</small></span><i>${tnCurve(t)}</i><em>${s}</em></li>`).join('')}</ul>${fsBtn('Call your friend over')}`};
   case 1:return {h:`${fsRoad(fs.out?'dog':'')}<p class="ask">${mute?'Which shape means come?':'Listen to both. Which one means come?'}</p><div class="fs-two">${fs.order.map((n,k)=>`<div>${mute?tnCurve(n?'r':'m'):spk(two[n].th,1,`sound ${k+1}`)}<button data-act="fs-shout" data-v="${n}">Shout this one</button></div>`).join('')}</div>${fs.out?'<p class="note">That was <b>mǎa</b>, dog. He’s delighted. Try the other one.</p>':''}`};
   default:return {say:[maa.th,1],h:`${fsRoad('friend')}<p class="lead"><b>maa</b>, come. Your friend heard you. Now say it yourself, nice and level.</p>${fsWord(maa.th,maa.rom,maa.en)}${hearMine(maa)}${fsBtn('Carry on','fs-on')}`}}},
- cup(){const h=HOMEWARE.find(x=>x.id==='gaewgaafae'),can=!S.own[h.id]&&coins()>=h.price;return {h:`<div class="fs-cup">${thumb(h.id)}</div>${can?`<p class="lead">You have ${coins()} coins, which is enough for your first thing for home. You ask for it in Thai, then paint it any colour you like.</p><button class="go" data-act="fs-buy">Go and buy it</button><button class="soft wide" data-act="fs-later">Later</button>`:`<p class="lead">That’s your first visit done.</p><button class="go" data-act="fs-later">Carry on</button>`}`}}};
+ cup(){const h=HOMEWARE.find(x=>x.id==='gaewgaafae'),gift=giftDue(h.id),can=!S.own[h.id]&&(gift||coins()>=h.price);return {h:`<div class="fs-cup">${thumb(h.id)}</div>${can?`<p class="lead">${gift?'The café has a present for your first thing for home. Say thank you in Thai, then paint it any colour you like.':`You have ${coins()} coins, which is enough for your first thing for home. You ask for it in Thai, then paint it any colour you like.`}</p><button class="go" data-act="fs-buy">${gift?'Go and get it':'Go and buy it'}</button><button class="soft wide" data-act="fs-later">Later</button>`:`<p class="lead">That’s your first visit done.</p><button class="go" data-act="fs-later">Carry on</button>`}`}}};
 // say: [the line to read out, how fast beside the usual]. turn: a new turn starts at the top and reads its line
 function fsPaint(turn){const x=FS[fs.at](),k=FS_ORDER.indexOf(fs.at),y=$('#body').scrollTop;
  sheet('firstsc',FS_NAME[fs.at],`<div class="fs"><div class="bar" aria-hidden="true"><i style="width:${(k+Math.min(fs.i,4)/5)/FS_ORDER.length*100}%"></i></div>${x.h}</div>`);steady('#body .fs button:not(.spk)');
@@ -3831,6 +3882,75 @@ Object.assign(EXTRA,{fs:fsStart,'fs-next':()=>fsTurn(fs.i+1),'fs-on':()=>fsGo(FS
  'fs-shout':b=>{const dog=b.dataset.v==='1';say(dog?'หมา':'มา');if(dog){fs.out=1;return fsPaint()}if(!welKept().called){welPut({called:1});reward(5);save()}fsTurn(2)},
  'fs-buy':()=>{welPut({sc:''});save();render();buyIt('gaewgaafae')},'fs-later':()=>{welPut({sc:''});save();render();closeSheet()}});
 $('#sheet').addEventListener('close',()=>{if(screen==='firstsc'){hush();render()}});
+/* ---------- a guided look round, after the first cup: one thing at a time is lit, and only that can be tapped ---------- */
+// Saved in keep('tour'): armed (new to the app, not yet shown), on and at (where it has got to), done, asked (level 3 and up were asked if they want it), shop (Today offers the shopping words next)
+// Everything else on the page is dimmed and its taps are held back. A sheet the tour didn't ask for is never held back, so nothing can trap anybody.
+const tour=()=>keep('tour'), tourOn=()=>!!tour().on, tourArmed=()=>!!tour().armed&&!tour().done;
+const TOUR_UNSEEN=[[2,'Explore','places to visit and your home'],[3,'Learn','lessons and practice'],[4,'Tales','picture stories to read aloud'],[5,'My Thai','your progress and word book'],[7,'Today','your next small step']];
+const tourTab=t=>`#tabs [data-id=${t}]`, tourHome=t=>{if(place!=='home'||tab!==t)goHome('',t)};
+// at: what is lit. ready: puts the page as it should be, so closing part-way loses nothing. say: what Beem says
+const TOUR=[
+ {at:'#scene .fg [data-id=gaewgaafae]',say:'There’s your cup. Tap it to hear its name.',ready:()=>{if($('#sheet').open)closeSheet();if(place!=='hkitchen')goPlace('hkitchen')},wait:1800},
+ {at:tourTab('explore'),say:'Now let’s look round. These stay at the top wherever you are. Tap <b>Explore</b>.',ready:()=>{if($('#sheet').open)closeSheet();if(place==='home')tourHome('today')}},
+ {at:tourTab('learn'),say:'Places to visit, in any order. Your home is here too. Now tap <b>Learn</b>.',ready:()=>tourHome('explore')},
+ {at:tourTab('tales'),say:'Lessons and practice, for when you want more. Now tap <b>Tales</b>.',ready:()=>tourHome('learn')},
+ {at:tourTab('mine'),say:'Picture stories to read aloud. Now tap <b>My Thai</b>.',ready:()=>tourHome('tales')},
+ {at:'#home [data-act=book]',say:'Your progress is here. Tap <b>Word book</b>.',ready:()=>tourHome('mine')},
+ {at:'#sheet .top [data-act=close]',sheet:'book',say:'Every word in the game, and how well you know it. Close this to finish on <b>Today</b>.',ready:()=>{tourHome('mine');if(screen!=='book'||!$('#sheet').open)book()}},
+ // the last stop: back where every day starts, with three ways on
+ {at:'#home .wel-next',also:'#home [data-act=nums],#home [data-act=ess],#home [data-act=ess-go]',say:'Your next small step is always here. Try some words for shopping, or choose something else.',ready:()=>tourHome('today'),last:1}];
+const tourWords=()=>welNew('super').length>0;
+function tourStart(at){setKeep('tour',{on:1,at:at??(S.own.gaewgaafae?0:1),armed:0,done:0,shop:1});sprites(2).catch(()=>{});if($('#sheet').open)closeSheet();tourShown=-1;tourTick()}
+function tourEnd(){setKeep('tour',{on:0,armed:0,done:1});tourClear();render()}
+function tourTo(at){setKeep('tour',{at});tourTick()}
+let tourShown=-1, tourWaiting=0;
+const tourEl=()=>$('#tour'), tourTarget=s=>document.querySelector(s.at);
+function tourClear(){tourShown=-1;tourEl()?.remove();$('#tourhole')?.remove();document.querySelectorAll('.tour-lit').forEach(e=>e.classList.remove('tour-lit'))}
+// A sheet the tour didn't ask for: a question, a warning. Stand back until it has gone
+const tourAway=s=>$('#sheet').open&&!(s.sheet&&screen===s.sheet);
+const tourReady=()=>tourArmed()&&S.own.gaewgaafae&&!$('#sheet').open&&!$('#reward')?.open;
+function tourTick(){if(!tourOn()){if(tourReady()&&!document.hidden)return tourStart(0);return tourEl()&&tourClear()}if(tourWaiting||document.hidden||$('#reward')?.open)return;const i=tour().at,s=TOUR[i];if(!s)return tourEnd();
+ if(screen==='tourskip'&&$('#sheet').open)return tourClear();
+ if(tourAway(s)){if(tourShown<0&&i===0)s.ready();else return tourClear()}
+ if(tourShown!==i){tourClear();s.ready();tourShown=i;const t=tourTarget(s);if(t&&!s.sheet){tourIntoView(t);t.focus?.({preventScroll:true})}tourPaint(s);if(s.last)tourEl()?.scrollIntoView({block:'start'});return}
+ tourPaint(s)}
+// The cup may be along a wide room, out of sight
+function tourIntoView(g){g.scrollIntoView({block:'center',inline:'center'})}
+// On the last stop the card sits in the page above the shopping words, and nothing is dimmed, so every choice can be seen
+function tourPaint(s){const t=tourTarget(s),flow=s.last&&!!t,box=s.sheet?$('#sheet'):flow?t.parentNode:document.body;let el=tourEl(),hole=$('#tourhole');
+ document.querySelectorAll('.tour-lit').forEach(e=>e!==t&&e.classList.remove('tour-lit'));t?.classList.add('tour-lit');
+ if(!el||el.parentNode!==box){el?.remove();el=document.createElement('div');el.id='tour';el.setAttribute('role','status');flow?box.insertBefore(el,t):box.append(el)}
+ el.classList.toggle('in',flow);
+ // with nothing to light (someone who came in at a higher level has a fuller Today), the step is offered in the card itself
+ const own=s.last&&!t&&tourWords()?`<button class="go" data-act="tour-words">Words for shopping</button>`:'';
+ const html=`${FACE('beem')}<div><b>${esc(PEOPLE.beem.name)}</b><p>${s.say}</p>${own}<button class="link" data-act="${s.last?'tour-done':'tour-skip'}">${s.last?'Finish the tour':'Skip the tour'}</button></div>`;
+ if(el.dataset.html!==html){el.dataset.html=html;el.innerHTML=html}
+ const r=t?.getBoundingClientRect();el.classList.toggle('up',!s.sheet&&!flow&&!!r&&r.top+r.height/2>innerHeight*.55);
+ if(s.sheet||flow||!r||!r.width)return hole?.remove();
+ if(!hole){hole=document.createElement('div');hole.id='tourhole';document.body.append(hole)}
+ Object.assign(hole.style,{left:r.left-6+'px',top:r.top-6+'px',width:r.width+12+'px',height:r.height+12+'px'})}
+// Taps go only to what is lit, or to the tour's own card
+function tourHolds(e){if(!tourOn())return;const s=TOUR[tour().at];if(!s||tourShown<0||tourAway(s))return;
+ if(e.target.closest?.('#tour'))return;const t=tourTarget(s),r=t?.getBoundingClientRect();
+ const hit=t&&(t.contains(e.target)||e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom);
+ if(s.last){if(hit||e.target.closest?.(s.also)){setKeep('tour',{shop:0});tourEnd()}else{e.preventDefault();e.stopImmediatePropagation()}return}
+ if(!hit){e.preventDefault();e.stopImmediatePropagation();return}
+ // a tap beside the thing, inside its ring, is passed on to it
+ if(!t.contains(e.target)){e.preventDefault();e.stopImmediatePropagation();return void t.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
+ const next=tour().at+1;tourWaiting=1;setTimeout(()=>{tourWaiting=0;if(tourOn())tourTo(next)},s.wait||60)}
+document.addEventListener('click',tourHolds,true);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest?.('g[data-act]'))tourHolds(e)},true);
+setInterval(tourTick,250);addEventListener('scroll',()=>{if(tourShown>=0&&!tourWaiting)tourPaint(TOUR[tour().at])},true);
+// The tour begins once the cup is theirs, and the sheet and the show for it are both away
+$('#sheet').addEventListener('close',()=>setTimeout(()=>{if(tourReady())tourStart(0)},0));
+// Skipping lists what hasn't been seen yet, so nobody leaves without knowing it's there
+function tourSkip(){const at=tour().at;tourClear();sheet('tourskip','Are you sure?',`<p class="lead">You haven’t seen these yet.</p><ul class="tour-left">${TOUR_UNSEEN.filter(x=>x[0]>at).map(([,n,d])=>`<li><b>${n}</b>: ${d}</li>`).join('')}</ul><button class="go" data-act="close">Carry on with the tour</button><button class="soft wide" data-act="tour-leave">Skip it</button>`)}
+// Somebody who starts at level 3 or higher may know Thai well and this game not at all, and only they know which
+const tourAskDue=()=>tourArmed()&&!tour().asked&&hi.sp>2;
+const tourAsk=()=>sheet('tourask','Before you start',`<p class="lead">Have you used Yak Rian before?</p><button class="go" data-act="tour-show">Show me round</button><button class="soft wide" data-act="tour-known">I’ve used Yak Rian before</button>`);
+Object.assign(EXTRA,{'tour-start':()=>tourStart(),'tour-skip':tourSkip,'tour-done':()=>{setKeep('tour',{shop:0});tourEnd()},'tour-leave':()=>{setKeep('tour',{shop:0});tourEnd();goHome()},
+ 'tour-words':()=>{setKeep('tour',{shop:0});tourEnd();welMeet('super')},
+ 'tour-show':()=>{setKeep('tour',{asked:1});tourStart(1)},'tour-known':()=>{setKeep('tour',{asked:1,armed:0,done:1});helloPlace()}});
 /* ---------- day one: how to read the spellings and hear the tones, what to say when you're stuck, and the numbers one to ten ---------- */
 // All three stay open to everyone. The spellings are linked from every new word, and the other two are on the Learn page.
 // Saved: keep('dayone') {stuck: 1 once the two phrases have been met, nums: 1 once a round of the numbers is finished}.
@@ -6325,7 +6445,7 @@ async function ptPlainPic(){const id=ptPic(),box=$('.ptplain');if(!box)return;if
 function ptHung(h,changed){const fresh=ptGot?.h===h,news=ptGot?.news;ptGot=null;render();
  // Just bought: the whole show, which ends in the room. Painted again: the sunburst, over this sheet.
  if(fresh)homeShow('full',h,news);else if(changed)homeShow('short',h);const p=h.id===PTFRAME&&PTPICS.find(p=>p.id===ptPic());
- sheet('yours-in','In your home',`<div class="card">${thumb(h.id)}<p class="ans">${p?p.rom:hy(BY[h.id])}</p>${spk(p?p.th:BY[h.id].th)}<p class="note">${p?`${p.en}, on your wall`:esc(BY[h.id].en)}</p>${p?unsure(p):''}</div><p class="lead">It’s ${esc(roomOf(h))} now. You can repaint it from the shop whenever you like.</p><button class="go" data-act="see-it" data-id="${h.id}">See it ${esc(roomOf(h))}</button>${news?'<button class="soft wide" data-act="story">Back to the story</button>':''}<button class="soft wide" data-act="shop">Back to the shop</button>`)}
+ sheet('yours-in','In your home',`<div class="card">${thumb(h.id)}<p class="ans">${p?p.rom:hy(BY[h.id])}</p>${spk(p?p.th:BY[h.id].th)}<p class="note">${p?`${p.en}, on your wall`:esc(BY[h.id].en)}</p>${p?unsure(p):''}</div><p class="lead">It’s ${esc(roomOf(h))} now. You can repaint it from the shop whenever you like.</p>${tourArmed()?'<button class="go" data-act="close">Next: a quick look round</button>':`<button class="go" data-act="see-it" data-id="${h.id}">See it ${esc(roomOf(h))}</button>${news?'<button class="soft wide" data-act="story">Back to the story</button>':''}<button class="soft wide" data-act="shop">Back to the shop</button>`}`)}
 
 /* The painting screen */
 let ptOn=null;const ptMe={tool:'fill',colour:PTCOLS[0][0],mix:4,lock:true,mine:[],heard:new Set()};
@@ -6846,16 +6966,24 @@ const flagLine=l=>[l?.th,l?.rom,l?.en].filter(Boolean).join('\n');
 const flagScene=t=>[t.title,t.you,t.goal,t.check,flagLine(t.open),...[...t.hear||[],...t.say||[],...Object.values(t.own||{})].map(flagLine),...(t.turns||[]).flatMap(x=>[flagLine(x.line),flagLine(x.again)]),t.end].filter(Boolean).join('\n');
 const flagBtn=(what,text,label='Report this reply')=>`<button class="link flagit" data-act="ai-flag" data-what="${esc(what)}" data-text="${esc(String(text).slice(0,4000))}">${label}</button>`;
 const FLAGS=['The Thai is wrong or unnatural','It’s rude, upsetting or unsafe','Something else'];let fl=null;
-const flagText=()=>['YAK RIAN: REPORT ABOUT AN AI REPLY',fl.what,'',fl.text,'',`Reason: ${FLAGS[fl.why]??'not given'}`,...fl.note?[`Note: ${fl.note}`]:[],`Date: ${today()}`].join('\n');
+// The same page serves Something’s wrong in the Menu (fl.bug), for a fault or a line the AI didn’t write.
+const BUGS=['It broke or got stuck','The Thai or English looks wrong','Something else'], flagWhys=()=>fl.bug?BUGS:FLAGS, flagHead=()=>fl.bug?'Something’s wrong':'Report this reply';
+// A reply is reported over the top of the chat. A fault report is a page of the Menu, like the others.
+const flagShow=(title,html)=>fl.bug?sheet('wrong',title,html):gate('flag',title,html,flagShut), flagBody=()=>fl.bug?'#body':'#gbody';
+const flagText=()=>[fl.bug?'YAK RIAN: SOMETHING’S WRONG':'YAK RIAN: REPORT ABOUT AN AI REPLY',fl.what,'',fl.text,'',`Reason: ${flagWhys()[fl.why]??'not given'}`,...fl.note?[`Note: ${fl.note}`]:[],`Date: ${today()}`].join('\n');
 function flagOpen(b){fl={what:b.dataset.what,text:b.dataset.text,why:null,note:''};flagPaint()}
+// What you last tapped, so a fault can be followed. Held while the page is open and never saved. Only the names of buttons: nothing you typed.
+const TAPS=[];document.addEventListener('click',e=>{const d=e.target.closest?.('[data-act]')?.dataset;if(!d||/^(menu|wrong|close|flag)/.test(d.act))return;TAPS.push(d.act+(d.id?' '+d.id:''));if(TAPS.length>8)TAPS.shift()},true);
+const faults=()=>(self.ERRS||[]).map(e=>`${e.d} ${e.m}${e.at?` (${e.at})`:''}${e.v?`, version ${e.v}`:''}`);
+function wrongOpen(){fl={bug:1,what:`Version ${BUILT}`,text:[`Place: ${place}`,`Last taps: ${TAPS.join(', ')||'none'}`,`Screen: ${innerWidth} by ${innerHeight}`,`Device: ${/\(([^)]*)\)/.exec(navigator.userAgent)?.[1]||'unknown'}`,...faults().length?['Recent errors:',...faults()]:['Recent errors: none']].join('\n'),why:null,note:''};flagPaint()}
 function flagPaint(msg=''){const can=canReport();
- gate('flag','Report this reply',`<p class="kick">${esc(fl.what)}</p><blockquote class="flagq">${esc(fl.text)}</blockquote><h3>What’s wrong with it?</h3><div class="opts one">${FLAGS.map((t,i)=>`<button data-act="flag-why" data-i="${i}" aria-pressed="${fl.why===i}" class="${fl.why===i?'yes':''}">${t}</button>`).join('')}</div>
- <label class="ownask">Anything to add? You can leave this empty.<textarea id="flagnote" rows="2" maxlength="500" autocomplete="off">${esc(fl.note)}</textarea></label>
+ flagShow(flagHead(),`<p class="kick">${esc(fl.what)}</p>${fl.bug?'<p>These details go with your report.</p>':''}<blockquote class="flagq">${esc(fl.text).replace(/\n/g,'<br>')}</blockquote><h3>What’s wrong${fl.bug?'':' with it'}?</h3><div class="opts one">${flagWhys().map((t,i)=>`<button data-act="flag-why" data-i="${i}" aria-pressed="${fl.why===i}" class="${fl.why===i?'yes':''}">${t}</button>`).join('')}</div>
+ <label class="ownask">${fl.bug?'What were you doing, and what happened?':'Anything to add?'} You can leave this empty.<textarea id="flagnote" rows="2" maxlength="500" autocomplete="off">${esc(fl.note)}</textarea></label>
  ${can?`<p class="hint">What you see here is all that’s sent. It goes to ${esc(OWNER.name)}, who runs the app.</p>`:`<p class="note">${wd('Reports can’t be sent from this page. Copy it instead, and send it to the person who shared the game with you.',`Reports can’t be sent from the app yet. Copy it instead, and send it to ${esc(OWNER.contact)}.`)}</p>`}
- <p class="err" id="flagmsg" role="alert">${msg}</p>${can?'<button class="go" data-act="flag-send">Send the report</button>':''}<button class="${can?'soft wide':'go'}" data-act="flag-copy">Copy the report</button><textarea id="flagcopy" readonly rows="6" aria-label="The report" hidden></textarea><button class="soft wide" data-act="flag-shut">Close</button>`,flagShut)}
-const flagShut=()=>{fl=null;gateEnd()};
-async function flagSend(b){const me=fl;if(fl.why===null)return void($('#flagmsg').textContent='Choose what’s wrong with it first.');b.disabled=true;b.textContent='Sending…';const ok=await sendReport({what:fl.what,text:fl.text,reason:FLAGS[fl.why],note:fl.note,at:new Date().toISOString()});if(fl!==me)return void toast(ok?'Your report was sent.':'Your report wasn’t sent.');
- if(!ok)return flagPaint('That wasn’t sent. Try again, or copy it instead.');gate('flag','Thank you','<p class="lead" role="status">Your report was sent.</p><button class="go" data-act="flag-shut">Close</button>',flagShut)}
+ <p class="err" id="flagmsg" role="alert">${msg}</p>${can?'<button class="go" data-act="flag-send">Send the report</button>':''}<button class="${can?'soft wide':'go'}" data-act="flag-copy">Copy the report</button><textarea id="flagcopy" readonly rows="6" aria-label="The report" hidden></textarea><button class="soft wide" data-act="flag-shut">Close</button>`)}
+const flagShut=()=>{const bug=fl?.bug;fl=null;bug?closeSheet():gateEnd()};
+async function flagSend(b){const me=fl;if(fl.why===null)return void($('#flagmsg').textContent='Choose what’s wrong with it first.');b.disabled=true;b.textContent='Sending…';const ok=await sendReport({what:fl.what,text:fl.text,reason:flagWhys()[fl.why],note:fl.note,at:new Date().toISOString()});if(fl!==me)return void toast(ok?'Your report was sent.':'Your report wasn’t sent.');
+ if(!ok)return flagPaint('That wasn’t sent. Try again, or copy it instead.');flagShow('Thank you','<p class="lead" role="status">Your report was sent.</p><button class="go" data-act="flag-shut">Close</button>')}
 async function flagCopy(b){const t=flagText();try{await navigator.clipboard.writeText(t);b.textContent='Copied. It hasn’t been sent'}catch{const c=$('#flagcopy');c.value=t;c.hidden=false;c.focus();c.select();$('#flagmsg').textContent='Copying was blocked here. The report is selected below, so copy it yourself.'}}
 document.addEventListener('input',e=>{if(e.target.id==='flagnote'&&fl)fl.note=e.target.value.trim()});
 
@@ -6890,7 +7018,7 @@ async function creditsPage(){try{await more()}catch{}const L=self.MORE?.licences
 const FONTS=[['Mali','Cadson Demak'],['Charm','Cadson Demak'],['Kanit','Cadson Demak'],['Noto Sans Thai Looped','the Noto Project'],['Noto Serif Thai','the Noto Project']];
 Object.assign(EXTRA,{'gate-policy':gateRead,'gate-back':()=>gateBack?.(),'age-yes':()=>{try{localStorage.removeItem(AGEKEY)}catch{}setKeep('ok.age',{a:1});ageGate()},'age-young':ageSure,'age-back':()=>{gateIs='';ageGate()},'age-no':()=>{try{localStorage.setItem(AGEKEY,now())}catch{}ageNo()},
  'ai-yes':()=>aiEnd?.(AI_TERMS),'ai-no':()=>aiEnd?.(0),'ai-on':aiOn,'ai-off':aiOff,ai:aiPage,privacy:privacyPage,credits:creditsPage,wipe:()=>wipePage(),'wipe-now':wipeNow,'wipe-done':()=>location.reload(),
- 'ai-flag':flagOpen,'flag-why':b=>{fl.why=+b.dataset.i;const y=$('#gbody').scrollTop;flagPaint();$('#gbody').scrollTop=y;$(`#gbody [data-i="${fl.why}"]`).focus({preventScroll:true})},'flag-send':flagSend,'flag-copy':flagCopy,'flag-shut':flagShut});
+ 'ai-flag':flagOpen,wrong:wrongOpen,'flag-why':b=>{fl.why=+b.dataset.i;const b1=flagBody(),y=$(b1).scrollTop;flagPaint();$(b1).scrollTop=y;$(`${b1} [data-i="${fl.why}"]`).focus({preventScroll:true})},'flag-send':flagSend,'flag-copy':flagCopy,'flag-shut':flagShut});
 /* ---------- the privacy policy, as facts about what the code does ---------- */
 // The same words are shown in the game and written to a page of their own (tools/privacy.js), so there is only one copy to keep true.
 // Change it whenever something new is saved, sent or recorded, and docs/app-store/store-privacy-answers.md with it.
@@ -6898,12 +7026,12 @@ Object.assign(EXTRA,{'gate-policy':gateRead,'gate-back':()=>gateBack?.(),'age-ye
 const POLICY=(app,o)=>app?[
  ['The short version',['Your progress stays on your phone. There is no account and no sign-in.','Some parts of the app use AI. What you write in them is sent away, but only after you agree.','There are no adverts, and nothing counts or follows what you do.','You can delete everything on your phone from the Menu.']],
  ['Who runs this app',`Yak Rian is run by ${o.name}. For anything about your privacy, write to ${o.contact}. This policy starts on ${o.date}.`],
- ['What is kept on your phone',['Your progress: words and symbols you’ve met, when to review them, coins, stories, quests, your place in each storybook and the days you practised.','Your settings: your speaking and reading levels, whether you speak as a man or a woman does in Thai, the voice and its speed, and how the pictures look.','What you write: your own situations, your partner’s name in the family story if you give one, notes about your weekly mission, and questions you save for your tutor.','What comes out of your conversations: corrections, words you add, and notes for the report for your teacher. A conversation you haven’t finished is kept for a day.','The things you paint for your home.','Your answers about your age and about using AI.'],'None of this is sent to us. Your phone’s own backup, such as iCloud or Google, may include it. That is between you and Apple or Google.','A situation marked “Don’t save this one” is never stored. It’s gone when you close the app.'],
+ ['What is kept on your phone',['Your progress: words and symbols you’ve met, when to review them, coins, stories, quests, your place in each storybook, the days you practised and whether you’ve had the tour.','Your settings: your speaking and reading levels, whether you speak as a man or a woman does in Thai, the voice and its speed, the size of the writing, and how the pictures look.','What you write: your own situations, your partner’s name in the family story if you give one, notes about your weekly mission, and questions you save for your tutor.','What comes out of your conversations: corrections, words you add, and notes for the report for your teacher. A conversation you haven’t finished is kept for a day.','The things you paint for your home.','Your answers about your age and about using AI.','If something in the game breaks, a short note of the error.'],'None of this is sent to us. Your phone’s own backup, such as iCloud or Google, may include it. That is between you and Apple or Google.','A situation marked “Don’t save this one” is never stored. It’s gone when you close the app.'],
  ['What is sent to the AI','These parts of the app use AI: conversations with the characters, help and feedback on them, your own situations, suggestions in Tell it again, feedback on reading a story, the report for your teacher, the meaning of some words you tap, and a second look at some answers in Grammar Quests.','Before the first one, the app asks you to agree. If you choose Not now, nothing is sent. If you agree, this is sent when you use one of them:',['what you write in that activity, and the conversation so far','your speaking and reading levels, and whether you speak as a man or a woman does','words you know or are learning, and corrections you’ve had before','your partner’s name, in conversations in the family story, if you gave one','notes on your earlier conversations, when you ask for a report for your teacher'],'The app never asks for your own name, your email address, your phone number or where you are, and doesn’t send them. Please don’t write private details, such as card numbers or ID numbers.'],
  ['Where it goes',`It goes over the internet, encrypted, to our server at ${o.host}, in ${o.where}. Our server passes it to Anthropic, the company in the United States whose AI writes the reply. The reply comes back the same way. As with any request on the internet, our server also sees your internet address (IP address).`,'Nothing you write is sold, or shared with anybody for advertising.'],
- ['How long it is kept',[`On your phone: until you delete it, or delete the app.`,`On our server: ${o.keepServer}.`,`At Anthropic: ${o.keepAI}.`,`Reports you send about a reply: ${o.keepReports}.`]],
+ ['How long it is kept',[`On your phone: until you delete it, or delete the app.`,`On our server: ${o.keepServer}.`,`At Anthropic: ${o.keepAI}.`,`Reports you send: ${o.keepReports}.`]],
  ['Voices and the microphone','Thai is read aloud by your phone’s own voice. The app hands the Thai line to your phone. Some phones’ voices work over the internet, so Apple, Google or whoever makes the voice may receive that line.','If you let the app use the microphone, it is used in two places: to draw the tune of your voice, and to play back a line you’ve just said. Both happen on your phone. The sound isn’t saved and isn’t sent anywhere.','If you use the microphone on your phone’s keyboard, that belongs to your keyboard, and its maker’s policy applies.'],
- ['When you report a reply','“Report this reply” shows you what will be sent before you send it: the AI’s words, your reason and any note you add. Sometimes the AI’s words include something you wrote. If you copy the report instead, the app sends nothing.'],
+ ['When you report something','“Report this reply” shows you what will be sent before you send it: the AI’s words, your reason and any note you add. Sometimes the AI’s words include something you wrote.','“Something’s wrong”, in the Menu, does the same for a fault. It shows the version, where you were, the names of the last buttons you tapped, your screen size and kind of device, and any recent errors, with your reason and note.','If you copy a report instead, the app sends nothing.'],
  ['How to delete your data',['On your phone: open the Menu, then Delete my data. It removes your progress, what you wrote, your settings and any recordings. Deleting the app does the same.',`On our server: write to ${o.contact}. There is no account, so say roughly when you used the app, to help us find it.`,'To stop anything more being sent: open the Menu, then Use of AI, and turn it off.']],
  ['Your rights',`Depending on where you live, you may have the right to see, correct or delete what is held about you, or to object to how it’s used. You can take back your agreement to the AI at any time. Write to ${o.contact}. You can also complain to the data protection authority where you live.`],
  ['Age','This app is for people aged 18 or over. It asks before you start. If you think somebody younger has used it, write to us and we’ll delete what we can find.'],
@@ -6911,11 +7039,11 @@ const POLICY=(app,o)=>app?[
 ]:[
  ['The short version',['Your progress is kept in this browser, and with your Claude account if online saving works for you.','Some parts of the game use Claude, an AI made by Anthropic. What you write in them is sent, but only after you agree.','There are no adverts, and nothing counts or follows what you do.','You can delete it all from the Menu.']],
  ['Who runs this game','This version is a personal project, shared as a page on claude.ai. For anything about it, ask the person who sent you the link. Claude.ai itself is run by Anthropic, and its own privacy policy applies to your account.'],
- ['What is kept',['Your progress: words and symbols you’ve met, when to review them, coins, stories, quests, your place in each storybook and the days you practised.','Your settings: your speaking and reading levels, whether you speak as a man or a woman does in Thai, the voice and its speed, and how the pictures look.','What you write: your own situations, your partner’s name in the family story if you give one, notes about your weekly mission, and questions you save for your tutor.','What comes out of your conversations: corrections, words you add, and notes for the report for your teacher. A conversation you haven’t finished is kept for a day.','The things you paint for your home, and any recording you add of a friend reading.','Your answers about your age and about using AI.'],'It’s kept in this browser. If you’re signed in and online saving works, a copy is also kept with your account, so that you can carry on elsewhere. Unfinished conversations, notes about missions and recordings you add are never in that copy.','A situation marked “Don’t save this one” is never stored. It’s gone when you close the game.'],
+ ['What is kept',['Your progress: words and symbols you’ve met, when to review them, coins, stories, quests, your place in each storybook, the days you practised and whether you’ve had the tour.','Your settings: your speaking and reading levels, whether you speak as a man or a woman does in Thai, the voice and its speed, the size of the writing, and how the pictures look.','What you write: your own situations, your partner’s name in the family story if you give one, notes about your weekly mission, and questions you save for your tutor.','What comes out of your conversations: corrections, words you add, and notes for the report for your teacher. A conversation you haven’t finished is kept for a day.','The things you paint for your home, and any recording you add of a friend reading.','Your answers about your age and about using AI.','If something in the game breaks, a short note of the error.'],'It’s kept in this browser. If you’re signed in and online saving works, a copy is also kept with your account, so that you can carry on elsewhere. Unfinished conversations, notes about missions and recordings you add are never in that copy.','A situation marked “Don’t save this one” is never stored. It’s gone when you close the game.'],
  ['What is sent to Claude','These parts of the game use Claude: conversations with the characters, help and feedback on them, your own situations, suggestions in Tell it again, feedback on reading a story, the report for your teacher, the meaning of some words you tap, and a second look at some answers in Grammar Quests.','Before the first one, the game asks you to agree. If you choose Not now, nothing is sent. If you agree, this is sent when you use one of them:',['what you write or say in that activity, and the conversation so far','your speaking and reading levels, and whether you speak as a man or a woman does','words you know or are learning, and corrections you’ve had before','your partner’s name, in conversations in the family story, if you gave one','notes on your earlier conversations, when you ask for a report for your teacher'],'It goes to Anthropic through your own Claude account, and counts towards your use of it. How long Anthropic keeps it depends on your account and its settings. The game can’t see or change that. Please don’t write private details, such as card numbers or ID numbers.'],
  ['Voices and the microphone','Thai is read aloud by your device’s voice or by Claude’s voice. Claude’s voice receives the Thai line it has to say. Some devices’ voices work over the internet too, so their makers may receive the line.','When you speak to write an answer, or to check which words come through, the sound goes to Claude’s listening, after you’ve agreed to use the AI, or to the listening in your browser, which may send it to the browser’s maker. You can always type instead.','Seeing your tones and hearing yourself happen on your device. That sound isn’t saved and isn’t sent anywhere.','In Tales you can record yourself reading and save it as an MP3 file. The file is made on your device and goes only where you send it. The first time, the part that makes MP3 files is fetched from jsDelivr, a public code library.'],
  ['What friends can see','If you join a shared week, the number of days you practised is saved for everybody who can open this game. If you share a voice note, everybody who can open this game can hear it. It’s hidden after 14 days, and the recording is deleted the next time you open your voice notes. You can leave, or take a note down, at any time. Nothing else is shared with other players.'],
- ['When you report a reply','There is nowhere to send a report from this page. “Report this reply” lets you copy it, and the game sends nothing.'],
+ ['When you report something','There is nowhere to send a report from this page. “Report this reply” and “Something’s wrong” let you copy it, and the game sends nothing. A fault report holds the version, where you were, the names of the last buttons you tapped, your screen size and kind of device, any recent errors, and your note.'],
  ['How to delete your data',['Open the Menu, then Delete my data. It removes what is kept in this browser, the copy with your account, your place in a shared week and your voice note.','If you’ve played on another device, delete it there as well, or its copy will be saved again.','What was sent to Claude is deleted by Anthropic under its own rules, not from here.','To stop anything more being sent: open the Menu, then Use of AI, and turn it off.']],
  ['Age','This game is for people aged 18 or over. It asks before you start.'],
  ['Changes','If the game starts to send something new to Claude, it will ask you again first.']
@@ -7183,7 +7311,7 @@ function place(s,at){const vw=c.clientWidth,vh=c.clientHeight,key=[vw,vh,...at.f
  const k=Math.min(vw/W,vh/H),ox=(vw-W*k)/2,oy=(vh-H*k)/2;
  at.forEach((a,n)=>{const ws=layer.children[n].querySelectorAll('.w'),f=layer.children[n].querySelector('.f'),parts=tlParts(LINES(page)[n]);s.font=a.font;
   // the face is painted with its middle 80 to the left of the words and 40 below the top of their buttons, 112 across. A finger needs at least 44 on screen
-  if(f){const d=Math.max(44,112*k);f.hidden=a.a<=.5;Object.assign(f.style,{left:ox+(a.x-80)*k-d/2+'px',top:oy+(a.top+40)*k-d/2+'px',width:d+'px',height:d+'px'})}let before='',j=0;
+  if(f){const z=a.z||1,d=Math.max(44,112*k*z);f.hidden=a.a<=.5;Object.assign(f.style,{left:ox+(a.x-80*z)*k-d/2+'px',top:oy+(a.top+40*z)*k-d/2+'px',width:d+'px',height:d+'px'})}let before='',j=0;
   parts.forEach((p,m)=>{if(m%2){const b=ws[j++],x0=a.x+s.measureText(before).width;b.hidden=a.a<=.5;Object.assign(b.style,{left:ox+x0*k+'px',top:oy+a.top*k+'px',width:s.measureText(p).width*k+'px',height:a.h*k+'px'})}before+=p})})}
 const appear=(i,t)=>{const at=i===0?[1.8]:PAGES[i].at;return LINES(i).map((_,k)=>ease((t-(at[k]??at[at.length-1]))/.6))};
 function words(s,i,t){const al=appear(i,t),ls=LINES(i);s.textBaseline='alphabetic';
@@ -7191,9 +7319,11 @@ function words(s,i,t){const al=appear(i,t),ls=LINES(i);s.textBaseline='alphabeti
  s.font=`600 58px ${FONT}`;const shown=ls.map(tlShown),widest=Math.max(...shown.map(l=>s.measureText(l).width)),left=PAGES[i].textX||190;
  // whoever speaks has a face beside their first line, and their own colour. The narrator has neither. A page with faces sets all its words in from them
  const who=ls.map((l,k)=>tlWho(book,i,k)),named=who.map((w,k)=>w&&w!==who[k-1]),indent=who.some(Boolean)?136:0,tx=left+indent,ys=[];let y=above?235:200;ls.forEach((l,k)=>{if(k)y+=(above?named[k]?150:138:named[k]?named[k-1]?128:112:96)+(english?30:0);ys.push(y)});
- place(s,ys.map((y,k)=>({x:tx,top:y-60,h:84,a:al[k],font:`600 58px ${FONT}`})));
+ // the Text size setting makes the words and faces bigger, as far as 140%: past that they would cover the pictures
+ const z=Math.min(textSize,1.4);place(s,ys.map((y,k)=>({x:left+(tx-left)*z,top:140+(y-200)*z,h:84*z,z,a:al[k],font:`600 ${58*z}px ${FONT}`})));
+ s.save();s.translate(left,140);s.scale(z,z);s.translate(-left,-140);
  if(al[0])halo(s,left+(widest+indent)/2,(ys[0]+y)/2-(above?40:20),(widest+indent)/2+150,(y-ys[0])/2+(above?170:140),al[0]);
- ls.forEach((l,k)=>{s.globalAlpha=al[k];const y=ys[k]+(1-al[k])*14;if(named[k])face(s,who[k],left+56,y-20);s.fillStyle=who[k]?.[1]||INK;s.font=`600 58px ${FONT}`;s.fillText(shown[k],tx,y);if(above)thaiAbove(s,l,tx,y);if(english){s.font=`400 34px ${FONT}`;s.fillStyle='#5b473a';s.fillText(l[2],tx,y+46)}});s.globalAlpha=1}
+ ls.forEach((l,k)=>{s.globalAlpha=al[k];const y=ys[k]+(1-al[k])*14;if(named[k])face(s,who[k],left+56,y-20);s.fillStyle=who[k]?.[1]||INK;s.font=`600 58px ${FONT}`;s.fillText(shown[k],tx,y);if(above)thaiAbove(s,l,tx,y);if(english){s.font=`400 34px ${FONT}`;s.fillStyle='#5b473a';s.fillText(l[2],tx,y+46)}});s.restore();s.globalAlpha=1}
 // Each word's Thai over its romanised form. A word already shown in Thai needs none
 function thaiAbove(s,l,x0,y){const th=l[3].split(' ');let before='',j=0;
  tlParts(l).forEach((p,m)=>{if(m%2){const w=th[j++];if(!inThai(w)){const pic=thaiPic(w);s.font=`600 58px ${FONT}`;s.drawImage(pic,x0+s.measureText(before).width+(s.measureText(p).width-pic.width)/2,y-128)}}before+=p});s.font=`600 58px ${FONT}`}

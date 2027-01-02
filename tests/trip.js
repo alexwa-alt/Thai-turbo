@@ -1,5 +1,6 @@
 // Plays the road trip from the offer after the housewarming to the last night, with a stand-in for Claude. node trip.js [m]   (m = phone)
 // Until the painted pictures arrive, it plays a copy of the game in which older pictures stand in for the missing ones.
+const QUICK_TAPS=20; // the pause after each turn is off here (pages.js)
 const fs=require('fs'),os=require('os'),path=require('path'),G=path.resolve(__dirname,'../game'),phone=process.argv[2]==='m';
 const D=fs.mkdtempSync(path.join(os.tmpdir(),'trip-'));process.on('exit',()=>fs.rmSync(D,{recursive:true,force:true}));
 const has=f=>fs.existsSync(G+'/art/'+f+'.webp'),read=f=>fs.readFileSync(G+'/'+f,'utf8');
@@ -26,7 +27,7 @@ const solve=async p=>{for(let i=0;i<260;i++){const r=await p.evaluate(()=>{const
   if(c('#body [data-act=grade][data-r="3"]')||c('#body [data-act=pick][data-ok="1"]')||c('#body [data-act=fault-pick][data-ok="1"]'))return '';return 'stop'});if(r)return r;await p.waitForTimeout(12)}return 'went on for ever'};
 
 // A part of a lesson, to its end, saying yes to everything and choosing the right answers
-const {right}=require('./hands.js'),lesson=async g=>{if(await g.p.locator('#body [data-act=loop-go]').count())await g.act('loop-go');for(let i=0;i<120&&await g.ev(()=>screen==='loop');i++){await g.p.waitForTimeout(310);if(await g.ev(()=>loopNow().k==='hand'&&lp.at==='ask')){await right(g);continue}
+const {right}=require('./hands.js'),lesson=async g=>{if(await g.p.locator('#body [data-act=loop-go]').count())await g.act('loop-go');for(let i=0;i<120&&await g.ev(()=>screen==='loop');i++){await g.p.waitForTimeout(QUICK_TAPS);if(await g.ev(()=>loopNow().k==='hand'&&lp.at==='ask')){await right(g);continue}
   const r=await g.ev(()=>{const B=(a,x='')=>{const b=[...document.querySelectorAll(`#sheet [data-act="${a}"]${x}`)].find(b=>!b.disabled);b?.dispatchEvent(new MouseEvent('click',{bubbles:true}));return b},b=loopNow();return !!(B('loop-next')||B('loop-said')||B('loop-do')||B('loop-open')||B('loop-had','[data-v="1"]')||B('loop-pick','[data-ok="1"]')||b.tap&&B('loop-tap',`[data-id="${b.tap}"]`))});if(!r)return 'stuck at '+await g.ev(()=>loopNow().k)}return await g.ev(()=>screen==='loop')?'went on for ever':''};
 
 run(async({open,ok})=>{const eps=17,party={e:eps,s:-1,n:0,alt:null,k:[],t:5};

@@ -1,10 +1,21 @@
 /* the scenes after the first conversation (src/59b-first-scenes.js) */
 .fs{display:grid;gap:12px}.fs>*{margin-top:0;margin-bottom:0}
 .fs-pic{display:block;width:100%;max-width:360px;height:auto;margin:0 auto}
-.fs-street{position:relative;overflow:hidden;border-radius:14px;border:3px solid #d9a336}.fs-street img{display:block;width:100%;height:160px;object-fit:cover;object-position:50% 85%}
-#body .fs-street .fs-tuk{position:absolute;bottom:0;left:0;width:150px;height:125px;object-fit:contain;animation:fs-drive 2.6s linear infinite}
-.fs-brm{position:absolute;top:10px;right:14px;font:700 26px/1 Charm,Mali,serif;color:#fff8ea;text-shadow:0 2px 6px #000;animation:fs-shake .18s linear infinite}
-.fs-noisy img{animation:fs-shake .3s linear infinite}
+/* the whole painting is shown, so that what is laid over it stays where it was put */
+.fs-street{position:relative;overflow:hidden;border-radius:14px;border:3px solid #d9a336;aspect-ratio:400/224}
+#body .fs-street>.fs-bg{display:block;width:100%;height:100%;object-fit:cover}
+/* out on the street: the tuk-tuk is on the far side of the road, the driver close to us */
+#body .fs-street>.fs-tuk{position:absolute;bottom:13%;left:0;width:auto;height:36%;animation:fs-drive 2.6s linear infinite}
+#body .fs-street>.fs-man{position:absolute;bottom:0;right:7%;width:auto;height:68%;animation:none}
+/* indoors: the tuk-tuk stays behind the window bars */
+.fs-win{position:absolute;overflow:hidden;box-sizing:border-box;border:2px solid #7a4a28;border-radius:3px;background-size:473.4% auto;background-position:87.8% 21.5%}
+.fs-win::before,.fs-win::after{content:'';position:absolute;z-index:1;background:#7a4a28}.fs-win::before{left:calc(50% - 1px);top:0;bottom:0;width:2px}.fs-win::after{top:calc(50% - 1px);left:0;right:0;height:2px}
+#body .fs-win .fs-tuk{position:absolute;bottom:0;left:0;width:auto;height:96%;animation:fs-pass 2.6s linear infinite}
+/* children run up to the counter, then jump about in front of it */
+.fs-kid{position:absolute;bottom:8%;left:calc(24% + var(--k) * 10%);height:19%;animation:fs-run .9s ease-out backwards;animation-delay:calc((2 - var(--k)) * .15s)}
+#body .fs-kid img{display:block;width:auto;height:100%;animation:fs-hop .34s ease-in-out infinite alternate;animation-delay:calc(var(--k) * -.12s)}
+.fs-brm{position:absolute;top:10px;left:14px;font:700 26px/1 Charm,Mali,serif;color:#fff8ea;text-shadow:0 2px 6px #000;animation:fs-shake .18s linear infinite}
+.fs-noisy .fs-bg{animation:fs-shake .3s linear infinite}
 .fs .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .fs-smudge{filter:blur(7px);user-select:none;font-weight:700;font-size:20px}.fs-smudge.fs-1{filter:blur(2.5px)}
 .fs-built{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.fs-built b{min-width:72px;min-height:44px;padding:8px 14px;border:2px dashed #b5302a;border-radius:10px;font-size:20px;text-align:center}.fs-built b.on{border-style:solid;background:#e7f4dc;color:#1f5a2e}
@@ -13,8 +24,11 @@
 .fs-drop{animation:fs-drop .5s ease-out var(--d,0s) backwards}
 .fs-come,.fs-trot{animation:fs-in 1.4s ease-out backwards}
 .fs-wag{animation:fs-shake .25s linear infinite}
-@keyframes fs-drive{from{transform:translateX(-170px)}to{transform:translateX(620px)}}
+@keyframes fs-drive{from{left:-30%}to{left:105%}}
+@keyframes fs-pass{from{transform:translateX(-100%)}to{transform:translateX(125%)}}
+@keyframes fs-run{from{translate:-420px 0}}
+@keyframes fs-hop{to{translate:0 -9%}}
 @keyframes fs-shake{0%,100%{translate:0 0}25%{translate:1px -1px}75%{translate:-1px 1px}}
 @keyframes fs-drop{from{opacity:0;translate:0 -50px}}
 @keyframes fs-in{from{translate:170px 0}}
-@media (prefers-reduced-motion:reduce){.fs *{animation:none!important}.fs-tuk{transform:translateX(30px)}}
+@media (prefers-reduced-motion:reduce){.fs *{animation:none!important}#body .fs-street>.fs-tuk{left:28%}#body .fs-win .fs-tuk{transform:translateX(8%)}}
