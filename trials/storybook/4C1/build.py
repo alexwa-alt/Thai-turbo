@@ -34,6 +34,8 @@ for n in ('title-th-ink','title-th-time','title-ink','title-time'):   # both cov
 # page 13's boat, lifted out of its painting (lift_boat.py)
 add('p12-empty',1500)
 im=Image.open(os.path.join(A,'p12-boat.webp'));im=im.resize((round(im.width*1500/3061),round(im.height*1500/3061)),Image.LANCZOS);b=io.BytesIO();im.save(b,'WEBP',quality=90,method=6);ART['p12-boat']='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
+# the empty sweet wrapper, made from the painted sweet (make_wrapper.py)
+ART['wrapper']='data:image/webp;base64,'+base64.b64encode(open(os.path.join(A,'wrapper.webp'),'rb').read()).decode()
 # paper objects for the speech boxes, cover and last page: cut from sheets laid out in a grid
 def cells(sheet,names,cols,rows,width):
     p=os.path.join(A,sheet+'.webp')

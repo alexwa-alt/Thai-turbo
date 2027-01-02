@@ -297,7 +297,7 @@ function page3(T){
  X.restore();
  /* after the ink settles, one red scrap of sweet paper drifts down on to the rail */
  if(T>11.4){const k=span(T,11.4,14),x=lerp(985,835,k)+Math.sin(T*3)*34*(1-k),y=lerp(-30,412,k),tw=Math.sin(T*5)*(1-k)*1.4+.15;
-  X.save();X.translate(x,y);X.rotate(tw);X.scale(1.35,1.35);X.scale(1,.55+.45*Math.abs(Math.cos(T*4*(1-k))));X.fillStyle='#c8382a';X.beginPath();X.moveTo(-20,-9);X.lineTo(-7,-5);X.lineTo(8,-7);X.lineTo(21,-11);X.lineTo(16,1);X.lineTo(22,10);X.lineTo(6,6);X.lineTo(-9,8);X.lineTo(-22,11);X.lineTo(-16,0);X.closePath();X.fill();X.restore()}}
+  scrap(x,y,tw,.55+.45*Math.abs(Math.cos(T*4*(1-k))),1.35,T,1-.7*k,0)}}
 /* ---- pages 4 to 18: one painting each, a slow camera, small effects; edits of the same painting give blinks and changes ---- */
 /* cam [z0,x0,y0,z1,x1,y1,seconds]; glow [x,y,r,'r,g,b',strength]; glint [x,y,w,h,n]; motes [x,y,w,h,n]; blink {rect,at}; swap [edit,from] */
 const FX=/*FX*/{};
@@ -338,9 +338,11 @@ function wash(T,img,fy){const k=span(T,2.2,3.5)-span(T,5.3,6.3);if(k<=0||!img)re
  g.globalCompositeOperation='destination-out';
  for(const [x,y,rx,ry] of[[752,318,205,300],[880,355,125,95]]){g.save();g.translate(x,y);g.scale(rx/100,ry/100);const m=g.createRadialGradient(0,0,58,0,0,108);m.addColorStop(0,'#000');m.addColorStop(1,'#0000');g.fillStyle=m;g.fillRect(-110,-110,220,220);g.restore()}
  X.drawImage(held11,0,0)}
-function scrap(x,y,tw,flip,s){X.save();X.translate(x,y);X.rotate(tw);X.scale(s,s*flip);X.shadowColor='rgba(40,10,10,.35)';X.shadowBlur=8;X.shadowOffsetY=5;X.fillStyle='#c8382a';X.beginPath();
- X.moveTo(-20,-9);X.lineTo(-7,-5);X.lineTo(8,-7);X.lineTo(20,-10);X.lineTo(16,0);X.lineTo(21,9);X.lineTo(7,6);X.lineTo(-8,8);X.lineTo(-21,10);X.lineTo(-15,0);X.closePath();X.fill();
- X.shadowColor='transparent';X.fillStyle='rgba(255,190,170,.55)';X.fillRect(-9,-3,17,2.5);X.restore()}
+/* the empty wrapper (make_wrapper.py): drawn in thin upright strips, so it can flutter in the air and sag where it rests */
+const bent=make(680,340);
+function scrap(x,y,tw,flip,s,T=0,flutter=0,sag=0){const img=I.wrapper;if(!img)return;const g=bent.getContext('2d'),N=34,sw=img.width/N;g.clearRect(0,0,680,340);
+ for(let i=0;i<N;i++){const u=(i+.5)/N*2-1,dy=sag*u*u*62+flutter*Math.sin(u*3.1-T*6)*26*Math.abs(u);g.drawImage(img,i*sw,0,Math.min(sw+1,img.width-i*sw),img.height,i*sw,51-sag*22+dy,sw+1,img.height)}
+ X.save();X.translate(x,y);X.rotate(tw);X.scale(s,s*flip);X.shadowColor='rgba(40,10,10,.32)';X.shadowBlur=8;X.shadowOffsetY=5;X.drawImage(bent,-31,-15.5,62,31);X.restore()}
 function dust(T){const r=rnd(211);for(let i=0;i<46;i++){const x=r()*W+Math.sin(T*.9+i)*16,y=(r()*H+T*(16+r()*28))%H,s=1+r()*1.6;glow(x,y,s*2.8,'255,236,196',.35);X.fillStyle='rgba(255,250,232,.6)';X.beginPath();X.arc(x,y,s*.6,0,7);X.fill()}}
 function scenePage(T){const real=T,stop=PAGES[p].pic==='p11-tin';let hold=0;
  if(stop){hold=span(real,2.2,3.2)-span(real,5.3,6.3);if(!calm)T=real<2.2?real:real<5.4?2.2:real-3.2}
@@ -354,7 +356,7 @@ function scenePage(T){const real=T,stop=PAGES[p].pic==='p11-tin';let hold=0;
   X.drawImage(inkScene,0,0)}
  else painting(X,key,T);
  if(stop)wash(real,I[key],f.fy??.5);
- if(key==='p7-pier'){scrap(984,370,-.35+Math.sin(T*2.2)*.09,.85+.15*Math.cos(T*1.7),1.35);glow(986,372,48,'255,190,150',(.18+.14*Math.sin(T*3))*span(T,11.5,12.5))}
+ if(key==='p7-pier'){scrap(984,370,-.35+Math.sin(T*2.2)*.09,.9+.1*Math.cos(T*1.7),1.35,T,.25,.8);glow(986,372,48,'255,190,150',(.18+.14*Math.sin(T*3))*span(T,11.5,12.5))}
  effects(key,T);
  /* another look blooms over the page: the past coming back, or colour reaching the ink */
  if(f.bloom){const [other,at,x,y]=f.bloom,b=span(T,at,at+(key==='e-p18-then'?4:3.5));const gone=f.back?span(T,f.back,f.back+1.5):0;if(b>0&&gone<1&&I[other]){X.save();X.globalAlpha=1-gone;if(b<1){X.beginPath();const R=b*b*1500;for(let a=0;a<6.3;a+=.15){const q=R*(1+Math.sin(a*5)*.13+Math.sin(a*11+2)*.06);X.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}X.clip()}cover(X,I[other]);X.restore()}}
@@ -365,7 +367,7 @@ function scenePage(T){const real=T,stop=PAGES[p].pic==='p11-tin';let hold=0;
  if(key==='e1-dusk')evening(T,span(T,1,9)*.95);
  if(stop){if(hold>0){const g=X.createRadialGradient(730,250,230,730,300,860);g.addColorStop(0,'rgba(20,14,30,0)');g.addColorStop(1,`rgba(20,14,30,${hold*.4})`);X.fillStyle=g;X.fillRect(0,0,W,H)}
   dust(real<2.2?real:real<5.4?2.2+(real-2.2)*.15:real-2.72);
-  if(real>2.4&&real<9){const k=(real-2.4)/6.4;scrap(lerp(560,640,k)+Math.sin(real*1.5)*38,lerp(-40,640,k),Math.sin(real*1.15)*.9,.35+.65*Math.abs(Math.cos(real*1.25)),2.3)}}}
+  if(real>2.4&&real<9){const k=(real-2.4)/6.4;scrap(lerp(560,640,k)+Math.sin(real*1.5)*38,lerp(-40,640,k),Math.sin(real*1.15)*.9,.35+.65*Math.abs(Math.cos(real*1.25)),2.3,real,.9,0)}}}
 const both=make(W,H);
 /* page 18: warmth runs out from the sweet, then the young and the old are there together for one breath */
 function warmth(T,f){const [other,at,x,y]=f.bloom,b=span(T,at,at+4),R=b*b*1500;
@@ -453,8 +455,8 @@ function coverPage(){const t=opening?(performance.now()-opening)/1000:0,T=perfor
 async function toCover(){endReset();ready=false;closed=true;opening=0;clearBox();$('sweets').hidden=true;await load(0);const g=first.getContext('2d'),was=p;p=0;page1(0);g.drawImage(X.canvas,0,0);introAt=performance.now();ready=true;$('b-warm').hidden=false}
 function openSeal(){if(!ready||opening)return;if(introOn()){introAt=-1e9;return}$('b-warm').hidden=true;if(calm){closed=false;go(0)}else opening=performance.now()}
 /* only the pictures near the reader are unpacked, to spare the phone's memory */
-const PICS=[['river','deck','sit','collector'],['river','deck','kneel','open','shut'],['read','blink','memory']];
-function need(n){const P=PAGES[n];if(!P)return[];if(P.basket)return ['basket','sweet','p4-sweet'];if(!P.pic)return PICS[n];const f=FX[P.pic]||{};return [P.pic,f.swap&&f.swap[0],f.blink&&f.blink[0],f.bloom&&f.bloom[0],f.tear&&f.tear[0],...(f.lift||[])].filter(Boolean)}
+const PICS=[['river','deck','sit','collector'],['river','deck','kneel','open','shut'],['read','blink','memory','wrapper']];
+function need(n){const P=PAGES[n];if(!P)return[];if(P.basket)return ['basket','sweet','p4-sweet'];if(!P.pic)return PICS[n];const f=FX[P.pic]||{};return [P.pic,(P.pic==='p7-pier'||P.pic==='p11-tin')&&'wrapper',f.swap&&f.swap[0],f.blink&&f.blink[0],f.bloom&&f.bloom[0],f.tear&&f.tear[0],...(f.lift||[])].filter(Boolean)}
 function load(n){const want=new Set([...need(n-1),...need(n),...need(n+1)]);if(n<2){want.add('env-shut');want.add('env-open');want.add(FXSET.title+'-ink');want.add(FXSET.title+'-time')}for(const k in I)if(!want.has(k))delete I[k];
  return Promise.all([...want].filter(k=>!I[k]&&SRC[k]).map(k=>{const i=new Image();i.src=SRC[k];return i.decode().then(()=>{I[k]=i})}))}
 /* turning the page: a wash of the next painting spreads over the last one */
