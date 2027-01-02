@@ -63,6 +63,8 @@ def cells(sheet,names,cols,rows,width):
 cells('boxes',['bx-letter','bx-ticket','bx-note','bx-bag','bx-left','bx-right'],3,2,760)
 cells('props',['env-shut','env-open','basket','sweet'],2,2,900)
 ART['basket']=BASKET
+# ...and its sweets, cut from page 14's painting (make_sweet.py)
+ART['sweet']='data:image/webp;base64,'+base64.b64encode(open(os.path.join(A,'sweet-paint.webp'),'rb').read()).decode()
 add('e1-dusk',1600)
 fonts=''
 for fam,wt,f in [('Mali',400,'mali-400'),('Mali',700,'mali-700'),('Charm',700,'charm-700')]:

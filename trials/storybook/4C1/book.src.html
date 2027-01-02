@@ -75,7 +75,7 @@ button{font:inherit;font-size:13px;border:0;border-radius:14px;padding:5px 11px;
 @keyframes driftr{0%{transform:translate(70%,10%) rotate(7deg);opacity:0}60%{transform:translate(-2%,-7%) rotate(-2deg);opacity:1}100%{transform:none}}
 @keyframes sink{to{transform:translateY(45%) rotate(4deg);opacity:0}}
 @keyframes unwrap{from{transform:scale(.2) rotate(-200deg);opacity:0}}
-#sweets button{position:absolute;width:9%;aspect-ratio:1.9;padding:0;background:center/contain no-repeat;filter:drop-shadow(0 .2em .2em #0006);translate:-50% -50%}
+#sweets button{position:absolute;width:9%;aspect-ratio:1.9;padding:0;background:center/contain no-repeat;filter:drop-shadow(0 .12em .1em #5a3a2240);translate:-50% -50%}
 #sweets button.open{filter:drop-shadow(0 0 .6em #ffd98a) saturate(.35) brightness(1.15)}
 #sweets{position:absolute;inset:0;pointer-events:none}
 #sweets .tag{position:absolute;translate:-50% -50%;width:23%;box-sizing:border-box;padding:.2em .4em;text-align:center;line-height:1.15;background:rgba(251,247,236,.96);color:#3c2e25;border:2px solid #c8382a;border-radius:.9em .4em 1em .5em;box-shadow:0 3px 10px #0004;font-family:Mali,system-ui,sans-serif}
@@ -381,7 +381,7 @@ function warmth(T,f){const [other,at,x,y]=f.bloom,b=span(T,at,at+4),R=b*b*1500;
   X.globalAlpha=a*.6;X.drawImage(both,0,0);X.globalAlpha=1;glow(x,y-110,430,'255,226,170',a*.3)}}
 /* last page: the story's words, wrapped like his sweets */
 function basketPage(T){X.drawImage(paper,0,0);glow(700,380,640,'255,214,150',.35);
- if(I.basket){const h=450,w=I.basket.width*h/I.basket.height;X.save();X.shadowColor='#0005';X.shadowBlur=26;X.shadowOffsetY=14;X.drawImage(I.basket,700-w/2,362-h/2,w,h);X.restore()}
+ if(I.basket){const h=450,w=I.basket.width*h/I.basket.height;X.save();X.shadowColor='rgba(110,80,50,.22)';X.shadowBlur=18;X.shadowOffsetY=8;X.drawImage(I.basket,700-w/2,362-h/2,w,h);X.restore()}
  X.fillStyle='#a2452f';X.textAlign='center';X.font='700 34px Mali,system-ui';X.fillText('จบแล้ว · Jòb láew · The End',600,58);X.fillStyle='#5b473a';X.font='400 24px Mali,system-ui';X.fillText('Tap a sweet to unwrap a word from the story',600,96)}
 /* the ending nobody is told about. Once every sweet has been unwrapped the page is left alone to be read, then the
    colour drains, the words, sweets and basket fade to bare paper, and the two of them surface in ink, side by side.
@@ -515,7 +515,10 @@ function show(i){li=i;shut();tears(i);const [,who,rom,th,en]=PAGES[p].lines[i];b
 function frame(){let T=window.still??now();HOLD=Infinity;if(!ready){requestAnimationFrame(frame);return}X.clearRect(0,0,W,H);if(closed){const title=!opening&&introOn();$('b-warm').style.visibility=title?'hidden':'';if(title)introPage();else coverPage();requestAnimationFrame(frame);return}
  const L=PAGES[p].lines,wait=window.still===undefined&&rel<L.length-1;
  if(wait&&!calm){HOLD=from(rel+1)-.01;if(p===2&&rel===0)T=Math.min(T,HOLD)}
- DRAW[p](T);ending();
+ DRAW[p](T);
+ /* the sweets are page furniture over the canvas: keep them back until the wash has brought their page in */
+ if(PAGES[p].basket&&!endAt){const a=calm?1:cl((T-.9)/.4),el=$('sweets');el.style.opacity=a;el.style.visibility=a>0?'':'hidden'}
+ ending();
  /* the same wash, gently, where the next painting is the same moment (the collector sitting down): a slow dissolve
     that opens a little sooner inside soft-edged blooms */
  if(soft&&!calm&&T<1.6){const k=ease(T/1.6),G=(1-k)*.6,a=1-Math.pow(k/(1-G),.2),r=rnd(p+3),B=[[200,150],[700,120],[1200,170],[420,470],[980,450],[700,320],[60,520],[1340,500]].map(([x,y])=>[x,y,260+r()*200]);
