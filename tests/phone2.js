@@ -1,3 +1,4 @@
+const QUICK_TAPS=20; // the pause after each turn is off here (pages.js)
 const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
 const D=__dirname+'/../game',OUT=__dirname;const ty={html:'text/html',js:'text/javascript',css:'text/css',webp:'image/webp'};
 const {right}=require('./hands.js');
@@ -31,7 +32,7 @@ const mock=()=>{const store=JSON.parse(sessionStorage.getItem('DB')||'null');win
    if(q('#sheet h2').textContent==='Trace it')return c('[data-act=spot]')&&'x';
    if(c('[data-act=pick][data-ok="1"]')||c('[data-act=spot-pick][data-ok="1"]'))return 'x';
    if(c('[data-act=reveal-say]'))return 'x';if(c('[data-act=grade][data-r="3"]'))return 'x';return 'stop:'+q('#sheet h2').textContent});
-   if(w==='hand'){const ev=(f,...a)=>p.evaluate(([f,a])=>__ev('('+f+')')(...a),[String(f),a]);await p.waitForTimeout(310);await right({p,ev,phone:true});continue}
+   if(w==='hand'){const ev=(f,...a)=>p.evaluate(([f,a])=>__ev('('+f+')')(...a),[String(f),a]);await p.waitForTimeout(QUICK_TAPS);await right({p,ev,phone:true});continue}
    if(w!=='x'&&w!=='wait')return w;await p.waitForTimeout(await p.locator('#body .lp').count()?310:12)}return 'LOOP'};
  const rwx=p=>p.evaluate(()=>{window.RWX=[NOTES_WORDS,NEW_WORDS,...Object.values(PLACE_WORDS),READ_WORDS].join('\n').split('\n').filter(Boolean).map(r=>{const c=r.split('|');return {id:c[0],th:c[1].replace(/[/*]/g,'')}})});
 

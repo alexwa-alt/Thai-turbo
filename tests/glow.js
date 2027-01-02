@@ -31,4 +31,4 @@ L.run(async({open,ok})=>{
   ok('stars are scattered, not in rows, and none touch',r.n===64&&r.least>56&&r.most<8&&r.old>20,JSON.stringify(r))}
  const s=await open({state:L.seed({set:{sp:4,lvl:'good',me:'m'}})});await s.p.waitForTimeout(1500);ok('reduce motion on the device: none of it',await s.ev(()=>!document.querySelector('.glow')));
  const w=await open({state:L.seed({set:{sp:4,lvl:'good',me:'m',still:false}})});await go(w,null);await w.p.waitForTimeout(1800);ok('imitated graphics only: left out',await w.ev(()=>!document.querySelector('.glow')&&document.querySelectorAll('.hero .live .full').length>1)); // glowAnyway is not set here
-});
+},{one:true});
