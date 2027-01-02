@@ -288,15 +288,25 @@ let closed=true,opening=0;
 const first=make(W,H);
 function coverPage(){const t=opening?(performance.now()-opening)/1000:0,T=performance.now()/1000;
  const g=X.createRadialGradient(700,270,40,700,300,900);g.addColorStop(0,'#6a4a52');g.addColorStop(.55,'#2c2030');g.addColorStop(1,'#120d1a');X.fillStyle=g;X.fillRect(0,0,W,H);
- const open=span(t,.5,.6),rise=span(t,.7,1.4),unf=span(t,1.6,2.5),full=span(t,2.5,3.1),img=open>.5?I['env-open']:I['env-shut'];
- const env=(w,y)=>{if(img){const h=img.height*w/img.width;X.drawImage(img,700-w/2,y-h,w,h)}};
- X.globalAlpha=1-span(t,1.5,2.1);env(520,480+(calm?0:Math.sin(T*1.4)*4));X.globalAlpha=1;
- if(!opening){glow(700,372,90+18*Math.sin(T*2.6),'255,190,110',.5);X.textAlign='center';X.fillStyle='#fbf7ec';X.font='700 52px Charm,Mali,serif';X.fillText('Love letters on the ferry',700,82);X.font='400 25px Mali,system-ui';X.fillStyle='#e9d9c4';X.fillText('Tap to break the seal',700,550)}
- else{glow(700,360,60+span(t,0,.7)*420,'255,206,130',.6*(1-span(t,.4,1.4)));
-  if(rise>0){const sc=lerp(lerp(.3,.62,rise),1,full);X.save();X.translate(700,lerp(380,270,rise));X.translate(0,lerp(0,30,full));X.scale(sc,sc);X.translate(-700,-300);
-   const a=1-span(t,1.9,2.4),b=1-unf;
-   X.drawImage(unf>.35?first:paper,0,200,W,200,0,200,W,200);third(first,0,200,-1,calm?0:b);third(first,400,400,1,calm?0:a);X.restore()}
-  if(t>3.15){opening=0;closed=false;go(0)}}}
+ const open=t>.5,drop=span(t,.5,.9),slide=span(t,.9,1.9),near=span(t,2,2.7),unf=span(t,2.7,3.6),full=span(t,3.6,4.1),img=open?I['env-open']:I['env-shut'];
+ /* the envelope: 480 wide, lowered as it opens to leave room for the letter to rise */
+ const EW=480,eh=img?img.height*EW/img.width:0,bot=lerp(500,570,drop)+(calm||opening?0:Math.sin(T*1.4)*4)+near*90,
+  lip=open?bot-eh*.656:bot-eh,fade=1-span(t,2.1,2.7),env=()=>{if(img)X.drawImage(img,700-EW/2,bot-eh,EW,eh)};
+ X.globalAlpha=fade;env();X.globalAlpha=1;
+ if(!opening){glow(700,bot-eh*.48,90+18*Math.sin(T*2.6),'255,190,110',.5);X.textAlign='center';X.fillStyle='#fbf7ec';X.font='700 52px Charm,Mali,serif';X.fillText('Love letters on the ferry',700,82);X.font='400 25px Mali,system-ui';X.fillStyle='#e9d9c4';X.fillText('Tap to break the seal',700,550);return}
+ glow(700,360,60+span(t,0,.7)*420,'255,206,130',.6*(1-span(t,.4,1.4)));
+ if(open){
+  /* folded, it is narrower than the envelope; it rises out, comes forward, then opens */
+  const cy=lerp(lerp(lip+105,lip-73,slide),300,near),w=lerp(lerp(400,868,near),W,full),h=lerp(lerp(130,124,near),200,full);
+  X.save();X.translate(700,cy);X.scale(w/W,h/200);X.translate(-700,-300);
+  X.save();X.shadowColor='rgba(0,0,0,.45)';X.shadowBlur=18+22*near*(1-full);X.shadowOffsetY=6+14*near*(1-full);X.fillStyle='#f2e6c8';X.fillRect(0,200,W,200);X.restore();
+  X.drawImage(unf>.35?first:paper,0,200,W,200,0,200,W,200);third(first,0,200,-1,1-span(unf,0,.65));third(first,400,400,1,1-span(unf,.35,1));
+  /* the edges of the folded layers */
+  if(unf<=0){X.strokeStyle='rgba(140,108,66,.45)';X.lineWidth=2*200/h;for(const y of[205,384,392]){X.beginPath();X.moveTo(6,y);X.lineTo(W-6,y+2);X.stroke()}}
+  X.restore();
+  /* the front of the envelope stays in front until the letter is clear of it */
+  if(near<=0&&img){X.save();X.beginPath();X.moveTo(700-EW/2-2,lip+4);X.lineTo(700,lip+eh*.27);X.lineTo(700+EW/2+2,lip+4);X.lineTo(700+EW/2+2,bot+2);X.lineTo(700-EW/2-2,bot+2);X.closePath();X.clip();env();X.restore()}}
+ if(t>4.15){opening=0;closed=false;go(0)}}
 async function toCover(){ready=false;closed=true;opening=0;clearBox();$('sweets').hidden=true;await load(0);const g=first.getContext('2d'),was=p;p=0;page1(0);g.drawImage(X.canvas,0,0);ready=true}
 function openSeal(){if(!ready||opening)return;if(calm){closed=false;go(0)}else opening=performance.now()}
 /* only the pictures near the reader are unpacked, to spare the phone's memory */
