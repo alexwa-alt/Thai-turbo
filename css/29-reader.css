@@ -7,3 +7,4 @@
 .rwords button.rw{display:inline;min-height:0;padding:3px 2px;margin:0 -2px;border:0;border-image:none;border-radius:7px;background:none;color:inherit;font:inherit;text-decoration:underline dotted 2px color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:5px}.rwords button.rw[aria-expanded=true]{background:var(--pink);color:var(--onpink);text-decoration:none}
 .rlines li:not(.said) .gl{background:var(--tint)}.ren .link{padding:4px 0;min-height:40px;font-size:15px}.ren p{margin:4px 0 2px}
 .newin{margin-bottom:6px}.newin button:not(.spk){font-size:14px;padding:6px 10px;max-width:112px;line-height:1.25}
+@media (pointer:coarse){.rwords{line-height:48px}.rwords button.rw{position:relative;line-height:1.8}.rwords button.rw::after{content:'';position:absolute;left:0;right:0;top:50%;height:48px;min-height:100%;transform:translateY(-50%)}}
