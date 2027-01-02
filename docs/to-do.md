@@ -203,7 +203,6 @@ Suggested in a chat about the phone app, and not agreed unless it says so.
 - `Medium` **Faces that react:** 23 people have them. Everyone else keeps one expression.
 - `Medium` **The sun in outdoor places:** on a phone it slides sideways with the picture in places like the farm and market, because it’s painted in. Fixing it means repainting those pictures.
 - `Low` **English in the pictures:** a few signs still have English on them, such as “Tickets” at the BTS station.
-- `Low` **The clickable grammar checklist:** a private page with the same topics was made before the file. It isn’t linked to the file, so its marks are already slightly out of date. Either retire it or update it from the file. The file is the master.
 - `Low` **One test that stalls on GitHub** (suggested, not agreed): `node areas.js rest` has timed out while loading a page on GitHub’s machines, which turns a good run red. It passes on its own elsewhere. Finding the cause would save the reruns.
 - `Low` **Slow tests** (suggested, not agreed): many tests pause for fixed lengths of time, which is most of the time in the slowest ones. Replacing those pauses with waiting for the thing itself would speed up every run. It has to be done test by test: shortening them all at once broke 9 of the 79 tried.
 
