@@ -113,7 +113,7 @@ function speakAs(){const k=S.set.me==='f'?'f':'m';if(k===spoken)return;spoken=k;
 // Leave it false here. `./build.sh app` makes a copy of the game with it on, in build/app/. Everything that differs asks APP_VERSION, or uses wd() below for words.
 const APP_VERSION=false;
 // The version shown in the Menu and sent with a fault report: the date, and a short code for what's in the game. build.sh fills it in.
-const BUILT='2027-01-02 · 0099';self.BUILT=BUILT;
+const BUILT='2027-01-02 · e68d';self.BUILT=BUILT;
 const wd=(page,app)=>APP_VERSION?app:page; // words that differ: on claude.ai, then in the app
 document.documentElement.toggleAttribute('data-app',APP_VERSION);
 // Who runs the app. Shown in the privacy policy and when somebody reports a reply. Don't fill these in here: this file is public.
@@ -401,11 +401,13 @@ const LEVEL=()=>SPEAKS[playLevel()-1];
 const learnerIs=()=>S.set.rd>3?LEVEL().who.replace(/,? (and they|but they|and|but) (cannot|can barely) read Thai script/,'')+' They can read Thai script.':LEVEL().who;
 /* ---------- small UI helpers ---------- */
 let toastT=0;const toast=m=>{if(!m)return;const t=$('#toast');t.textContent=m;try{t.hidePopover();}catch{}try{t.showPopover()}catch{}t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),4200)};
-const spk=(t,big,name)=>`<button class="spk ${big?'big':''}" data-act="speak" data-t="${esc(t)}" aria-label="${name?`Play ${esc(name)}`:SPK}"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5q3 3.5 0 7M18.5 6q5 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
+const spk=(t,big,name)=>t==='…'?'':`<button class="spk ${big?'big':''}" data-act="speak" data-t="${esc(t)}" aria-label="${name?`Play ${esc(name)}`:SPK}"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5q3 3.5 0 7M18.5 6q5 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
 const SPK='Play the Thai audio';
 // A speaker button is named after the word or line written beside it. While that is hidden, or a big one is asking you something, its name gives nothing away.
 function spkName(b){const row=b.parentElement,seen=l=>[...l].find(e=>!e.closest('[hidden]')),line=seen([...row.querySelectorAll('.taps')].filter(e=>e.dataset.th===b.dataset.t));if(line)return line.querySelector('.dash')?'':line.dataset.rom;
- const w=seen(row.querySelectorAll('.hy'));if(w)return w.getAttribute('aria-label');if(b.classList.contains('big'))return '';
+ const w=seen(row.querySelectorAll('.hy'));if(w)return w.getAttribute('aria-label');
+ // A big one on a card is named after the word once the card writes it out (but not a line with a gap in it)
+ if(b.classList.contains('big')){const r=seen(row.querySelectorAll('.rom,.ez-w'));return r&&!r.querySelector('.fe-gap,.dash')?r.textContent.trim():''}
  const n=b.nextElementSibling;return ((n?.matches('button[data-ok]')?n:seen(row.querySelectorAll('.pickword,.ans,b:not([lang],.sub),strong')))?.textContent||'').trim()}
 function nameSpks(){for(const b of document.querySelectorAll('.spk'))if(b.named||b.getAttribute('aria-label')===SPK){b.named=1;const n=spkName(b),l=/\p{L}/u.test(n)?`Play ${n}`:SPK;if(b.getAttribute('aria-label')!==l)b.setAttribute('aria-label',l)}}
 new MutationObserver(l=>{if(l.some(m=>m.type==='attributes'||[...m.addedNodes].some(n=>n.nodeType===1)))nameSpks()}).observe(document.body,{childList:true,subtree:true,attributeFilter:['hidden']});

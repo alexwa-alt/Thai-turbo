@@ -52,7 +52,6 @@ Agreed on 2 January 2027, from Apple’s and Google’s accessibility guidance.
 
 - `Medium` **A text size setting:** makes the game’s text up to twice as big. The iPhone’s own text size setting has no effect on it now. Test thoroughly, with before and after screenshots to review.
 - `Medium` **Bigger tap areas for words in the two stories:** words in ordinary lines of text are now 48 pixels tall on a touch screen. Words painted into “Little buffalo” and “Mekhala and Ramasun” are about 23 to 28 pixels on a phone held sideways, because their lines would have to be laid out again. That is an art decision, so it stays here for now (2 January 2027).
-- `Low` **A name for each speaker button:** a screen reader should say which word or line each one plays, not just “Play the Thai audio”.
 - `Low` **Follow the iPhone’s own text size:** start the Text size setting from the phone’s, so nobody has to set it twice. Only suggested.
 
 ### 1. Visitors who notice your things, and presents
