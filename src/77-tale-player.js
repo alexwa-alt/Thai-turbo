@@ -245,7 +245,15 @@ root.addEventListener('keydown',key);root.addEventListener('pointermove',wake);
 LEAD['fade-in']=0;
 let ready=false;
 const load=n=>new Promise((ok,no)=>{const i=new Image;i.onload=ok;i.onerror=()=>no(new Error(n));i.src=`${book.art}${n}.webp`;A[n]=i});
-const job=Promise.all([tlSeeds(book.art),...PIECES.concat(LINED.map(n=>n+'-line')).map(load)]).then(()=>Promise.all([600,700].map(w=>document.fonts.load(`${w} 58px Mali`,'aก')).concat(document.fonts.load(`500 50px 'Noto Sans Thai Looped'`,'ก'))).catch(()=>{}))
+// Most pictures share one sheet (tools/story-sheets.py). CUTS, which comes with the painting order, says where each one is on it
+const cut=(img,[x0,y0,w,h])=>{const o=make(w,h);o.getContext('2d').drawImage(img,x0,y0,w,h,0,0,w,h);return o};
+// These are drawn far smaller than they are, and straight from a canvas that looks jagged, so each goes back to being a picture of its own.
+// Only these: doing it for every picture made the book slower to open
+const SMALL=/^(grass|palm|mud-pool|mother-in-mud|house)/;
+// Where the browser won't hand the canvas back as a picture, the canvas itself will do
+const asPicture=o=>new Promise(ok=>{try{o.toBlob(b=>{if(!b)return ok(o);const i=new Image,u=URL.createObjectURL(b);i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);ok(o)};i.src=u})}catch{ok(o)}});
+const pictures=()=>{const all=PIECES.concat(LINED.map(n=>n+'-line'));return Promise.all([...all.filter(n=>!CUTS[n]).map(load),load('sheet').then(()=>Promise.all(all.filter(n=>CUTS[n]).map(async n=>{let p=cut(A.sheet,CUTS[n]);if(SMALL.test(n))p=await asPicture(p);if(!dead)A[n]=p})).then(()=>{delete A.sheet}))])};
+const job=tlSeeds(book.art).then(pictures).then(()=>Promise.all([600,700].map(w=>document.fonts.load(`${w} 58px Mali`,'aก')).concat(document.fonts.load(`500 50px 'Noto Sans Thai Looped'`,'ก'))).catch(()=>{}))
 .then(()=>{if(dead)return;ready=true;page=Math.min(at,PAGES.length-1);go(page,'first');if(still)start=now()-SETTLED;wake();view.dataset.ready=1;raf=requestAnimationFrame(frame)});
 /* everything stops and the big canvases are given back, which matters on older iPhones */
 function stop(){dead=true;cancelAnimationFrame(raf);clearInterval(beat);clearTimeout(hide);root.removeEventListener('keydown',key);root.removeEventListener('pointermove',wake);
