@@ -205,7 +205,11 @@ function evening(T,k){X.save();X.globalCompositeOperation='multiply';const g=X.c
 function camera(z,x,y){X.translate(x,y);X.scale(z,z);X.translate(-x,-y)}
 const bob=T=>Math.sin(T*1.25)*3;
 /* strength of each: 0 off, 1 subtle, 2 bold */
-const FXSET={title:'title',intro:1,sunset:2,tear:1};
+/* the cover title is written in Thai or in English. Both ship in the book: the app that shows it chooses, by the reader's settings
+   and level, with #title=en (or ?title=en) on the address, or by calling setTitle('en') or setTitle('th'). Thai if it says nothing */
+const TITLES={th:'title-th',en:'title'};
+async function setTitle(lang){FXSET.title=TITLES[lang]||TITLES.th;if(closed)await toCover()}
+const FXSET={title:TITLES[new URLSearchParams(location.search).get('title')||new URLSearchParams(location.hash.slice(1)).get('title')]||TITLES.th,intro:1,sunset:2,tear:1};
 /* the sun goes down as you read and lamps come on along the far bank */
 let sunk=0,sunAt=0;
 /* everything in the river painting that is not open sky (roofs, trees, spire, water), found once,
@@ -375,6 +379,25 @@ function warmth(T,f){const [other,at,x,y]=f.bloom,b=span(T,at,at+4),R=b*b*1500;
 function basketPage(T){X.drawImage(paper,0,0);glow(700,380,640,'255,214,150',.35);
  if(I.basket){const h=450,w=I.basket.width*h/I.basket.height;X.save();X.shadowColor='#0005';X.shadowBlur=26;X.shadowOffsetY=14;X.drawImage(I.basket,700-w/2,362-h/2,w,h);X.restore()}
  X.fillStyle='#a2452f';X.textAlign='center';X.font='700 34px Mali,system-ui';X.fillText('จบแล้ว · Jòb láew · The End',600,58);X.fillStyle='#5b473a';X.font='400 24px Mali,system-ui';X.fillText('Tap a sweet to unwrap a word from the story',600,96)}
+/* the ending nobody is told about. Once every sweet has been unwrapped the page is left alone to be read, then the
+   colour drains, the words, sweets and basket fade to bare paper, and the two of them surface in ink, side by side.
+   Seconds after the last sweet: */
+const END={drain:3.5,gone:5.8,lines:8,wash:9.6,still:13};
+let endAt=0,peek=false,endInk=null;const opened=new Set();
+function ending(){if(!endAt||!PAGES[p]?.basket)return;const t=(performance.now()-endAt)/1000,drain=ease(cl((t-END.drain)/2)),gone=ease(cl((t-END.gone)/2));
+ if(drain>0){X.save();X.globalCompositeOperation='saturation';X.globalAlpha=drain;X.fillStyle='#808080';X.fillRect(0,0,W,H);X.restore()}
+ if(gone>0){X.save();X.globalAlpha=gone;X.fillStyle='#f5f2ea';X.fillRect(0,0,W,H);X.restore()}
+ const img=I['p4-sweet'];
+ if(img&&t>END.lines){if(!endInk)endInk=inkLayers(img,.5);const d=ease(cl((t-END.lines)/2.6)),c=ease(cl((t-END.wash)/3.2));
+  X.save();camera(1+.07*ease(cl((t-END.lines)/22)),700,330);
+  if(calm){X.globalAlpha=c;X.drawImage(endInk[0],0,0)}else{
+   if(c<1&&d>0){X.save();blobs(X,d,3,520);X.clip();X.globalAlpha=.9;X.drawImage(endInk[1],0,0);X.restore()}
+   if(c>0){X.globalAlpha=c;X.drawImage(endInk[0],0,0)}}
+  X.restore()}
+ /* the buttons and words leave with the page; a tap once it is still brings the buttons back */
+ const el=$('sweets');el.style.filter=`grayscale(${drain})`;el.style.opacity=1-gone;el.style.visibility=gone<1?'':'hidden';
+ for(const id of['b-back','b-again','b-en','n']){const e=$(id),o=peek?1:1-gone;e.style.opacity=o;e.style.visibility=o>0?'':'hidden'}}
+function endReset(){endAt=0;peek=false;opened.clear();for(const id of['sweets','b-back','b-again','b-en','n']){const e=$(id);e.style.opacity=e.style.filter=e.style.visibility=''}}
 const DRAW=[page1,page2,page3];while(DRAW.length<PAGES.length)DRAW.push(PAGES[DRAW.length].basket?basketPage:scenePage);
 const KEEP=[['ลูกอม','lûug-om','sweet',636,262],['จดหมาย','jòd-mǎai','letter',766,266],['เรือ','ruea','boat',574,346],['กล่อง','glòhng','box, tin',702,340],['ที่เดิม','têe doem','the usual place',828,354],['ท่าเรือ','tâa ruea','pier',634,428],['รอ','roh','to wait',768,432],['อร่อย','a-ròi','tasty, good to eat',700,500]];
 /* the cover: a sealed envelope. A tap breaks the seal and the sheet inside unfolds into page 1 */
@@ -413,7 +436,7 @@ function coverPage(){const t=opening?(performance.now()-opening)/1000:0,T=perfor
  const EW=480,eh=img?img.height*EW/img.width:0,bot=lerp(500,570,drop)+(calm||opening?0:Math.sin(T*1.4)*4)+near*90,
   lip=open?bot-eh*.656:bot-eh,fade=1-span(t,2.1,2.7),env=()=>{if(img)X.drawImage(img,700-EW/2,bot-eh,EW,eh)};
  X.globalAlpha=fade;env();X.globalAlpha=1;
- if(!opening){glow(700,bot-eh*.48,90+18*Math.sin(T*2.6),'255,190,110',.5);X.textAlign='center';X.fillStyle='#fbf7ec';X.font='700 52px Charm,Mali,serif';if(calm||!FXSET.intro)X.fillText('Love letters on the ferry',700,82);X.font='400 25px Mali,system-ui';X.fillStyle='#e9d9c4';X.fillText('Tap to break the seal',700,550);return}
+ if(!opening){glow(700,bot-eh*.48,90+18*Math.sin(T*2.6),'255,190,110',.5);X.textAlign='center';X.fillStyle='#fbf7ec';X.font='700 52px Charm,Mali,serif';if(calm||!FXSET.intro)X.fillText(FXSET.title===TITLES.th?'จดหมายรักบนเรือข้ามฟาก':'Love letters on the ferry',700,82);X.font='400 25px Mali,system-ui';X.fillStyle='#e9d9c4';X.fillText('Tap to break the seal',700,550);return}
  glow(700,360,60+span(t,0,.7)*420,'255,206,130',.6*(1-span(t,.4,1.4)));
  if(open){
   /* folded, it is narrower than the envelope; it rises out, comes forward, then opens */
@@ -427,11 +450,11 @@ function coverPage(){const t=opening?(performance.now()-opening)/1000:0,T=perfor
   /* the front of the envelope stays in front until the letter is clear of it */
   if(near<=0&&img){X.save();X.beginPath();X.moveTo(700-EW/2-2,lip+4);X.lineTo(700,lip+eh*.27);X.lineTo(700+EW/2+2,lip+4);X.lineTo(700+EW/2+2,bot+2);X.lineTo(700-EW/2-2,bot+2);X.closePath();X.clip();env();X.restore()}}
  if(t>4.15){opening=0;closed=false;go(0)}}
-async function toCover(){ready=false;closed=true;opening=0;clearBox();$('sweets').hidden=true;await load(0);const g=first.getContext('2d'),was=p;p=0;page1(0);g.drawImage(X.canvas,0,0);introAt=performance.now();ready=true;$('b-warm').hidden=false}
+async function toCover(){endReset();ready=false;closed=true;opening=0;clearBox();$('sweets').hidden=true;await load(0);const g=first.getContext('2d'),was=p;p=0;page1(0);g.drawImage(X.canvas,0,0);introAt=performance.now();ready=true;$('b-warm').hidden=false}
 function openSeal(){if(!ready||opening)return;if(introOn()){introAt=-1e9;return}$('b-warm').hidden=true;if(calm){closed=false;go(0)}else opening=performance.now()}
 /* only the pictures near the reader are unpacked, to spare the phone's memory */
 const PICS=[['river','deck','sit','collector'],['river','deck','kneel','open','shut'],['read','blink','memory']];
-function need(n){const P=PAGES[n];if(!P)return[];if(P.basket)return ['basket','sweet'];if(!P.pic)return PICS[n];const f=FX[P.pic]||{};return [P.pic,f.swap&&f.swap[0],f.blink&&f.blink[0],f.bloom&&f.bloom[0],f.tear&&f.tear[0],...(f.lift||[])].filter(Boolean)}
+function need(n){const P=PAGES[n];if(!P)return[];if(P.basket)return ['basket','sweet','p4-sweet'];if(!P.pic)return PICS[n];const f=FX[P.pic]||{};return [P.pic,f.swap&&f.swap[0],f.blink&&f.blink[0],f.bloom&&f.bloom[0],f.tear&&f.tear[0],...(f.lift||[])].filter(Boolean)}
 function load(n){const want=new Set([...need(n-1),...need(n),...need(n+1)]);if(n<2){want.add('env-shut');want.add('env-open');want.add(FXSET.title+'-ink');want.add(FXSET.title+'-time')}for(const k in I)if(!want.has(k))delete I[k];
  return Promise.all([...want].filter(k=>!I[k]&&SRC[k]).map(k=>{const i=new Image();i.src=SRC[k];return i.decode().then(()=>{I[k]=i})}))}
 /* turning the page: a wash of the next painting spreads over the last one */
@@ -462,12 +485,13 @@ function box(kind,from){
  if(mate)meet=setTimeout(()=>{const mid=stage.clientWidth/2,bite=mate.offsetWidth*.055;mate.style.translate=`${mid+bite-mate.offsetLeft-mate.offsetWidth}px 0`;words.style.translate=`${mid-bite-words.offsetLeft}px 0`},calm?0:1300)}
 /* each sweet has its own place for its word, four down each side of the basket, so that all can be read together */
 const SLOT=[[14,29],[86,29],[14,47],[86,47],[14,65],[86,65],[14,83],[86,83]];
-function sweets(){const el=$('sweets');el.textContent='';el.hidden=!PAGES[p].basket;if(el.hidden)return;
+function sweets(){const el=$('sweets');el.textContent='';endReset();el.hidden=!PAGES[p].basket;if(el.hidden)return;
  KEEP.forEach(([th,rom,en,x,y],i)=>{const b=document.createElement('button');b.style.cssText=`left:${x/14}%;top:${y/6}%;rotate:${(i*47)%50-25}deg;background-image:url(${SRC.sweet||''})`;b.setAttribute('aria-label','Sweet '+(i+1));b.setAttribute('aria-expanded',false);
   let tag=null;
-  b.onclick=e=>{e.stopPropagation();if(tag){tag.remove();tag=null;b.classList.remove('open');b.setAttribute('aria-expanded',false);return}
+  b.onclick=e=>{e.stopPropagation();if(endAt&&performance.now()-endAt>END.drain*1000)return;if(tag){tag.remove();tag=null;b.classList.remove('open');b.setAttribute('aria-expanded',false);return}
    b.classList.add('open');b.setAttribute('aria-expanded',true);tag=document.createElement('div');tag.className='tag';tag.setAttribute('role','status');
    const [l,t]=SLOT[i];tag.style.cssText=`left:${l}%;top:${t}%`;
+   opened.add(i);if(opened.size===KEEP.length&&!endAt)endAt=performance.now();
    for(const [c,v] of[['r',rom],['t',th],['e',en]]){const d=document.createElement('div');d.className=c;d.textContent=v;if(c==='t')d.lang='th';tag.append(d)}el.append(tag)};el.append(b)})}
 function show(i){li=i;shut();tears(i);const [,who,rom,th,en]=PAGES[p].lines[i];box(KIND[who],()=>{face(who||'Commuter');sp=(WORDS.split[th]||'').split(' ');
  const box=$('rom');box.textContent='';let n=0;
@@ -480,7 +504,7 @@ function show(i){li=i;shut();tears(i);const [,who,rom,th,en]=PAGES[p].lines[i];b
 function frame(){let T=window.still??now();HOLD=Infinity;if(!ready){requestAnimationFrame(frame);return}X.clearRect(0,0,W,H);if(closed){const title=!opening&&introOn();$('b-warm').style.visibility=title?'hidden':'';if(title)introPage();else coverPage();requestAnimationFrame(frame);return}
  const L=PAGES[p].lines,wait=window.still===undefined&&rel<L.length-1;
  if(wait&&!calm){HOLD=from(rel+1)-.01;if(p===2&&rel===0)T=Math.min(T,HOLD)}
- DRAW[p](T);
+ DRAW[p](T);ending();
  if(turned&&!calm&&T<.9){const k=ease(T/.9);X.save();X.beginPath();X.rect(0,0,W,H);const r=rnd(p+3);for(const [x,y] of[[200,150],[700,120],[1200,170],[420,470],[980,450],[700,320],[60,520],[1340,500]]){const R=k*(260+r()*200);X.moveTo(x+R,y);for(let a=0;a<6.3;a+=.3){const q=R*(1+Math.sin(a*5+x)*.13);X.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}X.closePath()}X.clip('evenodd');X.globalAlpha=1-span(T,.6,.9);X.drawImage(last,0,0);X.restore()}
  let i=-1;L.forEach((l,k)=>{if(T>=l[0]&&(window.still!==undefined||k<=rel))i=k});
  if(i>li&&!held)show(i);
@@ -488,7 +512,9 @@ function frame(){let T=window.still??now();HOLD=Infinity;if(!ready){requestAnima
  requestAnimationFrame(frame)}
 /* where a tap for line k starts the clock: at the line itself, or before it when something has to play first (page 3 folds into the letter) */
 const from=k=>p===2&&k===1?5.2:PAGES[p].lines[k][0];
-function next(){if(closed)return openSeal();if(!ready||shut())return;const L=PAGES[p].lines,T=now();
+function next(){if(closed)return openSeal();if(!ready||shut())return;
+ /* the last page is left by its buttons, so a stray tap on the basket can't throw the reader back to the cover */
+ if(PAGES[p].basket){if(endAt&&performance.now()-endAt>END.still*1000)peek=!peek;return}const L=PAGES[p].lines,T=now();
  if(li<rel&&rel<L.length){jump+=Math.max(0,L[rel][0]-T)}
  else if(rel<L.length-1){rel++;if(p===2&&rel===1)jump+=5.4-T;else jump+=from(rel)-T}
  else go(p+1)}
