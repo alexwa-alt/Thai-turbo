@@ -1,0 +1,18 @@
+[
+ {
+  "name": "batches/ewkw99q33i0xyejnr26gd5kcd3nn4a3rxct8",
+  "model": "gemini-nano-banana-3",
+  "key_var": "GEMINI_API_KEY3",
+  "keys": [
+   "p14-early",
+   "p16-give",
+   "e-p7-then",
+   "e-p18-then",
+   "e-p6-blink",
+   "e-p11-blink",
+   "e-p16-blink"
+  ],
+  "submitted": "2027-01-02T03:37:17Z",
+  "collected": true
+ }
+]

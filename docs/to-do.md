@@ -166,7 +166,6 @@ You haven’t said yes or no to these.
 | Idea | What it would do | Size | Supervision |
 |---|---|---|---|
 | More wonder in the Mekhala and Ramasun tale | Small finds on tapping, birds and fish between scenes, and a child who covers their ears. The fuller list is in a private page from the chat that built the tale | Medium to large | High |
-| Half-price story art | Tries Google’s Batch service (results within a day) for making story pictures | Small | Low |
 | “Not checked yet” for beginners | At the two easiest levels, the mark is hidden on the game’s own Thai. Beginners are told once that it’s a draft. This would show it beside each line | Tiny | Low |
 | “Make this easier” | Paste in a Thai message and get a simpler version. It needs a warning about private messages | Large | Medium |
 | Your own situation, part two | Adds surprises, a “Take it with you” list of your best lines, and a “How did it go?” question afterwards | Medium | Medium |

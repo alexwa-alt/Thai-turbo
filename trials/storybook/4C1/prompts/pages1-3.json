@@ -1,0 +1,63 @@
+[
+ {
+  "key": "commuter-sit",
+  "model": "gemini-nano-banana-2.1",
+  "aspect": "1:1",
+  "size": "1K",
+  "prompt": "Create a completely NEW picture for the same picture story. The attached image is only a style and character reference; match its paint, line and colours. No text, lettering, captions, watermarks or signatures.\n\nSUBJECT: the same woman as in the reference, same face, shoulder-length loose black hair, sage-green blouse, dark trousers, flat black shoes. She sits relaxed, seen side-on facing right, her canvas bag on her lap, looking out over water, as if on a bench that is not drawn. One person only, complete and uncropped. Background: perfectly flat solid magenta #FF00FF, edge to edge; no ground, shadow or scenery, and no magenta or pink on the character. Draw no furniture.\n\nART STYLE (follow closely):\n- Paint it as a genuine hand-made transparent watercolour on cold-pressed cotton paper: the paper grain shows everywhere, pigment granulation settles in the hollows, and colour is never perfectly even.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Fill forms with a single pale wash that stops unevenly before the outline, so white paper rims the colour.\n- Draw with a quick broken line in soft charcoal-brown that changes thickness with pressure, overshoots corners and leaves gaps.\n- Outline people and animals clearly; give distant plants and buildings little or no outline, so they are shapes of tone only.\n- The mood is a still, unhurried moment: gentle gestures, nothing dramatic.\nDO NOT INCLUDE: solid even outlines, glossy highlights, 3D rendering or photographic realism, digital gradients.",
+  "refs": [
+   "trials/storybook/4C1/art-src/commuter.webp"
+  ]
+ },
+ {
+  "key": "commuter-kneel",
+  "model": "gemini-nano-banana-2.1",
+  "aspect": "1:1",
+  "size": "1K",
+  "prompt": "Create a completely NEW picture for the same picture story. The attached image is only a style and character reference; match its paint, line and colours. No text, lettering, captions, watermarks or signatures.\n\nSUBJECT: the same woman as in the reference, same face, shoulder-length loose black hair, sage-green blouse, dark trousers, flat black shoes. She kneels on both knees, seen side-on facing right, both hands reaching forward at hip height as if lifting a flat board, looking down with surprise. One person only, complete and uncropped. Background: perfectly flat solid magenta #FF00FF, edge to edge; no ground, shadow or scenery, and no magenta or pink on the character. Draw no furniture.\n\nART STYLE (follow closely):\n- Paint it as a genuine hand-made transparent watercolour on cold-pressed cotton paper: the paper grain shows everywhere, pigment granulation settles in the hollows, and colour is never perfectly even.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Fill forms with a single pale wash that stops unevenly before the outline, so white paper rims the colour.\n- Draw with a quick broken line in soft charcoal-brown that changes thickness with pressure, overshoots corners and leaves gaps.\n- Outline people and animals clearly; give distant plants and buildings little or no outline, so they are shapes of tone only.\n- The mood is a still, unhurried moment: gentle gestures, nothing dramatic.\nDO NOT INCLUDE: solid even outlines, glossy highlights, 3D rendering or photographic realism, digital gradients.",
+  "refs": [
+   "trials/storybook/4C1/art-src/commuter.webp"
+  ]
+ },
+ {
+  "key": "ferry-river",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "prompt": "Create a completely NEW picture for the same picture story. The attached image is only a style and character reference; match its paint, line and colours. No text, lettering, captions, watermarks or signatures.\n\nSCENE: Only the view from a river ferry in Bangkok at evening: wide calm Chao Phraya water filling the lower half, a far bank with old wooden shophouses on stilts, a temple roof and trees, a big soft sky. No boat deck, no rail, no people in the foreground.\n\nART STYLE (follow closely):\n- Paint it as a genuine hand-made transparent watercolour on cold-pressed cotton paper: the paper grain shows everywhere, pigment granulation settles in the hollows, and colour is never perfectly even.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Fill forms with a single pale wash that stops unevenly before the outline, so white paper rims the colour.\n- Draw with a quick broken line in soft charcoal-brown that changes thickness with pressure, overshoots corners and leaves gaps.\n- Outline people and animals clearly; give distant plants and buildings little or no outline, so they are shapes of tone only.\n- The mood is a still, unhurried moment: gentle gestures, nothing dramatic.\nDO NOT INCLUDE: solid even outlines, glossy highlights, 3D rendering or photographic realism, digital gradients.\n- The sky is luminous, painted as soft washes of pale cobalt and pale cyan with white, faintly pink-edged clouds; bright but never saturated.\n- Paint right to all four edges of the picture; no white border, vignette or frame.",
+  "refs": [
+   "trials/storybook/4C1/art-src/scene-now-a.webp"
+  ]
+ },
+ {
+  "key": "ferry-deck",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "prompt": "Create a completely NEW picture for the same picture story. The attached image is only a style and character reference; match its paint, line and colours. No text, lettering, captions, watermarks or signatures.\n\nSCENE: The inside of an old wooden cross-river ferry seen straight from the side, level eye line: roof beam along the top, three wooden posts, a low wooden rail, one long slatted wooden bench, and plank floor along the bottom. No people. Everything that would show through the open side of the boat (all sky, water and distance between the posts, above the rail and between the rail bars) is perfectly flat solid magenta #FF00FF.\n\nART STYLE (follow closely):\n- Paint it as a genuine hand-made transparent watercolour on cold-pressed cotton paper: the paper grain shows everywhere, pigment granulation settles in the hollows, and colour is never perfectly even.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Fill forms with a single pale wash that stops unevenly before the outline, so white paper rims the colour.\n- Draw with a quick broken line in soft charcoal-brown that changes thickness with pressure, overshoots corners and leaves gaps.\n- Outline people and animals clearly; give distant plants and buildings little or no outline, so they are shapes of tone only.\n- The mood is a still, unhurried moment: gentle gestures, nothing dramatic.\nDO NOT INCLUDE: solid even outlines, glossy highlights, 3D rendering or photographic realism, digital gradients.\n- The sky is luminous, painted as soft washes of pale cobalt and pale cyan with white, faintly pink-edged clouds; bright but never saturated.\n- Paint right to all four edges of the picture; no white border, vignette or frame.",
+  "refs": [
+   "trials/storybook/4C1/art-src/scene-now-a.webp"
+  ]
+ },
+ {
+  "key": "p2-close",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "prompt": "Create a completely NEW picture for the same picture story. The attached image is only a style and character reference; match its paint, line and colours. No text, lettering, captions, watermarks or signatures.\n\nSCENE: Close view, from slightly above, of the slatted seat of a wooden ferry bench: a woman's two hands, with sage-green short sleeves, lift one loose seat board on the left edge, and in the dark space underneath sits a small closed rusty tin box. No face.\n\nART STYLE (follow closely):\n- Paint it as a genuine hand-made transparent watercolour on cold-pressed cotton paper: the paper grain shows everywhere, pigment granulation settles in the hollows, and colour is never perfectly even.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Fill forms with a single pale wash that stops unevenly before the outline, so white paper rims the colour.\n- Draw with a quick broken line in soft charcoal-brown that changes thickness with pressure, overshoots corners and leaves gaps.\n- Outline people and animals clearly; give distant plants and buildings little or no outline, so they are shapes of tone only.\n- The mood is a still, unhurried moment: gentle gestures, nothing dramatic.\nDO NOT INCLUDE: solid even outlines, glossy highlights, 3D rendering or photographic realism, digital gradients.\n- The sky is luminous, painted as soft washes of pale cobalt and pale cyan with white, faintly pink-edged clouds; bright but never saturated.\n- Paint right to all four edges of the picture; no white border, vignette or frame.",
+  "refs": [
+   "trials/storybook/4C1/art-src/scene-now-a.webp",
+   "trials/storybook/4C1/art-src/commuter.webp"
+  ]
+ },
+ {
+  "key": "p3-memory",
+  "model": "gemini-nano-banana-3",
+  "aspect": "21:9",
+  "size": "2K",
+  "prompt": "Create a completely NEW picture for the same picture story. The attached image is only a style and character reference; match its paint, line and colours. No text, lettering, captions, watermarks or signatures.\n\nSCENE: Close view of a wooden ferry rail running across the picture with the river faintly behind. Two young men's hands rest on the rail, one broad and short-fingered coming from the left, one long and slender from the right, very close but not quite touching. Only forearms and shirt cuffs are seen, no faces. No red anywhere in this picture.\n\nART STYLE (follow closely):\n- Ink wash on absorbent rice paper: build forms from single strokes of a loaded Chinese brush, dense in the heart of the stroke and feathering softly at the edge, with pigment bleeding wet-on-wet.\n- Use a fine springy calligraphic line only for faces, clothes and hands.\n- Lay colour as one or two thin washes per shape, darker where water pooled at an edge, with soft blooms where wetter paint pushed into drying paint.\n- Use black ink in five values from pale grey to black. The only colour anywhere is one small touch of vermilion red.\nDO NOT INCLUDE: any other colour, hard geometric shapes, glossy highlights, cast shadows, photographic realism.\n- Fade the picture into bare white paper on all four sides as a ragged paper-white vignette; no rectangular edge and no frame.\n- Leave plenty of empty paper around the subject.",
+  "refs": [
+   "trials/storybook/4C1/art-src/scene-then-a.webp"
+  ]
+ }
+]

@@ -29,6 +29,19 @@ What each finished story used, so the next one can be different. Update it when 
 - **Sound:** thunder and rain made in code, with a mute button.
 - **Files:** in the app, `src/tales/2b2/` and `data/tales.js` (see `storybook-in-the-app.md`); first built in `trials/storybook/2B2/`; pictures in `story-assets/T-papercard/`; how to work with it in `paper-theatre-guide.md`.
 
+### 4C1 · Love letters on the ferry · built as a trial, awaiting the owner's view; Thai unchecked
+
+- **Look:** W family. Present day in thin watercolour (`W1 W2 W5 W13 TK1 TK2`); memories in ink wash with one vermilion (`W2 W9 W10`).
+- **Palette:** pale cobalt and pink skies, brown timber, sage blouse; black ink and one red sweet wrapper.
+- **Composition:** wide (21:9) paintings with a slow camera; words bottom left.
+- **Signature transition:** the page folds into a letter, turns over and the memory draws itself (first letter); later memories draw in without the fold.
+- **Arrival:** a wash of the next painting spreads over the last; ink pages draw their lines, then wash.
+- **Plot devices:** the red sweet wrapper, the only colour in the past; colour spreading from it on the last page.
+- **Small movement:** glints on water, dust in light, lamp glow, blinks made by editing, boat lamps leaving.
+- **Library sets:** `W-riverside`, `W-inkred`.
+- **Sound:** none.
+- **Files:** `trials/storybook/4C1/` (`book.src.html`, `build.py`, `fx.json`).
+
 ## Built and waiting for their story
 
 Approved demos in `trials/storybook/transitions/`. Keep each for the story named; other stories need something else.
@@ -39,7 +52,6 @@ Approved demos in `trials/storybook/transitions/`. Keep each for the story named
 | 1B1 | shell lifts; dazzled eyes adjust |
 | 2A3 | lantern light wakes each creature; sky of lanterns |
 | 4A3 | flood climbs over the viewer into an underwater world |
-| 4C1 | page folds into a sealed letter and opens on a memory drawn in ink |
 | 5C2 | old canal spreads from a pointing hand; window lights become fireflies |
 
 ## Transition and device checklist
@@ -56,6 +68,8 @@ Approved demos in `trials/storybook/transitions/`. Keep each for the story named
 | Pop-up book opening and curtain call | 2B2 |
 | Dialogue in paper objects, one per speaker | 2B2 |
 | Split-pin puppets that can be flicked | 2B2 |
+| Page folds into a letter, memory draws in ink | 4C1 |
+| Colour spreading from one red object | 4C1 |
 
 ## All stories
 
@@ -84,7 +98,7 @@ Family: W watercolour, M temple mural, P shadow puppet, N living nature (from th
 | 4A3 | The young naga goes to town | N | CS, LS, CL, HM |  |
 | 4B1 | Mae Nak Phra Khanong | P | LR |  |
 | 4B3 | Sri Thanonchai takes you at your word | M | OK, TM |  |
-| 4C1 | Love letters on the ferry | W | TK, MS |  |
+| 4C1 | Love letters on the ferry | W | TK, MS | trial built |
 | 4C3 | Meeting the parents | W | ER, DD |  |
 | 5A1 | The story that would not stay still | P | LR |  |
 | 5A3 | The strangest animal in Himmaphan | M | MB, EE |  |
