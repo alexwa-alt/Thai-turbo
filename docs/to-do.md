@@ -234,6 +234,17 @@ These can’t be done by Claude.
 - [ ] `Medium` Look over the tags on the 29 stories, especially which folk tales are marked for children
 - [ ] `Low` On the taller cards under “Every day”, have the thin lines gone?
 
+## Getting the structure ready for a phone app
+
+Suggested on 2 January 2027 after a look over the project. Not yet agreed.
+
+- `Medium` **Keep progress safe in the phone app:** it is saved only in the web view’s own storage, which a phone can clear, and the app version has no online saving. Move it to the phone’s storage, with a backup.
+- `Low` **Make room for more stories in the artifact:** 424 of 512 files are used. A story on sheets takes about 16, so about five more fit. The 84 `game/art/t-*` pictures could go on sheets, and a story could be cut to fewer files.
+- `Medium` **Separate source from built files:** `game/` mixes hand-written code, pictures and files made by `build.sh`, and story source art sits in `trials/`. Give sources their own folders and stop committing what can be rebuilt.
+- `Medium` **Try the game inside a phone’s web view early:** it fetches some of its own files while running, which may fail when they are opened straight from the app bundle.
+- `Low` **Ship the MP3 maker with the game:** it is fetched from a public code host when first used, so it needs a connection.
+- `Low` **Protect `main` on GitHub:** require the tests to pass before a merge.
+
 ## From other chats
 
 Not checked in detail here.
