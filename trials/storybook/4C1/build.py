@@ -28,7 +28,13 @@ BOOK=os.environ.get('BOOK','book')
 if BOOK=='book':
     for n in ['p4-sweet','scene-then-b','p6-home','p7-pier','p8-collector','p9-lane','p10-shop','p11-tin','p12-wait','p13-sweets','p14-early','p15-door','p16-give','p16-read','p17-wrap','p18-now']: add(n,1500)
     for p in sorted(glob.glob(os.path.join(A,'e-*.webp'))): add(os.path.basename(p)[:-5],1500)
+# the speakers' faces, cut from their anchor pictures: name -> middle of the face, as parts of the picture
+for n,(fx_,fy_) in {'collector':(.507,.14),'commuter':(.522,.14),'grandchild':(.507,.17),'other-old':(.513,.138),'writer-old':(.52,.163)}.items():
+    im=key(Image.open(os.path.join(A,n+'.webp')));W_=im.width;r=.085*W_;cx,cy=fx_*W_,fy_*im.height
+    face=Image.new('RGBA',im.size,(251,247,236,255));face.alpha_composite(im);face=face.crop((round(cx-r),round(cy-r),round(cx+r),round(cy+r))).resize((144,144),Image.LANCZOS).convert('RGB')
+    s=io.BytesIO();face.save(s,'WEBP',quality=88);ART['face-'+n]='data:image/webp;base64,'+base64.b64encode(s.getvalue()).decode()
+words=open(os.path.join(H,'words.json')).read()
 fx=open(os.path.join(H,'fx.json')).read() if os.path.exists(os.path.join(H,'fx.json')) else '{}'
 out=sys.argv[1] if len(sys.argv)>1 else os.path.join(H,BOOK+'.html')
-open(out,'w').write(open(os.path.join(H,BOOK+'.src.html')).read().replace('/*ART*/{}',json.dumps(ART)).replace('/*FX*/{}',fx))
+open(out,'w').write(open(os.path.join(H,BOOK+'.src.html')).read().replace('/*ART*/{}',json.dumps(ART)).replace('/*FX*/{}',fx).replace('/*WORDS*/{}',words))
 print(out,os.path.getsize(out)//1024,'KB',len(ART),'pictures')
