@@ -51,6 +51,10 @@ Each stage ends with the owner's yes before the next starts. Small, visible step
 
 If stories ever change what the game itself teaches, update `docs/learning/grammar-checklist.md` (see CLAUDE.md).
 
+## Putting a story into the game
+
+Only when the owner asks. Read [storybook-in-the-app.md](../../../docs/stories/storybook-in-the-app.md) first. **Cut-outs go in on sheets, never one file each** (`tools/story-sheets.py`, [how](../../../docs/stories/storybook-in-the-app.md#pictures-go-in-on-sheets)): an artifact holds 512 files at most. Keep the source pictures one to a file in the story’s own folder, and have the player load and draw them with `tlPictures` and `tlDraw`.
+
 ## Language for the level
 
 The owner’s rule for every new story (2 January 2027): dialogue **and** narration fit the intended reader from the first draft.
