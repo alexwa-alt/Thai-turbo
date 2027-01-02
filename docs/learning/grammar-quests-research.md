@@ -1,6 +1,6 @@
 # Research for the next 13 grammar quests
 
-> A copy, saved on 1 January 2027, of “Bai Nai: research for the next 13 grammar quests” (Bai Nai is the game’s old name, now Yak Rian), dated 31 December 2026. It’s a working draft: nothing here is built yet, and no Thai speaker has checked the Thai. It was written before the [new-style lessons](new-lessons-plan.md), so the quests need updating to match them first. See [to-do item 3](../to-do.md#3-13-more-grammar-quests).
+> A copy, saved on 1 January 2027, of “Bai Nai: research for the next 13 grammar quests” (Bai Nai is the game’s old name, now Yak Rian), dated 31 December 2026. It’s a working draft, and no Thai speaker has checked the Thai. The quests were built from it in January 2027, in `data/grammar-quests5.js` and `data/grammar-quests6-*.js`, and some lines were changed there for safer ones, so trust the game over this page. What’s left is in [the to-do list](../to-do.md).
 
 ## What the research changes
 

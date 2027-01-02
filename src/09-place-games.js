@@ -22,7 +22,7 @@ function item(id){const w=BY[id];if(!hunt){self.pcTouch?.(id);say(w.th);return t
 /* ---------- in the home: find something from where it is, and say what's broken ---------- */
 let job=null;
 // What you have bought for a room is part of it: you can tap it, hunt for it, and it shows in every picture of the room.
-const bought=p=>HOMEWARE.filter(h=>S.own[h.id]&&(!p||h.room===p)), thingsIn=p=>[...PLACED[p].list,...bought(p).map(h=>[h.id,...h.at])];
+const bought=p=>HOMEWARE.filter(h=>S.own[h.id]&&(!p||h.room===p)), thingsIn=p=>[...PLACED[p]?.list||[],...bought(p).map(h=>[h.id,...h.at])];
 const spotsIn=p=>SPOTS[p].filter(s=>!(s[5]&&S.own[s[5]]));
 const roomArt=(p,o={})=>`<svg class="room" viewBox="${o.view||'0 0 1000 560'}" role="group" aria-label="${o.label}"><image href="${ownRoom(p,isNight())||`art/${p}-${isNight()?'night':'day'}.webp`}" width="1000" height="560"/>${thingsIn(p).filter(([i])=>!(o.hide||[]).includes(i)).map(([i,x,y])=>`<g transform="translate(${x} ${y})">${pic(i)}</g>`).join('')}${o.over||''}</svg>`;
 const jobEnd=t=>{const j=job;sheet('done',t,`<ul class="tally"><li><strong>${j.got}/${j.q.length}</strong> right first time</li><li><strong>${j.got*2}</strong> coins earned</li></ul>${qFoot()}`)};

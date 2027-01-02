@@ -20,10 +20,10 @@ These ratings are Claude’s estimates, so change any that feel wrong.
 
 | | What | Supervision | Where it stands | What it’s waiting for |
 |---|---|---|---|---|
-| 9 | [**High priority:** meeting words again](#9-meeting-words-again) | Medium | Agreed, not started | A look at what happens now, then a plan |
+| 9 | [**High priority:** meeting words again](#9-meeting-words-again) | Medium | Partly done | The rest of the [word plan](learning/word-plan.md) |
 | 1 | [Visitors who notice your things, and presents](#1-visitors-who-notice-your-things-and-presents) | Medium | Agreed, not started | Nothing |
-| 2 | [New-style lessons for the other stories](#2-new-style-lessons-for-the-other-stories) | Medium | Agreed, paused | You to say go. A beginner trial first would help |
-| 3 | [13 more Grammar Quests](#3-13-more-grammar-quests) | Medium | Researched, paused | Four decisions |
+| 2 | [New-style lessons for the other stories](#2-new-style-lessons-for-the-other-stories) | Medium | Lessons built | A read-through and a beginner trial |
+| 3 | [Check the Thai in Grammar Quests 10 to 22](#3-check-the-thai-in-grammar-quests-10-to-22) | Medium | All 13 built | A Thai speaker |
 | 4 | [Your own business](#4-your-own-business) | High | Agreed as an idea | A plan, and which business comes first |
 | 5 | [A pet at home](#5-a-pet-at-home) | Medium | Pictures painted, lines drafted | Three decisions |
 | 6 | [More objects at different distances](#6-more-objects-at-different-distances) | High | List written | You to pick from it |
@@ -34,14 +34,14 @@ These ratings are Claude’s estimates, so change any that feel wrong.
 
 ### 9. Meeting words again
 
-**Supervision: Medium.** The work is mostly under the hood, but the plan needs agreeing.
+**Supervision: Medium.** The work is mostly under the hood, but the choices need agreeing.
 
 Think about how often a player meets each word again after the first time. The worry is that words are met once and hardly ever revisited, so they won’t be remembered for long.
 
 - **Already there:** words you meet go into review rounds, timed by a spaced repetition scheduler (it brings each word back after a growing gap).
-- **Measured so far:** the [recurrence report](learning/recurrence-report.md) finds that 293 of the 369 words taught turn up in fewer than 3 conversations.
+- **Measured so far:** the [recurrence report](learning/recurrence-report.md) finds that, for a level 1 player, 230 of the 301 everyday words taught are needed in fewer than 3 conversations. [word-plan.md](learning/word-plan.md) says where each should come back, as lessons are rewritten.
 - **How to measure it again:** [`tools/recurrence.js`](../tools/recurrence.js) remakes the report. It counts conversations and their written lines, not review rounds or lines the AI makes up.
-- **To find out:** how often a player really sees a word again once review rounds are counted too.
+- **Found:** a pretend level 1 player ([`tools/level1.js`](../tools/level1.js): one conversation and one round of 20 reviews a day) soon has more reviews due than one round holds, and some words are never reviewed.
 - **Related:** [item 2](#2-new-style-lessons-for-the-other-stories) includes an unbuilt plan for every word to come back in at least three conversations.
 
 ## Agreed, but not started
@@ -59,51 +59,26 @@ Someone you’ve met drops in and asks, in Thai, about something you own. Now an
 
 ### 2. New-style lessons for the other stories
 
-**Supervision: Medium.** The style is settled, but the lessons need reading through.
+**Supervision: Medium.** The lessons are built, but they need reading through.
 
-The main story’s 17 conversations now teach words by doing things, with a twist and a hand action. The rest still use the older lessons.
+All 80 conversations now have a new-style lesson. The newest have not been read through by a person, and no Thai speaker has checked them. The [plan](learning/new-lessons-plan.md) and [research](learning/new-lessons-research.md) say how and why.
 
-| Batch | Covers | Conversations |
-|---|---|---|
-| 4 | The village | 9 |
-| 5 | The road trip, and meeting the family | 15 |
-| 6 | The café | 11 |
-| 7 | Conversations outside a story, in a shorter form: talk first, then learn what was missing | 28 |
-
-- **The plan:** [new-lessons-plan.md](learning/new-lessons-plan.md) says how, and [new-lessons-research.md](learning/new-lessons-research.md) says why.
-- **Decided:** the same style as batches 1 to 3, hand actions included.
-- **Suggested first:** a 20-minute trial with someone who has almost no Thai. Nobody like that has tried the new lessons yet.
+- **Still to do:** a 20-minute trial with someone who has almost no Thai.
 - **Part of the plan, not done:** making every word come back in at least three conversations, with an automatic check that lists the ones that don’t.
 
-### 3. 13 more Grammar Quests
+### 3. Check the Thai in Grammar Quests 10 to 22
 
-**Supervision: Medium.** Four decisions, then the finished quests need checking.
+**Supervision: Medium.** The quests are built, so what’s left is one round of Thai checking.
 
-Nine are in the game. The numbers are places in the teaching order.
+All 22 quests in the plan are in the game. No Thai speaker has read the newest 13 yet, and every line in them says “Not checked yet”. Where the [research](learning/grammar-quests-research.md) had a doubt, the quest uses a safer line and leaves the doubtful point out. Answers to these could improve them:
 
-| No. | Quest | Learn how to… |
-|---|---|---|
-| 4 | Lost Property | describe things and say whose they are |
-| 7 | The House Rules | ask if something is allowed |
-| 10 | Three Invitations | talk about the future and ask when |
-| 11 | The Wish List (new idea) | say what you want and like |
-| 12 | Where Is Everybody? | say what’s happening now |
-| 14 | Two Truths and a Lie (new idea) | ask if somebody has ever done something |
-| 15 | The Worst Excuses | ask why and give a reason |
-| 16 | Who Ate the Pizza? (new idea) | ask for more than one answer |
-| 17 | Moving Day | ask people to do things |
-| 18 | The Better Room | compare things |
-| 20 | If the Van Comes | say what happens if… |
-| 21 | The One in the Hat | say which one you mean |
-| 22 | The Taste Test (new idea) | say if things are the same |
-
-- **Already there:** research and draft Thai for all 13, in [grammar-quests-research.md](learning/grammar-quests-research.md). It was written before the new lesson style, so it needs updating first.
-- **To decide:**
-  - Do you like the four new story ideas?
-  - Which come first? The suggestion is 4, 7, 10 and 11.
-  - Is *koei* the spelling to keep? The game already uses it.
-  - Can quests teach bag, hat and room, which don’t sound like English?
-- These are named as the plan for 12 of the 184 unfinished topics in the [grammar checklist](learning/grammar-checklist.md). For the rest, see [Grammar to include eventually](#grammar-to-include-eventually).
+- **The House Rules:** is *wâai-náam mâi dâai* natural for “swimming isn’t allowed”? The guard says *hâam wâai-náam* for now.
+- **Three Invitations:** does *mûea-rài* at the front sound impatient? The quest keeps it at the end and doesn’t mention the other way.
+- **The Wish List:** when does *yàag dâai* sound better than *ao*? It only says that *ao* is for choosing in a shop or a café.
+- **Two Truths and a Lie:** is *yang mâi koei* right for “not yet, but I’d like to”?
+- **Who Ate the Pizza?:** does a question without *bâang* really suggest one answer? It only says that people may stop at one.
+- **Moving Day:** is *chûay … nòi* politer than *… hâi nòi*, or the same? It calls both fine.
+- **The Taste Test:** can prices be *mǔean-gan*, or tastes *tâo-gan*? It uses neither.
 
 ### 4. Your own business
 
@@ -165,7 +140,7 @@ The game marks the holidays people in Thailand celebrate with a special event, a
 
 The [grammar checklist](learning/grammar-checklist.md) is a separate list, and its items aren’t copied here. It takes every topic in the contents of *Thai Reference Grammar* and says whether the game teaches it, where, and what’s missing. Anything marked “partly” or “not yet” there is something to include eventually.
 
-- **Where it stands (1 January 2027):** 61 topics covered, 160 partly and 24 not yet. Of the 184 unfinished, 172 have no quest planned.
+- **Where it stands (2 January 2027):** 70 topics covered, 151 partly and 24 not yet. Of the 175 unfinished, 175 have no quest planned.
 - **How to use it:** look there when choosing what a new quest, pattern or lesson should teach. The chapters follow the book, so the order isn’t a teaching order.
 - **Good places to start (suggested, not decided):** things players already meet but never have explained.
   - *yàa* (“don’t”), first of all, together with *mâi dtông* (“don’t have to”)
