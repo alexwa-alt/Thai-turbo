@@ -52,7 +52,6 @@ Agreed on 2 January 2027, from Apple’s and Google’s accessibility guidance.
 
 - `Medium` **A text size setting:** makes the game’s text up to twice as big. The iPhone’s own text size setting has no effect on it now. Test thoroughly, with before and after screenshots to review.
 - `Medium` **Bigger tap areas for words:** tappable words are about 40 pixels tall. Make them at least 48. Test thoroughly, with before and after screenshots to review.
-- `Low` **A name for each speaker button:** a screen reader should say which word or line each one plays, not just “Play the Thai audio”.
 
 ### 1. Visitors who notice your things, and presents
 
