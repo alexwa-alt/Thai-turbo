@@ -1,0 +1,9 @@
+/* A quest set in a room of yours (src/58b-quest-room.js). The stage is as wide as the lit picture, which has side walls and a ceiling round the painting. */
+.gq-pic.gq-room{background:#4b2f24}
+.gq-stage{position:absolute;left:0;bottom:0;width:100%;aspect-ratio:2210/1178}
+.gq-in{position:absolute;left:4.751%;width:90.498%;top:4.924%;bottom:0}
+.gq-stage .gq-in>.live{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+.gq-stage .gq-in>.live .in{inset:0;aspect-ratio:auto}
+.gq-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.gq-stage .litcv{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}.gq-stage .litcv.on{opacity:1}
+.gq-stage.gq-lit .gq-flat{visibility:hidden}

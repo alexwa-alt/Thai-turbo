@@ -89,4 +89,5 @@ aem|แอม|Aem (a name)
 bee|บี|Bee (a name)
 khon-lá|คนละ|each; per person
 kěn|เข็น|push (something on wheels)
+lûug-chaai|ลูกชาย|son
 `);

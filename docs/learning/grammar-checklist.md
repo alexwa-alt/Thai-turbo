@@ -108,8 +108,8 @@ The marks come from searching the whole game, then reading what was found. Topic
 
 | No. | Topic | Page | Mark | Where, or what’s missing |
 |---|---|---|---|---|
-| 5.1 | “I think that/Do you know if?” | 77 | 🟡 partly | wâa is taught; kíd-wâa is a word card |
-| 5.2 | “Do you know who/what/why?” | 80 | 🟡 partly | Examples only (rúu mái wâa …, yang mâi rúu wâa …) |
+| 5.1 | “I think that/Do you know if?” | 77 | 🟡 partly | wâa is taught; kíd-wâa is a word card. Quest: Friend of a Friend (“do you know where …?” with rúu mái wâa) |
+| 5.2 | “Do you know who/what/why?” | 80 | 🟡 partly | Quest: Friend of a Friend teaches rúu mái wâa + “where”, and rúu against rúu-jàg. “Who”, “what” and “why” are in examples only |
 | 5.3 | Other patterns | 83 | ⬜ not yet |  |
 | 5.4 | Using thee | 84 | 🟡 partly | têe is taught as “who/that”, but not after feelings and similar |
 | 5.5 | Using gan thee | 85 | ⬜ not yet |  |
@@ -137,7 +137,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 7.7 | “Again/more” with actions | 108 | 🟡 partly | ìig as a word card |  |
 | 7.8 | “Not anymore/never again” | 110 | 🟡 partly | mâi … láew is taught, “never again” isn’t |  |
 | 7.9 | “Want to/would like to” | 111 | ✅ covered | Quest: The Wish List (yàag + action, yàag dâai + thing, mâi yàag); sentence pattern: yàag. Side Quest: Redecorate your home practises yàag + verb and yàag hâi … bpen … (“I’d like it to be …”) |  |
-| 7.10 | “Can/could/able to” | 112 | ✅ covered | Sentence patterns: dâai mái, mâi dâai; a note in the essential Help a rider find you; quest: The House Rules (being allowed, and mâi dâai before or after the action) |  |
+| 7.10 | “Can/could/able to” | 112 | ✅ covered | Sentence patterns: dâai mái, mâi dâai; a note in the essential Help a rider find you; quest: The House Rules (being allowed, and mâi dâai before or after the action); quest: Friend of a Friend (bpen, for a skill you’ve learned) |  |
 | 7.11 | Expressions with dai | 115 | 🟡 partly | A few in examples |  |
 | 7.12 | “Must/have to” | 116 | 🟡 partly | dtông as a word card |  |
 | 7.13 | “Should/should have” | 117 | 🟡 partly | “Should” as a word card, “should have” missing |  |
@@ -149,7 +149,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 7.19 | “Possible/impossible” | 126 | ⬜ not yet |  |  |
 | 7.20 | “Will/would” | 127 | 🟡 partly | jà is taught as “will” only |  |
 | 7.21 | “Would have” | 128 | ⬜ not yet |  |  |
-| 7.22 | Other auxiliary verbs | 128 | 🟡 partly | bpen, wǎi and tan as word cards |  |
+| 7.22 | Other auxiliary verbs | 128 | 🟡 partly | bpen is taught after an action (quest: Friend of a Friend); wǎi and tan as word cards |  |
 | 7.23 | Passive voice | 130 | 🟡 partly | Small-word question: dohn. The more formal tùug isn’t taught |  |
 
 ## 8. Using hai/requests

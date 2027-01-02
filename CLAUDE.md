@@ -1,6 +1,7 @@
 # Working on Yak Rian
 
 - Read `CONTRIBUTING.md` before changing the game.
+- **Looking at a place:** before showing, describing or planning with any room, shop or area, screenshot it with `node tools/see-place.js <id>`. Never judge it from a file in `game/art/` or from `roomArt()`: those are only one layer, and look out of date.
 - **Documents:** before adding, moving or renaming anything in `docs/`, read `docs/README.md`. It says where each document goes, and its table must be updated in the same commit.
 - **Grammar checklist:** every time the grammar a player learns changes (for example, a new Grammar Quest), check `docs/learning/grammar-checklist.md` and update it in the same commit. Tell the user what changed in it, or that nothing needed to. This is the user's standing request.
 - **Packaging with Expo:** when work on packaging the app with Expo properly starts, remind the user to complete `store/details.json` (copy `store/details.example.json`). Until then, don't mention it, and leave store, legal and regulatory matters out of reports and suggestions: the app isn't going near a public app store yet. This is the user's standing request.

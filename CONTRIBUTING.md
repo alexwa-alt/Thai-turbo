@@ -15,6 +15,8 @@ Read this before writing anything. The player is an adult in Bangkok whose spoke
 
 Run `./build.sh` after every change. Never edit `game/app.js`, `game/style.css` or `game/more.js` by hand. **Do not commit these three built files from a branch**; the main session rebuilds them when it combines work.
 
+**To see a place** as a player does, run `node tools/see-place.js hliving bank` (add `--phone` or `--time night`). A room on screen is put together as it runs, so no file in `game/art/` shows it.
+
 ## The version number
 
 The foot of the Menu, and every fault report from Something’s wrong, shows a version such as `2027-01-02 · a262`. Nobody edits it: `build.sh` writes it into `game/app.js` each time it runs.

@@ -90,7 +90,7 @@ function litDraw(K,dt,now){if(K.out)return litOutDraw(K,dt,now);const {gl,room}=
  const l=[],c=[];for(const [x,y,s,red] of R.lamp){l.push(x,y+32,390*Math.min(1,s+.15),L.lamp*(X.dim?.92:.7)*(.95+.05*Math.sin(K.t*2+x)));c.push(...red?[1,.46,.26]:[1,.7,.4])}
  for(const [x,y,s,a,b,e,day,night,f] of X.glow||[]){l.push(x,y,s,(day*(1-n)+night*n)*(f?.9+.1*Math.sin(K.t*f+x)+.07*Math.sin(K.t*f*2.7+y):1));c.push(a,b,e)}
  while(l.length<56){l.push(0,0,1,0);c.push(0,0,0)}gl.uniform4fv(U('uL'),l.slice(0,56));gl.uniform3fv(U('uLC'),c.slice(0,42));
- const m=R.lamp.flatMap(([x,y,s])=>[x,y,s]);while(m.length<18)m.push(0,0,0);gl.uniform3fv(U('uLamp'),m.slice(0,18));const f=litFeet(place).flat();while(f.length<48)f.push(0,0,0);gl.uniform3fv(U('uFeet'),f);
+ const m=R.lamp.flatMap(([x,y,s])=>[x,y,s]);while(m.length<18)m.push(0,0,0);gl.uniform3fv(U('uLamp'),m.slice(0,18));const f=(K.feet||litFeet(place)).flat();while(f.length<48)f.push(0,0,0);gl.uniform3fv(U('uFeet'),f);
  K.paint()}
 const litOff=()=>{litJob++;$('#scene').classList.remove('roomlit','outlit');litKit?.cv.remove();if(litKit)litKit.key=''};
 // Called each time a place is drawn. Does nothing if the room is already lit with the same painting.

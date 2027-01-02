@@ -511,6 +511,15 @@ body:has(#sheet[open]) :is(.folk,.bg-under) *,.unseen :is(.folk,.bg-under) *{ani
 .gq-card{width:100%;display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;text-align:left;padding:10px;background:var(--paper);border-radius:14px;margin-bottom:10px}
 .gq-thumb{align-self:stretch;min-height:92px;border-radius:9px;background:center/cover}.gq-card .tx{display:grid;gap:3px;font-weight:400}.gq-card strong{font-size:max(18px,min(18px * var(--ts,1),48px))}.gq-card small{color:var(--pink);font-weight:600}
 .gq-who .bgface{width:84px;height:84px;flex:none;border-radius:20px}
+/* A quest set in a room of yours (src/58b-quest-room.js). The stage is as wide as the lit picture, which has side walls and a ceiling round the painting. */
+.gq-pic.gq-room{background:#4b2f24}
+.gq-stage{position:absolute;left:0;bottom:0;width:100%;aspect-ratio:2210/1178}
+.gq-in{position:absolute;left:4.751%;width:90.498%;top:4.924%;bottom:0}
+.gq-stage .gq-in>.live{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+.gq-stage .gq-in>.live .in{inset:0;aspect-ratio:auto}
+.gq-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.gq-stage .litcv{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}.gq-stage .litcv.on{opacity:1}
+.gq-stage.gq-lit .gq-flat{visibility:hidden}
 /* the first visit, and the short Today page after it (src/59-welcome.js) */
 .wel{max-width:560px;margin:10px auto 26px;display:grid;gap:14px}.wel.hello{border:0;padding:0;align-items:stretch}.wel h2.pg{margin-top:4px}.wel h2:focus{outline:none}.wel .secsub{text-align:center;margin:0}.wel .rows{margin:0}
 .wel-pic{width:100%;height:auto;border-radius:14px;border:3px solid #d9a336;display:block}#body .wel-pic{max-height:200px;object-fit:cover;margin:10px 0}

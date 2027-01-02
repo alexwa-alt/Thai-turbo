@@ -113,7 +113,7 @@ function speakAs(){const k=S.set.me==='f'?'f':'m';if(k===spoken)return;spoken=k;
 // Leave it false here. `./build.sh app` makes a copy of the game with it on, in build/app/. Everything that differs asks APP_VERSION, or uses wd() below for words.
 const APP_VERSION=false;
 // The version shown in the Menu and sent with a fault report: the date, and a short code for what's in the game. build.sh fills it in.
-const BUILT='2027-01-02 · b800';self.BUILT=BUILT;
+const BUILT='2027-01-02 · f095';self.BUILT=BUILT;
 const wd=(page,app)=>APP_VERSION?app:page; // words that differ: on claude.ai, then in the app
 document.documentElement.toggleAttribute('data-app',APP_VERSION);
 // Who runs the app. Shown in the privacy policy and when somebody reports a reply. Don't fill these in here: this file is public.
@@ -3609,7 +3609,7 @@ function gqCheck(t,said){const s=gqBare(said);if(!s)return 'none';const a=gqFind
 /* pictures: a scene, the people in it, and a face beside what they say */
 const gqFig=([id,x,y,s,face,arm])=>{const l=id+'l',a=arm||id+'a',parts=[...LSPR[l]?[[l,2,-98,1,'legb'],[l,2,-98,1,'lega']]:[],[id,0,0],...LSPR[a]?[[a,-4,arm?-130:-172,1,arm?'sip':'']]:[]],[bw,bh,ox,oy]=BOX;
  return `<div class="bg-p" style="left:${pct((x-ox*s)/20)};top:${pct((y-oy*s)/11.2)};width:${pct(bw*s/20)};aspect-ratio:${bw}/${bh}"><span class="bg-in ${face<0?'flip':''}">${parts.map(bgPart).join('')}</span></div>`};
-const gqPic=(s,small)=>`<div class="gq-pic${small?' low':''}" style="background-image:url(art/q-${s.pic}.webp)" aria-hidden="true"><div class="live folk"><div class="in">${(s.fig||[]).map(gqFig).join('')}</div></div></div>`;
+const gqPic=(s,small)=>GQROOMS.has(s.pic)?gqRoom(s,small):`<div class="gq-pic${small?' low':''}" style="background-image:url(art/q-${s.pic}.webp)" aria-hidden="true"><div class="live folk"><div class="in">${(s.fig||[]).map(gqFig).join('')}</div></div></div>`;
 const gqFace=id=>{const [w,h,ax,ay]=SIZE(id);return `<svg class="bgface" viewBox="${ax-42} ${ay-264+(id==='zkid'?52:0)} 92 92" aria-hidden="true"><image href="${SRC(id)}" width="${w}" height="${h}"/></svg>`};
 const gqBub=([who,l])=>who==='me'?`<div class="me sc-me"><div class="lines">${spk(l.th)}${tapLine(l)}</div>${wholeLine(l)}${unsure(l)}</div>`:`<div class="them">${gqFace(who)}<div><b class="rwho">${esc(gqOf(gram.id).who[who])}</b><div class="lines">${spk(l.th)}${tapLine(l)}</div>${wholeLine(l)}${unsure(l)}</div></div>`;
 const gqLog=l=>l.length?`<div class="log">${l.map(gqBub).join('')}</div>`:'';
@@ -3693,9 +3693,9 @@ function gqEnd(){const q=gqOf(gram.id),k=gqKept(q.id),first=!k.d,pay=first?30:10
 // The one you're in the middle of, or the first you haven't finished
 // The order they are best played in, not the order they were written in. It follows what Thai courses teach first: the FSI Thai Basic Course, Thai for Beginners and Colloquial Thai.
 // It leaves theirs in two places: asking for a small favour comes earlier, because everybody needs it on the first day, and láew comes later, because the quest covers three uses at once.
-const GQORDER=['yesno','who','call','lost','where','place','rules','two','favour','invite','wish','now','already','ever','why','list','moving','room','polite','van','which','same'], GQHARD=new Set(['already','polite','van','which','same']), gqAll=()=>[...MORE.quests].sort((a,b)=>GQORDER.indexOf(a.id)-GQORDER.indexOf(b.id));
+const GQORDER=['yesno','who','call','lost','where','know','place','rules','two','favour','invite','wish','now','already','ever','why','list','moving','room','polite','van','which','same'], GQHARD=new Set(['already','polite','van','which','same']), gqAll=()=>[...MORE.quests].sort((a,b)=>GQORDER.indexOf(a.id)-GQORDER.indexOf(b.id));
 // The full list is sorted by what the quests let you do. A new quest needs only a line in GQORDER and its set here, and a set appears once it has a quest.
-const GQSETS=[['Asking questions',['yesno','who','where','why','list']],['Describing things',['lost','which']],['Saying where and when',['place','invite','now','already','ever','van']],['Talking to people',['call','rules','favour','wish','moving','polite']],['Counting and comparing',['two','room','same']]];
+const GQSETS=[['Asking questions',['yesno','who','where','know','why','list']],['Describing things',['lost','which']],['Saying where and when',['place','invite','now','already','ever','van']],['Talking to people',['call','rules','favour','wish','moving','polite']],['Counting and comparing',['two','room','same']]];
 const gqNext=()=>gqAll().find(q=>gqKept(q.id).i)||gqAll().find(q=>!gqKept(q.id).d);
 const gqThumb=q=>`background-image:url(art/q-${q.steps[0].pic}.webp)${q.at?`;background-position:${q.at}`:''}`;
 const gqState=q=>{const k=gqKept(q.id);return k.i?`Part ${gqTop(q,k.i)} of 6. Carry on`:k.d?'Finished. Play it again':`About ten minutes${GQHARD.has(q.id)?'. A bit harder than the others':''}`};
@@ -3712,6 +3712,32 @@ feature({id:'gq',title:'Grammar Quests',group:'Grammar',about:'Short stories tha
 // Holding Enter down must not run through the pages
 $('#sheet').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.repeat&&screen==='gq')e.preventDefault()},true);
 $('#sheet').addEventListener('close',()=>{if(gram&&!$('#sheet').open){gram=null;stopMic();render()}});
+/* ---------- a Grammar Quest set in your own living room, drawn as the place screen draws it ---------- */
+// A quest step whose pic is the name of a room here shows that room: the view behind the window, your own paint and the things
+// you've bought, lit with its side walls and ceiling (src/65-rooms.js). The people in the step's fig stand in it, placed in the
+// painting's own 2000 by 1120. Where the lighting can't run it is the plain painting, as on the place screen.
+const GQROOMS=new Set(['hliving']);
+let gqr=null,gqLit=null; // the room built for the quest being played, and its own connection to the graphics chip
+// The page is redrawn at every answer, so it only leaves a space, and the one room is moved into it. The light never restarts.
+const gqRoom=(s,small)=>{queueMicrotask(gqRoomFill);return `<div class="gq-pic gq-room${small?' low':''}" data-room="${s.pic}" data-fig="${esc(JSON.stringify(s.fig||[]))}" aria-hidden="true"></div>`};
+function gqRoomFill(){const box=$('#body .gq-room');if(!box||box.firstChild)return;const p=box.dataset.room,night=isNight(),row=dcRow(p),
+ things=thingsIn(p),key=[p,night,dcHas(row)?dcKey(p,row,night):'',things.map(t=>t[0]).join()].join(' ');
+ if(gqr?.key!==key){const own=ownRoom(p,night),el=document.createElement('div');el.className='gq-stage';
+  el.innerHTML=`<div class="gq-in"><div class="live"></div><svg viewBox="0 0 1000 560" aria-hidden="true"><image href="${own||`art/${p}-${night?'night':'day'}.webp`}" width="1000" height="560" class="gq-flat"/><g>${things.map(([i,x,y])=>`<g transform="translate(${x} ${y})">${pic(i)}</g>`).join('')}</g></svg><div class="live folk gq-folk"><div class="in"></div></div></div>`;
+  gqr={p,key,el,fig:''};paintLive(el.querySelector('.live'),PANES[p]?p:'',night)}
+ const fig=box.dataset.fig;if(gqr.fig!==fig){gqr.fig=fig;gqr.el.querySelector('.gq-folk>.in').innerHTML=JSON.parse(fig).map(gqFig).join('')}
+ box.append(gqr.el);gqLight(gqr)}
+// The painting lies under the things so that they can be drawn over it. Once the lit picture is up it takes the painting's place.
+async function gqLight(r){if(r.busy||r.on||!litCan(r.p)||litNone)return r.on&&gqRun(r);r.busy=1;
+ try{const row=dcRow(r.p),room=artAs(r.p),[sheet,x,y]=ROOMCUT[room].at,src=dcHas(row)?await dcPic(r.p,row,false):`art/${room}-day.webp`,[a,cut]=await Promise.all([src.startsWith('art/')?grab(src,1):litImage(src),grab(`art/roomcut-${sheet}.webp`,1)]);
+  if(gqr!==r)return;gqLit??=litSetup();if(!gqLit)return;const K=gqLit,c=Object.assign(document.createElement('canvas'),{width:1000,height:560});c.getContext('2d').drawImage(cut,x,y,1000,560,0,0,1000,560);
+  K.tex(0,a);K.tex(1,c);Object.assign(K,{room,out:false,L:null,feet:[]});r.el.prepend(K.cv);r.el.classList.add('gq-lit');r.on=1;
+  // shadows under the people and the things
+  K.feet=[...JSON.parse(r.fig||'[]').map(([,x,y])=>[x,y,58]),...thingsIn(r.p).map(([id,x,y])=>[x*2,y*2,(SIZE(id)?.[0]||90)*.42*(y>420?1:-1)])].sort((a,b)=>b[2]-a[2]).slice(0,16);
+  litDraw(K,0,true);K.cv.classList.add('on');gqRun(r)}
+ catch(e){console.warn(e)}finally{r.busy=0}}
+function gqRun(r){if(r.running)return;r.running=1;let last=0;const loop=t=>{const K=gqLit;if(gqr!==r||!r.el.isConnected||!$('#sheet').open){r.running=0;return}requestAnimationFrame(loop);
+ if(document.hidden||t-last<30)return;const gap=last?t-last:33;last=t;litDraw(K,Math.min(.1,gap/1000))};requestAnimationFrame(loop)}
 /* ---------- somebody new: two questions, a short conversation about what they want Thai for, then a Today page with one thing on it ---------- */
 // Saved: keep('welcome') {sc: the scene after the conversation that is still to be played (src/59b), step: 'need' or 'coffee' while it is going on, need: what they want Thai for, said: 1 once the conversation is over, cup: how yours went, quiet: 1 while Today is kept short}.
 // The first page of it is in game/index.html, so that it is on screen before this code has arrived.
@@ -6161,7 +6187,7 @@ function litDraw(K,dt,now){if(K.out)return litOutDraw(K,dt,now);const {gl,room}=
  const l=[],c=[];for(const [x,y,s,red] of R.lamp){l.push(x,y+32,390*Math.min(1,s+.15),L.lamp*(X.dim?.92:.7)*(.95+.05*Math.sin(K.t*2+x)));c.push(...red?[1,.46,.26]:[1,.7,.4])}
  for(const [x,y,s,a,b,e,day,night,f] of X.glow||[]){l.push(x,y,s,(day*(1-n)+night*n)*(f?.9+.1*Math.sin(K.t*f+x)+.07*Math.sin(K.t*f*2.7+y):1));c.push(a,b,e)}
  while(l.length<56){l.push(0,0,1,0);c.push(0,0,0)}gl.uniform4fv(U('uL'),l.slice(0,56));gl.uniform3fv(U('uLC'),c.slice(0,42));
- const m=R.lamp.flatMap(([x,y,s])=>[x,y,s]);while(m.length<18)m.push(0,0,0);gl.uniform3fv(U('uLamp'),m.slice(0,18));const f=litFeet(place).flat();while(f.length<48)f.push(0,0,0);gl.uniform3fv(U('uFeet'),f);
+ const m=R.lamp.flatMap(([x,y,s])=>[x,y,s]);while(m.length<18)m.push(0,0,0);gl.uniform3fv(U('uLamp'),m.slice(0,18));const f=(K.feet||litFeet(place)).flat();while(f.length<48)f.push(0,0,0);gl.uniform3fv(U('uFeet'),f);
  K.paint()}
 const litOff=()=>{litJob++;$('#scene').classList.remove('roomlit','outlit');litKit?.cv.remove();if(litKit)litKit.key=''};
 // Called each time a place is drawn. Does nothing if the room is already lit with the same painting.
