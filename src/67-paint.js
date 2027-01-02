@@ -35,7 +35,9 @@ function ptYours(h,lead,news){ptGot={h,news};const w=BY[h.id],pics=h.id===PTFRAM
 // The picture in its own colours, whichever outline is chosen
 async function ptPlainPic(){const id=ptPic(),box=$('.ptplain');if(!box)return;if(id==='pic-sail'){const [w,h]=PIC[PTFRAME];box.innerHTML=`<svg class="thumb" viewBox="0 0 ${w} ${h}" aria-hidden="true"><image href="${SPRITE[PTFRAME]||artOf(PTFRAME)}" width="${w}" height="${h}"/></svg>`;return}
  let E;try{await more();E=await easelFor(id);if(ptPic()!==id||!box.isConnected)return;E.ops=[['o']];E.replay();box.innerHTML=`<img alt="" src="${ptShot(E,PTFRAME)}">`}catch{}finally{E?.done()}}
-function ptHung(h){const news=ptGot?.news;ptGot=null;render();const p=h.id===PTFRAME&&PTPICS.find(p=>p.id===ptPic());
+function ptHung(h,changed){const fresh=ptGot?.h===h,news=ptGot?.news;ptGot=null;render();
+ // Just bought: the whole show, which ends in the room. Painted again: the sunburst, over this sheet.
+ if(fresh)homeShow('full',h,news);else if(changed)homeShow('short',h);const p=h.id===PTFRAME&&PTPICS.find(p=>p.id===ptPic());
  sheet('yours-in','In your home',`<div class="card">${thumb(h.id)}<p class="ans">${p?p.rom:hy(BY[h.id])}</p>${spk(p?p.th:BY[h.id].th)}<p class="note">${p?`${p.en}, on your wall`:esc(BY[h.id].en)}</p>${p?unsure(p):''}</div><p class="lead">It’s ${esc(roomOf(h))} now. You can repaint it from the shop whenever you like.</p><button class="go" data-act="see-it" data-id="${h.id}">See it ${esc(roomOf(h))}</button>${news?'<button class="soft wide" data-act="story">Back to the story</button>':''}<button class="soft wide" data-act="shop">Back to the shop</button>`)}
 
 /* The painting screen */
@@ -122,6 +124,6 @@ Object.assign(EXTRA,{'pt-open':b=>ptOpen(b.dataset.id),
  'pt-colour':b=>{const c=ptMe.colour=b.dataset.c,w=PTCOLS.find(x=>x[0]===c);ptPans();$(`.ptpans [data-c="${c}"]`)?.focus({preventScroll:true});if(ptOn.home)ptHome(false);else ptWords();if(w?.[1]&&!ptMe.heard.has(c)){ptMe.heard.add(c);say(w[1])}},
  'pt-undo':()=>{if(!ptOn?.E)return;if(ptOn.home)ptHome(false);if(ptOn.E.undo())ptChanged()},'pt-zoom':b=>ptOn?.E&&!ptOn.home&&ptZoom(ptOn.z*b.dataset.k),'pt-home':()=>ptOn?.E&&ptHome(!ptOn.home),
  'pt-clear':()=>{if(!ptOn?.E)return;if(ptOn.home)ptHome(false);if(ptAdd(['c']))ptSay('A clean start. Undo brings your painting back.')},'pt-default':()=>{if(!ptOn?.E)return;if(ptOn.home)ptHome(false);if(ptAdd(['o']))ptSay('The colours it comes in. Undo brings your painting back.')},
- 'pt-finish':()=>{if(!ptOn)return;const {h}=ptOn;ptLeave();ptHung(h)}});
+ 'pt-finish':()=>{if(!ptOn)return;const {h,changed}=ptOn;ptLeave();ptHung(h,changed)}});
 $('#sheet').addEventListener('close',()=>{if($('#sheet').open)return;ptLeave();ptGot=null});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&ptOn?.changed)ptWrite(1)});

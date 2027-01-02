@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>New item reward demo</title>
+<meta name="claude:search" content="A demo of a reward animation for buying something for your home in a Thai learning game. Pick a speaker, fish tank or lucky cat and watch it get a gold sunburst moment, then fly into its room. Painted storybook style with sound.">
+<style>
+@font-face{font-family:Mali;font-weight:600;src:url(art/mali-600.woff2) format("woff2")}
+@font-face{font-family:Looped;src:url(art/noto-sans-thai-looped-400.woff2) format("woff2")}
+html,body{margin:0;height:100%;background:#123c36;overflow:hidden;font-family:Mali,Looped,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+#pick{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;color:#fff8e6;text-align:center;overflow:auto}
+#pick h1{font-size:22px;margin:0}#pick p{margin:0;max-width:420px;font-size:15px}
+.cards{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+button{font:600 15px Mali,Looped,sans-serif;color:#3b231d;background:#fff8e6;border:2px solid #d9a336;border-radius:16px;padding:10px 14px;cursor:pointer;min-height:44px}
+.cards button{width:106px;display:flex;flex-direction:column;align-items:center;gap:6px}.cards img{height:84px;width:90px;object-fit:contain}
+#bar{position:fixed;right:10px;top:calc(10px + env(safe-area-inset-top));display:flex;gap:8px}
+[hidden]{display:none!important}
+</style>
+<body>
+<canvas id="c" aria-label="Reward animation"></canvas>
+<div id="pick">
+ <h1>Your new thing is painted</h1>
+ <p>Pick one to see what happens after “Use default colouring”. Tap during the show to skip to the end.</p>
+ <div class="cards"></div>
+</div>
+<div id="bar"><button id="mute" aria-pressed="false">Sound on</button><button id="again" hidden>Watch again</button><button id="back" hidden>Another item</button></div>
+<script src="demo.js"></script>
+</body>
+</html>
