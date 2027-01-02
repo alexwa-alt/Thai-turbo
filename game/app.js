@@ -113,7 +113,7 @@ function speakAs(){const k=S.set.me==='f'?'f':'m';if(k===spoken)return;spoken=k;
 // Leave it false here. `./build.sh app` makes a copy of the game with it on, in build/app/. Everything that differs asks APP_VERSION, or uses wd() below for words.
 const APP_VERSION=false;
 // The version shown in the Menu and sent with a fault report: the date, and a short code for what's in the game. build.sh fills it in.
-const BUILT='2027-01-02 · a7ee';self.BUILT=BUILT;
+const BUILT='2027-01-02 · 5c01';self.BUILT=BUILT;
 const wd=(page,app)=>APP_VERSION?app:page; // words that differ: on claude.ai, then in the app
 document.documentElement.toggleAttribute('data-app',APP_VERSION);
 // Who runs the app. Shown in the privacy policy and when somebody reports a reply. Don't fill these in here: this file is public.
@@ -511,7 +511,7 @@ function switches(){const y=$('#body').scrollTop,was=screen;sheet('switches','Tu
 //        say(x)->Thai to play as the card opens, score(x,firstTime), done({right,of})->extra html at the end, again()})
 let dr=null;
 // The second half of a double tap lands on the next question, so its answers take no taps for the first moment.
-const steady=(sel='[data-ok]')=>{const l=[...document.querySelectorAll('#sheet '+sel)];for(const b of l)b.style.pointerEvents='none';setTimeout(()=>{for(const b of l)b.style.pointerEvents=''},300)};
+const steady=(sel='[data-ok]')=>{const l=[...document.querySelectorAll('#sheet '+sel)];for(const b of l)b.style.pointerEvents='none';setTimeout(()=>{for(const b of l)b.style.pointerEvents=''},self.steadyMs??300)};
 // Wrong answers for x from a list in MORE, by their English. Never one that means the same: MORE.alike lists those that do.
 const unlike=(pool,x)=>others(pool.filter(y=>!MORE.alike?.some(g=>g.includes(x.en)&&g.includes(y.en))),y=>y.en,x);
 function drill(d){dr={...d,i:0,right:0,slips:0};drillCard()}

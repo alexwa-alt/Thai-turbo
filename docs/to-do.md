@@ -212,8 +212,7 @@ Suggested in a chat about the phone app, and not agreed unless it says so.
 - `Medium` **Faces that react:** 23 people have them. Everyone else keeps one expression.
 - `Medium` **The sun in outdoor places:** on a phone it slides sideways with the picture in places like the farm and market, because it’s painted in. Fixing it means repainting those pictures.
 - `Medium` **English in the lesson pictures** (suggested, not agreed): the signs painted into the places are now in romanised Thai, but many close-up pictures in the lessons still have English on signs, forms, labels and menus, mostly in the café story (“CLOSED”, “SUGAR”, “FORM 7”). Some of those words help the player follow the picture, so decide which to change.
-- `Low` **One test that stalls on GitHub** (suggested, not agreed): `node areas.js rest` has timed out while loading a page on GitHub’s machines, which turns a good run red. It passes on its own elsewhere. Finding the cause would save the reruns.
-- `Low` **Slow tests** (suggested, not agreed): many tests pause for fixed lengths of time, which is most of the time in the slowest ones. Replacing those pauses with waiting for the thing itself would speed up every run. It has to be done test by test: shortening them all at once broke 9 of the 79 tried.
+- `Low` **Slow tests** (partly done): the play-through tests no longer sit through the pause after each turn, which was most of their time. Others still pause for fixed lengths of time (`friends.js`, `welcome.js` and `bgkinds.js` have many). Replacing those with waiting for the thing itself has to be done test by test: shortening them all at once broke 9 of the 79 tried.
 
 ## Waiting for a person
 

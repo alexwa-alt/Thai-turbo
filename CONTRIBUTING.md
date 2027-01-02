@@ -57,6 +57,8 @@ Plain British English, short sentences, second person, sentence case, curly apos
 
 Write `tests/<name>.js` with `tests/lib.js`, covering phone and laptop: opening, right and wrong answers, finishing, what is saved, and that the page doesn't scroll sideways. Prove it can fail: break the feature on purpose once and see the test go red. Look at your own screenshots and fix what looks wrong. Several agents share this machine, so run only your own test plus `content.js`, `rom.js` and `gl.js`, not the whole suite, and never leave processes running.
 
+Two things keep tests quick and steady. A test that plays through many turns names `QUICK_TAPS` (`tests/pages.js`), which turns off the 0.3 s pause after each turn; leave it on in a test about double taps. A test that imitates a graphics chip passes `{one:true}` to `run` (`tests/lib.js`), which closes each page before the next opens, because pages left drawing can stop the next one loading in time.
+
 ## Finishing
 
 If the change adds, removes or alters anything that teaches or practises grammar (a Grammar Quest, a sentence pattern, a small-word question, a lesson or a side quest), check `docs/learning/grammar-checklist.md` and update it in the same commit: the marks, where each point is taught, the “Planned” column, the totals and the date. Follow the rules at the top of that file. If nothing in it needs to change, say so in your report.

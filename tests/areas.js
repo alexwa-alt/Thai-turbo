@@ -58,4 +58,4 @@ L.run(async({open,ok})=>{
  {const g=await open({state:S(false)});await on(g);await g.p.route('**/p-house-*',r=>r.abort());await go(g,'house');ok('no connection: the still picture',await shown(g,'house',0));await g.p.unroute('**/p-house-*');ok('it is drawn once the connection is back',await shown(g,'house'))}
  {const g=await open({state:S(false)});await on(g);let big=0;g.p.on('request',r=>{if(/p-[a-z]+-[a-z]+\.json/.test(r.url()))big++});await g.ev(()=>Object.defineProperty(navigator,'connection',{configurable:true,value:{saveData:true,effectiveType:'4g'}}));await go(g,'town');ok('data saver on: the still picture, and no big download',await shown(g,'town',0)&&big===0,big)}
  const files=fs.readdirSync(__dirname+'/../game',{recursive:true,withFileTypes:true}).filter(f=>f.isFile()).length;ok('room to spare under the limit of 512 files',files<=490,files);
-});
+},{one:true});
