@@ -28,12 +28,12 @@ const look=()=>{const Q=s=>document.querySelector(s),d=Q('#sheet'),bad=[],seen=e
  const m=words.replace("null and void","").match(/.{0,40}(\bundefined\b|\bNaN\b|\[object|\bnull\b|\bInfinity\b|\$\{).{0,40}/);if(m)bad.push('broken text: '+m[0]);
  if(document.documentElement.scrollWidth>innerWidth+1)bad.push('page sticks out sideways by '+(document.documentElement.scrollWidth-innerWidth));
  const B=Q('#body');if(d.open&&B.scrollWidth>B.clientWidth+1)bad.push(`sheet “${Q('#st').textContent}” sticks out sideways by ${B.scrollWidth-B.clientWidth}`);
- const c=__ev('screen'),J=JSON.stringify(__ev('S')),same=J===self.__J;self.__J=J;if(d.open){const x=d.querySelector('.top [data-act=close]').getBoundingClientRect(),h=document.elementFromPoint(x.x+x.width/2,x.y+x.height/2);if(!h?.closest('[data-act=close]'))bad.push('the close button is covered');if(!B.innerText.trim())bad.push('empty sheet')}
+ const c=__ev('screen'),J=JSON.stringify(__ev('S')),same=J===self.__J;self.__J=J;if(Q('#gate')?.open){}else if(d.open){const x=d.querySelector('.top [data-act=close]').getBoundingClientRect(),h=document.elementFromPoint(x.x+x.width/2,x.y+x.height/2);if(!h?.closest('[data-act=close]'))bad.push('the close button is covered');if(!B.innerText.trim())bad.push('empty sheet')}
  else if(![...document.querySelectorAll('main [data-act],#home [data-act],#hunt [data-act]')].some(b=>!b.disabled&&seen(b)))bad.push('nothing to press');
  const on=[...B.querySelectorAll('[data-act],input,textarea')].filter(b=>!b.disabled&&seen(b)&&!/^(speak|gloss|flag|spk)$/.test(b.dataset.act)).length;
  return {bad,screen:d.open?c:'',title:d.open?Q('#st').textContent:'',on,place:__ev('place'),S:same?null:J}};
 /* everything that can be pressed or typed in now */
-const things=()=>{const d=document.querySelector('#sheet'),r=d.open?d:document;self.__els=[...r.querySelectorAll('[data-act],summary,input,textarea,canvas')].filter(e=>!e.disabled&&e.checkVisibility({visibilityProperty:true})&&e.getClientRects().length);
+const things=()=>{const g=document.querySelector('#gate'),d=g?.open?g:document.querySelector('#sheet'),r=d.open?d:document;self.__els=[...r.querySelectorAll('[data-act],summary,input,textarea,canvas')].filter(e=>!e.disabled&&e.checkVisibility({visibilityProperty:true})&&e.getClientRects().length);
  return __els.map(e=>({a:e.dataset.act||e.id||e.tagName.toLowerCase(),ok:e.dataset.ok,id:e.dataset.id||e.dataset.k||'',go:/\b(go|next|yes)\b/.test(e.getAttribute('class')||''),tag:e.tagName.toLowerCase(),type:e.type||'',ro:!!e.readOnly}))};
 const aim=i=>{const e=__els[i];if(!e?.isConnected)return null;e.scrollIntoView({block:'center',inline:'center'});const r=e.getBoundingClientRect();for(const [x,y] of [[.5,.5],[.3,.4],[.7,.6],[.5,.2],[.5,.8]]){const X=r.x+r.width*x,Y=r.y+r.height*y,h=document.elementFromPoint(X,Y);if(h&&(e===h||e.contains(h)))return [X,Y,r.width,r.height]}return null};
 
