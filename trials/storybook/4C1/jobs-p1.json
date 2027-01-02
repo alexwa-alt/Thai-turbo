@@ -7,7 +7,8 @@
    "commuter-sit",
    "commuter-kneel"
   ],
-  "submitted": "2027-01-02T03:00:16Z"
+  "submitted": "2027-01-02T03:00:16Z",
+  "collected": true
  },
  {
   "name": "batches/rrahu95p2frbbe5lnxiph2nlk37n9smb5ji6",
@@ -19,6 +20,7 @@
    "p2-close",
    "p3-memory"
   ],
-  "submitted": "2027-01-02T03:00:20Z"
+  "submitted": "2027-01-02T03:00:20Z",
+  "collected": true
  }
 ]

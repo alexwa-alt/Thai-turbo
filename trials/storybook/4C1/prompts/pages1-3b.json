@@ -1,0 +1,6 @@
+[
+ {"key":"p2-shut","model":"gemini-nano-banana-3","aspect":"21:9","size":"2K","refs":["trials/storybook/4C1/art-src/p2-close.webp"],
+  "prompt":"Edit this picture. Change ONLY this: the loose seat board is lying flat back in its place in the bench, level with the other boards, so the dark space and the tin underneath are completely hidden. The two hands rest on top of that board, fingers just taking hold of its edge. Everything else stays identical: same framing, same bench, same river, same paint and line."},
+ {"key":"p3-blink","model":"gemini-nano-banana-3","aspect":"16:9","size":"2K","refs":["trials/storybook/4C1/art-src/scene-now-b.webp"],
+  "prompt":"Edit this picture. Change ONLY the woman's eyes: they are gently closed, as in a blink. Everything else stays identical: same framing, same pose, same face, same paint and line."}
+]

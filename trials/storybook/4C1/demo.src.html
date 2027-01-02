@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Love letters on the ferry: pages 1 to 3</title>
+<meta name="claude:search" content="The first three pages of an animated Thai read-aloud storybook in watercolour and ink, set on a river ferry. Tap the picture to go on; an English button shows or hides the translation.">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#171320;font-family:system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+#wrap{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh}
+.side #wrap{width:100vh;height:100vw;height:100dvw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
+.side #wrap{width:100dvh}
+#stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+canvas{display:block;width:100%;height:100%}
+#words{position:absolute;left:2.5%;bottom:4%;max-width:62%;padding:.55em .9em .65em;background:rgba(251,247,236,.94);color:#3c2e25;border-radius:1.1em .5em 1.2em .6em;box-shadow:0 3px 14px #0005;transition:opacity .35s,transform .35s;line-height:1.25}
+#words.off{opacity:0;transform:translateY(8px)}
+#who{font-size:.72em;color:#a2452f;font-weight:600}
+#rom{font-size:1.15em;font-weight:600}#th{font-size:.95em;opacity:.8}#en{font-size:.82em;font-style:italic;opacity:.75}
+.noen #en{display:none}
+#bar{position:absolute;right:2%;top:3%;display:flex;gap:6px}
+button{font:inherit;font-size:13px;border:0;border-radius:14px;padding:5px 11px;background:rgba(251,247,236,.85);color:#3c2e25}
+</style></head><body>
+<div id="wrap"><div id="stage"><canvas id="c" width="1400" height="600" aria-label="Story picture. Tap to go on."></canvas>
+<div id="words" class="off" aria-live="polite"><div id="who"></div><div id="rom"></div><div id="th" lang="th"></div><div id="en"></div></div>
+<div id="bar"><button id="b-back">Back</button><button id="b-again">Replay</button><button id="b-en">English</button><span id="n" style="color:#fff;font-size:12px;align-self:center;text-shadow:0 0 4px #000"></span></div></div></div>
+<script>
+const SRC=/*ART*/{};
+/* the Thai is a first draft and has not been read by a Thai speaker */
+const PAGES=[
+ {lines:[
+  [1.2,'','chǎn nâng ruea kâam-fâak lam née glàb bâan túg yen','ฉันนั่งเรือข้ามฟากลำนี้กลับบ้านทุกเย็น','I take this ferry home every evening.'],
+  [5,'Ticket collector','wan-née nâng têe doem èeg láew rǒe khráb','วันนี้นั่งที่เดิมอีกแล้วเหรอครับ','Your usual seat again today?'],
+  [7,'Commuter','khâ chôhb dtrong née khâ','ค่ะ ชอบตรงนี้ค่ะ','Yes. I like it just here.']]},
+ {lines:[
+  [.8,'','dtàe wan-née pàen máai têe-nâng lǔam','แต่วันนี้แผ่นไม้ที่นั่งหลวม','But today a board in the seat was loose.'],
+  [5.6,'','kâang dtâi mee glòhng lèg gào gào bai nùeng','ข้างใต้มีกล่องเหล็กเก่า ๆ ใบหนึ่ง','Underneath was an old tin box.']]},
+ {lines:[
+  [.8,'','kâang nai mee jòd-mǎai gào têe mâi mee chûe','ข้างในมีจดหมายเก่าที่ไม่มีชื่อ','Inside were old letters with no names.'],
+  [10.6,'The letter','chǎn roh toe yùu têe doem','ฉันรอเธออยู่ที่เดิม','I am waiting for you at the usual place.'],
+  [13,'The letter','yàag jàb mue toe dtàe mâi glâa','อยากจับมือเธอ แต่ไม่กล้า','I want to hold your hand, but I don’t dare.']]}];
+const W=1400,H=600,X=document.getElementById('c').getContext('2d'),I={};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cl=t=>t<0?0:t>1?1:t,ease=t=>t*t*(3-2*t),span=(T,a,b)=>ease(cl((T-a)/(b-a))),lerp=(a,b,t)=>a+(b-a)*t;
+const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const make=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f&&f(c.getContext('2d'));return c};
+function cover(g,img,z=1,fx=.5,fy=.5,w=W,h=H){const s=Math.max(w/img.width,h/img.height)*z,iw=img.width*s,ih=img.height*s;g.drawImage(img,(w-iw)*fx,(h-ih)*fy,iw,ih)}
+function glow(x,y,r,c,a){if(a<=0)return;const g=X.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${c},${a})`);g.addColorStop(1,`rgba(${c},0)`);X.fillStyle=g;X.fillRect(x-r,y-r,2*r,2*r)}
+function water(T,top,amp){const S=I.river,x0=R.x,y0=R.y,iw=R.w,ih=R.h,k=S.height/ih;
+ for(let y=top;y<H;y+=4){const d=(y-top)/(H-top);X.drawImage(S,0,(y-y0)*k,S.width,4*k,x0+Math.sin(y*.11-T*1.7)*amp*d+Math.sin(y*.037+T)*amp*.6*d,y,iw,4.5)}
+ const r=rnd(5);for(let i=0;i<70;i++){const x=(r()*1500+T*(6+r()*14))%1500-50,y=top+14+r()*(H-top-20),a=Math.pow(Math.abs(Math.sin(T*1.3+i)),6)*.75;X.fillStyle=`rgba(255,246,214,${a})`;X.fillRect(x,y,8+r()*26,1.6)}}
+const R={x:0,y:0,w:0,h:0};
+function river(T,drift){const s=1.14,iw=W*s,ih=iw*I.river.height/I.river.width;R.x=-40-drift;R.y=-(ih-H)*.45;R.w=iw;R.h=ih;X.drawImage(I.river,R.x,R.y,iw,ih);water(T,ih*.6+R.y,4)
+ ;for(let i=0;i<5;i++){const x=(T*26+i*38+200)%1700-100,y=95+Math.abs(i-2)*11,f=Math.sin(T*5+i)*5;X.strokeStyle='rgba(80,60,60,.6)';X.lineWidth=1.8;X.beginPath();X.moveTo(x-8,y-f);X.lineTo(x,y+2);X.lineTo(x+8,y-f);X.stroke()}
+ /* a long-tail boat crossing far off */
+ const bx=1500-(T*38)%1800,by=352+Math.sin(T*2)*1.5;X.fillStyle='rgba(92,64,52,.75)';X.beginPath();X.moveTo(bx-34,by-4);X.quadraticCurveTo(bx,by+9,bx+34,by-7);X.lineTo(bx+12,by-2);X.closePath();X.fill();X.fillRect(bx-14,by-15,26,4);X.fillStyle='rgba(255,255,255,.55)';X.fillRect(bx+36,by+2,26,1.5)}
+function figure(img,x,foot,h,T,flip,breath=1){const w=img.width*h/img.height,b=1+Math.sin(T*2.1)*.006*breath;
+ X.save();X.translate(x,foot);X.fillStyle='rgba(60,40,30,.2)';X.beginPath();X.ellipse(0,-4,w*.42,9,0,0,7);X.fill();if(flip)X.scale(-1,1);X.scale(1,b);X.drawImage(img,-w/2,-h,w,h);X.restore()}
+const deck=(bob)=>{const s=1.07;X.drawImage(I.deck,-W*(s-1)/2,-H*(s-1)/2+bob,W*s,H*s)};
+function evening(T,k){X.save();X.globalCompositeOperation='multiply';const g=X.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgba(255,196,160,${k*.55})`);g.addColorStop(1,`rgba(190,170,220,${k*.35})`);X.fillStyle=g;X.fillRect(0,0,W,H);X.restore();glow(1180,170,380,'255,190,110',.18*k)}
+function camera(z,x,y){X.translate(x,y);X.scale(z,z);X.translate(-x,-y)}
+const bob=T=>Math.sin(T*1.25)*3;
+function page1(T){
+ X.save();camera(1.05-.05*span(T,0,8),620,380);
+ river(T,span(T,0,14)*70);deck(bob(T));
+ figure(I.sit,520,566+bob(T),352,T,false);
+ const k=span(T,3,5.2),walking=k>0&&k<1;
+ if(T>3)figure(I.collector,lerp(1560,900,k),576+bob(T)+(walking?-Math.abs(Math.sin(T*7))*9:0),470,T,true,.6);
+ X.restore();evening(T,.25+.45*span(T,0,14))}
+function page2(T){
+ const cut=span(T,2.6,3.4),lift=span(T,4.8,5.3);
+ if(cut<1){X.save();camera(1+.09*span(T,0,3.4),860,470);river(T,70);deck(bob(T));
+  const shake=T>1&&T<1.9?Math.sin(T*46)*3*(1.9-T):0;
+  figure(I.kneel,860+shake,590+bob(T),335,T,false);X.restore();evening(T,.6)}
+ if(cut>0){X.save();X.globalAlpha=cut;camera(1.03+.14*span(T,5,11),560,430);
+  if(I.shut){cover(X,I.shut,1,.5,.5);if(lift>0){X.globalAlpha=cut*lift;X.save();X.translate(0,(1-lift)*14);cover(X,I.open,1.002,.5,.5);X.restore()}}else cover(X,I.open,1,.5,.5);
+  X.globalAlpha=1;
+  if(T>5.4){const a=span(T,5.4,6.2),tx=590,ty=465;X.globalCompositeOperation='lighter';glow(tx,ty,190,'255,205,130',a*(.2+.07*Math.sin(T*2.4)));
+   const p=(T-5.6)%2.8;if(p>0&&p<.8){const s=Math.sin(p/.8*Math.PI);X.strokeStyle=`rgba(255,250,225,${s})`;X.lineWidth=2.5;X.beginPath();const gx=545+p*110,gy=440;X.moveTo(gx-22*s,gy);X.lineTo(gx+22*s,gy);X.moveTo(gx,gy-22*s);X.lineTo(gx,gy+22*s);X.stroke();glow(gx,gy,34,'255,245,210',s*.8)}
+   const r=rnd(9);for(let i=0;i<26;i++){const u=(r()+T*.07*(0.5+r()))%1;glow(tx-170+r()*340+Math.sin(T+i)*14,ty+30-u*260,3+r()*4,'255,232,180',a*Math.sin(u*Math.PI)*.8)}}
+  X.restore()}}
+/* page 3: she reads; the page folds into a letter, turns over, and the memory draws itself */
+const readScene=make(W,H),paper=make(W,H,g=>{g.fillStyle='#f2e6c8';g.fillRect(0,0,W,H);const r=rnd(140);for(let i=0;i<2600;i++){g.fillStyle=`rgba(120,90,50,${r()*.09})`;g.fillRect(r()*W,r()*H,1+r()*3,1)}});
+let lines,mem;
+function prepare(){mem=make(W,H,g=>{g.fillStyle='#f5f2ea';g.fillRect(0,0,W,H);cover(g,I.memory,1,.5,.5)});
+ lines=make(W,H,g=>{g.drawImage(mem,0,0);const d=g.getImageData(0,0,W,H),p=d.data;for(let i=0;i<p.length;i+=4){const l=p[i]*.3+p[i+1]*.59+p[i+2]*.11;p[i]=40;p[i+1]=32;p[i+2]=34;p[i+3]=cl((150-l)/70)*255}g.putImageData(d,0,0)})}
+function reading(T){const g=readScene.getContext('2d'),fy=lerp(.04,.92,span(T,.8,4.6)),z=1.02+.05*span(T,0,6);
+ cover(g,I.read,z,.5,fy);
+ if(I.blink&&((T>1.9&&T<2.08)||(T>4.9&&T<5.06))){const s=Math.max(W/I.read.width,H/I.read.height)*z,iw=I.read.width*s,ih=I.read.height*s,ox=(W-iw)*.5,oy=(H-ih)*fy;
+  g.save();g.beginPath();g.rect(ox+iw*.66,oy+ih*.24,iw*.17,ih*.09);g.clip();g.drawImage(I.blink,ox,oy,iw,ih);g.restore()}
+ return readScene}
+function blobs(g,k,seed,reach){const r=rnd(seed);g.beginPath();for(const [x,y] of[[560,350],[850,350],[700,300],[300,200],[1100,200],[420,500],[980,500],[700,80],[120,420],[1280,420]]){const R=k*k*reach*(.7+r()*.6);if(R<1)continue;g.moveTo(x+R,y);for(let a=0;a<6.3;a+=.3){const q=R*(1+Math.sin(a*5+x)*.14+Math.sin(a*11+y)*.07);g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}}}
+const scene=make(W,H);
+function memory(T){const g=scene.getContext('2d'),d=span(T,8,10),c=span(T,9.4,12);g.drawImage(paper,0,0);
+ g.fillStyle=`rgba(245,242,234,${span(T,7.6,8.4)})`;g.fillRect(0,0,W,H);
+ if(d>0){g.save();blobs(g,d,3,420);g.clip();g.drawImage(lines,0,0);g.restore()}
+ if(c>0){g.save();blobs(g,c,8,520);g.clip();g.drawImage(mem,0,0);g.restore()}
+ return scene}
+function third(img,sy,hinge,dir,f){const c=Math.cos(f*Math.PI),s=Math.sin(f*Math.PI),to=c>0?dir:-dir,N=50;
+ for(let i=0;i<N;i++){const u0=i/N,u1=(i+1)/N,y0=hinge+to*u0*200*Math.abs(c),y1=hinge+to*u1*200*Math.abs(c),per=1+s*(u0+u1)/2*.2,w=W*per,y=Math.min(y0,y1),h=Math.abs(y1-y0)+.8,src=dir>0?u0:1-u0-1/N;
+  X.drawImage(c>0?img:paper,0,(c>0?sy:200)+src*200,W,200/N,W/2-w/2,y,w,h)}
+ const end=hinge+to*200*Math.abs(c),per=1+s*.2;X.fillStyle=`rgba(70,40,20,${c>0?(1-c)*.35:(1+c)*.3})`;X.beginPath();X.moveTo(0,hinge);X.lineTo(W,hinge);X.lineTo(W/2+W*per/2,end);X.lineTo(W/2-W*per/2,end);X.fill()}
+function page3(T){
+ if(T<5.4){X.drawImage(reading(T),0,0);evening(T,.45);glow(900,470,260,'255,214,150',.14+.05*Math.sin(T*3));return}
+ const shrink=span(T,5.4,6),grow=span(T,7.9,8.8),sc=lerp(lerp(1,.6,shrink),1,grow),
+  a=span(T,5.9,6.5)-span(T,7.8,8.5),b=span(T,6.4,7)-span(T,7.6,8.3),turn=span(T,6.9,7.8),img=turn>.5?memory(T):reading(5.4);
+ const t=X.createRadialGradient(700,260,40,700,300,860);t.addColorStop(0,'#6a4a5e');t.addColorStop(.5,'#2c2038');t.addColorStop(1,'#130e1e');X.fillStyle=t;X.fillRect(0,0,W,H);
+ X.save();const s=Math.abs(Math.cos(turn*Math.PI)),up=Math.sin(turn*Math.PI);X.translate(700,300-up*80);X.scale(sc*(1+up*.08),sc*Math.max(.02,s));X.rotate(-up*.09);X.translate(-700,-300);
+ X.save();X.shadowColor='rgba(0,0,0,.5)';X.shadowBlur=40*shrink*(1-grow);X.shadowOffsetY=18*shrink+up*60;X.fillStyle='#f2e6c8';X.fillRect(0,b>.5?200:0,W,(b>.5?0:200)+200+(a>.5?0:200));X.restore();
+ X.drawImage(img,0,200,W,200,0,200,W,200);
+ if(a>=b){third(img,0,200,-1,b);third(img,400,400,1,a)}else{third(img,400,400,1,a);third(img,0,200,-1,b)}
+ if(a>.999&&b>.999){X.drawImage(paper,0,200,W,200,0,200,W,200);X.strokeStyle='#4a3050';X.lineWidth=2;const r=rnd(150);if(turn<.5)for(let row=0;row<3;row++){let x=380;while(x<980){const w=34+r()*66;X.beginPath();let px=x;X.moveTo(px,250+row*42);while(px<x+w){const q=7+r()*7;X.bezierCurveTo(px+q*.2,236+row*42-r()*8,px+q*1.1,258+row*42,px+q,250+row*42-r()*5);px+=q}X.stroke();x+=w+17}}}
+ X.restore();
+ /* after the ink settles, one red scrap of sweet paper drifts down on to the rail */
+ if(T>11.4){const k=span(T,11.4,14),x=lerp(860,705,k)+Math.sin(T*3)*34*(1-k),y=lerp(-30,412,k),tw=Math.sin(T*5)*(1-k)*1.4+.15;
+  X.save();X.translate(x,y);X.rotate(tw);X.scale(1.35,1.35);X.scale(1,.55+.45*Math.abs(Math.cos(T*4*(1-k))));X.fillStyle='#c8382a';X.beginPath();X.moveTo(-20,-9);X.lineTo(-7,-5);X.lineTo(8,-7);X.lineTo(21,-11);X.lineTo(16,1);X.lineTo(22,10);X.lineTo(6,6);X.lineTo(-9,8);X.lineTo(-22,11);X.lineTo(-16,0);X.closePath();X.fill();X.restore()}}
+const DRAW=[page1,page2,page3];
+let p=0,t0=0,li=-1,ready=false,jump=0;
+const words=document.getElementById('words'),$=i=>document.getElementById(i);
+const now=()=>(performance.now()-t0)/1000+jump;
+function go(n){p=(n+PAGES.length)%PAGES.length;t0=performance.now();jump=calm?40:0;li=-1;words.classList.add('off');$('n').textContent=`${p+1} / ${PAGES.length}`}
+function show(i){li=i;const [,who,rom,th,en]=PAGES[p].lines[i];$('who').textContent=who;$('rom').textContent=rom;$('th').textContent=th;$('en').textContent=en;words.classList.remove('off')}
+function frame(){const T=window.still??now();X.clearRect(0,0,W,H);DRAW[p](T);
+ const L=PAGES[p].lines;let i=-1;L.forEach((l,k)=>{if(T>=l[0])i=k});
+ if(i>li)show(i);
+ if(p===2&&T>5.2&&T<L[1][0]&&li===0)words.classList.add('off');
+ requestAnimationFrame(frame)}
+function next(){if(!ready)return;const L=PAGES[p].lines,T=now();
+ if(li<L.length-1){jump+=Math.max(0,L[li+1][0]-T)}else go(p+1)}
+$('c').addEventListener('click',next);words.addEventListener('click',next);
+$('b-back').onclick=()=>go(p-1);$('b-again').onclick=()=>go(p);$('b-en').onclick=()=>document.body.classList.toggle('noen');
+function fit(){const side=innerHeight>innerWidth&&innerWidth<700;document.documentElement.classList.toggle('side',side);
+ const vw=side?innerHeight:innerWidth,vh=side?innerWidth:innerHeight,w=Math.min(vw,vh*W/H),s=$('stage');s.style.width=w+'px';s.style.height=w*H/W+'px';s.style.fontSize=Math.max(11,w/52)+'px'}
+addEventListener('resize',fit);fit();
+Promise.all(Object.entries(SRC).map(([k,v])=>{const i=new Image();i.src=v;I[k]=i;return i.decode()})).then(()=>{prepare();ready=true;go(0);frame()});
+window.seek=(n,T)=>{go(n);window.still=T};
+</script></body></html>
