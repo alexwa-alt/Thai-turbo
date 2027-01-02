@@ -68,6 +68,10 @@ If stories ever change what the game itself teaches, update `docs/learning/gramm
 
 The owner iterates a tale as its own one-file artifact, not inside the game, because it is much faster to rebuild (`trials/storybook/4C1/` is the latest example). It goes into the game once they are happy. Say “created” or “updated the artifact”, never “published”, and leave the live game alone.
 
+### Putting a story into the game
+
+Only when the owner asks. Read [storybook-in-the-app.md](storybook-in-the-app.md) first. **Cut-outs go in on sheets, never one file each** (`tools/story-sheets.py`, [how](storybook-in-the-app.md#pictures-go-in-on-sheets)): an artifact holds 512 files at most. Keep the source pictures one to a file in the story’s own folder, and have the player load and draw them with `tlPictures` and `tlDraw`.
+
 ### Language for the level
 
 The owner’s rule for every new story (2 January 2027): dialogue **and** narration fit the intended reader from the first draft.

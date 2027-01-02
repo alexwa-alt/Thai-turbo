@@ -96,4 +96,6 @@ A Thai speaker’s check; listening to the sound; reading aloud and recording (t
 
 ## 2B2 in the app
 
+A story added to the game keeps to a handful of files: join its pictures into one file, as 2B2 does, or put them on sheets ([how](storybook-in-the-app.md#pictures-go-in-on-sheets)).
+
 The app runs its own copy of this template, in `src/tales/2b2/`. See “A tale with its own player” in [storybook-in-the-app.md](storybook-in-the-app.md). A fix to the template here does not reach the app by itself.

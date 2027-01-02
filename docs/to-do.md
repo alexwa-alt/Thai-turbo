@@ -208,7 +208,8 @@ Suggested in a chat about the phone app, and not agreed unless it says so.
 
 ## Small loose ends
 
-- `Low` **Keep the game’s file count down** (suggested, not agreed): the game is 443 files, and one unconfirmed report says an artifact holds at most 511. Pack each new story’s pictures into a few files, and the small place pictures (`game/art/t-*`) into a few sheets or data files. Check the real limit first.
+- `Low` **Keep the game’s file count down** (suggested, not agreed): the game is 443 files, and a test on 2 January 2027 found that an artifact holds at most 512. Pack each new story’s pictures into a few files, and the small place pictures (`game/art/t-*`) into a few sheets or data files.
+- `Medium` **Make the game’s pictures smaller** (suggested, not agreed): pack pictures as large ordinary image files rather than as text, which is a third bigger (an artifact refused a binary pack in a test), and make the larger pictures again from their originals at a slightly lower WebP quality (80 saved about a fifth on a test). Compare by eye on a phone first.
 - `High` **Real voices:** the game can record and use them, but there are no recordings yet. It needs three to five Thai speakers, about 30 lines each. Recordings stay out of this public repository.
 - `High` **The trial lesson’s computer voice:** its tones are often wrong. The [feature handover](handovers/handover-features.md) compares replacements.
 - `Medium` **Faces that react:** 23 people have them. Everyone else keeps one expression.
@@ -232,6 +233,17 @@ These can’t be done by Claude.
 - [ ] `Medium` On your iPhone, in Tales: is the Thai above the words big enough, and do recording, AI feedback and saving the MP3 work?
 - [ ] `Medium` Look over the tags on the 29 stories, especially which folk tales are marked for children
 - [ ] `Low` On the taller cards under “Every day”, have the thin lines gone?
+
+## Getting the structure ready for a phone app
+
+Suggested on 2 January 2027 after a look over the project. Not yet agreed.
+
+- `Medium` **Keep progress safe in the phone app:** it is saved only in the web view’s own storage, which a phone can clear, and the app version has no online saving. Move it to the phone’s storage, with a backup.
+- `Low` **Make room for more stories in the artifact:** 424 of 512 files are used. A story on sheets takes about 16, so about five more fit. The 84 `game/art/t-*` pictures could go on sheets, and a story could be cut to fewer files.
+- `Medium` **Separate source from built files:** `game/` mixes hand-written code, pictures and files made by `build.sh`, and story source art sits in `trials/`. Give sources their own folders and stop committing what can be rebuilt.
+- `Medium` **Try the game inside a phone’s web view early:** it fetches some of its own files while running, which may fail when they are opened straight from the app bundle.
+- `Low` **Ship the MP3 maker with the game:** it is fetched from a public code host when first used, so it needs a connection.
+- `Low` **Protect `main` on GitHub:** require the tests to pass before a merge.
 
 ## From other chats
 

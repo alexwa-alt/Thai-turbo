@@ -4,7 +4,11 @@ chromium.launch=o=>launch({...o,args:['--use-fake-ui-for-media-stream','--use-fa
 const {run,seed}=require('./lib.js');
 // lamejs 1.2.1, if a copy has been put beside the tests (npm pack lamejs@1.2.1). Without it the MP3 check is skipped
 const LAME=(()=>{try{return require('fs').readFileSync(process.env.LAME||__dirname+'/lame.min.js','utf8')}catch{return ''}})();
-run(async({open,ok})=>{for(const [name,phone,dark] of [['phone',1,0],['laptop',0,1]]){
+run(async({open,ok})=>{
+ // an artifact holds 512 files at most: new story pictures go on sheets (tools/story-sheets.py)
+ const held=d=>require('fs').readdirSync(d,{withFileTypes:true}).reduce((n,e)=>n+(e.isDirectory()?held(d+'/'+e.name):1),0),files=held(__dirname+'/../game');
+ ok('the game fits in an artifact: '+files+' of 512 files',files<=512);
+for(const [name,phone,dark] of [['phone',1,0],['laptop',0,1]]){
  const g=await open({phone:!!phone,dark:!!dark,permissions:['microphone'],state:seed({set:{sp:1,rd:1,me:'m',lvl:'new'}})}),{p,ev,act}=g,wait=ms=>p.waitForTimeout(ms);
  const wide=()=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.querySelector('#body').scrollWidth<=document.querySelector('#body').clientWidth+1);
  ok(name+': Tales sits between Explore and My Thai',(await p.locator('#tabs button').allInnerTexts()).join()==='Today,Learn,Explore,Tales,My Thai');
