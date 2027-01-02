@@ -1,0 +1,24 @@
+[
+ {
+  "name": "batches/4rtuf1z51s0l5nhot6clq8p1eeowjv1tiya8",
+  "model": "gemini-nano-banana-2.1",
+  "key_var": "GEMINI_API_KEY3",
+  "keys": [
+   "commuter-sit",
+   "commuter-kneel"
+  ],
+  "submitted": "2027-01-02T03:00:16Z"
+ },
+ {
+  "name": "batches/rrahu95p2frbbe5lnxiph2nlk37n9smb5ji6",
+  "model": "gemini-nano-banana-3",
+  "key_var": "GEMINI_API_KEY3",
+  "keys": [
+   "ferry-river",
+   "ferry-deck",
+   "p2-close",
+   "p3-memory"
+  ],
+  "submitted": "2027-01-02T03:00:20Z"
+ }
+]

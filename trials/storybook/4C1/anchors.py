@@ -48,6 +48,7 @@ for n,(look,who) in C.items():
 for n,(look,scene) in S.items():
     style=NOW+SKY+"\n- Paint right to all four edges of the picture; no white border, vignette or frame." if look=='now' else THEN+PAGE
     out.append(req(n,'gemini-nano-banana-3','16:9','2K',f"SCENE: {scene}\n\n{style}"))
-os.makedirs(os.path.join(H,'prompts'),exist_ok=True)
-json.dump(out,open(os.path.join(H,'prompts','anchors.json'),'w'),indent=1)
-print(len(out),'requests')
+if __name__=="__main__":
+    os.makedirs(os.path.join(H,"prompts"),exist_ok=True)
+    json.dump(out,open(os.path.join(H,'prompts','anchors.json'),'w'),indent=1)
+    print(len(out),"requests")
