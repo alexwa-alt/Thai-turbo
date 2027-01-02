@@ -7,10 +7,23 @@ let tab=0;
 const held_=T=>Math.min(T,HOLD);
 /* W1: the sun goes down as you read and lamps come on along the far bank */
 let sunk=0,sunAt=0;
+/* everything in the river painting that is not open sky (roofs, trees, spire, water), found once,
+   column by column, so the sun can be drawn behind it */
+let land=null;const sunLayer=make(W,H);
+function landMask(){if(land)return land;const w=1200,h=Math.round(w*I.river.height/I.river.width),m=make(w,h,g=>g.drawImage(I.river,0,0,w,h)),g=m.getContext('2d'),d=g.getImageData(0,0,w,h),p=d.data,top=Math.round(h*.3);
+ for(let x=0;x<w;x++){let run=0,from=h;for(let y=top;y<h;y++){const i=(y*w+x)*4,a=p[i],b=p[i+1],c=p[i+2];run=a*.3+b*.59+c*.11<198||Math.max(a,b,c)-Math.min(a,b,c)>72?run+1:0;if(run===3){from=y-2;break}}
+  for(let y=0;y<h;y++)p[(y*w+x)*4+3]=y<from?0:255}
+ g.putImageData(d,0,0);return land=m}
 function demoSky(T){const k=D.w1;if(!k)return;const now_=performance.now(),dt=Math.min(.1,(now_-sunAt)/1000);sunAt=now_;
  const goal=window.still!==undefined?cl(window.still/10):[.12,.55,1][Math.max(0,rel)]??1;sunk+=(goal-sunk)*Math.min(1,dt*1.1);const s=sunk,B=k===2;
  X.save();X.globalCompositeOperation='multiply';const g=X.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgba(${B?'120,120,190':'190,170,215'},${s*(B?.85:.5)})`);g.addColorStop(.5,`rgba(255,${B?150:185},${B?110:150},${s*(B?.75:.45)})`);g.addColorStop(1,`rgba(${B?'130,100,160':'190,170,200'},${s*(B?.7:.4)})`);X.fillStyle=g;X.fillRect(0,0,W,H);X.restore();
- const sx=1010,sy=lerp(70,300,s);glow(sx,sy,B?210:130,'255,150,80',B?.7:.45);X.fillStyle=`rgba(255,${Math.round(lerp(235,130,s))},${Math.round(lerp(190,80,s))},${B?.95:.75})`;X.beginPath();X.arc(sx,sy,B?34:22,0,7);X.fill();
+ const sx=1070,sy=lerp(70,292,s),o=sunLayer.getContext('2d');
+ o.globalCompositeOperation='source-over';o.clearRect(0,0,W,H);
+ const h=o.createRadialGradient(sx,sy,0,sx,sy,B?210:130);h.addColorStop(0,`rgba(255,150,80,${B?.7:.45})`);h.addColorStop(1,'rgba(255,150,80,0)');o.fillStyle=h;o.fillRect(0,0,W,H);
+ o.fillStyle=`rgba(255,${Math.round(lerp(235,130,s))},${Math.round(lerp(190,80,s))},${B?.95:.75})`;o.beginPath();o.arc(sx,sy,B?34:22,0,7);o.fill();
+ o.globalCompositeOperation='destination-out';o.drawImage(landMask(),R.x,R.y,R.w,R.h);X.drawImage(sunLayer,0,0);
+ /* a little of the warmth still spills over the roofs */
+ glow(sx,sy,B?150:100,'255,150,80',.18);
  const r=rnd(61),N=B?34:18;for(let i=0;i<N;i++){const x=(i+.2+r()*.6)*(W/N)+(R.x+40),y=306+r()*20,on=cl((s-.2-((i*7)%N)/N*.75)*14);if(!on)continue;
   glow(x,y,B?24:14,'255,190,90',on*(B?.85:.6));X.fillStyle=`rgba(255,236,180,${on})`;X.beginPath();X.arc(x,y,B?3.6:2.4,0,7);X.fill();
   for(let j=1;j<(B?8:5);j++){X.fillStyle=`rgba(255,200,110,${on*(.5-j*.055)})`;X.fillRect(x-5+Math.sin(T*3+j*1.7+i)*j*1.4,y+12+j*8,10,2)}}}
