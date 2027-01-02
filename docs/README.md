@@ -14,9 +14,10 @@ An index of the project’s plans and notes. All paths start at the top of the r
 | File | What it is |
 |---|---|
 | [`grammar-checklist.md`](learning/grammar-checklist.md) | Every topic in *Thai Reference Grammar*, and whether and where the game teaches it. Update it in the same commit as any change to the grammar taught |
-| [`recurrence-report.md`](learning/recurrence-report.md) | Words taught in one conversation that hardly come back in others. Made by a script: don’t edit it by hand. To remake it: `./build.sh && OUT=docs/learning/recurrence-report.md node tools/recurrence.js` |
+| [`recurrence-report.md`](learning/recurrence-report.md) | Words taught in one conversation that hardly come back in later ones, as a level 1 player meets them. Made by a script: don’t edit it by hand. To remake it: `./build.sh && OUT=docs/learning/recurrence-report.md node tools/recurrence.js` |
 | [`word-frequency.md`](learning/word-frequency.md) | Where to find how common Thai words are, and the rank of every word the conversations teach |
-| [`grammar-quests-research.md`](learning/grammar-quests-research.md) | Research, stories and draft Thai for the 13 Grammar Quests not yet built |
+| [`word-plan.md`](learning/word-plan.md) | For each conversation, in play order: the words it teaches and the older everyday words to bring back, so that each is needed in three conversations. Edited by hand as lessons are rewritten; `tests/recur.js` checks the finished ones |
+| [`grammar-quests-research.md`](learning/grammar-quests-research.md) | Research, stories and first-draft Thai for Grammar Quests 10 to 22. The quests themselves are in `data/grammar-quests5.js` and `data/grammar-quests6-*.js` |
 | [`new-lessons-plan.md`](learning/new-lessons-plan.md) | The plan for giving every conversation the new-style lesson, in batches. Batches 4 to 7 are still to do |
 | [`new-lessons-research.md`](learning/new-lessons-research.md) | The research, the comparison with other apps and the design behind the new-style lessons |
 
@@ -58,6 +59,7 @@ These are dated snapshots. Check what they say against the code before relying o
 | File | What it is |
 |---|---|
 | [`handover-features.md`](handovers/handover-features.md) | Suggested features, from a comparison with Rosetta Stone. Not approved for building |
+| [`handover-lesson-writing.md`](handovers/handover-lesson-writing.md) | How to write an essential, story or short-form lesson: files, fields, checks, and how several writers can work at once |
 | [`handover-buffalo-story.md`](handovers/handover-buffalo-story.md) | How the first story, the little buffalo, was to be put into the game. That is now done |
 
 ## Where to put a new document

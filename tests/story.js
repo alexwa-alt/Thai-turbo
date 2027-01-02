@@ -1,6 +1,7 @@
 const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
 const D=__dirname+'/../game',OUT=__dirname;const ty={html:'text/html',js:'text/javascript',css:'text/css',webp:'image/webp'};
-const srv=http.createServer((q,r)=>{const f=path.join(D,q.url==='/'?'index.html':q.url.split('?')[0]);fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':(ty[f.split('.').pop()]||'text/plain')+';charset=utf-8'});r.end(b||'')})}).listen(0);
+const {right}=require('./hands.js');
+const srv=http.createServer((q,r)=>{const f=path.join(D,q.url==='/'?'index.html':q.url.split('?')[0]);fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':(ty[f.split('.').pop()]||'text/plain')+';charset=utf-8'});if(q.url.startsWith('/app.js')){b=String(b);const i=b.lastIndexOf('}');b=b.slice(0,i)+';self.__ev=s=>eval(s);'+b.slice(i)}r.end(b||'')})}).listen(0);
 const mock=()=>{const store=JSON.parse(sessionStorage.getItem('DB')||'null');window.T={said:[],prompts:[],sets:0};let val=store,cbs=[];
  const snap=()=>({exists:!!val,data:()=>Object.freeze(JSON.parse(JSON.stringify(val))),metadata:{fromCache:false}});
  const sample={json:async(i,o)=>{T.prompts.push(i);await new Promise(r=>setTimeout(r,60));if(T.fail){T.fail=0;throw {code:'upstream_error'}}
@@ -22,13 +23,16 @@ const mock=()=>{const store=JSON.parse(sessionStorage.getItem('DB')||'null');win
      for(const d of B.querySelectorAll('.goods>div')){const id=d.querySelector('[data-act=more]').dataset.id,g=GOODS[id];const k=N.findIndex(n=>txt.includes(g.th+n+g.cth));if(k>=0)for(let z=0;z<=k;z++)B.querySelector(`[data-act=more][data-id=${id}]`).click()}
      B.querySelector('[data-act=order-give]').click();return B.querySelector('.good')?'x':'ORDER '+txt+B.innerText}
    if(q('.grid')&&q('[data-act=tiles-check]')){document.querySelectorAll('.grid [data-ok="1"]').forEach(x=>x.click());c('[data-act=tiles-check]');return 'x'}
+   if(c('[data-act=speak-as][data-k="m"]')||c('[data-act=loop-go]'))return 'x';
+   if(__ev("screen==='loop'&&loopNow().k==='hand'&&lp.at==='ask'"))return 'hand';
    if(q('#body .lp'))return c('[data-act=loop-next]')||c('[data-act=loop-said]')||c('[data-act=loop-do]')||c('[data-act=loop-open]')||c('[data-act=loop-had][data-v="1"]')||c('[data-act=loop-pick][data-ok="1"]')||(()=>{const l=[...B.querySelectorAll('[data-act=loop-tap]:not([data-tried])')][0];if(!l)return 0;l.dataset.tried=1;l.dispatchEvent(new MouseEvent('click',{bubbles:true}));return 1})()?'x':'wait';
    if(c('[data-act=write-show]'))return 'x';
    if(c('[data-act=meet-next]')||c('[data-act=next]')||c('[data-act=spot-next]')||c('[data-act=trace]'))return 'x';
    if(q('#sheet h2').textContent==='Trace it')return c('[data-act=spot]')&&'x';
    if(c('[data-act=pick][data-ok="1"]')||c('[data-act=spot-pick][data-ok="1"]'))return 'x';
    if(c('[data-act=reveal-say]'))return 'x';if(c('[data-act=grade][data-r="3"]'))return 'x';return 'stop:'+q('#sheet h2').textContent});
-   if(w!=='x'&&w!=='wait')return w;await p.waitForTimeout(await p.locator('#body .lp').count()?310:12)}return 'LOOP'};
+   if(w==='hand'){const ev=(f,...a)=>p.evaluate(([f,a])=>__ev('('+f+')')(...a),[String(f),a]);await p.waitForTimeout(40);await right({p,ev});continue}
+   if(w!=='x'&&w!=='wait')return w;await p.waitForTimeout(await p.locator('#body .lp').count()?40:12)}return 'LOOP'};
  const rwx=p=>p.evaluate(()=>{window.RWX=[NOTES_WORDS,NEW_WORDS,...Object.values(PLACE_WORDS),READ_WORDS].join('\n').split('\n').filter(Boolean).map(r=>{const c=r.split('|');return {id:c[0],th:c[1].replace(/[/*]/g,'')}})});
 
  const p=await mk({viewport:{width:1100,height:1000}},1);await rwx(p);await p.screenshot({path:OUT+'/s0.png'});

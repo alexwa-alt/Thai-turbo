@@ -4,7 +4,7 @@
 >
 > **Where it stands:** batches 1 to 3 are built. Batches 4 to 7 are agreed but paused: see [to-do item 2](../to-do.md#2-new-style-lessons-for-the-other-stories).
 >
-> **In the code:** the lesson steps are in `src/61-loop.js`, the words and story for each lesson in `data/loops.js` and `data/loops3.js`, pictures in `src/61b-loop-pictures.js`, hand actions in `src/61d-loop-hands.js` and `src/61e-hands-party.js`, and tests in `tests/loop.js` and `tests/loops.js`.
+> **In the code:** the lesson steps are in `src/61-loop.js`, the words and story for each lesson in `data/loops.js` and `data/loops3.js`, pictures in `src/61b-loop-pictures.js`, hand actions in `src/61d-loop-hands.js` and `src/61e-hands-party.js`, and tests in `tests/loop.js` and `tests/loops.js`. Lessons written since have a file for each batch: see [how to write one](../handovers/handover-lesson-writing.md).
 
 **Every conversation gets the loop built for “The wrong key”, in seven batches, main story first. In the same sweep, English comes out from under the Thai at every level, and words become tap-to-translate.** The research backs that second change, with one condition: the meaning has to stay easy to reach, especially for beginners.
 

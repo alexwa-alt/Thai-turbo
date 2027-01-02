@@ -2,7 +2,7 @@
 
 Every topic in the contents pages of *Thai Reference Grammar*, and whether Yak Rian teaches it yet. This file is the master copy: update it here, in the same commit as the change to the game.
 
-On 31 December 2026: **61 covered, 160 partly, 24 not yet**, out of 245.
+On 2 January 2027: **70 covered, 151 partly, 24 not yet**, out of 245.
 
 ## What the marks mean
 
@@ -41,7 +41,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 1.2 | Relationship terms used as pronouns | 2 | ✅ covered | Quest: What Do I Call You? (pêe, nóhng, lung, bpâa) |  |
 | 1.3 | Other words used to address people | 3 | ✅ covered | Who am I talking to? (mǒh, kruu, châang) |  |
 | 1.4 | Titles | 4 | 🟡 partly | khun + name only |  |
-| 1.5 | Basic word order | 5 | 🟡 partly | Seen in every sentence, but describing things isn’t taught yet | Lost Property |
+| 1.5 | Basic word order | 5 | ✅ covered | Quest: Lost Property (thing, what it’s like, then whose) |  |
 | 1.6 | “To be” in Thai | 6 | 🟡 partly | bpen, yùu and kue are each taught, but never compared |  |
 | 1.7 | “There is/there exists/it happened” | 9 | 🟡 partly | mee in examples, gòed as a word card |  |
 | 1.8 | The prefix kwam | 10 | ✅ covered | Word families: kwaam |  |
@@ -55,8 +55,8 @@ The marks come from searching the whole game, then reading what was found. Topic
 |---|---|---|---|---|---|
 | 2.1 | “It” | 23 | 🟡 partly | man as a word card |  |
 | 2.2 | “This/that” | 24 | ✅ covered | Small-word questions: née, nán, nân, nêe |  |
-| 2.3 | “That” (relative pronoun) | 27 | ✅ covered | Sentence pattern: têe | The One in the Hat |
-| 2.4 | Possessive | 28 | ✅ covered | Quest: The Wrong Party (kǒhng krai); small-word question: kǒhng | Lost Property |
+| 2.3 | “That” (relative pronoun) | 27 | ✅ covered | Sentence pattern: têe; quest: The One in the Hat |  |
+| 2.4 | Possessive | 28 | ✅ covered | Quest: The Wrong Party (kǒhng krai); small-word question: kǒhng; quest: Lost Property (kǒhng + person) |  |
 | 2.5 | Numbers of things | 29 | ✅ covered | Quest: Two of Everything |  |
 | 2.6 | “Kind/style” | 30 | 🟡 partly | Small-word question: yàang; bàeb only in examples |  |
 | 2.7 | “More things/other things” | 32 | 🟡 partly | ìig and ùen as word cards |  |
@@ -70,11 +70,11 @@ The marks come from searching the whole game, then reading what was found. Topic
 | No. | Topic | Page | Mark | Where, or what’s missing | Planned |
 |---|---|---|---|---|---|
 | 3.1 | “This person/that person” | 41 | 🟡 partly | khon née in examples only |  |
-| 3.2 | “Who” (relative pronoun) | 43 | ✅ covered | Small-word question: têe (“the person I met”) | The One in the Hat |
+| 3.2 | “Who” (relative pronoun) | 43 | ✅ covered | Small-word question: têe (“the person I met”); quest: The One in the Hat |  |
 | 3.3 | Numbers of people | 44 | ✅ covered | Quest: Two of Everything (khon) |  |
 | 3.4 | “Someone” | 47 | 🟡 partly | Examples only (mee khon …, “someone …”) |  |
 | 3.5 | “Anybody/nobody” | 49 | 🟡 partly | mâi mee krai in examples only |  |
-| 3.6 | “Everyone/some people” | 50 | 🟡 partly | baang khon and túg khon in examples and word cards |  |
+| 3.6 | “Everyone/some people” | 50 | 🟡 partly | baang khon and túg khon in examples and word cards; túg explained with a tip in the lesson “The night of the fair” |  |
 | 3.7 | “More people/other people/another person” | 51 | 🟡 partly | ìig and ùen as word cards |  |
 | 3.8 | “Myself/yourself” | 53 | ✅ covered | Small-word question: ayng |  |
 | 3.9 | “Together” | 55 | ✅ covered | Small-word question: gan |  |
@@ -91,17 +91,17 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 4.4 | Confirmation questions | 62 | ✅ covered | Quest: Nothing Too Spicy (châi mái); practised again in the Side Quest Redecorate your home |  |
 | 4.5 | Reuh: variations | 64 | ✅ covered | Small word: rǒe; small-word question: bplào; quest: Ten Minutes to Go (rǔe yang) |  |
 | 4.6 | “What?” | 66 | ✅ covered | Quest: The Wrong Party; sentence pattern: à-rai |  |
-| 4.7 | “Which?” | 67 | 🟡 partly | nǎi met inside têe-nǎi and khon nǎi |  |
+| 4.7 | “Which?” | 67 | ✅ covered | Quest: The One in the Hat (khon nǎi); also met inside têe-nǎi |  |
 | 4.8 | “Who?/Which person?” | 68 | ✅ covered | Quest: The Wrong Party (krai) |  |
-| 4.9 | “Why?” | 68 | 🟡 partly | tam-mai as a word card | The Worst Excuses |
-| 4.10 | “When?” | 70 | 🟡 partly | mûea-rài as a word card | Three Invitations |
-| 4.11 | “Where?” | 70 | ✅ covered | Quest: Lost in the Ancient City (têe-nǎi) |  |
-| 4.12 | “How much?” | 71 | 🟡 partly | tâo-rài as a word card |  |
+| 4.9 | “Why?” | 68 | ✅ covered | Quest: The Worst Excuses (tam-mai at the front) |  |
+| 4.10 | “When?” | 70 | ✅ covered | Quest: Three Invitations (mûea-rài, at the end) |  |
+| 4.11 | “Where?” | 70 | ✅ covered | Quest: Lost in the Ancient City (têe-nǎi). Lesson at levels 1 and 2: Water everywhere (yùu têe-nǎi, and short yùu nǎi) |  |
+| 4.12 | “How much?” | 71 | 🟡 partly | Essential “At the check-out”: what it is, then tâo-rài, asked in the lesson. “How long” and “how far” aren’t practised |  |
 | 4.13 | “How many?” | 72 | 🟡 partly | Quest: Two of Everything. The learner answers gèe but doesn’t ask it |  |
 | 4.14 | “To what extent?/to what point?” | 72 | 🟡 partly | kâe-nǎi in examples only |  |
 | 4.15 | “How?/in what way?” | 73 | 🟡 partly | yang-ngai as a word card |  |
 | 4.16 | “What kind?” | 75 | 🟡 partly | Examples only |  |
-| 4.17 | “Some” with questions | 75 | ✅ covered | Small-word question: bâang | Who Ate the Pizza? |
+| 4.17 | “Some” with questions | 75 | ✅ covered | Small-word question: bâang; quest: Who Ate the Pizza?; sentence pattern: à-rai bâang |  |
 
 ## 5. Expanded sentences
 
@@ -117,11 +117,11 @@ The marks come from searching the whole game, then reading what was found. Topic
 
 | No. | Topic | Page | Mark | Where, or what’s missing | Planned |
 |---|---|---|---|---|---|
-| 6.1 | Present | 87 | ✅ covered | Sentence pattern: gam-lang | Where Is Everybody? |
-| 6.2 | Future | 88 | ✅ covered | Sentence pattern: jà; small-word question: jà | Three Invitations |
+| 6.1 | Present | 87 | ✅ covered | Sentence pattern: gam-lang; quest: Where Is Everybody? (gam-lang, yùu, and gam-lang jà, “about to”) |  |
+| 6.2 | Future | 88 | ✅ covered | Sentence pattern: jà; small-word question: jà; quest: Three Invitations (time word first, and when jà can be left out) |  |
 | 6.3 | Past † | 91 | 🟡 partly | láew, rǔe yang and yesterday-type words are taught. bpai/maa before láew is in examples only. “Was doing” (gam-lang in the past) wasn’t found |  |
 | 6.4 | Dai before verbs † | 93 | 🟡 partly | dâai (“got to”), mâi dâai (“didn’t”) and yang mâi dâai are taught. “Not as you thought” and “as you told me to” aren’t |  |
-| 6.5 | “Ever/never/used to” † | 96 | 🟡 partly | “Ever” and “never” are taught (sentence pattern: koei). “Used to” is in examples only | Two Truths and a Lie |
+| 6.5 | “Ever/never/used to” † | 96 | 🟡 partly | “Ever”, “never” and “not yet” are taught (quest: Two Truths and a Lie; sentence pattern: koei). “Used to” is in examples, and heard once in the quest |  |
 
 ## 7. Using verbs
 
@@ -135,8 +135,8 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 7.6 | “Anyway” | 107 | ⬜ not yet |  |  |
 | 7.7 | “Again/more” with actions | 108 | 🟡 partly | ìig as a word card |  |
 | 7.8 | “Not anymore/never again” | 110 | 🟡 partly | mâi … láew is taught, “never again” isn’t |  |
-| 7.9 | “Want to/would like to” | 111 | 🟡 partly | yàag as a word card. Side Quest: Redecorate your home practises yàag + verb and yàag hâi … bpen … (“I’d like it to be …”) without explaining them | The Wish List |
-| 7.10 | “Can/could/able to” | 112 | ✅ covered | Sentence patterns: dâai mái, mâi dâai | The House Rules |
+| 7.9 | “Want to/would like to” | 111 | ✅ covered | Quest: The Wish List (yàag + action, yàag dâai + thing, mâi yàag); sentence pattern: yàag. Side Quest: Redecorate your home practises yàag + verb and yàag hâi … bpen … (“I’d like it to be …”) |  |
+| 7.10 | “Can/could/able to” | 112 | ✅ covered | Sentence patterns: dâai mái, mâi dâai; a note in the essential Help a rider find you; quest: The House Rules (being allowed, and mâi dâai before or after the action) |  |
 | 7.11 | Expressions with dai | 115 | 🟡 partly | A few in examples |  |
 | 7.12 | “Must/have to” | 116 | 🟡 partly | dtông as a word card |  |
 | 7.13 | “Should/should have” | 117 | 🟡 partly | “Should” as a word card, “should have” missing |  |
@@ -158,9 +158,9 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 8.1 | “Let/allow” | 135 | 🟡 partly | hâi as a word card |  |
 | 8.2 | “Cause” | 137 | 🟡 partly | tam-hâi as a word card |  |
 | 8.3 | “Have/make someone do something” | 139 | ⬜ not yet |  |  |
-| 8.4 | “For me/for you” | 140 | ✅ covered | Quest: Donut Is Asleep; sentence pattern: hâi nòi | Moving Day |
+| 8.4 | “For me/for you” | 140 | ✅ covered | Quest: Donut Is Asleep; sentence pattern: hâi nòi; quest: Moving Day |  |
 | 8.5 | Expressions with hai | 141 | 🟡 partly | Examples only (gin hâi mòd, lâo hâi fang) |  |
-| 8.6 | Requests | 142 | ✅ covered | Quests: Donut Is Asleep, The Boss Is Listening | Moving Day |
+| 8.6 | Requests | 142 | ✅ covered | Quests: Donut Is Asleep, The Boss Is Listening; kǒh + a thing in the essential “Your usual, or something new”; quest: Moving Day (chûay … nòi) |  |
 
 ## 9. Conjunctions
 
@@ -169,15 +169,15 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 9.1 | “And” | 147 | 🟡 partly | gàb and láew-gôh as word cards |  |
 | 9.2 | “Also/too/either” | 148 | ✅ covered | Small words: gôh, dûay |  |
 | 9.3 | “Although/even though/even if” | 150 | 🟡 partly | táng-têe is taught, “even if” isn’t |  |
-| 9.4 | “Because” | 151 | ✅ covered | Sentence pattern: próh | The Worst Excuses |
+| 9.4 | “Because” | 151 | ✅ covered | Sentence pattern: próh; quest: The Worst Excuses |  |
 | 9.5 | “But” | 153 | 🟡 partly | dtàe as a word card |  |
 | 9.6 | “Except/besides/unless” | 154 | 🟡 partly | Word cards only |  |
-| 9.7 | “If” | 156 | ✅ covered | Sentence pattern: tâa | If the Van Comes |
+| 9.7 | “If” | 156 | ✅ covered | Sentence pattern: tâa; quest: If the Van Comes |  |
 | 9.8 | “In case” | 158 | ✅ covered | Small-word question: pùea |  |
 | 9.9 | “Instead” | 158 | 🟡 partly | taen as a word card |  |
 | 9.10 | “Or” | 159 | 🟡 partly | rǔe as a word card (taught only in questions; practised as “light or dark?” in the Side Quest Redecorate your home) |  |
 | 9.11 | “Or else/otherwise” | 160 | 🟡 partly | dǐaw as “or else” in examples only. Other words for “otherwise” weren’t found |  |
-| 9.12 | “So/therefore” | 160 | 🟡 partly | gôh-loei as a word card | The Worst Excuses |
+| 9.12 | “So/therefore” | 160 | ✅ covered | Quest: The Worst Excuses (gôh-loei, and the same reason turned round with próh) |  |
 | 9.13 | “So/therefore/then” in responses | 163 | 🟡 partly | ngán as a word card |  |
 | 9.14 | “So that/in order to” | 164 | 🟡 partly | jà dâai and pûea have word cards and examples, but aren’t explained |  |
 | 9.15 | “Whether (or not)” | 166 | ⬜ not yet |  |  |
@@ -186,7 +186,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 
 | No. | Topic | Page | Mark | Where, or what’s missing |
 |---|---|---|---|---|
-| 10.1 | Meanings and functions † | 167 | 🟡 partly | gôh is taught as “also”, “well, all right” and with tâa (“if”). “Still” and “then” aren’t explained |
+| 10.1 | Meanings and functions † | 167 | 🟡 partly | gôh is taught as “also”, “well, all right” and with tâa (“if”), where its place after the person is taught too (quest: If the Van Comes). “Still” and “then” aren’t explained |
 | 10.2 | Gaw at the beginning of sentences | 168 | ✅ covered | Small word: gôh (gôh dee, gôh dâai) |
 | 10.3 | Gaw with repeated words | 169 | 🟡 partly | One example (bpai gôh bpai) |
 | 10.4 | Expressions with gaw | 171 | 🟡 partly | gôh-dâai is taught, others aren’t |
@@ -219,7 +219,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 11.16 | Other phrases with “enough” | 206 | 🟡 partly | Examples only (poh-dee, poh láew) |  |
 | 11.17 | “Only/just” | 208 | ✅ covered | Small-word question: tâo-nán; word card: kâe |  |
 | 11.18 | Quantifiers with requests and suggestions | 212 | ✅ covered | Small word: nòi |  |
-| 11.19 | “More/less” | 214 | 🟡 partly | gwàa is taught, amounts aren’t | The Better Room |
+| 11.19 | “More/less” | 214 | 🟡 partly | gwàa is taught, and mâag gwàa after “like” (quest: The Better Room). Amounts aren’t |  |
 | 11.20 | “Increase/decrease” | 218 | 🟡 partly | Word cards only |  |
 | 11.21 | “Up to an amount/to this extent” | 221 | 🟡 partly | kà-nàad-née and kâe-née in word lists and examples only |  |
 | 11.22 | Using numbers | 224 | 🟡 partly | 1–10 are taught; bigger numbers are word cards |  |
@@ -229,21 +229,21 @@ The marks come from searching the whole game, then reading what was found. Topic
 
 | No. | Topic | Page | Mark | Where, or what’s missing | Planned |
 |---|---|---|---|---|---|
-| 12.1 | “The same” | 229 | 🟡 partly | mǔean-gan as a word card | The Taste Test |
+| 12.1 | “The same” | 229 | ✅ covered | Quest: The Taste Test (mǔean-gan); sentence pattern: mǔean-gan mái |  |
 | 12.2 | “The same”: other phrases | 231 | 🟡 partly | Examples only (mǔean doem, … diaw gan) |  |
 | 12.3 | “Similar” | 233 | ⬜ not yet |  |  |
-| 12.4 | “Different” | 234 | 🟡 partly | dtàang-gan as a word card | The Taste Test |
-| 12.5 | Comparative: “bigger/better” | 237 | ✅ covered | Sentence pattern: gwàa | The Better Room |
-| 12.6 | Comparative: other phrases | 238 | 🟡 partly | Examples only (gwàa doem, gwàa née, mâag gwàa) |  |
+| 12.4 | “Different” | 234 | 🟡 partly | Quest: The Taste Test teaches mâi mǔean-gan. dtàang-gan is a word card |  |
+| 12.5 | Comparative: “bigger/better” | 237 | ✅ covered | Sentence pattern: gwàa; quest: The Better Room |  |
+| 12.6 | Comparative: other phrases | 238 | 🟡 partly | Quest: The Better Room teaches chôhb … mâag gwàa. gwàa doem and gwàa née are in examples only |  |
 | 12.7 | “Even” | 240 | ✅ covered | Small-word question: máe-dtàe |  |
-| 12.8 | Superlative: “the biggest/the best” | 241 | 🟡 partly | têe-sùd as a word card | The Better Room |
+| 12.8 | Superlative: “the biggest/the best” | 241 | ✅ covered | Quest: The Better Room (têe-sùd) |  |
 | 12.9 | Other patterns: comparative and superlative | 242 | 🟡 partly | Small-word question: yîng … yîng |  |
 | 12.10 | “Become bigger/better” | 243 | 🟡 partly | Examples only (dee kûen) |  |
-| 12.11 | “Equal” | 245 | 🟡 partly | tâo-gan as a word card | The Taste Test |
+| 12.11 | “Equal” | 245 | ✅ covered | Quest: The Taste Test (tâo-gan, tâo gàb) |  |
 | 12.12 | Other phrases with “equal” | 247 | ⬜ not yet |  |  |
 | 12.13 | The verb “compare” | 250 | ⬜ not yet |  |  |
 | 12.14 | “Like this/like that” | 250 | 🟡 partly | yàang-née and bàeb-née in examples |  |
-| 12.15 | “Like/as” | 253 | 🟡 partly | mǔean as a word card | The Taste Test |
+| 12.15 | “Like/as” | 253 | 🟡 partly | Quest: The Taste Test teaches mǔean gàb (“the same as”). Other uses are word cards only |  |
 | 12.16 | “Looks/looks like/seems” | 257 | 🟡 partly | Examples only (duu dee) |  |
 | 12.17 | “It appears that”: using tha | 259 | ⬜ not yet |  |  |
 
@@ -309,7 +309,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 | 15.7 | Present time phrases | 311 | 🟡 partly | Word cards only |
 | 15.8 | Past time phrases | 312 | 🟡 partly | Word cards only |
 | 15.9 | Past phrases with phan ma | 318 | ⬜ not yet |  |
-| 15.10 | Future time phrases | 318 | 🟡 partly | Word cards only |
+| 15.10 | Future time phrases | 318 | 🟡 partly | Quest: Three Invitations uses prûng-née and kuen-née. The others are word cards only |
 | 15.11 | “When” (as a conjunction) | 323 | ✅ covered | Small-word question: dtohn |
 | 15.12 | Other words for “when” | 325 | 🟡 partly | mûea with a time in examples only |
 | 15.13 | Talking about time | 326 | 🟡 partly | Examples only (mâi mee way-laa) |
@@ -321,7 +321,7 @@ The marks come from searching the whole game, then reading what was found. Topic
 |---|---|---|---|---|
 | 16.1 | “Before” | 331 | 🟡 partly | gòhn as a word card |
 | 16.2 | “Before this/before that” | 333 | ⬜ not yet |  |
-| 16.3 | “First, before something else” | 334 | 🟡 partly | gòhn as a word card |
+| 16.3 | “First, before something else” | 334 | 🟡 partly | gòhn as a word card, and explained with a tip in the lesson “Plan the temple fair”; no quest |
 | 16.4 | “Then” | 334 | ✅ covered | Words that go together: other uses of láew |
 | 16.5 | “After” | 336 | 🟡 partly | One example (lǎng-jàag nán) |
 | 16.6 | “After this/from now on” | 338 | 🟡 partly | dtòh-bpai as a word card |

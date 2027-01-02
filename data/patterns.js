@@ -66,6 +66,16 @@ MORE.patterns=[
 อ่าน|àan|What are you reading?
 รอ|roh|What are you waiting for?
 พูด|pûud|What are you saying?`},
+// Comes back after the quest Lost Property, so its words are ones that quest or English already gave
+{id:'kohng',lv:1,th:'…ของผมครับ',rom:'… kǒhng phǒm khráb',key:'kǒhng',what:'It says whose something is',rule:'Name the thing, then say kǒhng and the person it belongs to.',ex:[L('กระเป๋าของผมครับ','grà-bpǎo kǒhng phǒm khráb','It’s my bag.'),L('กีตาร์ของเพื่อนครับ','gee-dtâa kǒhng pûean khráb','It’s my friend’s guitar.'),L('รีโมทของใครครับ','ree-môhd kǒhng krai khráb','Whose remote is it?')],swap:`
+กีตาร์|gee-dtâa|It’s my guitar.
+รีโมท|ree-môhd|It’s my remote.
+กาแฟ|gaa-fae|It’s my coffee.
+พิซซ่า|píd-sâa|It’s my pizza.
+เค้ก|kég|It’s my cake.
+โซฟา|soh-faa|It’s my sofa.
+กระเป๋าสีดำ|grà-bpǎo sěe dam|It’s my black bag.
+แก้ว|gâew|It’s my glass.`},
 {id:'daimai',lv:2,th:'…ได้ไหม',rom:'… dâai mái',key:'dâai mái',what:'It asks if something is possible or allowed',rule:'Say what you want to do, then dâai mái to ask if you can.',ex:[L('แถมได้ไหม','tǎem dâai mái','Could you throw it in for free?'),L('ขอถ่ายรูปใหม่ได้ไหม','kǒh tàai rûub mài dâai mái','Could I have a new photo taken?'),L('ไปวันเสาร์ได้ไหม','bpai wan-sǎo dâai mái','Can you go on Saturday?')],swap:`
 ลอง|lohng|Can I try it on?
 จ่ายด้วยบัตร|jàai dûay bàd|Can I pay by card?
@@ -84,6 +94,15 @@ MORE.patterns=[
 ผมไปวันเสาร์|phǒm bpai wan-sǎo|I can’t go on Saturday.
 จ่ายด้วยบัตร|jàai dûay bàd|You can’t pay by card.
 ผมกินกุ้ง|phǒm gin gûng|I can’t eat prawns.`},
+{id:'yaag',lv:2,th:'ผมอยาก…',rom:'phǒm yàag …',key:'yàag',what:'It says what you want to do',rule:'Say yàag, then the action. For something you’d like to have, say yàag dâai and then the thing.',ex:[L('ผมอยากกินพิซซ่า','phǒm yàag gin píd-sâa','I want to eat pizza.'),L('ผมอยากได้กีตาร์','phǒm yàag dâai gee-dtâa','I want a guitar.'),L('ผมไม่อยากไป','phǒm mâi yàag bpai','I don’t want to go.')],swap:`
+นอน|nohn|I want to sleep.
+กลับบ้าน|glàb bâan|I want to go home.
+กินเค้ก|gin kég|I want to eat cake.
+ไปคาเฟ่|bpai kaa-fây|I want to go to a café.
+ดูทีวี|duu tee-wee|I want to watch TV.
+พักผ่อน|pág-pòhn|I want to rest.
+ได้โซฟา|dâai soh-faa|I want a sofa.
+ได้กาแฟ|dâai gaa-fae|I want some coffee.`},
 {id:'ja',lv:2,th:'ผมจะ…',rom:'phǒm jà …',key:'jà',what:'It says what is going to happen',rule:'Put jà in front of the action to say you’re going to do it.',ex:[L('ผมจะมาช่วยลุง','phǒm jà maa chûay lung','I’ll come and help you, Uncle.'),L('จะไปสถานีสยาม','jà bpai sà-tǎa-nee sà-yǎam','I’m going to Siam station.'),L('คืนนี้พายุจะเข้า','kuen-née paa-yú jà kâo','A storm is coming in tonight.')],swap:`
 ไปตลาด|bpai dtà-làad|I’m going to the market.
 กลับบ้าน|glàb bâan|I’m going home.
@@ -120,6 +139,15 @@ MORE.patterns=[
 ซักผ้า|ság-pâa|I’m doing the laundry.
 ดูหนัง|duu nǎng|I’m watching a film.
 ต่อคิว|dtòh-kiw|I’m queuing.`},
+{id:'baang',lv:3,th:'…อะไรบ้าง',rom:'… à-rai bâang',key:'à-rai bâang',what:'It asks for the whole list, not just one thing',rule:'Ask the question, then add bâang to show you expect more than one answer.',ex:[L('กินอะไรบ้าง','gin à-rai bâang','What did you eat?'),L('ใครไปบ้าง','krai bpai bâang','Who’s going?'),L('เป็นยังไงบ้าง','bpen yang-ngai bâang','How are things?')],swap:`
+ซื้อ|súe|What are you buying, altogether?
+สั่ง|sàng|What did you order, altogether?
+ทำ|tam|What are all the things you do?
+ชอบกิน|chôhb gin|What sort of things do you like to eat?
+อยากได้|yàag dâai|What are all the things you’d like?
+ต้องใช้|dtông chái|What are all the things I need?
+มี|mee|What have you got?
+เอา|ao|What would you like, altogether?`},
 {id:'gwaa',lv:3,th:'อันนี้…กว่า',rom:'an-née … gwàa',key:'gwàa',what:'It compares two things',rule:'Say what it’s like, then gwàa to say “more”.',ex:[L('ร้านนี้ถูกกว่า','ráan née tùug gwàa','This shop is cheaper.'),L('วิวจากข้างบนสวยกว่า','wiw jàag kâang-bon sǔay gwàa','The view is better from up there.'),L('ห้องเล็กอุ่นกว่า','hôhng lég ùn gwàa','The small room is warmer.')],swap:`
 แพง|paeng|This one’s more expensive.
 ถูก|tùug|This one’s cheaper.
@@ -129,6 +157,15 @@ MORE.patterns=[
 เผ็ด|pèd|This one’s spicier.
 หนัก|nàg|This one’s heavier.
 เบา|bao|This one’s lighter.`},
+{id:'same',lv:3,th:'…เหมือนกันไหม',rom:'… mǔean-gan mái',key:'mǔean-gan',what:'It asks if two things are the same',rule:'Name what you’re comparing, then say mǔean-gan. For the same amount or the same price, say tâo-gan instead.',ex:[L('กาแฟเหมือนกันไหม','gaa-fae mǔean-gan mái','Are the coffees the same?'),L('ไม่เหมือนกัน','mâi mǔean-gan','They aren’t the same.'),L('ราคาเท่ากัน','raa-kaa tâo-gan','They’re the same price.')],swap:`
+เค้ก|kég|Are the cakes the same?
+โซฟา|soh-faa|Are the sofas the same?
+กระเป๋า|grà-bpǎo|Are the bags the same?
+สี|sěe|Are the colours the same?
+ห้อง|hôhng|Are the rooms the same?
+เมนู|may-nuu|Are the menus the same?
+สองอันนี้|sǒng an née|Are these two the same?
+ตั๋ว|dtǔa|Are the tickets the same?`},
 {id:'proh',lv:3,th:'ผมมาช้าเพราะ…',rom:'phǒm maa cháa próh …',key:'próh',what:'It gives the reason',rule:'Say what happened, then próh and the reason.',ex:[L('มาช้าเพราะรถเสีย','maa cháa próh ród-sǐa','I’m late because my car broke down.'),L('ยอดขายตกเพราะฝน','yôhd-kǎai dtòg próh fǒn','Sales are down because of the rain.'),L('รั้วพังเพราะควาย','rúa pang próh kwaai','The fence broke because of the buffalo.')],swap:`
 รถติด|ród-dtìd|I’m late because of the traffic.
 ฝนตก|fǒn dtòg|I’m late because it was raining.
