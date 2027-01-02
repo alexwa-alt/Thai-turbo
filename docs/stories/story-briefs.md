@@ -15,7 +15,7 @@ styles (suggested, not owner-mandated; owner said style varies per story):
   PUPPET: nang yai / Reiniger; lacy black silhouettes on glowing wash.
   NATURE: Cartoon Saloon + Gris; kranok flame patterns in cloud/water/canopy, colour returning.
   PAPER THEATRE: pinned card puppets on a shallow stage, aged earth colours (approved style T; no story uses it yet).
-writing_rules: everyday spoken Thai; short lines; one speaker per line, and record who says it (docs/stories/storybook-in-the-app.md); every line must be speakable aloud; new Thai needs native-speaker check. Romanisation must follow SPELLING in game/words.js. See CONTRIBUTING.md (avoid alcohol, politics, real monarchy, sexual content).
+writing_rules: everyday spoken Thai; short lines; one speaker per line, and record who says it (docs/stories/storybook-in-the-app.md); every line must be speakable aloud; new Thai needs native-speaker check. Dialogue and narration are written to the story's tier from the first draft: everyday words, plus 5 to 10 new words taught in a warm-up before the story, with line length, sentence types and grammar fit for that tier (.claude/skills/new-storybook/SKILL.md, "Language for the level"). A brief's plot does not justify extra rare words. Romanisation must follow SPELLING in game/words.js. See CONTRIBUTING.md (avoid alcohol, politics, real monarchy, sexual content).
 citation_status: entries marked (read) were opened and read; see OPEN_ITEMS for the rest.
 provenance values: NEW (invented for this app) | TRAD (retelling; see SRC).
 

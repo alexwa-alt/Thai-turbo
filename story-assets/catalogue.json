@@ -1039,6 +1039,212 @@
    "used_in": [
     "4C1"
    ]
+  },
+  {
+   "id": "W-riverside/paper-letter",
+   "set": "W-riverside",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "blank creased writing paper",
+   "tags": [
+    "paper",
+    "letter",
+    "speech"
+   ],
+   "files": [
+    "paper-letter.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-riverside/ferry-ticket",
+   "set": "W-riverside",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "blank torn ferry ticket",
+   "tags": [
+    "ticket",
+    "ferry",
+    "speech"
+   ],
+   "files": [
+    "ferry-ticket.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-riverside/notebook-page",
+   "set": "W-riverside",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "blank notebook page",
+   "tags": [
+    "paper",
+    "notebook",
+    "speech"
+   ],
+   "files": [
+    "notebook-page.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-riverside/sweet-bag",
+   "set": "W-riverside",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "flat paper sweet bag",
+   "tags": [
+    "shop",
+    "paper",
+    "speech"
+   ],
+   "files": [
+    "sweet-bag.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-riverside/torn-half-left",
+   "set": "W-riverside",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "left half of a torn sheet",
+   "tags": [
+    "paper",
+    "torn",
+    "speech"
+   ],
+   "files": [
+    "torn-half-left.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-riverside/torn-half-right",
+   "set": "W-riverside",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "right half of a torn sheet",
+   "tags": [
+    "paper",
+    "torn",
+    "speech"
+   ],
+   "files": [
+    "torn-half-right.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-riverside/envelope-sealed",
+   "set": "W-riverside",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "sealed old envelope",
+   "tags": [
+    "letter",
+    "envelope"
+   ],
+   "files": [
+    "envelope-sealed.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-riverside/envelope-open",
+   "set": "W-riverside",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "open old envelope",
+   "tags": [
+    "letter",
+    "envelope"
+   ],
+   "files": [
+    "envelope-open.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-riverside/bamboo-basket",
+   "set": "W-riverside",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "woven bamboo basket from above",
+   "tags": [
+    "basket",
+    "home",
+    "shop"
+   ],
+   "files": [
+    "bamboo-basket.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-riverside/red-sweet",
+   "set": "W-riverside",
+   "kind": "prop",
+   "reuse": "free",
+   "time": "any",
+   "description": "one sweet in red paper",
+   "tags": [
+    "sweet",
+    "shop"
+   ],
+   "files": [
+    "red-sweet.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
+  },
+  {
+   "id": "W-riverside/ferry-leaving",
+   "set": "W-riverside",
+   "kind": "background",
+   "reuse": "sparing",
+   "time": "evening",
+   "description": "the ferry sailing away down the river",
+   "tags": [
+    "ferry",
+    "river",
+    "evening"
+   ],
+   "files": [
+    "ferry-leaving.webp"
+   ],
+   "used_in": [
+    "4C1"
+   ]
   }
  ]
 }

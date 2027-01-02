@@ -40,7 +40,7 @@ Each stage ends with the owner's yes before the next starts. Small, visible step
 
 1. **Ask.** Which story (or propose one from the register), and anything the brief leaves open: page count, sound, anything special. Ask which phone and app it will be read in.
 2. **Design.** Propose, in a short table: the look as feature codes (`W -W6 TK2`), a palette, the signature transition, how pages and characters arrive, and one device that belongs to this story's plot. Run `python3 story-assets/assets.py find <family>` and say which library pictures could be reused. Include a short storyboard of the opening and ending. Check each against the register: the look differs from every story sharing its family (W, M, P, N, T) in at least the sub-style, palette and composition; the signature transition and arrival are new. Say what you are borrowing and from where, and open the reference pictures before claiming a likeness.
-3. **Words.** Page by page: romanised Thai (SPELLING in `game/words.js`), Thai script, English, who says it (one speaker a line; the narrator is blank), and what the picture shows. Tier controls vocabulary and grammar: reuse a small set of words and patterns, and count the words used only once. Check each speaker’s gender and particles. Flag every line as unchecked until a Thai speaker has read it.
+3. **Words.** Page by page: romanised Thai (SPELLING in `game/words.js`), Thai script, English, who says it (one speaker a line; the narrator is blank), and what the picture shows. Write to [the level](#language-for-the-level) from the first draft, never simplify afterwards, and send the warm-up words and the level check with the lines. Check each speaker’s gender and particles. Flag every line as unchecked until a Thai speaker has read it.
 4. **Anchors.** Generate only the main characters (each needs a clear face, for the portrait beside its lines) and one full scene, with the models in [pictures.md](pictures.md#which-model). Offer two options if the style is unproven. Once approved, do not restyle it.
 5. **Cost.** Order through the Batch API ([pictures.md](pictures.md#order-through-the-batch-api-the-default)) and quote batch prices. List every picture. **Search the library first** (`assets.py find <family> <word> --sheet …`), compare candidates side by side with the approved anchor, and never cross families. Mark reused and new, and give a price for the new ones before generating. Retries under [pictures.md](pictures.md#when-a-picture-underwhelms) are already approved: allow about a quarter extra for them.
 6. **One page.** Build page 1 with its arrival, idle movement and signature transition, to the standard in wonder.md. Publish it. Tune until the owner is happy: this is the standard for the rest.
@@ -50,6 +50,17 @@ Each stage ends with the owner's yes before the next starts. Small, visible step
 10. **Record.** Add new reusable pictures to the library (`assets.py add`), note reuses (`assets.py used`), run `assets.py check`. Update `docs/stories/story-register.md`, add to lessons.md whatever surprised you, run `python3 tools/export-skill.py` (it remakes the readable copy of this skill in `docs/`), commit and push.
 
 If stories ever change what the game itself teaches, update `docs/learning/grammar-checklist.md` (see CLAUDE.md).
+
+## Language for the level
+
+The owner’s rule for every new story (2 January 2027): dialogue **and** narration fit the intended reader from the first draft.
+
+1. **Fix the level first** (1 to 5, the speaking levels in `src/05b-levels.js`; the brief gives each story one), before writing a line.
+2. **Keep new words few.** Pick 5 to 10 words the reader at that level is likely not to know. These are the warm-up. Every other word should be an everyday one that the level can be expected to know. A rare or specialist word that doesn’t fit the warm-up is replaced, or the plot is told without it. Check doubtful words against the lists in `docs/learning/word-frequency.md`.
+3. **Teach them before the story opens**, in the warm-up ([how it works](../../../docs/stories/storybook-in-the-app.md#the-warm-up)), in a standalone trial too. It must not give the story away.
+4. **Keep lines short.** At most 5, 6, 7, 9 and 14 words a line for levels 1 to 5 (`GETS.words` in `src/05b-levels.js`). Split a longer thought into two lines.
+5. **Keep sentences and grammar simple for the level.** One idea a line, patterns used again and again, narration as plain as speech. No document yet says which grammar each level can manage, so name any clause inside a clause, unfamiliar connector or literary phrasing for the owner to judge.
+6. **Report the check** with the draft: the warm-up words, the longest line against the limit, and anything left above the level, with why.
 
 ## The ending
 

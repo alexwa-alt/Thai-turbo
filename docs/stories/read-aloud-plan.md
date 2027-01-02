@@ -22,7 +22,7 @@ A shelf of illustrated storybooks, matched to the reader's speaking level. The r
 ## Stages
 
 1. **Choose the art style** from the mock-ups in `trials/storybook/`. *(now)*
-2. **Write the story** in romanised Thai, one short line or two per page, with the Thai script and English kept beside each line. A Thai speaker checks it.
+2. **Write the story** in romanised Thai, one short line or two per page, with the Thai script and English kept beside each line. A Thai speaker checks it. Dialogue and narration are written to the reader’s level from the start, with 5 to 10 new words taught before the story opens (the skill’s “Language for the level”).
 3. **Illustrate every page** as still pictures. Agree these before anything moves.
 4. **Design movement** page by page: what happens within the page, and how it leads into the next.
 5. **Add reading aloud:** record, play back, and the word check.
