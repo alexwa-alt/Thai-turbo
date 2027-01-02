@@ -45,6 +45,7 @@ An index of the project’s plans and notes. All paths start at the top of the r
 | File | What it is |
 |---|---|
 | [`making-demos.md`](guides/making-demos.md) | Where to find everything for building a trial transition, animation or look |
+| [`undoing-a-bad-update.md`](guides/undoing-a-bad-update.md) | How Claude puts the live game back to the version before a bad update |
 
 ## `docs/app-store/`: for a future phone app
 
