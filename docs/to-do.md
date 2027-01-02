@@ -164,6 +164,10 @@ Raised on 2 January 2027 from the accessibility guidance. Each needs a thorough 
 - `High` **One clear next step on Today:** show one main thing to do, with the rest folded away. With 10 symbols and no words met, the page is about three phone screens long.
 - `High` **Section ribbon at the bottom on phones:** Today, Learn, Explore and the rest would sit within reach of a thumb, as Apple places tab bars. Anything at the bottom of the screen has to allow for Apple’s system swipe up to go home, so that the two don’t clash.
 
+To revisit later, noted on 2 January 2027 while building the ferry story:
+
+- `High` **Sound throughout the stories:** river, paper, wrappers, lamps and the like, with a way to mute. Agreed to look at it again; nothing about it is decided yet. It needs listening on a phone.
+
 ## Suggested, but never decided
 
 You haven’t said yes or no to these.
