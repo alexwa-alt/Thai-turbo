@@ -14,6 +14,6 @@
 /* claude.ai lays a bar of its own over the bottom of the page. The app has none, only the phone's. */
 :root[data-app]{--ask:calc(8px + var(--sb))}
 body{padding-left:var(--sl);padding-right:var(--sr)}:root header{padding-top:calc(4px + var(--st))}
-:root #tabs{top:calc(var(--st) - 22px);box-shadow:0 calc(-1*var(--st)) 0 light-dark(#7a2118,#4c150e)}:root #hunt{top:var(--st);box-shadow:0 calc(-1*var(--st)) 0 #8f281d}
+:root #tabs{top:calc(var(--st) - 22px);box-shadow:0 calc(-1*var(--st)) 0 light-dark(#7a2118,#4c150e)}:root #hunt{top:calc(var(--st) + var(--tabs,53px))}
 :root dialog{inset:calc(var(--rf) + var(--st)) var(--sr) var(--ask) var(--sl);width:min(600px,100vw - 20px - var(--sl) - var(--sr));max-height:min(780px,100dvh - var(--rf) - var(--st) - var(--ask) - 4px)}
 :root #sheet:has(.ptbox){width:min(1080px,100vw - 20px - var(--sl) - var(--sr));max-height:min(860px,100dvh - 10px - var(--st) - var(--ask))}
