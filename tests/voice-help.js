@@ -5,6 +5,7 @@ run(async({open,ok})=>{
   const g=await open({...o,state:seed()}),{p}=g,T=o.n+' ';
   const shot=async n=>{if(dir){await p.evaluate(()=>document.querySelector('#toast').classList.remove('on'));await p.waitForTimeout(600);await p.screenshot({path:`${dir}/${o.n}-${n}.png`})}};
   const help=()=>g.ev(()=>!!document.querySelector('#voicehelp')?.open);
+  await p.evaluate(()=>{self.keepVoiceHelp=true});
   await g.ev(()=>{Object.defineProperty(navigator,'userAgent',{configurable:true,get:()=>'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)'});soundCheck()});
   ok(T+'no button while a voice works',!await p.$('#sheet [data-act="voice-help"]'));
   await g.ev(async()=>{tts=null;voices=[{name:'x'}];speechSynthesis.speak=u=>u.onerror({error:'x'});noVoiceTold=false;tts={speak:async()=>{},stop:async()=>{}};await say('กา')});

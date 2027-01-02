@@ -12,7 +12,8 @@ const turn=async(p,c,s)=>{
 const clock=()=>{let h=null;Object.defineProperty(self,'skyHour',{configurable:true,get:()=>h??(matchMedia('(prefers-color-scheme:dark)').matches?21:9),set:v=>{h=v}})};
 // Everybody is asked their age first, and asked before anything goes to the AI (src/74-safety.js). Here both are answered with a click as soon as they appear, so the older tests carry on as before.
 // tests/safety.js is about those questions: it sets self.askMe, and answers them itself.
-const answer=()=>new MutationObserver(()=>{const hit=a=>document.querySelector(`#gate[open] [data-act=${a}]`)?.click();if(self.askMe||!document.querySelector('#gate[open]'))return;
+// On a test page with no stand-in voice, the help for adding one (src/06d) opens over the game: it is closed as soon as it appears. tests/voice-help.js, which is about it, sets self.keepVoiceHelp.
+const answer=()=>new MutationObserver(()=>{if(!self.keepVoiceHelp)document.querySelector('#voicehelp[open]')?.close();const hit=a=>document.querySelector(`#gate[open] [data-act=${a}]`)?.click();if(self.askMe||!document.querySelector('#gate[open]'))return;
  if(document.querySelector('#gate [data-act=age-yes]')){hit('age-yes');const b=document.createElement('button');b.dataset.act='ai-on';document.body.append(b);b.click();b.remove()}hit('ai-yes')}).observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['open']});
 const wrap=p=>{const c=p.click.bind(p);for(const k of ['click','innerText','focus']){const f=p[k].bind(p);p[k]=async(s,...a)=>{const to=await turn(p,c,s);return f(typeof to==='string'?to:s,...a)}}return p};
 // The scenery stands still unless the test is about movement: drawing it was most of the work the machine did.
