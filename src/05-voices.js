@@ -15,7 +15,7 @@ async function say(t,x=1){const n=++sayN;stopMic();vcStop();leFile?.pause();cons
   const q=sayQuiet=Promise.race([Promise.resolve().then(()=>tts?.stop()).catch(()=>{}),new Promise(r=>setTimeout(r,400))]).then(()=>new Promise(r=>setTimeout(r,60))).then(()=>{if(sayQuiet===q)sayQuiet=null})}
  if(sayQuiet)await sayQuiet;
  if(n!==sayN)return;const me=sayBusy={};
- try{await (dev?deviceSay(t,r):claudeSay(t,r));if(!me.old)audioFailed=false}catch(e){if(e?.code!=='stopped'&&!me.old){audioFailed=true;if(e?.code==='no_gesture')toast('Tap the speaker to hear it.');else if(!noVoiceTold){noVoiceTold=true;toast('No Thai voice is working here yet. Choose one in the Menu, under Sound and voices.')}}}
+ try{await (dev?deviceSay(t,r):claudeSay(t,r));if(!me.old)audioFailed=false}catch(e){if(e?.code!=='stopped'&&!me.old){audioFailed=true;if(e?.code==='no_gesture')toast('Tap the speaker to hear it.');else if(!noVoiceTold){noVoiceTold=true;if(dev?tts:voices.length)toast('That voice isn’t working. Choose another in the Menu, under Sound and voices.');else voiceHelp()}}}
  if(sayBusy===me)sayBusy=null}
 const hush=()=>{sayN++;vcStop();try{speechSynthesis.cancel()}catch{}try{tts?.stop().catch(()=>{})}catch{}};
 

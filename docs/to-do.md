@@ -50,9 +50,7 @@ Think about how often a player meets each word again after the first time. The w
 
 Agreed on 2 January 2027, from Apple’s and Google’s accessibility guidance.
 
-- `Medium` **A text size setting:** makes the game’s text up to twice as big. The iPhone’s own text size setting has no effect on it now. Test thoroughly, with before and after screenshots to review.
 - `Medium` **Bigger tap areas for words in the two stories:** words in ordinary lines of text are now 48 pixels tall on a touch screen. Words painted into “Little buffalo” and “Mekhala and Ramasun” are about 23 to 28 pixels on a phone held sideways, because their lines would have to be laid out again. That is an art decision, so it stays here for now (2 January 2027).
-- `Low` **A name for each speaker button:** a screen reader should say which word or line each one plays, not just “Play the Thai audio”.
 - `Low` **Follow the iPhone’s own text size:** start the Text size setting from the phone’s, so nobody has to set it twice. Only suggested.
 
 ### 1. Visitors who notice your things, and presents
@@ -186,7 +184,6 @@ You haven’t said yes or no to these.
 | Paint by learning | A scene fills with colour as you learn. You asked for care here, so nobody starts with an ugly game | Large | High |
 | Story feedback that listens to your voice | Would judge accent and tones, which today’s feedback can’t, because it only reads a transcript. Needs an AI service that accepts sound. Text feedback was chosen for now | Large | High |
 | Protect the main copy of the code | Sets GitHub to refuse overwriting or deleting `main`. A settings change that only you can make | Tiny | Medium |
-| Bigger text | A setting for larger text, as most sizes are fixed and can be hard to read on a phone | Medium | Medium |
 
 Decided against: showing “Not checked yet” beside each of the game’s own lines for beginners (2 January 2027). It isn’t worth the clutter.
 
@@ -204,7 +201,6 @@ Suggested in a chat about the phone app, and not agreed unless it says so.
 
 - `High` **Thai voice listening test:** one page to open on an iPhone and an Android phone, covering tones (ใหม่, ไม้, ไม่, ไหม), vowel length, numbers and tricky word breaks, for a Thai speaker to mark. Neither phone’s built-in voice has been listened to.
 - `High` **Checked audio for fixed lines:** make the lessons’ and phrases’ audio once with a good cloud voice, have a Thai speaker check it, and ship the files. Check that the provider’s licence allows it.
-- `Low` **Help when there’s no Thai voice:** a short screen showing how to download one. No Thai keyboard is needed. On iPhone, say that silent mode may mute the voice.
 - `Medium` **The app’s own server (agreed):** needed for the AI in the packaged app. The placeholder is in `src/01a-services.js`. It keeps the key private, limits use per person and receives reported replies.
 - `High` **Speech input in the app:** it’s left out of the app version. Try speech recognition on real phones before adding it.
 - `Medium` **Android, when packaging:** handle the Back button, and supply a voice from outside the web page (the app’s built-in browser may have none).
